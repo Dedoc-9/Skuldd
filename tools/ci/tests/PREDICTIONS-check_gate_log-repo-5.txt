@@ -1,0 +1,13 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: two more cases of ruling RD-2 (a) of 2026-11-23,
+# pinning two limits of row 14 that repo-3's and repo-4's cases did not: a compile row counts only after this gate
+# run's header (r06: an exact row before the header does not count), and only when it says ok (r07: a compile row
+# that says FAIL does not count; row 7 fails on it too, the verdict line unchanged). test_check_gate_log.py reads it
+# in the --repo-data mode only (PRED_REPO_ADDENDA). Written by the assistant on 2026-11-25 (UTC) from the findings
+# of an outside review of Push A's merged tree (S7, 2026-11-25), before any run of these cases; its sha256 was
+# recorded then, and no line changes after it. A case whose result differs from its line stays red and is explained.
+# Note, 2026-11-25, on PREDICTIONS-check_gate_log-repo-4.txt (which keeps its bytes): its header says its cases pin
+# that a compile row counts only inside this gate run, between its header and its verdict. That names both ends of
+# the run, but r04 pins only the verdict end (an exact row after the verdict), and no case of repo-4 puts a compile
+# row before the header. r06 pins that end.
+r06-compile-row-before-header | 14 | ieee64: P32_IEEE_Check out of Closure.out, row renamed, exact one before header
+r07-listed-module-compile-fail | 7,14 | ieee64: P32_IEEE_Check out of Closure.out, its compile row FAIL

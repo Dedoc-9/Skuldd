@@ -1,0 +1,583 @@
+ib32 sweep run1, 2026-11-28T18:54:32Z
+PREDICTIONS-ib32-sweep-run1.txt: OK
+ib32_caller.c: OK
+ib32_sweep.c: OK
+run_ib32_sweep.sh: OK
+kernel/coq/bits32/BITS32_Statement.v: OK
+kernel/coq/fclink/sweep_fc2.c: OK
+kernel/records/bits32/bits32_sweep.c: OK
+PREDICTIONS-ib32-sweep-run1.txt sha256 74885de0e9192334cff56fe629b65309877fb910d8d24a7af50cc53b7058fc84
+copy of bits32_sweep.c lines 67-68: identical (2 lines)
+copy of bits32_sweep.c lines 79-92: identical (14 lines)
+copy of bits32_sweep.c lines 96-110: identical (15 lines)
+copy of bits32_sweep.c lines 113-145: identical (33 lines)
+copy of bits32_sweep.c lines 147-153: identical (7 lines)
+copy of bits32_sweep.c lines 164-167: identical (4 lines)
+fc_text.h: the COQ TEXT block of sweep_fc2.c, 4 lines, its lines 40-43; equal to bits32_sweep.c lines 72-75
+ib32_caller.c and ib32_sweep.c define no callee of their own: holds
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+Target: x86_64-pc-windows-msvc
+build k, k = 0 to 6: clang -std=c99 -O2 -ffp-contract=off -DIB32_PLANT=k -S ib32_caller.c (k = 6: IB32_PLANT=0);
+  clang -std=c99 -O2 -ffp-contract=off -DPLANT=k -S ib32_sweep.c;
+  each assembly assembled with clang -c, the two objects linked with clang
+9a854603e159b76a1b7e7b394c654aab34ac2f926554d9420a951514800a8d68 *fc_text.h
+d0e410477b60af098262fc55c1f4a15bca00c97fcb9aa175fd8b8dd13cf6ced1 *ib32_caller.c
+e374402ed982c53a4641b7a3a3db3ae3fc4d70fb9a928461373fe79db5c679a2 *ib32_sweep.c
+2e6a34065197188a3c06ea3e2a7432d39abfd3dd2c6ee232b2b94bcdccb74ead *caller_0.s
+345868f23f90d2ff94c4bd90473eead03fee9691f066dbe2e38e21ae63ac4894 *caller_1.s
+cf02fada3fdc10cd65bc5ab711231538f9236cd977ebfb023a7087dd99025541 *caller_2.s
+8631203d8e838c8f55bc6158bcae0cbe3d2b376a5ee5c836824d08023b7d3ce9 *caller_3.s
+ddd66f65ff055111b3b811720489e7923b90dac7eab9656b25106303a11c8f10 *caller_4.s
+15a130d54628ca2d0b6ea26cee05939070bbbade1db009b1d1315ee47e0d5789 *caller_5.s
+2e6a34065197188a3c06ea3e2a7432d39abfd3dd2c6ee232b2b94bcdccb74ead *caller_6.s
+3b4ab886154e12f0e9b80d68fa73359dbbe34dd4add2f007b0f668090cdedb11 *caller_0.o
+971efa52b9b4040a4e806d22343a4c263d5c4344844e46381a71c8f30e22fb2a *caller_1.o
+3f2c8ab61bbbad00462e4474c85f41a48da9eeb6dbf4ef9720ee87e28c929051 *caller_2.o
+b0de4bc30151721d90d98a012d3413c322a301f9a72eb071c27c408a97b5d06a *caller_3.o
+1578f4163266974d82a0029e8508192adc420239ecea51fcdb66e56d703e9190 *caller_4.o
+50a4df520aebf92bfd3149614d7c333da5abab6f714a00693729a136efbdaaeb *caller_5.o
+3b4ab886154e12f0e9b80d68fa73359dbbe34dd4add2f007b0f668090cdedb11 *caller_6.o
+c4f8ad7d97134990ebda7436cf683137036c48c69e14b94790daa819b4255682 *sweep_0.s
+02e2494410ae962e20372266dde6128be31c1d0ffdea2b8b726056643dab1880 *sweep_1.s
+924ce320b89a9c5c90958613267184368f2bf8357d70c165a5395cd9f0383a9c *sweep_2.s
+b5108dd3fa7cb3bca0b89b1cb35509e9dbf808d5c1f65dd4bf07b0ad4c715e99 *sweep_3.s
+07a903bda059d235c69e45bdcc146b4d84477a091f5c38c1f06090f203a95550 *sweep_4.s
+b2418eafeca4c97a61e70189e68ef6d8152c28058e5ce62b1bdb09ead7f5e45a *sweep_5.s
+e825b3705ce6e5c2015023bd815ad4c249cd9dc97e02800284a454808032d349 *sweep_6.s
+505877d60cee9d6064026877127768ffb8e3015456938f406968d7c747e4fdce *sweep_0.o
+383fd5bdbb74f39571eedac623604ede51c1dccd95a44caf0bbea11f66f0b2d6 *sweep_1.o
+bbf880fb72b7216971d4ced4284a63585a87615092c5baf13d25d7423cb886f9 *sweep_2.o
+bcecf741d260b4eb97057ad0db22b7962e22fdb53334def57fade65922bed43f *sweep_3.o
+cd7f5fff63c38bb6ab27d685ad2d004e671517cb74e944e67a5ec99a4ea74f22 *sweep_4.o
+88f2e2446ca55dac9dcd8c464e04620ceefdd0ba2e40d09eecf3017f408e860e *sweep_5.o
+67cddf39902f207d03375cacfe2a50b653c91d71932d1f8fca444ef9c252b067 *sweep_6.o
+dd3d99eb05ef11c29f32bcc0fa5e90200005fce40d48ee9c90d39b9178477162 *ib32_sweep_0.exe
+a4ea7ba73cc390fd4d17d5a68a5e6022ab425dd850d4ffdf1f1cd34744a6acec *ib32_sweep_1.exe
+504df6d825849184d6b6956ef6a1c57bf0442ba15b91e493a3953a84025f8c19 *ib32_sweep_2.exe
+c9a00d6332ce9cb62459f8b83c851429f0acd4b8af2b52baa1b367174294a2b0 *ib32_sweep_3.exe
+c4ed10401e54dd0083e7eebd48c1775fa08dc50f562cc4d4997c129f6d22e4e3 *ib32_sweep_4.exe
+9c33650321914e4cdaca6eaeaa3bfc267bd6a3318d47e91f52582a27612d8b72 *ib32_sweep_5.exe
+bf4be9d663aaf5beb6c0cb7bac0c079926754af0819beefc59cbe8aacf9c898d *ib32_sweep_6.exe
+caller asm counts (caller_0.s): addsd=6 subsd=0 mulsd=2 ucomisd=6 cmpltsd=2 andpd=2 andnpd=2 orpd=2 movq=10
+caller asm: ib32_widen32 body 63 lines, naming an xmm register 0
+caller asm: ib32_narrow64 body 94 lines, naming an xmm register 0
+caller asm: conversion instructions 0, single-precision instructions 0, x87 0, FMA 0
+caller asm rows: hold
+caller_6.s equals caller_0.s: holds
+asm canary: one cvtss2sd line put into ib32_widen32 of a copy: the rows fail: as fixed
+sweep asm counts (sweep_0.s): cvtss2sd=2 cvtsd2ss=3 cvtsi2ss=1 addsd=10 subsd=0 mulsd=3
+sweep asm row, x87 and FMA lines 0: holds
+runs: seven builds, at most 6 at once, 2026-11-28T18:54:43Z
+ib32_sweep PLANT=0
+environment: MXCSR 0x1f80 at start (rounding nearest, DAZ clear, FTZ clear)
+  row nearest, DAZ and FTZ clear: holds | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 0/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 0 inf 0 qNaN 0 sNaN 0
+  widening vs (double)f, all 64 bits: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  OBSERVED (no verdict): host floorf vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 0/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=0)
+PLANT=0 exit 0 (192 s)
+ib32_sweep PLANT=1
+environment: MXCSR 0x1f80 at start (rounding nearest, DAZ clear, FTZ clear)
+  row nearest, DAZ and FTZ clear: holds | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 1/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 1 inf 0 qNaN 0 sNaN 0
+  widening vs (double)f, all 64 bits: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x80000000
+  OBSERVED (no verdict): host floorf vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 1065353216/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 1065353216 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x80000000
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=1)
+PLANT=1 exit 0 (193 s)
+ib32_sweep PLANT=2
+environment: MXCSR 0x1f80 at start (rounding nearest, DAZ clear, FTZ clear)
+  row nearest, DAZ and FTZ clear: holds | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 0/4278190080 inf 0/2 qNaN 0/8388608 sNaN 8388606/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 0 inf 0 qNaN 0 sNaN 8388606
+  widening vs (double)f, all 64 bits: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first sNaN mismatch at 0x7f800001
+  OBSERVED (no verdict): host floorf vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 0/4278190080 inf 0/2 qNaN 0/8388608 sNaN 8388606/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 0 inf 0 qNaN 0 sNaN 8388606
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first sNaN mismatch at 0x7f800001
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7f800001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7f800001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7f800002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7f800002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7f955555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7f955555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7faaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7faaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fbfffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fbfffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fa00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fa00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0xff800001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0xff800001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0xff800002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0xff800002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0xff955555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0xff955555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0xffaaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0xffaaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0xffbfffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0xffbfffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0xffa00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0xffa00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=2)
+PLANT=2 exit 0 (195 s)
+ib32_sweep PLANT=3
+environment: MXCSR 0x1f80 at start (rounding nearest, DAZ clear, FTZ clear)
+  row nearest, DAZ and FTZ clear: holds | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 3212836863/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 3212836863 inf 0 qNaN 0 sNaN 0
+  widening vs (double)f, all 64 bits: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x3f800000
+  OBSERVED (no verdict): host floorf vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 3212836863/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 3212836863 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x00000001
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=3)
+PLANT=3 exit 0 (194 s)
+ib32_sweep PLANT=4
+environment: MXCSR 0x1f80 at start (rounding nearest, DAZ clear, FTZ clear)
+  row nearest, DAZ and FTZ clear: holds | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 3212836863/4278190080 inf 0/2 qNaN 8388608/8388608 sNaN 8388606/8388606
+  refusals R1 16777214 R2 0 R3 0 R4 3212836863 other 0
+  caller vs A4 path: finite 3212836863 inf 0 qNaN 8388608 sNaN 8388606
+  widening vs (double)f, all 64 bits: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x3f800000
+  first qNaN mismatch at 0x7fc00000
+  first sNaN mismatch at 0x7f800001
+  OBSERVED (no verdict): host floorf vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 3212836863/4278190080 inf 0/2 qNaN 8388608/8388608 sNaN 8388606/8388606
+  refusals R1 16777214 R2 0 R3 0 R4 3212836863 other 0
+  caller vs A4 path: finite 3212836863 inf 0 qNaN 8388608 sNaN 8388606
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x00000001
+  first qNaN mismatch at 0x7fc00000
+  first sNaN mismatch at 0x7f800001
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7fc00000 (1) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7fc00000 (1) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7fc00000 (1) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7fc00000 (1) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7fc00000 (1) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7fc00000 (1) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7fc00000 (1) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7fc00000 (1) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fc00000 (1) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fc00000 (1) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fc00000 (1) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fc00000 (1) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00000 (1) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00000 (1) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00000 (1) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00000 (1) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fc00000 (1) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fc00000 (1) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7fc00000 (1) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7fc00000 (1) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fc00000 (1) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fc00000 (1) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fc00000 (1) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fc00000 (1) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (1) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (1) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0x7fc00000 (1) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0x7fc00000 (1) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0x7fc00000 (1) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0x7fc00000 (1) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0x7fc00000 (1) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0x7fc00000 (1) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0x7fc00000 (1) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0x7fc00000 (1) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0x7fc00000 (1) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0x7fc00000 (1) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0x7fc00000 (1) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0x7fc00000 (1) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0x7fc00000 (1) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0x7fc00000 (1) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0x7fc00000 (1) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0x7fc00000 (1) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0x7fc00000 (1) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0x7fc00000 (1) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0x7fc00000 (1) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0x7fc00000 (1) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0x7fc00000 (1) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0x7fc00000 (1) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0x7fc00000 (1) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0x7fc00000 (1) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0x7fc00000 (1) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0x7fc00000 (1) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=4)
+PLANT=4 exit 0 (197 s)
+ib32_sweep PLANT=5
+environment: MXCSR 0x1f80 at start (rounding nearest, DAZ clear, FTZ clear)
+  row nearest, DAZ and FTZ clear: holds | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 3212836863/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 1073741824 R3 2139095039 R4 0 other 0
+  caller vs A4 path: finite 3212836863 inf 0 qNaN 0 sNaN 0
+  widening vs (double)f, all 64 bits: finite 0 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x3f800000
+  OBSERVED (no verdict): host floorf vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 3212836863/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 2139095039 R3 1073741824 R4 0 other 0
+  caller vs A4 path: finite 3212836863 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  first finite mismatch at 0x00000001
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 0 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=5)
+PLANT=5 exit 0 (192 s)
+ib32_sweep PLANT=6
+environment: MXCSR 0x9fc0 at start (rounding nearest, DAZ set, FTZ set)
+  row nearest, DAZ and FTZ clear: fails | as fixed
+floor32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 0/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 8388607 inf 0 qNaN 0 sNaN 0
+  widening vs (double)f, all 64 bits: finite 16777214 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  OBSERVED (no verdict): host floorf vs spec32: finite 8388607 inf 0 qNaN 0 sNaN 0
+ceil32 inputs 4294967296
+  caller vs spec32, all 32 bits: finite 0/4278190080 inf 0/2 qNaN 0/8388608 sNaN 0/8388606
+  refusals R1 0 R2 0 R3 0 R4 0 other 0
+  caller vs A4 path: finite 8388607 inf 0 qNaN 0 sNaN 0
+  spec32 vs spec(): 0 | spec32 vs iref (non-NaN): 0 | as fixed
+  OBSERVED (no verdict): host ceilf  vs spec32: finite 8388607 inf 0 qNaN 0 sNaN 0
+  OBSERVED NaN table: input, function -> caller (its code) | spec32 | A4 path | host floorf or ceilf
+  0x7f800001 +sNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800001 +sNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7f800002 +sNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f800002 +sNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7f955555 +sNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7f955555 +sNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7faaaaaa +sNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7faaaaaa +sNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fbfffff +sNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fbfffff +sNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fa00000 +sNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fa00000 +sNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00001 +qNaN floor32 -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00001 +qNaN ceil32  -> 0x7fc00001 (0) | 0x7fc00001 | 0x7fc00001 | 0x7fc00001
+  0x7fc00002 +qNaN floor32 -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fc00002 +qNaN ceil32  -> 0x7fc00002 (0) | 0x7fc00002 | 0x7fc00002 | 0x7fc00002
+  0x7fd55555 +qNaN floor32 -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7fd55555 +qNaN ceil32  -> 0x7fd55555 (0) | 0x7fd55555 | 0x7fd55555 | 0x7fd55555
+  0x7feaaaaa +qNaN floor32 -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7feaaaaa +qNaN ceil32  -> 0x7feaaaaa (0) | 0x7feaaaaa | 0x7feaaaaa | 0x7feaaaaa
+  0x7fffffff +qNaN floor32 -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fffffff +qNaN ceil32  -> 0x7fffffff (0) | 0x7fffffff | 0x7fffffff | 0x7fffffff
+  0x7fe00000 +qNaN floor32 -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fe00000 +qNaN ceil32  -> 0x7fe00000 (0) | 0x7fe00000 | 0x7fe00000 | 0x7fe00000
+  0x7fc00000 +qNaN floor32 -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0x7fc00000 +qNaN ceil32  -> 0x7fc00000 (0) | 0x7fc00000 | 0x7fc00000 | 0x7fc00000
+  0xff800001 -sNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800001 -sNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xff800002 -sNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff800002 -sNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xff955555 -sNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xff955555 -sNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffaaaaaa -sNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffaaaaaa -sNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffbfffff -sNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffbfffff -sNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffa00000 -sNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffa00000 -sNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00001 -qNaN floor32 -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00001 -qNaN ceil32  -> 0xffc00001 (0) | 0xffc00001 | 0xffc00001 | 0xffc00001
+  0xffc00002 -qNaN floor32 -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffc00002 -qNaN ceil32  -> 0xffc00002 (0) | 0xffc00002 | 0xffc00002 | 0xffc00002
+  0xffd55555 -qNaN floor32 -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffd55555 -qNaN ceil32  -> 0xffd55555 (0) | 0xffd55555 | 0xffd55555 | 0xffd55555
+  0xffeaaaaa -qNaN floor32 -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffeaaaaa -qNaN ceil32  -> 0xffeaaaaa (0) | 0xffeaaaaa | 0xffeaaaaa | 0xffeaaaaa
+  0xffffffff -qNaN floor32 -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffffffff -qNaN ceil32  -> 0xffffffff (0) | 0xffffffff | 0xffffffff | 0xffffffff
+  0xffe00000 -qNaN floor32 -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffe00000 -qNaN ceil32  -> 0xffe00000 (0) | 0xffe00000 | 0xffe00000 | 0xffe00000
+  0xffc00000 -qNaN floor32 -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+  0xffc00000 -qNaN ceil32  -> 0xffc00000 (0) | 0xffc00000 | 0xffc00000 | 0xffc00000
+IB32 BUILD AS FIXED (PLANT=6)
+PLANT=6 exit 0 (122 s)
+end 2026-11-28T19:00:03Z
+IB32 SWEEP HELD (ib32_sweep.c e374402ed982c53a, ib32_caller.c d0e410477b60af09)

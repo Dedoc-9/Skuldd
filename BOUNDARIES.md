@@ -438,8 +438,9 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   research agent of the authors' family; report sha256
   28bf224de7759350f751ef7a1047ec50241ae793a56b05416fff2beb8365dc1c); BITS32 states the bits of its specification
   SPEC32 on every pattern, NaN patterns included, and the programs' result bits on every pattern that is not a NaN
-  (GATED, `bits32.BITS32_Statement.BITS32`); a caller that converts binary32 on integer bits has not been measured
-  (NOT_MEASURED, row B075)
+  (GATED, `bits32.BITS32_Statement.BITS32`); the integer-bit caller `kernel/records/ib32/ib32_caller.c` gave
+  SPEC32's bits on every pattern, NaN patterns included, on one host (MEASURED, row B075); any other caller that
+  converts binary32 on integer bits has not been measured (NOT_MEASURED, row B075)
 - Grade: MEASURED, GATED, NOT_MEASURED
 - Proof again: never: the programs' model has one NaN, so which NaN a program returns stays measured (row B075);
   BITS32 (row B074) is the proof for every other pattern's bits
@@ -683,9 +684,19 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   and ceil32, the 16,777,214 NaN patterns included, with five plants and a build with denormals-are-zero set at
   counts fixed before the run (MEASURED, one run on one host, `kernel/records/bits32/bits32-sweep-run1-console.txt`,
   sha256 eb7edf274117264bcebd07533287a657080143bd092fa7ccddc134c915dd81c1; its program
-  `kernel/records/bits32/bits32_sweep.c`; the transcription, row B103); a caller that converts binary32 on integer
-  bits, other compilers, flags, processors and hosts, flush-to-zero and the directed roundings are not measured by
-  this record (NOT_MEASURED)
+  `kernel/records/bits32/bits32_sweep.c`; the transcription, row B103); the all-bits sweep of ruling IB-1 (a), run
+  run1: the same C text, called through the integer-bit caller `kernel/records/ib32/ib32_caller.c`, which widens
+  binary32 to binary64 and narrows back with integer operations on the bits (no float type; no conversion,
+  single-precision, x87 or FMA instruction in its assembly), built with clang 22.1.8 -std=c99 -O2 -ffp-contract=off
+  for x86-64, gave the bits of the same transcription of SPEC32 on all 2^32 patterns of both functions, the
+  16,777,214 NaN patterns included, with no refusal of the caller, also with denormals-are-zero and flush-to-zero
+  set, and with five plants at counts fixed before the run (MEASURED, one run on one host,
+  `kernel/records/ib32/ib32-sweep-run1-console.txt`, sha256
+  700f5d9999ff890b8441f5aaeba364e023a53a6794483b24c7c6c6e3f7fa5215; its programs `kernel/records/ib32/ib32_caller.c`
+  and `kernel/records/ib32/ib32_sweep.c`); any other integer-bit caller, this caller compiled into other code, its
+  narrowing of results strictly between 0 and 1 in magnitude (which floor32 and ceil32 cannot return), other
+  compilers, flags, processors and hosts, flush-to-zero on the path through C's conversions, and the directed
+  roundings are not measured by these records (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: the programs' model has one NaN, and a processor's NaN rule is measured, not proved (ruling
   A4 (a) writes no NaN model of a processor)

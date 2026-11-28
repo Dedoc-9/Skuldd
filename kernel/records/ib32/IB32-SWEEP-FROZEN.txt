@@ -1,0 +1,10 @@
+# IB32-SWEEP-FROZEN.txt: the freeze list of the integer-bit caller sweep (ruling IB-1 (a)), written 2026-11-28T18:54:18Z
+# by an agent of the assistant, after syntax-only and assembly-only builds and before the first run of
+# run_ib32_sweep.sh. Lines without a slash name files beside this list; lines with one, files under the tree root.
+74885de0e9192334cff56fe629b65309877fb910d8d24a7af50cc53b7058fc84  PREDICTIONS-ib32-sweep-run1.txt
+d0e410477b60af098262fc55c1f4a15bca00c97fcb9aa175fd8b8dd13cf6ced1  ib32_caller.c
+e374402ed982c53a4641b7a3a3db3ae3fc4d70fb9a928461373fe79db5c679a2  ib32_sweep.c
+2e8de19c64df8ba8f9bd5cfb25c99ae7a406a1e23a827dd4d8d35b364eb605f6  run_ib32_sweep.sh
+c3e65cb7285ddf438145e6fc7284e7749013472b3d4b06f8fc211d345b043e53  kernel/coq/bits32/BITS32_Statement.v
+924bd031c84172fd98203f1b755f1f63b8cc62aecd76bd6358273f00fc2a7005  kernel/coq/fclink/sweep_fc2.c
+da83a668b935948cec672ec5480bc6770a844abeef9a5f3f5d577716d7b4ced0  kernel/records/bits32/bits32_sweep.c

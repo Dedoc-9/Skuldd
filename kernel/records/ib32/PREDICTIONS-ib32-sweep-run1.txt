@@ -1,0 +1,119 @@
+# PREDICTIONS-ib32-sweep-run1.txt: what run run1 of run_ib32_sweep.sh is to print, written 2026-11-28 by an agent of
+# the assistant before that run. Its sha256 is in IB32-SWEEP-FROZEN.txt, written before the run, and the runner checks
+# it first. The binding numbers are the want_ arrays of ib32_sweep.c (frozen by the same list); this file restates
+# them with their derivations and adds the rows the runner prints. Grades: ARGUED, DECLARED, GATED, MEASURED, READ.
+# A row that comes out otherwise stays red and is reported with its cause; no new predictions are written for run1.
+#
+# Blindness. Before this file was frozen, the caller without a plant was run on a sample of 77,824 pattern-function
+# pairs (both functions, both signs, every exponent field, 76 trailing fields each: 12 chosen, 64 from a fixed
+# pseudo-random sequence), against spec32 and the A4 path, and its widening against (double)f: 0 differences, no
+# refusal. So the rows of build 0 are not blind. No plant build was run and no build was run on all patterns.
+
+RUN run1: run_ib32_sweep.sh run1 OUT_DIR TREE_ROOT, with OUT_DIR a folder outside the tree and TREE_ROOT the tree
+as Push A left it (commit 8b21f73) with this folder added; IB32_JOBS unset (6). Console ib32-sweep-run1-console.txt
+and builds bin-run1, both in OUT_DIR.
+
+A. Checks before any build
+A1 seven freeze-list lines OK: PREDICTIONS-ib32-sweep-run1.txt, ib32_caller.c, ib32_sweep.c, run_ib32_sweep.sh,
+   kernel/coq/bits32/BITS32_Statement.v, kernel/coq/fclink/sweep_fc2.c, kernel/records/bits32/bits32_sweep.c.
+A2 copies identical: bits32_sweep.c lines 67-68 (2 lines), 79-92 (14), 96-110 (15), 113-145 (33), 147-153 (7),
+   164-167 (4).
+A3 fc_text.h: the COQ TEXT block of sweep_fc2.c, 4 lines, its lines 40-43, equal to bits32_sweep.c lines 72-75; the
+   two record files define no mk_floor32 or mk_ceil32 of their own.
+A4 the caller's assembly, build 0: conversion instructions 0, single-precision instructions 0, x87 0, FMA 0; the
+   bodies of ib32_widen32 and ib32_narrow64 name no xmm register; caller_6.s equals caller_0.s; the canary copy
+   fails the rows. The sweep's assembly, build 0: x87 and FMA lines 0. Instruction counts are printed, not predicted
+   (OBSERVED), but for the sweep's cvtss2sd and cvtsd2ss, at least one each (the A4 path and the widening row use C's
+   conversions; ARGUED).
+
+B. The builds, each on all 2^32 patterns, both functions. Classes, every build, both functions (ARGUED: 255 exponent
+fields x 2^24; 2; 2 signs x 2^22; 2 signs x (2^22 - 1)): finite 4,278,190,080, inf 2, qNaN 8,388,608,
+sNaN 8,388,606. Every build, both functions: spec32 vs spec() 0; spec32 vs iref (non-NaN) 0; refusals "other" 0
+(ARGUED: three integer texts of one function, as the A4 record measured them, run1, MEASURED there).
+F below is 3,212,836,863: the finite patterns whose floor is a nonzero number, and also those whose ceiling is.
+
+Caller vs spec32, all 32 bits, finite / inf / qNaN / sNaN (a refusal counts):
+build    floor32                          ceil32                           environment row
+PLANT=0  0 / 0 / 0 / 0                    0 / 0 / 0 / 0                    holds
+PLANT=1  1 / 0 / 0 / 0                    1,065,353,216 / 0 / 0 / 0        holds
+PLANT=2  0 / 0 / 0 / 8,388,606            0 / 0 / 0 / 8,388,606            holds
+PLANT=3  F / 0 / 0 / 0                    F / 0 / 0 / 0                    holds
+PLANT=4  F / 0 / 8,388,608 / 8,388,606    F / 0 / 8,388,608 / 8,388,606    holds
+PLANT=5  F / 0 / 0 / 0                    F / 0 / 0 / 0                    holds
+PLANT=6  0 / 0 / 0 / 0                    0 / 0 / 0 / 0                    fails (DAZ and FTZ set)
+
+Refusals R1 / R2 / R3 / R4: 0 / 0 / 0 / 0 in every build and both functions but these:
+PLANT=4  floor32 and ceil32: 16,777,214 / 0 / 0 / F
+PLANT=5  floor32: 0 / 1,073,741,824 / 2,139,095,039 / 0; ceil32: 0 / 2,139,095,039 / 1,073,741,824 / 0
+
+Caller vs A4 path, finite / inf / qNaN / sNaN: builds 0 to 5 equal to "caller vs spec32" above, both functions;
+PLANT=6 8,388,607 / 0 / 0 / 0, both functions.
+Widening vs (double)f, all 64 bits (floor32's pass): 0 / 0 / 0 / 0 in builds 0 to 5; PLANT=6 16,777,214 / 0 / 0 / 0.
+
+First mismatch printed per class (caller vs spec32; expected, not part of the verdict): PLANT=0 and PLANT=6 none;
+PLANT=1 finite 0x80000000 (both functions); PLANT=2 sNaN 0x7f800001; PLANT=3 and PLANT=5 finite 0x3f800000
+(floor32) and 0x00000001 (ceil32); PLANT=4 as PLANT=3, and qNaN 0x7fc00000, sNaN 0x7f800001.
+Environment: MXCSR 0x1f80 at start in builds 0 to 5 (OBSERVED, not part of the row), 0x9fc0 in build 6.
+
+Derivations.
+PLANT 0. On a pattern that is not a NaN: the widening is exact (ARGUED from its text: sign, exponent field plus 896,
+trailing field moved up 29 places; a subnormal m * 2^-149 normalized, its exponent field p + 874 for 2^p <= m <
+2^(p+1)), so the callee gets the value x of the pattern, the value (double)f also gives when DAZ is clear; the C
+text's result is then the binary64 widening of SPEC32's binary32 (GATED for the Coq model by BITS32's SPEC32_PROGRAM
+and SPEC32_STORE; and MEASURED for this compiled text on this host by the A4 record, run1, through (double)f and
+(float)d, all 32 bits); that result is a zero, an infinity, a whole number of magnitude 1 to 2^23, or the input
+itself when 2^23 <= |x| (assumption A1), so the narrowing takes N1, N2 or N4, each exact, and gives SPEC32's bits.
+On a NaN pattern: the widening gives the input's sign and trailing field with the binary64 quiet bit set; the C
+text's operations on its one NaN operand return that NaN (A2, DECLARED: the vendor's manual for SSE2 arithmetic and
+comparisons; consistent with the A4 record, whose path hands the text the same binary64 NaN, since cvtss2sd quiets a
+signalling NaN keeping its payload, DECLARED, and whose results were u with the quiet bit set, MEASURED); N3 then
+gives u | 2^22, SPEC32's NaN clause. No case R1 to R4 arises (A1 and A2). Caller vs A4 path is then 0 (the A4
+path's results equal spec32 on every pattern in A4 run1, MEASURED; the same text, compiler and flags). Widening vs
+(double)f is 0: on non-NaN patterns both are exact with DAZ clear; on a NaN, cvtss2sd sets the quiet bit and keeps
+sign and payload (DECLARED), as the widening does.
+PLANT 1 (N1 gives +0): only results -0 change. floor32 gives -0 only at -0 (a negative nonzero input has floor at
+most -1; positive inputs in (0, 1) give +0): 1. ceil32 gives -0 at -0 and on every negative input in (-1, 0):
+127 exponent fields x 2^23 = 1,065,353,216 patterns, all of sign 1 and exponent field below 127.
+PLANT 2 (the input u on a NaN result): a quiet NaN input has bit 22 set, so u = u | 2^22: no change; a signalling NaN
+input has it clear: every one of the 8,388,606 differs, in both functions.
+PLANT 3 (N4 subtracts 895): every result that is a finite nonzero number changes its exponent field (by one, or to
+255 for 2^127 <= |r|), so it differs; zeros, infinities and NaNs take N1 to N3, unchanged. floor32's nonzero results:
+the 128 x 2^23 = 1,073,741,824 positive patterns of exponent field 127 to 254 (x >= 1) and the 255 x 2^23 - 1 =
+2,139,095,039 negative patterns but -0, F = 3,212,836,863 in all; ceil32's: the 2,139,095,039 positive patterns but
++0 and the 1,073,741,824 negative ones with x <= -1, the same F.
+PLANT 4 (bit 0 of r flipped unless r is a zero or an infinity): a NaN r then has a nonzero low trailing bit, R1 (all
+16,777,214 NaN patterns: 8,388,608 qNaN and 8,388,606 sNaN); a finite nonzero r keeps its exponent field (1023 to
+1150, in range) and gains a low bit, R4 (F per function). Zeros and infinities are untouched.
+PLANT 5 (exponent field +128 on a positive finite nonzero r, -300 on a negative one): r's exponent field is 1023 to
+1150, so it becomes 1151 to 1278 (R2, above 1150) or 723 to 850 (R3, below 897). floor32: 1,073,741,824 positive
+results (R2), 2,139,095,039 negative (R3); ceil32: 2,139,095,039 positive (R2), 1,073,741,824 negative (R3).
+For PLANT 1 to 5 the caller vs A4 path counts equal the caller vs spec32 counts, since the A4 path equals spec32 on
+every pattern (A4 run1, MEASURED) and its build is unplanted.
+PLANT 6 (MXCSR DAZ and FTZ set at start; the caller as in 0, its assembly identical to build 0's): the integer
+widening and narrowing use no floating-point instruction (row A4), so the flags cannot reach them; the C text's
+operands are binary64 normal numbers or zeros (a binary32 subnormal widens to a binary64 normal number; the constants,
+x + 1.5 * 2^52, the whole numbers and the zeros are normal or zero), so DAZ changes none of them, and none of its
+results is subnormal, so FTZ changes none (ARGUED): caller vs spec32 0, no refusal. The A4 path, by contrast, widens
+with cvtss2sd, which under DAZ reads a binary32 subnormal as a zero of its sign (DECLARED: the vendor's manual on
+DAZ; MEASURED in A4 run1's DAZ build, 8,388,607 per function): floor32 of a negative subnormal gives -0 where SPEC32
+gives -1, ceil32 of a positive subnormal +0 where SPEC32 gives +1; FTZ adds no change to that path either (ARGUED, as
+above): caller vs A4 path 8,388,607 finite per function. Widening vs (double)f: the 2 x (2^23 - 1) = 16,777,214
+subnormal patterns, which (double)f reads as zeros under DAZ. The environment row reads MXCSR after the plant sets
+the flags, so it fails as fixed; in builds 0 to 5 it holds (the process starts with rounding to nearest, DAZ and FTZ
+clear; A4 run1 read 0x1f80).
+OBSERVED, not predicted and outside every verdict: the host floorf / ceilf counts; the NaN table's host column. In the
+NaN table of PLANT=0 the caller column equals the spec32 and A4 columns on every line, each with code 0 (follows
+from B).
+
+C. Verdict. Every build prints "IB32 BUILD AS FIXED (PLANT=k)" and exits 0, each function's line "as fixed"; the
+runner prints one line: IB32 SWEEP HELD (ib32_sweep.c <sha16>, ib32_caller.c <sha16>), with the first 16 hex digits
+of the two files' sha256 as IB32-SWEEP-FROZEN.txt holds them. Run time: about one to three minutes per build, at
+most six at once (not part of the verdict).
+
+What a HELD verdict shows: on this one host, with this compiler and these flags, each of the seven binaries gives the
+counts fixed above; for PLANT 0, all 32 bits of every result of FCLINK's C text, called through the integer-bit
+caller, equal SPEC32 in C integers on all 2^32 patterns of both functions, NaN patterns included, with no refusal;
+for PLANT 6, the same with denormals-are-zero and flush-to-zero set. What it does not show: that spec32 is the Coq
+SPEC32 (ARGUED; TRANSCRIPTION.md, row B103); that the C text is Coq's print (FCLINK, a proof about its Coq model);
+another compiler, flag set, processor, host or directed rounding; exception flags; that A1 and A2 hold on another
+processor (one that returns a default NaN would fail the NaN rows); the caller inlined into other code.
