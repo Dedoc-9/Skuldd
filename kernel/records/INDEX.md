@@ -7,7 +7,8 @@ representation). Every record is listed below by name and sha256, red runs inclu
 holds no detail of the authors' host is in this tree, byte for byte as it ran, under `kernel/records/<folder>/`. A
 record that holds one is not in this tree and is cited here by its sha256 only: every gate console and every monitor
 of the guard holds the host's memory figures (and most of them a local path), so no gate console is in this tree.
-Written by the assistant on 2026-11-22 with Push A's batch.
+Written by the assistant on 2026-11-22 with Push A's batch; the section on `kernel/records/ib32/`, the integer-bit
+caller's sweep record of ruling IB-1 (a), was added with Push B0 on 2026-11-28.
 
 How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
 it shows and what it does not show. Every run below ran once, on the authors' one x86-64 Windows host, by the authors
@@ -267,8 +268,8 @@ independent of the authors: all are of one model family.
   fixed counts; the build run with denormals-are-zero set (PLANT 6, MXCSR 0x1fc0) differs on 8,388,607 finite
   patterns of each function and its environment row fails, as fixed. "BITS32 SWEEP HELD" (MEASURED, one run on one
   host).
-  Does not show: another compiler, flag, processor or system; a caller that converts binary32 on integer bits (no
-  such caller of floor32 or ceil32 is in this tree; NOT_MEASURED); exception flags; that spec32 is SPEC32.
+  Does not show: another compiler, flag, processor or system; a caller that converts binary32 on integer bits (the
+  one in `kernel/records/ib32/` has its own record, below); exception flags; that spec32 is SPEC32.
 - `kernel/records/bits32/k1-run1-console.txt` (in this tree)
   sha256 e06bfcead5239f964eb307fb85f8c6d031ec599198fe39aced03dee040e50b36
   Shows: check K1 of the landing: `kernel/coq/fclink/gen_kernel_text.py` (a byte copy) run on `bits32_sweep.c`
@@ -283,6 +284,60 @@ independent of the authors: all are of one model family.
   disagreements) and zero (1,015) are caught; with the comparisons removed, q21 is missed (zero was not run so).
   Does not show: Coq's own evaluation of SPEC32 on those patterns (NOT_MEASURED); the scripts are kept in the
   workspace.
+
+## floor32 and ceil32: the integer-bit caller's all-bits sweep of ruling IB-1 (a) (`kernel/records/ib32/`)
+
+- `kernel/records/ib32/ib32_caller.c` (in this tree)
+  sha256 d0e410477b60af098262fc55c1f4a15bca00c97fcb9aa175fd8b8dd13cf6ced1
+  Shows: the caller: a binary32 pattern widened to binary64 and the result narrowed back with integer operations on
+  the bits only, around the two C lines that FCLINK states (the runner copies them from
+  `kernel/coq/fclink/sweep_fc2.c`; this file types none of them); its header states what it assumes of their result
+  (A1, A2), the four narrowing cases that can occur and the four that cannot, each refused with a code; IB32_PLANT 1
+  to 5 build its plants.
+  Does not show: that A1 and A2 hold on another processor; anything about a copy compiled into other code; its two
+  conversions tested alone (the sweep reaches them through floor32 and ceil32 only, so results strictly between 0
+  and 1 in magnitude are never narrowed).
+- `kernel/records/ib32/ib32_sweep.c` (in this tree)
+  sha256 e374402ed982c53a4641b7a3a3db3ae3fc4d70fb9a928461373fe79db5c679a2
+  Shows: the sweep: each result's 32 bits compared with spec32 (copied byte for byte from
+  `kernel/records/bits32/bits32_sweep.c`, with its spec() and iref()) and with the A4 record's path, the caller's
+  refusals counted per code, its widening compared with (double)f, on all 2^32 patterns; PLANT 6 sets
+  denormals-are-zero and flush-to-zero.
+  Does not show: that spec32 is SPEC32 (row B103 of `BOUNDARIES.md`).
+- `kernel/records/ib32/run_ib32_sweep.sh` (in this tree)
+  sha256 2e8de19c64df8ba8f9bd5cfb25c99ae7a406a1e23a827dd4d8d35b364eb605f6
+  Shows: its runner: the freeze list; the copied blocks and the callee text checked by text against their sources;
+  seven builds, each file compiled alone with clang -std=c99 -O2 -ffp-contract=off to assembly, then assembled and
+  linked; the caller's assembly scanned (no conversion, single-precision, x87 or FMA instruction; no xmm register in
+  the two conversion functions), with a canary the scan must catch; the builds run, at most six at once.
+  Does not show: a run with another compiler or on another host; that its verdict's counts, written in
+  `ib32_sweep.c`, are the predictions file's (the runner checks that file by its sha256 only; that they agree is
+  READ).
+- `kernel/records/ib32/IB32-SWEEP-FROZEN.txt` (in this tree)
+  sha256 b66a14e6f928ce2d4911ddd05dacc41714e8be6a584596c93ef58cc5a0355add
+  Shows: the freeze list written before run1: the four files above and the predictions, and, under the tree root,
+  `kernel/coq/bits32/BITS32_Statement.v`, `kernel/coq/fclink/sweep_fc2.c` and `kernel/records/bits32/bits32_sweep.c`.
+  Does not show: who wrote it when, beyond its own text and the console's check of the files at run1.
+- `kernel/records/ib32/PREDICTIONS-ib32-sweep-run1.txt` (in this tree)
+  sha256 74885de0e9192334cff56fe629b65309877fb910d8d24a7af50cc53b7058fc84
+  Shows: the counts of every build, fixed before run1, with their derivations; it says that the build without a
+  plant was run on a sample of 77,824 pattern-function pairs before it was frozen, so that row is not blind.
+  Does not show: when it was written, beyond its own text and the freeze list's check at run1.
+- `kernel/records/ib32/ib32-sweep-run1-console.txt` (in this tree)
+  sha256 700f5d9999ff890b8441f5aaeba364e023a53a6794483b24c7c6c6e3f7fa5215
+  Shows: run1, 2026-11-28, clang 22.1.8 for x86_64-pc-windows-msvc, MXCSR 0x1f80: every freeze, copy and text line
+  as required; the caller's assembly without conversion, single-precision, x87 or FMA instructions, and the canary
+  caught; in the build without a plant, the results of both functions through the integer-bit caller equal spec32
+  in all 32 bits on every pattern (4,278,190,080 finite, 2 infinite, 8,388,608 quiet NaN, 8,388,606 signalling NaN,
+  0 differing), no refusal, equal to the A4 record's path on every pattern, the widening equal to (double)f on every
+  pattern; plants 1 to 5 at their fixed counts (refusal codes R1 to R4 each seen); with denormals-are-zero and
+  flush-to-zero set (PLANT 6, MXCSR 0x9fc0), still 0 differing from spec32, while the A4 path differs on 8,388,607
+  finite patterns of each function and (double)f on 16,777,214, as fixed. "IB32 SWEEP HELD" (MEASURED, one run on
+  one host). Its lines end with carriage return and line feed as the Windows C runtime wrote them, kept byte for
+  byte.
+  Does not show: another compiler, flag, processor or system; another integer-bit caller; exception flags; the
+  directed roundings; that spec32 is SPEC32; the sha256 it prints of the linked programs, which a second run does not
+  reproduce (those of the assembly and object files it prints do).
 
 ## fclink: the sweep job's check on `kernel/coq/fclink/sweep_fc2.c` (`kernel/records/fclink/`)
 

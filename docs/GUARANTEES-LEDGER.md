@@ -9,7 +9,8 @@ nothing built), NOT MEASURED (not run), NOT stated (no statement says it), NONE 
 the paper's guarantees (`docs/paper/SYSTEM-GUARANTEES.md` §3), its number is given; the paper's own wording governs.
 Grades that depend on time are dated; this ledger was written on 2026-11-17 and regraded from the first runs of the
 Linux CI, of 2026-11-18 UTC. The rows on the eight folders added later (`sincos32n`, `exp32a`, `floor32`, `ceil32`,
-`rti32`, `order32`, `bits32`, `fclink`) were written or changed on 2026-11-22 UTC.
+`rti32`, `order32`, `bits32`, `fclink`) were written or changed on 2026-11-22 UTC. The row on the integer-bit caller of
+`floor32` and `ceil32` was added on 2026-11-28 UTC.
 
 ## 1. Mathematical guarantees: theorems about models
 
@@ -59,6 +60,7 @@ Linux CI, of 2026-11-18 UTC. The rows on the eight folders added later (`sincos3
 | The floating-point state guard's gate on GitHub-hosted Ubuntu 24.04, x86-64 and arm64, with GCC and clang | MEASURED on 2026-11-18 UTC: x86-64 26 of 26 rows, arm64 21 of 21 (GCC 13.3.0, clang 18.1.3; run 44211905832) | `.github/workflows/mathkernel-linux.yml` |
 | The turns kernel's exhaustive measurement and the F32 sweeps | MEASURED on the same one host (GCC 14.2.0, clang 22.1.8, rustc 1.96.1) | the paper §5.3; Verðandi's `CLAIMS.md` |
 | The floor32 and ceil32 sweeps: the first exhaustive sweep, the sweep of FCLINK's printed lines and the all-bits record sweep | MEASURED on the same one host with clang 22.1.8, from 2026-11-18 to 2026-11-22 UTC, each held in every run that `kernel/records/INDEX.md` and `BOUNDARIES.md` row B102 list (the first sweep's own two runs and the sweep job's check on it, the check on the printed lines, and the all-bits sweep); NaNs compared as NaNs except in the all-bits sweep | `kernel/records/INDEX.md`; `BOUNDARIES.md` rows B063, B064, B075, B077 and B102 |
+| The integer-bit caller of `floor32` and `ceil32` (binary32 widened and the result narrowed on the bits, no conversion instruction) and its all-bits sweep | MEASURED on the same one host with clang 22.1.8, on 2026-11-28 UTC, one run, held: all 32 bits equal SPEC32's transcription on all 2^32 patterns of both functions, NaN patterns included, also with flush-to-zero and denormals-are-zero set | `kernel/records/INDEX.md`; `BOUNDARIES.md` rows B061 and B075 |
 | Any machine other than the one host and GitHub-hosted runners, an operating system on bare hardware, an ARM processor for anything but the guard, or MSVC | NONE as of 2026-11-18 UTC | — |
 
 ## 5. Product readiness

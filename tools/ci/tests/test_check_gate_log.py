@@ -10,15 +10,16 @@
 #
 # --repo-data builds every input from this repository's own files, so it runs anywhere, CI included, and runs every
 # case of tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt, PREDICTIONS-check_gate_log-repo-2.txt (read in
-# this mode only: the honest cases of the folders gated after the first file was frozen) and -repo-3.txt and
-# -repo-4.txt (also this mode only: r01-r05, the cases of ruling RD-2 (a)). For each gated folder the
+# this mode only: the honest cases of the folders gated after the first file was frozen) and -repo-3.txt to
+# -repo-6.txt (also this mode only: r01-r09, the cases of ruling RD-2 (a)). For each gated folder the
 # test writes the console
 # gate4.py prints for a --recheck run that holds, in its exact form: the header with the sha256 of the tree's
 # kernel/coq/gate/gate4.py, the anchor (the sha256 of the folder's FROZEN4.txt), every row gate4.py prints for that
 # folder (its freeze-list rows, its generated files, its and its deps' compile and coqchk rows, the identity row with
 # the axiom count of the tier's expected-pa file, its plants), and one "checked in this run" line for every library of
 # kernel/coq/EXPECTED-CI-LIBRARIES.txt with its sha256. Then the same plants as the saved-log mode (p01-p30, q01-q10),
-# four of its own (s01-s04), r01-r05 and the usage errors. What this mode does not show: that a real gate prints
+# four of its own (s01-s04), r01-r09 (r09 runs a copy of the checker with one judge constant planted, the only case
+# that does) and the usage errors. What this mode does not show: that a real gate prints
 # these lines (the saved-log mode and every CI gate job show that); rows 11, 12, 14 and 15 hold on its honest
 # consoles by construction (the test writes the libraries, the axiom count and Closure.out from the files the checker
 # compares them with), so there only the plants show those rows can fail.
@@ -71,10 +72,13 @@ PRED_REPO = os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo.txt')
 # Cases added later, in both modes; a later round adds a file, never edits one.
 PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),)
 # Cases added later in the --repo-data mode only: repo-2, the honest cases of the folders gated after PRED_REPO was
-# frozen; repo-3 and repo-4, the cases of ruling RD-2 (a) (row 14's list of modules allowed outside the closure).
+# frozen; repo-3 to repo-6, the cases of ruling RD-2 (a) (row 14's list of modules allowed outside the closure, and
+# its rule for the identity's module).
 PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-3.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-5.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-6.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')
@@ -188,8 +192,8 @@ def make_tree(dst, src_coq, folder, closure):
     return dst
 
 
-def run_checker(args):
-    p = subprocess.run([sys.executable, '-B', CHECKER] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+def run_checker(args, checker=CHECKER):
+    p = subprocess.run([sys.executable, '-B', checker] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        env=ENV, timeout=600)
     return p.returncode, p.stdout.decode('utf-8', 'replace').replace('\r\n', '\n')
 
@@ -623,6 +627,28 @@ def bone(old, new):
     return fn
 
 
+def identity_out_of_files(coq):
+    """r08: f32's gate.json lists its files without Identity.v, and FROZEN4.txt lists the new gate.json."""
+    gj = os.path.join(coq, 'f32', 'gate.json')
+    old = rb(gj)
+    new = bone(b'"F32.v", "Identity.v"]', b'"F32.v"]')(old)
+    wb(gj, new)
+    fz = os.path.join(coq, 'f32', 'FROZEN4.txt')
+    wb(fz, bone(('%s  f32/gate.json' % sha(old)).encode('ascii'), ('%s  f32/gate.json' % sha(new)).encode('ascii'))(
+        rb(fz)))
+
+
+ROW14_LINE = b"ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'})}"
+
+
+def planted_checker(ctx, cid):
+    """r09: a copy of the checker, in the case's folder, whose ROW14_OUTSIDE also names f32's Identity; the judge
+    change no review would let through, written here so that row 14's 'never exempt' is seen to act."""
+    p = os.path.join(ctx.tmp, cid, 'check_gate_log_planted.py')
+    wb(p, bone(ROW14_LINE, ROW14_LINE[:-1] + b", 'f32': frozenset({'Identity'})}")(rb(CHECKER)))
+    return p
+
+
 def ci_cases(ctx):
     """(case id, function returning the checker's arguments, an extra check or None)."""
     out = []
@@ -724,8 +750,30 @@ def ci_cases(ctx):
             ctx, 'r05-compile-row-other-folder', 'ieee64',
             closure=lambda c: one(c, '  MKF.ieee64.P32_IEEE_Check\n', ''),
             log=on_line(lambda x: 'compile ieee64/P32_IEEE_Check ' in x, 'the compile row of P32_IEEE_Check',
-                        lambda x: x.replace('compile ieee64/P32_IEEE_Check ', 'compile f32/P32_IEEE_Check ', 1))),
+                        lambda x: '  %-62s ok  exit 0' % 'compile f32/P32_IEEE_Check')),   # padded as gate4 prints
                     None))
+        # PREDICTIONS-check_gate_log-repo-5.txt: a compile row before the header (r06), a compile row FAIL (r07)
+        out.append(('r06-compile-row-before-header', lambda: ci_args(
+            ctx, 'r06-compile-row-before-header', 'ieee64',
+            closure=lambda c: one(c, '  MKF.ieee64.P32_IEEE_Check\n', ''),
+            log=lambda s: ['  %-62s ok  exit 0' % 'compile ieee64/P32_IEEE_Check'] + on_line(
+                lambda x: 'compile ieee64/P32_IEEE_Check ' in x, 'the compile row of P32_IEEE_Check',
+                lambda x: x.replace('compile ieee64/P32_IEEE_Check ', 'compile ieee64/P32_IEEE_Checkx', 1))(s)),
+                    None))
+        out.append(('r07-listed-module-compile-fail', lambda: ci_args(
+            ctx, 'r07-listed-module-compile-fail', 'ieee64',
+            closure=lambda c: one(c, '  MKF.ieee64.P32_IEEE_Check\n', ''),
+            log=on_line(lambda x: 'compile ieee64/P32_IEEE_Check ' in x, 'the compile row of P32_IEEE_Check',
+                        lambda x: one(x, ' ok  exit 0', ' FAIL  exit 1 | Error: planted'))),
+                    None))
+        # PREDICTIONS-check_gate_log-repo-6.txt: the identity's module required when "files" leaves it out (r08), and
+        # never exempt, even on a checker whose ROW14_OUTSIDE names it (r09)
+        out.append(('r08-identity-not-in-files', lambda: ci_args(
+            ctx, 'r08-identity-not-in-files', 'f32', tree=identity_out_of_files,
+            closure=lambda c: one(c, '  MKF.f32.Identity\n', ''), reanchor=True), None))
+        out.append(('r09-identity-on-row14-list', lambda: (ci_args(
+            ctx, 'r09-identity-on-row14-list', 'f32', closure=lambda c: one(c, '  MKF.f32.Identity\n', '')),
+            planted_checker(ctx, 'r09-identity-on-row14-list')), None))
     # PREDICTIONS-check_gate_log-addendum1.txt (both modes)
     out.append(('p31-deps-not-a-folder-name', lambda: ci_args(ctx, 'p31-deps-not-a-folder-name', 'p32', tree=edit_file(
         'p32/gate.json', bone(b'"deps": ["f32"]', b'"deps": ["F32"]'))), None))
@@ -876,7 +924,7 @@ def main():
             except (PlantMiss, OSError, ValueError) as e:
                 results.append((cid, False, 'the case could not be built: %s' % e))
                 continue
-            rc, out = run_checker(args)
+            rc, out = run_checker(*args) if isinstance(args, tuple) else run_checker(args)
             ok, det = judge(preds[cid], legend, rc, out)
             if ok and extra_check:
                 ok, det2 = extra_check(args, out)

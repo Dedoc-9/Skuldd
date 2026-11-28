@@ -1,0 +1,12 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: two more cases of ruling RD-2 (a) of 2026-11-23,
+# pinning the two halves of row 14's rule for a folder's identity module, which no earlier case held (a checker with
+# either half removed passed every case of repo-5): the identity's module is required in the closure even when
+# gate.json's "files" leaves Identity.v out (r08), and it is never exempt, even if a later judge change put its stem
+# on ROW14_OUTSIDE (r09: the case runs a copy of the checker with f32's Identity planted on that list).
+# test_check_gate_log.py reads it in the --repo-data mode only (PRED_REPO_ADDENDA). Written by the assistant on
+# 2026-11-28 (UTC) from a review of Push B0 made by an agent of the same assistant, before any run of these cases;
+# its sha256 was recorded in the assistant's own log before that run. Not blind for r08: a probe of the same shape
+# ran during that review and failed row 14 alone. No line changes after it. A case whose result differs from its
+# line stays red and is explained.
+r08-identity-not-in-files | 14 | f32: Identity.v out of gate.json's files, relisted; Identity out of Closure.out
+r09-identity-on-row14-list | 14 | f32: Identity on a checker copy's ROW14_OUTSIDE; Identity out of Closure.out

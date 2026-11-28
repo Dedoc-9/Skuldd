@@ -34,18 +34,19 @@
 #  14 completeness: kernel/coq/<f>/out4/Closure.out (the gate's "Print Libraries" of the identity) lists
 #     MKF.<f>.<stem> for every file of gate.json "files", except the modules ROW14_OUTSIDE names for <f> (now ieee64's
 #     P32_IEEE_Check and EXP32_IEEE_Check, which its identity does not load), each of which this gate run's log must
-#     show compiled, row "compile <f>/<stem>" ok (ruling RD-2 (a), 2026-11-23). Print Libraries lists the required
-#     module itself, so the identity's own module is required too (seen in a real out4). If out4 is absent this row
-#     fails: the gate writes it, so this check runs in the job that ran the gate. A test points --root at a tree that
-#     holds one.
+#     show compiled, row "compile <f>/<stem>" ok between its header and its verdict (ruling RD-2 (a), 2026-11-23).
+#     Print Libraries lists the required module itself (seen in a real out4), so the identity's own module
+#     MKF.<f>.<identity> is required explicitly, whether or not gate.json "files" lists it, and is never exempt. If
+#     out4 is absent this row fails: the gate writes it, so this check runs in the job that ran the gate. A test points
+#     --root at a tree that holds one.
 #  15 closure file: the outside (not MKF.) libraries of Closure.out are exactly the libraries logged. The gate checks
 #     the closure it wrote; this row shows the library lines cover that closure, no more and no less.
 # Then it prints LIBRARY MAP DIGEST <hex>: the sha256 of the sorted, distinct "<lib> <sha256>\n" lines logged.
 #
 # What a pass shows: this console is one complete --recheck run of the anchored folder by the tree's gate; every row
 # passed; every outside library was checked in this run, none taken from a log; each was the file CI expects, by
-# sha256; the identity has the expected number of axioms; every file the folder lists is in its identity's closure,
-# except the modules ROW14_OUTSIDE names, each compiled in this run (ruling RD-2 (a)).
+# sha256; the identity has the expected number of axioms; the identity's own module and every file the folder lists
+# are in its identity's closure, except the modules ROW14_OUTSIDE names, each compiled in this run (ruling RD-2 (a)).
 # What a pass does not show: that the console is the real output of a real run (a forged console can be made to
 # pass; in CI the check reads the file tee wrote in the same job); that the image is sound (the expected file
 # records what four CI image builds loaded, not that it is right); anything a gate row itself does not show.
@@ -88,8 +89,9 @@ FROZEN_LINE = re.compile(r'([0-9a-f]{64})  ([A-Za-z0-9_][A-Za-z0-9_.+-]*(?:/[A-Z
 CLOSURE_ENTRY = re.compile(r' +[A-Za-z_][\w.]*')
 # Row 14 (ruling RD-2 (a), 2026-11-23): the only own modules allowed outside the identity's Closure.out, per folder,
 # each only when this gate run's log holds its row "compile <folder>/<stem>" with ok. A name added here is a judge
-# change, reviewed as one; it moves MK_ANCHOR_CI.
-ROW14_OUTSIDE = {'ieee64': ('P32_IEEE_Check', 'EXP32_IEEE_Check')}
+# change, reviewed as one; it moves MK_ANCHOR_CI. Each value is a frozenset of whole stems (a set display, so a lost
+# comma cannot turn a value into one string matched by substring).
+ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'})}
 EXPECTED_LINE = re.compile(r'([A-Za-z_][\w.]*) ([0-9a-f]{64})')
 V_FILE = re.compile(r'[A-Za-z_]\w*\.v')
 
@@ -444,10 +446,12 @@ def main():
     elif cfg is None:
         rep(False, cfg_why)
     else:
+        ident = 'MKF.%s.%s' % (F, cfg['identity'])   # required whether or not "files" lists it; never exempt
         own = ['MKF.%s.%s' % (F, f[:-2]) for f in cfg['files']]
-        compiled = set(r[0] for r in rowl if r[1] == 'ok')
+        own += [] if ident in own else [ident]
+        compiled = set(r[0] for r in rowl if r[1] == 'ok')   # rows between this run's header and its verdict
         notin = [o for o in own if o not in entries]
-        missing = [o for o in notin if o.split('.', 2)[2] not in ROW14_OUTSIDE.get(F, ()) or
+        missing = [o for o in notin if o == ident or o.split('.', 2)[2] not in ROW14_OUTSIDE.get(F, frozenset()) or
                    'compile %s/%s' % (F, o.split('.', 2)[2]) not in compiled]
         rep(not missing, 'missing: %s' % short(missing) if missing else
             '%d of %d own modules in the closure, %s.%s among them%s' % (

@@ -935,3 +935,35 @@ predicted by a file kept outside this tree, `ext-work/p2/s283/b1-build/PREDICTIO
 | `tools/ci/toolchain_probe.sh` | edf77862b1927534b705d3ce31333ff0bd28c90db4493f60d93e72b0475a0f27 |
 | `tools/ci/verify_records.py` | a21e450e1da56194c268aa3431901cfe64829578075f6ff77ab0d63aef4ee279 |
 | `verdandi/mathkernel/F32/LIMITATIONS.md` | 6d57f39beeab7436e220f867bd043fa356f8fe1a9d42b5aad66573b0bb313567 |
+
+## Push B0: the integer-bit caller of floor32 and ceil32 and its sweep, and the S7 fixes (2026-11-28)
+
+Push B0's files as they stand against commit 8b21f73 (Push A as merged). Under ruling B0-1 (a) Push B0 carries the
+integer-bit caller for floor32 and ceil32 with its own all-bits sweep (IB-1 (a)), the boundary rows and index entries
+that sweep changes, and the five fixes found in Push A's merged tree; THEOREMS.md's summary column goes to a later
+push. Under B0-3 (a) a frozen case set, `tools/ci/tests/PREDICTIONS-check_gate_log-repo-6.txt`, pins the fix that
+requires a folder's identity module in row 14. Under B0-2 (a), two points of
+`tools/ci/tests/PREDICTIONS-check_gate_log-repo-5.txt`, whose bytes stay as frozen: it calls the review that found the
+five fixes "an outside review", but that review was made by an agent of the same assistant; and it says its sha256 was
+recorded before any run of its cases, but no record made before that run has been found (the files' own times are in
+the right order). The first table lists each changed file with its sha256 before (at that commit) and after; the
+second, each added file. This file and PROVENANCE.md are the manifests check's own and have no rows.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 914a3f0181a8de5b8de7be154fbdb27cf43dfdb355817f1b58354a6210aef664 | 3fb169c731731f76b4a8b7452163a38b962ae3d5f07da378ba4129e37f737260 |
+| `docs/GUARANTEES-LEDGER.md` | 9e4c47aa188fe92b2308c531a983c9d90c95e4a1d61cd178421dded0e8be3b5e | 7ace15567ed0b4dd4bc4bb976087fafd6585f606c13a5371a97ce3a6f6ad4780 |
+| `kernel/records/INDEX.md` | da3c31c09879b00b19914f351e828854fefd39df8befb4afe0ac8a36e28ec656 | 31536510544e77c6b61d870735afc328e7bdfd479f6f045e58dab2ac911b2dce |
+| `tools/ci/check_gate_log.py` | b380a53b83e843270ec28c3e7206b4153e9c510b18d7959b06bd2c932e5f4f53 | b3b3f3d7032237e275db9c2eb4c12dfce5afd6eefbcd289b18f3a19cc08118f3 |
+| `tools/ci/tests/test_check_gate_log.py` | ccabbcea441ab0b763f0dcf3374304b6edba851c9e7988ae7c1b8ea6e9406a11 | 36e9e072ab22335d0e82678425b0782bb215dab899bc669c287ad37ddd349bc4 |
+
+| File | sha256 |
+|---|---|
+| `kernel/records/ib32/IB32-SWEEP-FROZEN.txt` | b66a14e6f928ce2d4911ddd05dacc41714e8be6a584596c93ef58cc5a0355add |
+| `kernel/records/ib32/PREDICTIONS-ib32-sweep-run1.txt` | 74885de0e9192334cff56fe629b65309877fb910d8d24a7af50cc53b7058fc84 |
+| `kernel/records/ib32/ib32-sweep-run1-console.txt` | 700f5d9999ff890b8441f5aaeba364e023a53a6794483b24c7c6c6e3f7fa5215 |
+| `kernel/records/ib32/ib32_caller.c` | d0e410477b60af098262fc55c1f4a15bca00c97fcb9aa175fd8b8dd13cf6ced1 |
+| `kernel/records/ib32/ib32_sweep.c` | e374402ed982c53a4641b7a3a3db3ae3fc4d70fb9a928461373fe79db5c679a2 |
+| `kernel/records/ib32/run_ib32_sweep.sh` | 2e8de19c64df8ba8f9bd5cfb25c99ae7a406a1e23a827dd4d8d35b364eb605f6 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-5.txt` | 4396f249d90904105da685570338f5821551e25b017a140b5aaaa723074183fc |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-6.txt` | 69df04396dbadfc9201c44aa97c19998b80f6476663c0facbe7bda2daad59589 |
