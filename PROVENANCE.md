@@ -40,3 +40,9 @@ a01b3a1 in Verðandi's history and changes two files, both under `verdandi/mathk
 added) and `LIMITATIONS.md` (added). Each is now its blob at 94d7c28, byte for byte, listed with its sha256 before
 and after in `CHANGES-AFTER-IMPORT.md`. No other file of `verdandi/` changes with this re-pin: every change listed
 there before it stays as listed.
+
+Re-pin 2026-11-30: `orlog/` pinned at commit 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff, tree aacf95671ab32e6eabe3e4ff7458bcfdc58645e6.
+Ørlǫg's commit 8dfccc2 is the merge of its pull request #13 (logB and scaleB) into its main, after the
+import pin 0748adac in Ørlǫg's history. Since the import pin it changes 15 files and adds 7, none removed.
+Each is now its blob at 8dfccc2, byte for byte, listed with its sha256 before and after in
+`CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.

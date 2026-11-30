@@ -204,6 +204,56 @@ def f_round(x):
     return chk(round_half_even(Fraction(x)))
 
 
+def f_logb(x):
+    """'the binary exponent of X' (IEEE 754-2019 section 5.3.3 logB, integer result): the Int e with
+    2^e <= |x| < 2^(e+1), exact, subnormals included (e runs from -1074 to 1023). NOT-FINITE for a NaN or an
+    infinity, as at every Float -> Int crossing; then NO-EXPONENT for a zero (IEEE's invalid case). Defined on
+    the exact rational: no libm and no frexp."""
+    _finite(x)
+    if x == 0.0:
+        raise Refusal("NO-EXPONENT")
+    fr = abs(Fraction(x))
+    e = fr.numerator.bit_length() - fr.denominator.bit_length()
+    if Fraction(2) ** e > fr:
+        e -= 1
+    return e
+
+
+def _rn64(neg, v):
+    """The binary64 nearest the rational v > 0, ties to even, with the sign neg; a signed infinity at and
+    beyond 2^1024 after rounding, a subnormal or a signed zero below 2^-1022. One rounding, by this rule."""
+    e = v.numerator.bit_length() - v.denominator.bit_length()
+    if Fraction(2) ** e > v:
+        e -= 1
+    if e >= 1024:
+        mag = 0x7FF0000000000000
+    else:
+        q = max(e, -1022) - 52                       # the quantum's exponent
+        m = round_half_even(v / Fraction(2) ** q)
+        if m == 1 << 53:
+            m, q = 1 << 52, q + 1
+        if q > 971:
+            mag = 0x7FF0000000000000
+        elif m < 1 << 52:                            # only at q = -1074: a subnormal, or zero
+            mag = m
+        else:
+            mag = ((q + 1075) << 52) | (m - (1 << 52))
+    return f_from_bits((neg << 63) | mag)
+
+
+def f_scaleb(x, n):
+    """'X scaled by 2 to the power N' (IEEE 754-2019 section 5.3.3 scaleB): x * 2^n rounded once, to nearest,
+    ties to even. As every Float operation it never refuses: past the largest finite value it gives a signed
+    infinity, and below the smallest normal a subnormal or a signed zero. A NaN gives the canonical NaN; an
+    infinity or a zero comes back as it is, sign kept. Defined on the exact rational: no libm and no ldexp."""
+    if x != x:
+        return CANON_NAN
+    if x in (_INF, -_INF) or x == 0.0:
+        return x
+    n = max(-2200, min(2200, n))      # every finite nonzero x already overflows at 2200 and gives zero at -2200
+    return _rn64(f_bits(x) >> 63, abs(Fraction(x)) * Fraction(2) ** n)
+
+
 def x_to_f(a, rounded=False):
     exact = Fraction(a, ONE)
     f = a / ONE                                  # int / int true division: correctly rounded

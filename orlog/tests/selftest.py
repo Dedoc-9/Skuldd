@@ -263,6 +263,7 @@ RUNTIME_REFUSALS = [
     ("INEXACT-CONVERSION", prog("§1 Let x be 2.5.", "§2 Say x as an integer.")),
     ("NOT-FINITE", prog("§1 Decimals are floats.", "§2 Let z be 0.0.", "§3 Say (1.0 / z) as an integer.")),
     ("NEGATIVE-SQRT", prog("§1 Let a be -4.", "§2 Say the square root of a.")),
+    ("NO-EXPONENT", prog("§1 Decimals are floats.", "§2 Let z be 0.0.", "§3 Say the binary exponent of z.")),
 ]
 
 
@@ -275,6 +276,170 @@ def runtime_refusal_rows(arb):
         ok = comp.ok and st.startswith("REFUSED %s " % code) and len(w["agreeing"]) == len(arb.backends)
         row(ok, "runtime refusal %s: the reference and [%s] stop at the same event with the same code"
             % (code, ",".join(w.get("agreeing", []))), "" if ok else json.dumps(w.get("mismatch_notes"))[:400])
+
+
+# ------------------------------------------------------------------ the binary exponent and scaling (SPEC §16)
+def _o_logb(x):
+    """The binary exponent read from float.hex(): a derivation that never imports numeric_ref."""
+    mant, p = x.hex().lstrip("-")[2:].split("p")
+    lead, _, digs = mant.partition(".")
+    if lead == "1":
+        return int(p)
+    return (int(digs, 16) * 16 ** (13 - len(digs))).bit_length() - 1 + int(p) - 52
+
+
+def _o_scaleb(x, n):
+    """x * 2^n as CPython's correctly rounded int / int division of the exact rational, not numeric_ref."""
+    import math
+    from fractions import Fraction
+    if x != x:
+        return x
+    if x in (float("inf"), float("-inf")) or x == 0.0:
+        return x
+    v = abs(Fraction(x)) * Fraction(2) ** max(-4000, min(4000, n))
+    try:
+        r = float(v)
+    except OverflowError:
+        r = float("inf")
+    return math.copysign(r, x)
+
+
+def _f(b):
+    return N.f_from_bits(b)
+
+
+SCALE_LOGB = [0x0000000000000001, 0x0000000000000003, 0x8000000000000001, 0x0008000000000000, 0x000FFFFFFFFFFFFF,
+              0x0010000000000000, 0x3FF0000000000000, 0x3FF8000000000000, 0x3FE8000000000000, 0xBFE8000000000000,
+              0x7FEFFFFFFFFFFFFF, 0xFFEFFFFFFFFFFFFF, 0x7FE0000000000000, 0x3FB999999999999A, 0x00001D1A94A20000]
+SCALE_PAIRS = [(0x4004000000000000, -1074), (0x3FF8000000000000, -1074), (0x7FEFFFFFFFFFFFFF, 1),
+               (0xFFEFFFFFFFFFFFFF, 1), (0x3FF0000000000000, 1024), (0x3FE0000000000000, 1024),
+               (0x3FF0000000000000, -1075), (0x3FF0000000000000, -1074), (0xBFF0000000000000, -1080),
+               (0x3FF0000000000000, 9223372036854775807), (0x3FF0000000000000, -9223372036854775808),
+               (0x7FF0000000000000, -5), (0xFFF0000000000000, 7), (0x7FF8000000000000, 3), (0x8000000000000000, 12),
+               (0x0000000000000000, -12), (0x3FE0000000000001, -1074), (0x3FE8000000000000, -1073),
+               (0x4008000000000000, -1075), (0x000FFFFFFFFFFFFF, 1), (0x0010000000000001, -1), (0x4000000000000000, 1023)]
+
+
+def _scale_lit(b):
+    x = _f(b)
+    if x != x:
+        return "(0.0 divided by 0.0)"
+    if x in (float("inf"), float("-inf")):
+        return "(%s1.0 divided by 0.0)" % ("" if x > 0 else "-")
+    if x == 0.0:
+        return "-0.0" if b >> 63 else "0.0"
+    from decimal import Decimal
+    t = format(Decimal(x), "f")
+    return t if "." in t else t + ".0"
+
+
+def _scale_int(n):
+    return "(-9223372036854775807 minus 1)" if n == -(1 << 63) else str(n)
+
+
+def scale_probe():
+    lx, sp = SCALE_LOGB, SCALE_PAIRS
+    return prog("§1 Decimals are floats.",
+                "§2 Let xs be the list %s." % (", ".join(_scale_lit(b) for b in lx[:-1]) + " and " + _scale_lit(lx[-1])),
+                "§3 For each i from 1 to %d, do the following." % len(lx),
+                "§3.1 Say the binary exponent of item i of xs.",
+                "§4 Let ys be the list %s." % (", ".join(_scale_lit(b) for b, _ in sp[:-1]) + " and " + _scale_lit(sp[-1][0])),
+                "§5 Let ns be the list %s." % (", ".join(_scale_int(n) for _, n in sp[:-1]) + " and " + _scale_int(sp[-1][1])),
+                "§6 For each i from 1 to %d, do the following." % len(sp),
+                "§6.1 Say item i of ys scaled by 2 to the power item i of ns.")
+
+
+def _scale_tok(line):
+    from fractions import Fraction
+    if line in ("NaN", "Infinity", "-Infinity"):
+        return line
+    if "." not in line:
+        return "i:" + line
+    v = Fraction(line)
+    f = float(v)
+    if Fraction(f) != v:
+        return "inexact " + line[:24]
+    return "f:%016X" % N.f_bits(-0.0 if f == 0.0 and line.startswith("-") else f)
+
+
+def _scale_want():
+    out = ["i:%d" % _o_logb(_f(b)) for b in SCALE_LOGB]
+    for b, n in SCALE_PAIRS:
+        r = _o_scaleb(_f(b), n)
+        out.append("NaN" if r != r else "Infinity" if r == float("inf") else "-Infinity" if r == float("-inf")
+                   else "f:%016X" % N.f_bits(r))
+    return out
+
+
+def scale_rows(arb, workdir, backends):
+    comp, w, ref = arb.arbitrate(scale_probe(), "scale-probe")
+    got = [_scale_tok(l) for l in bytes(ref.out).decode("utf-8").split("\n")[:-1]] if ref is not None else []
+    want = _scale_want()
+    ok = comp.ok and not w["dissenting"] and len(w["agreeing"]) == len(arb.backends) and got == want
+    row(ok, "scaling: the binary exponent of %d floats and %d scalings by a power of two (subnormal ties, overflow, "
+        "signed zeros, a NaN, the infinities, the i64 extremes) run byte-identically on the reference and [%s], every "
+        "line equal to a derivation that never imports numeric_ref (float.hex; int / int division) (SPEC §16)"
+        % (len(SCALE_LOGB), len(SCALE_PAIRS), ",".join(w.get("agreeing", []))),
+        "" if ok else "first difference: %s" % next(("%d: %s vs %s" % (i, g, x) for i, (g, x) in
+                                                     enumerate(zip(got, want)) if g != x), "length"))
+    for name, text, code in (
+            ("an Int's binary exponent", prog("§1 Let n be 8.", "§2 Say the binary exponent of n."), "TYPE"),
+            ("a Float power", prog("§1 Decimals are floats.", "§2 Let x be 1.5.", "§3 Say x scaled by 2 to the power 3.0."), "TYPE"),
+            ("a base other than 2", prog("§1 Decimals are floats.", "§2 Let x be 1.5.", "§3 Say x scaled by 3 to the power 2."), "SYNTAX")):
+        c = compile_bytes(text)
+        row(not c.ok and c.error.code == code, "scaling: %s is refused %s at compile time" % (name, code))
+    # one law per phrase, each against a law that differs from it only in that phrase, so an operation moved from
+    # one phrase to the other fails a row (a sum over both phrases would not see it)
+    for phrase, same, a, b in (
+            ("'the binary exponent of'", "'the integer part of'",
+             prog("§1 Decimals are floats.", "§2 Let x be 0.75.", "§3 Let e be the binary exponent of x.", "§4 Say e."),
+             prog("§1 Decimals are floats.", "§2 Let x be 0.75.", "§3 Let e be the integer part of x.", "§4 Say e.")),
+            ("'scaled by 2 to the power'", "'times'",
+             prog("§1 Decimals are floats.", "§2 Let x be 0.75.", "§3 Let y be x scaled by 2 to the power 3.",
+                  "§4 Say y."),
+             prog("§1 Decimals are floats.", "§2 Let x be 0.75.", "§3 Let y be x times 2.0.", "§4 Say y."))):
+        ra, rb = [dict(l.split(" ", 1) for l in parse_receipt(Interp(c.prog, c.an, c.law_seal, c.text_seal).run()
+                                                              .receipt()) if l.startswith(("ops ", "events ")))
+                  for c in (compile_bytes(a), compile_bytes(b))]
+        row(ra["ops"] == rb["ops"] and ra["events"] == rb["events"], "scaling: %s counts one operation and emits no "
+            "event, as %s does, in a law that differs only in that phrase (ops %s and %s, events %s and %s)"
+            % (phrase, same, ra["ops"], rb["ops"], ra["events"], rb["events"]))
+
+    def caught_at_say(w, name):
+        n = (w["mismatch_notes"] or [{}])[0]
+        return w["dissenting"] == [name] and n.get("event_kind") == "S" and n.get("clause") == "§6.1", n
+
+    if "c99" in backends:
+        def c_twice(src):   # the scaling without musl's 2^53 guard: x * 2^-1022 rounds, then the rest rounds again
+            src = src.replace("= orl_f_scaleb(", "= orlp_scaleb(")
+            return src.replace("static double orl_cf(", "static double orlp_scaleb(double x, int64_t n) { if (n < -1022 "
+                               "&& n > -2000) return (x * 0x1p-1022) * orl__bf((uint64_t)(0x3FF + n + 1022) << 52); "
+                               "return orl_f_scaleb(x, n); }\nstatic double orl_cf(", 1)
+        arb2 = Arbiter(workdir, backends=("c99",), mutate=mutate_with("c99", c_twice))
+        comp, w, ref = arb2.arbitrate(scale_probe(), "plant-c-scaleb")
+        ok, n = caught_at_say(w, "c99")
+        plant("c99-scaling-rounds-twice", ok, "first divergent event %s, a Say at %s: reference %s, backend %s" % (
+            n.get("first_divergent_event"), n.get("clause"), n.get("reference_payload"), n.get("backend_payload")))
+    if "python" in backends:
+        def py_sat(src):    # overflow saturates at the largest finite value
+            src = src.replace("Rt.f_scaleb(", "_plant_scaleb(")
+            return src.replace("LAW_SEAL = ", "def _plant_scaleb(x, n):\n    r = Rt.f_scaleb(x, n)\n    return "
+                               "1.7976931348623157e308 if r == float('inf') and x != r else r\n\nLAW_SEAL = ", 1)
+        arb2 = Arbiter(workdir, backends=("python",), mutate=mutate_with("python", py_sat))
+        comp, w, ref = arb2.arbitrate(scale_probe(), "plant-py-scaleb")
+        ok, n = caught_at_say(w, "python")
+        plant("python-scaling-saturates", ok, "first divergent event %s, a Say at %s: reference %s, backend %s" % (
+            n.get("first_divergent_event"), n.get("clause"), n.get("reference_payload"), n.get("backend_payload")))
+    if "rust" in backends:
+        def rs_powi(src):   # the scaling as a product with powi: 2^1024 overflows before the product
+            src = src.replace("Rt::f_scaleb(", "plant_scaleb(")
+            return src.replace("struct St {", "fn plant_scaleb(x: f64, n: i64) -> f64 { if n > -1000 && n < 2000 "
+                               "{ x * 2f64.powi(n as i32) } else { Rt::f_scaleb(x, n) } }\nstruct St {", 1)
+        arb2 = Arbiter(workdir, backends=("rust",), mutate=mutate_with("rust", rs_powi))
+        comp, w, ref = arb2.arbitrate(scale_probe(), "plant-rs-scaleb")
+        ok, n = caught_at_say(w, "rust")
+        plant("rust-scaling-overflows-early", ok, "first divergent event %s, a Say at %s: reference %s, backend %s"
+              % (n.get("first_divergent_event"), n.get("clause"), n.get("reference_payload"), n.get("backend_payload")))
 
 
 # ------------------------------------------------------------------ the corpus across backends
@@ -1729,6 +1894,7 @@ def main():
     codegen_rows()
     corpus_rows(arb)
     runtime_refusal_rows(arb)
+    scale_rows(arb, workdir, backends)
     court_rows(arb, workdir)
     redteam_rows(arb)
     redteam_v2_rows(arb, workdir, backends)

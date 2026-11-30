@@ -1,0 +1,5 @@
+# command: python -B research/logb-scaleb/reserved_words.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3
+orl files: 485; using a new reserved word: 0 []
+per word (files): binary 0, exponent 0, scaled 0, power 0
+COMPAT-0 frozen texts: 3361; using a new reserved word: 0

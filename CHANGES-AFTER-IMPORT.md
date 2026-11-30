@@ -967,3 +967,72 @@ second, each added file. This file and PROVENANCE.md are the manifests check's o
 | `kernel/records/ib32/run_ib32_sweep.sh` | 2e8de19c64df8ba8f9bd5cfb25c99ae7a406a1e23a827dd4d8d35b364eb605f6 |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-5.txt` | 4396f249d90904105da685570338f5821551e25b017a140b5aaaa723074183fc |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-6.txt` | 69df04396dbadfc9201c44aa97c19998b80f6476663c0facbe7bda2daad59589 |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit 8dfccc2, the merge of its pull request #13 (2026-11-30)
+
+`orlog/` is now pinned at Ørlǫg's commit 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff (tree
+aacf95671ab32e6eabe3e4ff7458bcfdc58645e6), the merge into Ørlǫg's main of its pull request #13: the binary exponent
+and scaling by a power of two (logB and scaleB), SPEC section 16 (v0.5, proposed), with its research and
+evidence. The commit lies on Ørlǫg's main after the import pin 0748adac, as the dated note in `PROVENANCE.md`
+says, and `orlog/` is now its tree, byte for byte. It changes 15 files and adds 7; it removes none, and every
+file has mode 100644. The manifests are not rewritten. The first table lists each changed file with its sha256
+before (here, equal to the import pin's) and after (at 8dfccc2); the second, each added file.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `orlog/AGENTS.md` | d793b3b8b3a90ead612e7edd1f3cbebbeffa84da2b520f886a9b75b1b9332ee9 | f6f2e392f37bf93660cb345597a701c4c879956f1e0957c571b2d677241742d4 |
+| `orlog/RUNTIME-SPEC.md` | 0bd571d6f6bc8117af8161184c3e180e2d56a646000d900eb85bb2dfdd20ec35 | 8a0bf0c9c725261bee395870203fd1be9dd8c02ba02a21782bbb3e83c5c6739d |
+| `orlog/SPEC.md` | 27dfff0cb50feb64f65844d6a0f480778df9b775a67827b50cd4d8b8ee7f6de5 | 98348be8473827d39bc73adc80e10d7beb5096c5573d3494e199e124e9827f32 |
+| `orlog/rt_c/orlog_rt.h` | ae49e9911e28b15cddb46598631d7f4abe4ddd8e491488d6a7a8df610afee2c2 | 7550921b1d496d14b67cbb5e491797723c6b6a7c579d2f0696bef8e0c5a18a89 |
+| `orlog/rt_c/test_rt.c` | 6d06cfde61b1be6c8d9244af474d3e1c988a812e685d0733861d2c42242a334a | ac81666ecaa67f21ededc5b300139f122632c10b9783ef251b02f8ae0cfe6f29 |
+| `orlog/rt_rs/orlog_rt.rs` | 29d48e0ab0a7111c600c2e50bf975e795c386431e210e4ee7e71642cbf0680af | 7ba2c7f6be743ffec299d2f16416f982eaba63f845c75a12d0c405e671e38096 |
+| `orlog/rt_rs/test_rt.rs` | 1f7e88fc3d9671bdb53e34ae04e3d979d6ce8228da23261b383d841b86960fcd | 00a06aaf3abf75b3ba6b8f2b520558e7eaa369a3f1345cf22b3d3cc348522c78 |
+| `orlog/src/orlog/gen_rs.py` | 45333a8d0f69d18c7473f80f9787abf53be73b3effc848789e51f26201fefddf | 92e32cd2139332d1af537ce4a6a4f8d5e1b6766d1daeeee832b8c0d0903a68ca |
+| `orlog/src/orlog/interp.py` | f843291861798c85c90716430a00b24663e4d7521f6cecdf268cb197c7e94d27 | 042a8eb19922110f97a7a6f76403d3bc3a4b480ce2288ac4097fd7f612677d75 |
+| `orlog/src/orlog/lower.py` | bc8725d8144da4098b438bbe26c0d6aa5f49cfb60d3ee028a0c1d1967153353b | c91a3a4e8b38bb17dffe5f21e16a28b997ba2875af824b115600622c8f61761f |
+| `orlog/src/orlog/numeric_ref.py` | eacac3dd7c4dfda903f1927994ea8b3a95ba866b3485fb1c6b91428cb5f6bb64 | b658e2c260e87d12705a6c5ff299bbb20d6f70095868018573f5541f4710e688 |
+| `orlog/src/orlog/rt_py.py` | e02c6bd84e3c457248d6c8d9a421698595ea1bae7935356de33cc11042662d4e | edad8bdca8da601417ef068a4be95223e62c3ff0f8a1d9fa6fb90c6f478fc9e8 |
+| `orlog/src/orlog/sema.py` | d476f70b951f44456a1650276c59781e43c56d37555dada600b507f2dc5fe9cb | 6ef212630b480d8fdaa9113e6b640a4043f30821f9f053eeb897d5d5f183f763 |
+| `orlog/src/orlog/syntax.py` | ad4e3bc5fe21165302a14eec74dc7cfabf1cc4dc3310128a05184effa1870ef7 | 5a89c3c1faf7839ad26c60e91721c67b60e3c3e90ef36a8da5e6fde76f361636 |
+| `orlog/tests/selftest.py` | 41dc2a062368353d312289be7f20e89878a45001ff91fab3579ab17ce02f6649 | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b |
+
+| File | sha256 |
+|---|---|
+| `orlog/evidence/logb-scaleb-checks.txt` | c1b02ef17fe6e8d12c60aaa164739b3139606460f1e5721ac965b5a889811cd3 |
+| `orlog/evidence/logb-scaleb-reserved-words.txt` | 4ae9667e2ce5b4486dc53a5660862088dadd9c4a03d5d772cc887acb4658921e |
+| `orlog/research/logb-scaleb/PRIOR-ART.md` | cc239126a3437cdef2f70cd23af84978175afef86d70017a53e229062622c4d6 |
+| `orlog/research/logb-scaleb/README.md` | c4f8449622710a29fac5712980481056a3fd92e246df4946a54935ad4af18a5a |
+| `orlog/research/logb-scaleb/reserved_words.py` | b0bae941aacf704d876a92c8c86c2c85b6e05e5c1d7459c5d70b07317e5b0346 |
+| `orlog/src/gen_vectors_scale.py` | cdbf7e5e66d538100fc1735be07544435c0e9a27aa2be304ebc2d2babbc596b1 |
+| `orlog/vectors/runtime-vectors-scale.txt` | d70aba7bb7f7e5486aa92e4184ed9f3462ff1303ae008f792b696a608691f27c |
+
+## Drift classification (the re-pin of `orlog/` to 8dfccc2) (2026-11-30)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to
+8dfccc2 changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file),
+after its blob at 8dfccc2. `orlog/` has no other row: no other file of it differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/AGENTS.md` | d793b3b8b3a90ead612e7edd1f3cbebbeffa84da2b520f886a9b75b1b9332ee9 | f6f2e392f37bf93660cb345597a701c4c879956f1e0957c571b2d677241742d4 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/RUNTIME-SPEC.md` | 0bd571d6f6bc8117af8161184c3e180e2d56a646000d900eb85bb2dfdd20ec35 | 8a0bf0c9c725261bee395870203fd1be9dd8c02ba02a21782bbb3e83c5c6739d | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/SPEC.md` | 27dfff0cb50feb64f65844d6a0f480778df9b775a67827b50cd4d8b8ee7f6de5 | 98348be8473827d39bc73adc80e10d7beb5096c5573d3494e199e124e9827f32 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/evidence/logb-scaleb-checks.txt` | absent | c1b02ef17fe6e8d12c60aaa164739b3139606460f1e5721ac965b5a889811cd3 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/evidence/logb-scaleb-reserved-words.txt` | absent | 4ae9667e2ce5b4486dc53a5660862088dadd9c4a03d5d772cc887acb4658921e | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/research/logb-scaleb/PRIOR-ART.md` | absent | cc239126a3437cdef2f70cd23af84978175afef86d70017a53e229062622c4d6 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/research/logb-scaleb/README.md` | absent | c4f8449622710a29fac5712980481056a3fd92e246df4946a54935ad4af18a5a | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/research/logb-scaleb/reserved_words.py` | absent | b0bae941aacf704d876a92c8c86c2c85b6e05e5c1d7459c5d70b07317e5b0346 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/rt_c/orlog_rt.h` | ae49e9911e28b15cddb46598631d7f4abe4ddd8e491488d6a7a8df610afee2c2 | 7550921b1d496d14b67cbb5e491797723c6b6a7c579d2f0696bef8e0c5a18a89 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/rt_c/test_rt.c` | 6d06cfde61b1be6c8d9244af474d3e1c988a812e685d0733861d2c42242a334a | ac81666ecaa67f21ededc5b300139f122632c10b9783ef251b02f8ae0cfe6f29 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/rt_rs/orlog_rt.rs` | 29d48e0ab0a7111c600c2e50bf975e795c386431e210e4ee7e71642cbf0680af | 7ba2c7f6be743ffec299d2f16416f982eaba63f845c75a12d0c405e671e38096 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/rt_rs/test_rt.rs` | 1f7e88fc3d9671bdb53e34ae04e3d979d6ce8228da23261b383d841b86960fcd | 00a06aaf3abf75b3ba6b8f2b520558e7eaa369a3f1345cf22b3d3cc348522c78 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/gen_vectors_scale.py` | absent | cdbf7e5e66d538100fc1735be07544435c0e9a27aa2be304ebc2d2babbc596b1 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/gen_rs.py` | 45333a8d0f69d18c7473f80f9787abf53be73b3effc848789e51f26201fefddf | 92e32cd2139332d1af537ce4a6a4f8d5e1b6766d1daeeee832b8c0d0903a68ca | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/interp.py` | f843291861798c85c90716430a00b24663e4d7521f6cecdf268cb197c7e94d27 | 042a8eb19922110f97a7a6f76403d3bc3a4b480ce2288ac4097fd7f612677d75 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/lower.py` | bc8725d8144da4098b438bbe26c0d6aa5f49cfb60d3ee028a0c1d1967153353b | c91a3a4e8b38bb17dffe5f21e16a28b997ba2875af824b115600622c8f61761f | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/numeric_ref.py` | eacac3dd7c4dfda903f1927994ea8b3a95ba866b3485fb1c6b91428cb5f6bb64 | b658e2c260e87d12705a6c5ff299bbb20d6f70095868018573f5541f4710e688 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/rt_py.py` | e02c6bd84e3c457248d6c8d9a421698595ea1bae7935356de33cc11042662d4e | edad8bdca8da601417ef068a4be95223e62c3ff0f8a1d9fa6fb90c6f478fc9e8 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/sema.py` | d476f70b951f44456a1650276c59781e43c56d37555dada600b507f2dc5fe9cb | 6ef212630b480d8fdaa9113e6b640a4043f30821f9f053eeb897d5d5f183f763 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/src/orlog/syntax.py` | ad4e3bc5fe21165302a14eec74dc7cfabf1cc4dc3310128a05184effa1870ef7 | 5a89c3c1faf7839ad26c60e91721c67b60e3c3e90ef36a8da5e6fde76f361636 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/tests/selftest.py` | 41dc2a062368353d312289be7f20e89878a45001ff91fab3579ab17ce02f6649 | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+| `orlog/vectors/runtime-vectors-scale.txt` | absent | d70aba7bb7f7e5486aa92e4184ed9f3462ff1303ae008f792b696a608691f27c | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |

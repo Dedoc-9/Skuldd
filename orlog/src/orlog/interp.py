@@ -324,6 +324,8 @@ class Interp:
                 return self.num(N.i_quot, cid, a, b)
             if e.op == "rem":
                 return self.num(N.i_rem, cid, a, b)
+            if e.op == "scaleb":
+                return N.f_scaleb(a, b)
             if e.op == "==":
                 return a == b
             if e.op == "!=":
@@ -356,7 +358,8 @@ class Interp:
             fns = {"neg": {"int": N.i_neg, "fix": N.x_neg, "float": N.f_neg},
                    "abs": {"int": N.i_abs, "fix": N.x_abs, "float": N.f_abs},
                    "sqrt": {"int": N.i_isqrt, "fix": N.x_sqrt, "float": N.f_sqrt},
-                   "trunc": {"fix": N.x_trunc, "float": N.f_trunc}}
+                   "trunc": {"fix": N.x_trunc, "float": N.f_trunc},
+                   "logb": {"float": N.f_logb}}
             return self.num(fns[e.op][t], cid, a)
         if isinstance(e, Conv):
             a = self.eval(cid, e.a)

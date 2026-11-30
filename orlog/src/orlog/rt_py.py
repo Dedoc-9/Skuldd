@@ -288,6 +288,34 @@ class Rt:
             self.refuse("NOT-FINITE", c)
         return self._chk(int(x), c)
 
+    def f_logb(self, x, c):
+        """'the binary exponent of X': CPython's math.frexp (a path apart from the reference's rationals)."""
+        if x != x or x in (_INF, -_INF):
+            self.refuse("NOT-FINITE", c)
+        if x == 0.0:
+            self.refuse("NO-EXPONENT", c)
+        return _math.frexp(x)[1] - 1
+
+    @staticmethod
+    def f_scaleb(x, n):
+        """'X scaled by 2 to the power N': |x| * 2^n is m * 2^s exactly, from the bits; CPython's int / int true
+        division of that rational rounds it once, to nearest even, subnormals included. rt_py.py calls no ldexp
+        for scaleB; CPython rounds the quotient on integers, and any later scaling of it is exact. Past the range
+        the division raises OverflowError: a signed infinity."""
+        if x != x:
+            return _CANON_NAN
+        if x in (_INF, -_INF) or x == 0.0:
+            return x
+        b = _fbits(x)
+        ex = (b >> 52) & 0x7FF
+        m = (b & 0xFFFFFFFFFFFFF) | ((1 << 52) if ex else 0)
+        s = max(ex, 1) - 1075 + max(-2200, min(2200, n))   # every finite nonzero x overflows at 2200, is 0 at -2200
+        try:
+            r = (m << s) / 1 if s >= 0 else m / (1 << -s)
+        except OverflowError:
+            return _math.copysign(_INF, x)
+        return -r if b >> 63 else r
+
     def f_round(self, x, c):
         if x != x or x in (_INF, -_INF):
             self.refuse("NOT-FINITE", c)
