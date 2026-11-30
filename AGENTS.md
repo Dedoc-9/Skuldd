@@ -163,6 +163,6 @@ In `kernel/` and this folder:
 - Changes reach the main branch through a pull request the owner merges. No outside contribution is accepted until
   the owner sets contribution terms (`LICENSING.txt`).
 - One phase per session; record what was built, what ran and how each result is graded.
-- Every closing theorem of the kernel's folders is listed in `THEOREMS.md` with its statement file and its gate verdict. Other results checked by Coq in `kernel/hardening/` (the 45 plant refutations of `plants/PLANT-LABELS.md`, the examples of `examples/` and `big106/`, the narrowing probe of `r7-probes/`) are stated in their own files; `THEOREMS.md` names them and marks them as not candidates.
+- Every closing theorem of the kernel's folders is listed in `THEOREMS.md` with its statement file and its gate verdict. Other results checked by Coq in `kernel/hardening/` (the 45 plant refutations of `plants/PLANT-LABELS.md`, the examples of `examples/` and `big106/`, the narrowing probe of `r7-probes/`) are stated in their own files; `THEOREMS.md` names them and marks them as not among the statements approved as stated.
 - Changes after the import are listed in `CHANGES-AFTER-IMPORT.md`; the manifests describe the import.
 - Licensing: `LICENSE` (AGPL-3.0-only), `LICENSING.txt` (the dual offer), `THIRD-PARTY.md`, `PROVENANCE.md`.

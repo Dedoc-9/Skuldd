@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Theorems
 
-Every proved claim of the kernel, in one place. Coq has also checked the following, all under `kernel/hardening/` with their consoles: 32 examples at ±2^106, +2^104, +2^105, +2^107 and the two binary32 neighbours of +2^106 (`big106/Big106.v`), 25 examples about `sincos32i` and `sincos32z` (`examples/Examples.v`), 45 refutations of planted claims (`plants/stage3/`, listed in `plants/PLANT-LABELS.md`) and one narrowing probe (`r7-probes/NarrowProbe.v`); none of them is one of the candidate statements below. Skuldd claims as proved nothing absent from this file; the imported documents of `orlog/` and `verdandi/`, and comments inside frozen files, keep their own words.
+Every proved claim of the kernel, in one place. Coq has also checked the following, all under `kernel/hardening/` with their consoles: 32 examples at ±2^106, +2^104, +2^105, +2^107 and the two binary32 neighbours of +2^106 (`big106/Big106.v`), 25 examples about `sincos32i` and `sincos32z` (`examples/Examples.v`), 45 refutations of planted claims (`plants/stage3/`, listed in `plants/PLANT-LABELS.md`) and one narrowing probe (`r7-probes/NarrowProbe.v`); none of them is one of the statements approved as stated below. Skuldd claims as proved nothing absent from this file; the imported documents of `orlog/` and `verdandi/`, and comments inside frozen files, keep their own words.
 
 - A **statement file** is the claim: read it, not a summary of it. Its sha256 is in its folder's `FROZEN4.txt`.
 - The **closing theorem** is the proof's name. Each folder's `Identity.v` types it by the statement, so Coq itself
@@ -9,7 +9,9 @@ Every proved claim of the kernel, in one place. Coq has also checked the followi
 - Every closing theorem rests on exactly four axioms of Coq's standard library:
   `ClassicalDedekindReals.sig_not_dec`, `ClassicalDedekindReals.sig_forall_dec`,
   `FunctionalExtensionality.functional_extensionality_dep` and `Classical_Prop.classic`.
-- **Candidate** means proved and not adopted by the owner as final (see `kernel/notes/LIMITATIONS.md`).
+- **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and
+  is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
+  would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
   `BOUNDARIES.md`, one row per stop. `tools/ci/check_boundaries.py` holds every statement of the proved table below
@@ -21,7 +23,7 @@ Every proved claim of the kernel, in one place. Coq has also checked the followi
 |---|---|---|
 | `SINCOS32_LAW`: sine and cosine of 2πx on 32-bit patterns, the two conversions, the NaN pattern, the sign of every zero, every intermediate finite and moderate | **stated, not proven in this tree**; withheld from this tree until an independent reviewer has written a blind formalisation of the same convention | `MKF.sincos32law.Closed.sincos32_law_holds`, in `kernel/coq/sincos32law/Closed.v`, typed by `kernel/coq/sincos32law/Identity.v`; it will be the first row below |
 
-## Proved (candidates)
+## Proved (approved as stated)
 
 All paths are under `kernel/coq/`. Gate verdicts are those of each folder's gate (`gate/gate4.py`), run in a pinned
 container with no network, each given its folder's `FROZEN4.txt` sha256 as its anchor. The gates of the first thirteen

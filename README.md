@@ -26,27 +26,27 @@ library, as its gate's Print Assumptions row reads: `ClassicalDedekindReals.sig_
 
 | Folder | Statement file | Status |
 |---|---|---|
-| `f32` | [`F32_Statement.v`](kernel/coq/f32/F32_Statement.v) | candidate |
-| `p32` | [`P32_Statement.v`](kernel/coq/p32/P32_Statement.v) | candidate |
-| `p32r` | [`P32R_Statement.v`](kernel/coq/p32r/P32R_Statement.v) | candidate |
-| `exp32` | [`EXP32_Statement.v`](kernel/coq/exp32/EXP32_Statement.v) | candidate |
-| `exp32r` | [`RANGE_Statement.v`](kernel/coq/exp32r/RANGE_Statement.v) | candidate |
-| `ieee64` | [`IEEE64_Statement.v`](kernel/coq/ieee64/IEEE64_Statement.v) | candidate |
-| `sin32` | [`SIN32_Statement.v`](kernel/coq/sin32/SIN32_Statement.v) | candidate |
-| `cos32` | [`COS32_Statement.v`](kernel/coq/cos32/COS32_Statement.v) | candidate |
-| `log32` | [`LOG32_Statement.v`](kernel/coq/log32/LOG32_Statement.v) | candidate |
-| `sincos32` | [`SINCOS32_Statement.v`](kernel/coq/sincos32/SINCOS32_Statement.v) | candidate |
-| `compose` | [`COMPOSE_Statement.v`](kernel/coq/compose/COMPOSE_Statement.v) | candidate |
-| `sincos32i` | [`SINCOS32_IEEE_Statement.v`](kernel/coq/sincos32i/SINCOS32_IEEE_Statement.v) (`SINCOS32_IEEE`) | candidate |
-| `sincos32z` | [`SINCOS32_IEEE_Zero_Statement.v`](kernel/coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v) (`SINCOS32_IEEE_ZERO`) | candidate |
-| `sincos32n` | [`SINCOS32_NONZERO_Statement.v`](kernel/coq/sincos32n/SINCOS32_NONZERO_Statement.v) | candidate |
-| `exp32a` | [`EXP32_ADJ_Statement.v`](kernel/coq/exp32a/EXP32_ADJ_Statement.v) | candidate |
-| `floor32` | [`FLOOR32_Statement.v`](kernel/coq/floor32/FLOOR32_Statement.v) | candidate |
-| `ceil32` | [`CEIL32_Statement.v`](kernel/coq/ceil32/CEIL32_Statement.v) | candidate |
-| `rti32` | [`RTI32_Statement.v`](kernel/coq/rti32/RTI32_Statement.v) | candidate |
-| `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | candidate |
-| `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | candidate |
-| `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | candidate |
+| `f32` | [`F32_Statement.v`](kernel/coq/f32/F32_Statement.v) | approved as stated |
+| `p32` | [`P32_Statement.v`](kernel/coq/p32/P32_Statement.v) | approved as stated |
+| `p32r` | [`P32R_Statement.v`](kernel/coq/p32r/P32R_Statement.v) | approved as stated |
+| `exp32` | [`EXP32_Statement.v`](kernel/coq/exp32/EXP32_Statement.v) | approved as stated |
+| `exp32r` | [`RANGE_Statement.v`](kernel/coq/exp32r/RANGE_Statement.v) | approved as stated |
+| `ieee64` | [`IEEE64_Statement.v`](kernel/coq/ieee64/IEEE64_Statement.v) | approved as stated |
+| `sin32` | [`SIN32_Statement.v`](kernel/coq/sin32/SIN32_Statement.v) | approved as stated |
+| `cos32` | [`COS32_Statement.v`](kernel/coq/cos32/COS32_Statement.v) | approved as stated |
+| `log32` | [`LOG32_Statement.v`](kernel/coq/log32/LOG32_Statement.v) | approved as stated |
+| `sincos32` | [`SINCOS32_Statement.v`](kernel/coq/sincos32/SINCOS32_Statement.v) | approved as stated |
+| `compose` | [`COMPOSE_Statement.v`](kernel/coq/compose/COMPOSE_Statement.v) | approved as stated |
+| `sincos32i` | [`SINCOS32_IEEE_Statement.v`](kernel/coq/sincos32i/SINCOS32_IEEE_Statement.v) (`SINCOS32_IEEE`) | approved as stated |
+| `sincos32z` | [`SINCOS32_IEEE_Zero_Statement.v`](kernel/coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v) (`SINCOS32_IEEE_ZERO`) | approved as stated |
+| `sincos32n` | [`SINCOS32_NONZERO_Statement.v`](kernel/coq/sincos32n/SINCOS32_NONZERO_Statement.v) | approved as stated |
+| `exp32a` | [`EXP32_ADJ_Statement.v`](kernel/coq/exp32a/EXP32_ADJ_Statement.v) | approved as stated |
+| `floor32` | [`FLOOR32_Statement.v`](kernel/coq/floor32/FLOOR32_Statement.v) | approved as stated |
+| `ceil32` | [`CEIL32_Statement.v`](kernel/coq/ceil32/CEIL32_Statement.v) | approved as stated |
+| `rti32` | [`RTI32_Statement.v`](kernel/coq/rti32/RTI32_Statement.v) | approved as stated |
+| `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | approved as stated |
+| `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | approved as stated |
+| `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | approved as stated |
 
 Some comments inside frozen files are wrong or stale; frozen bytes never change, so corrections sit in dated notes: for `F32_Statement.v`, `P32_Statement.v` and `EXP32_Statement.v`, those of 2026-11-14 beside Verðandi's byte-identical copies (`verdandi/mathkernel/F32/<folder>/`); for `sincos32i` and `sincos32z`, a dated
 note beside the tier: [kernel/notes/CORRECTIONS-2026-11-16.md](kernel/notes/CORRECTIONS-2026-11-16.md); for the eight
@@ -54,13 +54,14 @@ folders added later, [kernel/notes/LIMITATIONS.md](kernel/notes/LIMITATIONS.md),
 [kernel/notes/FCLINK-TRUSTED-2026-11-22.md](kernel/notes/FCLINK-TRUSTED-2026-11-22.md) section 6 and
 [BOUNDARIES.md](BOUNDARIES.md) row B063.
 
-"Candidate" means proved and not adopted: the statements were written, and Coq's checks of the proofs run, by AI
-assistants working for the owner. One model outside that family has read the first thirteen statement files, as the
-owner reports (G6; its text is not in this tree); no reader
-outside the authors' family has read the eight added later (`sincos32n`, `exp32a`, `floor32`, `ceil32`, `rti32`,
-`order32`, `bits32`, `fclink`), no human outside the authors has read any, and no reader has confirmed that a
-statement says what its owner meant. A proof
-shows that the statement follows; it does not show that the statement is the right one.
+"Approved as stated" means proved, and read by the owner, who confirms that each statement says what he meant and is
+as designed (2026-11-30). The statements were written, and Coq's checks of the proofs run, by AI assistants working
+for the owner. One model outside that family has read the first thirteen statement files, as the owner reports (G6;
+its text is not in this tree); no reader outside the authors' family has read the eight added later (`sincos32n`,
+`exp32a`, `floor32`, `ceil32`, `rti32`, `order32`, `bits32`, `fclink`), and no human third party has read any. A proof
+shows that the statement follows; it does not show that the statement is the right one, which rests on the owner's
+reading. A secondary verification with acceptance by a human third party would be useful further support; none has
+been made.
 
 Where each proof stops (an input class it does not cover, a model it abstracts, a layer it does not reach, or a
 trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
