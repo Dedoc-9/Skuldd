@@ -89,7 +89,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
 ### B004 That a statement says what its owner meant
-- Claim: the statements are the right ones (G1's and G6's question); every statement is a candidate, not adopted
+- Claim: the statements are the right ones (G1's and G6's question); every statement is approved as stated: proved,
+  and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`,
   `kernel/notes/LIMITATIONS.md`
 - Stop: whether a statement's text says what its owner meant
@@ -897,8 +898,8 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   narrowing probe, accepted by coqc and coqchk
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `AGENTS.md`,
   `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`
-- Stop: each is a fact at named inputs; none is a candidate statement, and the general lemma the law's proof needs is
-  not in this tree
+- Stop: each is a fact at named inputs; none is one of the statements approved as stated, and the general lemma the
+  law's proof needs is not in this tree
 - Kind: input class
 - Covers beyond: their consoles (MEASURED, `kernel/hardening/big106/runs/big1-console.txt`,
   `kernel/hardening/examples/runs/ex2-console.txt`, `kernel/hardening/plants/runs/refute4-console.txt`,

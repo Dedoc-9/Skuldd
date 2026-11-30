@@ -85,11 +85,13 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 
 ## Everything
 
-- **Candidates, not adopted.** Every statement was written, and every proof made and Coq's checks of it run, by AI
+- **Approved as stated.** Every statement was written, and every proof made and Coq's checks of it run, by AI
   assistants working for the owner. One model outside that family has read the first thirteen statement files, as
   the owner reports (G6; its text is not in this tree); no reader outside the authors' family has read the eight
-  added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink), no human outside the authors has
-  read any, and no reader has confirmed that a statement says what its owner meant.
+  added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink), and no human third party has read
+  any. The owner has read the statements and confirms that each says what he meant and is as designed (2026-11-30).
+  A secondary verification with acceptance by a human third party would be useful further support; none has been
+  made.
 - **One host for the measurements, one compiler per program, one Coq release** (clang for the older functions' C
   programs and rustc for the Rust backend of their corpus step, GCC 14.2.0 for the turns kernel's exhaustive
   measurement; Coq 8.20.1 with Flocq 4.2.1; the gates of the first 13 folders have also run on GitHub-hosted runners,

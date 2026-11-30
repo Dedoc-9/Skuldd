@@ -49,7 +49,8 @@ behaviour by specification, and prove what each function computes.
    claims (DESIGNED; in use in part: `compose`'s statement claims no such order, not every check has been shown to
    fail, and the owner holds the statement hashes of ten folders only, `sincos32i`, `sincos32z` and the eight added
    later).
-2. Twenty-one proved statement files for binary32 functions computed in binary64 (PROVEN; candidates, section 3).
+2. Twenty-one proved statement files for binary32 functions computed in binary64 (PROVEN; approved as stated,
+   section 3).
 3. A bit-level law for the turns kernel (sine and cosine of 2πx) that speaks of 32-bit patterns in and out, of both
    conversions, of NaN bytes and of every intermediate value (stated; NOT PROVEN in this tree).
 4. An exhaustive measurement of that law over all 2^32 inputs against a correctly rounded oracle (MEASURED).
@@ -96,7 +97,8 @@ a design tool, and rendered deterministically (READ, its own brief).
 | G5 | Every file of the tree is accounted for: two parts were blob-exact copies of pinned commits at the import, with every later change listed in `CHANGES-AFTER-IMPORT.md`, and the kernel's freeze lists match | MEASURED | the assembler's manifests; 665 of 665 freeze entries at the import | who wrote each file's content |
 | G6 | A statement is read by someone outside the authors' model family before its owner adopts it | MET at statement level for the 13 statement files: one model outside the authors' family (ChatGPT, OpenAI), administered by the owner, 2026-11-17; NOT MET for the eight added later (`SINCOS32_NONZERO`, `EXP32_ADJ`, `FLOOR32`, `CEIL32`, `RTI32`, `ORDER32`, `BITS32`, `FCLINK`), which no reader outside the authors' family has read | the review's findings, verified against the files (docs/GUARANTEES-LEDGER.md §1) | that a human outside the authors has read them; that the statements say what their owner meant; the law (G2), which was not in the review |
 
-**G1 in plain words.** The twenty-one statements are candidates: proved, not adopted. A proof shows that a
+**G1 in plain words.** The twenty-one statements are approved as stated: proved, and read by the owner, who confirms
+that each says what he meant and is as designed (2026-11-30). A proof shows that a
 statement follows from four axioms; it does not show that the statement says what its owner meant. That second
 question is why G6 exists, and why the law (G2) is withheld from the published tree until an independent reviewer
 has written a blind formalisation of the same convention.
@@ -348,7 +350,8 @@ release. Those were the gates of the first 13 folders; the gates of the eight ad
 only. One model family wrote and checked the statements, the proofs and the checks, and agreement
 within one family is corroboration, not proof. Coq's kernel and checker share one code base. MPFR, the compilers,
 the meaning in C of the text FCLINK's printer prints, and the printers to come are trusted. The twenty-one statements
-are candidates, not adopted. This tree holds no proof of
+are approved as stated by the owner (2026-11-30); no human third party has read them, and a secondary verification
+with acceptance by one, which would be useful further support, has not been made. This tree holds no proof of
 the law
 of section 3. The benefits of section 6 are not measured. No GPU result is part of this guarantee;
 `docs/engineering/GPU-BIT-EXACTNESS.md` says how a GPU kernel can stay outside Direct3D's 32-bit floating-point

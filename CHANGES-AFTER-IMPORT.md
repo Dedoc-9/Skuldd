@@ -1036,3 +1036,109 @@ after its blob at 8dfccc2. `orlog/` has no other row: no other file of it differ
 | `orlog/src/orlog/syntax.py` | ad4e3bc5fe21165302a14eec74dc7cfabf1cc4dc3310128a05184effa1870ef7 | 5a89c3c1faf7839ad26c60e91721c67b60e3c3e90ef36a8da5e6fde76f361636 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
 | `orlog/tests/selftest.py` | 41dc2a062368353d312289be7f20e89878a45001ff91fab3579ab17ce02f6649 | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
 | `orlog/vectors/runtime-vectors-scale.txt` | absent | d70aba7bb7f7e5486aa92e4184ed9f3462ff1303ae008f792b696a608691f27c | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+
+## Re-pin: `verdandi/` follows Verðandi's commit 1e25935, which removes the 40 host-named records (2026-11-30)
+
+`verdandi/` is now pinned at Verðandi's commit 1e25935f473090e7e200d92772d472537e90bbe5 (tree
+3c2dbd82a9e58ea2345fdfa7f5e18dd96a2eff36), as the dated note in `PROVENANCE.md` says. The commit comes directly after
+94d7c28 on Verðandi's main and removes the 40 host-named run records (31 under `verdandi/shell/attest/`, 9 under
+`verdandi/kernel/attest/`) that this tree has not held since ruling C2 (b) (the rows of its table and of the
+section "Drift classification (SY-2)" above); it changes and adds nothing else. No file of `verdandi/` changes
+with this re-pin. Before it, `tools/ci/drift.py --part verdandi` against Verðandi's main reported the original
+ahead of the pin by these 40 files.
+
+## Drift classification (the re-pin of `verdandi/` to 1e25935) (2026-11-30)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each of the 40 records is a RE-PIN row:
+before is the file here before the re-pin, `absent` (ruling C2 (b) removed it), and after `removed`, as at 1e25935;
+each path writes the host's name as `<host>`, as the C2 (b) rows do, and each row's path is the path of one C2 (b)
+row. Those rows stay as history: with this re-pin their files no longer differ from the pin. The other eight rows
+of `verdandi/` stand as they are: their files are the same at 1e25935 as at 94d7c28.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `verdandi/kernel/attest/bearingfast-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/bearingsweep-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/bench-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/breakdown-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/emit-breakdown-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/gauntlet1b-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/gauntlet1c-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/gauntlet2-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/locality0-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse1-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse1-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r1.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r2.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r3.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r4.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/framesplit-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/framesplit-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1r-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1r-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/liveloop-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-47ae5de3c73a.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-5290c848217d.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-a0861e0e837b.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-aa850e786b6f.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-b28e42be62c4.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-dd874eff3a69.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-e9dafb482675.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-eaf27cf3fc0c.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/present-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentexact-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentexact-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentscale-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentscale-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentstretch-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentstretch-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+
+## Approved as stated: the status of the kernel's twenty-one statements (2026-11-30)
+
+On 2026-11-30 the owner said that he agrees the statements say what he meant and are as designed, and asked that
+what this tree calls a candidate now read "approved as stated"; he added that a secondary verification with
+acceptance by a human third party is useful support. Where "candidate" is the status of the twenty-one statements,
+it now reads "approved as stated": proved, and read by the owner, who confirms that each statement says what he
+meant and is as designed. The facts about other readers stay: one model outside the authors' family read the
+first thirteen statement files, as the owner reports, and no human third party has read any; no secondary
+verification with acceptance by a human third party has been made. The uses that set the statements apart from
+other results (`THEOREMS.md`'s heading and line 4, `AGENTS.md`, row B095 of `BOUNDARIES.md`) change with them.
+Every other use of "candidate" stays as it is: the sweep job's candidates, quotes, the earlier entries of this
+file and the dated notes (among them `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, whose lines 350 and 351 call
+FCLINK a candidate, as it was on that date). The table lists each changed file with its sha256
+before and after; the list below it gives each change by its exact old and new text (line numbers before the
+change; line breaks inside a text are shown as spaces).
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 5dd6a2935bd51205f86c9a0e754efbcfe3108de5214624f8871144eb8cc1c498 | 2e135c5526b8d41d3c83e33798ffa99df548ad079a1eb5516028eb2a8d8c7967 |
+| `THEOREMS.md` | ac7ee649ddbf442e2eff67dd479609938e5cb6ef3ca3031898e2e4f6df45b81f | c6bb97e8a58ecd2ae58ef1fdbdd1028e955de4e74971dca34e65e98d140805be |
+| `BOUNDARIES.md` | 3fb169c731731f76b4a8b7452163a38b962ae3d5f07da378ba4129e37f737260 | 063be1ce0679eb1557c07290bbffb73205d4ad7d789c307bdbf1e865a7ab20cf |
+| `docs/paper/SYSTEM-GUARANTEES.md` | bb59995c3a68f99e26bef34c74f56042b0f662468456e4bc4a571280adc07e2c | 7d484f45563a7674ffd1f383b6d959a115bbc2d8d4a2be8256ed2685d758dbff |
+| `docs/GUARANTEES-LEDGER.md` | 7ace15567ed0b4dd4bc4bb976087fafd6585f606c13a5371a97ce3a6f6ad4780 | eb71c6cfa76baae63ca7322a791b50564086b7f92b5e17dbebbf09ee3457c50c |
+| `kernel/notes/LIMITATIONS.md` | cc704255ef5a5111e274bbfa1e914426a061e0f138dc3ae9948a987deefaaad6 | 2a901c462f5d6e39f9dc6786b5ab1197d5c00d4741c6937ffbc00b5d5d815d2a |
+| `AGENTS.md` | 2043600547eabdf36325cde08fe4ae96d4c3d082ebf5dfdff9f397c3526c0603 | 5c9332a674fc28347db1110f5ce36b7b5491421df497f4d5f04f65aa9c53640d |
+
+<details>
+<summary>The changes, each by its old and new text</summary>
+
+- `README.md`, lines 29 to 49, the Status column of each of the 21 rows: was "candidate"; now "approved as stated".
+- `README.md`, lines 57 to 63: was ""Candidate" means proved and not adopted: the statements were written, and Coq's checks of the proofs run, by AI assistants working for the owner. One model outside that family has read the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the authors' family has read the eight added later (`sincos32n`, `exp32a`, `floor32`, `ceil32`, `rti32`, `order32`, `bits32`, `fclink`), no human outside the authors has read any, and no reader has confirmed that a statement says what its owner meant. A proof shows that the statement follows; it does not show that the statement is the right one."; now ""Approved as stated" means proved, and read by the owner, who confirms that each statement says what he meant and is as designed (2026-11-30). The statements were written, and Coq's checks of the proofs run, by AI assistants working for the owner. One model outside that family has read the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the authors' family has read the eight added later (`sincos32n`, `exp32a`, `floor32`, `ceil32`, `rti32`, `order32`, `bits32`, `fclink`), and no human third party has read any. A proof shows that the statement follows; it does not show that the statement is the right one, which rests on the owner's reading. A secondary verification with acceptance by a human third party would be useful further support; none has been made.".
+- `THEOREMS.md`, line 12: was "- **Candidate** means proved and not adopted by the owner as final (see `kernel/notes/LIMITATIONS.md`)."; now "- **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).".
+- `BOUNDARIES.md`, line 92 (row B004, its claim): was "- Claim: the statements are the right ones (G1's and G6's question); every statement is a candidate, not adopted"; now "- Claim: the statements are the right ones (G1's and G6's question); every statement is approved as stated: proved, and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30)".
+- `docs/paper/SYSTEM-GUARANTEES.md`, line 52: was "2. Twenty-one proved statement files for binary32 functions computed in binary64 (PROVEN; candidates, section 3)."; now "2. Twenty-one proved statement files for binary32 functions computed in binary64 (PROVEN; approved as stated, section 3).".
+- `docs/paper/SYSTEM-GUARANTEES.md`, line 99: was "**G1 in plain words.** The twenty-one statements are candidates: proved, not adopted. A proof shows that a"; now "**G1 in plain words.** The twenty-one statements are approved as stated: proved, and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30). A proof shows that a".
+- `docs/paper/SYSTEM-GUARANTEES.md`, line 351: was "are candidates, not adopted. This tree holds no proof of"; now "are approved as stated by the owner (2026-11-30); no human third party has read them, and a secondary verification with acceptance by one, which would be useful further support, has not been made. This tree holds no proof of".
+- `docs/GUARANTEES-LEDGER.md`, line 19, the Grade column of its first row: was "rechecked by coqchk; candidates, not adopted | `THEOREMS.md`; each folder's gate |"; now "rechecked by coqchk; approved as stated by the owner (2026-11-30), read by no human third party | `THEOREMS.md`; each folder's gate |".
+- `kernel/notes/LIMITATIONS.md`, lines 88 to 92: was "- **Candidates, not adopted.** Every statement was written, and every proof made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has read the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the authors' family has read the eight added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink), no human outside the authors has read any, and no reader has confirmed that a statement says what its owner meant."; now "- **Approved as stated.** Every statement was written, and every proof made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has read the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the authors' family has read the eight added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink), and no human third party has read any. The owner has read the statements and confirms that each says what he meant and is as designed (2026-11-30). A secondary verification with acceptance by a human third party would be useful further support; none has been made.".
+- `THEOREMS.md`, line 4: was "none of them is one of the candidate statements below."; now "none of them is one of the statements approved as stated below.".
+- `THEOREMS.md`, line 24, a heading: was "## Proved (candidates)"; now "## Proved (approved as stated)".
+- `AGENTS.md`, line 166: was "`THEOREMS.md` names them and marks them as not candidates."; now "`THEOREMS.md` names them and marks them as not among the statements approved as stated.".
+- `BOUNDARIES.md`, lines 900 and 901 (row B095, its stop): was "- Stop: each is a fact at named inputs; none is a candidate statement, and the general lemma the law's proof needs is not in this tree"; now "- Stop: each is a fact at named inputs; none is one of the statements approved as stated, and the general lemma the law's proof needs is not in this tree".
+
+</details>
