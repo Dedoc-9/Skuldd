@@ -7,7 +7,7 @@ TAGR = {"int": "b'I'", "fix": "b'X'", "float": "b'F'", "bool": "b'B'"}
 RTYPE = {"int": "i64", "fix": "i64", "float": "f64", "bool": "bool", "text": "Vec<u8>", "u64": "u64"}
 # runtime functions that take no &mut self (RUNTIME-SPEC.md section 2)
 ASSOC = {"i_max", "i_min", "x_trunc", "x_round", "x_max", "x_min", "f_canon", "f_add", "f_sub", "f_mul",
-         "f_div", "f_neg", "f_abs", "f_sqrt", "f_max", "f_min"}
+         "f_div", "f_neg", "f_abs", "f_sqrt", "f_max", "f_min", "f_scaleb"}
 ATTRS = ("#![allow(unused_mut, unused_variables, unused_assignments, dead_code, unused_parens, "
          "non_snake_case, unreachable_code, unused_imports, clippy::all)]")
 

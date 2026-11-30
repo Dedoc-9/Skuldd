@@ -1,0 +1,232 @@
+# command: the AGENTS.md §4 rows for a change of the numeric semantics, the front end, a runtime and a generator, one after another (a checks runner outside this repository), each step's command below
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 (branch prim-logb-scaleb), each step's own tree line below
+# host: Windows 11, clang 22.1.8, rustc 1.96.1, CPython 3.14.5; PYTHONHASHSEED=0 PYTHONUTF8=1; times are not claimed
+
+== selftest
+# command: python -B tests/selftest.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+[PASS] runtime refusal NO-EXPONENT: the reference and [c99,python,rust] stop at the same event with the same code
+[PASS] scaling: the binary exponent of 15 floats and 22 scalings by a power of two (subnormal ties, overflow, signed zeros, a NaN, the infinities, the i64 extremes) run byte-identically on the reference and [c99,python,rust], every line equal to a derivation that never imports numeric_ref (float.hex; int / int division) (SPEC §16)
+[PASS] scaling: an Int's binary exponent is refused TYPE at compile time
+[PASS] scaling: a Float power is refused TYPE at compile time
+[PASS] scaling: a base other than 2 is refused SYNTAX at compile time
+[PASS] scaling: 'the binary exponent of' counts one operation and emits no event, as 'the integer part of' does, in a law that differs only in that phrase (ops 4 and 4, events 3 and 3)
+[PASS] scaling: 'scaled by 2 to the power' counts one operation and emits no event, as 'times' does, in a law that differs only in that phrase (ops 4 and 4, events 3 and 3)
+[PASS] plant c99-scaling-rounds-twice: CAUGHT -- first divergent event 67, a Say at §6.1: reference 302e30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030 ...
+[PASS] plant python-scaling-saturates: CAUGHT -- first divergent event 39, a Say at §6.1: reference 496e66696e6974790a, backend 31373937363933313334383632333135373038313435323734323337333137303433353637393830373035363735323538343439393635393839313734373638303331353732363037383030323835333837363035383935353836333237363638373831373135343034353839353335313433383234363432333433323133323638383934363431 ...
+[PASS] plant rust-scaling-overflows-early: CAUGHT -- first divergent event 45, a Say at §6.1: reference 38393838343635363734333131353739353338363436353235393533393435313233363638303839383834383934373131353332383633363731353034303537383836363333373930323735303438313536363335343233383636313230333736383031303536303035363933393933353639363637383832393339343838343430373230383331313234363432333731353331 ...
+ORLOG SELFTEST 222/222  (backends: python,c99,rust)
+exit 0
+
+== compat
+# command: python -B tests/compat.py check --jobs 8
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+  same 3361, newly accepted 0, settled 0, skipped 0, differ 0, input changed 0
+  by kind: corpus 13 of 13 held, probe 291 of 291 held, fixture 57 of 57 held, mutant 3000 of 3000 held
+COMPAT-0 HELD
+exit 0
+
+== seals
+# command: python -B tests/corpus_seals.py 0748ada fc19339
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+  src/orlog/sema.py      0748ada->fc19339 same; fc19339->this tree CHANGED
+  src/orlog/seal.py      0748ada->fc19339 same; fc19339->this tree same
+  src/orlog/front.py     0748ada->fc19339 same; fc19339->this tree same
+exit 0
+
+== probes
+# command: python -B tests/compare_probes.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+SETTLED g3-syntax-then-lex: the twin read SYNTAX; SPEC §13, G3 phase 3 settles LEX, which the reference gives
+SETTLED n08-lex-unterminated: the twin read LEX; SPEC §13, G3 phase 1 settles UNTERMINATED-TEXT, which the reference gives
+PROBES probes 161/163 identical between the twin's hand-worked expectations and the reference; 2 settled against the twin's reading; 0 different
+exit 0
+
+== probes3
+# command: python -B tests/compare_probes.py --dir probes3
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+SETTLED ed-tree-paren-node: the twin read EXPRESSION-DEPTH; SPEC §14, item 7 settles a run (COMPLETED), which the reference gives
+SETTLED w-copies-count-post-order: the twin read UNDECLARED; SPEC §14, item 9 settles TYPE, which the reference gives
+PROBES probes3 125/128 identical between the twin's hand-worked expectations and the reference; 3 settled against the twin's reading; 0 different
+exit 0
+
+== difftwin
+# command: python -B tests/diff_twin.py --n 3000 --seed 1
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+      4  COMPILE ref=EXPRESSION-DEPTH twin=SYNTAX
+      1  COMPILE ref=RUN twin=EXPRESSION-DEPTH
+      1  COMPILE ref=TYPE twin=UNDECLARED
+exit 0
+
+== c-build-O2
+# command: clang -std=c99 -pedantic -Wall -Wextra -O2 -ffp-contract=off -fno-fast-math rt_c/test_rt.c -o work/d1/test_rt_O2.exe
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+exit 0
+
+== c-vec-O2
+# command: work/d1/test_rt_O2.exe vectors/runtime-vectors.txt work/d1/cO2
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 20015 / 20015
+----
+CHAIN FILES CONSISTENT WITH THE HEADS
+EXTRA CHECKS 34 / 34
+exit 0
+
+== c-build-O0
+# command: clang -std=c99 -pedantic -Wall -Wextra -O0 -ffp-contract=off -fno-fast-math rt_c/test_rt.c -o work/d1/test_rt_O0.exe
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+exit 0
+
+== c-vec-O0
+# command: work/d1/test_rt_O0.exe vectors/runtime-vectors.txt work/d1/cO0
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 20015 / 20015
+----
+CHAIN FILES CONSISTENT WITH THE HEADS
+EXTRA CHECKS 34 / 34
+exit 0
+
+== rs-build-O
+# command: rustc --edition 2021 -O rt_rs/test_rt.rs -o work/d1/test_rt_rs_O.exe
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+exit 0
+
+== rs-vec-O
+# command: work/d1/test_rt_rs_O.exe vectors/runtime-vectors.txt
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 20015 / 20015
+head3 bd0494368f0ffb775791853f0d178c10470402a5b7e642b1ba75969e4dfb6ad9
+CHAIN events 3, status REFUSED OVERFLOW 3
+RUNTIME EXTRA 31 / 31
+exit 0
+
+== rs-build-O0
+# command: rustc --edition 2021 rt_rs/test_rt.rs -o work/d1/test_rt_rs_O0.exe
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+exit 0
+
+== rs-vec-O0
+# command: work/d1/test_rt_rs_O0.exe vectors/runtime-vectors.txt
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 20015 / 20015
+head3 bd0494368f0ffb775791853f0d178c10470402a5b7e642b1ba75969e4dfb6ad9
+CHAIN events 3, status REFUSED OVERFLOW 3
+RUNTIME EXTRA 31 / 31
+exit 0
+
+== c-vecS-O2
+# command: work/d1/test_rt_O2.exe vectors/runtime-vectors-scale.txt work/d1/cO2s
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 14390 / 14390
+----
+CHAIN FILES CONSISTENT WITH THE HEADS
+EXTRA CHECKS 34 / 34
+exit 0
+
+== c-vecS-O0
+# command: work/d1/test_rt_O0.exe vectors/runtime-vectors-scale.txt work/d1/cO0s
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 14390 / 14390
+----
+CHAIN FILES CONSISTENT WITH THE HEADS
+EXTRA CHECKS 34 / 34
+exit 0
+
+== rs-vecS-O
+# command: work/d1/test_rt_rs_O.exe vectors/runtime-vectors-scale.txt
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 14390 / 14390
+head3 bd0494368f0ffb775791853f0d178c10470402a5b7e642b1ba75969e4dfb6ad9
+CHAIN events 3, status REFUSED OVERFLOW 3
+RUNTIME EXTRA 31 / 31
+exit 0
+
+== rs-vecS-O0
+# command: work/d1/test_rt_rs_O0.exe vectors/runtime-vectors-scale.txt
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+RUNTIME VECTORS 14390 / 14390
+head3 bd0494368f0ffb775791853f0d178c10470402a5b7e642b1ba75969e4dfb6ad9
+CHAIN events 3, status REFUSED OVERFLOW 3
+RUNTIME EXTRA 31 / 31
+exit 0
+
+== gen-scale
+# command: python -B src/gen_vectors_scale.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+designed: twice 443 of 2654 kept (2758 candidates), away 497 of 13416 kept (13674 candidates)
+vectors: 14390 sha256: d70aba7bb7f7e5486aa92e4184ed9f3462ff1303ae008f792b696a608691f27c
+exit 0
+
+== asan
+# command: python -B tests/asan_c.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+[CLEAN] tests/fixtures/e21/procedure_local.orl
+[CLEAN] tests/fixtures/e21/self_store.orl
+ASAN C 32/32 clean under -fsanitize=address and byte-identical to the reference
+exit 0
+
+== asan-plant
+# command: python -B tests/asan_c.py --plant
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+plant free-before-copy: CAUGHT -- exit 1: ==24796==ERROR: AddressSanitizer: heap-use-after-free on address 0x12783ffa0170 at pc 0x7ffeb4ebb35c bp 0x008071efe9d0 sp 0x008071efea18
+exit 0
+
+== vecind
+# command: python -B tests/vectors_independent.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+plant fence-breached: CAUGHT; an added import of numeric_ref: ['import orlog.numeric_ref']; an added float literal: ['float literal 0.3333']
+does not show: that the specification is right, or that its authors read IEEE 754 rightly. One model family wrote numeric_ref, the derivation and this table, and a misreading of the specification shared by all three passes; the hand cases are the only witnesses worked outside a program, and they are few.
+VECTORS AGREE WITH THE DERIVATION, THE HAND TABLE AND THE PUBLISHED DIGESTS
+exit 0
+
+== chain
+# command: python -B src/check_chain.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+head1 4accb3403d8415a2b4d8e81dda37d99ea98dbe20366a240cfd2b7faa1df268c4
+head2 22d273a90da5710475ffdb2c745f19fabd69bd215390a0ec29593f5d28fd1992
+head3 bd0494368f0ffb775791853f0d178c10470402a5b7e642b1ba75969e4dfb6ad9
+exit 0
+
+== race
+# command: python -B tests/race_arbiter.py
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+48 concurrent arbitrations (16 threads) in one work folder: {'NONE': 48}
+run folders left behind: 0
+exit 0
+
+== court-monotone
+# command: python -B tests/court_monotone.py --jobs 8
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+plant standing-without-circular (the comparator read WELL-FOUNDED and GROUNDED only): CAUGHT, 1 changed reading(s) counted neither way
+plant court-grants-a-refuted-claim (a court that grants, read as the court after R8): CAUGHT, 1 standing(s) gained
+COURT R8 ONE-SIDED: 0 gained, 9 lost (frozen texts 0, fixtures 9; cycle_refusal.orl 2)
+exit 0
+
+== corpus
+# command: python -B corpus_record.py TREE TMP OUT (a corpus recorder outside this repository)
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+examples/gcd_certificate.orl       law 97187841d73fa965  NONE  agree [c99,python,rust]
+examples/jump.orl                  law c2a7d4d4199be412  NONE  agree [c99,python,rust]
+examples/leapfrog.orl              law 42cd40bd5b7326b2  NONE  agree [c99,python,rust]
+examples/legal.orl                 law e2d07905ed4a917c  NONE  agree [c99,python,rust]
+examples/plankton.orl              law cec2b29dba29191c  NONE  agree [c99,python,rust]
+examples/stepwalk.orl              law 082e13c92755f4a4  NONE  agree [c99,python,rust]
+examples/spellings/phrases.orl     law fc88a8ebc65eb159  NONE  agree [c99,python,rust]
+examples/spellings/symbols.orl     law fc88a8ebc65eb159  NONE  agree [c99,python,rust]
+examples/spellings/words.orl       law fc88a8ebc65eb159  NONE  agree [c99,python,rust]
+record sha256 43d4722a17fcf7d44ded11ed87dc2807d0831bd64549802525ea525389d1e229
+CORPUS RECORD 13 programs, all NONE
+exit 0
+
+== vectors-sha
+# command: sha256sum vectors/runtime-vectors.txt vectors/runtime-vectors-scale.txt
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+841240b72cb580414483d217928b2794e033eb3745fd99b13946de1ef107f204 *vectors/runtime-vectors.txt
+d70aba7bb7f7e5486aa92e4184ed9f3462ff1303ae008f792b696a608691f27c *vectors/runtime-vectors-scale.txt
+exit 0
+
+== git-status
+# command: git status --porcelain
+# tree: 84451ed9a5cf8651979327103f8d71691b676ab3 0 changed paths
+exit 0
+

@@ -379,6 +379,9 @@ static int run_line(char *line, char *why, size_t cap) {
     if (IS("f_to_x", 2)) return t_f_to_x(a, &x, why, cap);
     if (IS("f_trunc", 1)) return t_fi(orl__f_trunc, orl_f_trunc, a, &x, why, cap);
     if (IS("f_round", 1)) return t_fi(orl__f_round, orl_f_round, a, &x, why, cap);
+    if (IS("f_logb", 1)) return t_fi(orl__f_logb, orl_f_logb, a, &x, why, cap);
+    if (IS("f_scaleb", 2) && a[0].kind == 'f' && a[1].kind == 'i')
+        return judge_plain(&x, 'f', 0, orl__fb(orl_f_scaleb(orl__bf(a[0].fv), a[1].iv)), why, cap);
     if (IS("f_neg", 1)) return judge_plain(&x, 'f', 0, orl__fb(orl_f_neg(orl__bf(a[0].fv))), why, cap);
     if (IS("f_abs", 1)) return judge_plain(&x, 'f', 0, orl__fb(orl_f_abs(orl__bf(a[0].fv))), why, cap);
     if (IS("f_sqrt", 1)) return judge_plain(&x, 'f', 0, orl__fb(orl_f_sqrt(orl__bf(a[0].fv))), why, cap);

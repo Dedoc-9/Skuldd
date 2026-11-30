@@ -402,6 +402,11 @@ class Analysis:
                 if ta != "bool" or tb != "bool":
                     self.err("TYPE", c, "'%s' joins two conditions" % e.op)
                 return "bool"
+            if e.op == "scaleb":
+                ta, tb = self.expr(c, e.a), self.expr(c, e.b)      # both operands, then the operator (§13)
+                if ta != "float" or tb != "int":
+                    self.err("TYPE", c, "a float is scaled by 2 to the power of an integer")
+                return "float"
         if isinstance(e, Un):
             ta = self.expr(c, e.a)
             if e.op == "not":
@@ -423,6 +428,10 @@ class Analysis:
             if e.op == "trunc":
                 if ta not in ("fix", "float"):
                     self.err("TYPE", c, "the integer part is taken of a fixed or float number")
+                return "int"
+            if e.op == "logb":
+                if ta != "float":
+                    self.err("TYPE", c, "the binary exponent is taken of a float")
                 return "int"
         if isinstance(e, Conv):
             ta = self.expr(c, e.a)

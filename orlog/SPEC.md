@@ -5,8 +5,9 @@ the disagreement is a finding: neither is presumed right. Numeric meaning is def
 [`src/orlog/numeric_ref.py`](src/orlog/numeric_ref.py) (exact rationals) and by [RUNTIME-SPEC.md](RUNTIME-SPEC.md) §2–§7;
 this document defines everything else.
 
-**Read the amendments with the body.** §11 (v0.1), §12 (v0.2), §13 (v0.3) and §14 (v0.4) amend §1–§10. Where they
-differ, the amendment governs, and the later amendment governs the earlier.
+**Read the amendments with the body.** §11 (v0.1), §12 (v0.2), §13 (v0.3), §14 (v0.4) and §16 (v0.5) amend §1–§10.
+Where they differ, the amendment governs, and the later amendment governs the earlier. (§15 is held for version 1,
+the open run, drafted in `research/run-1/`.)
 
 A program is a sequence of lines of canonical text (UTF-8, LF). A run produces output bytes and a receipt. Two runs of
 one law agree only if both are byte-identical.
@@ -58,6 +59,7 @@ hold that we claim by given define as provided notwithstanding append remove las
 and or plus minus divided quotient remainder modulo equals equal less greater than even odd zero positive negative
 true false sum product larger smaller absolute value square root integer part float fixed rounded followed this law
 seal computation theorem owner certificate agreement decimals are floats negation increase decrease
+binary exponent scaled power
 ```
 
 Not reserved: `a`, `an`, `under`, `case`.
@@ -114,13 +116,14 @@ sum     := term (("plus"|"+"|"minus"|"-") term)*
 term    := unary (("times"|"*"|"divided by"|"/"|"modulo") unary)*
 unary   := "-" unary | postfix
 postfix := atom ("as an integer"|"as a fixed"|"as a float"|"rounded to an integer"|"rounded to a fixed"
-                 |"rounded to a float")*
+                 |"rounded to a float"|"scaled by 2 to the power" power)*
+power   := "-" power | atom
 atom    := num | str | "true" | "false" | "(" expr ")" | "this law's seal" | "item" unary "of" X
          | "a list of" sum "copies of" unary | "the" phrase | ["the"] X
 phrase  := "sum of" sum "and" sum | "product of" sum "and" sum | "quotient of" sum "by" sum
          | "remainder of" sum "by" sum | "larger of" sum "and" sum | "smaller of" sum "and" sum
          | "absolute value of" unary | "square root of" unary | "integer part of" unary | "negation of" unary
-         | "length of" X | "list" sum (("," sum)* ["and" sum])
+         | "binary exponent of" unary | "length of" X | "list" sum (("," sum)* ["and" sum])
 ```
 
 - **Negated comparisons.** `is not less than` (and its kin) means `not (a < b)`, which differs from `a >= b` for a
@@ -145,7 +148,8 @@ The types come from these rules:
   - as a list-literal item when the list's type is Fix or Float.
 - **Operators.** Fix with Float is never mixed (`TYPE`). `quotient` and `remainder`/`modulo` take Int only. `even`
   and `odd` take Int only. `zero`, `positive`, `negative`, `neg`, `abs` and `sqrt` take any number. `integer part of`
-  takes Fix or Float and yields Int.
+  takes Fix or Float and yields Int. `the binary exponent of` takes Float and yields Int; `scaled by 2 to the power`
+  takes a Float on its left and an Int on its right and yields Float; neither promotes (§16).
 - **Equality.** `=`/`!=` also compare Bool with Bool and Text with Text.
 - **Concatenation.** `followed by` takes anything and yields Text.
 - **Conversions:**
@@ -219,7 +223,7 @@ statement is executing (§6 for rules).
 
 **Operation counting.** Add 1 to `ops` immediately before each of the following:
 - every arithmetic operator, quotient, remainder, negation, absolute value, square root, larger, smaller,
-  integer part;
+  integer part, binary exponent, scaling (§16);
 - every conversion, including each implicit promotion;
 - every comparison and predicate (`even`, `zero`, …);
 - every `not`;
@@ -277,6 +281,9 @@ a = b·q + r with 0 ≤ r < |b|.
 `rounded to an integer` is half-even. `integer part of` truncates toward zero.
 
 The square root of an Int is ⌊√n⌋; of a Fix it is isqrt(raw · 2^32); of a Float it is IEEE's (NaN for a negative).
+
+`the binary exponent of X` is IEEE 754-2019's logB with an integer result, and `X scaled by 2 to the power N` is its
+scaleB; §16 gives their exact meaning, refusals included.
 
 ## 9. Identity
 
@@ -683,6 +690,52 @@ meets 125 probes as worked and 3 as settled (`python tests/compare_probes.py --d
       after 270,000,669 operations, with byte-identical receipts.
 - Agreement on these samples is consistency between two readers of one text (§8 of DOCTRINE.md); it is not a proof
   that either reads the text rightly.
+
+## 16. Amendments v0.5 (proposed 2026-11-30): the binary exponent and scaling by a power of two
+
+Status: PROPOSED. It governs nothing until the owner merges it.
+
+Two phrases give a law the pair IEEE 754-2019 §5.3.3 calls logB and scaleB, which C99 calls `ilogb` and `scalbn`.
+They add four reserved words. Over the texts measured, the 485 `.orl` files of the repository and the 3,361 frozen
+COMPAT-0 texts, neither phrase changes the meaning of an existing text: none of them uses any of the four words. Any
+other text that uses `binary`, `exponent`, `scaled` or `power` as a name was accepted before this amendment and is
+refused `SYNTAX` after it.
+
+1. **Syntax.** `the binary exponent of X` is a phrase: `phrase += "binary exponent of" unary` (§4). `X scaled by 2 to
+   the power N` is a postfix form at the level of the conversions: `postfix += "scaled by 2 to the power" power`, with
+   `power := "-" power | atom`.
+   - The `2` is the literal token `2`. Any other base is `SYNTAX`.
+   - The power is an atom, so scalings chain to the left: `x scaled by 2 to the power a scaled by 2 to the power b`
+     is (x·2^a)·2^b. A computed power is written in parentheses: `x scaled by 2 to the power (k plus 1)`.
+   - The form is a postfix, so it binds tighter than `times` and `plus`: `y times x scaled by 2 to the power 3` is
+     y·(x·2^3). The phrase's operand is a unary, so `the binary exponent of x plus 1` is (logB x) + 1.
+2. **Reserved words** (§2): `binary`, `exponent`, `scaled`, `power`.
+3. **Types** (§5).
+   - `the binary exponent of X`: X is a Float, and the result is an Int.
+   - `X scaled by 2 to the power N`: X is a Float, N is an Int, and the result is a Float.
+   - Any other operand type is `TYPE`, raised as for an operator: both operands first, then the operator (§13).
+   - Nothing is promoted. An Int X is refused rather than converted, so a scaling never hides a conversion.
+4. **The binary exponent** of a finite nonzero X is the Int e with 2^e ≤ |X| < 2^(e+1).
+   - It is exact.
+   - A subnormal has its true exponent, from −1074 (the smallest) to −1023, not the format's −1022.
+   - A NaN or an infinity refuses `NOT-FINITE`, as at every Float-to-Int crossing (§8).
+   - A zero of either sign then refuses `NO-EXPONENT`, a new runtime code. For these inputs IEEE 754 returns a value
+     outside the exponent range in an integer format and signals invalid. Ørlǫg has no out-of-range Int, so it refuses.
+5. **Scaling** gives X·2^N rounded once, to nearest, ties to even, as every Float operation does (§8, RUNTIME-SPEC §2).
+   It never refuses.
+   - Past the largest finite binary64 the result is an infinity with X's sign.
+   - Below 2^−1022 the result is the correctly rounded subnormal, or a zero with X's sign.
+   - A NaN gives the canonical NaN. An infinity or a zero comes back as it is.
+   - N may be any Int. Beyond ±2200, every finite nonzero X has already overflowed or rounded to zero.
+6. **The significand follows from the pair.** Let X be finite and nonzero, and let e be the binary exponent of X. Then
+   `X scaled by 2 to the power -e` is exact and lies in [1, 2) with X's sign. C's `frexp` fraction is the same value
+   scaled by 2 to the power −1. No third phrase is needed.
+7. **Counting and events** (§7). Each phrase adds 1 to `ops` after its operands, as `integer part of` and `times` do.
+   Neither phrase emits an event.
+8. **The law's bytes** (§9). The phrases appear in the law as `(logb int A)` and `(scaleb float A B)`, by the existing
+   rule for a unary and a binary node. `orlog-law 0` is unchanged, and no existing law's bytes change.
+9. **The tree** (§14 item 7). Each phrase is one node over its written operands, in written order. For
+   EXPRESSION-DEPTH, the power is an atom position, and a minus before it counts as a unary minus.
 
 ## 10. What the canonical text is
 

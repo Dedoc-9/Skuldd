@@ -365,6 +365,72 @@ pub fn orl_f_to_x(x: f64, rounded: bool) -> OrlR<i64> {
     orl_signed(neg, mag)
 }
 
+/// 'the binary exponent of X' (IEEE 754-2019 5.3.3 logB, integer result): e with 2^e <= |x| < 2^(e+1).
+/// NOT-FINITE for a NaN or an infinity, then NO-EXPONENT for a zero; a subnormal's exponent from its
+/// leading zeros.
+#[allow(dead_code)]
+pub fn orl_f_logb(x: f64) -> OrlR<i64> {
+    let bits = x.to_bits();
+    if !orl_f_finite(bits) {
+        return Err("NOT-FINITE");
+    }
+    let mag = bits & 0x7FFF_FFFF_FFFF_FFFF;
+    if mag == 0 {
+        return Err("NO-EXPONENT");
+    }
+    let ex = (mag >> 52) as i64;
+    if ex == 0 {
+        return Ok(-1011 - mag.leading_zeros() as i64);
+    }
+    Ok(ex - 1023)
+}
+
+/// 'X scaled by 2 to the power N' (IEEE 754-2019 5.3.3 scaleB): x * 2^n, one rounding to nearest even, done on
+/// the integer significand; a signed infinity past the range, a subnormal or a signed zero below it; never
+/// refuses. A NaN gives the canonical NaN; a zero or an infinity comes back as it is.
+#[allow(dead_code)]
+pub fn orl_f_scaleb(x: f64, n: i64) -> f64 {
+    let bits = std::hint::black_box(x.to_bits());
+    if orl_f_isnan(bits) {
+        return f64::from_bits(ORL_CANON_NAN_BITS);
+    }
+    let sign = bits & (1u64 << 63);
+    let mag = bits & 0x7FFF_FFFF_FFFF_FFFF;
+    if mag == 0 || mag == 0x7FF0_0000_0000_0000 {
+        return x;
+    }
+    let ex = (mag >> 52) as i64;
+    let (mut m, mut e) = if ex == 0 {
+        (mag, -1074i64)
+    } else {
+        ((mag & 0x000F_FFFF_FFFF_FFFF) | (1u64 << 52), ex - 1075)
+    };
+    let z = m.leading_zeros() as i64 - 11;
+    m <<= z;
+    e -= z;
+    let e = e + n.clamp(-3000, 3000); // the value is m * 2^e with 2^52 <= m < 2^53
+    let out = if e > 971 {
+        0x7FF0_0000_0000_0000u64
+    } else if e >= -1074 {
+        (((e + 1075) as u64) << 52) | (m & 0x000F_FFFF_FFFF_FFFF)
+    } else {
+        let s = (-1074 - e) as u64;
+        if s > 54 {
+            0
+        } else {
+            let q = m >> s;
+            let r = m & ((1u64 << s) - 1);
+            let half = 1u64 << (s - 1);
+            if r > half || (r == half && (q & 1) == 1) {
+                q + 1
+            } else {
+                q
+            }
+        }
+    };
+    f64::from_bits(sign | out)
+}
+
 /// Float -> Int toward zero: NOT-FINITE, OVERFLOW.
 #[allow(dead_code)]
 pub fn orl_f_trunc(x: f64) -> OrlR<i64> {
@@ -1098,6 +1164,12 @@ impl Rt {
     }
     pub fn f_round(&mut self, x: f64, c: u32) -> i64 {
         self.or_refuse(orl_f_round(x), c)
+    }
+    pub fn f_logb(&mut self, x: f64, c: u32) -> i64 {
+        self.or_refuse(orl_f_logb(x), c)
+    }
+    pub fn f_scaleb(x: f64, n: i64) -> f64 {
+        orl_f_scaleb(x, n)
     }
     pub fn f_bits(x: f64) -> i64 {
         x.to_bits() as i64

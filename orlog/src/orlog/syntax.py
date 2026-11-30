@@ -97,7 +97,7 @@ must hold that we claim by given define as provided notwithstanding append remov
 copies is not and or plus minus divided quotient remainder modulo equals equal less greater than even odd zero
 positive negative true false sum product larger smaller absolute value square root integer part float fixed
 rounded followed this law seal computation theorem owner certificate agreement decimals are floats negation
-increase decrease
+increase decrease binary exponent scaled power
 """.split())
 
 TOKEN_RE = re.compile(r"""
@@ -320,7 +320,7 @@ def _check_children(c):
 
 # ------------------------------------------------------------------ statements and expressions
 PHRASE_HEADS = {"sum", "product", "quotient", "remainder", "larger", "smaller", "absolute", "square",
-                "integer", "negation", "length", "list"}
+                "integer", "negation", "length", "list", "binary"}
 
 
 class StmtParser:
@@ -817,8 +817,30 @@ class StmtParser:
             elif self.at("rounded", "to", "a", "float"):
                 self.i += 4
                 a = self.mk(Conv("rounded", "float", a))
+            elif self.at("scaled", "by") and self._is_num(2, "2") and self.at_from(3, "to", "the", "power"):
+                self.i += 6
+                a = self.mk(Bin("scaleb", a, self.power_operand()))
             else:
                 return a
+
+    def _is_num(self, k, text):
+        tok = self.peek(k)
+        return tok is not None and tok.kind == "num" and tok.text == text
+
+    def at_from(self, k, *words):
+        return all(self.peek(k + j) is not None and self.peek(k + j).kind == "word"
+                   and self.peek(k + j).low == w for j, w in enumerate(words))
+
+    def power_operand(self):
+        """The N of 'scaled by 2 to the power N': an atom, or '-' before one, so that scalings chain left."""
+        if self.op("-"):
+            self.i += 1
+            self.nest()
+            try:
+                return self.mk(Un("neg", self.power_operand()))
+            finally:
+                self.unnest()
+        return self.atom()
 
     def atom(self):
         self.nest()
@@ -904,6 +926,9 @@ class StmtParser:
         if self.at("integer", "part", "of"):
             self.i += 3
             return self.mk(Un("trunc", self.unary()))
+        if self.at("binary", "exponent", "of"):
+            self.i += 3
+            return self.mk(Un("logb", self.unary()))
         if self.at("negation", "of"):
             self.i += 2
             return self.mk(Un("neg", self.unary()))

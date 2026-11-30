@@ -20,11 +20,12 @@ ARITH = {
 UNARY = {"neg": {"int": "i_neg", "fix": "x_neg", "float": "f_neg"},
          "abs": {"int": "i_abs", "fix": "x_abs", "float": "f_abs"},
          "sqrt": {"int": "i_isqrt", "fix": "x_sqrt", "float": "f_sqrt"},
-         "trunc": {"fix": "x_trunc", "float": "f_trunc"}}
+         "trunc": {"fix": "x_trunc", "float": "f_trunc"},
+         "logb": {"float": "f_logb"}}
 # which runtime functions can refuse (take a clause) -- the rest are pure
 REFUSING = {"i_add", "i_sub", "i_mul", "i_div", "i_quot", "i_rem", "i_neg", "i_abs", "i_isqrt",
             "x_from_i", "x_add", "x_sub", "x_mul", "x_div", "x_neg", "x_abs", "x_sqrt",
-            "x_to_f", "f_to_x", "f_from_i", "f_trunc", "f_round", "x_as_i", "f_as_i"}
+            "x_to_f", "f_to_x", "f_from_i", "f_trunc", "f_round", "x_as_i", "f_as_i", "f_logb"}
 
 
 class Fn:
@@ -337,6 +338,10 @@ class Lowered:
             if e.op in ("quot", "rem"):
                 t = self.temp("int")
                 self.emit("call", t, "i_quot" if e.op == "quot" else "i_rem", [a, b], cid)
+                return t
+            if e.op == "scaleb":
+                t = self.temp("float")
+                self.emit("call", t, "f_scaleb", [a, b], cid)
                 return t
             if e.op in ARITH["int"]:
                 t = self.temp(e.type)

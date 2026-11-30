@@ -75,6 +75,7 @@ typedef struct { int64_t *v; uint64_t len, cap; } orl_list;
 #define ORL_NEGATIVE_SQRT      "NEGATIVE-SQRT"
 #define ORL_INEXACT_CONVERSION "INEXACT-CONVERSION"
 #define ORL_NOT_FINITE         "NOT-FINITE"
+#define ORL_NO_EXPONENT        "NO-EXPONENT"
 #define ORL_INDEX_OUT_OF_RANGE "INDEX-OUT-OF-RANGE"
 #define ORL_EMPTY_LIST         "EMPTY-LIST"
 #define ORL_NEGATIVE_LENGTH    "NEGATIVE-LENGTH"
@@ -818,6 +819,54 @@ static inline int64_t orl_f_trunc(double x, uint32_t c) {
 }
 static inline int64_t orl_f_round(double x, uint32_t c) {
     const char *e; int64_t r = orl__f_round(x, &e); if (e) orl_refuse(e, c); return r;
+}
+
+/* 'the binary exponent of X' (IEEE 754-2019 5.3.3 logB, integer result): e with 2^e <= |x| < 2^(e+1).
+   NOT-FINITE for a NaN or an infinity, then NO-EXPONENT for a zero. A subnormal is first scaled by 2^64,
+   which is exact, and its exponent read from the bits. */
+static inline int64_t orl__f_logb(double x, const char **e) {
+    uint64_t u = orl__fb(x);
+    int64_t ex = (int64_t)((u >> 52) & 0x7FFu);
+    *e = NULL;
+    if (ex == 0x7FF) { *e = ORL_NOT_FINITE; return 0; }
+    if ((u << 1) == 0) { *e = ORL_NO_EXPONENT; return 0; }
+    if (ex == 0) {
+        uint64_t v = orl__fb(x * 0x1p64);
+        return (int64_t)((v >> 52) & 0x7FFu) - 1023 - 64;
+    }
+    return ex - 1023;
+}
+static inline int64_t orl_f_logb(double x, uint32_t c) {
+    const char *e; int64_t r = orl__f_logb(x, &e); if (e) orl_refuse(e, c); return r;
+}
+
+/* 'X scaled by 2 to the power N' (IEEE 754-2019 5.3.3 scaleB): x * 2^n, one rounding to nearest even; a signed
+   infinity past the range, a subnormal or a signed zero below it; never refuses. By multiplications with exact
+   powers of two (the method of musl's scalbn): when n < -1022 the first steps leave the final factor below
+   2^-53, so a subnormal result is rounded once. n is first clamped to [-3000, 3000], which changes no result. */
+static inline double orl_f_scaleb(double x, int64_t n) {
+    double y = x;
+    int k;
+    if (orl__isnan_bits(orl__fb(x))) return orl__bf(ORL__CANON_NAN);
+    k = n > 3000 ? 3000 : n < -3000 ? -3000 : (int)n;
+    if (k > 1023) {
+        y *= 0x1p1023;
+        k -= 1023;
+        if (k > 1023) {
+            y *= 0x1p1023;
+            k -= 1023;
+            if (k > 1023) k = 1023;
+        }
+    } else if (k < -1022) {
+        y *= 0x1p-1022 * 0x1p53;
+        k += 1022 - 53;
+        if (k < -1022) {
+            y *= 0x1p-1022 * 0x1p53;
+            k += 1022 - 53;
+            if (k < -1022) k = -1022;
+        }
+    }
+    return y * orl__bf((uint64_t)(0x3FF + k) << 52);
 }
 
 /* ================================================================ printing (exact decimals) */

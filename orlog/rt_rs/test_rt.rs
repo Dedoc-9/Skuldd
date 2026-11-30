@@ -225,6 +225,11 @@ fn tr_line(rt: &mut Rt, line: &str) -> Result<(), String> {
             let x = pf(arg(0)?)?;
             both(pure(orl_f_round(x), vi), meth(tr_catch(|| rt.f_round(x, TR_C)), vi))
         }
+        "f_logb" => {
+            let x = pf(arg(0)?)?;
+            both(pure(orl_f_logb(x), vi), meth(tr_catch(|| rt.f_logb(x, TR_C)), vi))
+        }
+        "f_scaleb" => vf(Rt::f_scaleb(pf(arg(0)?)?, pi(arg(1)?)?)),
         "f_to_x" => {
             let (x, r) = (pf(arg(0)?)?, pb(arg(1)?)?);
             both(pure(orl_f_to_x(x, r), vx), meth(tr_catch(|| rt.f_to_x(x, r, TR_C)), vx))
