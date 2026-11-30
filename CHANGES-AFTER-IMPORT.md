@@ -1036,3 +1036,64 @@ after its blob at 8dfccc2. `orlog/` has no other row: no other file of it differ
 | `orlog/src/orlog/syntax.py` | ad4e3bc5fe21165302a14eec74dc7cfabf1cc4dc3310128a05184effa1870ef7 | 5a89c3c1faf7839ad26c60e91721c67b60e3c3e90ef36a8da5e6fde76f361636 | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
 | `orlog/tests/selftest.py` | 41dc2a062368353d312289be7f20e89878a45001ff91fab3579ab17ce02f6649 | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
 | `orlog/vectors/runtime-vectors-scale.txt` | absent | d70aba7bb7f7e5486aa92e4184ed9f3462ff1303ae008f792b696a608691f27c | RE-PIN 8dfccc2bd25f43f37bfbbb0d0e92fd3d089c3bff |
+
+## Re-pin: `verdandi/` follows Verðandi's commit 1e25935, which removes the 40 host-named records (2026-11-30)
+
+`verdandi/` is now pinned at Verðandi's commit 1e25935f473090e7e200d92772d472537e90bbe5 (tree
+3c2dbd82a9e58ea2345fdfa7f5e18dd96a2eff36), as the dated note in `PROVENANCE.md` says. The commit comes directly after
+94d7c28 on Verðandi's main and removes the 40 host-named run records (31 under `verdandi/shell/attest/`, 9 under
+`verdandi/kernel/attest/`) that this tree has not held since ruling C2 (b) (the rows of its table and of the
+section "Drift classification (SY-2)" above); it changes and adds nothing else. No file of `verdandi/` changes
+with this re-pin. Before it, `tools/ci/drift.py --part verdandi` against Verðandi's main reported the original
+ahead of the pin by these 40 files.
+
+## Drift classification (the re-pin of `verdandi/` to 1e25935) (2026-11-30)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each of the 40 records is a RE-PIN row:
+before is the file here before the re-pin, `absent` (ruling C2 (b) removed it), and after `removed`, as at 1e25935;
+each path writes the host's name as `<host>`, as the C2 (b) rows do, and each row's path is the path of one C2 (b)
+row. Those rows stay as history: with this re-pin their files no longer differ from the pin. The other eight rows
+of `verdandi/` stand as they are: their files are the same at 1e25935 as at 94d7c28.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `verdandi/kernel/attest/bearingfast-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/bearingsweep-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/bench-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/breakdown-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/emit-breakdown-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/gauntlet1b-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/gauntlet1c-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/gauntlet2-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/kernel/attest/locality0-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse1-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/allocreuse1-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r1.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r2.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r3.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/drift-<host>-s1-r4.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/framesplit-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/framesplit-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1r-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/latency1r-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/liveloop-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-47ae5de3c73a.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-5290c848217d.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-a0861e0e837b.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-aa850e786b6f.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-b28e42be62c4.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-dd874eff3a69.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-e9dafb482675.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/livesession-<host>-eaf27cf3fc0c.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/present-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentexact-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentexact-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentscale-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentscale-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentstretch-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |
+| `verdandi/shell/attest/presentstretch-confirm-<host>.json` | absent | removed | RE-PIN 1e25935f473090e7e200d92772d472537e90bbe5 |

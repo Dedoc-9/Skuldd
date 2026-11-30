@@ -46,3 +46,9 @@ Re-pin 2026-11-30: `orlog/` pinned at commit 8dfccc2bd25f43f37bfbbb0d0e92fd3d089
 import pin 0748adac in Ørlǫg's history. Since the import pin it changes 15 files and adds 7, none removed.
 Each is now its blob at 8dfccc2, byte for byte, listed with its sha256 before and after in
 `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.
+
+Re-pin 2026-11-30: `verdandi/` pinned at commit 1e25935f473090e7e200d92772d472537e90bbe5, tree 3c2dbd82a9e58ea2345fdfa7f5e18dd96a2eff36.
+Verðandi's commit 1e25935 comes directly after 94d7c28 in Verðandi's history and removes 40 files, the
+host-named run records (31 under `verdandi/shell/attest/`, 9 under `verdandi/kernel/attest/`) that this tree
+already omits under ruling C2 (b). No file of `verdandi/` changes with this re-pin; `CHANGES-AFTER-IMPORT.md` lists
+the 40 as RE-PIN rows. Every change listed there before it stays as listed.
