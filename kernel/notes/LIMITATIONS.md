@@ -19,7 +19,12 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   folder's `FROZEN4.txt` says an older `FROZEN.txt` is kept beside it; for the first thirteen folders none is (the
   five in this tree, of f32, p32, p32r, exp32 and exp32r, are beside Verðandi's copies in `verdandi/mathkernel/F32/`),
   and the eight folders added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink) hold theirs.
+  dxsqrt32, added in Push B2, holds one, written after its proofs.
   `coq/compose/COMPOSE_Statement.v` cites the folder's `STATE.md` (line 5) and a probe, `RvCompose.v` (line 13);
+  `coq/dxsqrt32/DXSQRT32_Statement.v` line 20 cites `S2_Statement.v`;
+  `coq/dxsqrt32/DXSQRT32_Kernel.v` lines 6-7, 39 and 45 and `g1.py` (which prints it) cite the study's
+  `core3.h`, `core.h` and `S2_Kernel.v`; dxsqrt32's `gate.json` and `modelcheck.c` cite scripts and probe files
+  of the authors' workspace;
   `coq/sin32/SIN32_Statement.v` line 28, `coq/cos32/COS32_Statement.v` line 31 and `coq/log32/LOG32_Statement.v`
   line 41 cite `DESIGN.md`; `coq/sincos32/SINCOS32_Statement.v` line 9 cites `DRAFT2-Graph.v` and `proto_turn2.py`;
   `coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v` lines 8 and 18 cite `zero-sign/MEASURE-run1.txt` and
@@ -85,11 +90,13 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 
 ## Everything
 
-- **Approved as stated.** Every statement was written, and every proof made and Coq's checks of it run, by AI
-  assistants working for the owner. One model outside that family has read the first thirteen statement files, as
-  the owner reports (G6; its text is not in this tree); no reader outside the authors' family has read the eight
-  added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink), and no human third party has read
-  any. The owner has read the statements and confirms that each says what he meant and is as designed (2026-11-30).
+- **Approved as stated, and one candidate.** Every one of the twenty-two statements was written, and every proof
+  made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has read
+  the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the
+  authors' family has read the nine added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink,
+  dxsqrt32), and no human third party has read any. The owner has read twenty-one of the statements and confirms
+  that each says what he meant and is as designed (2026-11-30): they are approved as stated. The twenty-second,
+  dxsqrt32's, is a candidate: proved, and not yet read by the owner as approved.
   A secondary verification with acceptance by a human third party would be useful further support; none has been
   made.
 - **One host for the measurements, one compiler per program, one Coq release** (clang for the older functions' C

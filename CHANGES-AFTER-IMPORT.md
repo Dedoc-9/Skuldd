@@ -1142,3 +1142,120 @@ change; line breaks inside a text are shown as spaces).
 - `BOUNDARIES.md`, lines 900 and 901 (row B095, its stop): was "- Stop: each is a fact at named inputs; none is a candidate statement, and the general lemma the law's proof needs is not in this tree"; now "- Stop: each is a fact at named inputs; none is one of the statements approved as stated, and the general lemma the law's proof needs is not in this tree".
 
 </details>
+
+## Push B2: the Direct3D square-root kernels K1b and K2b, `dxsqrt32` (2026-12-01)
+
+Push B2's files as they stand against commit 840944edb446b66518151145f075e643c297ecac (main's head when the push was
+cut). Under the owner's rulings
+for Push B2 (NP-1 to NP-23 of 2026-11-30, adopted by his representation) it adds the folder `kernel/coq/dxsqrt32`.
+That folder holds the statement `DXSQRT32_Statement.v`, whose sha256 the owner recorded under ruling R1 on
+2026-11-29 (UTC), and its `FROZEN.txt`, written after the proofs, with his sha256 of the statement and of
+`DXSQRT32_Kernel.v` (ruling NP-20 (b)). It also holds the Coq model of the Direct3D square-root kernels K1b and K2b
+and their core header for HLSL and C, both printed by `g1.py`; the proofs and a marked copy of `bits32`'s decoding
+definitions and lemmas (ruling NP-8 (a)); the sampled model check with its CI step, `mc_ci.sh`, whose version 3
+compiles as C99 (ruling NP-18 (a)); the identity check; and the gate's description with nine plants. The statement
+lands as a candidate: proved, and not yet read by the owner as approved (ruling NP-21 (a)). The push also adds the
+demo core, `demo/dxsqrt32/` (rulings NP-4 (a), NP-5 (a), NP-11 (a), NP-12 (a) and NP-19 (a)); the conclusion,
+`docs/engineering/DXSQRT32.md`, with its section Prior art (rulings NP-7 (b) and PA-1 (a), built from the drafts
+NP-15 (a) adopts); the folder's records under `kernel/records/dxsqrt32/`, which are the consoles of the final
+anchored gate run and of the Print Assumptions run of `DX_INDEPENDENT`, and the toolchain record of the local runs
+(rulings NP-13 (b) and NP-14 (a)); a job of `.github/workflows/mathkernel-linux.yml` that runs `mc_ci.sh` with GCC
+and clang (ruling DX-5 (a)); `dxsqrt32`'s model check on row 14's list in `tools/ci/check_gate_log.py`, with a new
+case of its test and the test's predictions file `PREDICTIONS-check_gate_log-repo-7.txt` (ruling NP-3 (a)); a row
+in THEOREMS.md's proved table and paragraphs about it; and the `dxsqrt32` row of `kernel/coq/ANCHORS.md`. It
+changes the boundary map's list of what it covers, its rows B003, B004, B080, B082 and B083 and section 4's heading,
+and adds rows B107 to B114 (the list and B114 under ruling DR-1 (a));
+the ledger's rows; the GPU note's line 28 (ruling NP-17 (b)) and one dated line pointing to the conclusion; the
+counts and status words of README.md, AGENTS.md, the paper and `kernel/notes/LIMITATIONS.md` (with the two lines
+rulings NP-20 (b) and NP-2 (a) insert there); and the records index. No binary and no run record of the GPU study
+is added (ruling S280-18 (a)). The first table lists each changed file with its sha256 before (at that commit) and
+after; the second, each added file. This file and PROVENANCE.md are the manifests check's own and have no rows.
+
+Note, 2026-12-01 (ruling NP-2 (a)): the header comments of `kernel/coq/dxsqrt32/DXSQRT32_Statement.v` and
+`kernel/coq/dxsqrt32/DXSQRT32_Kernel.v`, whose bytes are those the owner's sha256 fixes and do not change, call
+those files drafts. The statement's header also names `S2_Statement.v` (its line 20), which is not in this tree.
+
+Note, 2026-12-01 (rulings DR-5 (a) and DR-7 (a)): the header comment of `kernel/coq/dxsqrt32/DXSQRT32_Dec.v`, whose
+bytes do not change, holds a stale claim at its lines 29 and 30: "That the copied proofs still go through outside
+bits32 is NOT MEASURED until it is compiled, after the owner's hash." The gate compiled the file and rechecked it
+with coqchk.
+
+Note, 2026-12-01: the statement's WHAT IT TRUSTS sentence (lines 101-103) lists the operations of Coq's Z and List that
+DXSQRT32_Kernel.v uses; it leaves out Coq's boolean `orb`, which the kernel's `policy` uses (DXSQRT32_Kernel.v line 77).
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | 72f7975c5ab45628d585b3009f621cddee33c4fd802a2c144c0919f4e527e050 | d174b12215918ac85847de963c91c92494c56d2b8b1a40528789af3f192ca60a |
+| `AGENTS.md` | 5c9332a674fc28347db1110f5ce36b7b5491421df497f4d5f04f65aa9c53640d | 1e12d45cf72cded3cd7f3bc779dd1c70b2b293d4e2419997239b7fe4b9be07ff |
+| `BOUNDARIES.md` | 063be1ce0679eb1557c07290bbffb73205d4ad7d789c307bdbf1e865a7ab20cf | 4c93e1f00276b295f07b77de885f3f6331f78cf8b94069bb703405e958a336f9 |
+| `README.md` | 2e135c5526b8d41d3c83e33798ffa99df548ad079a1eb5516028eb2a8d8c7967 | 26d3ed33f465864abfd9b7cc161deae60c4b56e076e4a0c7595cbcdd5b9e7134 |
+| `THEOREMS.md` | c6bb97e8a58ecd2ae58ef1fdbdd1028e955de4e74971dca34e65e98d140805be | 3245a1bb82d6d1598a921eafe6caed97f8edec103d72f146d6991b544300a11d |
+| `docs/GUARANTEES-LEDGER.md` | eb71c6cfa76baae63ca7322a791b50564086b7f92b5e17dbebbf09ee3457c50c | 901d42057ba5b9c2aaae23dbab001bd99f44be9db989c13d2faf46a80ae67e60 |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | 0a75782fa5e845f495ad54b6dadc70d1b597f54da302316be646d68e59ca9245 | b1a5e9385a9ee484a9417c0a4607efbe9bab26383f202107224398432bc47b92 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 7d484f45563a7674ffd1f383b6d959a115bbc2d8d4a2be8256ed2685d758dbff | db8baa6683f69e9f462e217d43f69ae78785e638f88f524784fe6b91715d2e46 |
+| `kernel/coq/ANCHORS.md` | eb468f8a780ddf5339275deb1b693d13993a65c90e9af12345dc7cb1ae52016e | d510b525fbce4e1090639f3802cfaf7ac45105ceb30850a22f75478d5da7733c |
+| `kernel/notes/LIMITATIONS.md` | 2a901c462f5d6e39f9dc6786b5ab1197d5c00d4741c6937ffbc00b5d5d815d2a | 32a1da01ef3a9a77929c6b7e5a0902e706c38c12091042e8ae48e8d126be0a7f |
+| `kernel/records/INDEX.md` | 31536510544e77c6b61d870735afc328e7bdfd479f6f045e58dab2ac911b2dce | 364a3409554979f4e25fa036b7029b10dca3cfd2c116ade4a463a530b5396f75 |
+| `tools/ci/check_gate_log.py` | b3b3f3d7032237e275db9c2eb4c12dfce5afd6eefbcd289b18f3a19cc08118f3 | 46addafc1bc7d21271ce02f65e4055d1818a7a3d397b927fa571d08007081c33 |
+| `tools/ci/tests/test_check_gate_log.py` | 36e9e072ab22335d0e82678425b0782bb215dab899bc669c287ad37ddd349bc4 | 79f88992ea46bbf819a7b1e358911bb79a4c2e7d35276d6bcb3848edc318ed13 |
+| `tools/ci/tests/test_inventory.py` | 4dea3076ed02ec46d3a9c6b9a4736593e9065e0d0b506ffd19342c4f117bf3b4 | 06e57d0ae5a5bbad105991bdc9d2521bb1537c95caa9913b5b2949bcabb69214 |
+| `tools/ci/tests/test_safepath.py` | c063819bfd6bce6575432038ce57217bbee425e4612477930e9a13fbfb09ab7e | ad819363b453dfddb514553fd8b40841c06337e47757679b2a264ba29ad1a7c5 |
+| `tools/ci/tests/test_workflow_guards.py` | 45b0c92b7a9061e03d9f2b9e2e587d1ffea83023b2674e155315cf4e09cffe91 | c93075813320e86def992984362e976812228e1750209d31e892803dea22f38b |
+
+| File | sha256 |
+|---|---|
+| `docs/engineering/DXSQRT32.md` | 94834523e90eeab9fde0654cfd5260f84e9a97482395d81e1b01c30148034de9 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Closed.v` | bd44688c58c35281a56449437bb3314974a6e13282b17755ab47842cedccdfc1 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Dec.v` | 624d326c072573ff07c42e9319b03d65268cca77a37f326089e2e0062726a28f |
+| `kernel/coq/dxsqrt32/DXSQRT32_Decide.v` | 58e5d4422d610e006a0c2f467063c98fe28a943cf33d1992ced8705ddc36b5b6 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Indep.v` | 1bd6fd1b18e6b233066f2be7230946964da56aeb3e5481e1b462a33a9613a0c2 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Kernel.v` | 28ddc239a1c1e7efd06a07c8295bf2614467d111b721b6bfe74cc305a54614c8 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Main.v` | 8308973f8916f85ac7a49ce907e6f716cf6947d0075c90eaf9bbc6838c56eff6 |
+| `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v` | e36f26999b9665ded2b99b87cb97b2a8caa8e207b95e0d0d02b3be087c986203 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Norm.v` | 2d3a3d8ba38857b86dfddcb0e9bed94f77fb797d000144116e6275998af73d82 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Root.v` | 7d9202a42f3ca53894ad9833dda2a401ec0a785de033b2b0cd09f306f5de0d16 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Round.v` | 554a993ff73a31770ab946e22906bcf69d2e987c45d902b18aba14a0d2b641b3 |
+| `kernel/coq/dxsqrt32/DXSQRT32_Statement.v` | f9ed5b329c7b5401d727eb54e1f69b45fc0b0e1c933db3d67058d85d03ce28cb |
+| `kernel/coq/dxsqrt32/DXSQRT32_Val.v` | b9cce73b43085ef2617af8a229edf537b86d5c32de4a1f5494efc67316da6d7a |
+| `kernel/coq/dxsqrt32/DXSQRT32_Words.v` | b8b7673cdff3103a8c24f0e8f5ffb5ea0c14eac94cca8d5e84b264d34e8a599a |
+| `kernel/coq/dxsqrt32/FROZEN.txt` | 7bc45505c22030d81ddd22612fe549c38025fe7aee3756713f8b462a0204b13f |
+| `kernel/coq/dxsqrt32/FROZEN4.txt` | 197e668823d112c61acbf5fcf2bb6e9b6ce59bb86f76abc9b8a8b63ca73c3409 |
+| `kernel/coq/dxsqrt32/Identity.v` | 2f6abedfd51459908b034b6a5a64bdd4eaa4b41880a3c19b20a907d8ee24a4a3 |
+| `kernel/coq/dxsqrt32/dxsqrt32_core.h` | 3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8 |
+| `kernel/coq/dxsqrt32/g1.py` | 710b3b7d3aa5ed76519c092eaf2c319c13b587308fdc29088bc5c2bac0291e25 |
+| `kernel/coq/dxsqrt32/gate.json` | 203e5029badbdf4b075f53c07616bf60beaa00a1339115ee0cdb56809e4c25f0 |
+| `kernel/coq/dxsqrt32/mc_ci.sh` | 391c3a4bd99535aa10b65c5eb52228a2a3b7a6744b1cc362b14bd18ffa3ca9d3 |
+| `kernel/coq/dxsqrt32/modelcheck.c` | d5191415f8eaa4bf2877d6c5be8a237e27f97bc6162657d245ba2c175f3bd63b |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Closed_guard.v` | bf0cc8e80eeacc546c5bed75941a0e0cad02d4ae8d241a1eed12005784b43cfd |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Closed_twelve_of_thirteen.v` | b0dd646d7f25b03a63e67bd7077ee15797c67be980557ab948b831106a7eb1bc |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Kernel_hand_edited.v` | d71da21370063d5af51a0c75d4198a3de04dbb2062ca1e67e0c28b9198e222e9 |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_ModelCheck_last_k1b_plus_one.v` | 4884c22fcab1a824b162941f0abf16fcc25ffd99e284222c7cec376e916995d9 |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Round_admitted.v` | 91bedad19c9079bef988ddf1a4606e860f8605f21c21c116fc3ff8bf61ac6593 |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Statement_answer_root_plus_one.v` | 49b02f82d93bbe8a3acf4448d50861bbc18a54eddf8928e42730cd4e8ff61ebc |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Statement_core_zero.v` | 55d104cc7c7ea00aacb9b7f4694549fa6d7f8c44256356aa7636480b1d09ef22 |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Statement_indep_k1b_plus_one.v` | 64b196368bced99e7d29aab81d7932dd39f65ca94f5db145126e6827d0bd6a62 |
+| `kernel/coq/dxsqrt32/plants/DXSQRT32_Words_axiom.v` | 1462c9f41729a22c072a1d180197e29a32fee57f91c110a69e2687d0c92735a9 |
+| `kernel/records/dxsqrt32/dx8-pa1-console.txt` | 67a05fb8376a6be6d6d1931e2f738a9c7efc3a1185b24bec3d39a3300bdb893f |
+| `kernel/records/dxsqrt32/f-gate1-console.txt` | b99e4ba345e2f0828200a0da6317d5b05235e10125ac2dd5fcb46b0415544c21 |
+| `kernel/records/dxsqrt32/TOOLCHAIN.txt` | 2d9f56aaaf18d0f21c72771f0945ac04b0a3c3dba278f7e2271ebcbd7e3acc2c |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-7.txt` | a56f7f3a655d1b76dfaf6e1190b015956df1a332102a9f4fac42e9832a7ab167 |
+| `tools/ci/tests/PREDICTIONS-inventory-16.txt` | 01fafb59cbc5751a86b95996d09fb198fc64a546f9b914837948a2f373fab876 |
+| `tools/ci/tests/PREDICTIONS-safepath-4.txt` | a96d6d6b2cb5583ded0b99fff67c7b7b1fab3754bd452d3e5370d9cfdbd7b0ad |
+| `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt` | 47776995468273b2508c3ef4aeb8226e2913e5b58415d9dd456b77f80abff78e |
+| `demo/dxsqrt32/REFERENCE-sqrt32-chunks.txt` | c74f45be6e0390a149c5eedff7485a32f47578b696d249cd9891618ce9282a83 |
+| `demo/dxsqrt32/blob_check4.py` | 164197df97e12457bc4cca3d1a290a4fdeb3b79e94542c96dc12be853e40f435 |
+| `demo/dxsqrt32/c0.hlsl` | 079fba77c2ad81e514af3a296621364701655661bb11a1b182684f4673ccfcd9 |
+| `demo/dxsqrt32/check_g1v3.py` | 0ac9f4c9cd0476b95688ca5f42ad4464c99a8ee9bdd756b67b5887b69b56166f |
+| `demo/dxsqrt32/gate2.py` | 3e18854939fbce604e0b9673da14da877b34801c37d9e089240c8316b952c4fa |
+| `demo/dxsqrt32/gate3.py` | 6c974ae64a18b5634973961d6672a88a163343022b7593feb143162e0ff1721e |
+| `demo/dxsqrt32/k1b.hlsl` | bf366dbae1eed44f005061894b116f6784c9638430f707194c5e20600ba380e7 |
+| `demo/dxsqrt32/k2b.hlsl` | 928afc170b2d489c6c30adefab62e32087f90c4a36c841aa333c866c8db2805c |
+| `demo/dxsqrt32/p1b.hlsl` | abf55230b4315367969a18d386bbb716f80d8f522a02c2f7515ea4b24b7fb4c2 |
+| `demo/dxsqrt32/p2b.hlsl` | 77db88cd8b1351d728e7bf1e9ea62cb0f99a5f38f6721102c8a8a280c083ba53 |
+| `demo/dxsqrt32/pins3/K1B-O0.txt` | de1ceb529d55334e9f254007be1211e1ba1e675cdf872f6d987eb5152b40744c |
+| `demo/dxsqrt32/pins3/K2B-O0.txt` | 3037312032a7b35e9dd4827524f7fdad38587fdcfc76adf0640a848d4951b413 |
+| `demo/dxsqrt32/pins3/P1B-O0.txt` | 804fdd6ebda89482db3687e63d4fab01a961a5283b7ab7662268c184e9a9d2b9 |
+| `demo/dxsqrt32/ref.h` | 96210526f571f6e4e939b59940314ee172c8bb5bd6712f7c5d3751bc281c16d1 |
+| `demo/dxsqrt32/s1gpu2.c` | b53e79635320257b344b8dbb65ae060c37bcc1aa1005e9489f03c047e20a77f3 |
+| `demo/dxsqrt32/sha.h` | 9a3f99423f49a78a24ca0b8ec851761ffb497cf09a2179186cc7328d99ce97fb |
+| `demo/dxsqrt32/twin3.c` | 0994632fd823f93d8cea8e8d1b6a699d5b94817a8540737164ec51cb425a880e |

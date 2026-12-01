@@ -1,0 +1,9 @@
+# The DXIL blobs of the dxsqrt32 demo's kernels K1b and K2b, and the reference output stream, by sha256.
+# DXC release 1.8.2502.11 (dxcompiler and dxil), options -T cs_6_0 -E main -HV 2021 -WX -Gis -O0, with
+# dxsqrt32_core.h beside the shader or reached by -I. The recorded exhaustive runs, on the device and on WARP,
+# ran these two blobs. The stream is the reference's 2^32 results in input order, each a little-endian
+# uint32; REFERENCE-sqrt32-chunks.txt lists it in 512 chunks.
+d0395a872413fc5c379cd4d7ca86fa79325c668c6f52b54cf04bbded3bf033da  k1b-O0.cso
+5d4bd61f2dce52e5ffd9fd6f78316780c3b3b1847a387e20568f4915f7eff5c3  k2b-O0.cso
+c9d1f6d15cc804e9b80da9e9c5e714a116ad8d09ecdfbdb3c268f40f79fe3c6b  stream
+c74f45be6e0390a149c5eedff7485a32f47578b696d249cd9891618ce9282a83  REFERENCE-sqrt32-chunks.txt

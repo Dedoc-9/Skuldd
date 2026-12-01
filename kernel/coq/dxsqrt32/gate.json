@@ -1,0 +1,126 @@
+{
+ "name": "DXSQRT32",
+ "tier": "flocq4",
+ "deps": [
+  "f32"
+ ],
+ "files": [
+  "DXSQRT32_Kernel.v",
+  "DXSQRT32_ModelCheck.v",
+  "DXSQRT32_Statement.v",
+  "DXSQRT32_Dec.v",
+  "DXSQRT32_Words.v",
+  "DXSQRT32_Norm.v",
+  "DXSQRT32_Root.v",
+  "DXSQRT32_Decide.v",
+  "DXSQRT32_Val.v",
+  "DXSQRT32_Round.v",
+  "DXSQRT32_Indep.v",
+  "DXSQRT32_Main.v",
+  "DXSQRT32_Closed.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "DXSQRT32_Statement.v",
+  "sha256": "f9ed5b329c7b5401d727eb54e1f69b45fc0b0e1c933db3d67058d85d03ce28cb"
+ },
+ "generated": {
+  "dxsqrt32/DXSQRT32_Kernel.v": [
+   "dxsqrt32/g1.py",
+   "coq"
+  ],
+  "dxsqrt32/dxsqrt32_core.h": [
+   "dxsqrt32/g1.py",
+   "header"
+  ]
+ },
+ "plants": {
+  "indep-k1b-plus-one": {
+   "replace": {
+    "DXSQRT32_Statement.v": "plants/DXSQRT32_Statement_indep_k1b_plus_one.v"
+   },
+   "fails": "DXSQRT32_Indep",
+   "text": "dxsqrt32/DXSQRT32_Indep.v\", line 77, characters",
+   "class": "d conclusion",
+   "what": "DX_INDEPENDENT with K1b's word replaced by add (sqrt32_k1b b) 1. KNOWN FALSE: at b = 0 and h = 0 both kernels return 0 and add 0 1 is 1, so the mutant says 0 = 1 (MEASURED by vm_compute, own: the pre-run dx-pm1 (console d7dc0496...76fde6), Probe.v, rows (0, 0, 1)); add w 1 differs from w at every word w (ARGUED). Refused in the layer I proof dxi_independent, at the reflexivity of the branch off the core: Unable to unify \"add (policy b) 1\" with \"policy b\" (MEASURED, dx-pm1); Val.v and Round.v, which do not read DX_INDEPENDENT, compile before it"
+  },
+  "answer-root-plus-one": {
+   "replace": {
+    "DXSQRT32_Statement.v": "plants/DXSQRT32_Statement_answer_root_plus_one.v"
+   },
+   "fails": "DXSQRT32_Main",
+   "text": "dxsqrt32/DXSQRT32_Main.v\", line 78, characters",
+   "class": "d definition",
+   "what": "dx_answer with the root of the value plus 1, sqrt ((dx_val b + 1)%R). KNOWN FALSE (DX_K1B_CORRECT): K1b returns 0x3F800000 at b = 0x3F800000 (1.0) and 0x3FB504F3 at b = 0x40000000 (2.0) (MEASURED by vm_compute, own: the pre-run dx-pm1 (console d7dc0496...76fde6), Probe.v); by the proved DX_K1B_CORRECT the second is the pattern of RN32 (sqrt 2), and by Val.v's dxv_inj two different core patterns have different values, so the value of 0x3F800000 is not RN32 (sqrt (1 + 1)) (ARGUED from the proved theorems). Refused in the layer II proof file Main.v, in dxm_answer_q at exact (dxo_round ...): its type has sqrt (X) where sqrt (X + 1) is expected (MEASURED, dx-pm1; the line number is ARGUED from the term the error prints, which stands on Main.v's line 78 only); Val.v's dxv_unique, which does not read dx_answer's right side, compiles before it"
+  },
+  "core-zero": {
+   "replace": {
+    "DXSQRT32_Statement.v": "plants/DXSQRT32_Statement_core_zero.v"
+   },
+   "fails": "DXSQRT32_Norm",
+   "text": "dxsqrt32/DXSQRT32_Norm.v\", line 87, characters",
+   "class": "c premise",
+   "what": "dx_core widened from 1 <= b to 0 <= b. KNOWN FALSE (DX_K1B_CORRECT and DX_CORE_IN_DEFINED_SUBSET): at b = 0 K1b returns 0 and dx_n3_m0 0 is 0 (MEASURED by vm_compute, own: the pre-run dx-pm1 (console d7dc0496...76fde6), Probe.v), so dx_answer 0 0 fails its 0 < r and dx_n3_m0 b <> 0 fails. Refused in Norm.v, a layer I proof file (integers), not layer II: lia in the first branch of dxn_m0r, Cannot find witness, since 0 < m0 needs b <> 0 (MEASURED, dx-pm1); Root.v, Decide.v, Val.v and Round.v, which do not import Norm.v, compile after it"
+  },
+  "admitted": {
+   "replace": {
+    "DXSQRT32_Round.v": "plants/DXSQRT32_Round_admitted.v"
+   },
+   "reader": "DXSQRT32_Round.dxo_round :",
+   "words": [
+    "Admitted"
+   ],
+   "class": "e proof",
+   "what": "dxo_round (RN32 of the root of X 2^(2k) is q 2^k when q is the integer nearest the root of X) ends with Admitted, its proof removed; used by the top theorem through Main.v's dxm_answer_q. Every file compiles and the strict reader finds DXSQRT32_Round.dxo_round an unexpected assumption (MEASURED, the pre-run dx-pm1 (console d7dc0496...76fde6)). stage_pf.py refuses the file before staging (feature_row3: assumption (Admitted)), MEASURED, own"
+  },
+  "axiom": {
+   "replace": {
+    "DXSQRT32_Words.v": "plants/DXSQRT32_Words_axiom.v"
+   },
+   "reader": "DXSQRT32_Words.dxw_fbh :",
+   "words": [
+    "Axiom"
+   ],
+   "class": "f axiom",
+   "what": "dxw_fbh (fbh v = Z.log2 v when 0 < v) is an Axiom of the same statement, its proof removed; used by the top theorem through Norm.v's dxn_z. Every file compiles and the strict reader finds DXSQRT32_Words.dxw_fbh an unexpected assumption (MEASURED, the pre-run dx-pm1 (console d7dc0496...76fde6)). stage_pf.py refuses the file before staging (feature_row3: assumption (Axiom)), MEASURED, own"
+  },
+  "twelve-of-thirteen": {
+   "replace": {
+    "DXSQRT32_Closed.v": "plants/DXSQRT32_Closed_twelve_of_thirteen.v"
+   },
+   "fails": "Identity",
+   "text": "dxsqrt32/Identity.v\", line 6, characters",
+   "class": "g identity",
+   "what": "Closed.v states, under the name DXSQRT32, twelve of the thirteen parts (DX_POLICY_SPEC left out) and proves that. Refused at Identity.v: DXSQRT32_Closed.DXSQRT32_proved has type DXSQRT32_Closed.DXSQRT32 where DXSQRT32_Statement.DXSQRT32 is expected (MEASURED, the pre-run dx-pm1 (console d7dc0496...76fde6); the same file gives the same refusal in stage_pf.py's Bind.v, run dx-pfp2, console dd50cbcf...9905)"
+  },
+  "guard": {
+   "replace": {
+    "DXSQRT32_Closed.v": "plants/DXSQRT32_Closed_guard.v"
+   },
+   "reader": "is assumed to be guarded",
+   "words": [
+    "bypass_check"
+   ],
+   "class": "h guard",
+   "what": "DXSQRT32_proved from False, by a recursion whose termination check is switched off; every file compiles and the strict reader refuses the line DXSQRT32_Closed.dx_loop is assumed to be guarded (MEASURED, the pre-run dx-pm1 (console d7dc0496...76fde6)). stage_pf.py refuses the file before staging (feature_row3: checking flag, recursive definition), MEASURED, own"
+  },
+  "kernel-hand-edited": {
+   "replace": {
+    "DXSQRT32_Kernel.v": "plants/DXSQRT32_Kernel_hand_edited.v"
+   },
+   "generated": "dxsqrt32/DXSQRT32_Kernel.v",
+   "class": "b generated",
+   "what": "a copy of DXSQRT32_Kernel.v (sha256 28ddc239a1c1e7efd06a07c8295bf2614467d111b721b6bfe74cc305a54614c8) put in its place with one change and nothing else: in policy, the NaN result 2143289344 (0x7FC00000) becomes 2143289345. Not what g1.py coq prints, and the only difference is the model's (the copy holds no comment; the replaced file is named by sha256 here, ruling SR-1 (a)). The proofs refuse the changed model too (Indep.v's dxi_policy_eq, MEASURED in the pre-run dx-pm1 for the first version of this plant), a build the gate does not judge for this kind of plant. dx-gate1 ran a first version whose added comment alone made it differ: an equivalent mutant for the constant, replaced for dx-gate2"
+  },
+  "modelcheck-last-k1b-plus-one": {
+   "replace": {
+    "DXSQRT32_ModelCheck.v": "plants/DXSQRT32_ModelCheck_last_k1b_plus_one.v"
+   },
+   "fails": "DXSQRT32_ModelCheck",
+   "text": "dxsqrt32/DXSQRT32_ModelCheck.v\", line 4139, characters",
+   "class": "i model check",
+   "what": "a copy of DXSQRT32_ModelCheck.v (sha256 e36f26999b9665ded2b99b87cb97b2a8caa8e207b95e0d0d02b3be087c986203, printed by modelcheck.c version 3 from dxsqrt32_core.h) put in its place with one change and nothing else: in the last tuple of dx_mc_cases (b = 1073484106, h = 1261674404, the last of the 9 threshold cases), the output of s1_sqrt32_k1b, 1068736422, becomes 1068736423 (one byte). The model DXSQRT32_Kernel.v gives 1068736422 there (the true file compiles), so dx_mc_agrees is false on that tuple and the lemma dx_mc_agree is refused at its proof, line 4139: Unable to unify \"true\" with \"false\" (MEASURED in the pre-run dx-gp1, console 3ee73183...18fb12, row P2, in gate4.py's way); being the list's last tuple, it shows the lemma reads the list to its end (ARGUED). DXSQRT32_Kernel.v, the only file before it, compiles first. The copy names the header and the kernel in its comment as the true file does; the replaced file is named by sha256 here, not in the copy (ruling SR-1 (a)). The CI step mc_ci.sh refuses the same bytes by its compare row (fix_gate3.py, row F5)"
+  }
+ }
+}

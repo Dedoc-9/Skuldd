@@ -1,0 +1,13 @@
+The Coq Proof Assistant, version 8.20.1
+C: coqc f32/F32_Statement.v exit 0 (0 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Kernel.v exit 0 (1 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Statement.v exit 0 (0 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Dec.v exit 0 (1 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Words.v exit 0 (0 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Norm.v exit 0 (1 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Root.v exit 0 (1 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Decide.v exit 0 (1 s), 0 bytes printed
+C: coqc dxsqrt32/DXSQRT32_Indep.v exit 0 (1 s), 0 bytes printed
+S: Print Assumptions exit 0
+Closed under the global context
+DX PF COMPILED: 9 files

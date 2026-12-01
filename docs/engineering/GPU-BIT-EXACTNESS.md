@@ -6,6 +6,8 @@ READ (a source was read), MEASURED (a run produced the number), REPORTED (an age
 or ran it, not checked again), DECLARED (a vendor's promise not measured here), ARGUED (reasoned, not run or
 proved), NOT_MEASURED.
 
+Dated line, 2026-12-01: a theorem about a Coq model of two kernels below is proved; see `docs/engineering/DXSQRT32.md`.
+
 ## The statement it answers
 
 > Microsoft's Direct3D documents confirm that 32-bit GPU shaders may truncate rather than round, flush denormals to
@@ -25,7 +27,8 @@ Direct3D specifies its integer instructions exactly: 32-bit results wrap modulo 
 truncation option and no flush (REPORTED: Microsoft's assembly reference pages for iadd, umul, udiv, uaddc and ishl,
 and DXC's DXIL.rst; the integer chapter of the D3D11.3 specification was not read). Two kinds of kernel use only that:
 
-- **An integer kernel** computes the correctly rounded binary32 result with 32-bit integer operations alone.
+- **An integer kernel** computes the binary32 result that round-to-nearest-even gives for the exact value with
+  32-bit integer operations alone.
 - **A proposal and an exact decision.** The device's own fp32 result is a candidate only. An integer test compares
   the candidate with the exact value and accepts it, corrects it within a bounded number of steps, or falls back to
   the integer kernel. The device's fp32 accuracy then changes the speed, never the answer.
@@ -50,6 +53,8 @@ Three things a compiled shader must also be held to, each found in this work (ME
 
 - The reference: the output for every one of the 2^32 binary32 input patterns, computed from the operation sequence
   of the frozen sqrt32 graph (`kernel/coq/p32/Graphs.v`), with 512 chunk hashes fixed before any GPU run. MEASURED.
+  Dated line, 2026-12-01: on +0, -0, +infinity and every NaN, -infinity and negative pattern the
+  reference is the S1 policy's output (`demo/dxsqrt32/ref.h`), not the graph's; see `docs/engineering/DXSQRT32.md`.
 - Four kernels, two integer kernels and two proposal-and-decision kernels, returned output bits equal to the reference
   on all 4,294,967,296 input patterns on one hardware GPU (not named here). All four also did so on Microsoft's WARP
   software device, the first integer kernel and the first proposal kernel in their build at DXC's -O0. The output

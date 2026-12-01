@@ -9,7 +9,7 @@ Three subsystems, built apart, in one tree:
 
 | Part | What it is | Its own brief |
 |---|---|---|
-| [`kernel/`](kernel) | MathKernel: proofs about binary32 functions computed with binary64 operations, in Coq models of them (no library of them exists yet; see Not done yet); twenty-one statement files, eighteen of which their authors declare were written before their proofs (DECLARED; compose's own header claims no such order, and sincos32i's and sincos32z's say nothing of it), checked in Coq 8.20.1 with Flocq 4.2.1 | this file and [AGENTS.md](AGENTS.md) |
+| [`kernel/`](kernel) | MathKernel: proofs about binary32 functions computed with binary64 operations, and one about a Coq model of two Direct3D square-root kernels on 32-bit words, in Coq models of them (no library of them exists yet; see Not done yet); twenty-two statement files, eighteen of which their authors declare were written before their proofs (DECLARED; compose's own header claims no such order, and sincos32i's, sincos32z's and dxsqrt32's say nothing of it), checked in Coq 8.20.1 with Flocq 4.2.1 | this file and [AGENTS.md](AGENTS.md) |
 | [`orlog/`](orlog) | Ørlǫg: a prose language whose law bytes are held byte-identical across a reference interpreter and Python, C99 and Rust backends | [orlog/AGENTS.md](orlog/AGENTS.md) |
 | [`verdandi/`](verdandi) | Verðandi: the deterministic studio and renderer | [verdandi/AGENTS.md](verdandi/AGENTS.md) |
 
@@ -47,6 +47,7 @@ library, as its gate's Print Assumptions row reads: `ClassicalDedekindReals.sig_
 | `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | approved as stated |
 | `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | approved as stated |
 | `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | approved as stated |
+| `dxsqrt32` | [`DXSQRT32_Statement.v`](kernel/coq/dxsqrt32/DXSQRT32_Statement.v) | candidate |
 
 Some comments inside frozen files are wrong or stale; frozen bytes never change, so corrections sit in dated notes: for `F32_Statement.v`, `P32_Statement.v` and `EXP32_Statement.v`, those of 2026-11-14 beside Verðandi's byte-identical copies (`verdandi/mathkernel/F32/<folder>/`); for `sincos32i` and `sincos32z`, a dated
 note beside the tier: [kernel/notes/CORRECTIONS-2026-11-16.md](kernel/notes/CORRECTIONS-2026-11-16.md); for the eight
@@ -55,10 +56,11 @@ folders added later, [kernel/notes/LIMITATIONS.md](kernel/notes/LIMITATIONS.md),
 [BOUNDARIES.md](BOUNDARIES.md) row B063.
 
 "Approved as stated" means proved, and read by the owner, who confirms that each statement says what he meant and is
-as designed (2026-11-30). The statements were written, and Coq's checks of the proofs run, by AI assistants working
-for the owner. One model outside that family has read the first thirteen statement files, as the owner reports (G6;
-its text is not in this tree); no reader outside the authors' family has read the eight added later (`sincos32n`,
-`exp32a`, `floor32`, `ceil32`, `rti32`, `order32`, `bits32`, `fclink`), and no human third party has read any. A proof
+as designed (2026-11-30). `dxsqrt32`'s statement is a candidate: proved, and not yet read by the owner as approved.
+The statements were written, and Coq's checks of the proofs run, by AI assistants working for the owner. One model
+outside that family has read the first thirteen statement files, as the owner reports (G6; its text is not in this
+tree); no reader outside the authors' family has read the nine added later (`sincos32n`, `exp32a`, `floor32`,
+`ceil32`, `rti32`, `order32`, `bits32`, `fclink`, `dxsqrt32`), and no human third party has read any. A proof
 shows that the statement follows; it does not show that the statement is the right one, which rests on the owner's
 reading. A secondary verification with acceptance by a human third party would be useful further support; none has
 been made.

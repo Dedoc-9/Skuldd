@@ -493,7 +493,7 @@ def gate_console(anchor16, status='ok'):
 def needs(**res):
     d = {'inventory': {'result': 'success', 'outputs': {'matrix': '{}'}}, 'fpenv': {'result': 'success', 'outputs': {}},
          'sweep': {'result': 'success', 'outputs': {}}, 'image': {'result': 'success', 'outputs': {}},
-         'gate': {'result': 'success', 'outputs': {}}}
+         'gate': {'result': 'success', 'outputs': {}}, 'dxmc': {'result': 'success', 'outputs': {}}}
     for k, v in res.items():
         d[k]['result'] = v
     return json.dumps(d, indent=2)
@@ -877,10 +877,10 @@ def main(argv):
                                 'sweep matrix %s; fpenv matrix %s; the verdict reads %s with machines for %s'
                                 % (runners, fp_runners, legs, keys)))
         mk = ctx.texts['mk']
-        n_old = '    needs: [inventory, fpenv, sweep, image, gate]\n'
-        w_old = "want = ['fpenv', 'gate', 'image', 'inventory', 'sweep']"
+        n_old = '    needs: [inventory, fpenv, sweep, image, gate, dxmc]\n'
+        w_old = "want = ['dxmc', 'fpenv', 'gate', 'image', 'inventory', 'sweep']"
         needs_cases = (('needs-list', mk, 1),
-                       ('needs-list-plant', mk.replace(n_old, n_old.replace('gate]', 'gate, extra]'), 1),
+                       ('needs-list-plant', mk.replace(n_old, n_old.replace('dxmc]', 'dxmc, extra]'), 1),
                         mk.count(n_old)),
                        ('needs-list-plant2', mk.replace(w_old, w_old.replace(", 'sweep'", ''), 1), mk.count(w_old)))
         for cid, text, applies in needs_cases:
