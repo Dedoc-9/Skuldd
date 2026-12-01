@@ -12,6 +12,9 @@
 #              lists of each object, and every run of all 2^32 inputs per function held as predicted, the plants'
 #              counts among them. Each leg whose check held keeps its evidence, sweep-<runner>-attempt<N>, and every
 #              leg its console, sweep-console-<runner>-attempt<N>.
+#   dxmc       the C step of dxsqrt32's model check (ruling DX-5 (a)), on the sweep job's runners:
+#              kernel/coq/dxsqrt32/mc_ci.sh with GCC and then with clang, each printing the stored case file
+#              DXSQRT32_ModelCheck.v again from the header compiled as C, byte for byte, and ending in its HELD line.
 #   image      builds ci/mathkernel/Dockerfile (its base image pinned by digest) once per Dockerfile and cache scope,
 #              then compares the toolchain inside it (tools/ci/toolchain_probe.sh) with
 #              ci/mathkernel/EXPECTED-TOOLCHAIN.txt (tools/ci/check_toolchain.py). An image whose toolchain differs
@@ -200,6 +203,37 @@ jobs:
           name: sweep-console-${{ matrix.runner }}-attempt${{ github.run_attempt }}
           path: ${{ runner.temp }}/sweep/check.txt
           if-no-files-found: warn
+
+  dxmc:
+    name: dxsqrt32 model check, C step (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    # one compile and one run of 4,105 cases per compiler (runner times NOT_MEASURED)
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: The dxsqrt32 model check's C step (mc_ci.sh) with GCC and clang
+        run: |
+          set -euo pipefail
+          command -v gcc >/dev/null || { echo "REFUSED: gcc is not on this runner" >&2; exit 2; }
+          # clang, or else the clang-<version> whose path sort -V puts last among the folders of the PATH, as the
+          # fpenv job finds it
+          CLANG=$(command -v clang || (IFS=:; for d in $PATH; do ls -d "$d"/clang-[0-9]* 2>/dev/null; done) \
+            | sort -V | tail -n 1 || true)
+          [ -n "$CLANG" ] || { echo "REFUSED: no clang on this runner" >&2; exit 2; }
+          for cc in gcc "$CLANG"; do
+            CC="$cc" sh kernel/coq/dxsqrt32/mc_ci.sh kernel/coq/dxsqrt32 | tee "$RUNNER_TEMP/dxmc.txt"
+            verdict=$(tail -n 1 "$RUNNER_TEMP/dxmc.txt")
+            if ! printf '%s\n' "$verdict" | LC_ALL=C grep -Eq '^DX MC CI HELD: '; then
+              echo "REFUSED: mc_ci.sh with $cc did not end in its HELD line: $verdict" >&2
+              exit 1
+            fi
+          done
 
   image:
     name: Build the Coq/Flocq image and check its toolchain
@@ -492,7 +526,7 @@ jobs:
 
   verdict:
     name: MathKernel verdict
-    needs: [inventory, fpenv, sweep, image, gate]
+    needs: [inventory, fpenv, sweep, image, gate, dxmc]
     # always(), never !cancelled(): a skipped job reports Success to a required check (GitHub's docs), so a cancelled
     # run could read as passing. With always() the verdict of a cancelled run runs, and fails at its first step
     # (ARGUED; not run on GitHub).
@@ -509,7 +543,7 @@ jobs:
           import os
           import sys
           needs = json.loads(os.environ['NEEDS'])
-          want = ['fpenv', 'gate', 'image', 'inventory', 'sweep']
+          want = ['dxmc', 'fpenv', 'gate', 'image', 'inventory', 'sweep']
           bad = []
           if sorted(needs) != want:
               bad.append('the jobs needed are %s, not %s' % (', '.join(sorted(needs)), ', '.join(want)))

@@ -11,9 +11,11 @@ prove (its statement is withheld from this tree); the guarantee tables of `docs/
 and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents that state a proved or measured result
 (`README.md`, `AGENTS.md`, `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`, `kernel/notes/LIMITATIONS.md`,
 `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, `kernel/notes/CORRECTIONS-2026-11-16.md`, the paper, the ledger,
-`docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`,
-`kernel/records/INDEX.md`, `kernel/records/bits32/TRANSCRIPTION.md`, `kernel/hardening/plants/PLANT-LABELS.md`,
-`kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, and the comments of `.github/workflows/`). One row stands for one
+`docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`,
+`kernel/runtime/README.md`, `kernel/records/INDEX.md`, `demo/dxsqrt32/` (its comments and hash lists),
+`kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
+`kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, and the comments of
+`.github/workflows/`). One row stands for one
 stop of one claim, or of a group of claims that share it. As THEOREMS.md says, the imported documents of `orlog/` and
 `verdandi/` and the comments inside frozen files keep their own words: their claims have no rows here, except where
 Skuldd's own documents cite them. Sentences graded ARGUED or DESIGNED that claim no result (the paper's section 6)
@@ -74,23 +76,27 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 
 ### B003 The builds of Coq and Flocq, the image, and the hosts that ran the gates
 - Claim: the gate verdicts of the proved table (the first thirteen rows held on one host and on GitHub-hosted runners,
-  the last eight on one host)
+  the last nine on one host)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
 - Stop: Coq 8.20.1 and Flocq 4.2.1 as built in the pinned container image, and on GitHub's runners as built from opam
 - Kind: trust
 - Covers beyond: each gate rechecks with coqchk every outside library of its folder's closure, each named by the
   sha256 of its file (MEASURED, the gate consoles: 295 for `f32`, `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`,
-  303 for `p32`, `p32r`, `exp32` and `exp32r` in their consoles there, up to 312 for `fclink`, row B078); in CI each
+  303 for `p32`, `p32r`, `exp32` and `exp32r` in their consoles there, up to 312 for `fclink`, row B078, and for
+  `dxsqrt32` 304, whose console `THEOREMS.md` names by its sha256 and whose local runs' image, Coq version
+  and libraries `kernel/records/dxsqrt32/TOOLCHAIN.txt` records, a record no gate checks yet (ruling NP-13 (b));
+  in CI each
   library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, which lists 314, the 5 of `bits32`
   and `fclink` from one CI run (row B078); a second build chain held the gates of the
   first thirteen folders on 2026-11-18, run 44211905832 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); no
-  second build or Coq release has run the eight folders added later (NOT_MEASURED)
+  second build or Coq release has run the nine folders added later (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
 ### B004 That a statement says what its owner meant
-- Claim: the statements are the right ones (G1's and G6's question); every statement is approved as stated: proved,
-  and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30)
+- Claim: the statements are the right ones (G1's and G6's question); the twenty-one statements are approved as stated:
+  proved, and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30); and
+  dxsqrt32's is a candidate: proved, and not yet read by the owner as approved
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`,
   `kernel/notes/LIMITATIONS.md`
 - Stop: whether a statement's text says what its owner meant
@@ -792,19 +798,27 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
 - Proof again: later: only if Coq prints SPEC32 to C, as FCLINK prints the programs' shapes; no such statement is
   planned
 
-## 4. The DirectX work, whose proof is Push B's
+## 4. The DirectX work
+
+A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject of
+`dxsqrt32.DXSQRT32_Statement.DXSQRT32`, proved by `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved` (landed with Push
+B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof stops, and
+`docs/engineering/DXSQRT32.md` is its conclusion. The other two kernels, K1 and K2, are covered by no statement.
 
 ### B080 sqrt32 bit-exact on a Direct3D 12 GPU and on WARP
 - Claim: four sqrt32 kernels whose output bits only 32-bit integer operations decide returned the frozen reference's
   bits on all 4,294,967,296 inputs on one hardware GPU; all four also did so on Microsoft's WARP (the first integer
   kernel and the first proposal kernel in their build at DXC's -O0)
-- Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/paper/SYSTEM-GUARANTEES.md`
-- Stop: no proof: the kernels' logic over Direct3D's integer semantics is not proved in this tree
+- Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/paper/SYSTEM-GUARANTEES.md`,
+  `docs/engineering/DXSQRT32.md`, `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt`
+- Stop: for K1 and K2, no proof: their logic over Direct3D's integer semantics is not proved in this tree; for K1b and
+  K2b, the proof stops at their Coq model (rows B107 to B113)
 - Kind: layer
 - Covers beyond: the exhaustive runs and their plants (MEASURED, `docs/engineering/GPU-BIT-EXACTNESS.md`)
 - Grade: MEASURED
-- Proof again: Push B: the DirectX proof of the kernels K1b and K2b over a model of the unsigned 32-bit subset
-  (rulings ST-1 and S280-15 (a)), its model and the shipped HLSL emitted from one source (ruling S280-16 (a))
+- Proof again: now: K1b's and K2b's Coq model, `dxsqrt32.DXSQRT32_Statement.DXSQRT32`, is gated in this tree (rulings
+  ST-1, S280-15 (a) and S280-16 (a)); K1 and K2 are covered by no statement, and a run on a device is measured, never
+  proved (row B082)
 
 ### B081 Direct3D's integer semantics
 - Claim: Direct3D specifies 32-bit integer operations exactly, with no error allowance
@@ -818,7 +832,8 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
 
 ### B082 DXC, the driver's compiler and the GPU
 - Claim: the exhaustive GPU runs of row B080
-- Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`
+- Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`,
+  `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt`
 - Stop: one DXC release, one driver, one device, and WARP; other vendors and drivers are not measured
 - Kind: trust
 - Covers beyond: the pinned DXIL operation lists and the exhaustive runs (MEASURED,
@@ -828,13 +843,131 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
 
 ### B083 Faults and tampering
 - Claim: the exhaustive GPU runs of row B080
-- Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`
+- Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`
 - Stop: every result assumes hardware that executes its instructions as specified, in runs no one alters
 - Kind: trust
 - Covers beyond: a mismatch with the reference shows that a run was wrong, not why (ARGUED,
   `docs/engineering/GPU-BIT-EXACTNESS.md`)
 - Grade: ARGUED
 - Proof again: never: no proof covers a fault or a person
+
+### B107 DXSQRT32: the model, not the header
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `CHANGES-AFTER-IMPORT.md`, `docs/engineering/DXSQRT32.md`
+- Stop: the statement is about the Coq model `kernel/coq/dxsqrt32/DXSQRT32_Kernel.v`; that the core header
+  `kernel/coq/dxsqrt32/dxsqrt32_core.h` has the model's meanings in HLSL or in C is not stated (the statement's
+  header, WHAT IS NOT STATED)
+- Kind: layer
+- Covers beyond: the gate compares both files with what `kernel/coq/dxsqrt32/g1.py` prints, byte for byte
+  (MEASURED, gate console sha256 b99e4ba345e2f0828200a0da6317d5b05235e10125ac2dd5fcb46b0415544c21, listed in
+  `kernel/records/INDEX.md`); the generator's
+  rendering table gives, row by row, the condition under which its Coq and header texts mean the same on 32-bit
+  words (ARGUED: read, not proved, `kernel/coq/dxsqrt32/g1.py`); Coq checks by computation that the model gives the
+  values of the 4,105 tuples stored in `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v` (MEASURED at every gate run: a
+  sample, C's expansion only), and the CI step prints that file again from the header compiled as C (MEASURED on one
+  host: `kernel/coq/dxsqrt32/mc_ci.sh` version 2 with clang and version 1 with gcc 14.2.0 in the pinned image, consoles
+  sha256 0597765eba84e53955512e2a861ff5c9c2fe62ce6f2ab53844467bc263993952 and
+  9165970e6423f3fb71e57ba7165328b2dd33dd07282896f3c25e077633220c65, not in this tree, and version 3 with clang 22.1.8 on
+  2026-12-01 (console sha256 be4e4a911a727b01c76b5fa752b9945120e8807291ece9cd88dc227334b80b3b) and, in the NP-18 dry run
+  on the same bytes, with gcc 14.2.0 in the pinned image (console sha256
+  e981fb648c1651ad2091c8136be221da3286803727bd77d9b607e118de97a6bd), not in this tree; on
+  GitHub's runners, where `.github/workflows/mathkernel-linux.yml` runs it with GCC and clang, NOT_MEASURED before this
+  push's first run)
+- Grade: MEASURED, ARGUED, NOT_MEASURED
+- Proof again: never: what HLSL or C text means is a compiler's matter (row B006); a printer proved in Coq would
+  move the trust to a semantics of those languages, not remove it
+
+### B108 DXSQRT32: the rendering table's conditions
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`, as it bears on the core header of kernel/coq/dxsqrt32
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/DXSQRT32.md`
+- Stop: the header has the model's meaning only under the table's conditions: in C, an int no wider than 32 bits;
+  every shift amount below 32; the argument of firstbithigh not 0 (the C shim uses __builtin_clz); HLSL's select
+  evaluating both arms, both total. The statement states the second and third only of four words of the model that stand
+  for firstbithigh's argument and for the three shift amounts that depend on the input, on core inputs; that they stand
+  for them is read, not stated (the statement's header, DX_CORE_IN_DEFINED_SUBSET); the eighteen amounts written as
+  numbers and the loop's 2 i - 24 are read in the text. HLSL's select and C's int width are in no theorem (read in
+  the rows 3 to 5 and 15 of `kernel/coq/dxsqrt32/g1.py`)
+- Kind: trust
+- Covers beyond: `DX_CORE_IN_DEFINED_SUBSET`, a part of `dxsqrt32.DXSQRT32_Statement.DXSQRT32` (GATED); the
+  other conditions are read in the rows of `kernel/coq/dxsqrt32/g1.py` (ARGUED)
+- Grade: GATED, ARGUED
+- Proof again: never: a language's rule is the compiler's (row B006)
+
+### B109 DXSQRT32: the device's own square root
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/DXSQRT32.md`
+- Stop: the device's 32-bit floating-point square root is not modelled; K2b's proposal is any 32-bit word, and
+  how often a device's proposal is accepted is not stated
+- Kind: model
+- Covers beyond: K2b's output is an answer for every proposal word and equals K1b's (`DX_K2B_ANY_PROPOSAL` and
+  `DX_INDEPENDENT`, parts of `dxsqrt32.DXSQRT32_Statement.DXSQRT32`: GATED); the rate of acceptance on a device
+  is NOT_MEASURED here
+- Grade: GATED, NOT_MEASURED
+- Proof again: never: the acceptance rate is a device's measurement; the output needs no property of the device's
+  square root (`DX_K2B_ANY_PROPOSAL`)
+
+### B110 DXSQRT32: DXC, the driver's compiler and the device
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`, as it bears on shaders compiled from the core header of
+  kernel/coq/dxsqrt32
+- Claimed in: `docs/GUARANTEES-LEDGER.md`, `docs/engineering/DXSQRT32.md`, `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt`
+- Stop: that DXC compiles the header, and that a GPU driver and a GPU execute the result, with Direct3D's integer
+  semantics
+- Kind: trust
+- Covers beyond: DXC 1.8.2502.11 at -O0 compiles the two kernel shaders over the header to the blobs of the
+  recorded runs (MEASURED, check console sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9;
+  the rebuild of ruling NP-11 (a): on 2026-12-01 a clean copy of the shipped files gave K1b's and K2b's blobs again,
+  byte for byte, and the control's and the plants' blobs equal the earlier study's, console sha256
+  6c2aa77067874f6bf177ecf33f0a373f78a94f115282356ff16eba68de06aa0e, not in this tree); those runs returned the frozen
+  reference's bits on all 2^32
+  inputs on one GPU and on WARP
+  (MEASURED, row B080, `docs/engineering/DXSQRT32.md`); Direct3D's integer semantics (DECLARED, row B081,
+  `docs/engineering/GPU-BIT-EXACTNESS.md`); the -O0/-Od flag comparison of the earlier study's gate (MEASURED, its
+  report not in this tree); other devices, drivers and DXC releases (NOT_MEASURED)
+- Grade: MEASURED, DECLARED, NOT_MEASURED
+- Proof again: never: a compiler, a driver and a device are measured per run (row B082)
+
+### B111 DXSQRT32: inputs outside the core
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/DXSQRT32.md`
+- Stop: IEEE 754's squareRoot outside the positive finite patterns is not stated; the kernels' own convention
+  is: +0, -0 and +infinity are returned as they are, and every NaN, -infinity and negative pattern that is not
+  zero gives 0x7FC00000, so a NaN's sign and payload are not kept; no exception flag is modelled
+- Kind: input class
+- Covers beyond: `DX_POLICY_SPEC`, a part of `dxsqrt32.DXSQRT32_Statement.DXSQRT32`, states the output of the Coq
+  model on every such pattern (GATED); flags (NOT_MEASURED)
+- Grade: GATED, NOT_MEASURED
+- Proof again: later: a successor statement could relate the convention to IEEE 754's clauses where they meet
+
+### B112 DXSQRT32: Flocq's reading of binary32
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/DXSQRT32.md`
+- Stop: that Flocq's `Bits.b32_of_bits` is IEEE 754's binary32 decoding, `Binary.B2R` at 24 and 128 a binary32's
+  value, and `round radix2 (FLT_exp (-149) 24) ZnearestE` binary32's rounding to nearest, ties to even, where the
+  result does not overflow (the format in the statement has no upper bound)
+- Kind: trust
+- Covers beyond: the statement's header names this trust (DECLARED, `kernel/coq/dxsqrt32/DXSQRT32_Statement.v`,
+  WHAT IT TRUSTS); that each result is a finite pattern, below 0x7F800000, is stated (GATED,
+  `dxsqrt32.DXSQRT32_Statement.DXSQRT32`)
+- Grade: DECLARED, GATED
+- Proof again: never: that a formalisation is the standard's encoding is a reading of the standard's text (as row
+  B068)
+
+### B113 DXSQRT32: its gate, on one host
+- Claim: `dxsqrt32.DXSQRT32_Statement.DXSQRT32`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `kernel/records/INDEX.md`, `docs/engineering/DXSQRT32.md`
+- Stop: its gate ran on one host only, under the owner's anchor, with --recheck, on a copy of `kernel/coq`
+  (one run, on 2026-12-01 UTC, whose console this tree holds; the four earlier runs listed in `kernel/records/INDEX.md`
+  had neither the anchor nor --recheck); the harness has not run on it
+- Kind: trust
+- Covers beyond: the gate held 55 of 55, its Print Assumptions exactly the four axioms (MEASURED, its
+  console in this tree, sha256 b99e4ba345e2f0828200a0da6317d5b05235e10125ac2dd5fcb46b0415544c21, listed in
+  `kernel/records/INDEX.md`); the local runs' image,
+  Coq version and libraries are recorded in `kernel/records/dxsqrt32/TOOLCHAIN.txt`, which no gate checks yet
+  (DECLARED, ruling NP-13 (b)); the coverage check that `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header reports
+  (MEASURED once, dx-tc1cover2-run1, console sha256 56763fb94239acf25cd1bdcbbc4ddf1643cc0b7b679dfc49d95491e706a80448,
+  not in this tree)
+- Grade: MEASURED, DECLARED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
 
 ## 5. The other guarantees and measured sentences
 
@@ -1037,3 +1170,26 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   runners (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a run time is measured per machine, not proved
+
+### B114 DXSQRT32: the conclusion's text searches, counts and readings of Print Assumptions
+- Claim: the sentences of the conclusion of the DirectX work graded MEASURED that report a text search, a count or a
+  line of the files of kernel/coq/dxsqrt32 (in its Prior art: that no file names Flocq's or Coq's square-root
+  functions; the lines cited and the 4,105 tuples of the model check; the files that call vm_compute, lia and lra,
+  and that none uses native_compute or primitive integers, floats or arrays; what the decoding copy holds), and
+  those that report which axioms Print Assumptions printed for the exports of the folder's proofs in runs outside
+  the gate (rows S3 and P5 of its Prior art, and its paragraph on DX_INDEPENDENT), and THEOREMS.md's paragraph on
+  DX_INDEPENDENT
+- Claimed in: `docs/engineering/DXSQRT32.md`, `THEOREMS.md`, `kernel/records/INDEX.md`
+- Stop: each search and count was made once, on the folder's files; a text search shows what the files' text holds,
+  not what Coq loads, and does not reach the libraries they import; the axioms were read from the consoles of runs
+  outside the gate, one of them paired with the order of its run's file, and no gate row checks the axioms of any
+  export but those of the closing theorem (row B113)
+- Kind: trust
+- Covers beyond: the folder's files, which a reader can search again (MEASURED, `kernel/coq/dxsqrt32`); the console
+  of the Print Assumptions run of DX_INDEPENDENT's proof (MEASURED, its console in this tree, listed in
+  `kernel/records/INDEX.md`); an earlier run's console and its Print Assumptions file (MEASURED, records kept outside
+  this tree, sha256 f90af540889089c0ace21b4ce2915bc67e39133205c0c98b001614903906b2f0 and
+  ccae360c83da0ab9fde9f89a5b49c4004b15bdcfceaa15a06d21961c28c87063)
+- Grade: MEASURED
+- Proof again: never: a text search, a count and the reading of a console are measured on the files and runs as they
+  stand, not proved

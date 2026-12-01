@@ -1,0 +1,19 @@
+add 5
+and 41
+br 37
+call dx.op.bufferStore.i32#69 1
+call dx.op.cbufferLoadLegacy.i32#59 1
+call dx.op.createHandle#57 2
+call dx.op.threadId.i32#93 1
+call dx.op.unaryBits.i32#33 1
+extractvalue 1
+icmp 29
+load 170
+lshr 16
+or 60
+phi 2
+ret 1
+select 1
+shl 74
+sub 54
+zext 25

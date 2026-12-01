@@ -1,14 +1,17 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# Records of the gated folders added in Push A
+# Records of the gated folders added in Push A and Push B2
 
 The gate and sweep records of the eight gated folders that Push A adds (`sincos32n`, `exp32a`, `floor32`, `ceil32`,
 `rti32`, `order32`, `bits32` and `fclink`), kept under the owner's ruling S280-12 (a) of 2026-11-22 (adopted by his
 representation). Every record is listed below by name and sha256, red runs included and named as red. A record that
 holds no detail of the authors' host is in this tree, byte for byte as it ran, under `kernel/records/<folder>/`. A
 record that holds one is not in this tree and is cited here by its sha256 only: every gate console and every monitor
-of the guard holds the host's memory figures (and most of them a local path), so no gate console is in this tree.
-Written by the assistant on 2026-11-22 with Push A's batch; the section on `kernel/records/ib32/`, the integer-bit
-caller's sweep record of ruling IB-1 (a), was added with Push B0 on 2026-11-28.
+of the guard holds the host's memory figures (and most of them a local path), so no gate console of those eight
+folders is in this tree. Written by the assistant on 2026-11-22 with Push A's batch; the section on
+`kernel/records/ib32/`, the integer-bit caller's sweep record of ruling IB-1 (a), was added with Push B0 on
+2026-11-28. The last section, on `kernel/records/dxsqrt32/`, the records of the folder `dxsqrt32` that Push B2
+adds, was added on 2026-12-01; its two consoles ran with the guard's host lines written to a separate file, so they
+hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30).
 
 How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
 it shows and what it does not show. Every run below ran once, on the authors' one x86-64 Windows host, by the authors
@@ -354,3 +357,86 @@ The program itself is frozen in `kernel/coq/fclink` (its `FROZEN.txt` and `FROZE
 
 Neither shows GCC, Linux, arm64 or GitHub's runners (NOT_MEASURED), NaN payloads (the program compares a NaN as
 NaN-ness only), or the C library's floorf and ceilf, which are linked, not scanned.
+
+## dxsqrt32: its gate run, its Print Assumptions run and its toolchain record (`kernel/records/dxsqrt32/`)
+
+Two runs of `dxsqrt32` wrote the guard's host lines to a separate file, kept outside this tree, so that their
+consoles hold no detail of the authors' host; both consoles are here, byte for byte (ruling NP-14 (a)). The earlier
+runs' consoles hold the host's memory figures and a local path, and are cited by sha256 only.
+
+- `kernel/records/dxsqrt32/f-gate1-console.txt` (in this tree), the final run, given the owner's anchor, with --recheck
+  sha256 b99e4ba345e2f0828200a0da6317d5b05235e10125ac2dd5fcb46b0415544c21
+  Shows: "DXSQRT32 GATE4 HELD: 55 of 55", anchor 197e668823d112c6.
+  Does not show: anything on another host or Coq build; anything about the header compiled by a C compiler or DXC,
+  a driver or a device.
+- `kernel/records/dxsqrt32/dx8-pa1-console.txt` (in this tree), Print Assumptions of
+  `dxsqrt32.DXSQRT32_Indep.dxi_independent` (the part `DX_INDEPENDENT`), outside the gate
+  sha256 67a05fb8376a6be6d6d1931e2f738a9c7efc3a1185b24bec3d39a3300bdb893f
+  Shows: "Closed under the global context".
+  Does not show: the axioms of another theorem; no gate row checks it.
+  The console holds the answer only; the command, `Print Assumptions dxi_independent.`, is the run's `Show.v`, sha256
+  925ef89a4388881bead50484d5c3896faeeff8734b3e76e510bea96df1ebb51e, not in this tree.
+- `kernel/records/dxsqrt32/TOOLCHAIN.txt` (in this tree), the toolchain record of the local runs (ruling NP-13 (b))
+  sha256 2d9f56aaaf18d0f21c72771f0945ac04b0a3c3dba278f7e2271ebcbd7e3acc2c
+  Shows: the pinned image by its id, the Coq version and 304 library files, each by its sha256 as the image holds
+  them; its header names the check of 2026-11-29 that found it covers every outside library of the folder's
+  modules (dx-tc1cover2-run1, console sha256 56763fb94239acf25cd1bdcbbc4ddf1643cc0b7b679dfc49d95491e706a80448, not
+  in this tree).
+  Does not show: that a gate run used that toolchain: no gate checks this record yet, which departs from ruling
+  TC-1 (a)'s check on every run until one does. CI's runs are recorded by `ci/mathkernel/EXPECTED-TOOLCHAIN.txt` and
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt`.
+
+Earlier runs, not in this tree, on a scratch copy of the tree that held the folder before this push's changes to its
+header comments; none was given the owner's anchor and none ran with --recheck. None of the runs listed here was red.
+The list holds the runs this push's texts cite, not every run made while the folder was built; red runs of earlier
+versions of its checks are recorded outside this tree.
+
+- `dx-gate1-console.txt`, sha256 e909a6a195106f613f55b7517c71562a2dde2aba1984bb725dd60774ca7d606a
+  monitor 85bf85dfb3b57288294221df0493fc357a5b2dc74b32d070a5e998c0e97e80ae
+  Shows: "DXSQRT32 GATE4 HELD: 51 of 51".
+- `dx-gate2-console.txt`, sha256 ed8c7e869c7cc521caae9b6f6e4ee1ea9c2442d25b5e0c57e1d1749e7de97e46
+  monitor cbe41fb171ed7b1356f5e677f49397020770944394696ce21c205b4b44feb640
+  Shows: "DXSQRT32 GATE4 HELD: 51 of 51".
+- `dx-gate3-console.txt`, sha256 8801fb85f4c743564b827fb803072227cce0f6905f40276674f014c6167099b6
+  monitor 4a1502cda4324ff973433e9f4e60d3df0108fef6dab880d27bf1f82fa3708a5d
+  Shows: "DXSQRT32 GATE4 HELD: 54 of 54".
+- `dx-gate4-console.txt`, sha256 a9b704c18628b93b6038beacf80d0d1e1dbe561f0c0cc40d909d1812cfabf9b6
+  monitor cbc71c998ca70455dafa513334833008c6933ab9030f93a2e56510da6c15b3ca
+  Shows: "DXSQRT32 GATE4 HELD: 54 of 54", on the folder's files before this push's header changes.
+- `dx-pfi1-console.txt`, sha256 1d3b059e170b794b032045e8bc0461499bf8aee1401f526399fe527cd6b44117
+  Shows: Print Assumptions of `dxi_independent`, "Closed under the global context".
+- `dx-pf3-console.txt`, sha256 f90af540889089c0ace21b4ce2915bc67e39133205c0c98b001614903906b2f0, and its Print
+  Assumptions file `Show.v`, sha256 ccae360c83da0ab9fde9f89a5b49c4004b15bdcfceaa15a06d21961c28c87063
+  Shows: 24 answers in the file's order: no axiom for the nine integer exports, `dxi_independent` and `dxi_policy`; the
+  four axioms for the thirteen others; on the proofs before this push's header changes.
+- `dx-mc5-console.txt`, sha256 9165970e6423f3fb71e57ba7165328b2dd33dd07282896f3c25e077633220c65
+  Shows: `mc_ci.sh` version 1 in the pinned image: gcc 14.2.0 printed the stored `DXSQRT32_ModelCheck.v` byte for
+  byte.
+
+The earlier GPU study of 2026-11-18, whose runs `docs/engineering/DXSQRT32.md` and `docs/GUARANTEES-LEDGER.md`
+section 4 cite, left these records. None is in this tree: those that name the device's driver or the OS are cited
+by sha256 only, and the demo ships no run record (ruling S280-18 (a)).
+
+- `v3-v3a-K1B.txt` and `v3-v3a-K2B.txt`, the GPU runs of K1b and K2b
+  sha256 2b5963b1468ea1e7582983c10b04ecfa62eb2d8c61cc9d496132e3d8404e0a66 and
+  9e920fe62cce2d4212c3c28a9b788e06c60141e6bd934d76ddd4957463de6f94
+  Shows: "reference chunks equal to the frozen list 512 of 512, mismatches 0" for each. Does not show: anything
+  about another device, driver or DXC release.
+- `v3-v3a-K1B-warp.txt` and `v3-v3a-K2B-warp.txt`, the same on WARP
+  sha256 f48cb36da143fed07661abc89c759cbe6395354429e6e72962797ad2e7a5ee64 and
+  383d082bfca485a70a82e450376be94f465b93d030dd4e3c53ae2875adbcb781
+- `EXACT-REGISTRY.txt`, the blobs each run compiled
+  sha256 0b489c9bfc8db326a93dac7d37ab51f94b2979811fc3b1c1c7147fa47fb46f4b
+- `REFERENCE-sqrt32-chunks.txt`, the reference's 512 chunk hashes, frozen before any GPU run
+  sha256 c74f45be6e0390a149c5eedff7485a32f47578b696d249cd9891618ce9282a83
+  Does not show: that the reference is right (the next record).
+- `check2-run1.txt`, the integer bracket check of the reference
+  sha256 0e253d674788475680229acfe6d9a3f1901a02733429a694e2d4311f1601c854
+  Shows: "chunks equal to the frozen list 512 of 512; core inputs 2139095039; corrected bracket failures 0".
+- `verdict3-v3a.txt`, the study's verdict
+  sha256 e3d4cccf5feed8626b298690ea93cbd1dac8a66f52b9fb83c3c6397321b00e73
+- `dx-blob4-console.txt`, the blob check of the header's kernels against the registry's blobs, 2026-11-29
+  sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9; its host output
+  30e824379a79eb646b821916535fbc2375625c2f8dae4f5a7ea1a144b49e635d
+  Shows: "DX BLOB CHECK v3 HELD: 15 of 15 rows" (the script is version 4). Does not show: what a driver compiles
+  the blobs into.

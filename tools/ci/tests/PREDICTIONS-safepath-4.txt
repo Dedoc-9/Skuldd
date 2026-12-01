@@ -1,0 +1,12 @@
+# Predictions for tools/ci/tests/test_safepath.py, fourth file: the verdict job's first step with its sixth job,
+# dxmc (ruling TW-1 (a) of 2026-12-01). Written by the assistant on 2026-12-01, before any run of these cases; its
+# sha256 was recorded then, and no line changes after it. The format is that of PREDICTIONS-safepath.txt, with the
+# outcome "retired" of PREDICTIONS-safepath-2.txt. V3, V4 and V5 are retired, not edited: their lines hold for the
+# five-job step they were written for, and V4's text names the five jobs. V6, V7 and V8 run the same three runs,
+# with NEEDS naming fpenv as failed and dxmc, inventory, sweep, image and gate as succeeded.
+V3-honest | retired | - | the step now needs six jobs; replaced by V6-honest
+V4-control | retired | - | the step now needs six jobs and its success line names them; replaced by V7-control
+V5-guarded | retired | - | the step now needs six jobs; replaced by V8-guarded
+V6-honest | 1 | REFUSED: not every job of this run succeeded: fpenv: failure | no json.py, unset
+V7-control | 0 | every job of this run succeeded: dxmc, fpenv, gate, image, inventory, sweep | json.py, unset: it passes
+V8-guarded | 1 | REFUSED: not every job of this run succeeded: fpenv: failure | json.py there, set: the honest result

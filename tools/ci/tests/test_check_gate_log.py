@@ -11,14 +11,15 @@
 # --repo-data builds every input from this repository's own files, so it runs anywhere, CI included, and runs every
 # case of tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt, PREDICTIONS-check_gate_log-repo-2.txt (read in
 # this mode only: the honest cases of the folders gated after the first file was frozen) and -repo-3.txt to
-# -repo-6.txt (also this mode only: r01-r09, the cases of ruling RD-2 (a)). For each gated folder the
+# -repo-6.txt (also this mode only: r01-r09, the cases of ruling RD-2 (a)) and -repo-7.txt (also this mode only: the
+# honest cases of dxsqrt32 and r10, the case of ruling NP-3 (a)). For each gated folder the
 # test writes the console
 # gate4.py prints for a --recheck run that holds, in its exact form: the header with the sha256 of the tree's
 # kernel/coq/gate/gate4.py, the anchor (the sha256 of the folder's FROZEN4.txt), every row gate4.py prints for that
 # folder (its freeze-list rows, its generated files, its and its deps' compile and coqchk rows, the identity row with
 # the axiom count of the tier's expected-pa file, its plants), and one "checked in this run" line for every library of
 # kernel/coq/EXPECTED-CI-LIBRARIES.txt with its sha256. Then the same plants as the saved-log mode (p01-p30, q01-q10),
-# four of its own (s01-s04), r01-r09 (r09 runs a copy of the checker with one judge constant planted, the only case
+# four of its own (s01-s04), r01-r10 (r09 runs a copy of the checker with one judge constant planted, the only case
 # that does) and the usage errors. What this mode does not show: that a real gate prints
 # these lines (the saved-log mode and every CI gate job show that); rows 11, 12, 14 and 15 hold on its honest
 # consoles by construction (the test writes the libraries, the axiom count and Closure.out from the files the checker
@@ -73,12 +74,14 @@ PRED_REPO = os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo.txt')
 PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),)
 # Cases added later in the --repo-data mode only: repo-2, the honest cases of the folders gated after PRED_REPO was
 # frozen; repo-3 to repo-6, the cases of ruling RD-2 (a) (row 14's list of modules allowed outside the closure, and
-# its rule for the identity's module).
+# its rule for the identity's module); repo-7, the honest cases of dxsqrt32 and the case of ruling NP-3 (a)
+# (dxsqrt32's model check on row 14's list).
 PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-3.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-5.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-6.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-6.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-7.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')
@@ -638,7 +641,8 @@ def identity_out_of_files(coq):
         rb(fz)))
 
 
-ROW14_LINE = b"ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'})}"
+ROW14_LINE = (b"ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'}),\n"
+              b"                 'dxsqrt32': frozenset({'DXSQRT32_ModelCheck'})}")
 
 
 def planted_checker(ctx, cid):
@@ -774,6 +778,11 @@ def ci_cases(ctx):
         out.append(('r09-identity-on-row14-list', lambda: (ci_args(
             ctx, 'r09-identity-on-row14-list', 'f32', closure=lambda c: one(c, '  MKF.f32.Identity\n', '')),
             planted_checker(ctx, 'r09-identity-on-row14-list')), None))
+        # PREDICTIONS-check_gate_log-repo-7.txt: dxsqrt32's model check out of the identity's closure and compiled by
+        # the gate, on row 14's list (ruling NP-3 (a))
+        out.append(('r10-dxsqrt32-modelcheck-outside', lambda: ci_args(
+            ctx, 'r10-dxsqrt32-modelcheck-outside', 'dxsqrt32',
+            closure=lambda c: one(c, '  MKF.dxsqrt32.DXSQRT32_ModelCheck\n', '')), None))
     # PREDICTIONS-check_gate_log-addendum1.txt (both modes)
     out.append(('p31-deps-not-a-folder-name', lambda: ci_args(ctx, 'p31-deps-not-a-folder-name', 'p32', tree=edit_file(
         'p32/gate.json', bone(b'"deps": ["f32"]', b'"deps": ["F32"]'))), None))

@@ -33,7 +33,8 @@
 #     tree (name, tier, files, deps, axiom list, gate) is what the anchor fixes.
 #  14 completeness: kernel/coq/<f>/out4/Closure.out (the gate's "Print Libraries" of the identity) lists
 #     MKF.<f>.<stem> for every file of gate.json "files", except the modules ROW14_OUTSIDE names for <f> (now ieee64's
-#     P32_IEEE_Check and EXP32_IEEE_Check, which its identity does not load), each of which this gate run's log must
+#     P32_IEEE_Check and EXP32_IEEE_Check, which its identity does not load, and dxsqrt32's DXSQRT32_ModelCheck, which
+#     its identity does not load either: ruling NP-3 (a), 2026-11-30), each of which this gate run's log must
 #     show compiled, row "compile <f>/<stem>" ok between its header and its verdict (ruling RD-2 (a), 2026-11-23).
 #     Print Libraries lists the required module itself (seen in a real out4), so the identity's own module
 #     MKF.<f>.<identity> is required explicitly, whether or not gate.json "files" lists it, and is never exempt. If
@@ -91,7 +92,8 @@ CLOSURE_ENTRY = re.compile(r' +[A-Za-z_][\w.]*')
 # each only when this gate run's log holds its row "compile <folder>/<stem>" with ok. A name added here is a judge
 # change, reviewed as one; it moves MK_ANCHOR_CI. Each value is a frozenset of whole stems (a set display, so a lost
 # comma cannot turn a value into one string matched by substring).
-ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'})}
+ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'}),
+                 'dxsqrt32': frozenset({'DXSQRT32_ModelCheck'})}
 EXPECTED_LINE = re.compile(r'([A-Za-z_][\w.]*) ([0-9a-f]{64})')
 V_FILE = re.compile(r'[A-Za-z_]\w*\.v')
 

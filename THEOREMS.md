@@ -2,6 +2,10 @@
 # Theorems
 
 Every proved claim of the kernel, in one place. Coq has also checked the following, all under `kernel/hardening/` with their consoles: 32 examples at ±2^106, +2^104, +2^105, +2^107 and the two binary32 neighbours of +2^106 (`big106/Big106.v`), 25 examples about `sincos32i` and `sincos32z` (`examples/Examples.v`), 45 refutations of planted claims (`plants/stage3/`, listed in `plants/PLANT-LABELS.md`) and one narrowing probe (`r7-probes/NarrowProbe.v`); none of them is one of the statements approved as stated below. Skuldd claims as proved nothing absent from this file; the imported documents of `orlog/` and `verdandi/`, and comments inside frozen files, keep their own words.
+Under `kernel/coq/dxsqrt32/`, Coq has also checked one lemma about a sample, `dx_mc_agree` in
+`DXSQRT32_ModelCheck.v`: on the 4,105 tuples stored in that file, the Coq model of the Direct3D square-root kernels
+gives the tuples' values. That those tuples are what the core header, compiled as C, printed is measured, not
+checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the statements of the proved table below.
 
 - A **statement file** is the claim: read it, not a summary of it. Its sha256 is in its folder's `FROZEN4.txt`.
 - The **closing theorem** is the proof's name. Each folder's `Identity.v` types it by the statement, so Coq itself
@@ -12,6 +16,8 @@ Every proved claim of the kernel, in one place. Coq has also checked the followi
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and
   is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
+- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s statement, the one row of the
+  proved table that is not approved as stated.
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
   `BOUNDARIES.md`, one row per stop. `tools/ci/check_boundaries.py` holds every statement of the proved table below
@@ -23,7 +29,7 @@ Every proved claim of the kernel, in one place. Coq has also checked the followi
 |---|---|---|
 | `SINCOS32_LAW`: sine and cosine of 2πx on 32-bit patterns, the two conversions, the NaN pattern, the sign of every zero, every intermediate finite and moderate | **stated, not proven in this tree**; withheld from this tree until an independent reviewer has written a blind formalisation of the same convention | `MKF.sincos32law.Closed.sincos32_law_holds`, in `kernel/coq/sincos32law/Closed.v`, typed by `kernel/coq/sincos32law/Identity.v`; it will be the first row below |
 
-## Proved (approved as stated)
+## Proved
 
 All paths are under `kernel/coq/`. Gate verdicts are those of each folder's gate (`gate/gate4.py`), run in a pinned
 container with no network, each given its folder's `FROZEN4.txt` sha256 as its anchor. The gates of the first thirteen
@@ -42,9 +48,9 @@ this tree; each is named here by its sha256:
 - `floor32`, 266 of 266: `865df7114b46e709bf0d534cbfb05d23a146674115a73dd56597b50b886934a0`
 - `ceil32`, 266 of 266: `bc58977215f134dd6d58cdee69346f25170888d3ff0a7a2a5bcec710ea213b30`
 
-The gates of the last four rows ran with `--recheck` on 2026-11-22 (UTC) on one host, the last of three runs each (a
-rehearsal and a recheck before it, listed in `kernel/records/INDEX.md`), each given the owner's own sha256 of its
-folder's `FROZEN4.txt` as its anchor, on a copy of `kernel/coq` whose files are this tree's
+The gates of the four rows `rti32` to `fclink` ran with `--recheck` on 2026-11-22 (UTC) on one host, the last of
+three runs each (a rehearsal and a recheck before it, listed in `kernel/records/INDEX.md`), each given the owner's
+own sha256 of its folder's `FROZEN4.txt` as its anchor, on a copy of `kernel/coq` whose files are this tree's
 but for `ANCHORS.md` and the `FROZEN.txt` of `sincos32n`, `exp32a`, `floor32` and `ceil32`; none of those is a file
 the gate reads. Their consoles hold details of the authors' host and are not in this tree; each is named here by its
 sha256:
@@ -58,6 +64,15 @@ These eight consoles, the other gate runs of the same eight folders (red runs am
 folders' sweep records are listed in `kernel/records/INDEX.md` by name and sha256, each with what it shows and what
 it does not show; a record that holds no detail of the authors' host is in this tree, under
 `kernel/records/<folder>/`, byte for byte as it ran (ruling S280-12 (a) of 2026-11-22).
+
+The gate of `dxsqrt32` ran with `--recheck` on 2026-12-01 (UTC) on one host, given the owner's own sha256 of its
+folder's `FROZEN4.txt` as its anchor, on a copy of `kernel/coq` whose files are this tree's but for `ANCHORS.md`, whose
+`dxsqrt32` row was filled after the run and which the gate does not read. It ran
+with the guard's host lines written to a separate file, so its console holds no detail of the authors' host; the
+console is in this tree, byte for byte, under `kernel/records/dxsqrt32/`, and `kernel/records/INDEX.md` lists it
+(ruling NP-14 (a) of 2026-11-30):
+
+- `dxsqrt32`, 55 of 55: `b99e4ba345e2f0828200a0da6317d5b05235e10125ac2dd5fcb46b0415544c21`
 
 | Folder | Statement (`MKF.` …) | Statement file | Closing theorem (`MKF.` …) | Gate |
 |---|---|---|---|---|
@@ -82,6 +97,7 @@ it does not show; a record that holds no detail of the authors' host is in this 
 | `order32` | `order32.ORDER32_Statement.ORDER32` | `order32/ORDER32_Statement.v` | `order32.Closed.order32_holds` | 296 of 296 |
 | `bits32` | `bits32.BITS32_Statement.BITS32` | `bits32/BITS32_Statement.v` | `bits32.Closed.bits32_holds` | 296 of 296 |
 | `fclink` | `fclink.FCLINK_Statement.FCLINK` | `fclink/FCLINK_Statement.v` | `fclink.Closed.fclink_holds` | 294 of 294 |
+| `dxsqrt32` | `dxsqrt32.DXSQRT32_Statement.DXSQRT32` | `dxsqrt32/DXSQRT32_Statement.v` | `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved` | 55 of 55 |
 
 <details>
 <summary>What the gate counts and the harness show, and what they do not</summary>
@@ -99,6 +115,20 @@ plants is labelled, and the harness has not run on them.
 For `rti32`, `order32`, `bits32` and `fclink`, 257 of the counted rows of each gate concern the folders each depends
 on (137 of them check that a generated file is what its generator emits); none of their plants is labelled, and the
 harness has not run on them.
+For `dxsqrt32`, 6 of the 55 counted rows concern the folder it depends on (`f32`), and 2 check that a
+generated file is what its generator emits (`DXSQRT32_Kernel.v` and `dxsqrt32_core.h`, both printed by `g1.py`).
+None of its 9 plants is labelled, and the harness has not run on it. Its statement is about a Coq model of the
+kernels: no row of its gate compiles or runs the header; its model-check row checks the model against 4,105 stored
+tuples, whose origin (the header compiled as C) is measured by `mc_ci.sh`, which the workflow
+`.github/workflows/mathkernel-linux.yml` runs, not by the gate; and no row shows anything about DXC, a driver or a
+GPU. Its part `DX_INDEPENDENT` rests on no axiom: in one proof run outside the gate, Print Assumptions of
+`dxsqrt32.DXSQRT32_Indep.dxi_independent` printed "Closed under the global context" (MEASURED, one run on one host;
+no gate row checks it); that run's console is in this tree under `kernel/records/dxsqrt32/`, listed in
+`kernel/records/INDEX.md` (ruling NP-14 (a)). An earlier run, on the same proofs before their header comments
+changed, printed the same for `dxi_independent` and for `dxsqrt32.DXSQRT32_Indep.dxi_policy` (`DX_POLICY_SPEC`);
+its console, sha256 f90af540889089c0ace21b4ce2915bc67e39133205c0c98b001614903906b2f0, is not in this tree, and its
+answers are read in the order of that run's Print Assumptions file, sha256
+ccae360c83da0ab9fde9f89a5b49c4004b15bdcfceaa15a06d21961c28c87063.
 None of this shows that a statement is the right one, or anything on another host or Coq release.
 
 </details>

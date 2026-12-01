@@ -52,7 +52,7 @@ except (AttributeError, ValueError):
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PRED = (os.path.join(HERE, 'PREDICTIONS-safepath.txt'), os.path.join(HERE, 'PREDICTIONS-safepath-2.txt'),
-        os.path.join(HERE, 'PREDICTIONS-safepath-3.txt'))
+        os.path.join(HERE, 'PREDICTIONS-safepath-3.txt'), os.path.join(HERE, 'PREDICTIONS-safepath-4.txt'))
 ROW4 = os.path.join(ROOT, 'kernel', 'hardening', 'features', 'feature_row4.py')
 PLANTS4 = os.path.join(ROOT, 'kernel', 'hardening', 'features', 'plants4')
 PLANT_FILES = ('refuse4_conjectures.v', 'refuse4_admit_obligations.v')
@@ -60,9 +60,9 @@ WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'mathkernel-linux.yml')
 INTEGRITY = os.path.join(ROOT, '.github', 'workflows', 'integrity.yml')
 DRIFT = os.path.join(ROOT, '.github', 'workflows', 'drift.yml')
 VERDICT_STEP = '- name: Every other job of this run succeeded'
-NEEDS = '{"fpenv": {"result": "failure"}, "gate": {"result": "success"}, "image": {"result": "success"}, ' \
-        '"inventory": {"result": "success"}, "sweep": {"result": "success"}}'
-V_CASES = (('V3-honest', False, False), ('V4-control', True, False), ('V5-guarded', True, True))
+NEEDS = '{"dxmc": {"result": "success"}, "fpenv": {"result": "failure"}, "gate": {"result": "success"}, ' \
+        '"image": {"result": "success"}, "inventory": {"result": "success"}, "sweep": {"result": "success"}}'
+V_CASES = (('V6-honest', False, False), ('V7-control', True, False), ('V8-guarded', True, True))
 
 # The planted modules. Each loads the standard module from the standard library's own folder and changes one thing.
 LOAD_REAL = '''import importlib.util

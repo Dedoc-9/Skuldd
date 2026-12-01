@@ -1,0 +1,11 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: the cases of Push B2. The honest cases of the folder
+# dxsqrt32, which the test builds for every kernel/coq/<folder>/gate.json (as repo-2 holds those of the folders gated
+# after the first file was frozen), and r10, the case of ruling NP-3 (a) of 2026-11-30: row 14's list in
+# check_gate_log.py names dxsqrt32's DXSQRT32_ModelCheck, which its identity does not load, beside ieee64's two, so
+# with that module out of Closure.out and compiled by the gate the console holds. test_check_gate_log.py reads it in
+# the --repo-data mode only (PRED_REPO_ADDENDA); it names no case the other files name. Written by the assistant on
+# 2026-11-30 (UTC), before any run of these cases; its sha256 was recorded then, and no line changes after it. A case
+# whose result differs from its line stays red and is explained.
+h-repo-dxsqrt32 | none | honest console built from the tree: dxsqrt32
+h-repo-job-dxsqrt32 | none | the honest console as a job log: dxsqrt32
+r10-dxsqrt32-modelcheck-outside | none | dxsqrt32: DXSQRT32_ModelCheck out of Closure.out, compiled
