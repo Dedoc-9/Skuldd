@@ -9,9 +9,9 @@ rounding mode was changed) or be compiled into other operations (fast-math, cont
 | File | What it is |
 |---|---|
 | `mk_fpenv.h` | the compile-time layer: `#error` on fast-math and its announced parts, finite-math, `__GCC_IEC_559 == 0`, and `FLT_EVAL_METHOD` other than 0 (or 16, which promotes only `_Float16`); the interface |
-| `mk_fpenv.c` | the run-time layer: `mk_fpenv_check()` returns 0 or one bit per problem (rounding, flush-to-zero, denormals-are-zero, contraction, traps) from probes with volatile operands and, on x86-64 and AArch64, the MXCSR or FPCR register |
-| `test_fpenv.c` | the self-test: the admitted state reads 0; each plant (three rounding modes, MXCSR FZ, DAZ and an unmasked exception, or FPCR FZ and a trap) is reported as exactly its own problem, except FPCR FZ, which flushes inputs too and may also read as denormals-are-zero |
-| `check_fpenv.py` | the gate: the self-test with each compiler at `-O0` and `-O2`, with the register reads and with the probes alone; compile-time plants; two contraction plants; mutants that disable one check each and must make the self-test fail |
+| `mk_fpenv.c` | the run-time layer: `mk_fpenv_check()` returns 0 or one bit per problem (rounding, flush-to-zero, denormals-are-zero, contraction, traps) from probes with volatile operands and, on x86-64 and AArch64, the MXCSR or FPCR register, which is read first; the probes then run with every exception masked (AArch64: every trap disabled) and the register is put back as it was |
+| `test_fpenv.c` | the self-test: the admitted state reads 0; each plant (three rounding modes; MXCSR FZ, DAZ, an unmasked divide-by-zero exception and, each alone, the three a probe raises: inexact, underflow and denormal; or FPCR FZ and the trap enables the processor keeps) is reported as exactly its own problem, with the register left as planted after each plant of an exception the probes raise, except FPCR FZ, which flushes inputs too and may also read as denormals-are-zero. Built with `-DMK_FPENV_EXPECT_CONTRACT`, every row also expects contraction, so the pairs are rows too |
+| `check_fpenv.py` | the gate: the self-test with each compiler at `-O0` and `-O2`, with the register reads and with the probes alone; compile-time plants; two contraction plants; the contraction build in which every row expects contraction, holding on x86-64 the row of an unmasked inexact exception reported as both; mutants that disable one check each, run the probes with the exceptions as found or leave MXCSR as the probes left it, and must make the self-test fail |
 
 Run it from the repository's root:
 
@@ -37,8 +37,18 @@ workflow's `fpenv` jobs on GitHub-hosted Ubuntu 24.04 (run 44211905832), with GC
 target x87 there; AArch64 has no MXCSR and no denormals-are-zero-only plant; the core did not keep FPCR's
 trap-enable bit, ARGUED from the self-test's count; the MXCSR rounding-read mutant is equivalent everywhere).
 
+Both were of the version before DH-4, which ran the probes before it read the register: with the inexact exception
+unmasked, its check trapped inside a probe and returned nothing (measured on 2026-12-01 on one x86-64 Windows host,
+exit 0xC000008F). Measured on 2026-12-04 UTC, on the version that reads the register first, on one x86-64 Windows
+host, clang 22.1.8: `FPENV CHECK HELD: 16 of 16 rows` (the same two equivalent mutants skipped and named); the
+self-test 11 of 11 with the register reads, among them the three exception plants, and 11 of 11 in the contraction
+build. GitHub's runners have not run this version yet, and no AArch64 core that keeps FPCR's trap-enable bits has run
+its exception plants.
+
 It does not show that the kernel's operations are deterministic, or anything on a compiler, flag set or processor it
 did not run on. It cannot see a part of fast-math the compiler does not announce by a macro, contraction or any
 optimisation in a translation unit other than `mk_fpenv.c`, or a state changed after the check: the registers are per
-thread, so a library calls it on each thread at each entry that matters. No kernel library calls it yet; there is no
-such library (G3).
+thread, so a library calls it on each thread at each entry that matters. It reads the CPU's state, not a GPU's. No
+kernel library calls it yet; there is no such library (G3). Of the entry points DH-4 names, the DirectX host runner
+`demo/dxsqrt32/s1gpu3.c` calls it first in `main` and refuses with exit 4; Verdandi's MathKernel F32 has no library
+entry, and no unified executable prototype exists: each calls it first when it is made (ruling SK4-3 (a)).

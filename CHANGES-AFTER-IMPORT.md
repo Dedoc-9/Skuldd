@@ -1344,3 +1344,22 @@ thread only; the GPU's floating-point behaviour is a separate control. `dxsqrt32
 | File | sha256 |
 |---|---|
 | `demo/dxsqrt32/s1gpu3.c` | 1e8e7076dddadad5395c3f868a6a61749903092ee84b957ef6502857965d4d41 |
+
+## DH-4: the text, the boundary map's rows B091 and B092, the ledger's G4 and the runtime's README (2026-12-04)
+
+Under the owner's rulings SK4-1 (a), SK4-2 (a) and SK4-3 (a) of 2026-12-01 (adopted by his representation).
+`kernel/runtime/README.md` describes the check's new order, the self-test's exception plants and contraction build,
+the gate's new rows, the measurement of this version, and the entry points DH-4 names. `BOUNDARIES.md` row B091 states
+that the DirectX host runner `demo/dxsqrt32/s1gpu3.c` calls the check first and that Verdandi's MathKernel F32 has no
+library entry and no unified executable prototype exists; row B092 adds a GPU's floating-point behaviour and, on
+AArch64, an enabled trap on a core that keeps FPCR's trap-enable bits to its stops, and the exception plants to what
+covers beyond. `docs/GUARANTEES-LEDGER.md` records, in G4's row, the runner and the two entry points that do not
+exist yet, each to call `mk_fpenv_check()` first when it is made, and in the prototype's rows the new order, its
+measurement and the GPU. `BOUNDARIES.md` is a CI judge file, so the judge's digest moves again (ruling SK4-4 (a)).
+The table lists each changed file with its sha256 before (at Skuldd's commit 1a5b939) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 4c93e1f00276b295f07b77de885f3f6331f78cf8b94069bb703405e958a336f9 | 748fd951eb9b2cb20a4f3ed58d1bcd13979f073d3f0dfa84b4856d0c51a53070 |
+| `docs/GUARANTEES-LEDGER.md` | 901d42057ba5b9c2aaae23dbab001bd99f44be9db989c13d2faf46a80ae67e60 | 2fc1d1f6252c3b31e23d985de0a9d4a2ed3fc3442510de61091c091c7a5454be |
+| `kernel/runtime/README.md` | 00d36516d6595cb94625b41f16715ef3761e491e9ae4326ffa7ced1599699397 | e08569cd911b113191e8ad8ea69f0a3a42a49fa076953c816d5e0a0ab9c738ad |
