@@ -6,6 +6,10 @@
  * pragma: the contraction canary has to see what the library's flags do, and either can change whether this unit
  * fuses (clang 22.1.8, measured: on x86-64 with -ffp-contract=fast it does not fuse under either; on AArch64, and
  * under -ffp-contract=on, it does), so either could make this unit differ from the library's own units.
+ * The register is read first; the probes then run with every exception masked (x86-64) or every trap disabled
+ * (AArch64), and the register is put back as it was, its flags included. Read the other way round, an unmasked
+ * inexact, underflow or denormal exception traps inside a probe instead of being reported. Each probe's result is
+ * stored in a volatile object, so that it is computed between those two writes of the register.
  * On glibc systems, link with -lm (fegetround and fesetround are in libm).
  */
 #include "mk_fpenv.h"
@@ -37,20 +41,24 @@ static uint32_t bits32(float x) { uint32_t u; memcpy(&u, &x, sizeof u); return u
 static unsigned probes(void)
 {
     unsigned p = 0;
-    double up = one + tiny_up;          /* to nearest and toward zero or down: 1; upward: 1 + 2^-52 */
-    double down = -one - tiny_up;       /* to nearest and toward zero or up: -1; downward: -(1 + 2^-52) */
-    double near = one + above_half;     /* to nearest and upward: 1 + 2^-52; toward zero and down: 1 */
-    double tie_even = one + half_ulp;   /* a tie: to even gives 1; away from zero gives 1 + 2^-52 */
-    double tie_odd = one_odd + half_ulp; /* a tie: to even gives 1 + 2^-51; toward zero gives 1 + 2^-52 */
-    double fused = fx * fy - one;       /* separate: +0 (to nearest: 1 - 2^-54 is a tie, to 1) or -2^-53 (down);
-                                           fused: exactly -2^-54 in every rounding mode */
+    volatile double up = one + tiny_up;          /* to nearest and toward zero or down: 1; upward: 1 + 2^-52 */
+    volatile double down = -one - tiny_up;       /* to nearest and toward zero or up: -1; downward: -(1 + 2^-52) */
+    volatile double near = one + above_half;     /* to nearest and upward: 1 + 2^-52; toward zero and down: 1 */
+    volatile double tie_even = one + half_ulp;   /* a tie: to even gives 1; away from zero gives 1 + 2^-52 */
+    volatile double tie_odd = one_odd + half_ulp; /* a tie: to even gives 1 + 2^-51; toward zero gives 1 + 2^-52 */
+    volatile double fused = fx * fy - one;       /* separate: +0 (to nearest: 1 - 2^-54 is a tie, to 1) or -2^-53
+                                                    (down); fused: exactly -2^-54 in every rounding mode */
+    volatile double ftz = min_normal * half;     /* normal inputs, a subnormal result 2^-1023 that must be kept */
+    volatile float ftz_f = min_normal_f * half_f; /* 2^-127 */
+    volatile double daz = min_sub * big;         /* a subnormal input, a normal result 2^-1014 */
+    volatile float daz_f = min_sub_f * big_f;    /* 2^-119 */
     if (up != 1.0 || down != -1.0 || near != 1.0 + 0x1p-52 || tie_even != 1.0 || tie_odd != 1.0 + 0x1p-51)
         p |= MK_FPENV_ROUNDING;
     /* flush-to-zero: normal inputs, a subnormal result (2^-1023, 2^-127) that must be kept */
-    if (bits64(min_normal * half) != UINT64_C(0x0008000000000000) || bits32(min_normal_f * half_f) != UINT32_C(0x00400000))
+    if (bits64(ftz) != UINT64_C(0x0008000000000000) || bits32(ftz_f) != UINT32_C(0x00400000))
         p |= MK_FPENV_FTZ;
     /* denormals-are-zero: a subnormal input, a normal result (2^-1014, 2^-119) that flushing cannot touch */
-    if (bits64(min_sub * big) != UINT64_C(0x0090000000000000) || bits32(min_sub_f * big_f) != UINT32_C(0x04000000))
+    if (bits64(daz) != UINT64_C(0x0090000000000000) || bits32(daz_f) != UINT32_C(0x04000000))
         p |= MK_FPENV_DAZ;
     if (bits64(fused) == UINT64_C(0xBC90000000000000)) /* -2^-54 */
         p |= MK_FPENV_CONTRACT;
@@ -59,12 +67,9 @@ static unsigned probes(void)
 
 unsigned mk_fpenv_check(void)
 {
-    unsigned p = probes();
-#if !defined(MK_FPENV_PROBES_ONLY) /* the self-test builds once without the reads below, to test the probes alone */
-    if (fegetround() != FE_TONEAREST)
-        p |= MK_FPENV_ROUNDING;
-#endif
-#if defined(MK_FPENV_PROBES_ONLY)
+    unsigned p = 0;
+#if defined(MK_FPENV_PROBES_ONLY) /* the self-test builds once without the reads below, to test the probes alone */
+    p |= probes();
 #elif defined(MK_MXCSR)
     {
         unsigned csr = _mm_getcsr();
@@ -72,16 +77,28 @@ unsigned mk_fpenv_check(void)
         if (csr & 0x8000u) p |= MK_FPENV_FTZ;                    /* FZ, bit 15 */
         if (csr & 0x0040u) p |= MK_FPENV_DAZ;                    /* DAZ, bit 6 */
         if ((csr & 0x1F80u) != 0x1F80u) p |= MK_FPENV_TRAPS;     /* the six exception masks, bits 7-12 */
+        _mm_setcsr(csr | 0x1F80u);                               /* every exception masked while the probes run */
+        p |= probes();
+        _mm_setcsr(csr);                                         /* the register as it was, its flags included */
     }
 #elif defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
     {
-        unsigned long fpcr;
-        __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+        uint64_t fpcr;                                           /* FPCR is 64 bits wide; long is 32 on Windows */
+        __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr) : : "memory");
         if (fpcr & (3ul << 22)) p |= MK_FPENV_ROUNDING;          /* RMode, bits 22-23: 00 is to nearest */
         if (fpcr & (1ul << 24)) p |= MK_FPENV_FTZ;               /* FZ, bit 24 */
         if (fpcr & 1ul) p |= MK_FPENV_DAZ;                       /* FIZ, bit 0 (FEAT_AFP): inputs flushed */
         if (fpcr & 0x9F00ul) p |= MK_FPENV_TRAPS;                /* IOE DZE OFE UFE IXE, bits 8-12; IDE, bit 15 */
+        __asm__ volatile("msr fpcr, %0" : : "r"(fpcr & ~UINT64_C(0x9F00)) : "memory"); /* every trap disabled */
+        p |= probes();
+        __asm__ volatile("msr fpcr, %0" : : "r"(fpcr) : "memory"); /* the register as it was */
     }
+#else
+    p |= probes();
+#endif
+#if !defined(MK_FPENV_PROBES_ONLY)
+    if (fegetround() != FE_TONEAREST)
+        p |= MK_FPENV_ROUNDING;
 #endif
     return p;
 }

@@ -11,9 +11,13 @@ For each C compiler (by default whichever of clang, gcc and cc are on the PATH; 
   contraction plants, built with -ffp-contract=fast (and -mfma on x86-64): in a GNU dialect the run-time canary must
   make the self-test's first row fail and name contraction; in ISO C99 the build must be refused at compile time (GCC
   announces contraction there by setting __GCC_IEC_559 to 0) or the canary must report it;
+  the pairs: the same GNU-dialect build with -DMK_FPENV_EXPECT_CONTRACT, where every row of the self-test requires
+  contraction beside its own problem, must hold; on x86-64 it must hold the row of an unmasked inexact exception,
+  which is then reported as both;
   mutants: mk_fpenv.c with one check disabled at a time must make the self-test fail; a mutant whose plant does not
   exist on this processor is equivalent here and is skipped, and said; when the self-test with the register reads did
-  not hold, every mutant is a failed row, never a skip.
+  not hold, every mutant is a failed row, never a skip. The mutant that runs the probes with the exceptions as found
+  makes a probe trap: its row requires only that the self-test did not hold (no "n/n" line, a non-zero exit).
 On POSIX systems the self-test is linked with -lm (glibc keeps fegetround and fesetround in libm).
 Then, as notes and not rows: which other parts of fast-math this compiler announces, so the header can refuse them.
 
@@ -48,7 +52,13 @@ MUTANTS = [
      [], 'unmasked MXCSR exception is reported'),
     ('FPCR trap read disabled', 'if (fpcr & 0x9F00ul) p |= MK_FPENV_TRAPS;', ';',
      [], 'enabled FPCR trap is reported'),
+    ('probes run with the exceptions as found', '_mm_setcsr(csr | 0x1F80u);', ';',
+     [], 'MXCSR inexact unmasked'),
+    ('MXCSR not put back after the probes', '_mm_setcsr(csr);', ';',
+     [], 'the register as planted'),
 ]
+# A mutant that lets a probe trap: the self-test ends at the trap, so its row requires only that it did not hold.
+TRAPPING = ('probes run with the exceptions as found',)
 NOTE_FLAGS = ['-fassociative-math -fno-signed-zeros -fno-trapping-math', '-freciprocal-math', '-fno-signed-zeros',
               '-fno-honor-nans', '-funsafe-math-optimizations']
 rows = []
@@ -140,6 +150,13 @@ def main(argv):
                 ok = code == 1 and first.startswith('[FAIL] the admitted state') and 'contraction' in first
                 how = 'reported at run time' if ok else first[:90]
             row(ok, 'plant %s -std=c99 %s: refused or reported' % (cc, ' '.join(fma)), how)
+            code, last, out = selftest(cc, work, ['mk_fpenv.c', 'test_fpenv.c'],
+                                       ['-O2', '-DMK_FPENV_EXPECT_CONTRACT'] + fma, base=gnu)
+            c = counts(last)
+            pair = not X86 or '[PASS] plant: MXCSR inexact unmasked' in out
+            row(code == 0 and c and c[0] == c[1] and c[1] >= 5 and pair,
+                'plant %s -std=gnu99 %s, every row expecting contraction: the pairs hold' % (cc, ' '.join(fma)),
+                last + ('' if pair else ', without the inexact pair'))
             for label, old, new, flags, plant in MUTANTS:
                 name = 'mutant %s, %s' % (cc, label)
                 if old not in src:
@@ -158,7 +175,13 @@ def main(argv):
                     f.write(src.replace(old, new, 1))
                 code, last, out = selftest(cc, work, ['mutant.c', 'test_fpenv.c'], ['-O2'] + flags)
                 c = counts(last)
-                row(code == 1 and c and c[0] < c[1], '%s: the self-test fails' % name, last or 'did not build')
+                if label in TRAPPING:
+                    ok = code is not None and code != 0 and not (c and c[0] == c[1])
+                    if code is not None and not c:
+                        last = 'exit %d, no count line' % code
+                else:
+                    ok = code == 1 and c and c[0] < c[1]
+                row(ok, '%s: the self-test fails' % name, last or 'did not build')
             for flag in NOTE_FLAGS:
                 code, out = run([cc, '-std=c99'] + flag.split() + ['-c', 'mk_fpenv.c', '-o', 'x.o'], work)
                 if code != 0 and 'mk_fpenv:' in out:

@@ -1259,3 +1259,120 @@ DXSQRT32_Kernel.v uses; it leaves out Coq's boolean `orb`, which the kernel's `p
 | `demo/dxsqrt32/s1gpu2.c` | b53e79635320257b344b8dbb65ae060c37bcc1aa1005e9489f03c047e20a77f3 |
 | `demo/dxsqrt32/sha.h` | 9a3f99423f49a78a24ca0b8ec851761ffb497cf09a2179186cc7328d99ce97fb |
 | `demo/dxsqrt32/twin3.c` | 0994632fd823f93d8cea8e8d1b6a699d5b94817a8540737164ec51cb425a880e |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit b4175ee, the merge of its pull request #15 (2026-12-04)
+
+`orlog/` is now pinned at Ørlǫg's commit b4175eeb8939150c67f10ee13584de755fbef0f3 (tree
+11f1de021167617ea2742926945a5bdc8d6a51a9), the merge into Ørlǫg's main of its pull request #15: the floating-point state
+checked at entry by its C and Rust runtimes and refused with status 4 (DH-4), the check carrying the logic of
+this tree's `kernel/runtime/mk_fpenv.c`. Between the previous pin 8dfccc2 and b4175ee lies the merge e6da4c8 of
+Ørlǫg's pull request #14 (DH-1 to DH-3: a strict ledger, receipts bound to the event chain, per-run
+folders). The commit lies on Ørlǫg's main after 8dfccc2, as the dated note in `PROVENANCE.md` says, and
+`orlog/` is now its tree, byte for byte. It changes 9 files and adds 1; it removes none, and every file has
+mode 100644. The manifests are not rewritten. The first table lists each changed file with its sha256 before
+(here, equal to 8dfccc2's) and after (at b4175ee); the second, each added file.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `orlog/DOCTRINE.md` | 5a8815324798d53a16f1c412339171d5ee183b1713216e3ead9d5c30d76ca8cf | c6f629e60bb9fd00dd77896a2e857573667992cc502983841bbb121a9b5c55b3 |
+| `orlog/RUNTIME-SPEC.md` | 8a0bf0c9c725261bee395870203fd1be9dd8c02ba02a21782bbb3e83c5c6739d | 055679ce28aa14ffe227df54d49e8293854c44fb8c90139113358b1b9408db9c |
+| `orlog/orl.py` | e21b7667b276ba77c323d7293d3cf930b005e080725363798a458da75eafdfd2 | dc6c63a41b0a525a2f04192f9628365b6d10148312190cfa10622dc0756293ef |
+| `orlog/rt_c/orlog_rt.h` | 7550921b1d496d14b67cbb5e491797723c6b6a7c579d2f0696bef8e0c5a18a89 | 77b485d23d95b346548d415fcbd0d19627871fa1ab5c019a6c1bf2eb3c44e866 |
+| `orlog/rt_rs/NOTES.md` | 304eee723ff0684efdc638509e4f2af4c0ab8373265da9c1a56b9bdff1418406 | 8b4a6fcb3da311e7b5a361f9069b02a428594a79fcffd012888f7475f507b02d |
+| `orlog/rt_rs/orlog_rt.rs` | 7ba2c7f6be743ffec299d2f16416f982eaba63f845c75a12d0c405e671e38096 | 9ae7513fa64865ee9002c13c725a73e328b0ad916b9b48e51e599a54af183c7d |
+| `orlog/src/orlog/arbiter.py` | 78617b5861b49a4141bdda697ee18efa7ee44143af2f5a6f913ffc23c8151046 | fbf942c049410174f80a7bf37131aa4a6066ad2e21fdebd05559a4c3b50f89f3 |
+| `orlog/src/orlog/court.py` | e7808a9dc9d444853f042cadf449ab32f1a800cb71102cd4fd187ac75a9926ec | bd852315eca2e6833ac14333232699fdfea773a9850ac588bde46b06f9503670 |
+| `orlog/tests/selftest.py` | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b | c763a8b06fb6c37b1403c54bc275368905fb2b0cd1b956d818fb0e4c8a0d3bb5 |
+
+| File | sha256 |
+|---|---|
+| `orlog/src/verify_chain.py` | dbeda384a9f029c37a1bc20f4ea8e0d203cd8fe2765b79859571d5495862fbcf |
+
+## Drift classification (the re-pin of `orlog/` to b4175ee) (2026-12-04)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to
+b4175ee changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file),
+after its blob at b4175ee. `orlog/` has no other row: no other file of it differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/DOCTRINE.md` | 5a8815324798d53a16f1c412339171d5ee183b1713216e3ead9d5c30d76ca8cf | c6f629e60bb9fd00dd77896a2e857573667992cc502983841bbb121a9b5c55b3 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/RUNTIME-SPEC.md` | 8a0bf0c9c725261bee395870203fd1be9dd8c02ba02a21782bbb3e83c5c6739d | 055679ce28aa14ffe227df54d49e8293854c44fb8c90139113358b1b9408db9c | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/orl.py` | e21b7667b276ba77c323d7293d3cf930b005e080725363798a458da75eafdfd2 | dc6c63a41b0a525a2f04192f9628365b6d10148312190cfa10622dc0756293ef | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/rt_c/orlog_rt.h` | 7550921b1d496d14b67cbb5e491797723c6b6a7c579d2f0696bef8e0c5a18a89 | 77b485d23d95b346548d415fcbd0d19627871fa1ab5c019a6c1bf2eb3c44e866 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/rt_rs/NOTES.md` | 304eee723ff0684efdc638509e4f2af4c0ab8373265da9c1a56b9bdff1418406 | 8b4a6fcb3da311e7b5a361f9069b02a428594a79fcffd012888f7475f507b02d | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/rt_rs/orlog_rt.rs` | 7ba2c7f6be743ffec299d2f16416f982eaba63f845c75a12d0c405e671e38096 | 9ae7513fa64865ee9002c13c725a73e328b0ad916b9b48e51e599a54af183c7d | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/src/orlog/arbiter.py` | 78617b5861b49a4141bdda697ee18efa7ee44143af2f5a6f913ffc23c8151046 | fbf942c049410174f80a7bf37131aa4a6066ad2e21fdebd05559a4c3b50f89f3 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/src/orlog/court.py` | e7808a9dc9d444853f042cadf449ab32f1a800cb71102cd4fd187ac75a9926ec | bd852315eca2e6833ac14333232699fdfea773a9850ac588bde46b06f9503670 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/src/verify_chain.py` | absent | dbeda384a9f029c37a1bc20f4ea8e0d203cd8fe2765b79859571d5495862fbcf | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+| `orlog/tests/selftest.py` | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b | c763a8b06fb6c37b1403c54bc275368905fb2b0cd1b956d818fb0e4c8a0d3bb5 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+
+## DH-4: the floating-point check reads the register first and runs its probes masked (2026-12-04)
+
+Under the owner's ruling SK4-1 (a) of 2026-12-01 (adopted by his representation). `kernel/runtime/mk_fpenv.c` reads
+MXCSR or FPCR before its probes, runs them with every exception masked (on AArch64, every trap disabled) and puts the
+register back after, its flags included, as Ørlǫg's runtimes do since its pull request #15; each probe stores its
+result in a volatile object, so that it is computed between those two writes; FPCR is read into a `uint64_t` (a
+`long` has 32 bits on Windows). Read the other way round, an exception that a probe raises (inexact, underflow,
+denormal) and that is unmasked traps inside the probe instead of being reported. `kernel/runtime/test_fpenv.c` adds a
+plant for each of those three exceptions unmasked alone, which must be reported as traps alone with the register left
+as planted, the same for FPCR's trap enables where the processor keeps them, and a build in which every row expects
+contraction beside its own problem, so that an unmasked inexact exception with contraction is reported as both.
+`kernel/runtime/check_fpenv.py` runs that build and two mutants (the probes run with the exceptions as found; MXCSR
+not put back). `kernel/runtime/mk_fpenv.h` states the order. `test_fpenv.c` and `check_fpenv.py` are CI judge
+files, so the judge's digest moves, and MK_ANCHOR_CI with it (ruling SK4-4 (a)). The table lists each changed file
+with its sha256 before (at Skuldd's commit 1a5b939) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `kernel/runtime/check_fpenv.py` | f6f6f47995c85f7d835d7891206a504a5a76eea1e318f65eb398c3e972eb1df0 | 61dc8ffbe3f9540bfc98404917f8f0331c1c77eac7ca3731a2b3813f99c5b12e |
+| `kernel/runtime/mk_fpenv.c` | 2f746a49c6b98edb62b7933ff7f6d736f49f2f98979d7d1c88d66ea23b0a135e | 3e4648d8e6ff21f1ed0edf96d8bb4fe960add0a006bdcabf5379797e4c339ab8 |
+| `kernel/runtime/mk_fpenv.h` | d1a760305dcc620488ee8d9a0f03700a04053afaa510160c542531cf57054981 | 557b11e177c684c863baeddb3c9768e003d3e176ee88b92ef2ccab42c884d836 |
+| `kernel/runtime/test_fpenv.c` | f3c9e4720823070d7d9be89b305fd335b0464ab1bc2343cf14ecc7fceaf6615d | 94a0eecef5ecc6b3415ccb5fcd2df34d720df821f41da45c59a1318146a70e01 |
+
+## DH-4: the DirectX host runner, third version, `demo/dxsqrt32/s1gpu3.c` (2026-12-04)
+
+Under the owner's ruling SK4-2 (a) of 2026-12-01 (adopted by his representation). `s1gpu3.c` is `s1gpu2.c` with
+`mk_fpenv_check()` called first in `main` (`kernel/runtime/mk_fpenv.c`, built and linked beside it with the same
+flags): any problem prints "s1gpu3: FPENV-BROKEN" and the name of each failing bit on stderr and exits 4, before any
+file is read or any device opened, as Ørlǫg's runtimes do; `ref_env_ok`'s MXCSR check (exit 3) stays after it. Its
+header states the change and the build line, and its usage lines and usage message name `s1gpu3`. `s1gpu2.c` stays
+byte for byte as Push B2's runs ran it, so its row above holds. The check reads the CPU's state on the runner's
+thread only; the GPU's floating-point behaviour is a separate control. `dxsqrt32`'s freeze list names no file under
+`demo/`, so MK_ANCHOR_DXSQRT32 does not move. The table lists the added file with its sha256.
+
+| File | sha256 |
+|---|---|
+| `demo/dxsqrt32/s1gpu3.c` | 1e8e7076dddadad5395c3f868a6a61749903092ee84b957ef6502857965d4d41 |
+
+## DH-4: the text, the boundary map's rows B091 and B092, the ledger's G4 and the runtime's README (2026-12-04)
+
+Under the owner's rulings SK4-1 (a), SK4-2 (a) and SK4-3 (a) of 2026-12-01 (adopted by his representation).
+`kernel/runtime/README.md` describes the check's new order, the self-test's exception plants and contraction build,
+the gate's new rows, the measurement of this version, and the entry points DH-4 names. `BOUNDARIES.md` row B091 states
+that the DirectX host runner `demo/dxsqrt32/s1gpu3.c` calls the check first and that Verdandi's MathKernel F32 has no
+library entry and no unified executable prototype exists; row B092 adds a GPU's floating-point behaviour and, on
+AArch64, an enabled trap on a core that keeps FPCR's trap-enable bits to its stops, and the exception plants to what
+covers beyond. `docs/GUARANTEES-LEDGER.md` records, in G4's row, the runner and the two entry points that do not
+exist yet, each to call `mk_fpenv_check()` first when it is made, and in the prototype's rows the new order, its
+measurement and the GPU. `BOUNDARIES.md` is a CI judge file, so the judge's digest moves again (ruling SK4-4 (a)).
+The table lists each changed file with its sha256 before (at Skuldd's commit 1a5b939) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 4c93e1f00276b295f07b77de885f3f6331f78cf8b94069bb703405e958a336f9 | 748fd951eb9b2cb20a4f3ed58d1bcd13979f073d3f0dfa84b4856d0c51a53070 |
+| `docs/GUARANTEES-LEDGER.md` | 901d42057ba5b9c2aaae23dbab001bd99f44be9db989c13d2faf46a80ae67e60 | 2fc1d1f6252c3b31e23d985de0a9d4a2ed3fc3442510de61091c091c7a5454be |
+| `kernel/runtime/README.md` | 00d36516d6595cb94625b41f16715ef3761e491e9ae4326ffa7ced1599699397 | e08569cd911b113191e8ad8ea69f0a3a42a49fa076953c816d5e0a0ab9c738ad |
+
+## DH-4: the boundary map's rows B100 and B101 name the present pins (2026-12-04)
+
+`BOUNDARIES.md` rows B100 and B101 named the import pin 0748adac for `orlog/` and the pin 94d7c28 for `verdandi/`.
+`PROVENANCE.md`'s re-pin notes have named 8dfccc2 and 1e25935 since 2026-11-30, and this branch re-pins `orlog/` to
+b4175ee. Each row's claim now names the pin that the last re-pin note for its part names, and each row's measurement
+of 2026-11-22 now says which pin it measured. No other row changes. `tools/ci/check_boundaries.py` compares no row's
+pin with `PROVENANCE.md`, before or after. `BOUNDARIES.md` is a CI judge file, so the judge's digest moves with it.
+The table lists the file with its sha256 before (at this branch's commit e84a5da) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 748fd951eb9b2cb20a4f3ed58d1bcd13979f073d3f0dfa84b4856d0c51a53070 | 321b1434a56266f4f1ffdebdabef86429442fce61dc1f4571fd72feedc986062 |

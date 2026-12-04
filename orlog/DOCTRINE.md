@@ -266,6 +266,17 @@ here it is off (MEASURED by those cases). Floats inside identity are a fork from
   - Eight phases in a total order, with every code in exactly one (SPEC §13's table), except INTERNAL, a defect rather
     than a verdict. A self-test row holds the table to the codes the source can raise, and a plant shows the row
     bites. The row holds the set of codes, not their phases or order.
+  - RECEIPT-BROKEN (defensive hardening, DH-2, 2026-12-01) is the court's refusal of a
+    receipt it cannot read by its exact grammar (RUNTIME-SPEC section 7: field count, digits, a final newline) or
+    cannot bind to its run's event chain (its backend, its run and the head that `src/verify_chain.py`, a process of
+    its own, recomputes from the trace's bytes). Like LEDGER-BROKEN it refuses a reading, not a text, so it stands
+    outside §13's phase table, which the self-test holds to the front end's compile codes; it is listed with the
+    repairs below.
+  - FPENV-BROKEN (defensive hardening, DH-4, 2026-12-01) is a compiled program's refusal of the floating-point state
+    it finds at its entry (RUNTIME-SPEC section 1): rounding not to nearest-even, flush-to-zero, denormals-are-zero,
+    a multiply and add fused, or an exception unmasked, each a bit named on stderr with exit status 4 and nothing
+    written. The arbiter reports it for that backend, neither agreeing nor dissenting. Like RECEIPT-BROKEN it
+    refuses a run, not a text, so it stands outside §13's phase table; it is listed with the repairs below.
   - An order within each phase. Within a statement, written order, post-order (§13). §14 sharpens it: which checks
     belong to a part, a loop's place first, and the nesting count and the statement's tree each defined once.
 - **Evidence.** MEASURED here (`evidence/`):
@@ -388,6 +399,8 @@ The edition-1 rows stand, with these added:
 | an arbiter whose verdict read ambient files (foundations review) | one run folder per arbitration, removed after it; a race row of 16 at once |
 | a run nothing bounds (foundations review) | a host budget of counted operations on the reference: STOPPED-BY-HOST, no receipt, never a refusal; a wall-clock backstop on the backends, labelled host-dependent |
 | a ledger torn by a crash breaks every court reading (foundations review) | LEDGER-BROKEN at its line, read whole or not at all; a row and a plant |
+| a receipt read with split and int, where a torn line raised a traceback, and a well-formed receipt bound to nothing (defensive hardening, 2026-12-01) | RECEIPT-BROKEN: the receipt read by its exact grammar, and each backend's accepted only if its backend, its run and its event-chain head match what `src/verify_chain.py` recomputes from its trace; rows and plants. A match shows the receipt's integrity relative to that trace, not that the backend computed correctly |
+| a compiled program computing on whatever floating-point state it was started in: a rounding mode, flush-to-zero, denormals-are-zero, fused contraction or an unmasked exception (defensive hardening, 2026-12-01) | FPENV-BROKEN at each runtime's entry: the MXCSR or FPCR register read first, then probes run with every exception masked, each failing bit named, exit 4, nothing written; the arbiter reports it for that backend, outside agreement and dissent. A row per runtime holds each condition alone and in pairs, with plants. It shows the state at entry only, not a change made during the run |
 | a claim whose evaluation refused, read as held and GROUNDED (the doppler debate's DP-5) | R8: the evaluation is named and the claim is not held; six fixtures, a plant that turns R8 off through panel's own parameter, and a one-sidedness measurement over COMPAT-0's frozen texts (`tests/court_monotone.py`) |
 | reporters that said more than their runs (the reporting pass, 18 findings, 2026-10-26) | a row and an in-memory plant for each: R8 read at its shipped value by `orl.py court`; the run's status and integrity, naming the backends, printed first; a refused and an R8-withheld claim counted apart; NOT READ for a withheld certificate's cost; exit 2 over a failed build; the compiler's version in the build key and a record checked before a cached program runs; COMPAT-0 refusing an uncovered text or a settlement without its reason; a ledger line of the wrong shape refused at its line |
 | a backend that did not build, counted as dissenting (prosecutor F2) | BUILD-FAILED, outside agreement and dissent; every claim's integrity INCOMPLETE; the sandwich VACUOUS |

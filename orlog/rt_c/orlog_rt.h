@@ -8,7 +8,9 @@
  * One header; every function is static (static inline, so that a program that
  * uses only part of the runtime compiles without -Wunused-function); ISO C99
  * only: no __int128, no builtins, no extensions, no pragma but
- * STDC FP_CONTRACT OFF. Signed overflow is never evaluated: every checked
+ * STDC FP_CONTRACT OFF (one exception: the floating-point register read at
+ * entry, DH-4, through <xmmintrin.h> on x86-64 and __asm__ on AArch64).
+ * Signed overflow is never evaluated: every checked
  * operation tests before it computes, and INT64_MIN / -1 and INT64_MIN % -1
  * are never evaluated. 128-bit products and quotients are built from uint64_t
  * halves. A conversion to double never relies on the cast's rounding: the
@@ -43,12 +45,22 @@
 #endif
 #pragma STDC FP_CONTRACT OFF
 
+#include <fenv.h>
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* The floating-point state at entry (DH-4, RUNTIME-SPEC section 1): where the register can be read, the one
+   departure from ISO C99 in this header. ORL_FPENV_PROBES_ONLY, a test switch, leaves only the probes. */
+#if !defined(ORL_FPENV_PROBES_ONLY) && (defined(__x86_64__) || defined(_M_X64))
+#include <xmmintrin.h>
+#define ORL__FPENV_MXCSR 1
+#elif !defined(ORL_FPENV_PROBES_ONLY) && defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
+#define ORL__FPENV_FPCR 1
+#endif
 
 #if FLT_RADIX != 2 || DBL_MANT_DIG != 53 || DBL_MAX_EXP != 1024 || DBL_MIN_EXP != -1021
 #error "orlog_rt.h: double must be IEEE 754 binary64"
@@ -1411,13 +1423,115 @@ static inline FILE *orl__open(const char *path) {
     return f;
 }
 
+/* ================================================================ the floating-point state at entry (DH-4) */
+
+/* The state every double and float operation here assumes: rounding to nearest, ties to even; subnormals kept (no
+   flush to zero, no denormals read as zero); no multiply and add fused; every floating-point exception masked.
+   The check's logic is Skuldd's kernel/runtime/mk_fpenv.c: probes computed from volatile operands, and the
+   processor's own register where it can be read (x86-64 MXCSR; AArch64 FPCR, whose FZ also flushes inputs).
+   The register is read first: with an exception unmasked a probe could trap before the refusal is written, so the
+   probes run with every exception masked, each result stored through a volatile object, and the register is then
+   put back as it was, its flags included. fegetround is read too.
+   What it does not show: a state changed after the entry (caught only at the next entry); contraction compiled into
+   another translation unit (a generated program is one unit with this header, so the canary is in the program's
+   own unit); the register on a processor other than x86-64 and AArch64 (there only the probes and fegetround run,
+   and traps are not read). */
+#define ORL_FPENV_ROUNDING 0x01u /* not rounding to nearest, ties to even */
+#define ORL_FPENV_FTZ      0x02u /* a subnormal result flushed to zero */
+#define ORL_FPENV_DAZ      0x04u /* a subnormal input read as zero */
+#define ORL_FPENV_CONTRACT 0x08u /* a multiply and an add fused in this unit */
+#define ORL_FPENV_TRAPS    0x10u /* a floating-point exception unmasked */
+
+static inline uint32_t orl__fb32(float x) { uint32_t u; memcpy(&u, &x, sizeof u); return u; }
+
+/* Known answers from volatile operands, so that nothing is folded at build time. Bits are compared, never values:
+   under denormals-are-zero a subnormal compares equal to zero. */
+static inline unsigned orl__fpenv_probes(void) {
+    volatile double one = 1.0, tiny_up = 0x1p-60, above_half = 0x1.000002p-53, half_ulp = 0x1p-53;
+    volatile double one_odd = 0x1.0000000000001p0, min_normal = 0x1p-1022, half = 0.5, min_sub = 0x1p-1074;
+    volatile double big = 0x1p60, fx = 0x1.0000002p0, fy = 0x1.ffffffcp-1;
+    volatile float min_normal_f = 0x1p-126f, half_f = 0.5f, min_sub_f = 0x1p-149f, big_f = 0x1p30f;
+    volatile double up = one + tiny_up;         /* to nearest, toward zero or down: 1; upward: 1 + 2^-52 */
+    volatile double down = -one - tiny_up;      /* to nearest, toward zero or up: -1; downward: -(1 + 2^-52) */
+    volatile double near = one + above_half;    /* to nearest and upward: 1 + 2^-52; toward zero and down: 1 */
+    volatile double tie_even = one + half_ulp;  /* a tie: to even gives 1 */
+    volatile double tie_odd = one_odd + half_ulp; /* a tie: to even gives 1 + 2^-51 */
+    volatile double fused = fx * fy - one;      /* separate: +0 or -2^-53; fused: exactly -2^-54 in every mode */
+    volatile double ftz = min_normal * half;    /* normal inputs, a subnormal result 2^-1023 that must be kept */
+    volatile float ftz_f = min_normal_f * half_f; /* 2^-127 */
+    volatile double daz = min_sub * big;        /* a subnormal input, a normal result 2^-1014 */
+    volatile float daz_f = min_sub_f * big_f;   /* 2^-119 */
+    unsigned p = 0;
+    if (orl__fb(up) != UINT64_C(0x3FF0000000000000) || orl__fb(down) != UINT64_C(0xBFF0000000000000)
+        || orl__fb(near) != UINT64_C(0x3FF0000000000001) || orl__fb(tie_even) != UINT64_C(0x3FF0000000000000)
+        || orl__fb(tie_odd) != UINT64_C(0x3FF0000000000002))
+        p |= ORL_FPENV_ROUNDING;
+    if (orl__fb(ftz) != UINT64_C(0x0008000000000000) || orl__fb32(ftz_f) != UINT32_C(0x00400000))
+        p |= ORL_FPENV_FTZ;
+    if (orl__fb(daz) != UINT64_C(0x0090000000000000) || orl__fb32(daz_f) != UINT32_C(0x04000000))
+        p |= ORL_FPENV_DAZ;
+    if (orl__fb(fused) == UINT64_C(0xBC90000000000000))
+        p |= ORL_FPENV_CONTRACT;
+    return p;
+}
+
+/* 0 when the floating-point state is the admitted one; else the problems, one bit each. */
+static inline unsigned orl_fpenv_check(void) {
+    unsigned p = 0;
+#if defined(ORL__FPENV_MXCSR)
+    unsigned csr = _mm_getcsr();
+    if (csr & 0x6000u) p |= ORL_FPENV_ROUNDING;              /* RC, bits 13-14: 00 is to nearest */
+    if (csr & 0x8000u) p |= ORL_FPENV_FTZ;                   /* FZ, bit 15 */
+    if (csr & 0x0040u) p |= ORL_FPENV_DAZ;                   /* DAZ, bit 6 */
+    if ((csr & 0x1F80u) != 0x1F80u) p |= ORL_FPENV_TRAPS;    /* the six exception masks, bits 7-12 */
+    _mm_setcsr(csr | 0x1F80u);                               /* every exception masked while the probes run */
+    p |= orl__fpenv_probes();
+    _mm_setcsr(csr);                                         /* the register as it was, its flags included */
+#elif defined(ORL__FPENV_FPCR)
+    uint64_t fpcr;
+    __asm__ __volatile__("mrs %0, fpcr" : "=r"(fpcr) : : "memory");
+    if (fpcr & (UINT64_C(3) << 22)) p |= ORL_FPENV_ROUNDING; /* RMode, bits 22-23: 00 is to nearest */
+    if (fpcr & (UINT64_C(1) << 24)) p |= ORL_FPENV_FTZ;      /* FZ, bit 24 */
+    if (fpcr & UINT64_C(1)) p |= ORL_FPENV_DAZ;              /* FIZ, bit 0 (FEAT_AFP): inputs flushed */
+    if (fpcr & UINT64_C(0x9F00)) p |= ORL_FPENV_TRAPS;       /* IOE DZE OFE UFE IXE, bits 8-12; IDE, bit 15 */
+    __asm__ __volatile__("msr fpcr, %0" : : "r"(fpcr & ~UINT64_C(0x9F00)) : "memory");
+    p |= orl__fpenv_probes();
+    __asm__ __volatile__("msr fpcr, %0" : : "r"(fpcr) : "memory");
+#else
+    p |= orl__fpenv_probes();
+#endif
+#if !defined(ORL_FPENV_PROBES_ONLY) && defined(FE_TONEAREST)
+    if (fegetround() != FE_TONEAREST) p |= ORL_FPENV_ROUNDING;
+#endif
+    return p;
+}
+
+/* Any problem ends the run before anything is opened or written: one line on stderr, "orlog: FPENV-BROKEN" and each
+   failing bit, and status 4. No receipt is written, so nothing of it can be read as a computed result. */
+static inline void orl__fpenv_enter(void) {
+    static const char *const names[5] = {"ROUNDING", "FTZ", "DAZ", "CONTRACT", "TRAPS"};
+    unsigned p = orl_fpenv_check(), i;
+    if (p == 0) return;
+    fputs("orlog: FPENV-BROKEN", stderr);
+    for (i = 0; i < 5; ++i) {
+        if (p & (1u << i)) {
+            fputc(' ', stderr);
+            fputs(names[i], stderr);
+        }
+    }
+    fputc('\n', stderr);
+    exit(4);
+}
+
 /* argv[1] output path, argv[2] receipt path, optional argv[3] trace path.
-   A missing path, or a file that cannot be opened: message on stderr, exit 2. */
+   First the floating-point state (DH-4): status 4, nothing written. Then a missing path, or a file that cannot be
+   opened: message on stderr, exit 2. */
 static inline void orl_init(int argc, char **argv, const char *backend, const char *law_hex,
                             const char *text_hex, uint32_t n_claims, const uint32_t *claim_clause) {
     uint8_t text_bytes[32];
     orl__sha256 h;
     uint32_t i;
+    orl__fpenv_enter();
     if (argc < 3 || argv == NULL || argv[1] == NULL || argv[2] == NULL) {
         fputs("orlog: usage: PROGRAM OUTPUT RECEIPT [TRACE]\n", stderr);
         exit(2);

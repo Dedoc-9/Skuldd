@@ -24,6 +24,7 @@ name says nothing about whether this check is the one the theorem characterizes 
 import hashlib
 import json
 import random
+import re
 
 from .sema import law_stmt
 from .syntax import RawIf
@@ -184,16 +185,30 @@ class LedgerBroken(Exception):
         self.line, self.why = line, why
 
 
+THEOREM_NAME = re.compile(r"[A-Za-z0-9_.]+")    # a theorem line's canonical name: letters, digits, '_' and '.' only
+
+
 def read_ledger(path):
+    """The ledger, read whole or not at all (DH-1, a draft): every line one JSON object of a known shape ending in its
+    newline, no blank line, a theorem's name in canonical form (refused, never normalized), and no two lines of one
+    kind with one identity (a claim line's is its claim seal, a theorem line's its exact name). Several claims citing
+    one theorem are not duplicates: citations live in the program, not in the ledger."""
     entries = []
     try:
         with open(path, "rb") as fh:
             data = fh.read()
     except FileNotFoundError:
         return entries
-    for i, raw in enumerate(data.split(b"\n"), 1):
+    lines = data.split(b"\n")
+    last = lines.pop()              # what follows the last newline: nothing, in a ledger written whole
+    if last:
+        lines.append(last)
+    seen = {}
+    for i, raw in enumerate(lines, 1):
+        if last and i == len(lines):
+            raise LedgerBroken(i, "the last line has no final newline (a torn write is never read)")
         if not raw.strip():
-            continue
+            raise LedgerBroken(i, "a blank line (a ledger has none)")
         try:
             e = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, ValueError) as err:
@@ -207,14 +222,153 @@ def read_ledger(path):
             s = e.get("claim_seal")
             if not (isinstance(s, str) and len(s) == 64 and all(ch in "0123456789abcdef" for ch in s)):
                 raise LedgerBroken(i, "a claim line's claim_seal is not 64 lowercase hex digits")
+            ident = ("claim", s)
         elif kind == "theorem":
             if not isinstance(e.get("name"), str):
                 raise LedgerBroken(i, "a theorem line's name is not a text")
+            if not THEOREM_NAME.fullmatch(e["name"]):
+                raise LedgerBroken(i, "a theorem line's name is not in canonical form (letters, digits, '_' and '.' "
+                                      "only): it is refused, never normalized")
+            ident = ("theorem", e["name"])
         else:
             raise LedgerBroken(i, "a line's kind is neither claim nor theorem")
+        if ident in seen:
+            raise LedgerBroken(i, "a second %s line with the identity of line %d" % (kind, seen[ident]))
+        seen[ident] = i
         e["_line"] = i
         entries.append(e)
     return entries
+
+
+class ReceiptBroken(Exception):
+    """A receipt the court cannot read by its exact grammar (RUNTIME-SPEC section 7), or cannot bind to its run's
+    event chain: a torn write, a missing, malformed or extra field, a head that is not its trace's, a receipt moved to
+    another backend or run. The court then reads nothing: it fails closed with RECEIPT-BROKEN, never a traceback and
+    never a partial reading (DH-2, a draft)."""
+
+    def __init__(self, where, why):
+        Exception.__init__(self, "RECEIPT-BROKEN in %s: %s" % (where, why))
+        self.where, self.why = where, why
+
+
+DEC, HEX64 = r"(?:0|[1-9][0-9]*)", r"[0-9a-f]{64}"
+RECEIPT_GRAMMAR = [         # RUNTIME-SPEC section 7, line by line in this order; then the claim lines and 'end'
+    ("header", re.compile(r"orlog-receipt 0")),
+    ("backend", re.compile(r"backend ([a-z0-9]+)")),
+    ("law-seal", re.compile(r"law-seal (%s)" % HEX64)),
+    ("text-seal", re.compile(r"text-seal (%s)" % HEX64)),
+    ("status", re.compile(r"status (COMPLETED|REFUSED [A-Z][A-Z0-9-]* %s)" % DEC)),
+    ("output-bytes", re.compile(r"output-bytes (%s)" % DEC)),
+    ("output-sha256", re.compile(r"output-sha256 (%s)" % HEX64)),
+    ("events", re.compile(r"events (%s)" % DEC)),
+    ("trace-head", re.compile(r"trace-head (%s)" % HEX64)),
+    ("ops", re.compile(r"ops (%s)" % DEC)),
+    ("claims", re.compile(r"claims (%s)" % DEC)),
+]
+CLAIM_LINE = re.compile(r"claim (%s) (%s) (%s) (%s) (%s) (%s) (%s)" % ((DEC,) * 7))
+VERIFIED_LINE = re.compile(r"VERIFIED ([a-z0-9]+) ([A-Za-z0-9_.-]+) (%s) (%s)" % (DEC, HEX64))
+
+
+def read_receipt(src, where="the reference's receipt"):
+    """A receipt by its exact grammar, or ReceiptBroken. src: the receipt's bytes (its final newline, no CR, its
+    backend line required), or its lines as parse_receipt gives them (the backend line removed, so optional)."""
+    if isinstance(src, (bytes, bytearray)):
+        data = bytes(src)
+        if not data.endswith(b"\n"):
+            raise ReceiptBroken(where, "its last line has no final newline (a torn write is never read)")
+        if b"\r" in data:
+            raise ReceiptBroken(where, "it holds a CR")
+        try:
+            lines = data[:-1].decode("ascii").split("\n")
+        except UnicodeDecodeError:
+            raise ReceiptBroken(where, "it is not ASCII")
+        need_backend = True
+    else:
+        lines = list(src)
+        if not all(isinstance(x, str) and "\n" not in x and "\r" not in x for x in lines):
+            raise ReceiptBroken(where, "a line is not one line of text")
+        need_backend = False
+    got, i = {}, 0
+    for key, pat in RECEIPT_GRAMMAR:
+        if key == "backend" and not need_backend and not (i < len(lines) and lines[i].startswith("backend ")):
+            continue
+        if i >= len(lines):
+            raise ReceiptBroken(where, "it ends before its %s line (a partial receipt)" % key)
+        m = pat.fullmatch(lines[i])
+        if m is None:
+            raise ReceiptBroken(where, "line %d is not its %s line: %r" % (i + 1, key, lines[i][:80]))
+        got[key] = m.group(1) if m.groups() else None
+        i += 1
+    claims = []
+    for k in range(int(got["claims"])):
+        if i >= len(lines):
+            raise ReceiptBroken(where, "it ends before its claim line %d (a partial receipt)" % k)
+        m = CLAIM_LINE.fullmatch(lines[i])
+        if m is None:
+            raise ReceiptBroken(where, "line %d is not a claim line of eight fields, the last seven decimals: %r" % (
+                i + 1, lines[i][:80]))
+        v = [int(x) for x in m.groups()]
+        if v[0] != k:
+            raise ReceiptBroken(where, "line %d names claim %d where claim %d stands (id order)" % (i + 1, v[0], k))
+        claims.append({"id": v[0], "clause": v[1], "evals": v[2], "trues": v[3], "cost": v[4], "ref": v[5],
+                       "ref_cost": v[6]})
+        i += 1
+    if i >= len(lines) or lines[i] != "end":
+        raise ReceiptBroken(where, "no end line after its claim lines (a partial receipt)")
+    if i + 1 != len(lines):
+        raise ReceiptBroken(where, "%d line(s) after its end line" % (len(lines) - i - 1))
+    parts = got["status"].split(" ")
+    return {"backend": got.get("backend"), "law_seal": got["law-seal"], "status": got["status"],
+            "refusal": (parts[1], int(parts[2])) if parts[0] == "REFUSED" else None, "events": int(got["events"]),
+            "trace_head": got["trace-head"], "claims": claims}
+
+
+def bind_receipts(witness):
+    """Every backend receipt the run kept, read by the exact grammar and accepted only if its backend, its run and its
+    event-chain head match the line the stand-alone verifier (src/verify_chain.py, its own process, never imported)
+    printed after recomputing the head from that backend's trace bytes. A match shows the receipt's integrity relative
+    to that trace and the chain algorithm; it does not show the backend computed correctly, which stays the work of
+    agreement and the proofs (DH-2, DH-3, drafts). Returns the backends bound."""
+    chain = witness.get("chain")
+    agreeing = sorted(witness.get("agreeing") or [])
+    if chain is None:
+        if agreeing:
+            raise ReceiptBroken("the run", "backends are named as agreeing, but no receipt of theirs was kept to bind")
+        return []
+    run, lines = chain.get("run"), list(chain.get("verifier") or [])
+    verified = {}
+    for line in lines:
+        m = VERIFIED_LINE.fullmatch(line)
+        if m:
+            if m.group(1) in verified:
+                raise ReceiptBroken("the verifier's lines", "two lines for %s" % m.group(1))
+            verified[m.group(1)] = (m.group(2), int(m.group(3)), m.group(4))
+    receipts = chain.get("receipts") or {}
+    for b in agreeing:
+        if b not in receipts:
+            raise ReceiptBroken("the %s receipt" % b, "the backend is named as agreeing, but its receipt was not kept")
+    for b in sorted(receipts):
+        where, rec = "the %s receipt" % b, receipts[b]
+        try:
+            data = rec["receipt"].encode("latin-1")
+        except (TypeError, KeyError, AttributeError, UnicodeEncodeError):
+            raise ReceiptBroken(where, "it is not a receipt record")
+        r = read_receipt(data, where)
+        if r["backend"] != b or rec.get("backend") != b:
+            raise ReceiptBroken(where, "it names the backend %s (its record: %s)" % (r["backend"], rec.get("backend")))
+        if rec.get("run") != run:
+            raise ReceiptBroken(where, "it names the run %s, not this run %s" % (rec.get("run"), run))
+        v = verified.get(b)
+        if v is None:
+            raise ReceiptBroken(where, "the verifier did not verify its chain: %s" % next(
+                (x for x in lines if x.split(" ")[1:2] == [b]), "no line for it"))
+        if v[0] != run:
+            raise ReceiptBroken(where, "the verifier's line names the run %s, not this run %s" % (v[0], run))
+        if (v[1], v[2]) != (r["events"], r["trace_head"]):
+            raise ReceiptBroken(where, "its event-chain head %s after %d events is not the head %s after %d events "
+                                       "the verifier recomputed from its trace" % (r["trace_head"][:16], r["events"],
+                                                                                    v[2][:16], v[1]))
+    return sorted(receipts)
 
 
 def claim_seals(comp):
@@ -226,25 +380,25 @@ def claim_seals(comp):
 def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
     """One row per claim (by claim id), side by side; no scalar. r8: see refusal_in_claim."""
     an = comp.an
+    # the receipts first, by their exact grammar, each backend's bound to its chain: a torn, malformed, forged or moved
+    # receipt fails closed with RECEIPT-BROKEN before anything is read (DH-2, a draft)
+    rc = read_receipt(ref_receipt_lines)
+    bind_receipts(witness)
     agreed = witness.get("dissent_kind") == "NONE" and bool(witness.get("backends"))
     if agreed:
         names = sorted(witness.get("agreeing") or [])
         integrity = "AGREED (the reference and %s)" % ", ".join(names) if names else "AGREED"
-    elif (witness.get("build_failed") or witness.get("stopped")) and not witness.get("dissenting"):
+    elif (witness.get("build_failed") or witness.get("stopped") or witness.get("fpenv_broken")) and not witness.get(
+            "dissenting"):
         integrity = "INCOMPLETE (%s)" % "; ".join(
             ["did not build: " + ",".join(witness["build_failed"])] * bool(witness.get("build_failed")) +
-            ["stopped by the host: " + ",".join(witness["stopped"])] * bool(witness.get("stopped")))
+            ["stopped by the host: " + ",".join(witness["stopped"])] * bool(witness.get("stopped")) +
+            ["refused the floating-point state at entry: " + ",".join(witness["fpenv_broken"])]
+            * bool(witness.get("fpenv_broken")))
     else:
         integrity = "CONTESTED" if witness.get("backends") else "REFERENCE-ONLY"
-    recs = {}
-    for line in ref_receipt_lines:
-        if line.startswith("claim "):
-            p = line.split(" ")
-            recs[int(p[1])] = {"clause": int(p[2]), "evals": int(p[3]), "trues": int(p[4]), "cost": int(p[5]),
-                               "ref": int(p[6]), "ref_cost": int(p[7])}
-    status = next((l[7:] for l in ref_receipt_lines if l.startswith("status ")), "")
-    parts = status.split(" ")
-    refusal = (parts[1], int(parts[2])) if len(parts) == 3 and parts[0] == "REFUSED" and parts[2].isdigit() else None
+    recs = {c["id"]: c for c in rc["claims"]}
+    status, refusal = rc["status"], rc["refusal"]
     # the run's own status, named in the reading: a refusal outside every claim was invisible in it (finding 6)
     clause_label = {c.id: c.label for c in comp.prog.clauses}
     run = ("REFUSED %s at §%s" % (refusal[0], clause_label.get(refusal[1], "?"))) if refusal else (status or "?")
@@ -336,8 +490,10 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
             row["support"] = "UNSUPPORTED"
         row["grounding"] = "GROUNDED" if k in gr_lo else "UNGROUNDED"
         out.append(row)
-    if not agreed and (witness.get("build_failed") or witness.get("stopped")) and not witness.get("dissenting"):
-        sandwich = "VACUOUS (not every execution finished the run: a backend did not build or was stopped)"
+    if not agreed and (witness.get("build_failed") or witness.get("stopped") or witness.get("fpenv_broken")) \
+            and not witness.get("dissenting"):
+        sandwich = "VACUOUS (not every execution finished the run: a backend did not build or was stopped%s)" % (
+            ", or refused the floating-point state at its entry" if witness.get("fpenv_broken") else "")
     elif not agreed:
         sandwich = "VACUOUS (the backends did not all agree)"
     elif not sup_lo:

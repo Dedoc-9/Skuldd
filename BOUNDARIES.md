@@ -984,10 +984,17 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Claim: the admitted floating-point state is checked at entry; conversions on integer bits make the turns kernel
   immune to flush-to-zero and denormals-are-zero (G4)
 - Claimed in: `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`, `kernel/notes/LIMITATIONS.md`
-- Stop: no library calls the check; the immunity is argued from measured ranges
+- Stop: no kernel library calls the check (there is none, G3); of the entry points DH-4 names, Verdandi's MathKernel
+  F32 has no library entry and no unified executable prototype exists (ruling SK4-3 (a)); the immunity is argued from
+  measured ranges
 - Kind: layer
-- Covers beyond: the prototype check held its rows on one Windows host and on GitHub's x86-64 and arm64 runners
-  (MEASURED, `kernel/runtime/README.md`); the immunity (ARGUED, `docs/paper/SYSTEM-GUARANTEES.md`)
+- Covers beyond: the prototype check held its rows on one Windows host and on GitHub's x86-64 and arm64 runners, and
+  its version that reads the register first held its rows, the exception plants among them, on one Windows host
+  (MEASURED, `kernel/runtime/README.md`); the DirectX host runner `demo/dxsqrt32/s1gpu3.c` calls it first and refused
+  with exit 4 each of the five conditions and one pair planted on its CPU side on one Windows host (MEASURED once,
+  sixteen rows with `demo/dxsqrt32/s1gpu2.c` beside it, console sha256
+  2daf0400d9d5f6113789bc9f9bd948bd20183f3d7a1eefec17f4562225c9d63f, not in this tree); the immunity (ARGUED,
+  `docs/paper/SYSTEM-GUARANTEES.md`)
 - Grade: MEASURED, ARGUED
 - Proof again: never: a run-time state is checked at entry, not proved
 
@@ -995,9 +1002,12 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Claim: the prototype check refuses or reports the states it lists
 - Claimed in: `docs/GUARANTEES-LEDGER.md`, `kernel/runtime/README.md`
 - Stop: a part of fast-math the compiler does not announce, contraction in another translation unit, a state changed
-  after the check, AArch64's FPCR.AH and FPCR.DN
+  after the check, AArch64's FPCR.AH and FPCR.DN, a GPU's floating-point behaviour (a separate control); on AArch64,
+  an enabled trap of an exception the probes raise, on a core that keeps FPCR's trap-enable bits (none has run it)
 - Kind: input class
-- Covers beyond: what clang announces for each target (MEASURED, `docs/GUARANTEES-LEDGER.md` section 3)
+- Covers beyond: what clang announces for each target (MEASURED, `docs/GUARANTEES-LEDGER.md` section 3); an unmasked
+  inexact, underflow or denormal exception reported as traps alone, the register left as planted, since the check
+  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`)
 - Grade: MEASURED
 - Proof again: never: a check of a running program's state cannot see code compiled elsewhere
 
@@ -1083,27 +1093,30 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Proof again: later: in Verðandi's own repository, not in this tree
 
 ### B100 The orlog/ copy and its original (ruling SY-1)
-- Claim: the folder orlog/ is Ørlǫg's tree at its pinned commit 0748adaca1dbb5367f40e7dc5f5906079745b4ba
+- Claim: the folder orlog/ is Ørlǫg's tree at its pinned commit b4175eeb8939150c67f10ee13584de755fbef0f3
 - Claimed in: `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`
 - Stop: drift from the original's main is measured at a time, against a clone's last fetch
 - Kind: trust
-- Covers beyond: on 2026-11-22 the pin lay on origin/main c398820 (2026-11-10), as that clone last fetched it at
-  2026-11-22T00:00:50Z: 1,288 files the same, none changed on Skuldd's side, none ahead on the original's (MEASURED,
-  `tools/ci/drift.py`, console sha256 d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9)
+- Covers beyond: on 2026-11-22 the pin was 0748adaca1dbb5367f40e7dc5f5906079745b4ba and lay on origin/main c398820
+  (2026-11-10), as that clone last fetched it at 2026-11-22T00:00:50Z: 1,288 files the same, none changed on
+  Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
+  d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
+  re-pins since are the dated notes in `PROVENANCE.md`
 - Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
 ### B101 The verdandi/ copy and its original (ruling SY-1)
-- Claim: the folder verdandi/ is Verðandi's tree at its pinned commit 94d7c28a446cb3df7f0b01d59687f716c9ecb8f8, with
+- Claim: the folder verdandi/ is Verðandi's tree at its pinned commit 1e25935f473090e7e200d92772d472537e90bbe5, with
   the changes that CHANGES-AFTER-IMPORT.md lists
 - Claimed in: `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`
 - Stop: drift from the original's main is measured at a time, against a clone's last fetch, which was old
 - Kind: trust
-- Covers beyond: on 2026-11-22 the pin was origin/main 94d7c28 as that clone last fetched it at 2026-11-17T18:52:22Z
-  (GitHub itself not read): 733 files the same, 48 differing on Skuldd's side, each with its classification row,
-  none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
-  9f6e166cacbd165caa08cc30f0cb45ab9518cc0b400d35bf6617d097b57eee01)
+- Covers beyond: on 2026-11-22 the pin was 94d7c28a446cb3df7f0b01d59687f716c9ecb8f8, which was origin/main as that
+  clone last fetched it at 2026-11-17T18:52:22Z (GitHub itself not read): 733 files the same, 48 differing on
+  Skuldd's side, each with its classification row, none ahead on the original's (MEASURED, `tools/ci/drift.py`,
+  console sha256 9f6e166cacbd165caa08cc30f0cb45ab9518cc0b400d35bf6617d097b57eee01); that measurement is of that
+  pin, and the re-pin since is the dated note in `PROVENANCE.md`
 - Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly

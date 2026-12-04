@@ -22,7 +22,9 @@
  *   3. run time, the processor's own register where it can be read: x86-64 MXCSR (rounding, FZ, DAZ, exception
  *      masks), AArch64 FPCR (rounding, FZ, FIZ, trap enables; FZ there flushes inputs too, so it may also read as
  *      denormals-are-zero). fegetround is also read; on x86-64 glibc it reads the x87 control word, which is why
- *      MXCSR is read directly.
+ *      MXCSR is read directly. The register is read before the probes, which then run with every exception masked
+ *      (AArch64: every trap disabled); the register is then put back as it was. So an unmasked exception is reported
+ *      as traps, not taken inside a probe.
  *
  * mk_fpenv_check() returns 0 when the state is the admitted one, else one bit per problem.
  * What it does not do: guarantee determinism; detect contraction or any other optimisation compiled into code

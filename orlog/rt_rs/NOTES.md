@@ -14,7 +14,7 @@ both ways, byte-identical, no warning).
 
 | file | what |
 |---|---|
-| `orlog_rt.rs` | the runtime: one file, std only, no `unsafe`, no `mod`, no `main`, no top-level `use` |
+| `orlog_rt.rs` | the runtime: one file, std only, no `unsafe` (but `orl_fpenv_reg`, the register read at entry, DH-4), no `mod`, no `main`, no top-level `use` |
 | `test_rt.rs` | the harness of spec §9: `include!("orlog_rt.rs")`, every vector line, the event-chain check, extra checks |
 | `smoke.rs` | a program shaped like a generated one; modes `complete`, `chain`, `refute` |
 | `check_smoke.py` | an independent check of smoke's output, trace and receipt (encodings from the spec, values from numeric_ref, hashes from hashlib) |

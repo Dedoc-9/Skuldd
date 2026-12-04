@@ -19,16 +19,34 @@ output file, the receipt and refusals.
   `#if FLT_EVAL_METHOD != 0` → `#error` (before `<float.h>` the macro is undefined and the test passes vacuously),
   and `#pragma STDC FP_CONTRACT OFF`. 128-bit products and quotients are
   built from `uint64_t` halves. Signed overflow must never occur (it is undefined in C): test before you add.
-  `INT64_MIN % -1` and `INT64_MIN / -1` are undefined in C: never evaluate them.
-- **Rust:** one file `orlog_rt.rs`, standard library only, no crates, no `unsafe`. It must compile warning-free
+  `INT64_MIN % -1` and `INT64_MIN / -1` are undefined in C: never evaluate them. The floating-point check at entry
+  (below) is the one exception to the headers and extensions named here.
+- **Rust:** one file `orlog_rt.rs`, standard library only, no crates, no `unsafe` (one exception: the floating-point
+  check at entry, below). It must compile warning-free
   with `rustc --edition 2021 -O`. It is pasted at the top of a generated program (`mod rt { ... }` is NOT used:
   the generated `main` follows in the same file), so it must not define `main`. `i128`/`u128` are allowed.
 - **Both:** files opened in binary mode; output and receipt written with LF only; no locale, no clock, no
   environment variable read, no randomness. Exit status 0 for a completed or refused run. Otherwise, with a message
   on stderr: 2 when a file cannot be opened or written (both runtimes), and in Rust also for wrong usage or a seal
   argument that is not 64 hex digits; 3 in C for a misuse of the runtime by the generated code or an allocation that
-  fails. None of these is a refusal of the contract, and none writes a receipt that claims one. (Amended 2026-10-25
-  to what both runtimes do: prosecutor F29.)
+  fails; 4 in both when the floating-point state at entry is refused (below). None of these is a refusal of the
+  contract, and none writes a receipt that claims one. (Amended 2026-10-25 to what both runtimes do: prosecutor F29.
+  Amended 2026-12-01 for status 4: DH-4.)
+- **The floating-point state at entry (DH-4, added 2026-12-01).** `orl_init` and `Rt::init` check, before anything
+  else and before any file is opened, that the state is the one the arithmetic assumes: rounding to nearest, ties to
+  even; no flush-to-zero; no denormals-are-zero; no multiply and add fused; every floating-point exception masked.
+  The logic is Skuldd's `kernel/runtime/mk_fpenv.c`: the processor's register where it can be read (x86-64 MXCSR,
+  AArch64 FPCR), then known-answer probes on operands the compiler cannot fold (C `volatile`, Rust
+  `std::hint::black_box`), run with every exception masked and the register restored after; C also reads
+  `fegetround`. Any problem ends the run with status 4 and one line on stderr: `orlog: FPENV-BROKEN`, then each
+  failing bit in the order `ROUNDING FTZ DAZ CONTRACT TRAPS`, separated by spaces. No output, receipt or trace is
+  written. For this check, and only for it: C includes `<fenv.h>`, and `<xmmintrin.h>` on x86-64
+  (`_mm_getcsr`, `_mm_setcsr`), and reads and writes FPCR with `__asm__` on AArch64; Rust uses `unsafe` in one
+  function, `orl_fpenv_reg` (`std::arch::asm!`). The test switches `ORL_FPENV_PROBES_ONLY` (C) and
+  `--cfg orl_fpenv_probes_only` (Rust) leave only the probes. What it does not show: a state changed after the entry
+  (caught only at the next entry); contraction outside the program's own unit; the register on a processor other
+  than x86-64 and AArch64 (there only the probes run, and C's `fegetround`, and traps are not read). The Python
+  backends read no register. A GPU computation is a separate control and is never evidence that this check ran.
 
 ## 2. Numeric functions
 

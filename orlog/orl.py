@@ -15,8 +15,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from orlog.arbiter import Arbiter, BACKENDS, witness_artifact, parse_receipt  # noqa: E402
-from orlog.court import panel, court_artifact, read_ledger, claim_seals, LedgerBroken  # noqa: E402
+from orlog.arbiter import Arbiter, BACKENDS, witness_artifact  # noqa: E402
+from orlog.court import (panel, court_artifact, read_ledger, claim_seals, LedgerBroken, ReceiptBroken,  # noqa: E402
+                         THEOREM_NAME)
 from orlog.front import compile_bytes  # noqa: E402
 from orlog.seal import stamp  # noqa: E402
 
@@ -67,6 +68,8 @@ def cmd_run(a):
             name, comp.seal_words, w["reference"]["status"], ",".join(w["agreeing"]), ",".join(w["dissenting"]),
             w["dissent_kind"]) + ("  did not build [%s]" % ",".join(w["build_failed"]) if w["build_failed"] else "")
         line += "  stopped by the host [%s]" % ",".join(w["stopped"]) if w.get("stopped") else ""
+        line += ("  refused the floating-point state at entry [%s]" % ",".join(w["fpenv_broken"])
+                 if w.get("fpenv_broken") else "")
         print(line)
         for n in w["mismatch_notes"]:
             print("    NOTE %s" % json.dumps(n, sort_keys=True))
@@ -77,7 +80,7 @@ def cmd_run(a):
             art = witness_artifact(w)
             with open(os.path.join(a.witness, name + ".witness.json"), "wb") as fh:
                 fh.write(json.dumps(art, indent=1, sort_keys=True, ensure_ascii=True).encode("ascii"))
-        if w["dissenting"] or w.get("build_failed") or w.get("stopped"):
+        if w["dissenting"] or w.get("build_failed") or w.get("stopped") or w.get("fpenv_broken"):
             worst = max(worst, 2)
     return worst
 
@@ -97,7 +100,12 @@ def cmd_court(a):
     except LedgerBroken as e:               # fail closed: no reading of a broken ledger, never a traceback
         print(str(e))
         return 1
-    p = panel(comp, w, parse_receipt(ref.receipt()), ledger)
+    try:
+        # the reference's receipt as its bytes, read by its exact grammar; each backend's bound to its chain (DH-2)
+        p = panel(comp, w, ref.receipt(), ledger)
+    except ReceiptBroken as e:              # fail closed: no reading over a broken receipt, never a traceback
+        print(str(e))
+        return 1
     # the run first: a refusal outside every claim, and a backend that did not build, were invisible in the reading
     # and the exit status (the reporting pass's finding 6)
     print("run %s" % p["summary"]["run"])
@@ -112,9 +120,9 @@ def cmd_court(a):
     if a.json:
         with open(a.json, "wb") as fh:
             fh.write(json.dumps(court_artifact(comp, p), indent=1, sort_keys=True).encode("ascii"))
-    # as 'run' does: a dissent, a backend that did not build and a run the host stopped exit 2. A law's own refusal
-    # exits 0 under both, which is the owner's to rule
-    return 2 if (w["dissenting"] or w.get("build_failed") or w.get("stopped")) else 0
+    # as 'run' does: a dissent, a backend that did not build, a run the host stopped and a backend that refused the
+    # floating-point state at its entry exit 2. A law's own refusal exits 0 under both, which is the owner's to rule
+    return 2 if (w["dissenting"] or w.get("build_failed") or w.get("stopped") or w.get("fpenv_broken")) else 0
 
 
 def cmd_stamp(a):
@@ -168,6 +176,9 @@ def cmd_ratify(a):
 def cmd_ratify_theorem(a):
     if not a.note:
         print("a ratification needs --note: say what you checked")
+        return 1
+    if not THEOREM_NAME.fullmatch(a.name):  # the ledger refuses it whole, never normalizing it (DH-1): nothing written
+        print("not a canonical theorem name (letters, digits, '_' and '.' only): %r; nothing written" % a.name)
         return 1
     append_ledger(a.ledger or DEFAULT_LEDGER, {"kind": "theorem", "name": a.name, "note": a.note,
                                                "by": "a person at this console"})
