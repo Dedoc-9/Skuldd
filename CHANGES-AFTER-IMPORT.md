@@ -1329,3 +1329,18 @@ with its sha256 before (at Skuldd's commit 1a5b939) and after.
 | `kernel/runtime/mk_fpenv.c` | 2f746a49c6b98edb62b7933ff7f6d736f49f2f98979d7d1c88d66ea23b0a135e | 3e4648d8e6ff21f1ed0edf96d8bb4fe960add0a006bdcabf5379797e4c339ab8 |
 | `kernel/runtime/mk_fpenv.h` | d1a760305dcc620488ee8d9a0f03700a04053afaa510160c542531cf57054981 | 557b11e177c684c863baeddb3c9768e003d3e176ee88b92ef2ccab42c884d836 |
 | `kernel/runtime/test_fpenv.c` | f3c9e4720823070d7d9be89b305fd335b0464ab1bc2343cf14ecc7fceaf6615d | 94a0eecef5ecc6b3415ccb5fcd2df34d720df821f41da45c59a1318146a70e01 |
+
+## DH-4: the DirectX host runner, third version, `demo/dxsqrt32/s1gpu3.c` (2026-12-04)
+
+Under the owner's ruling SK4-2 (a) of 2026-12-01 (adopted by his representation). `s1gpu3.c` is `s1gpu2.c` with
+`mk_fpenv_check()` called first in `main` (`kernel/runtime/mk_fpenv.c`, built and linked beside it with the same
+flags): any problem prints "s1gpu3: FPENV-BROKEN" and the name of each failing bit on stderr and exits 4, before any
+file is read or any device opened, as Ørlǫg's runtimes do; `ref_env_ok`'s MXCSR check (exit 3) stays after it. Its
+header states the change and the build line, and its usage lines and usage message name `s1gpu3`. `s1gpu2.c` stays
+byte for byte as Push B2's runs ran it, so its row above holds. The check reads the CPU's state on the runner's
+thread only; the GPU's floating-point behaviour is a separate control. `dxsqrt32`'s freeze list names no file under
+`demo/`, so MK_ANCHOR_DXSQRT32 does not move. The table lists the added file with its sha256.
+
+| File | sha256 |
+|---|---|
+| `demo/dxsqrt32/s1gpu3.c` | 1e8e7076dddadad5395c3f868a6a61749903092ee84b957ef6502857965d4d41 |
