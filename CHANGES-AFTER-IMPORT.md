@@ -1306,3 +1306,26 @@ after its blob at b4175ee. `orlog/` has no other row: no other file of it differ
 | `orlog/src/orlog/court.py` | e7808a9dc9d444853f042cadf449ab32f1a800cb71102cd4fd187ac75a9926ec | bd852315eca2e6833ac14333232699fdfea773a9850ac588bde46b06f9503670 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
 | `orlog/src/verify_chain.py` | absent | dbeda384a9f029c37a1bc20f4ea8e0d203cd8fe2765b79859571d5495862fbcf | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
 | `orlog/tests/selftest.py` | 9f13df3238db9fd74b5a467d0301938c5671cc27999563b2659c8b14b918e07b | c763a8b06fb6c37b1403c54bc275368905fb2b0cd1b956d818fb0e4c8a0d3bb5 | RE-PIN b4175eeb8939150c67f10ee13584de755fbef0f3 |
+
+## DH-4: the floating-point check reads the register first and runs its probes masked (2026-12-04)
+
+Under the owner's ruling SK4-1 (a) of 2026-12-01 (adopted by his representation). `kernel/runtime/mk_fpenv.c` reads
+MXCSR or FPCR before its probes, runs them with every exception masked (on AArch64, every trap disabled) and puts the
+register back after, its flags included, as Ørlǫg's runtimes do since its pull request #15; each probe stores its
+result in a volatile object, so that it is computed between those two writes; FPCR is read into a `uint64_t` (a
+`long` has 32 bits on Windows). Read the other way round, an exception that a probe raises (inexact, underflow,
+denormal) and that is unmasked traps inside the probe instead of being reported. `kernel/runtime/test_fpenv.c` adds a
+plant for each of those three exceptions unmasked alone, which must be reported as traps alone with the register left
+as planted, the same for FPCR's trap enables where the processor keeps them, and a build in which every row expects
+contraction beside its own problem, so that an unmasked inexact exception with contraction is reported as both.
+`kernel/runtime/check_fpenv.py` runs that build and two mutants (the probes run with the exceptions as found; MXCSR
+not put back). `kernel/runtime/mk_fpenv.h` states the order. `test_fpenv.c` and `check_fpenv.py` are CI judge
+files, so the judge's digest moves, and MK_ANCHOR_CI with it (ruling SK4-4 (a)). The table lists each changed file
+with its sha256 before (at Skuldd's commit 1a5b939) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `kernel/runtime/check_fpenv.py` | f6f6f47995c85f7d835d7891206a504a5a76eea1e318f65eb398c3e972eb1df0 | 61dc8ffbe3f9540bfc98404917f8f0331c1c77eac7ca3731a2b3813f99c5b12e |
+| `kernel/runtime/mk_fpenv.c` | 2f746a49c6b98edb62b7933ff7f6d736f49f2f98979d7d1c88d66ea23b0a135e | 3e4648d8e6ff21f1ed0edf96d8bb4fe960add0a006bdcabf5379797e4c339ab8 |
+| `kernel/runtime/mk_fpenv.h` | d1a760305dcc620488ee8d9a0f03700a04053afaa510160c542531cf57054981 | 557b11e177c684c863baeddb3c9768e003d3e176ee88b92ef2ccab42c884d836 |
+| `kernel/runtime/test_fpenv.c` | f3c9e4720823070d7d9be89b305fd335b0464ab1bc2343cf14ecc7fceaf6615d | 94a0eecef5ecc6b3415ccb5fcd2df34d720df821f41da45c59a1318146a70e01 |
