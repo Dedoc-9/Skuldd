@@ -1363,3 +1363,16 @@ The table lists each changed file with its sha256 before (at Skuldd's commit 1a5
 | `BOUNDARIES.md` | 4c93e1f00276b295f07b77de885f3f6331f78cf8b94069bb703405e958a336f9 | 748fd951eb9b2cb20a4f3ed58d1bcd13979f073d3f0dfa84b4856d0c51a53070 |
 | `docs/GUARANTEES-LEDGER.md` | 901d42057ba5b9c2aaae23dbab001bd99f44be9db989c13d2faf46a80ae67e60 | 2fc1d1f6252c3b31e23d985de0a9d4a2ed3fc3442510de61091c091c7a5454be |
 | `kernel/runtime/README.md` | 00d36516d6595cb94625b41f16715ef3761e491e9ae4326ffa7ced1599699397 | e08569cd911b113191e8ad8ea69f0a3a42a49fa076953c816d5e0a0ab9c738ad |
+
+## DH-4: the boundary map's rows B100 and B101 name the present pins (2026-12-04)
+
+`BOUNDARIES.md` rows B100 and B101 named the import pin 0748adac for `orlog/` and the pin 94d7c28 for `verdandi/`.
+`PROVENANCE.md`'s re-pin notes have named 8dfccc2 and 1e25935 since 2026-11-30, and this branch re-pins `orlog/` to
+b4175ee. Each row's claim now names the pin that the last re-pin note for its part names, and each row's measurement
+of 2026-11-22 now says which pin it measured. No other row changes. `tools/ci/check_boundaries.py` compares no row's
+pin with `PROVENANCE.md`, before or after. `BOUNDARIES.md` is a CI judge file, so the judge's digest moves with it.
+The table lists the file with its sha256 before (at this branch's commit e84a5da) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 748fd951eb9b2cb20a4f3ed58d1bcd13979f073d3f0dfa84b4856d0c51a53070 | 321b1434a56266f4f1ffdebdabef86429442fce61dc1f4571fd72feedc986062 |
