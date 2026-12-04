@@ -52,3 +52,10 @@ Verðandi's commit 1e25935 comes directly after 94d7c28 in Verðandi's history a
 host-named run records (31 under `verdandi/shell/attest/`, 9 under `verdandi/kernel/attest/`) that this tree
 already omits under ruling C2 (b). No file of `verdandi/` changes with this re-pin; `CHANGES-AFTER-IMPORT.md` lists
 the 40 as RE-PIN rows. Every change listed there before it stays as listed.
+
+Re-pin 2026-12-04: `orlog/` pinned at commit b4175eeb8939150c67f10ee13584de755fbef0f3, tree 11f1de021167617ea2742926945a5bdc8d6a51a9.
+Ørlǫg's commit b4175ee is the merge of its pull request #15 (DH-4: the floating-point state refused at
+entry) into its main, after the previous pin 8dfccc2 and the merge e6da4c8 of its pull request #14 (DH-1 to
+DH-3) in Ørlǫg's history. Since 8dfccc2 it changes 9 files and adds 1, none removed. Each is now its
+blob at b4175ee, byte for byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other
+file of `orlog/` changes with this re-pin.

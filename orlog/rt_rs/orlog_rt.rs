@@ -5,7 +5,8 @@
 // rules with integer and IEEE operations and is held to them by vectors/runtime-vectors.txt.
 //
 // This file is pasted at the top of a generated program whose `fn main` follows it in the same file
-// (a harness may `include!` it instead). Therefore: standard library only, no `unsafe`, no `mod`, no
+// (a harness may `include!` it instead). Therefore: standard library only, no `unsafe` (one exception:
+// `orl_fpenv_reg`, the floating-point register read at entry, DH-4), no `mod`, no
 // `main`, no top-level `use` (the generated program may import the same names), every top-level
 // name begins `Orl`, `orl_` or `ORL_` except `Rt`, and every item carries `#[allow(dead_code)]`
 // because a program uses only part of the runtime.
@@ -855,6 +856,170 @@ pub fn orl_l_index(len: usize, k: i64) -> OrlR<usize> {
     }
 }
 
+// ------------------------------------------------------------------ the floating-point state at entry (DH-4)
+//
+// The state every f64 and f32 operation here assumes: rounding to nearest, ties to even; subnormals kept (no flush
+// to zero, no denormals read as zero); no multiply and add fused; every floating-point exception masked. The check's
+// logic is Skuldd's kernel/runtime/mk_fpenv.c: probes on operands passed through `std::hint::black_box`, so that
+// nothing is folded at build time, and the processor's own register where it can be read (x86-64 MXCSR; AArch64
+// FPCR, whose FZ also flushes inputs). The register is read first: with an exception unmasked a probe could trap
+// before the refusal is written, so the probes run with every exception masked, and the register is then put back as
+// it was, its flags included. rustc emits `a * b - c` as two roundings unless LLVM is told to fuse: built with
+// `-C llvm-args=-fp-contract=fast` on a processor with FMA, it fuses, and the canary names CONTRACT.
+// What it does not show: a state changed after the entry (caught only at the next entry); the register on a
+// processor other than x86-64 and AArch64 (there only the probes run, and traps are not read).
+// The cfg `orl_fpenv_probes_only`, a test switch, leaves only the probes.
+
+/// The bits' names, in the order of their bits (ROUNDING 1, FTZ 2, DAZ 4, CONTRACT 8, TRAPS 16).
+#[allow(dead_code)]
+pub const ORL_FPENV_NAMES: [&str; 5] = ["ROUNDING", "FTZ", "DAZ", "CONTRACT", "TRAPS"];
+
+/// Known answers. Bits are compared, never values: under denormals-are-zero a subnormal compares equal to zero.
+/// Every result passes through `black_box`, so it is computed between the register's writes.
+#[allow(dead_code)]
+fn orl_fpenv_probes() -> u32 {
+    let d = |b: u64| std::hint::black_box(f64::from_bits(b));
+    let s = |b: u32| std::hint::black_box(f32::from_bits(b));
+    let r = |x: f64| std::hint::black_box(x).to_bits();
+    let one = d(0x3FF0_0000_0000_0000);
+    let up = r(one + d(0x3C30_0000_0000_0000)); // 1 + 2^-60: to nearest 1; upward 1 + 2^-52
+    let down = r(-one - d(0x3C30_0000_0000_0000)); // to nearest -1; downward -(1 + 2^-52)
+    let near = r(one + d(0x3CA0_0000_2000_0000)); // 1 + 0x1.000002p-53: to nearest 1 + 2^-52
+    let tie_even = r(one + d(0x3CA0_0000_0000_0000)); // 1 + 2^-53, a tie: to even 1
+    let tie_odd = r(d(0x3FF0_0000_0000_0001) + d(0x3CA0_0000_0000_0000)); // a tie: to even 1 + 2^-51
+    // (1 + 2^-27)(1 - 2^-27) - 1: separate +0 or -2^-53; fused exactly -2^-54 in every mode
+    let fused = r(d(0x3FF0_0000_0200_0000) * d(0x3FEF_FFFF_FC00_0000) - one);
+    let ftz = r(d(0x0010_0000_0000_0000) * d(0x3FE0_0000_0000_0000)); // 2^-1022 * 0.5 = 2^-1023, kept
+    let ftz_f = std::hint::black_box(s(0x0080_0000) * s(0x3F00_0000)).to_bits(); // 2^-127
+    let daz = r(d(0x0000_0000_0000_0001) * d(0x43B0_0000_0000_0000)); // 2^-1074 * 2^60 = 2^-1014
+    let daz_f = std::hint::black_box(s(0x0000_0001) * s(0x4E80_0000)).to_bits(); // 2^-149 * 2^30 = 2^-119
+    let mut p = 0;
+    if up != 0x3FF0_0000_0000_0000
+        || down != 0xBFF0_0000_0000_0000
+        || near != 0x3FF0_0000_0000_0001
+        || tie_even != 0x3FF0_0000_0000_0000
+        || tie_odd != 0x3FF0_0000_0000_0002
+    {
+        p |= 0x01;
+    }
+    if ftz != 0x0008_0000_0000_0000 || ftz_f != 0x0040_0000 {
+        p |= 0x02;
+    }
+    if daz != 0x0090_0000_0000_0000 || daz_f != 0x0400_0000 {
+        p |= 0x04;
+    }
+    if fused == 0xBC90_0000_0000_0000 {
+        p |= 0x08;
+    }
+    p
+}
+
+/// x86-64: MXCSR, after writing `set` into it when given. The one `unsafe` in this file (RUNTIME-SPEC section 1,
+/// DH-4): `ldmxcsr` and `stmxcsr` move the thread's register from and to a local and touch nothing else.
+#[allow(dead_code)]
+#[cfg(all(target_arch = "x86_64", not(orl_fpenv_probes_only)))]
+fn orl_fpenv_reg(set: Option<u32>) -> u32 {
+    let mut csr: u32 = 0;
+    unsafe {
+        if let Some(v) = set {
+            std::arch::asm!("ldmxcsr [{}]", in(reg) &v as *const u32, options(nostack, preserves_flags));
+        }
+        std::arch::asm!("stmxcsr [{}]", in(reg) &mut csr as *mut u32, options(nostack, preserves_flags));
+    }
+    csr
+}
+
+/// AArch64: FPCR, after writing `set` into it when given (the same exception as on x86-64).
+#[allow(dead_code)]
+#[cfg(all(target_arch = "aarch64", not(orl_fpenv_probes_only)))]
+fn orl_fpenv_reg(set: Option<u64>) -> u64 {
+    let fpcr: u64;
+    unsafe {
+        if let Some(v) = set {
+            std::arch::asm!("msr fpcr, {}", in(reg) v, options(nostack, preserves_flags));
+        }
+        std::arch::asm!("mrs {}, fpcr", out(reg) fpcr, options(nostack, preserves_flags));
+    }
+    fpcr
+}
+
+/// 0 when the floating-point state is the admitted one; else the problems, one bit each.
+#[allow(dead_code)]
+#[cfg(all(target_arch = "x86_64", not(orl_fpenv_probes_only)))]
+fn orl_fpenv_check() -> u32 {
+    let csr = orl_fpenv_reg(None);
+    let mut p = 0;
+    if csr & 0x6000 != 0 {
+        p |= 0x01; // RC, bits 13-14: 00 is to nearest
+    }
+    if csr & 0x8000 != 0 {
+        p |= 0x02; // FZ, bit 15
+    }
+    if csr & 0x0040 != 0 {
+        p |= 0x04; // DAZ, bit 6
+    }
+    if csr & 0x1F80 != 0x1F80 {
+        p |= 0x10; // the six exception masks, bits 7-12
+    }
+    orl_fpenv_reg(Some(csr | 0x1F80)); // every exception masked while the probes run
+    p |= orl_fpenv_probes();
+    orl_fpenv_reg(Some(csr)); // the register as it was, its flags included
+    p
+}
+
+/// 0 when the floating-point state is the admitted one; else the problems, one bit each.
+#[allow(dead_code)]
+#[cfg(all(target_arch = "aarch64", not(orl_fpenv_probes_only)))]
+fn orl_fpenv_check() -> u32 {
+    let fpcr = orl_fpenv_reg(None);
+    let mut p = 0;
+    if fpcr & (3 << 22) != 0 {
+        p |= 0x01; // RMode, bits 22-23: 00 is to nearest
+    }
+    if fpcr & (1 << 24) != 0 {
+        p |= 0x02; // FZ, bit 24
+    }
+    if fpcr & 1 != 0 {
+        p |= 0x04; // FIZ, bit 0 (FEAT_AFP): inputs flushed
+    }
+    if fpcr & 0x9F00 != 0 {
+        p |= 0x10; // IOE DZE OFE UFE IXE, bits 8-12; IDE, bit 15
+    }
+    orl_fpenv_reg(Some(fpcr & !0x9F00)); // every exception masked while the probes run
+    p |= orl_fpenv_probes();
+    orl_fpenv_reg(Some(fpcr)); // the register as it was
+    p
+}
+
+/// 0 when the probes see the admitted state (no register here: traps are not read).
+#[allow(dead_code)]
+#[cfg(any(orl_fpenv_probes_only, not(any(target_arch = "x86_64", target_arch = "aarch64"))))]
+fn orl_fpenv_check() -> u32 {
+    orl_fpenv_probes()
+}
+
+/// Any problem ends the run before anything is opened or written: one line on stderr, "orlog: FPENV-BROKEN" and
+/// each failing bit, and status 4. No receipt is written, so nothing of it can be read as a computed result.
+#[allow(dead_code)]
+fn orl_fpenv_enter() {
+    let p = orl_fpenv_check();
+    if p == 0 {
+        return;
+    }
+    let mut line = String::from("orlog: FPENV-BROKEN");
+    for (i, name) in ORL_FPENV_NAMES.iter().enumerate() {
+        if p & (1 << i) != 0 {
+            line.push(' ');
+            line.push_str(name);
+        }
+    }
+    line.push('\n');
+    let mut e = std::io::stderr();
+    let _ = std::io::Write::write_all(&mut e, line.as_bytes());
+    let _ = std::io::Write::flush(&mut e);
+    std::process::exit(4)
+}
+
 // ------------------------------------------------------------------ the run
 
 /// Writes a message on stderr and exits with status 2 (a file that cannot be opened or written).
@@ -942,10 +1107,12 @@ impl Rt {
     // ---------------------------------------------------------- init
 
     /// argv[1] the output path, argv[2] the receipt path, optional argv[3] the trace path (further
-    /// arguments are ignored). All three files are created at once; a missing argument, a file that
+    /// arguments are ignored). First the floating-point state (DH-4): status 4, nothing written. All
+    /// three files are created at once; a missing argument, a file that
     /// cannot be opened or a seal that is not 64 hex digits ends the process with status 2 and a
     /// message on stderr, before anything is written.
     pub fn init(backend: &str, law_hex: &str, text_hex: &str, claim_clause: &[u32]) -> Rt {
+        orl_fpenv_enter();
         let args: Vec<std::ffi::OsString> = std::env::args_os().collect();
         if args.len() < 3 {
             orl_fatal("orlog: usage: PROGRAM OUTPUT RECEIPT [TRACE]");
