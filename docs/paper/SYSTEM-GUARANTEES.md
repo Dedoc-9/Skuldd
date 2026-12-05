@@ -355,8 +355,11 @@ One host ran everything this paper measures. Later, GitHub-hosted runners, one p
 owner's anchors and the floating-point guard on x86-64 and arm64 with GCC and clang (run 44211905832), and the manifest
 check and the feature rows (run 44211905905), on 2026-11-18 UTC, with Coq 8.20.1 and Flocq 4.2.1 built from opam
 (MEASURED): machines other than the one host and a second build of the same releases, not a second Coq release. Those
-were the gates of the first 13 folders; the gates of the eight added later, of `dxsqrt32` and of `sqrt32cr` have run on
-the one host only. One model family wrote and checked the statements, the proofs and the checks, and agreement within
+were the gates of the first 13 folders. On 2026-12-05, in runs 47557916976 and 47557933976, the gate of `sqrt32cr`
+printed HELD 50 of 50 on GitHub's runners, and its job was refused at the gate-log row for the two libraries of
+`BOUNDARIES.md` row B118 (MEASURED: its job logs, and the note of 2026-12-05 in
+`docs/engineering/MATHKERNEL-LINUX-CI.md`).
+One model family wrote and checked the statements, the proofs and the checks, and agreement within
 one family is corroboration, not proof. Coq's kernel and checker share one code base. MPFR, the compilers, the meaning
 in C of the text FCLINK's printer prints, and the printers to come are trusted. Of the twenty-three statements,
 twenty-one are approved as stated by the owner (2026-11-30) and two, `dxsqrt32`'s and `sqrt32cr`'s, are candidates; no

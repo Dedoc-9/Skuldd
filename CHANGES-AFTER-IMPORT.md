@@ -1451,3 +1451,27 @@ da5976f24891ae0de1d26e90ec0fb8e99b8b4075) and after.
 | `BOUNDARIES.md` | 0c383424c5d14d9f859e1b7884ff8705710b328cd1b25c5e4137be96547be23e | 59d2f4728708e57151968396d9a7bfb5ce1c1b4a110de62709fbff69e4a282a5 |
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | c657438b2b6b75f7fbc00566725fc4711b8de2222dcb9f99b9eeb4e9f023d0d8 | d14e934057b8d4f737bfcdaa42fc699b4fbe40dea737a8ea2544b2f222c1395d |
 | `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | 7659273d3eda85afdca69cb0fdc6ec64676fec189cc04d11627483db881cf97a | 2b227da089bc411a7d0073909ddd0b52612985c8faefd3f16ae39018e3c7390d |
+
+## GD-2, the branch's fifth commit: the one-host clauses of `sqrt32cr` corrected from its first CI runs (2026-12-05)
+
+Under the owner's ruling LS-8 (a) of 2026-12-05 (adopted by his representation), as his ruling LS-9 (a) of the
+same day sets out (adopted likewise), this commit corrects, for `sqrt32cr` alone, three clauses this landing wrote
+before GD-2's first CI runs: row B003's claim line and its sentence on a second build, and the paragraph of
+`docs/paper/SYSTEM-GUARANTEES.md` that named the gates run on the one host only. In the branch's run 47557916976
+and its pull request's run 47557933976, the gate of `sqrt32cr` printed HELD 50 of 50 on GitHub's runners, and its
+job was refused at the gate-log row for the two libraries of row B118 (`docs/engineering/MATHKERNEL-LINUX-CI.md`,
+note of 2026-12-05). Each of the three now says so. The claim line, which said "the last ten on one host", now
+says that every row held on one host and the first thirteen also on GitHub-hosted runners, in run 44211905832,
+and that it does not read the other gates' jobs of the two runs. The sentence on a second build no longer says
+that no second build ran the ten folders added later; its last clause, which said that no second build or Coq
+release had run them, now says that no second Coq release has run any gate, a wider clause that row B001 and the
+paper's section 9 already state. The paper's paragraph no longer names the gates run on the one host only. None
+of the three restates what was said of the other folders added later; the other one-host lines, among them lines
+70-71 of that paper, are not changed here. This heading counts the branch's commits; the heading above uses
+ruling LS-3 (a)'s name, "second commit", for the commit after the first push. The table lists each other changed
+file with its sha256 before (at commit 3b41edcd2795bbaa532dd6ddfbf5c1c31247bae0) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 59d2f4728708e57151968396d9a7bfb5ce1c1b4a110de62709fbff69e4a282a5 | 2aabf7ef7263be8e21bf33a62f8cc1baaf156f785235fda15c69737c34937790 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 1279e8b7af2d74382625de6f7ea0b0d62e6e7f57399398204187185386c30eb7 | 2583d68c318459b4b6ec26ff0908a48bc1402a20e916f7f7125f08f1acf504e2 |

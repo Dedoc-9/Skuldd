@@ -76,8 +76,10 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Proof again: never: the statements are about Coq's classical real numbers, which rest on these axioms
 
 ### B003 The builds of Coq and Flocq, the image, and the hosts that ran the gates
-- Claim: the gate verdicts of the proved table (the first thirteen rows held on one host and on GitHub-hosted runners,
-  the last ten on one host)
+- Claim: the gate verdicts of the proved table (every row held on one host; the first thirteen also held on
+  GitHub-hosted runners on 2026-11-18, in run 44211905832, and on 2026-12-05 the gate of sqrt32cr printed
+  HELD 50 of 50 on GitHub-hosted runners, in runs 47557916976 and 47557933976, its job refused at the gate-log
+  row for the two libraries of row B118; this row does not read the other gates' jobs of those two runs)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
 - Stop: Coq 8.20.1 and Flocq 4.2.1 as built in the pinned container image, and on GitHub's runners as built from opam
 - Kind: trust
@@ -89,8 +91,11 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   whose console `THEOREMS.md` names by its sha256; in CI each library's sha256 must equal its line of
   `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, which lists 316, the 5 of `bits32` and `fclink` from one CI run (row B078)
   and the 2 of `sqrt32cr` from two CI runs of one image (row B118); a second build chain held the gates of the first
-  thirteen folders on 2026-11-18, run 44211905832 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); no second
-  build or Coq release has run the ten folders added later (NOT_MEASURED)
+  thirteen folders on 2026-11-18, run 44211905832 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on
+  2026-12-05, in runs 47557916976 and 47557933976, the gate of `sqrt32cr` printed `SQRT32CR GATE4 HELD: 50 of 50`
+  on GitHub-hosted runners and its job was refused at the gate-log row for the two libraries of row B118
+  (MEASURED, their job logs, which row B118 names; the note of 2026-12-05 in that document); no second Coq
+  release has run any gate (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
