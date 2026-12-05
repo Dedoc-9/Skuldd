@@ -16,8 +16,8 @@ checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the sta
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and
   is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
-- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s statement, the one row of the
-  proved table that is not approved as stated.
+- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements,
+  the two rows of the proved table that are not approved as stated.
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
   `BOUNDARIES.md`, one row per stop. `tools/ci/check_boundaries.py` holds every statement of the proved table below
@@ -74,6 +74,14 @@ console is in this tree, byte for byte, under `kernel/records/dxsqrt32/`, and `k
 
 - `dxsqrt32`, 55 of 55: `b99e4ba345e2f0828200a0da6317d5b05235e10125ac2dd5fcb46b0415544c21`
 
+The gate of `sqrt32cr` ran with `--recheck` on 2026-12-05 (UTC) on one host, given the owner's own sha256 of its
+folder's `FROZEN4.txt` as its anchor, on a clone holding that freeze list and every source it lists as this tree
+holds them. It ran with the guard's host lines written to a separate file, so its console holds no detail of the
+authors' host; the console is in this tree, byte for byte, under `kernel/records/sqrt32cr/`, and
+`kernel/records/INDEX.md` lists it (ruling LS-5 (a) of 2026-12-05):
+
+- `sqrt32cr`, 50 of 50: `f784a13455422c8a53d71e03ba0ceb2a626c9f302a039f83b240a9d9553c85dd`
+
 | Folder | Statement (`MKF.` …) | Statement file | Closing theorem (`MKF.` …) | Gate |
 |---|---|---|---|---|
 | `f32` | `f32.F32_Statement.F32_REL` | `f32/F32_Statement.v` | `f32.F32.F32_rel` | 20 of 20 |
@@ -98,6 +106,7 @@ console is in this tree, byte for byte, under `kernel/records/dxsqrt32/`, and `k
 | `bits32` | `bits32.BITS32_Statement.BITS32` | `bits32/BITS32_Statement.v` | `bits32.Closed.bits32_holds` | 296 of 296 |
 | `fclink` | `fclink.FCLINK_Statement.FCLINK` | `fclink/FCLINK_Statement.v` | `fclink.Closed.fclink_holds` | 294 of 294 |
 | `dxsqrt32` | `dxsqrt32.DXSQRT32_Statement.DXSQRT32` | `dxsqrt32/DXSQRT32_Statement.v` | `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved` | 55 of 55 |
+| `sqrt32cr` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | `sqrt32cr/SQRT32CR_Statement.v` | `sqrt32cr.SQRT32CR.sqrt32_cr` | 50 of 50 |
 
 <details>
 <summary>What the gate counts and the harness show, and what they do not</summary>
@@ -129,6 +138,10 @@ changed, printed the same for `dxi_independent` and for `dxsqrt32.DXSQRT32_Indep
 its console, sha256 f90af540889089c0ace21b4ce2915bc67e39133205c0c98b001614903906b2f0, is not in this tree, and its
 answers are read in the order of that run's Print Assumptions file, sha256
 ccae360c83da0ab9fde9f89a5b49c4004b15bdcfceaa15a06d21961c28c87063.
+For `sqrt32cr`, 19 of the 50 counted rows concern the folders it depends on (`f32` and `p32`; one of them checks
+that `p32/Graphs.v` is what its generator emits), and 8 check that a file is what `sqrt32cr/plants/make_plants.py`
+emits (`gate.json` and the seven plants). None of its 7 plants is labelled, and the harness has not run on it. Its
+proof's work is Flocq's theorem `round_round_sqrt_FLT` (`docs/engineering/SQRT32CR.md`).
 None of this shows that a statement is the right one, or anything on another host or Coq release.
 
 </details>
@@ -140,8 +153,9 @@ statement name no other statement file defines, and it lands with its row in thi
 successor, each named as in the proved table above; the relation (adds, narrows or replaces); what the successor
 still does not say; and the date. The old statement keeps its row above. `tools/ci/inventory.py` refuses a row here
 whose names are not statements of the proved table. The rows below are those of the four statements that add to
-`FLOOR32` and `CEIL32`, of `SINCOS32_NONZERO`, which adds to `SINCOS32_ALL`, and of `EXP32_ADJ`, which adds to
-`EXP32` and `EXP32_RANGE`; `SINCOS32_IEEE_ZERO` landed as a proved row only, with no row here.
+`FLOOR32` and `CEIL32`, of `SINCOS32_NONZERO`, which adds to `SINCOS32_ALL`, of `EXP32_ADJ`, which adds to
+`EXP32` and `EXP32_RANGE`, and of `SQRT32_CR`, which adds to `SQRT32`; `SINCOS32_IEEE_ZERO` landed as a proved
+row only, with no row here.
 
 | Old statement | Successor | Relation | What the successor still does not say | Date |
 |---|---|---|---|---|
@@ -156,6 +170,7 @@ whose names are not statements of the proved table. The rows below are those of 
 | `sincos32.SINCOS32_Statement.SINCOS32_ALL` | `sincos32n.SINCOS32_NONZERO_Statement.SINCOS32_NONZERO` | adds | where sin (2 pi x) or cos (2 pi x) is 0; how far from 0 a result that is not 0 is; anything at the IEEE level, so the shapes of sincos32i and sincos32z, a binary64 datum or the sign of a zero; an input that is not a number of the binary32 format; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `exp32.EXP32_Statement.EXP32` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `exp32r.RANGE_Statement.EXP32_RANGE` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
+| `p32.P32_Statement.SQRT32` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | adds | negative inputs, where Coq's square root is 0 and a machine's is NaN; infinite and NaN inputs; the sign of a zero result; the IEEE binary64 layer as a theorem (BOUNDARIES.md row B116); a program, a compiler, a machine or the floating-point control state | 2026-12-05 |
 
 ## Checking a row yourself
 

@@ -11,8 +11,9 @@ prove (its statement is withheld from this tree); the guarantee tables of `docs/
 and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents that state a proved or measured result
 (`README.md`, `AGENTS.md`, `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`, `kernel/notes/LIMITATIONS.md`,
 `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, `kernel/notes/CORRECTIONS-2026-11-16.md`, the paper, the ledger,
-`docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`,
-`kernel/runtime/README.md`, `kernel/records/INDEX.md`, `demo/dxsqrt32/` (its comments and hash lists),
+`docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/SQRT32CR.md`,
+`docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
+`demo/dxsqrt32/` (its comments and hash lists),
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, and the comments of
 `.github/workflows/`). One row stands for one
@@ -76,34 +77,34 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 
 ### B003 The builds of Coq and Flocq, the image, and the hosts that ran the gates
 - Claim: the gate verdicts of the proved table (the first thirteen rows held on one host and on GitHub-hosted runners,
-  the last nine on one host)
+  the last ten on one host)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
 - Stop: Coq 8.20.1 and Flocq 4.2.1 as built in the pinned container image, and on GitHub's runners as built from opam
 - Kind: trust
-- Covers beyond: each gate rechecks with coqchk every outside library of its folder's closure, each named by the
-  sha256 of its file (MEASURED, the gate consoles: 295 for `f32`, `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`,
-  303 for `p32`, `p32r`, `exp32` and `exp32r` in their consoles there, up to 312 for `fclink`, row B078, and for
-  `dxsqrt32` 304, whose console `THEOREMS.md` names by its sha256 and whose local runs' image, Coq version
-  and libraries `kernel/records/dxsqrt32/TOOLCHAIN.txt` records, a record no gate checks yet (ruling NP-13 (b));
-  in CI each
-  library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, which lists 314, the 5 of `bits32`
-  and `fclink` from one CI run (row B078); a second build chain held the gates of the
-  first thirteen folders on 2026-11-18, run 44211905832 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); no
-  second build or Coq release has run the nine folders added later (NOT_MEASURED)
+- Covers beyond: each gate rechecks with coqchk every outside library of its folder's closure, each named by the sha256
+  of its file (MEASURED, the gate consoles: 295 for `f32`, `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`, 303 for
+  `p32`, `p32r`, `exp32` and `exp32r` in their consoles there, up to 312 for `fclink`, row B078, and for `dxsqrt32` 304,
+  whose console `THEOREMS.md` names by its sha256 and whose local runs' image, Coq version and libraries
+  `kernel/records/dxsqrt32/TOOLCHAIN.txt` records, a record no gate checks yet (ruling NP-13 (b)); for `sqrt32cr` 305,
+  whose console `THEOREMS.md` names by its sha256; in CI each library's sha256 must equal its line of
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, which lists 314, the 5 of `bits32` and `fclink` from one CI run (row B078); a
+  second build chain held the gates of the first thirteen folders on 2026-11-18, run 44211905832 (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`); no second build or Coq release has run the ten folders added later
+  (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
 ### B004 That a statement says what its owner meant
 - Claim: the statements are the right ones (G1's and G6's question); the twenty-one statements are approved as stated:
   proved, and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30); and
-  dxsqrt32's is a candidate: proved, and not yet read by the owner as approved
+  dxsqrt32's and sqrt32cr's are candidates: proved, and not yet read by the owner as approved
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`,
   `kernel/notes/LIMITATIONS.md`
 - Stop: whether a statement's text says what its owner meant
 - Kind: trust
 - Covers beyond: one model outside the authors' family read the first thirteen statement files on 2026-11-17, as the
   owner reports (DECLARED, `docs/GUARANTEES-LEDGER.md`, section Outside reading); no reader outside the family has read
-  the eight added later, and no human outside the authors has read any (NOT_MEASURED)
+  the eight added later, dxsqrt32's or sqrt32cr's, and no human outside the authors has read any (NOT_MEASURED)
 - Grade: DECLARED, NOT_MEASURED
 - Proof again: never: whether a text means what its owner meant is a reading, not a theorem; the owner's adoption and
   outside reviews narrow it
@@ -534,6 +535,42 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003); the branch run
   of ruling S280-9 (b) adds GitHub's runners before the final head, which narrows it
+
+### B115 SQRT32_CR: the model without overflow
+- Claim: `sqrt32cr.SQRT32CR_Statement.SQRT32_CR`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md`,
+  `docs/engineering/SQRT32CR.md`
+- Stop: p32's sqrt32 graph over Flocq's FLT model of binary64, in which nothing overflows and the sign of a zero is
+  not seen (the sign of a zero: row B014)
+- Kind: model
+- Covers beyond: the graph and its inputs are SQRT32's, so what row B011 cites holds of it as it stands: the results
+  are finite binary32 numbers for 0 <= x <= FMAX32 (`p32r.P32R_Statement.P32R`, its part SQRT32_FINITE); above
+  FMAX32, where format32 holds in this model but no binary32 input lies, nothing covers it
+- Grade: GATED
+- Proof again: now: that statement is gated in this tree
+
+### B116 SQRT32_CR: the IEEE binary64 layer
+- Claim: `sqrt32cr.SQRT32CR_Statement.SQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SQRT32CR.md`
+- Stop: the statement speaks of the graph, not of IEEE binary64 arithmetic or of a program's text
+- Kind: layer
+- Covers beyond: Flocq's IEEE binary64 operations, in the graph's order, return a finite value that denotes the
+  graph's on SQRT32_CR's inputs up to FMAX32 (`ieee64.IEEE64_Statement.IEEE64`), so that value is the correctly
+  rounded square root there, by an argument that no theorem of this tree states (ARGUED,
+  `docs/engineering/SQRT32CR.md`); from the IEEE operations to a program's text: row B015
+- Grade: GATED, ARGUED
+- Proof again: later: a statement that joins IEEE64's sqrt32 part and SQRT32_CR is not drafted
+
+### B117 SQRT32_CR: inputs outside the premises
+- Claim: `sqrt32cr.SQRT32CR_Statement.SQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SQRT32CR.md`
+- Stop: nothing is stated for negative inputs, where Coq's square root is 0 and a machine's is NaN, or for infinite
+  and NaN inputs
+- Kind: input class
+- Covers beyond: as for SQRT32 (row B013), what the programs return outside the premises is not recorded in this
+  tree
+- Grade: NOT_MEASURED
+- Proof again: later: no statement of the results outside the premises is drafted
 
 ## 3. RTI32, ORDER32, BITS32 and FCLINK: what each adds to FLOOR32 and CEIL32, and where it stops
 

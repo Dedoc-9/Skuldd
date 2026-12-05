@@ -16,10 +16,11 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **Their exhaustive sweeps skip non-finite inputs.** The program that ran them skips every input whose exponent
   field is all ones (the loop's own comment: "infinities and NaNs"), so no measurement covers those inputs either.
 - **Comments in the tier's frozen statements and freeze lists cite files that are not here.** Line 1 of every
-  folder's `FROZEN4.txt` says an older `FROZEN.txt` is kept beside it; for the first thirteen folders none is (the
-  five in this tree, of f32, p32, p32r, exp32 and exp32r, are beside Verðandi's copies in `verdandi/mathkernel/F32/`),
-  and the eight folders added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink) hold theirs.
-  dxsqrt32, added in Push B2, holds one, written after its proofs.
+  folder's `FROZEN4.txt` but sqrt32cr's says an older `FROZEN.txt` is kept beside it; for the first thirteen folders
+  none is (the five in this tree, of f32, p32, p32r, exp32 and exp32r, are beside Verðandi's copies in
+  `verdandi/mathkernel/F32/`), and the eight folders added later (sincos32n, exp32a, floor32, ceil32, rti32, order32,
+  bits32, fclink) hold theirs. dxsqrt32, added in Push B2, holds one, written after its proofs, and so does sqrt32cr,
+  added in GD-2, whose `FROZEN4.txt` names it on line 1 without calling it older.
   `coq/compose/COMPOSE_Statement.v` cites the folder's `STATE.md` (line 5) and a probe, `RvCompose.v` (line 13);
   `coq/dxsqrt32/DXSQRT32_Statement.v` line 20 cites `S2_Statement.v`;
   `coq/dxsqrt32/DXSQRT32_Kernel.v` lines 6-7, 39 and 45 and `g1.py` (which prints it) cite the study's
@@ -90,15 +91,14 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 
 ## Everything
 
-- **Approved as stated, and one candidate.** Every one of the twenty-two statements was written, and every proof
+- **Approved as stated, and two candidates.** Every one of the twenty-three statements was written, and every proof
   made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has read
   the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the
-  authors' family has read the nine added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink,
-  dxsqrt32), and no human third party has read any. The owner has read twenty-one of the statements and confirms
-  that each says what he meant and is as designed (2026-11-30): they are approved as stated. The twenty-second,
-  dxsqrt32's, is a candidate: proved, and not yet read by the owner as approved.
-  A secondary verification with acceptance by a human third party would be useful further support; none has been
-  made.
+  authors' family has read the ten added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32, fclink,
+  dxsqrt32, sqrt32cr), and no human third party has read any. The owner has read twenty-one of the statements and
+  confirms that each says what he meant and is as designed (2026-11-30): they are approved as stated. Two, dxsqrt32's
+  and sqrt32cr's, are candidates: proved, and not yet read by the owner as approved. A secondary verification with
+  acceptance by a human third party would be useful further support; none has been made.
 - **One host for the measurements, one compiler per program, one Coq release** (clang for the older functions' C
   programs and rustc for the Rust backend of their corpus step, GCC 14.2.0 for the turns kernel's exhaustive
   measurement; Coq 8.20.1 with Flocq 4.2.1; the gates of the first 13 folders have also run on GitHub-hosted runners,
@@ -113,7 +113,8 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   passed the stricter harness that reads coqchk's whole summary. The gates of the eight folders added later ran on one
   host against anchors equal to the owner's own sha256 of their freeze lists, computed by the owner on 2026-11-18
   (sincos32n, exp32a, floor32, ceil32) and on 2026-11-22 (rti32, order32, bits32, fclink); neither the Linux CI nor
-  the harness has run on them.
+  the harness has run on them. The gate of sqrt32cr ran on one host against an anchor equal to the owner's own
+  sha256 of its freeze list, computed by the owner on 2026-12-05; the harness has not run on it.
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are
   designed, not built, but for one: `coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq. That
   this text means the computation is declared, not proved, and the sweep program that holds it is a test, not a

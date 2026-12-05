@@ -1376,3 +1376,62 @@ The table lists the file with its sha256 before (at this branch's commit e84a5da
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `BOUNDARIES.md` | 748fd951eb9b2cb20a4f3ed58d1bcd13979f073d3f0dfa84b4856d0c51a53070 | 321b1434a56266f4f1ffdebdabef86429442fce61dc1f4571fd72feedc986062 |
+
+## GD-2: the correctly rounded square root, `sqrt32cr` (2026-12-05)
+
+GD-2's files as they stand against commit d1e60c9eef503751dd10f2faae289997a8a61c14 (main's head when the work was cut).
+Under the owner's rulings GD-2 (a) of 2026-12-04 and NX-1 (a), GD2-D (a) and LS-1 (a) to LS-6 (a) of 2026-12-05 (adopted
+by his representation) it adds the folder `kernel/coq/sqrt32cr`: the statement `SQRT32CR_Statement.v`, whose header says
+it was written before its proof, and `FROZEN.txt`, holding the owner's sha256 of it; the proof `SQRT32CR.v`, from
+`p32`'s T32 and Flocq's `round_round_sqrt_FLT`; the identity check; the gate's description with seven plants, written
+with it by `plants/make_plants.py`; and the freeze list `FROZEN4.txt`. The statement lands as a candidate: proved, and
+not yet read by the owner as approved. The push also adds the conclusion `docs/engineering/SQRT32CR.md` with its section
+Prior art; a row in THEOREMS.md's proved table, a row of its successors table, paragraphs about them and about the
+anchored gate run, and its definition of a candidate for two rows; the `sqrt32cr` row of `kernel/coq/ANCHORS.md` and a
+sentence on when its variable is set; the boundary map's rows B115 to B117, the counts of its row B003, the status words
+and outside-reader sentence of its row B004 and one entry of its list of the files it covers; three rows of the ledger,
+the words of two others and a date in its introduction; the counts and status words of README.md and the statement's row
+in its table, and the counts of AGENTS.md; the counts and status words of the paper and `kernel/notes/LIMITATIONS.md`,
+which also name `sqrt32cr` in their sentences on the owner's hashes and anchors, the gate runs, the harness, the plants'
+labels and the `FROZEN.txt` files; the sentence of `docs/engineering/DXSQRT32.md` that ruling LS-6 (a) gives; and two
+prediction files of the CI tests, with their names in the tests' lists and, in the tests' comments, corrections to their
+headers, whose bytes stay as recorded. The console of the anchored run of the folder gate is under
+`kernel/records/sqrt32cr/` and listed in `kernel/records/INDEX.md`. `kernel/coq/p32` and its freeze list do not change.
+The first table lists each changed file with its sha256 before (at that commit) and after; the second, each added file.
+This file and PROVENANCE.md are the manifests check's own and have no rows.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 1e12d45cf72cded3cd7f3bc779dd1c70b2b293d4e2419997239b7fe4b9be07ff | 93b3e6edd742a7d06aeb91458c2ef25960fc7f189a36bfcc955e18e5bfcdec2c |
+| `BOUNDARIES.md` | 321b1434a56266f4f1ffdebdabef86429442fce61dc1f4571fd72feedc986062 | 0c383424c5d14d9f859e1b7884ff8705710b328cd1b25c5e4137be96547be23e |
+| `README.md` | 26d3ed33f465864abfd9b7cc161deae60c4b56e076e4a0c7595cbcdd5b9e7134 | e294727e6ad1f517e9f371f5543a6164cb890a922c81e7367ce6bf21be06d086 |
+| `THEOREMS.md` | 3245a1bb82d6d1598a921eafe6caed97f8edec103d72f146d6991b544300a11d | bdb82e71998bcb720e17bf1a81c0be4d08d6901b1a57c2261777e1e694f4c01e |
+| `docs/GUARANTEES-LEDGER.md` | 2fc1d1f6252c3b31e23d985de0a9d4a2ed3fc3442510de61091c091c7a5454be | 0cfd3ccaeed5cef6fe01ef568240d19ec629f1be5ab4531396e00a603e464b80 |
+| `docs/engineering/DXSQRT32.md` | 94834523e90eeab9fde0654cfd5260f84e9a97482395d81e1b01c30148034de9 | 39e25d6897b898fe642c71881acdc3e3e3f29e2ab21da05e3a80afb1818e25be |
+| `docs/paper/SYSTEM-GUARANTEES.md` | db8baa6683f69e9f462e217d43f69ae78785e638f88f524784fe6b91715d2e46 | 1279e8b7af2d74382625de6f7ea0b0d62e6e7f57399398204187185386c30eb7 |
+| `kernel/coq/ANCHORS.md` | d510b525fbce4e1090639f3802cfaf7ac45105ceb30850a22f75478d5da7733c | 5f8506593a8f6cb781640b3f81f92a5807077c3f30668b46be7b31bdcdc16e80 |
+| `kernel/notes/LIMITATIONS.md` | 32a1da01ef3a9a77929c6b7e5a0902e706c38c12091042e8ae48e8d126be0a7f | 81608846583cf4ece4b6a103bf7912861f6cfb97ca9388673cfb5adcbd1c1ab0 |
+| `kernel/records/INDEX.md` | 364a3409554979f4e25fa036b7029b10dca3cfd2c116ade4a463a530b5396f75 | 358548ba990c3c2e4d759e337b39bd25baba009c22f4d16c863dd26d9526aff1 |
+| `tools/ci/tests/test_check_gate_log.py` | 79f88992ea46bbf819a7b1e358911bb79a4c2e7d35276d6bcb3848edc318ed13 | cf8b279262014ff26417a980d4f2585845ce46069ae2e442c73f2c474394d118 |
+| `tools/ci/tests/test_inventory.py` | 06e57d0ae5a5bbad105991bdc9d2521bb1537c95caa9913b5b2949bcabb69214 | 2638314a39794a00297856673ac206887bc10eaf49187c33a5d8e63449bfbe9c |
+
+| File | sha256 |
+|---|---|
+| `docs/engineering/SQRT32CR.md` | 4ddf811f55239bf8905fffcf8fd074abc86a06eae78d9c53d2a3bb5cab2b530f |
+| `kernel/coq/sqrt32cr/FROZEN.txt` | accf8601899595fba5631febd9c2259c3687631fedb960d5b8eb1545c0b7a4b5 |
+| `kernel/coq/sqrt32cr/FROZEN4.txt` | a4065047ee4a5435c56ec79bd40e836000c7e6805619e481b46c89adec4079a8 |
+| `kernel/coq/sqrt32cr/Identity.v` | 8d5902a3ec0b5353597bdd3ed66b0f171552ce5b7260221ff0a73f436636bdd8 |
+| `kernel/coq/sqrt32cr/SQRT32CR.v` | 0fe4f84588292119aa93f95193a26025809e4f5838739a82e7caa1c4521c8ef4 |
+| `kernel/coq/sqrt32cr/SQRT32CR_Statement.v` | 6465aa9c0880fc68fd1b4827a09159f961bea7109e3b2f058936c9527b2f40b0 |
+| `kernel/coq/sqrt32cr/gate.json` | c841c220696536521f8237c2cb737f3e9dcbbd498a014bb9788a9631595cf2a2 |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_Statement_concl_round_down.v` | 63ecd7698c33898325308f265156d99363002a4461996eacf28132cf62dc9ce5 |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_Statement_prem_no_format.v` | 76c86bf33ee7e78ce804e78d9314e1c035390a8ed16d999c11f9622eea5bcc37 |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_admitted_step.v` | 6b9d770d171a353d5d61cecb404413df9b64a90213e540d7ed8dc3edb1a39cfb |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_axiom_step.v` | 6aa763d3894570c983f0635db4a4cf2690e43a5a05d3f504d8094421bd6c6e6b |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_guard.v` | f6bbb92205f6e5ef42d465e846496292d7abaa64f3e89185c67b147185dd7633 |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_one_bit_short.v` | 891efd901bb47314cc7661796f23b718ca12dd4754753ecc21031807609ca2ca |
+| `kernel/coq/sqrt32cr/plants/SQRT32CR_other_statement.v` | 1ca8ea7d47c6a7afe7dbb5c3ca70b4f8d321fd28d3140f390f4f74f641474e8d |
+| `kernel/coq/sqrt32cr/plants/make_plants.py` | ef767a70475b33f27d3ad17b000c244852b0485a44641935d8516def6121ed07 |
+| `kernel/records/sqrt32cr/gate1-console.txt` | f784a13455422c8a53d71e03ba0ceb2a626c9f302a039f83b240a9d9553c85dd |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-8.txt` | 9fda6dba9e2e5567acbbde66932f547a43ac1fd20bfa77cf4ffd0cb1190371b6 |
+| `tools/ci/tests/PREDICTIONS-inventory-17.txt` | f20f24d3b2113749e57faa9aa6edbb98586e2ef208856e64c8e57865cde4d066 |
