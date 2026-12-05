@@ -3,6 +3,8 @@
 # an error to silence: a new value enters this file only with a new MK_ANCHOR_CI set by the owner.
 # 2026-11-23, rulings A2 (a) and A3 (a): Coq.Strings.Ascii, Byte, String (fclink) and Flocq.IEEE754.Binary,
 # Bits (bits32) added from Push A's branch run 45096485600 (its Gate fclink and Gate bits32 jobs).
+# 2026-12-05, ruling LS-3 (a): Flocq.Core.FTZ and Flocq.Prop.Double_rounding (sqrt32cr) added from GD-2's
+# branch run 47557916976 (its Gate sqrt32cr job), equal in its pull request's run 47557933976 (one image).
 Coq.Arith.Arith 09acd3e0448f87c8c23c04f315c29ad099fa950e8fb0eba0c89e419af349dc1c
 Coq.Arith.Arith_base 847063d586123406aebbf6d0374b74956cca4645f3590eb1f9eb46f48de0462a
 Coq.Arith.Between 6b6ad75bbb1d56ecee9f54a62aacf95b8cf78f4fdc8afd350c653f76c4d95e4d
@@ -299,6 +301,7 @@ Flocq.Core.Digits 019b63f899a194f6fa62521967278aa8bd69a4752118574397e8ed640cfc9c
 Flocq.Core.FIX e45200f9758c0a34d6a42e60148feb63f946973890c216d53b4eb83f4337b315
 Flocq.Core.FLT ee6c2429561ff3b4e4e0441c3ccfbab7e1a51ff0f47e3a54efc0eae4b4bab7e7
 Flocq.Core.FLX d35ae69d0d0a0872c4529a1cd35df633b5963c6fe93bd804fbe54fd6c2c06a6a
+Flocq.Core.FTZ deaffdfc0f76de558e0d1d036843fcab9cc737cf10d75bc334419f2a94631ddf
 Flocq.Core.Float_prop 3f833ab7e6cb0f520742feb6c91326b22bbcc07aa6aface2f8c885c174675e71
 Flocq.Core.Generic_fmt 63b8496cc07b01e8704b22704ee5fcb69f9bcff16d3caeab5aaca7cf5bd02255
 Flocq.Core.Raux dc528545212dc2d7972b4b6941f6606d33496ab9dcc57cc41dfc6b741f9f7ca8
@@ -313,6 +316,7 @@ Flocq.Pff.Pff 3afe3c5532bea706cd5ccc0f827f4dd8926d2b44c41bbb6171094bf752a74bad
 Flocq.Pff.Pff2Flocq 1063bd2824e378c1160e5855bd5f4f77296dcdd772161c9fec5e00e31cc214ac
 Flocq.Pff.Pff2FlocqAux d93f272286231fed772056e8a2df4b2fbe3e54e365366ef27a73d888dbd89b79
 Flocq.Prop.Div_sqrt_error 2c3b26c5da7c02795c2d88d11f8da55cd00ae3f669262adba6e948716228a6d0
+Flocq.Prop.Double_rounding 885e59ea5b5ad899ffdecb3cd91cddfbfbefebba705ae6bae0188c366e83a245
 Flocq.Prop.Mult_error 3ae248bbe1e0d1c19416ce02326ede2d977303548f4d46d3cd2cce215b84bbce
 Flocq.Prop.Plus_error a0b2816dfa06948ed2cf45d479298b876674e14d0a4deebf4515512016a15b29
 Flocq.Prop.Relative 79155a45860a652641eda2c443ca7a6e3a49bd6ab4bae7b79edc25f4079b693c

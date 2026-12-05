@@ -87,10 +87,10 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   whose console `THEOREMS.md` names by its sha256 and whose local runs' image, Coq version and libraries
   `kernel/records/dxsqrt32/TOOLCHAIN.txt` records, a record no gate checks yet (ruling NP-13 (b)); for `sqrt32cr` 305,
   whose console `THEOREMS.md` names by its sha256; in CI each library's sha256 must equal its line of
-  `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, which lists 314, the 5 of `bits32` and `fclink` from one CI run (row B078); a
-  second build chain held the gates of the first thirteen folders on 2026-11-18, run 44211905832 (MEASURED,
-  `docs/engineering/MATHKERNEL-LINUX-CI.md`); no second build or Coq release has run the ten folders added later
-  (NOT_MEASURED)
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, which lists 316, the 5 of `bits32` and `fclink` from one CI run (row B078)
+  and the 2 of `sqrt32cr` from two CI runs of one image (row B118); a second build chain held the gates of the first
+  thirteen folders on 2026-11-18, run 44211905832 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); no second
+  build or Coq release has run the ten folders added later (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
@@ -571,6 +571,24 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   tree
 - Grade: NOT_MEASURED
 - Proof again: later: no statement of the results outside the premises is drafted
+
+### B118 SQRT32_CR: two libraries pinned from two CI runs of one image
+- Claim: `sqrt32cr.SQRT32CR_Statement.SQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
+- Stop: its closure holds two libraries that `kernel/coq/EXPECTED-CI-LIBRARIES.txt` did not list before this row,
+  Flocq's Core.FTZ and Prop.Double_rounding, whose lines there come from the Gate sqrt32cr jobs of two runs of one
+  commit on one image, not from four image builds that agreed as 309 others did
+- Kind: trust
+- Covers beyond: the local anchored gate run rechecked them with coqchk, each clean (MEASURED,
+  `kernel/records/sqrt32cr/gate1-console.txt`), under the local image's hashes, which differ from CI's for every one
+  of the closure's 305 libraries; their lines in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` are the hashes the Gate
+  sqrt32cr jobs of GD-2's branch run 47557916976 and its pull request's run 47557933976 logged, each checked in that
+  run with coqchk, exit 0 clean, equal in the two runs, whose image was the same (MEASURED, job logs 145792574708 and
+  145792594647, saved copies sha256 fee51f47f111c023f5eb36124f9a07c93b357214b3ebe2e5c33ca1c4820a7986 and
+  30aac2469f993cb3f17c1b1df1dd28f8a4d42c04b3e0d8b3da6ba19ffc88d522; ruling LS-3 (a)); no second image build has
+  logged them (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a library is rechecked and pinned by its hash, not proved
 
 ## 3. RTI32, ORDER32, BITS32 and FCLINK: what each adds to FLOOR32 and CEIL32, and where it stops
 

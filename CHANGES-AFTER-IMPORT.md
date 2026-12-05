@@ -1435,3 +1435,19 @@ This file and PROVENANCE.md are the manifests check's own and have no rows.
 | `kernel/records/sqrt32cr/gate1-console.txt` | f784a13455422c8a53d71e03ba0ceb2a626c9f302a039f83b240a9d9553c85dd |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-8.txt` | 9fda6dba9e2e5567acbbde66932f547a43ac1fd20bfa77cf4ffd0cb1190371b6 |
 | `tools/ci/tests/PREDICTIONS-inventory-17.txt` | f20f24d3b2113749e57faa9aa6edbb98586e2ef208856e64c8e57865cde4d066 |
+
+## GD-2, second commit: the two libraries of `sqrt32cr` on CI's list (2026-12-05)
+
+Under the owner's ruling LS-3 (a) of 2026-12-05 (adopted by his representation), this commit adds to
+`kernel/coq/EXPECTED-CI-LIBRARIES.txt` the two libraries that the Gate sqrt32cr jobs of GD-2's first CI runs logged
+and the list did not hold, `Flocq.Core.FTZ` and `Flocq.Prop.Double_rounding`, each where sorted order puts it, with a
+dated header line naming their source; the boundary map's row B118, which says where those two lines come from, and
+the count in its row B003; and a dated note and the count of the Compatibility paragraph of
+`docs/engineering/MATHKERNEL-LINUX-CI.md`. The table lists each changed file with its sha256 before (at commit
+da5976f24891ae0de1d26e90ec0fb8e99b8b4075) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 0c383424c5d14d9f859e1b7884ff8705710b328cd1b25c5e4137be96547be23e | 59d2f4728708e57151968396d9a7bfb5ce1c1b4a110de62709fbff69e4a282a5 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | c657438b2b6b75f7fbc00566725fc4711b8de2222dcb9f99b9eeb4e9f023d0d8 | d14e934057b8d4f737bfcdaa42fc699b4fbe40dea737a8ea2544b2f222c1395d |
+| `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | 7659273d3eda85afdca69cb0fdc6ec64676fec189cc04d11627483db881cf97a | 2b227da089bc411a7d0073909ddd0b52612985c8faefd3f16ae39018e3c7390d |
