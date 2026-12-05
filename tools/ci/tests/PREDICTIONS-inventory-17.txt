@@ -1,0 +1,315 @@
+# Predictions for tools/ci/tests/test_inventory.py, seventeenth round: no new case. Written by the assistant on
+# 2026-12-05 (UTC); its sha256 was recorded then, and no line changes after it. Format as in
+# PREDICTIONS-inventory.txt. test_inventory.py lists this file in SUPERSEDING: each case below is one an earlier file
+# predicts, with the same id and name, and its lines here replace the earlier ones; the earlier files keep their bytes.
+# Why: the tree now gates 23 folders (the 22 of PREDICTIONS-inventory-16.txt, then sqrt32cr, with its proved row after
+# dxsqrt32's and its ANCHORS.md row after dxsqrt32's), and THEOREMS.md's Successors table gains one row, SQRT32_CR
+# under p32's SQRT32, relation "adds", which the sentence above the table names. Each case of
+# PREDICTIONS-inventory-16.txt is predicted again with sqrt32cr's row beside dxsqrt32's; P52's plant now leaves ten
+# rows unread under its line. Every other case is unchanged on this tree: the successor row's names are statements of
+# the proved table, and a case could move through it only if its plant left the proved row of p32 or of sqrt32cr
+# unread while every successor row it left was still named by a read row; the twelve cases below leave sqrt32cr's
+# row unread and already fail the successor row, and no plant leaves p32's row unread alone (argued from the plants'
+# definitions in test_inventory.py; the run shows it).
+# Not blind: these twelve cases ran on the tree that adds sqrt32cr, before its Successors row, twice before this file
+# was written (a full run of the checks on the scratch clone and an independent review's run, both on its commit
+# 1684ff4), and their output named the one row each failed beyond -16's lines, sqrt32cr's. The successor row's
+# part of this prediction was not run before.
+P52 proved-row-without-pipes: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+P56 anchors-table-indented-four: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL ANCHORS.md: one row per gated folder with its variable
+  FAIL bits32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL ceil32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL compose: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL cos32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL dxsqrt32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL exp32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL exp32a: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL exp32r: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL f32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL fclink: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL floor32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL ieee64: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL log32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL order32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL p32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL p32r: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL rti32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sin32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32i: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32n: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32z: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sqrt32cr: ANCHORS.md value is sha256 of FROZEN4.txt
+Q20 proved-table-without-pipes: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q21 proved-table-leading-pipes: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q22 proved-table-indented-four: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q35 proved-header-underscores: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q41 lf-proved-table: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q45 proved-table-first: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL THEOREMS.md: written in the Markdown subset this reader reads
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q52 lf-anchor-table: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL ANCHORS.md: one row per gated folder with its variable
+  FAIL bits32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL ceil32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL compose: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL cos32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL dxsqrt32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL exp32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL exp32a: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL exp32r: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL f32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL fclink: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL floor32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL ieee64: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL log32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL order32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL p32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL p32r: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL rti32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sin32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32i: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32n: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sincos32z: ANCHORS.md value is sha256 of FROZEN4.txt
+  FAIL sqrt32cr: ANCHORS.md value is sha256 of FROZEN4.txt
+Q68 second-plain-proved-table: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q82 lookalike-proved-header: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
+Q83 lookalike-proved-header-digit: as in -16.txt, with sqrt32cr's row beside dxsqrt32's
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL bits32: Identity.v names are its THEOREMS.md row
+  FAIL ceil32: Identity.v names are its THEOREMS.md row
+  FAIL compose: Identity.v names are its THEOREMS.md row
+  FAIL cos32: Identity.v names are its THEOREMS.md row
+  FAIL dxsqrt32: Identity.v names are its THEOREMS.md row
+  FAIL exp32: Identity.v names are its THEOREMS.md row
+  FAIL exp32a: Identity.v names are its THEOREMS.md row
+  FAIL exp32r: Identity.v names are its THEOREMS.md row
+  FAIL f32: Identity.v names are its THEOREMS.md row
+  FAIL fclink: Identity.v names are its THEOREMS.md row
+  FAIL floor32: Identity.v names are its THEOREMS.md row
+  FAIL ieee64: Identity.v names are its THEOREMS.md row
+  FAIL log32: Identity.v names are its THEOREMS.md row
+  FAIL order32: Identity.v names are its THEOREMS.md row
+  FAIL p32: Identity.v names are its THEOREMS.md row
+  FAIL p32r: Identity.v names are its THEOREMS.md row
+  FAIL rti32: Identity.v names are its THEOREMS.md row
+  FAIL sin32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32: Identity.v names are its THEOREMS.md row
+  FAIL sincos32i: Identity.v names are its THEOREMS.md row
+  FAIL sincos32n: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sqrt32cr: Identity.v names are its THEOREMS.md row
