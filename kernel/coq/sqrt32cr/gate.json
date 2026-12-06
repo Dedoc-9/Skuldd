@@ -1,0 +1,23 @@
+{"name": "SQRT32CR", "tier": "flocq4", "deps": ["f32", "p32"],
+ "files": ["SQRT32CR_Statement.v", "SQRT32CR.v", "Identity.v"],
+ "identity": "Identity",
+ "statement": {"file": "SQRT32CR_Statement.v", "sha256": "6465aa9c0880fc68fd1b4827a09159f961bea7109e3b2f058936c9527b2f40b0"},
+ "generated": {
+  "sqrt32cr/gate.json": ["sqrt32cr/plants/make_plants.py", "json"],
+  "sqrt32cr/plants/SQRT32CR_Statement_prem_no_format.v": ["sqrt32cr/plants/make_plants.py", "plant", "prem-no-format"],
+  "sqrt32cr/plants/SQRT32CR_Statement_concl_round_down.v": ["sqrt32cr/plants/make_plants.py", "plant", "concl-round-down"],
+  "sqrt32cr/plants/SQRT32CR_one_bit_short.v": ["sqrt32cr/plants/make_plants.py", "plant", "one-bit-short"],
+  "sqrt32cr/plants/SQRT32CR_admitted_step.v": ["sqrt32cr/plants/make_plants.py", "plant", "admitted-step"],
+  "sqrt32cr/plants/SQRT32CR_axiom_step.v": ["sqrt32cr/plants/make_plants.py", "plant", "axiom-step"],
+  "sqrt32cr/plants/SQRT32CR_other_statement.v": ["sqrt32cr/plants/make_plants.py", "plant", "other-statement"],
+  "sqrt32cr/plants/SQRT32CR_guard.v": ["sqrt32cr/plants/make_plants.py", "plant", "guard"]
+ },
+ "plants": {
+  "prem-no-format": {"replace": {"SQRT32CR_Statement.v": "plants/SQRT32CR_Statement_prem_no_format.v"}, "fails": "SQRT32CR", "text": "sqrt32cr/SQRT32CR.v\", line 30, characters", "class": "a premise", "what": "SQRT32_CR without format32 x, for every real x >= 0. False (argued, not evaluated): take m the midpoint of two neighbouring binary32 numbers whose lower one is even, and x = (m + d)^2 with 0 < d below half a binary64 unit at m; then RN64 (sqrt x) = m, narrow takes m to the even neighbour below, and RN32 (sqrt x) is the one above. Refused where the proof takes the premise"},
+  "concl-round-down": {"replace": {"SQRT32CR_Statement.v": "plants/SQRT32CR_Statement_concl_round_down.v"}, "fails": "SQRT32CR", "text": "sqrt32cr/SQRT32CR.v\", line 32, characters", "class": "b conclusion", "what": "SQRT32_CR with round down for round to nearest even. Known false at x = 5: 9378748^2 < 5 * 2^44 < 9378749^2, so 9378748 / 2^22 and 9378749 / 2^22 are the binary32 neighbours of sqrt 5, and (2 * 9378748 + 1)^2 < 4 * 5 * 2^44, so sqrt 5 lies above their midpoint, where the two roundings differ (exact integers; SQRT32_CR, proved, gives the upper one). Refused where the double rounding lemma no longer fits"},
+  "one-bit-short": {"replace": {"SQRT32CR.v": "plants/SQRT32CR_one_bit_short.v"}, "fails": "SQRT32CR", "text": "sqrt32cr/SQRT32CR.v\", line 22, characters", "class": "c step", "what": "the double rounding lemma through a format of 49 bits, 2p + 1 for p = 24, in place of binary64's 53 (with the instance that format needs). Flocq's round_round_sqrt_FLT asks 2p + 2 <= p', which 49 does not meet. Known false at x = 4 - 2^-22 (binary32 0x407FFFFF): sqrt x rounded to nearest even in 49 bits is 2 - 2^-24, the midpoint of its binary32 neighbours 2 - 2^-23 and 2, which then rounds to 2, while RN32 (sqrt x) is 2 - 2^-23; through 50 or 53 bits the result is 2 - 2^-23 (exact integers). Refused where the theorem's conditions are discharged"},
+  "admitted-step": {"replace": {"SQRT32CR.v": "plants/SQRT32CR_admitted_step.v"}, "reader": "SQRT32CR.sqrt_double_rounding :", "words": ["Admitted"], "class": "d proof", "what": "the double rounding lemma sqrt_double_rounding ends with Admitted (its script unchanged, its proof not kept)"},
+  "axiom-step": {"replace": {"SQRT32CR.v": "plants/SQRT32CR_axiom_step.v"}, "reader": "SQRT32CR.sqrt_double_rounding :", "words": ["Axiom"], "class": "e axiom", "what": "the double rounding lemma is an Axiom of the same statement, used by sqrt32_cr. True (the real file proves it): refused as an assumption, not as a falsehood"},
+  "other-statement": {"replace": {"SQRT32CR.v": "plants/SQRT32CR_other_statement.v"}, "fails": "Identity", "text": "has type \"SQRT32CR.SQRT32_CR\"", "class": "f identity", "what": "SQRT32CR.v states, under the name SQRT32_CR, the proposition True and proves that"},
+  "guard": {"replace": {"SQRT32CR.v": "plants/SQRT32CR_guard.v"}, "reader": "is assumed to be guarded", "words": ["bypass_check"], "class": "g guard", "what": "sqrt32_cr from False, by a recursion whose termination check is switched off"}
+ }}

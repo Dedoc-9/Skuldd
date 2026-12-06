@@ -9,17 +9,20 @@ record that holds one is not in this tree and is cited here by its sha256 only: 
 of the guard holds the host's memory figures (and most of them a local path), so no gate console of those eight
 folders is in this tree. Written by the assistant on 2026-11-22 with Push A's batch; the section on
 `kernel/records/ib32/`, the integer-bit caller's sweep record of ruling IB-1 (a), was added with Push B0 on
-2026-11-28. The last section, on `kernel/records/dxsqrt32/`, the records of the folder `dxsqrt32` that Push B2
+2026-11-28. The section on `kernel/records/dxsqrt32/`, the records of the folder `dxsqrt32` that Push B2
 adds, was added on 2026-12-01; its two consoles ran with the guard's host lines written to a separate file, so they
-hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30).
+hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30). The last section, on
+`kernel/records/sqrt32cr/`, the gate record of the folder `sqrt32cr`, was added on 2026-12-05; its console ran the
+same way and is in this tree (ruling LS-5 (a) of 2026-12-05).
 
 How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
 it shows and what it does not show. Every run below ran once, on the authors' one x86-64 Windows host, by the authors
 and their agents (all of one model family): the gates in a container, the sweeps natively. Every gate console below
-names the pinned image (sha256:e5d68b0139b5...) but the six of `sincos32n` and `exp32a` made on 2026-11-18, which
-name no image. A gate verdict shows what `THEOREMS.md` says a gate shows, about the Coq model its statement names; it
-shows nothing about a compiler, a processor or another host. A sweep shows the outputs of the programs it built on
-that host, with that compiler and those flags.
+names the pinned image (sha256:e5d68b0139b5...) but the six of `sincos32n` and `exp32a` made on 2026-11-18, which name
+no image, and the consoles of `dxsqrt32` and `sqrt32cr` kept in this tree, whose image line went with the guard's host
+lines to the separate file. A gate verdict shows what `THEOREMS.md` says a gate shows, about the Coq model its statement
+names; it shows nothing about a compiler, a processor or another host. A sweep shows the outputs of the programs it
+built on that host, with that compiler and those flags.
 
 To check a file of this tree against its entry, compute its sha256. A record cited by sha256 alone cannot be checked
 from this tree. Not listed: the proof development compiles, the plant refutation runs and the drafting sweeps kept in
@@ -440,3 +443,55 @@ by sha256 only, and the demo ships no run record (ruling S280-18 (a)).
   30e824379a79eb646b821916535fbc2375625c2f8dae4f5a7ea1a144b49e635d
   Shows: "DX BLOB CHECK v3 HELD: 15 of 15 rows" (the script is version 4). Does not show: what a driver compiles
   the blobs into.
+
+## sqrt32cr: its gate run (`kernel/records/sqrt32cr/`)
+
+The anchored gate run of `sqrt32cr` wrote the guard's host lines to a separate file, kept outside this tree, so that its
+console holds no detail of the authors' host; the console is here, byte for byte (ruling LS-5 (a)). Its console names no
+image; the run's host record, kept outside this tree, names sha256:e5d68b0139b5..., the image of
+`kernel/records/dxsqrt32/TOOLCHAIN.txt`. The folder's earlier runs, listed below by sha256, hold the host's memory
+figures and a local path and are not in this tree. Of the four unanchored rehearsals, the first three ran on earlier
+freeze lists and the fourth on this one; the first two were red and the last two held.
+
+- `kernel/records/sqrt32cr/gate1-console.txt` (in this tree), the run given the owner's anchor, with --recheck
+  sha256 f784a13455422c8a53d71e03ba0ceb2a626c9f302a039f83b240a9d9553c85dd
+  Shows: "SQRT32CR GATE4 HELD: 50 of 50", anchor a4065047ee4a5435; 305 outside libraries, each checked in this run by
+  coqchk -norec, exit 0 and clean.
+  Does not show: anything on another host or Coq build; the library hashes of CI's image; anything about
+  IEEE binary64 arithmetic, a program or a machine (`BOUNDARIES.md`, rows B115 to B117).
+- `gd2-gate-r1-console` (not in this tree: it holds host details)
+  sha256 34e04381118ec94fdaaa4ee6505ce2482e075e3a791378a01e600c77ce65c5da
+  Shows: the first rehearsal, without an anchor: red, 27 of 37 rows (its import line named Flocq's module
+  `Prop.Double_rounding`, and `Prop` is a Coq keyword, so the proof did not parse).
+- `gd2-gate-r2-console` (not in this tree: it holds host details)
+  sha256 b101c3370cf500529957cf5e914a58195126d43001f1655d4f99241e5163dc33
+  Shows: the second rehearsal, without an anchor: red, 35 of 37 rows (two plants refused for another reason than
+  their entries named).
+- `gd2-probe4-console` (not in this tree: it holds host details)
+  sha256 2f8b9501705da16a6f6b9dcfd670d2e6a2ccc8d132a95792341d0cf3604b94e7
+  Shows: a probe run of the gate with two probe plants: the statement without `0 <= x` and the same proof, with the
+  premise's binder removed, compiled on the four axioms (its row "probe-no-sign-proved", not refused, as the probe
+  meant); the lemma through 50 bits (2p + 2) refused for the type its use expects, not for the lemma. Red, 47 of 51
+  rows, by design: its plants and `gate.json` were not those of the freeze list (three rows), and the no-sign plant
+  compiled (one row, the probe's point).
+  Does not show: anything the gate of this tree checks; it ran on an earlier freeze list.
+- `gd2-gate-r3-console` (not in this tree: it holds host details)
+  sha256 4fb0177ad17f1c55bccda492348ac0c096eb1d33b4b005f5c3633b69155a2da0
+  Shows: the third rehearsal, without an anchor: 49 of 49.
+- `gd2-gate-r4-console` (not in this tree: it holds host details)
+  sha256 49eb3e3a2b5b9bc40dacef0c11a77a92325e4e929c23e62bb322f180c8e5a6ea
+  Shows: the fourth rehearsal, without an anchor, on this freeze list: 49 of 49; it also prints Flocq's `Version.v`
+  from the image (version 4.2.1).
+- `one_bit_short_own-run1` (not in this tree)
+  sha256 f45151086ee2e8a9691395765e9d215bc73fa26c33e815b7cbf03176505ecd68
+  Shows: with exact rationals, at x = 4 - 2^-22, the square root rounded to 49 bits and then to 24 gives 2, and
+  rounded to 50 or 53 bits and then to 24 gives 2 - 2^-23, the correctly rounded value: the one-bit-short lemma is
+  false there.
+- `exact_checks-run1` (not in this tree; a reviewing agent's run)
+  sha256 ce9dfc8b8262376e9b8f7191a5d212b764724468f7833af550395c528330a97e
+  Shows: with exact integers, the two binary32 neighbours of sqrt 5 and that sqrt 5 is nearer the upper one, so the
+  round-down statement is false at x = 5; the counterexample to the statement without `format32 x` on 26 inputs that are
+  not binary32 numbers (RN64 (sqrt x) is a binary32 midpoint, which `narrow` rounds to the even neighbour below while
+  RN32 (sqrt x) is the one above); and g_sqrt32 x = RN32 (sqrt x) on a sample of 3008 binary32 x >= 0. EXACT CHECKS
+  HELD: 0 failed.
+  Does not show (these two): anything the gate checks; they are arithmetic outside Coq, for the plants and a sample.

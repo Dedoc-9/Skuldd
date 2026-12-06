@@ -9,7 +9,7 @@ A brief for a coding agent working in this tree. Read it first, then the brief o
 One repository holding three subsystems that were built apart and are meant to strengthen each other:
 - `kernel/`: MathKernel, binary32 mathematical functions computed with binary64 operations and a Coq model of two
   Direct3D square-root kernels on 32-bit words, whose statements are
-  checked in Coq 8.20.1 with Flocq 4.2.1 (`kernel/coq`; eighteen of the twenty-two statement files declare that they
+  checked in Coq 8.20.1 with Flocq 4.2.1 (`kernel/coq`; nineteen of the twenty-three statement files declare that they
   were written before their proofs (`order32`'s: before any proof script, after a prose outline of its proof), which
   this tree does not show, and `compose`'s says it makes no such claim; `sincos32i`'s, `sincos32z`'s and
   `dxsqrt32`'s say nothing of it), with the gates, plants and

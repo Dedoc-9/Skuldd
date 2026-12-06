@@ -73,6 +73,15 @@ job logs). Rulings A2 (a) and A3 (a) added to `kernel/coq/EXPECTED-CI-LIBRARIES.
 logged (314 libraries), so the row above no longer refuses those two legs (ARGUED from `tools/ci/check_gate_log.py`;
 no CI run has judged them since: NOT MEASURED).
 
+Note of 2026-12-05 on `sqrt32cr`: GD-2's branch run 47557916976 and its pull request's run 47557933976, both of commit
+da5976f, ran the folder's gate job (MEASURED, their saved job logs): each printed `SQRT32CR GATE4 HELD: 50 of 50`,
+and its gate-log check failed one row of 15, "every library logged is expected, with the expected hash", for exactly
+`Flocq.Core.FTZ` and `Flocq.Prop.Double_rounding`, which the list did not hold, as the pull request said it would.
+Ruling LS-3 (a) added the two hashes those jobs logged, equal in both runs and from one image, to
+`kernel/coq/EXPECTED-CI-LIBRARIES.txt` (316 libraries; `BOUNDARIES.md`, row B118), so that row no longer refuses the
+leg (ARGUED from `tools/ci/check_gate_log.py` and a run of it on one Windows host on the two saved logs; no CI run has
+judged the leg since: NOT MEASURED).
+
 Note of 2026-11-22 on the judge group `boundaries-frozen` (ruling S282-3 (b)): the CI judge gains a required group,
 `BOUNDARIES.md` and the `FROZEN.txt` directly inside each folder under `kernel/coq/` (eight folders hold one: the
 record of each folder's statement files' sha256, frozen before their proof as each file says). Before it, no judge
@@ -390,9 +399,10 @@ earlier one failed, so one run shows every failure:
   `--recheck` run of the anchored folder by the tree's `gate4.py`, every gate row ok, and the verdict
   `<NAME> GATE4 HELD: n of n`. **CI confirms 0**: the closure row says `0 from the log, N checked in this run` and
   exactly N library lines follow, each `exit 0 clean`, so no library is believed from an earlier run's log.
-  **Compatibility**: each library's sha256 equals its line in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (314 libraries:
-  309 recorded from four CI image builds that agreed, and the 5 of `bits32` and `fclink` from Push A's branch run
-  45096485600, rulings A2 (a) and A3 (a)), every difference listed. The identity row reports as many axioms
+  **Compatibility**: each library's sha256 equals its line in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (316 libraries:
+  309 recorded from four CI image builds that agreed, the 5 of `bits32` and `fclink` from Push A's branch run
+  45096485600, rulings A2 (a) and A3 (a), and the 2 of `sqrt32cr` from GD-2's branch run 47557916976 and its pull
+  request's run 47557933976, ruling LS-3 (a)), every difference listed. The identity row reports as many axioms
   as the folder's expected list (`kernel/coq/gate/expected-pa-flocq4.txt`) holds. **Completeness**: every file of the
   folder's `gate.json`,
   `Identity` included, is a module of the gate's `out4/Closure.out`, except the modules a list in the check names

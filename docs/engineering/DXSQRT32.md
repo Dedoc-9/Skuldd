@@ -25,7 +25,7 @@ Coq model of the two kernels on 32-bit words, `kernel/coq/dxsqrt32/DXSQRT32_Kern
 - what both return on every other pattern: +0, -0 and +infinity as they are, and 0x7FC00000 for every NaN,
   -infinity and every negative pattern that is not zero (`DX_POLICY_SPEC`).
 
-Its status is **candidate**: proved, and not yet read by the owner as approved (`THEOREMS.md`). The twenty-one other
+Its status is **candidate**: proved, and not yet read by the owner as approved (`THEOREMS.md`). Twenty-one of the other
 statements of the proved table are approved as stated. A proof shows that the statement follows; it does not show
 that the statement is the right one.
 

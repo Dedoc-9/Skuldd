@@ -1,0 +1,2 @@
+# FROZEN of sqrt32cr: the statement file, written after the proofs (2026-12-05). The sha256 below is the owner's, given on 2026-12-05 at 09:46:14 UTC and computed with Get-FileHash, under ruling LS-5 (a); each line is sha256, two spaces, path from the tree's root. A correction is a new file or a dated note beside this one.
+6465aa9c0880fc68fd1b4827a09159f961bea7109e3b2f058936c9527b2f40b0  sqrt32cr/SQRT32CR_Statement.v
