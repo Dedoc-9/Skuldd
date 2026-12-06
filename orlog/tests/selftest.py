@@ -1820,7 +1820,8 @@ def reporting_rows(arb, workdir, backends):
         return code == 0 and "REFUSED at evaluation 17 (INDEX-OUT-OF-RANGE), after 16 true: not held (R8)" in out
     row(r8_cli(), "court R8 as orl.py reads it: omit.orl's claim reads REFUSED at evaluation 17 at panel's shipped "
         "default, which no row sets (the reporting pass's finding 1)")
-    plant("r8-default-off", not r8_cli(planted(COURT_PY, [("ledger=(), r8=True):", "ledger=(), r8=False):")])),
+    plant("r8-default-off", not r8_cli(planted(COURT_PY, [("ledger=(), r8=True, registry=None):",
+                                                           "ledger=(), r8=False, registry=None):")])),
           "with panel's default flipped, orl.py court reads omit.orl's claim true in 16 of 16 evaluations, so the "
           "row's REFUSED at evaluation 17 is absent")
 
@@ -2415,6 +2416,383 @@ def chain_rows(arb, workdir, backends):
               out1[:80], out2[:80]))
 
 
+# DH-5: typed ledger terminals and the certificate registry. Every registry, frozen artifact and ledger
+# below is a fixture the self-test writes; none is a person's act or a real certificate.
+DH5_THM, DH5_PATH = "Nat.even_six", "fix/FIX_Statement.v"
+DH5_PROG = prog("§1 Let a be 6.", "§2 We claim that a is even, by the theorem \"%s\"." % DH5_THM,
+                "§3 We claim that a is positive, by the theorem \"Nat.pos_six\", given §2.")
+
+
+def dh5_sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def dh5_registry(home, edit=None):
+    """Writes a fixture registry under home (REGISTRY.json and frozen/fix-FROZEN4.txt); edit(record, root, frozen
+    bytes) may change them first and returns the frozen bytes. Returns (registry path, the record as written)."""
+    os.makedirs(os.path.join(home, "frozen"), exist_ok=True)
+    stmt = dh5_sha(b"FIXTURE statement")
+    frozen = ("# FIXTURE frozen list\n%s  %s\n" % (stmt, DH5_PATH)).encode("ascii")
+    rec = {"id": "fix1", "statement_path": DH5_PATH, "anchor": "fix", "statement_sha256": stmt, "theorem": DH5_THM,
+           "axioms": ["Classical_Prop.classic"],
+           "checker": {"image": "FIXTURE-image", "coq": "8.20.1", "libraries": {"flocq": "4.2.1"}},
+           "invocation": {"command": "python3 -B gate/gate4.py fix", "freeze_list_sha256": dh5_sha(frozen)},
+           "console_sha256": dh5_sha(b"FIXTURE console")}
+    root = {"trust": "FIXTURE: the self-test's own anchor", "frozen": {"fix": "frozen/fix-FROZEN4.txt"},
+            "anchors": [{"folder": "fix", "variable": "MK_ANCHOR_FIX", "sha256": dh5_sha(frozen), "source": FIXTURE}]}
+    if edit is not None:
+        frozen = edit(rec, root, frozen)
+    with open(os.path.join(home, "frozen", "fix-FROZEN4.txt"), "wb") as fh:
+        fh.write(frozen)
+    path = os.path.join(home, "REGISTRY.json")
+    with open(path, "wb") as fh:
+        fh.write(json.dumps({"format": COURT.REGISTRY_FORMAT, "root": root, "records": [rec]}, indent=1,
+                            sort_keys=True).encode("ascii"))
+    return path, rec
+
+
+def dh5_lines(comp, cert, ground=None, claim=0, extra=None):
+    """A claim line for one claim (its ground as given) and, if cert, a certificate line copied from it."""
+    e = {"kind": "claim", "claim_seal": COURT.claim_seals(comp)[claim], "note": FIXTURE, "_line": 1}
+    e.update(ground or {})
+    out = [e]
+    if cert is not None:
+        c = {"kind": "certificate", "note": FIXTURE, "_line": 2}
+        c.update({k: json.loads(json.dumps(cert[k])) for k in COURT.CERT_FIELDS})
+        c.update(extra or {})
+        out.append(c)
+    return out
+
+
+def dh5_ground(rec):
+    return {"ground": "certificate", "certificate": [rec["statement_sha256"], rec["theorem"]]}
+
+
+def dh5_rows(arb, workdir, backends):
+    """DH-5: a claim line names its kind of terminal; a certificate is checked against the registry."""
+    home = os.path.join(workdir, "dh5")
+    comp, w, ref = arb.arbitrate(DH5_PROG, "dh5-even")
+    rec_lines = parse_receipt(ref.receipt())
+    reg_path, rec = dh5_registry(os.path.join(home, "good"))
+    reg = COURT.read_registry(reg_path)
+
+    def first(court, ledger, registry):
+        p = court.panel(comp, w, rec_lines, ledger, registry=registry)
+        r = p["rows"][0]
+        return r["grounding"], r.get("grounded_by"), r.get("ground", ""), p
+
+    g, by, words, p = first(COURT, dh5_lines(comp, rec, dh5_ground(rec)), reg)
+    ok = (g == "GROUNDED" and by == "certificate" and "registry record fix1" in words and not reg["refused"]
+          and p["summary"]["grounded_by"]["certificate"] == 1)
+    row(ok, "court (DH-5): a claim line naming a certificate, with a certificate line equal field for field to a "
+        "registry record reachable from the registry's root, grounds its claim: GROUNDED, named certificate",
+        "" if ok else "%s %s %s %s" % (g, by, words, reg["refused"]))
+    g, by, words, _ = first(COURT, dh5_lines(comp, None), reg)
+    g2, by2, words2, _ = first(COURT, dh5_lines(comp, None, {"ground": "testimony"}), reg)
+    ok = (g, by, g2, by2) == ("GROUNDED", "testimony") * 2 and "read as testimony" in words and "read as" not in words2
+    row(ok, "court (DH-5): a claim line that names no ground (as every line written before DH-5) is read as testimony "
+        "and its row says the kind was read; a line written as testimony is testimony",
+        "" if ok else "%s | %s" % (words, words2))
+    g, by, words, _ = first(COURT, dh5_lines(comp, None, {"ground": "theorem-citation", "theorem": DH5_THM}), reg)
+    g2, _, words2, _ = first(COURT, dh5_lines(comp, None, {"ground": "theorem-citation", "theorem": "Nat.odd_six"}),
+                             reg)
+    ok = g == "GROUNDED" and by == "theorem-citation" and g2 == "UNGROUNDED" and "so it is not grounded" in words2
+    row(ok, "court (DH-5): a theorem-citation of the theorem the claim cites grounds it, named theorem-citation; a "
+        "citation of another theorem does not", "" if ok else "%s %s | %s %s" % (g, by, g2, words2))
+    loose = planted(COURT_PY, [("    if cited != thm:\n", "    if False:\n")])
+    g, _, _, _ = first(loose, dh5_lines(comp, None, {"ground": "theorem-citation", "theorem": "Nat.odd_six"}), reg)
+    plant("terminal-ignores-the-cited-theorem", g == "GROUNDED", "with the check removed a citation of another "
+          "theorem grounds the claim, so the row fails")
+    g, _, words, _ = first(COURT, dh5_lines(comp, rec, dh5_ground(rec)), None)
+    g2, _, words2, _ = first(COURT, dh5_lines(comp, None, dh5_ground(rec)), reg)
+    g3, _, _, _ = first(COURT, [dict(dh5_lines(comp, rec, dh5_ground(rec))[1], _line=1)], reg)
+    ok = (g, g2, g3) == ("UNGROUNDED",) * 3 and "no certificate registry" in words and "no certificate line" in words2
+    row(ok, "court (DH-5): a certificate grounds nothing with no registry read, nor with no certificate line of its "
+        "statement and theorem; a certificate line alone ratifies no claim", "" if ok else "%s | %s" % (words, words2))
+    # the five ruled plants: each case is refused by the court, and the court without that check grounds it
+    other = dh5_sha(b"FIXTURE another statement")
+
+    def absent(r, root, frozen):
+        r["theorem"], r["statement_sha256"] = "Nat.odd_seven", other
+        return frozen.replace(dh5_sha(b"FIXTURE statement").encode("ascii"), other.encode("ascii"))
+
+    def unlisted(r, root, frozen):
+        frozen = frozen.replace(DH5_PATH.encode("ascii"), b"fix/OTHER.v")
+        root["anchors"][0]["sha256"] = r["invocation"]["freeze_list_sha256"] = dh5_sha(frozen)
+        return frozen
+
+    def unhashed(r, root, frozen):
+        return frozen + b"# a line added after the anchor was taken\n"
+
+    def unanchored(r, root, frozen):
+        r["invocation"]["freeze_list_sha256"] = other
+        return frozen
+
+    def lone(r, root, frozen):
+        r["anchor"] = "nofolder"
+        return frozen
+    wrong = dict(rec, statement_sha256=other)
+    cases = {
+        "wrong-statement-hash": ([(None, dh5_lines(comp, wrong, dh5_ground(wrong)))], "a wrong statement hash",
+                                 [('    same = [r for r in recs if r["statement_sha256"] == line["statement_sha256"] and '
+                                   'r["theorem"] == line["theorem"]]\n',
+                                   '    same = [r for r in recs if r["theorem"] == line["theorem"]]\n')]),
+        "statement-absent": ([(absent, dh5_lines(comp, rec, dh5_ground(rec)))], "absent from the registry",
+                             [('        return None, "the statement is absent from the registry"\n',
+                               '        return recs[0]["id"], None\n')]),
+        "axioms-exceed": ([(None, dh5_lines(comp, rec, dh5_ground(rec), extra={
+            "axioms": rec["axioms"] + ["Extra.axiom"]}))], "exceeds the registry's",
+            [('    extra = sorted(set(line["axioms"]) - set(r["axioms"]))\n', '    extra = []\n'),
+             ('    if sorted(line["axioms"]) != sorted(r["axioms"]):\n', '    if False:\n')]),
+        "checker-not-recorded": ([(None, dh5_lines(comp, rec, dh5_ground(rec), extra={"checker": dict(
+            rec["checker"], image="FIXTURE-other-image")})), (None, dh5_lines(comp, rec, dh5_ground(rec), extra={
+                "checker": dict(rec["checker"], libraries={"flocq": "4.1.0"})}))], "checker identity",
+            [('    if line["checker"] != r["checker"]:\n', '    if False:\n')]),
+        "invocation-not-recorded": ([(None, dh5_lines(comp, rec, dh5_ground(rec), extra={"invocation": dict(
+            rec["invocation"], command="python3 -B gate/gate4.py other")}))], "invocation is not the recorded one",
+            [('    if line["invocation"] != r["invocation"]:\n', '    if False:\n')]),
+        "console-not-recorded": ([(None, dh5_lines(comp, rec, dh5_ground(rec), extra={"console_sha256": other}))],
+                                 "console sha256 is not the recorded one",
+                                 [('    if line["console_sha256"] != r["console_sha256"]:\n', '    if False:\n')]),
+        "record-unreachable": ([(unlisted, None), (unhashed, dh5_lines(comp, rec, dh5_ground(rec))),
+                                (unanchored, None), (lone, None)], "not reachable from the root",
+                               [('    if r["id"] in registry["refused"]:\n', '    if False:\n')]),
+    }
+    for name, (subs, why, edits) in cases.items():
+        refused, granted = [], []
+        bare = planted(COURT_PY, edits)
+        for j, (edit, ledger) in enumerate(subs):
+            path, r = dh5_registry(os.path.join(home, "%s-%d" % (name, j)), edit)
+            if ledger is None:          # the line copies the edited record: only the registry's root refuses it
+                ledger = dh5_lines(comp, r, dh5_ground(r))
+            g, _, words, _ = first(COURT, ledger, COURT.read_registry(path))
+            refused.append(g == "UNGROUNDED" and why in words)
+            g, _, _, _ = first(bare, ledger, bare.read_registry(path))
+            granted.append(g == "GROUNDED")
+        row(all(refused), "court (DH-5): %s is refused (%d case(s)): the certificate grounds nothing and the row says "
+            "why ('%s')" % (name, len(subs), why), "" if all(refused) else str(refused))
+        plant("certificate-accepts-" + name, all(granted), "without its check the court grounds %d of %d case(s), so "
+              "the row fails" % (granted.count(True), len(granted)))
+    # the reading of a grounded claim whose premise rests on another kind
+    led = dh5_lines(comp, rec, dh5_ground(rec)) + [{"kind": "claim", "claim_seal": COURT.claim_seals(comp)[1],
+                                                    "note": FIXTURE, "_line": 3, "ground": "testimony"}]
+    p = COURT.panel(comp, w, rec_lines, led, registry=reg)
+    r2 = p["rows"][1]
+    ok = (r2["grounding"], r2.get("grounded_by"), r2.get("ground_premises")) == ("GROUNDED", "testimony", "certificate")
+    row(ok, "court (DH-5): a GROUNDED claim names its own kind, and the kinds its premises rest on apart (§3: testimony; "
+        "its premise §2: certificate)", "" if ok else json.dumps(r2)[:200])
+    # shapes: the ledger and the registry, each read whole or not at all
+    path = os.path.join(home, "dh5-ledger.jsonl")
+    seal = COURT.claim_seals(comp)[0]
+    cert_line = json.dumps(dict({k: rec[k] for k in COURT.CERT_FIELDS}, kind="certificate", note="FIXTURE"),
+                           sort_keys=True).encode("ascii") + b"\n"
+    claim_line = lambda **g: json.dumps(dict(g, kind="claim", claim_seal=seal, note="FIXTURE"),
+                                        sort_keys=True).encode("ascii") + b"\n"
+    bad = [("a ground none of the three", claim_line(ground="oath"), 1),
+           ("a certificate ground without its pair", claim_line(ground="certificate"), 1),
+           ("a citation naming no canonical theorem", claim_line(ground="theorem-citation", theorem="Nat even"), 1),
+           ("testimony naming a theorem", claim_line(ground="testimony", theorem=DH5_THM), 1),
+           ("a certificate line with a short statement hash", cert_line.replace(rec["statement_sha256"].encode(), b"ab"),
+            1),
+           ("a certificate line with no checker", json.dumps(dict({k: rec[k] for k in COURT.CERT_FIELDS if k !=
+                                                                    "checker"}, kind="certificate")).encode() + b"\n", 1),
+           ("a ground written as null", claim_line(ground=None), 1),
+           ("a theorem-citation naming a certificate", claim_line(ground="theorem-citation", theorem=DH5_THM,
+                                                                  certificate=[rec["statement_sha256"], DH5_THM]), 1),
+           ("a certificate ground naming a theorem outside its pair",
+            claim_line(ground="certificate", certificate=[rec["statement_sha256"], DH5_THM], theorem=DH5_THM), 1),
+           ("two certificate lines of one statement and theorem", cert_line + cert_line, 2)]
+    misses = [c for c, body, line in bad if ledger_refused(COURT, path, body, line)]
+    with open(path, "wb") as fh:
+        fh.write(claim_line(ground="certificate", certificate=[rec["statement_sha256"], DH5_THM]) + cert_line)
+    whole = [e["kind"] for e in COURT.read_ledger(path)] == ["claim", "certificate"]
+    row(not misses and whole, "ledger (DH-5): a claim line's ground and a certificate line have their shapes or the "
+        "ledger is refused LEDGER-BROKEN at the line (%d cases); a well-formed pair is read" % len(bad),
+        "" if not misses and whole else "missed %s; read %s" % (misses, whole))
+    lax = planted(COURT_PY, [("    why = ground_shape(e)\n", "    why = None\n"),
+                             ("            why = certificate_shape(e)\n            if why:\n                raise "
+                              "LedgerBroken(i, \"a certificate line: \" + why)\n", "            pass\n")])
+    kept = [c for c, body, line in bad if ledger_refused(lax, path, body, line)]
+    plant("ledger-accepts-any-ground", len(kept) >= len(bad) - 1, "without the shape checks the reader keeps %d of %d "
+          "cases (the duplicate stays refused by identity), so the row fails" % (len(kept), len(bad)))
+    broken = os.path.join(home, "broken", "REGISTRY.json")
+    os.makedirs(os.path.dirname(broken), exist_ok=True)
+    reg_cases = [b'{"format": "orlog-certificate-registry-1", "root": {', b'[]',
+                 json.dumps({"format": "other", "root": {}, "records": []}).encode(),
+                 open(reg_path, "rb").read().replace(b'"MK_ANCHOR_FIX"', b'""'),
+                 open(reg_path, "rb").read().replace(b'"frozen/fix-FROZEN4.txt"', b'"frozen/fix-FROZEN4.txt\\u0000"'),
+                 open(reg_path, "rb").read().replace(b'"fix/FIX_Statement.v"', b'"fix/FIX\\ud800_Statement.v"')]
+
+    def reg_missed(court):
+        """The registry cases a reader does not refuse REGISTRY-BROKEN (read, or a traceback)."""
+        missed = []
+        for j, body in enumerate(reg_cases):
+            with open(broken, "wb") as fh:
+                fh.write(body)
+            try:
+                court.read_registry(broken)
+                missed.append(j)
+            except court.RegistryBroken:
+                pass
+            except Exception as e:
+                missed.append("%d TRACEBACK %s" % (j, type(e).__name__))
+        return missed
+    misses = reg_missed(COURT)
+    first_b = "python" if "python" in backends else backends[0]
+    cli = []
+    for j in (0, 4, 5):                 # the torn registry, the NUL and the lone surrogate
+        with open(broken, "wb") as fh:
+            fh.write(reg_cases[j])
+        code, out = orl_cli("court", os.path.join(ROOT, "examples", "collatz.orl"), "--registry", broken, "--ledger",
+                            os.path.join(home, "none.jsonl"), "--backends", first_b, "--workdir", workdir)
+        cli.append(code == 1 and out.startswith("REGISTRY-BROKEN"))
+    ok = not misses and all(cli)
+    row(ok, "registry (DH-5): a registry torn, not an object, of another format, with an empty anchor variable, a "
+        "frozen path holding a NUL or a statement path that is not UTF-8 text is refused REGISTRY-BROKEN whole by the "
+        "reader, and the torn, NUL and surrogate ones by orl.py court too (exit 1, no traceback)",
+        "" if ok else "%s | %s" % (misses, cli))
+    open_reader = planted(COURT_PY, [('        raise RegistryBroken("%s: %s" % (type(err).__name__, err))\n',
+                                      '        return None\n')])
+    with open(broken, "wb") as fh:
+        fh.write(reg_cases[0])
+    try:
+        read_open = open_reader.read_registry(broken) is None
+    except open_reader.RegistryBroken:
+        read_open = False
+    plant("registry-torn-read-as-none", read_open, "a reader that reads a torn registry as no registry refuses "
+          "nothing, so the row fails")
+    any_text = planted(COURT_PY, [("def _path_text(x):\n",
+                                   "def _path_text(x):\n    return isinstance(x, str) and x != ''\n")])
+    plant("registry-reads-any-path-text", len(reg_missed(any_text)) == 2, "a reader that takes any text for a path "
+          "raises on the NUL and the lone surrogate (a traceback, not REGISTRY-BROKEN), so the row fails")
+    # a JSON object naming one member twice: json.loads alone keeps the last value, here a well-formed one
+    twice_ledger = claim_line(ground="testimony").replace(b'"ground": "testimony"',
+                                                         b'"ground": "oath", "ground": "testimony"')
+    twice_reg = open(reg_path, "rb").read().replace(b'"anchor": "fix"', b'"anchor": "nofolder", "anchor": "fix"')
+
+    def both_refused(court, led_body, reg_body):
+        """(ledger refused at line 1, registry refused) for a ledger and a registry, each read by court's readers."""
+        led_ok = ledger_refused(court, path, led_body, 1) == ""
+        with open(broken, "wb") as fh:
+            fh.write(reg_body)
+        try:
+            court.read_registry(broken)
+            reg_ok = False
+        except court.RegistryBroken:
+            reg_ok = True
+        except Exception:
+            reg_ok = False
+        return led_ok, reg_ok
+    led_ok, reg_ok = both_refused(COURT, twice_ledger, twice_reg)
+    row(led_ok and reg_ok, "ledger and registry (DH-5): a JSON object naming one member twice (a claim line's ground, "
+        "a record's anchor) is refused whole, LEDGER-BROKEN or REGISTRY-BROKEN, where json.loads alone keeps the last",
+        "" if led_ok and reg_ok else "%s %s" % (led_ok, reg_ok))
+    last_wins = planted(COURT_PY, [('            raise ValueError("a member named twice: %r" % k)\n',
+                                    '            pass\n')])
+    plant("json-keeps-the-last-member", both_refused(last_wins, twice_ledger, twice_reg) == (False, False),
+          "a reader that keeps the last of a name given twice reads both, so the row fails")
+    # a text nested past the parser's depth: json.loads raises RecursionError, which is not a ValueError
+    deep = b"[" * 200000
+    led_ok, reg_ok = both_refused(COURT, deep + b"\n", deep)
+    row(led_ok and reg_ok, "ledger and registry (DH-5): a JSON text nested past the parser's depth is refused whole, "
+        "LEDGER-BROKEN or REGISTRY-BROKEN, not a traceback", "" if led_ok and reg_ok else "%s %s" % (led_ok, reg_ok))
+    shallow = planted(COURT_PY, [('    except RecursionError:\n        raise RegistryBroken("nested past the reader\'s '
+                                  'depth")\n', ''),
+                                 ('        except RecursionError:\n            raise LedgerBroken(i, "nested past the '
+                                  'reader\'s depth")\n', '')])
+    plant("readers-crash-on-deep-nesting", both_refused(shallow, deep + b"\n", deep) == (False, False), "readers "
+          "that do not catch RecursionError raise a traceback on both, so the row fails")
+    # end to end: a person's acts through orl.py, then orl.py court reads the claim GROUNDED by its certificate
+    src = os.path.join(home, "even.orl")
+    with open(src, "wb") as fh:
+        fh.write(DH5_PROG)
+    led = os.path.join(home, "e2e.jsonl")
+    if os.path.exists(led):
+        os.remove(led)
+    c1, o1 = orl_cli("ratify-certificate", "--record", "fix1", "--note", FIXTURE, "--registry", reg_path,
+                     "--ledger", led)
+    c2, o2 = orl_cli("ratify", src, "--claim", "§2", "--note", FIXTURE, "--ground", "certificate", "--certificate",
+                     "%s:%s" % (rec["statement_sha256"], DH5_THM), "--ledger", led)
+    c3, o3 = orl_cli("ratify", src, "--claim", "§3", "--note", FIXTURE, "--ground", "certificate", "--ledger", led)
+    art = os.path.join(home, "e2e-court.json")
+
+    def court_names_registry(orl=None):
+        """orl.py court on the e2e ledger with --json: (exit, output, its artifact names the registry's sha256)."""
+        if os.path.exists(art):
+            os.remove(art)
+        code, out = orl_cli("court", src, "--ledger", led, "--registry", reg_path, "--backends", first_b, "--workdir",
+                            workdir, "--json", art, orl=orl)
+        if not os.path.exists(art):
+            return code, out, False
+        with open(art, "rb") as fh:
+            prov = json.loads(fh.read().decode("ascii"))["provenance"]
+        with open(reg_path, "rb") as fh:
+            return code, out, prov.get("registry_sha256") == dh5_sha(fh.read())
+    c4, o4, named = court_names_registry()
+    lines = [ln.strip() for ln in o4.split("\n")]
+    ok = ((c1, c2, c3) == (0, 0, 1) and "nothing written" in o3 and c4 == 0 and "grounded_by   certificate" in lines
+          and len(COURT.read_ledger(led)) == 2 and named)
+    row(ok, "orl.py (DH-5): ratify-certificate copies a registry record into the ledger, ratify --ground certificate "
+        "names it, a ground the ledger would refuse writes nothing, and orl.py court reads §2 GROUNDED by certificate, "
+        "its artifact naming the registry read by its sha256",
+        "" if ok else "%s %s %s %s %s | %s" % (c1, c2, c3, c4, named, o4[-300:]))
+    _, _, named = court_names_registry(planted("orl.py", [("court_artifact(comp, p, registry)",
+                                                          "court_artifact(comp, p)")]))
+    plant("artifact-names-no-registry", not named, "an artifact written without the registry names none, so the row "
+          "fails")
+    lax_orl = planted("orl.py", [("    why = ground_shape(entry)", "    why = None")])
+    led2 = os.path.join(home, "e2e-lax.jsonl")
+    if os.path.exists(led2):
+        os.remove(led2)
+    c5, _ = orl_cli("ratify", src, "--claim", "§3", "--note", FIXTURE, "--ground", "certificate", "--ledger", led2,
+                    orl=lax_orl)
+    try:
+        COURT.read_ledger(led2)
+        broke = False
+    except COURT.LedgerBroken:
+        broke = True
+    plant("ratify-writes-any-ground", c5 == 0 and broke, "without the check ratify writes a ground the ledger then "
+          "refuses whole (LEDGER-BROKEN), so the row fails")
+
+    # a ratification reads the ledger first: a second line of one identity, or a line onto a torn ledger, would leave
+    # a ledger the court refuses whole
+    def second_writes(orl=None):
+        """orl.py's three ratify commands, each twice into one fresh ledger, then each once onto a torn ledger:
+        (their exit codes, the first ledger reads with 3 lines, the torn ledger's bytes unchanged)."""
+        led3 = os.path.join(home, "e2e-twice.jsonl")
+        if os.path.exists(led3):
+            os.remove(led3)
+        codes = []
+        cmds = (("ratify-certificate", "--record", "fix1", "--registry", reg_path), ("ratify", src, "--claim", "§2"),
+                ("ratify-theorem", DH5_THM))
+        for args in cmds:
+            for _ in range(2):
+                codes.append(orl_cli(*(args + ("--note", FIXTURE, "--ledger", led3)), orl=orl)[0])
+        try:
+            reads = len(COURT.read_ledger(led3)) == 3
+        except COURT.LedgerBroken:
+            reads = False
+        torn = os.path.join(home, "e2e-torn.jsonl")
+        with open(torn, "wb") as fh:
+            fh.write(b'{"kind": "theorem"')
+        for args in cmds:
+            codes.append(orl_cli(*(args + ("--note", FIXTURE, "--ledger", torn)), orl=orl)[0])
+        with open(torn, "rb") as fh:
+            kept = fh.read() == b'{"kind": "theorem"'
+        return codes, reads, kept
+    codes, reads, kept = second_writes()
+    ok = codes == [0, 1, 0, 1, 0, 1, 1, 1, 1] and reads and kept
+    row(ok, "orl.py (DH-5): ratify-certificate, ratify and ratify-theorem read the ledger before they write: a second "
+        "line of one identity (a certificate's statement and theorem, a claim's seal, a theorem's name) and a line "
+        "onto a torn ledger, from each of the three, write nothing, and the ledger still reads",
+        "" if ok else "%s %s %s" % (codes, reads, kept))
+    unread = planted("orl.py", [("def ledger_admits(path, entry):\n",
+                                 "def ledger_admits(path, entry):\n    return None\n")])
+    codes, reads, kept = second_writes(unread)
+    plant("ratify-writes-unread", not reads and not kept, "without the read each second line is written, the ledger "
+          "is then refused whole (LEDGER-BROKEN) and the torn ledger is written onto, so the row fails")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backends", default="python,c99,rust")
@@ -2450,6 +2828,7 @@ def main():
     backend_plants(workdir, backends)
     reference_dissent_plant(workdir, backends)
     ledger_rows(workdir, backends)
+    dh5_rows(arb, workdir, backends)
     receipt_rows(arb, workdir, backends)
     chain_rows(arb, workdir, backends)
     passed = sum(1 for ok, _ in ROWS if ok)

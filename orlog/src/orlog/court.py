@@ -23,6 +23,7 @@ name says nothing about whether this check is the one the theorem characterizes 
 """
 import hashlib
 import json
+import os
 import random
 import re
 
@@ -52,6 +53,19 @@ COURT_RULES = [
     "A claim inline in another statement shares its clause with a condition or another arm, so the refusal may come "
     "from there; it is not held either (withheld, possibly more than needed: this rule only ever withholds). A plain "
     "Otherwise clause evaluates nothing but its arm, so its claim's refusal is read exactly.",
+    "R9 typed terminals: the ledger line ratifying a claim's seal names its kind of ground. Testimony "
+    "is a person's ratification (a line that names no ground, as every line written before DH-5, is read as "
+    "testimony and the row says so). A theorem-citation cites a published theorem by name, graded below a "
+    "certificate. A certificate names a "
+    "certificate line of the ledger that binds the statement sha256, the theorem name, the axiom inventory, the "
+    "checker's identity, its invocation (the gate's command and the freeze list sha256 it was given) and its run's "
+    "console sha256, each equal to a record of the certificate registry, which states its own trust root (the "
+    "owner's anchors and the frozen artifacts they hash) and refuses a record not reachable from it. A citation or a "
+    "certificate grounds only a claim whose channel cites its theorem. A theorem line naming a theorem alone is a "
+    "citation, never a certificate, and grounds nothing alone (R5). A GROUNDED row names its kind, and the kinds of "
+    "its premises apart. Nothing authenticates a person; the registry's anchors are stated, not read; a certificate "
+    "shows that its line equals a record reachable from the root, not that the recorded run took place nor that the "
+    "theorem says what the claim uses it for.",
 ]
 CHEAP_RATIO = (1, 2)
 
@@ -186,13 +200,259 @@ class LedgerBroken(Exception):
 
 
 THEOREM_NAME = re.compile(r"[A-Za-z0-9_.]+")    # a theorem line's canonical name: letters, digits, '_' and '.' only
+SHA256_HEX = re.compile(r"[0-9a-f]{64}")
+GROUNDS = ("testimony", "theorem-citation", "certificate")     # R9: the three kinds of terminal (DH-5)
+# a ledger line's identity by its kind: read_ledger refuses a second line of one kind with one identity (DH-1), and
+# orl.py's ratify commands read the ledger for one before they write (DH-5)
+LEDGER_IDENTITY = {"claim": ("claim_seal",), "theorem": ("name",), "certificate": ("statement_sha256", "theorem")}
+
+
+def _one_each(pairs):
+    """A JSON object's members, each name once: json.loads alone keeps the last of a name given twice, so a reader of
+    the text could be shown one value and the court read another (DH-5)."""
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("a member named twice: %r" % k)
+        obj[k] = v
+    return obj
+
+
+def _path_text(x):
+    """A non-empty text with no NUL that encodes to UTF-8 (a lone surrogate does not): open() and encode() would raise
+    on either, a traceback where the reader owes a refusal (DH-5)."""
+    if not (isinstance(x, str) and x and chr(0) not in x):
+        return False
+    try:
+        x.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
+def _hex64(x):
+    return isinstance(x, str) and SHA256_HEX.fullmatch(x) is not None
+
+
+def _canonical(x):
+    return isinstance(x, str) and THEOREM_NAME.fullmatch(x) is not None
+
+
+def ground_shape(e):
+    """None when a claim line's ground fields have their shape (DH-5), else why not. A line that names no ground (as
+    every line 'orl.py ratify' wrote before DH-5) is a person's ratification: it is read as testimony and the row says
+    the kind was read, not written; it may then name neither a theorem nor a certificate. A ground written as null is
+    none of the three kinds."""
+    g = e.get("ground")
+    if "ground" not in e or g == "testimony":
+        if "theorem" in e or "certificate" in e:
+            return "a line read as testimony names a theorem or a certificate"
+        return None
+    if g == "theorem-citation":
+        if "certificate" in e:
+            return "a theorem-citation line names a certificate"
+        return None if _canonical(e.get("theorem")) else "its theorem is not a name in canonical form"
+    if g == "certificate":
+        c = e.get("certificate")
+        if "theorem" in e:
+            return "a certificate line names its theorem only inside its certificate"
+        if not (isinstance(c, list) and len(c) == 2 and _hex64(c[0]) and _canonical(c[1])):
+            return "its certificate is not [statement sha256, theorem name]"
+        return None
+    return "it is none of %s" % ", ".join(GROUNDS)
+
+
+CHECKER_KEYS, INVOCATION_KEYS = {"image", "coq", "libraries"}, {"command", "freeze_list_sha256"}
+
+
+def certificate_shape(e):
+    """None when a certificate's fields have their shape, else why not; one shape for a ledger line and a registry
+    record (DH-5): the statement sha256, the theorem name, the axiom inventory (distinct canonical names),
+    the checker's identity (image, Coq, libraries as names to versions), its invocation (the gate's command and the
+    freeze list sha256 it was given) and its run's console sha256."""
+    if not _hex64(e.get("statement_sha256")):
+        return "its statement_sha256 is not 64 lowercase hex digits"
+    if not _canonical(e.get("theorem")):
+        return "its theorem is not a name in canonical form"
+    ax = e.get("axioms")
+    if not (isinstance(ax, list) and all(_canonical(a) for a in ax) and len(set(ax)) == len(ax)):
+        return "its axioms are not a list of distinct names in canonical form"
+    ch = e.get("checker")
+    if not (isinstance(ch, dict) and set(ch) == CHECKER_KEYS and all(isinstance(ch[k], str) and ch[k]
+                                                                     for k in ("image", "coq"))
+            and isinstance(ch["libraries"], dict)
+            and all(isinstance(k, str) and k and isinstance(v, str) and v for k, v in ch["libraries"].items())):
+        return "its checker is not image, coq and libraries, each a text (libraries: names to versions)"
+    inv = e.get("invocation")
+    if not (isinstance(inv, dict) and set(inv) == INVOCATION_KEYS and isinstance(inv["command"], str)
+            and inv["command"] and _hex64(inv["freeze_list_sha256"])):
+        return "its invocation is not a command and a freeze_list_sha256"
+    if not _hex64(e.get("console_sha256")):
+        return "its console_sha256 is not 64 lowercase hex digits"
+    return None
+
+
+class RegistryBroken(Exception):
+    """A certificate registry that is not one whole JSON object of its shape. The court then reads nothing, as for
+    LEDGER-BROKEN (DH-5)."""
+
+    def __init__(self, why):
+        Exception.__init__(self, "REGISTRY-BROKEN: %s" % why)
+        self.why = why
+
+
+REGISTRY_FORMAT = "orlog-certificate-registry-1"
+CERT_FIELDS = ("statement_sha256", "theorem", "axioms", "checker", "invocation", "console_sha256")
+
+
+def read_registry(path):
+    """The certificate registry (DH-5), read whole or not at all; None when there is no file. It states its
+    own trust root: root.anchors, the owner's anchors (folder, variable, the sha256 of the folder's freeze list, and
+    where they are listed), stated and not read, since the court cannot read a repository variable; root.frozen, for
+    each anchored folder the registry's copy of the frozen artifact its anchor hashes. Each record is reachable from
+    the root when (1) its anchor folder is a root anchor and the freeze list sha256 it was given is that anchor, (2)
+    the registry holds that folder's frozen artifact and it hashes to the anchor, and (3) the artifact lists the
+    record's statement path with the record's statement sha256. A record that is not is refused (in 'refused', with
+    why); a certificate line resting on it grounds nothing. Reaching the root binds a record's statement and freeze
+    list, not its other fields (its theorem name, axiom inventory, checker identity, command and console sha256 are
+    its own statements), nor that the path is the folder's statement file (an artifact also lists plants and the
+    gate's files): a record is a person's act (AGENTS.md section 3). The registry's sha256 is returned with it, for
+    the court's artifact to name."""
+    try:
+        with open(path, "rb") as fh:
+            data = fh.read()
+    except FileNotFoundError:
+        return None
+    try:
+        reg = json.loads(data.decode("utf-8"), object_pairs_hook=_one_each)
+    except (UnicodeDecodeError, ValueError) as err:
+        raise RegistryBroken("%s: %s" % (type(err).__name__, err))
+    except RecursionError:
+        raise RegistryBroken("nested past the reader's depth")
+    if not (isinstance(reg, dict) and set(reg) == {"format", "root", "records"}):
+        raise RegistryBroken("not an object of format, root and records")
+    if reg["format"] != REGISTRY_FORMAT:
+        raise RegistryBroken("its format is not %s" % REGISTRY_FORMAT)
+    root = reg["root"]
+    if not (isinstance(root, dict) and set(root) == {"trust", "anchors", "frozen"} and isinstance(root["trust"], str)
+            and root["trust"] and isinstance(root["anchors"], list) and isinstance(root["frozen"], dict)):
+        raise RegistryBroken("its root is not trust, anchors and frozen")
+    anchors = {}
+    for a in root["anchors"]:
+        if not (isinstance(a, dict) and set(a) == {"folder", "variable", "sha256", "source"} and _canonical(a["folder"])
+                and isinstance(a["variable"], str) and a["variable"] and _hex64(a["sha256"])
+                and isinstance(a["source"], str) and a["source"]):
+            raise RegistryBroken("a root anchor is not folder, variable, sha256 and source")
+        if a["folder"] in anchors:
+            raise RegistryBroken("two root anchors for the folder %s" % a["folder"])
+        anchors[a["folder"]] = a
+    for f, rel in root["frozen"].items():
+        if not (_canonical(f) and _path_text(rel) and not rel.startswith(("/", "\\"))
+                and ".." not in rel.replace("\\", "/").split("/") and ":" not in rel):
+            raise RegistryBroken("a frozen artifact's path is not a relative path inside the registry's folder")
+    records, refused, idents = {}, {}, set()
+    if not isinstance(reg["records"], list):
+        raise RegistryBroken("its records are not a list")
+    here = os.path.dirname(os.path.abspath(path))
+    for r in reg["records"]:
+        if not (isinstance(r, dict) and set(r) == {"id", "statement_path", "anchor"} | set(CERT_FIELDS)
+                and _canonical(r["id"]) and _path_text(r["statement_path"])
+                and _canonical(r["anchor"])):
+            raise RegistryBroken("a record is not id, statement_path, anchor and a certificate's fields")
+        why = certificate_shape(r)
+        if why:
+            raise RegistryBroken("record %s: %s" % (r["id"], why))
+        if r["id"] in records or (r["statement_sha256"], r["theorem"]) in idents:
+            raise RegistryBroken("record %s: a second record with its id or its statement and theorem" % r["id"])
+        records[r["id"]] = r
+        idents.add((r["statement_sha256"], r["theorem"]))
+        a = anchors.get(r["anchor"])
+        rel = root["frozen"].get(r["anchor"])
+        if a is None:
+            refused[r["id"]] = "its anchor folder %s is not a root anchor" % r["anchor"]
+        elif r["invocation"]["freeze_list_sha256"] != a["sha256"]:
+            refused[r["id"]] = "the freeze list sha256 it was given is not the root anchor of %s" % r["anchor"]
+        elif rel is None:
+            refused[r["id"]] = "the registry holds no frozen artifact for %s" % r["anchor"]
+        else:
+            try:
+                with open(os.path.join(here, rel), "rb") as fh:
+                    art = fh.read()
+            except OSError:
+                art = None
+            if art is None:
+                refused[r["id"]] = "the frozen artifact of %s is missing" % r["anchor"]
+            elif hashlib.sha256(art).hexdigest() != a["sha256"]:
+                refused[r["id"]] = "the frozen artifact of %s does not hash to its anchor" % r["anchor"]
+            elif ("%s  %s" % (r["statement_sha256"], r["statement_path"])).encode("utf-8") not in art.split(b"\n"):
+                refused[r["id"]] = "the frozen artifact of %s does not list %s with its statement sha256" % (
+                    r["anchor"], r["statement_path"])
+    return {"root": root, "records": records, "refused": refused, "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def certificate_admits(line, registry):
+    """(record id, None) when a ledger certificate line is one of the registry's reachable records, field for field;
+    else (None, why). The five ruled plants are these refusals: a wrong statement hash, a statement absent from the
+    registry, an axiom inventory exceeding the registry's, a checker identity not the recorded one, and a record not
+    reachable from the root (DH-5)."""
+    if registry is None:
+        return None, "no certificate registry was read"
+    recs = list(registry["records"].values())
+    same = [r for r in recs if r["statement_sha256"] == line["statement_sha256"] and r["theorem"] == line["theorem"]]
+    if not same:
+        if any(r["theorem"] == line["theorem"] for r in recs):
+            return None, "a wrong statement hash: the registry records the theorem %s with another statement" % (
+                line["theorem"])
+        if any(r["statement_sha256"] == line["statement_sha256"] for r in recs):
+            return None, "the registry records another theorem for this statement"
+        return None, "the statement is absent from the registry"
+    r = same[0]
+    extra = sorted(set(line["axioms"]) - set(r["axioms"]))
+    if extra:
+        return None, "the axiom inventory exceeds the registry's (%s)" % ", ".join(extra)
+    if sorted(line["axioms"]) != sorted(r["axioms"]):
+        return None, "the axiom inventory is not the registry's"
+    if line["checker"] != r["checker"]:
+        return None, "the checker identity is not the recorded one"
+    if line["invocation"] != r["invocation"]:
+        return None, "the invocation is not the recorded one"
+    if line["console_sha256"] != r["console_sha256"]:
+        return None, "the console sha256 is not the recorded one"
+    if r["id"] in registry["refused"]:
+        return None, "the record %s is not reachable from the root: %s" % (r["id"], registry["refused"][r["id"]])
+    return r["id"], None
+
+
+def terminal(e, cited, certs, registry):
+    """R9 (DH-5): the kind of terminal a claim line names and whether it grounds its claim, as (kind or None,
+    the row's words). A theorem-citation or a certificate grounds only a claim whose channel cites its theorem."""
+    g = e.get("ground")
+    if "ground" not in e or g == "testimony":
+        return "testimony", "testimony, ledger line %d%s" % (e["_line"], " (no ground written: read as testimony)"
+                                                             if "ground" not in e else "")
+    thm = e["theorem"] if g == "theorem-citation" else e["certificate"][1]
+    if cited != thm:
+        return None, "%s of \"%s\", ledger line %d: this claim cites %s, so it is not grounded through it" % (
+            g, thm, e["_line"], "\"%s\"" % cited if cited is not None else "no theorem")
+    if g == "theorem-citation":
+        return g, "theorem-citation of \"%s\", ledger line %d (graded below a certificate)" % (thm, e["_line"])
+    c = certs.get(tuple(e["certificate"]))
+    if c is None:
+        return None, "certificate of \"%s\", ledger line %d: no certificate line of that statement and theorem" % (
+            thm, e["_line"])
+    rid, why = certificate_admits(c, registry)
+    if why:
+        return None, "certificate of \"%s\", ledger lines %d and %d: refused (%s)" % (thm, e["_line"], c["_line"], why)
+    return g, "certificate of \"%s\", ledger lines %d and %d, registry record %s" % (thm, e["_line"], c["_line"], rid)
 
 
 def read_ledger(path):
     """The ledger, read whole or not at all (DH-1, a draft): every line one JSON object of a known shape ending in its
     newline, no blank line, a theorem's name in canonical form (refused, never normalized), and no two lines of one
-    kind with one identity (a claim line's is its claim seal, a theorem line's its exact name). Several claims citing
-    one theorem are not duplicates: citations live in the program, not in the ledger."""
+    kind with one identity (a claim line's is its claim seal, a theorem line's its exact name, a certificate line's
+    its statement sha256 and theorem name, as DH-1 (a) foresaw). A claim line's ground and a certificate line have
+    their shapes (DH-5). Several claims citing one theorem are not duplicates: citations live in the
+    program, not in the ledger."""
     entries = []
     try:
         with open(path, "rb") as fh:
@@ -210,9 +470,11 @@ def read_ledger(path):
         if not raw.strip():
             raise LedgerBroken(i, "a blank line (a ledger has none)")
         try:
-            e = json.loads(raw.decode("utf-8"))
+            e = json.loads(raw.decode("utf-8"), object_pairs_hook=_one_each)
         except (UnicodeDecodeError, ValueError) as err:
             raise LedgerBroken(i, "%s: %s" % (type(err).__name__, err))
+        except RecursionError:
+            raise LedgerBroken(i, "nested past the reader's depth")
         if not isinstance(e, dict):
             raise LedgerBroken(i, "a line is not a JSON object")
         # its shape too, so that a well-formed object of the wrong shape fails closed here and never reaches the panel
@@ -222,16 +484,22 @@ def read_ledger(path):
             s = e.get("claim_seal")
             if not (isinstance(s, str) and len(s) == 64 and all(ch in "0123456789abcdef" for ch in s)):
                 raise LedgerBroken(i, "a claim line's claim_seal is not 64 lowercase hex digits")
-            ident = ("claim", s)
+            why = ground_shape(e)
+            if why:
+                raise LedgerBroken(i, "a claim line's ground: " + why)
+        elif kind == "certificate":
+            why = certificate_shape(e)
+            if why:
+                raise LedgerBroken(i, "a certificate line: " + why)
         elif kind == "theorem":
             if not isinstance(e.get("name"), str):
                 raise LedgerBroken(i, "a theorem line's name is not a text")
             if not THEOREM_NAME.fullmatch(e["name"]):
                 raise LedgerBroken(i, "a theorem line's name is not in canonical form (letters, digits, '_' and '.' "
                                       "only): it is refused, never normalized")
-            ident = ("theorem", e["name"])
         else:
-            raise LedgerBroken(i, "a line's kind is neither claim nor theorem")
+            raise LedgerBroken(i, "a line's kind is none of claim, theorem and certificate")
+        ident = (kind,) + tuple(e[k] for k in LEDGER_IDENTITY[kind])
         if ident in seen:
             raise LedgerBroken(i, "a second %s line with the identity of line %d" % (kind, seen[ident]))
         seen[ident] = i
@@ -376,9 +644,21 @@ def claim_seals(comp):
     return {site.stmt.id: claim_seal(comp.law_seal, site.stmt.id, law_stmt(site.stmt)) for site in comp.an.claims}
 
 
+def premise_closure(k, prem):
+    """Every claim k's declared premises reach, k itself included."""
+    seen, todo = {k}, [k]
+    while todo:
+        for p in prem.get(todo.pop(), ()):
+            if p not in seen:
+                seen.add(p)
+                todo.append(p)
+    return seen
+
+
 # ------------------------------------------------------------------ the panel
-def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
-    """One row per claim (by claim id), side by side; no scalar. r8: see refusal_in_claim."""
+def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None):
+    """One row per claim (by claim id), side by side; no scalar. r8: see refusal_in_claim. registry: the certificate
+    registry as read_registry returns it, or None (no registry: a certificate grounds nothing, R9)."""
     an = comp.an
     # the receipts first, by their exact grammar, each backend's bound to its chain: a torn, malformed, forged or moved
     # receipt fails closed with RECEIPT-BROKEN before anything is read (DH-2, a draft)
@@ -405,8 +685,9 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
     seals = claim_seals(comp)
     ratified = {e["claim_seal"]: e for e in ledger if e.get("kind") == "claim"}
     theorems = {e["name"]: e for e in ledger if e.get("kind") == "theorem"}
+    certs = {(e["statement_sha256"], e["theorem"]): e for e in ledger if e.get("kind") == "certificate"}
 
-    rows, base, prem, label = {}, {}, {}, {}
+    rows, base, prem, label, kinds = {}, {}, {}, {}, {}
     for site in an.claims:
         s = site.stmt
         k = s.id
@@ -465,7 +746,10 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
             ext = False
         else:
             row["ratification"] = ("this claim ratified, ledger line %d" % e["_line"]) if e else "this claim not ratified"
-            ext = e is not None
+            ext = False
+            if e is not None:       # R9: the line names its kind of terminal, and that kind must ground this claim
+                kinds[k], row["ground"] = terminal(e, cited, certs, registry)
+                ext = kinds[k] is not None
         row["external_bits"] = ("none beyond the text" if o[0] in ("computation", "agreement") else
                                 "only through a ledger line ratifying this claim")
         base[k] = held
@@ -489,6 +773,11 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
         else:
             row["support"] = "UNSUPPORTED"
         row["grounding"] = "GROUNDED" if k in gr_lo else "UNGROUNDED"
+        if k in gr_lo:              # GROUNDED names its kind (R9); its premises' kinds are said apart
+            row["grounded_by"] = kinds[k]
+            below = premise_closure(k, prem) - {k}
+            if below:
+                row["ground_premises"] = ", ".join(sorted({kinds[x] for x in below}))
         out.append(row)
     if not agreed and (witness.get("build_failed") or witness.get("stopped") or witness.get("fpenv_broken")) \
             and not witness.get("dissenting"):
@@ -511,21 +800,35 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True):
         "refuted": sum(1 for r in out if r["evaluation"].startswith("REFUTED")),
         "refused_evaluation": sum(1 for r in out if r["evaluation"].endswith("(R8)")),
         "grounded": sum(1 for r in out if r["grounding"] == "GROUNDED"),
+        "grounded_by": {g: sum(1 for r in out if r.get("grounded_by") == g) for g in GROUNDS},
         "sandwich": sandwich,
         "ledger_entries": len(list(ledger)),
     }
     return {"rules": COURT_RULES, "rows": out, "summary": summary}
 
 
-def court_artifact(comp, p):
-    body = {"data": p, "provenance": {"law_seal": comp.law_seal, "text_seal": comp.text_seal},
+def court_artifact(comp, p, registry=None):
+    # the registry read is named by its sha256 (None: none was read): a certificate's grounding rests on it (DH-5)
+    body = {"data": p, "provenance": {"law_seal": comp.law_seal, "text_seal": comp.text_seal,
+                                      "registry_sha256": registry["sha256"] if registry else None},
             "claim_class": "orlog_court_standing_under_declared_rules_only",
-            "validity_scope": {"certifies": ["standing computed by the declared rules from this run's receipts and "
-                                             "the ledger as read"],
+            "validity_scope": {"certifies": ["standing computed by the declared rules from this run's receipts, the "
+                                             "ledger and the certificate registry as read"],
                                "does_not_certify": ["that any claim is true",
                                                     "that the ledger's ratifications were made by a person (nothing "
                                                     "authenticates a person)",
                                                     "that a cited theorem says what the claim uses it for",
+                                                    "that a registry's anchors are the owner's (it states them; the "
+                                                    "court does not read a repository variable)",
+                                                    "that a certificate's recorded run took place (its console sha256 "
+                                                    "is matched, not its console)",
+                                                    "that a registry record's theorem name, axiom inventory, checker "
+                                                    "identity, command and console sha256 are what its run used (the "
+                                                    "record states them; the root reaches only the anchored freeze "
+                                                    "list and its line naming the record's statement path)",
+                                                    "that a record's statement path is its folder's statement file "
+                                                    "(the root reaches any file its anchored freeze list lists, plant "
+                                                    "proofs and the gate's files included)",
                                                     "dependence the author did not declare as a premise"],
                                "unmeasured": ["time or work: operations are counted at unit cost",
                                               "any input but this one"]},

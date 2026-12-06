@@ -92,8 +92,10 @@ Never smooth one away to make a run agree, and never count agreement as proof.
   - the event chain (`orlog-trace-0`);
   - the claim seal (`orlog-claim-1`);
   - the numeric semantics.
-- **Write a ratification or a theorem line to a ledger.** `orl.py ratify` and `ratify-theorem` are a person's act. A
-  self-test fixture says so in its note.
+- **Write a ratification or a theorem line to a ledger, or a record to the certificate registry.** `orl.py ratify`,
+  `ratify-theorem` and `ratify-certificate` are a person's act (a self-test fixture that writes one marks its note
+  FIXTURE), and so is a record of the certificate registry (`court/certificates/`): its root is the owner's anchors,
+  and `make_registry.py` copies them, never chooses them.
 - **Let a standing exceed its channel.** Computation and agreement never ground a claim, and grounding binds to the
   claim's own seal.
 - **Relax a bound or a check to make something pass:** NESTING-DEPTH 24, LOOP-NESTING 16, EXPRESSION-DEPTH 24/64,

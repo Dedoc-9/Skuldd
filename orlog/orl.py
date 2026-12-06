@@ -2,10 +2,12 @@
 
   python orl.py run FILE... [--backends python,c99,rust] [--witness DIR]
   python orl.py check FILE            the door, the law, the seals, the literal notes
-  python orl.py court FILE [--ledger PATH]
+  python orl.py court FILE [--ledger PATH] [--registry PATH]
   python orl.py stamp FILE            writes FILE.stamped: check syllables and the seal line
-  python orl.py ratify FILE --claim LABEL --note TEXT [--ledger PATH]      a person's act
+  python orl.py ratify FILE --claim LABEL --note TEXT [--ground KIND] [--theorem NAME]
+                        [--certificate SHA256:NAME] [--ledger PATH]        a person's act
   python orl.py ratify-theorem NAME --note TEXT [--ledger PATH]            a person's act
+  python orl.py ratify-certificate --record ID --note TEXT [--registry PATH] [--ledger PATH]   a person's act
 """
 import argparse
 import json
@@ -17,11 +19,13 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 
 from orlog.arbiter import Arbiter, BACKENDS, witness_artifact  # noqa: E402
 from orlog.court import (panel, court_artifact, read_ledger, claim_seals, LedgerBroken, ReceiptBroken,  # noqa: E402
-                         THEOREM_NAME)
+                         THEOREM_NAME, GROUNDS, CERT_FIELDS, read_registry, RegistryBroken, ground_shape,
+                         LEDGER_IDENTITY)
 from orlog.front import compile_bytes  # noqa: E402
 from orlog.seal import stamp  # noqa: E402
 
 DEFAULT_LEDGER = os.path.join(ROOT, "ratified.jsonl")
+DEFAULT_REGISTRY = os.path.join(ROOT, "court", "certificates", "REGISTRY.json")
 
 
 def read(path):
@@ -101,8 +105,13 @@ def cmd_court(a):
         print(str(e))
         return 1
     try:
+        registry = read_registry(a.registry or DEFAULT_REGISTRY)
+    except RegistryBroken as e:             # fail closed, as for the ledger (DH-5)
+        print(str(e))
+        return 1
+    try:
         # the reference's receipt as its bytes, read by its exact grammar; each backend's bound to its chain (DH-2)
-        p = panel(comp, w, ref.receipt(), ledger)
+        p = panel(comp, w, ref.receipt(), ledger, registry=registry)
     except ReceiptBroken as e:              # fail closed: no reading over a broken receipt, never a traceback
         print(str(e))
         return 1
@@ -113,13 +122,14 @@ def cmd_court(a):
     for r in p["rows"]:
         print("%s  %s" % (r["clause"], r["text"][:110]))
         for k in ("channel", "integrity", "evaluation", "condition", "theorem", "ratification", "cost", "cost_reading",
-                  "external_bits", "support", "cycle", "grounding", "claim_seal"):
+                  "external_bits", "ground", "support", "cycle", "grounding", "grounded_by", "ground_premises",
+                  "claim_seal"):
             if k in r:
                 print("    %-13s %s" % (k, r[k]))
     print("summary", json.dumps(p["summary"], sort_keys=True))
     if a.json:
         with open(a.json, "wb") as fh:
-            fh.write(json.dumps(court_artifact(comp, p), indent=1, sort_keys=True).encode("ascii"))
+            fh.write(json.dumps(court_artifact(comp, p, registry), indent=1, sort_keys=True).encode("ascii"))
     # as 'run' does: a dissent, a backend that did not build, a run the host stopped and a backend that refused the
     # floating-point state at its entry exit 2. A law's own refusal exits 0 under both, which is the owner's to rule
     return 2 if (w["dissenting"] or w.get("build_failed") or w.get("stopped") or w.get("fpenv_broken")) else 0
@@ -142,11 +152,31 @@ def cmd_stamp(a):
     return 0
 
 
+def ledger_admits(path, entry):
+    """None when the ledger reads whole and holds no line of the entry's kind and identity, else why not: a second
+    such line, or any line written onto a broken ledger, would leave a ledger the court refuses whole (LEDGER-BROKEN)
+    until it is edited by hand (DH-5)."""
+    try:
+        old = read_ledger(path)
+    except LedgerBroken as e:
+        return str(e)
+    ident = tuple(entry[k] for k in LEDGER_IDENTITY[entry["kind"]])
+    for e in old:
+        if e["kind"] == entry["kind"] and tuple(e[k] for k in LEDGER_IDENTITY[e["kind"]]) == ident:
+            return "a %s line of this identity is already ledger line %d" % (entry["kind"], e["_line"])
+    return None
+
+
 def append_ledger(path, entry):
+    """Writes one line, after reading the ledger (ledger_admits); returns None when written, else why not (DH-5)."""
+    why = ledger_admits(path, entry)
+    if why:
+        return why
     with open(path, "ab") as fh:
         fh.write((json.dumps(entry, sort_keys=True, ensure_ascii=True) + "\n").encode("ascii"))
         fh.flush()
         os.fsync(fh.fileno())
+    return None
 
 
 def cmd_ratify(a):
@@ -167,9 +197,48 @@ def cmd_ratify(a):
     if cid not in seals:
         print("no claim there (give --claim LABEL for a clause whose own statement is a claim, or --claim-id N)")
         return 1
-    append_ledger(a.ledger or DEFAULT_LEDGER, {"kind": "claim", "claim_seal": seals[cid], "law_seal": comp.law_seal,
-                                               "claim_id": cid, "note": a.note, "by": "a person at this console"})
-    print("ratified claim %d (%s)" % (cid, seals[cid][:16]))
+    entry = {"kind": "claim", "claim_seal": seals[cid], "law_seal": comp.law_seal, "claim_id": cid, "note": a.note,
+             "by": "a person at this console", "ground": a.ground or "testimony"}
+    if a.theorem is not None:
+        entry["theorem"] = a.theorem
+    if a.certificate is not None:
+        sha, _, name = a.certificate.partition(":")
+        entry["certificate"] = [sha, name]
+    why = ground_shape(entry)       # the ledger would refuse it whole (DH-1): nothing written
+    if why:
+        print("not a ground the ledger reads (%s); nothing written" % why)
+        return 1
+    why = append_ledger(a.ledger or DEFAULT_LEDGER, entry)
+    if why:
+        print("%s; nothing written" % why)
+        return 1
+    print("ratified claim %d (%s) as %s" % (cid, seals[cid][:16], entry["ground"]))
+    return 0
+
+
+def cmd_ratify_certificate(a):
+    """Copies one record of the certificate registry into the ledger as a certificate line (DH-5): a
+    person's act, as every ratification is; the court checks the line against the registry when it reads it."""
+    if not a.note:
+        print("a ratification needs --note: say what you checked")
+        return 1
+    try:
+        reg = read_registry(a.registry or DEFAULT_REGISTRY)
+    except RegistryBroken as e:
+        print(str(e))
+        return 1
+    rec = (reg or {"records": {}})["records"].get(a.record)
+    if rec is None:
+        print("no record %r in the registry; nothing written" % a.record)
+        return 1
+    entry = {"kind": "certificate", "note": a.note, "by": "a person at this console"}
+    entry.update({k: rec[k] for k in CERT_FIELDS})
+    why = append_ledger(a.ledger or DEFAULT_LEDGER, entry)
+    if why:
+        print("%s; nothing written" % why)
+        return 1
+    print("ratified certificate %s (%s, %s)%s" % (a.record, rec["statement_sha256"][:16], rec["theorem"],
+          "" if a.record not in reg["refused"] else "; the registry refuses it: " + reg["refused"][a.record]))
     return 0
 
 
@@ -180,8 +249,11 @@ def cmd_ratify_theorem(a):
     if not THEOREM_NAME.fullmatch(a.name):  # the ledger refuses it whole, never normalizing it (DH-1): nothing written
         print("not a canonical theorem name (letters, digits, '_' and '.' only): %r; nothing written" % a.name)
         return 1
-    append_ledger(a.ledger or DEFAULT_LEDGER, {"kind": "theorem", "name": a.name, "note": a.note,
-                                               "by": "a person at this console"})
+    why = append_ledger(a.ledger or DEFAULT_LEDGER, {"kind": "theorem", "name": a.name, "note": a.note,
+                                                     "by": "a person at this console"})
+    if why:
+        print("%s; nothing written" % why)
+        return 1
     print("ratified theorem:", a.name)
     return 0
 
@@ -201,6 +273,7 @@ def main(argv=None):
     p.add_argument("file")
     p.add_argument("--backends")
     p.add_argument("--ledger")
+    p.add_argument("--registry")
     p.add_argument("--workdir")
     p.add_argument("--json")
     p = sub.add_parser("stamp")
@@ -211,13 +284,21 @@ def main(argv=None):
     p.add_argument("--claim-id", type=int, dest="claim_id")
     p.add_argument("--note")
     p.add_argument("--ledger")
+    p.add_argument("--ground", choices=GROUNDS)
+    p.add_argument("--theorem")
+    p.add_argument("--certificate")
     p = sub.add_parser("ratify-theorem")
     p.add_argument("name")
     p.add_argument("--note")
     p.add_argument("--ledger")
+    p = sub.add_parser("ratify-certificate")
+    p.add_argument("--record", required=True)
+    p.add_argument("--note")
+    p.add_argument("--registry")
+    p.add_argument("--ledger")
     a = ap.parse_args(argv)
     return {"check": cmd_check, "run": cmd_run, "court": cmd_court, "stamp": cmd_stamp, "ratify": cmd_ratify,
-            "ratify-theorem": cmd_ratify_theorem}[a.cmd](a)
+            "ratify-theorem": cmd_ratify_theorem, "ratify-certificate": cmd_ratify_certificate}[a.cmd](a)
 
 
 if __name__ == "__main__":
