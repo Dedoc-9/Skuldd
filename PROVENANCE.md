@@ -59,3 +59,10 @@ entry) into its main, after the previous pin 8dfccc2 and the merge e6da4c8 of it
 DH-3) in Ørlǫg's history. Since 8dfccc2 it changes 9 files and adds 1, none removed. Each is now its
 blob at b4175ee, byte for byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other
 file of `orlog/` changes with this re-pin.
+
+Re-pin 2026-12-06: `orlog/` pinned at commit e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a, tree 6c8c3d5c89c653ead6da7b23be0c044e8f3b42f4.
+Ørlǫg's commit e72060e is the merge of its pull request #16 (DH-5: a claim line names its ground; certificates
+checked against a registry with a stated trust root) into its main, whose first parent is the previous pin
+b4175ee. Since b4175ee it changes 5 files and adds 24, none removed. Each is now its blob at e72060e, byte for
+byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes
+with this re-pin.

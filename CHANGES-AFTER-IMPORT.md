@@ -1475,3 +1475,91 @@ file with its sha256 before (at commit 3b41edcd2795bbaa532dd6ddfbf5c1c31247bae0)
 |---|---|---|
 | `BOUNDARIES.md` | 59d2f4728708e57151968396d9a7bfb5ce1c1b4a110de62709fbff69e4a282a5 | 2aabf7ef7263be8e21bf33a62f8cc1baaf156f785235fda15c69737c34937790 |
 | `docs/paper/SYSTEM-GUARANTEES.md` | 1279e8b7af2d74382625de6f7ea0b0d62e6e7f57399398204187185386c30eb7 | 2583d68c318459b4b6ec26ff0908a48bc1402a20e916f7f7125f08f1acf504e2 |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit e72060e, the merge of its pull request #16 (2026-12-06)
+
+`orlog/` is now pinned at Ørlǫg's commit e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a (tree
+6c8c3d5c89c653ead6da7b23be0c044e8f3b42f4), the merge into Ørlǫg's main of its pull request #16 (DH-5): in its court a claim
+line names its ground, and certificates are checked against a registry with a stated trust root. The commit's
+first parent is the previous pin b4175ee, as the dated note in `PROVENANCE.md` says,
+and `orlog/` is now its tree, byte for byte. It changes 5 files and adds 24; it removes none, and every file has
+mode 100644. The manifests are not rewritten. The first table lists each changed file with its sha256 before
+(here, equal to b4175ee's) and after (at e72060e); the second, each added file.
+
+Of the added files, the 22 under `orlog/court/certificates/frozen/` are copies of freeze lists: each is byte for
+byte the `FROZEN4.txt` of the gated folder of its name under `kernel/coq/` in this tree. The gated folder
+`kernel/coq/sqrt32cr`, added to this tree after the registry's root was fixed, has no copy there; the copies
+and `orlog/court/certificates/REGISTRY.json` are Ørlǫg's records and change nothing here.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `orlog/AGENTS.md` | f6f2e392f37bf93660cb345597a701c4c879956f1e0957c571b2d677241742d4 | 09ccc4ffd04cb374887c857b89f7a1d9532755a45a252e4af60c6abcf9421ef5 |
+| `orlog/DOCTRINE.md` | c6f629e60bb9fd00dd77896a2e857573667992cc502983841bbb121a9b5c55b3 | 9dc44ec5921d313f79c25628ef222f62bd8a538d2a249957faebdf2078a04210 |
+| `orlog/orl.py` | dc6c63a41b0a525a2f04192f9628365b6d10148312190cfa10622dc0756293ef | 767b25b0708cfc363e9918b9a74922c34d6a4f0b0985c7060008830b5f31fd64 |
+| `orlog/src/orlog/court.py` | bd852315eca2e6833ac14333232699fdfea773a9850ac588bde46b06f9503670 | 0e8aba24b00a957d00f3dcb16db2b5bcf3fa84bb3a4a79c833b2fd2cc86ee508 |
+| `orlog/tests/selftest.py` | c763a8b06fb6c37b1403c54bc275368905fb2b0cd1b956d818fb0e4c8a0d3bb5 | 2a81a8ec7aec2db01dcb6b28f1d9f6125e1cdbebc8094c979f09627fafaf1711 |
+
+| File | sha256 |
+|---|---|
+| `orlog/court/certificates/REGISTRY.json` | 36f9ce65fc647caf63f4e6434903f3e2282015b36e9fc3686d1b2123f6ebea51 |
+| `orlog/court/certificates/frozen/bits32-FROZEN4.txt` | 820e15169d17c2395d9abce4ad687e4e4eb17208bbb0ce2abb77650771d0ca06 |
+| `orlog/court/certificates/frozen/ceil32-FROZEN4.txt` | 468d29c862d8e14338fb1434f24cc839e1c8a003a9ebb09ca60c5b6c9ce5ad23 |
+| `orlog/court/certificates/frozen/compose-FROZEN4.txt` | 7c907088bdf36179ab7cc8a523ca2659781f1a5670ce4d153193da00d0b7aef8 |
+| `orlog/court/certificates/frozen/cos32-FROZEN4.txt` | c4f9cec1eb5ac2d49b9a9a7514e66f330f09c89df517a5ee40cb760d3c35cf8d |
+| `orlog/court/certificates/frozen/dxsqrt32-FROZEN4.txt` | 197e668823d112c61acbf5fcf2bb6e9b6ce59bb86f76abc9b8a8b63ca73c3409 |
+| `orlog/court/certificates/frozen/exp32-FROZEN4.txt` | 68481fb907358ff7d76ab974246b42ed4a1eb1c7ebbe31abe309c97c03273fb8 |
+| `orlog/court/certificates/frozen/exp32a-FROZEN4.txt` | 08c9c09cd28ffcea6cac962e759c3d056fc87e3cbb7b14e64729c20cc95ed2b4 |
+| `orlog/court/certificates/frozen/exp32r-FROZEN4.txt` | c7052646819b4e690ff7c85648f188643442e5701bedfd8fcbfd9151a1ad9b4a |
+| `orlog/court/certificates/frozen/f32-FROZEN4.txt` | 53880a185dd4b23539f38a446d94f16dcb1f1cf1f69a061c78ec32c1f23ca002 |
+| `orlog/court/certificates/frozen/fclink-FROZEN4.txt` | 96ac2c42d44ef185ac8b70ab12da628268ab1471907ac4a5df5a97d3305b0dfa |
+| `orlog/court/certificates/frozen/floor32-FROZEN4.txt` | 62db0a2ec778fb51c5e274b6df8784ad18b67940c33b273174f6df59e69a4998 |
+| `orlog/court/certificates/frozen/ieee64-FROZEN4.txt` | 42e3891e153bafae200b7e3b48c2573fbc4406d58fa941bd0bf1f672f51ddb42 |
+| `orlog/court/certificates/frozen/log32-FROZEN4.txt` | ff05c06d41e2f96a5651d40095b5c1d27d36d44ce72220c889dbd167f59a0749 |
+| `orlog/court/certificates/frozen/order32-FROZEN4.txt` | 0ea74cf1267a35e0d988c2c1efb8be5f5457c24d3f189de0ca1f75bc37133484 |
+| `orlog/court/certificates/frozen/p32-FROZEN4.txt` | 9adba8eecba84425d258869e9a644622281644a1adcf4ebc40b147390ac7ee45 |
+| `orlog/court/certificates/frozen/p32r-FROZEN4.txt` | 2fc8014ccb21d40bb0c9215cbeff931c45f4fc1831528eb6c52e9a07ee84cb5e |
+| `orlog/court/certificates/frozen/rti32-FROZEN4.txt` | 1f0c20067174f98ce74c4c9d7e3377ee204b9c5618e3d790a1d891175a41885f |
+| `orlog/court/certificates/frozen/sin32-FROZEN4.txt` | f221512da6f70c5a96d608a7b9ba5d2aa901df7bfaeb7e01ea7a1c2bf29a6ff0 |
+| `orlog/court/certificates/frozen/sincos32-FROZEN4.txt` | 02c8e687a910dfe56bcf4220f56959c7901cf1fd3e28137410aeb0255cb41a16 |
+| `orlog/court/certificates/frozen/sincos32i-FROZEN4.txt` | 1477b814c8295c55a11cbae2f332f9b9cde364853dcf5f7d132253fe4b95e2d4 |
+| `orlog/court/certificates/frozen/sincos32n-FROZEN4.txt` | 7cf75e2cc75e86c07110eee868c72e5db56e00f62001c91ad0193f57a15a3558 |
+| `orlog/court/certificates/frozen/sincos32z-FROZEN4.txt` | a55d1c08a6929a0e4ce46a05c83537be48901b0d5adadd0b05bdcf1da4531172 |
+| `orlog/court/certificates/make_registry.py` | 36dce9ff3dfda008d1d9ebcf1dd519a844c0bedde2c7a34a931360d2bdf608d3 |
+
+## Drift classification (the re-pin of `orlog/` to e72060e) (2026-12-06)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to
+e72060e changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file),
+after its blob at e72060e. `orlog/` has no other row: no other file of it differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/AGENTS.md` | f6f2e392f37bf93660cb345597a701c4c879956f1e0957c571b2d677241742d4 | 09ccc4ffd04cb374887c857b89f7a1d9532755a45a252e4af60c6abcf9421ef5 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/DOCTRINE.md` | c6f629e60bb9fd00dd77896a2e857573667992cc502983841bbb121a9b5c55b3 | 9dc44ec5921d313f79c25628ef222f62bd8a538d2a249957faebdf2078a04210 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/REGISTRY.json` | absent | 36f9ce65fc647caf63f4e6434903f3e2282015b36e9fc3686d1b2123f6ebea51 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/bits32-FROZEN4.txt` | absent | 820e15169d17c2395d9abce4ad687e4e4eb17208bbb0ce2abb77650771d0ca06 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/ceil32-FROZEN4.txt` | absent | 468d29c862d8e14338fb1434f24cc839e1c8a003a9ebb09ca60c5b6c9ce5ad23 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/compose-FROZEN4.txt` | absent | 7c907088bdf36179ab7cc8a523ca2659781f1a5670ce4d153193da00d0b7aef8 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/cos32-FROZEN4.txt` | absent | c4f9cec1eb5ac2d49b9a9a7514e66f330f09c89df517a5ee40cb760d3c35cf8d | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/dxsqrt32-FROZEN4.txt` | absent | 197e668823d112c61acbf5fcf2bb6e9b6ce59bb86f76abc9b8a8b63ca73c3409 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/exp32-FROZEN4.txt` | absent | 68481fb907358ff7d76ab974246b42ed4a1eb1c7ebbe31abe309c97c03273fb8 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/exp32a-FROZEN4.txt` | absent | 08c9c09cd28ffcea6cac962e759c3d056fc87e3cbb7b14e64729c20cc95ed2b4 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/exp32r-FROZEN4.txt` | absent | c7052646819b4e690ff7c85648f188643442e5701bedfd8fcbfd9151a1ad9b4a | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/f32-FROZEN4.txt` | absent | 53880a185dd4b23539f38a446d94f16dcb1f1cf1f69a061c78ec32c1f23ca002 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/fclink-FROZEN4.txt` | absent | 96ac2c42d44ef185ac8b70ab12da628268ab1471907ac4a5df5a97d3305b0dfa | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/floor32-FROZEN4.txt` | absent | 62db0a2ec778fb51c5e274b6df8784ad18b67940c33b273174f6df59e69a4998 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/ieee64-FROZEN4.txt` | absent | 42e3891e153bafae200b7e3b48c2573fbc4406d58fa941bd0bf1f672f51ddb42 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/log32-FROZEN4.txt` | absent | ff05c06d41e2f96a5651d40095b5c1d27d36d44ce72220c889dbd167f59a0749 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/order32-FROZEN4.txt` | absent | 0ea74cf1267a35e0d988c2c1efb8be5f5457c24d3f189de0ca1f75bc37133484 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/p32-FROZEN4.txt` | absent | 9adba8eecba84425d258869e9a644622281644a1adcf4ebc40b147390ac7ee45 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/p32r-FROZEN4.txt` | absent | 2fc8014ccb21d40bb0c9215cbeff931c45f4fc1831528eb6c52e9a07ee84cb5e | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/rti32-FROZEN4.txt` | absent | 1f0c20067174f98ce74c4c9d7e3377ee204b9c5618e3d790a1d891175a41885f | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/sin32-FROZEN4.txt` | absent | f221512da6f70c5a96d608a7b9ba5d2aa901df7bfaeb7e01ea7a1c2bf29a6ff0 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/sincos32-FROZEN4.txt` | absent | 02c8e687a910dfe56bcf4220f56959c7901cf1fd3e28137410aeb0255cb41a16 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/sincos32i-FROZEN4.txt` | absent | 1477b814c8295c55a11cbae2f332f9b9cde364853dcf5f7d132253fe4b95e2d4 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/sincos32n-FROZEN4.txt` | absent | 7cf75e2cc75e86c07110eee868c72e5db56e00f62001c91ad0193f57a15a3558 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/frozen/sincos32z-FROZEN4.txt` | absent | a55d1c08a6929a0e4ce46a05c83537be48901b0d5adadd0b05bdcf1da4531172 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/court/certificates/make_registry.py` | absent | 36dce9ff3dfda008d1d9ebcf1dd519a844c0bedde2c7a34a931360d2bdf608d3 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/orl.py` | dc6c63a41b0a525a2f04192f9628365b6d10148312190cfa10622dc0756293ef | 767b25b0708cfc363e9918b9a74922c34d6a4f0b0985c7060008830b5f31fd64 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/src/orlog/court.py` | bd852315eca2e6833ac14333232699fdfea773a9850ac588bde46b06f9503670 | 0e8aba24b00a957d00f3dcb16db2b5bcf3fa84bb3a4a79c833b2fd2cc86ee508 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |
+| `orlog/tests/selftest.py` | c763a8b06fb6c37b1403c54bc275368905fb2b0cd1b956d818fb0e4c8a0d3bb5 | 2a81a8ec7aec2db01dcb6b28f1d9f6125e1cdbebc8094c979f09627fafaf1711 | RE-PIN e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a |

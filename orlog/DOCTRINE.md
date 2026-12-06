@@ -343,7 +343,11 @@ trustworthiness of Ørlǫg's ground is not auditable by reading code.
    a cited theorem by a counterexample or a misattribution; a person's say-so by retraction or unreliability. The court
    flattens the three into one kind of ratification and throws away what it already knows. Typed terminals would turn
    GROUNDED into "grounded in a checkable certificate" or "grounded in testimony". SV-COMP's separate witness
-   validators are the precedent (`research/ragnarok/RESEARCH.md`).
+   validators are the precedent (`research/ragnarok/RESEARCH.md`). Built under ruling DH-5 (a) of
+   2026-12-01 (adopted by the owner's representation): rule R9. A claim line names its ground (testimony,
+   theorem-citation or certificate); a certificate is a ledger line checked field for field against the certificate
+   registry (`court/certificates/REGISTRY.json`), whose root is the owner's anchors and the frozen artifacts they
+   hash; a GROUNDED row names its kind and its premises' kinds apart.
 2. **No inference step: the most underrated.** Grounding never flows from ratified premises to a conclusion by a checked
    rule; each node needs its own ratification. A large grounded argument then needs N signatures rather than one
    ratified rule licensing its derivations, which scales socially into rubber-stamping and destroys the value of
@@ -580,7 +584,8 @@ Edition 1's list stands, and the court adds:
    - VERDANDI-DESIGN 0 emission through admission.
 9. **Typed terminals and ratified rules** (T12, limits 1 and 2): whether a ratification names the kind of its ground
    (a checkable certificate, a cited theorem, testimony), and whether ratification may attach to a rule that licenses
-   derivations rather than to each claim.
+   derivations rather than to each claim. Ruling DH-5 (a) of 2026-12-01 settles the first half (typed terminals; rule
+   R9); the second half (ratified rules) stays open.
 
 ## 10. The court record
 
