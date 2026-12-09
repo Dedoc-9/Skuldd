@@ -320,8 +320,9 @@ axiom from one that bottoms out in nothing? Cycles are only one shape of ungroun
 
 **The court's answer is a second axis, grounding** (`court.py`):
 - A claim's base for grounding: it held in an agreed run; it rests on a channel that can carry outside information
-  (a certificate, a theorem or the owner, never computation or agreement: R2, R3); and a ledger line ratifies its own
-  seal (its law statement, its claim id and its law seal).
+  (a certificate, a theorem or the owner, never computation or agreement: R2, R3); a ledger line ratifies its own
+  seal (its law statement, its claim id and its law seal); and its backward slice is RESOLVED and reaches no
+  constant or rule definition that nothing declares (R10, limit 3 below).
 - GROUNDED is the least fixed point over that base, so every claim in the declared support tree must itself be
   grounded.
 - WELL-FOUNDED but UNGROUNDED is a finite, acyclic tree that bottoms out in the program's own computation or an
@@ -355,8 +356,26 @@ trustworthiness of Ørlǫg's ground is not auditable by reading code.
    the court is usable at scale.
 3. **Only declared support is seen (L10): the one to worry about operationally.** With untyped terminals, the court can
    be satisfied by an omission: a claim with no declared support reads as a leaf even when its condition depends on
-   unratified constants or rules. Until the backward slice lands, "GROUNDED" is a claim about the declared graph, not
-   the real one. (The backward slice, Weiser 1981, is fork 4's proposal: `research/roadmap-debate/ARCHITECT.md`.)
+   unratified constants or rules. (The backward slice, Weiser 1981, is fork 4's proposal:
+   `research/roadmap-debate/ARCHITECT.md`.) Built under ruling DH-6 (a) of 2026-12-06, with DS-1 (c), DS-2 (a),
+   DS-3 (a), DS-4 (a), DS-5 (a), SL-1 (a) and SL-2 (a) (adopted by the owner's representation): rule R10
+   (`src/orlog/slice.py`).
+   - **What is now seen.** Each claim's backward slice over the lowered program (data dependence, control
+     dependence, list updates, procedures and rules, loops to a fixed point): the clauses its condition can depend
+     on. A constant (a variable every definition of which is a Let, or a Set of a whole variable, reading no state)
+     or a rule definition in that slice must be covered: by the claim's own clause, a clause it cites, a premise, or
+     a premise's own slice. A premise may name such a definition (`given §1`), as a declared leaf: the claim's
+     ratification signs it by name, and it grounds nothing by itself. Anything else uncovered reads
+     UNDECLARED-DEPENDENCY, and what the slicer cannot compute reads UNRESOLVED; both withhold GROUNDED and nothing
+     else. `orl.py court` prints both graphs, the declared one first. The plankton parable's §6 is the case: two
+     constants nothing names.
+   - **What is still not.** A declared constant's value: a RESOLVED slice says only that what the condition can
+     depend on is named, never that it is right. A dependence the lowering drops: the slice is of the lowered
+     program, which the reference never runs, so a lowering defect the slicer reads faithfully is invisible to it
+     (T11's point); a reference oracle measures that one-sided on the corpus (`tests/slice_oracle.py`). The slice's
+     soundness is ARGUED, not proved: no semantics of the lowered code exists to prove it against. "GROUNDED" is now
+     a claim about the declared graph and the slice the slicer computed, which over-approximates the real one only
+     as far as that argument and that measurement go.
 4. **No observation channel.** Programs take no input, so an observation can enter only as someone's ratification. An
    open run would add input events, but an input event is still a value in a log chosen by whoever ran it: that gives
    replayable observations, not admissible ones. Unless input logs get the same ratification as every other channel,
@@ -506,7 +525,9 @@ Edition 1's list stands, and the court adds:
   its theorem (L4, L8, L18). This is repaired so that grounding needs this claim's own seal, and that seal's ratifier
   must judge the instantiation.
 - **Counted operations are a unit-cost model.** They are not time or work, and their ratio is not little-oh (L6).
-- **The support graph is the author's declared premises.** Undeclared dependence is invisible (L10).
+- **The support graph is the author's declared premises.** Undeclared dependence is invisible to support (L10). R10
+  (DH-6) reads it for grounding only: an undeclared constant or rule definition withholds GROUNDED and leaves
+  WELL-FOUNDED as it was (ruling DS-3 (a)).
 - **R8 only withholds, and that is measured, not assumed.** Over COMPAT-0's 3,361 frozen texts it changes nothing:
   none refuses inside a claim's condition, which is a coverage gap, not a pass. Over the court's fixtures it withholds 9
   standings and grants none, two of them moves out of CIRCULAR, which the first count could not see (the reporting
@@ -515,6 +536,12 @@ Edition 1's list stands, and the court adds:
   (`evidence/court-r8.txt`). A rule that withholds can be wrong only by withholding too much, and the inline case does.
   A rule that grants, such as R6's licence when it is built, needs its own soundness argument and rows that show what
   it grants. A count of what it grants is not enough.
+- **R10 only withholds, measured the same way** (`evidence/court-r10.txt`). Over COMPAT-0's frozen texts it withholds
+  13 standings, each a claim whose condition reaches a constant or rule definition nothing names (five frozen
+  versions of four examples, four twin inputs and four mutants), and over the court's fixtures 4;
+  it grants none, no slice is UNRESOLVED, and it catches two plants: a comparator blind to grounding, and a court
+  whose grounding base reads the claim's channel alone. Its slicer is measured apart, one-sided, by the reference
+  oracle (`evidence/slice-oracle.txt`).
 - **A row holds a rule only if it fails without it.** The reporting pass (2026-10-26) planted 14 regressions in the
   reporting layer, each one line of the code a reader trusts, and 10 left the self-test at 169/169: R8 at its shipped
   value, R1, a refuted claim's exclusion, E7 in the verdict itself, two of the four agreement conditions, the summary's
@@ -549,8 +576,12 @@ Edition 1's list stands, and the court adds:
   every reader shares.
 - **Four-way agreement does not test the front end** (T11). A defect in the door, the parser or the type checker
   moves all four executions together; the twin and grounded claims are what can see it.
-- **"GROUNDED" is about the declared support graph** (T12, limit 3), and the ground itself is a person's act, not
-  auditable by reading code.
+- **"GROUNDED" is about the declared support graph and the computed slice** (T12, limit 3), and the ground itself is
+  a person's act, not auditable by reading code.
+- **A RESOLVED slice with nothing undeclared says nothing about a constant's value** (R10): only that every constant
+  and rule definition the condition can depend on is named. Its soundness is ARGUED and measured one-sided on the
+  corpus by the reference oracle; it is the slice of the lowered program, so a dependence the lowering drops is not
+  seen by it.
 - **A host stop is not a verdict.** STOPPED-BY-HOST says the host's budget ran out; the law said nothing, so there is
   no receipt and no refusal. The backends' stop is a wall clock and depends on the host.
 

@@ -9,6 +9,7 @@ changes nothing is reported EQUIVALENT and asserted to stay so (an honest miss, 
 """
 import argparse
 import contextlib
+import functools
 import hashlib
 import json
 import os
@@ -25,11 +26,13 @@ from orlog import court as COURT  # noqa: E402
 from orlog import numeric_ref as N  # noqa: E402
 from orlog import seal as SEAL  # noqa: E402
 from orlog import sema as SEMA  # noqa: E402
+from orlog import slice as SLICE  # noqa: E402
 from orlog import arbiter as ARB  # noqa: E402
 from orlog.arbiter import Arbiter, C_FLAGS, witness_artifact, parse_receipt, receipt_core  # noqa: E402
 from orlog.front import compile_bytes  # noqa: E402
 from orlog.interp import Interp  # noqa: E402
 from plants import planted  # noqa: E402  (tests/plants.py: a module copied with exact edits, in memory)
+import dh6_programs as DH6  # noqa: E402  (tests/dh6_programs.py: R10's programs, shared with tests/slice_oracle.py)
 
 ROWS = []
 
@@ -640,11 +643,15 @@ def court_rows(arb, workdir):
     p_name = COURT.panel(comp, w, rec, ledger_for(comp, theorems=[thm6]))
     row({r["clause"]: r["grounding"] for r in p_name["rows"]}["§6"] == "UNGROUNDED",
         "court: a theorem ratified by name alone grounds nothing (court L4: a name is not bound to the claim)")
-    p2 = COURT.panel(comp, w, rec, ledger_for(comp, 3, 0, 1, 2))
+    # §6 reads two constants nothing names (DOCTRINE T12; R10 withholds it, the DH-6 row): here they are named by
+    # given (DS-2 (a)), so the row reads what it read before DH-6, grounding by ratification
+    named = read("examples/plankton.orl").replace('is 49".'.encode("utf-8"), 'is 49", given §1 and §2.'.encode("utf-8"))
+    comp_n, w_n, ref_n = arb.arbitrate(named, "court-plankton-named")
+    p2 = COURT.panel(comp_n, w_n, parse_receipt(ref_n.receipt()), ledger_for(comp_n, 3, 0, 1, 2))
     gr2 = {r["clause"]: r["grounding"] for r in p2["rows"]}
     row(gr2["§6"] == "GROUNDED" and all(gr2[k] == "UNGROUNDED" for k in ("§3", "§4", "§5")),
-        "court: with this claim's own seal ratified (fixture), §6 is GROUNDED; ratifying the circle's computation "
-        "claims grounds none of them (R2)")
+        "court: with this claim's own seal ratified (fixture) and its constants named (DS-2 (a)), §6 is GROUNDED; "
+        "ratifying the circle's computation claims grounds none of them (R2)")
     saved = COURT.support_sets
     COURT.support_sets = lambda claims, base, prem: (saved(claims, base, prem)[1],) * 2
     try:
@@ -1446,8 +1453,8 @@ OTHERWISE_EXACT = ('    if st is site.stmt or (isinstance(st, RawIf) and st.kind
 def r8_rows(arb):
     """The court's R8: an evaluation that refused is not held, and the rule only ever withholds. Every row reads R8 at
     panel's shipped default, the value orl.py reads; only the plant passes r8=False (the reporting pass's finding 1)."""
-    def readings(name, off=False, court=COURT):
-        comp, w, ref = arb.arbitrate(read("tests/fixtures/r8/" + name), "r8-" + name[:-4])
+    def readings(name, off=False, court=COURT, text=None):
+        comp, w, ref = arb.arbitrate(read("tests/fixtures/r8/" + name) if text is None else text, "r8-" + name[:-4])
         seals = court.claim_seals(comp)
         ledger = [{"kind": "claim", "claim_seal": s, "note": FIXTURE, "_line": i + 1}
                   for i, s in enumerate(seals.values())]
@@ -1462,9 +1469,11 @@ def r8_rows(arb):
         row(ok, "court R8: %s, every claim's seal ratified, agreed on [%s]: %s" % (
             name, ",".join(w["agreeing"]), "; ".join("%s %s, %s" % (k, got[k][0], got[k][1]) for k in sorted(got))),
             "" if ok else str(got))
-    w, rows = readings("omit.orl", off=True)
+    # the claim's list (§1) named by given (DS-2 (a)), so that R10 does not withhold what this plant must see
+    named = read("tests/fixtures/r8/omit.orl").replace(b"by the owner.", "by the owner, given §1.".encode("utf-8"))
+    w, rows = readings("omit.orl", off=True, text=named)
     plant("court-counts-only-finished-evaluations (R8 off)", rows["§2.1"]["grounding"] == "GROUNDED",
-          "with R8 off, omit.orl's claim reads %s, %s over a run REFUSED at that claim" % (
+          "with R8 off, omit.orl's claim (its list named) reads %s, %s over a run REFUSED at that claim" % (
               rows["§2.1"]["evaluation"], rows["§2.1"]["grounding"]))
     w, rows = readings("otherwise_claim.orl", court=planted("src/orlog/court.py", [OTHERWISE_EXACT]))
     plant("r8-otherwise-read-as-possible", rows["§2.2"]["evaluation"].startswith("REFUSED at its clause"),
@@ -1481,6 +1490,16 @@ def r8_rows(arb):
         "of CIRCULAR among them), every changed reading counted, and both plants caught: a comparator blind to "
         "CIRCULAR, and a court that grants (tests/court_monotone.py)" % (
             m.group(1) if m else "?", m.group(2) if m else "?", m.group(3) if m else "?", m.group(4) if m else "?"),
+        "" if ok else (r.stdout[-600:] + r.stderr[-300:]))
+    m = re.search(r"^COURT R10 ONE-SIDED: (\d+) gained, (\d+) lost \(frozen texts (\d+), fixtures (\d+); "
+                  r"unresolved (\d+)\)", r.stdout, re.M)
+    plants_caught = [re.search(r"^plant %s .*: CAUGHT," % n, r.stdout, re.M) is not None
+                     for n in ("standing-without-grounding", "court-r10-base-reads-channel-only")]
+    ok = r.returncode == 0 and m is not None and m.group(1) == "0" and all(plants_caught)
+    row(ok, "court R10 is one-sided (DH-6): from the same runs, %s standings gained, %s lost (frozen texts %s, "
+        "fixtures %s; %s for an UNRESOLVED slice), every changed reading counted, and both plants caught: a "
+        "comparator blind to grounding, and a court whose grounding base reads the claim's channel alone "
+        "(tests/court_monotone.py)" % tuple(m.groups() if m else "?????"),
         "" if ok else (r.stdout[-600:] + r.stderr[-300:]))
 
 
@@ -1820,8 +1839,8 @@ def reporting_rows(arb, workdir, backends):
         return code == 0 and "REFUSED at evaluation 17 (INDEX-OUT-OF-RANGE), after 16 true: not held (R8)" in out
     row(r8_cli(), "court R8 as orl.py reads it: omit.orl's claim reads REFUSED at evaluation 17 at panel's shipped "
         "default, which no row sets (the reporting pass's finding 1)")
-    plant("r8-default-off", not r8_cli(planted(COURT_PY, [("ledger=(), r8=True, registry=None):",
-                                                           "ledger=(), r8=False, registry=None):")])),
+    plant("r8-default-off", not r8_cli(planted(COURT_PY, [("ledger=(), r8=True, registry=None, r10=True):",
+                                                           "ledger=(), r8=False, registry=None, r10=True):")])),
           "with panel's default flipped, orl.py court reads omit.orl's claim true in 16 of 16 evaluations, so the "
           "row's REFUSED at evaluation 17 is absent")
 
@@ -2419,7 +2438,7 @@ def chain_rows(arb, workdir, backends):
 # DH-5: typed ledger terminals and the certificate registry. Every registry, frozen artifact and ledger
 # below is a fixture the self-test writes; none is a person's act or a real certificate.
 DH5_THM, DH5_PATH = "Nat.even_six", "fix/FIX_Statement.v"
-DH5_PROG = prog("§1 Let a be 6.", "§2 We claim that a is even, by the theorem \"%s\"." % DH5_THM,
+DH5_PROG = prog("§1 Let a be 6.", "§2 We claim that a is even, by the theorem \"%s\", given §1." % DH5_THM,
                 "§3 We claim that a is positive, by the theorem \"Nat.pos_six\", given §2.")
 
 
@@ -2793,6 +2812,146 @@ def dh5_rows(arb, workdir, backends):
           "is then refused whole (LEDGER-BROKEN) and the torn ledger is written onto, so the row fails")
 
 
+# ------------------------------------------------------------------ DH-6: the backward slice (R10)
+# M1 to M4: slice.py without one part of the relation (design note v2 section 3), each in a copy made in memory, and
+# the program whose row it must fail
+DH6_MUTANTS = {
+    "M1-no-control-dependence": ("S3-control", [("        self.deps[n] |= ctrl\n        if op == \"if\":\n",
+                                                 "        if op == \"if\":\n")]),
+    "M2-no-weak-list-update": ("S9-list", [("                if weak:\n", "                if False:\n")]),
+    "M3-no-procedure-summary": ("S8-procedure", [("            for loc in sorted(self.mod.get(g, ()), key=repr):\n",
+                                                  "            for loc in ():\n")]),
+    "M4-no-loop-fixed-point": ("S10-loop", [("            if not changed:\n                break\n        self.cache",
+                                             "            break\n        self.cache")]),
+}
+# S6 and S7: a lowering the slicer cannot read, in a copy of lower.py made in memory
+DH6_S6 = [('            self.emit("claim", s.id, cid, t, snap, ref)\n',
+           '            self.emit("mystery", t)\n            self.emit("claim", s.id, cid, t, snap, ref)\n')]
+DH6_S7 = [('            t = self.expr(cid, s.cond)\n            ref = s.ref.id if',
+           '            self.expr(cid, s.cond)\n            t = self.temp("bool")\n            ref = s.ref.id if')]
+
+
+def dh6_run(arb, name, text):
+    comp, w, ref = arb.arbitrate(text, "dh6-" + name)
+    return comp, w, parse_receipt(ref.receipt()), all_ratified(comp)
+
+
+def dh6_rows_of(run, slice_fn=None):
+    """The shipped court's rows over one run (every claim's seal ratified), by clause. slice_fn replaces the slicer
+    the court calls (a plant): the panel imports slice_claims from orlog.slice when it reads, as under orl.py."""
+    comp, w, rec, led = run
+    saved = SLICE.slice_claims
+    if slice_fn is not None:
+        SLICE.slice_claims = slice_fn
+    try:
+        p = COURT.panel(comp, w, rec, led)
+    finally:
+        SLICE.slice_claims = saved
+    return p, {r["clause"]: r for r in p["rows"]}
+
+
+def dh6_undeclared(r, names):
+    """The row reads held, a RESOLVED slice, UNDECLARED-DEPENDENCY naming each clause of names, and UNGROUNDED."""
+    u = r.get("undeclared", "")
+    return (r["evaluation"].startswith("true in") and r["slice"] == "RESOLVED" and u.startswith(
+        "UNDECLARED-DEPENDENCY") and all(n + " (" in u for n in names) and r["grounding"] == "UNGROUNDED")
+
+
+def dh6_rows(arb, workdir, backends):
+    """DH-6 (a): R10 reads each claim's backward slice; an undeclared constant or rule definition withholds
+    GROUNDED, and a slice the slicer cannot compute is UNRESOLVED and never GROUNDED."""
+    runs, declared = {}, {}
+    for name, lines, k, names, given in DH6.PROGRAMS:
+        runs[name] = dh6_run(arb, name, DH6.text(lines))
+        declared[name] = dh6_run(arb, name + "-n1", DH6.text(lines, given))
+        _, rows = dh6_rows_of(runs[name])
+        ok = dh6_undeclared(rows[k], names)
+        row(ok, "court R10 (DH-6 %s): with its seal ratified, %s reads UNDECLARED-DEPENDENCY naming %s and "
+            "UNGROUNDED" % (name.split("-")[0], k, " and ".join(names)),
+            "" if ok else json.dumps({x: rows[k].get(x) for x in ("evaluation", "slice", "undeclared", "grounding")}))
+    _, rows = dh6_rows_of(dh6_run(arb, "S5-premise", DH6.text(DH6.S5)))
+    ok = (dh6_undeclared(rows["§3"], ["§1"]) and rows["§4"]["undeclared"] == "none"
+          and rows["§4"]["support"] == "WELL-FOUNDED" and rows["§4"]["grounding"] == "UNGROUNDED")
+    row(ok, "court R10 (DH-6 S5): a premise's undeclared constant is named where it enters (§3), and the claim "
+        "resting on it, its own slice covered by the premise's, reads nothing undeclared and is not GROUNDED",
+        "" if ok else json.dumps({x: (rows[x].get("undeclared"), rows[x]["grounding"]) for x in ("§3", "§4")}))
+    # N1: each program with its constant named by given (a declared leaf, DS-2 (a)), or covered by a premise (S5)
+    got = {}
+    for name, lines, k, names, given in DH6.PROGRAMS:
+        r = dh6_rows_of(declared[name])[1][k]
+        got[name] = (r.get("undeclared"), r["grounding"], r.get("declared_leaves", ""))
+    rows5 = dh6_rows_of(dh6_run(arb, "S5-premise-n1", DH6.text(DH6.S5, ", given §1")))[1]
+    got["S5-premise"] = (rows5["§4"].get("undeclared"), rows5["§4"]["grounding"], rows5["§3"]["grounding"])
+    ok = (all(v[0] == "none" and v[1] == "GROUNDED" for v in got.values())
+          and all(v[2].startswith("rests on §1") for n, v in got.items() if n != "S5-premise")
+          and got["S5-premise"][2] == "GROUNDED")
+    row(ok, "court R10 (DH-6 N1): each program with its constant named by given (a declared leaf, DS-2 (a)), or "
+        "covered by a grounded premise, reads nothing undeclared and GROUNDED (%d programs): a slicer that always "
+        "flags fails here" % len(got), "" if ok else json.dumps(got))
+    # S6, S7: what the slicer cannot analyse is UNRESOLVED and never GROUNDED, on a fully declared program
+    for sname, edits, why in (("S6", DH6_S6, "an operation kind outside the slicer's table"),
+                              ("S7", DH6_S7, "where no definition reaches it")):
+        low = planted("src/orlog/lower.py", edits)
+        _, rows = dh6_rows_of(declared["S1-assignment"], functools.partial(SLICE.slice_claims, lower_mod=low))
+        r = rows["§4"]
+        ok = (r["slice"].startswith("UNRESOLVED") and why in r["slice"] and r["grounding"] == "UNGROUNDED"
+              and r["evaluation"].startswith("true in"))
+        row(ok, "court R10 (DH-6 %s): a lowering %s (a copy made in memory) reads UNRESOLVED (%s) and is never "
+            "GROUNDED" % (sname, "with an operation the slicer does not know" if sname == "S6" else
+                          "that reads a temporary no definition reaches", why), "" if ok else r["slice"])
+    # M1 to M4: each mutant of slice.py fails the row of the part of the relation it drops
+    for mname, (target, edits) in DH6_MUTANTS.items():
+        mutant = planted("src/orlog/slice.py", edits)
+        name, lines, k, names, given = next(x for x in DH6.PROGRAMS if x[0] == target)
+        _, rows = dh6_rows_of(runs[target], mutant.slice_claims)
+        plant("slice-" + mname, not dh6_undeclared(rows[k], names), "under the mutant %s reads %s, so the %s row "
+              "fails" % (k, rows[k].get("undeclared"), target.split("-")[0]))
+    # DOCTRINE T12's own case: plankton's §6 rests on two constants nothing names
+    plank = read("examples/plankton.orl")
+    plank_run = dh6_run(arb, "plankton", plank)
+    _, rows = dh6_rows_of(plank_run)
+    ok = dh6_undeclared(rows["§6"], ["§1", "§2"]) and rows["§6"]["reaches"] == "§1, §2, §6"
+    row(ok, "court R10 (DH-6, DOCTRINE T12): plankton's §6, its seal ratified, reaches §1, §2 and §6, reads "
+        "UNDECLARED-DEPENDENCY on §1 and §2 (two constants nothing names) and UNGROUNDED",
+        "" if ok else "%s / %s" % (rows["§6"].get("reaches"), rows["§6"].get("undeclared")))
+    # DS-2 (a): a premise may name a definition; any other clause is still PREMISE-TARGET
+    named = compile_bytes(prog("§1 Let k be 7.", "§2 Define twice as k times 2.", "§3 Increase k by 1.",
+                               "§4 We claim that twice equals 16, given §1, §2 and §3."))
+    other = compile_bytes(prog("§1 Say 1.", "§2 We claim that true, given §1."))
+    ok = named.ok and not other.ok and other.error.code == "PREMISE-TARGET"
+    row(ok, "sema (DH-6, DS-2 (a)): a premise may name a Let, a rule definition or a Change, and one naming a Say is "
+        "refused PREMISE-TARGET", "" if ok else "%s %s" % (named.error, other.error))
+    # orl.py court, at panel's shipped default: both graphs (the declared one first) and R10 withholding GROUNDED
+    first = backends[0]
+    wd = ("--workdir", os.path.join(workdir, "dh6-cli"))
+    src = os.path.join(workdir, "dh6-plankton.orl")
+    led = os.path.join(workdir, "dh6-plankton-ledger.jsonl")
+    with open(src, "wb") as fh:
+        fh.write(plank)
+    with open(led, "wb") as fh:
+        for s in COURT.claim_seals(plank_run[0]).values():
+            fh.write(('{"kind": "claim", "claim_seal": "%s", "note": "FIXTURE"}\n' % s).encode("ascii"))
+
+    def cli(court=None):
+        code, out = orl_cli("court", src, "--ledger", led, "--backends", first, *wd, court=court)
+        lines = out.splitlines()
+        heads = ("graph declared (premises, as written)", "graph slice (what each condition can depend on, R10)")
+        pos = [lines.index(x) if x in lines else -1 for x in heads]
+        graphs = (code == 0 and -1 < pos[0] < pos[1] and "    §3 -> §4" in lines and "    §6 -> §1, §2, §6" in lines
+                  and any(x.startswith("    undeclared    UNDECLARED-DEPENDENCY: §1 (a constant), §2 (a constant)")
+                          for x in lines))
+        return graphs, out.count("    grounding     GROUNDED\n"), out
+    graphs, grounded, out = cli()
+    ok = graphs and grounded == 0
+    row(ok, "orl.py court (DH-6): over plankton with every seal ratified, it prints both graphs, the declared one "
+        "first, and §6's two undeclared constants, and grounds no claim (R10 at panel's shipped default)",
+        "" if ok else "%d grounded; %s" % (grounded, out[-600:]))
+    off = planted("src/orlog/court.py", [("ledger=(), r8=True, registry=None, r10=True):",
+                                         "ledger=(), r8=True, registry=None, r10=False):")])
+    plant("r10-default-off", cli(off)[1] > 0, "with R10 off at panel's default orl.py court grounds %d of plankton's "
+          "ratified claims, so the row fails" % cli(off)[1])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backends", default="python,c99,rust")
@@ -2829,6 +2988,7 @@ def main():
     reference_dissent_plant(workdir, backends)
     ledger_rows(workdir, backends)
     dh5_rows(arb, workdir, backends)
+    dh6_rows(arb, workdir, backends)
     receipt_rows(arb, workdir, backends)
     chain_rows(arb, workdir, backends)
     passed = sum(1 for ok, _ in ROWS if ok)

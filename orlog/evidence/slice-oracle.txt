@@ -1,0 +1,104 @@
+# command: python -B tests/slice_oracle.py --compat (its --pilot, run on this host before it, estimated about 600 s)
+# tree: 617e855d (the tree of the commit before this file's), status empty before; 2026-12-06T16:30:59Z-16:37:45Z
+# host: Windows 11, CPython 3.14.5; 2026-12-06; PYTHONHASHSEED=0 PYTHONUTF8=1; the console's CR LF made LF
+# the reference oracle of the owner's ruling SL-1 (a): each literal outside a claim's slice changed to each value of a
+# stated set, the changed text run by the reference under ten times the unchanged run's counted operations plus
+# 100,000, and the claim's condition values compared over the evaluations both runs made. A measurement, one-sided.
+# does not show: dependences no tried value reaches, programs outside the corpus and COMPAT-0's texts that hold a
+# claim, or anything about the backends (the reference only). The time on the last line is the host's, not a claim.
+examples/aztec.orl                                   claims 1 (unresolved 0); changed texts 180 (refused 2, budget 8); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+examples/chaos.orl                                   no claim
+examples/collatz.orl                                 claims 1 (unresolved 0); changed texts 50 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 9, ended before k 0; differences 0
+examples/fall.orl                                    no claim
+examples/gcd_certificate.orl                         claims 1 (unresolved 0); changed texts 37 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+examples/jump.orl                                    no claim
+examples/leapfrog.orl                                claims 1 (unresolved 0); changed texts 208 (refused 0, budget 2); outside S(k), (text, claim) pairs compared 8, ended before k 28; differences 0
+examples/legal.orl                                   no claim
+examples/plankton.orl                                claims 4 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 26, ended before k 20; differences 0
+examples/stepwalk.orl                                no claim
+examples/spellings/phrases.orl                       no claim
+examples/spellings/symbols.orl                       no claim
+examples/spellings/words.orl                         no claim
+tests/fixtures/court/certificate_refused.orl         claims 1 (unresolved 0); changed texts 33 (refused 0, budget 1); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/court/constant_claim.orl              claims 2 (unresolved 0); changed texts 16 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 8, ended before k 8; differences 0
+tests/fixtures/court/contested_true.orl              claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/court/hoisted_omit.orl                claims 1 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/court/must_after_claim.orl            claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/court/refuted_claim.orl               claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/court/unreached.orl                   claims 1 (unresolved 0); changed texts 14 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/r8/cycle_refusal.orl                  claims 2 (unresolved 0); changed texts 29 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 21, ended before k 8; differences 0
+tests/fixtures/r8/inline_claim.orl                   claims 1 (unresolved 0); changed texts 23 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/r8/inline_condition.orl               claims 1 (unresolved 0); changed texts 23 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/r8/omit.orl                           claims 1 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/r8/otherwise_claim.orl                claims 1 (unresolved 0); changed texts 25 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+tests/fixtures/r8/transitive.orl                     claims 2 (unresolved 0); changed texts 29 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 21, ended before k 8; differences 0
+dh6/S1-assignment                                    claims 1 (unresolved 0); changed texts 12 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 2, ended before k 0; differences 0
+dh6/S1-assignment-n1                                 claims 1 (unresolved 0); changed texts 12 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 2, ended before k 0; differences 0
+dh6/S2-binding                                       claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S2-binding-n1                                    claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S3-control                                       claims 1 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S3-control-n1                                    claims 1 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S4-rule                                          claims 1 (unresolved 0); changed texts 15 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S4-rule-n1                                       claims 1 (unresolved 0); changed texts 15 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S8-procedure                                     claims 1 (unresolved 0); changed texts 12 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S8-procedure-n1                                  claims 1 (unresolved 0); changed texts 12 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S9-list                                          claims 1 (unresolved 0); changed texts 26 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S9-list-n1                                       claims 1 (unresolved 0); changed texts 26 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S10-loop                                         claims 1 (unresolved 0); changed texts 23 (refused 0, budget 1); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S10-loop-n1                                      claims 1 (unresolved 0); changed texts 23 (refused 0, budget 1); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S5-premise                                       claims 2 (unresolved 0); changed texts 5 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+dh6/S5-premise-n1                                    claims 2 (unresolved 0); changed texts 5 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/corpus/examples/aztec.orl@e317c26b31aa        claims 1 (unresolved 0); changed texts 180 (refused 2, budget 8); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+compat/corpus/examples/collatz.orl@592bc3e4123d      claims 1 (unresolved 0); changed texts 50 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 9, ended before k 0; differences 0
+compat/corpus/examples/gcd_certificate.orl@305b2be09583 claims 1 (unresolved 0); changed texts 37 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+compat/corpus/examples/leapfrog.orl@8ecb5c6d9b5a     claims 1 (unresolved 0); changed texts 208 (refused 0, budget 2); outside S(k), (text, claim) pairs compared 8, ended before k 28; differences 0
+compat/corpus/examples/plankton.orl@7110dcd6f849     claims 4 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 26, ended before k 20; differences 0
+compat/corpus/examples/leapfrog.orl@5aecd009e358     claims 1 (unresolved 0); changed texts 208 (refused 0, budget 2); outside S(k), (text, claim) pairs compared 8, ended before k 28; differences 0
+compat/probe/twin/probes/n18-arm-claim-clause.orl    claims 1 (unresolved 0); changed texts 13 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/probe/twin/probes/n23-given-three.orl         claims 3 (unresolved 0); changed texts 3 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 3, ended before k 3; differences 0
+compat/probe/twin/probes/n30-certificate-chain.orl   claims 1 (unresolved 0); changed texts 16 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 15, ended before k 0; differences 0
+compat/probe/twin/probes/n30-certificate-in-procedure.orl claims 1 (unresolved 0); changed texts 11 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/probe/twin/probes/n31-agreement-earlier-any.orl claims 1 (unresolved 0); changed texts 9 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 8, ended before k 0; differences 0
+compat/probe/twin/probes/n31-agreement-same-clause.orl claims 1 (unresolved 0); changed texts 8 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/probe/twin/probes/n32-premise-later-and-self.orl claims 2 (unresolved 0); changed texts 2 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 1, ended before k 1; differences 0
+compat/probe/twin/probes/n56-unevaluated-claim.orl   claims 1 (unresolved 0); changed texts 6 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 4; differences 0
+compat/probe/twin/probes3/ref-leading-zero-certificate.orl claims 1 (unresolved 0); changed texts 8 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/probe/twin/probes3/ref-leading-zero-given.orl claims 2 (unresolved 0); changed texts 2 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 1, ended before k 1; differences 0
+compat/fixture/tests/fixtures/redteam/E20a_labels_plain.orl claims 2 (unresolved 0); changed texts 8 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 4; differences 0
+compat/fixture/tests/fixtures/redteam/E20b_labels_leading_zero.orl claims 2 (unresolved 0); changed texts 8 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 4; differences 0
+compat/fixture/tests/fixtures/redteam/E20c_label_ref_as_integer.orl claims 2 (unresolved 0); changed texts 8 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 4; differences 0
+compat/fixture/twin/inputs/aztec.orl                 claims 1 (unresolved 0); changed texts 180 (refused 2, budget 8); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+compat/fixture/twin/inputs/collatz.orl               claims 1 (unresolved 0); changed texts 50 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 9, ended before k 0; differences 0
+compat/fixture/twin/inputs/gcd_certificate.orl       claims 1 (unresolved 0); changed texts 37 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+compat/fixture/twin/inputs/leapfrog.orl              claims 1 (unresolved 0); changed texts 208 (refused 0, budget 2); outside S(k), (text, claim) pairs compared 8, ended before k 28; differences 0
+compat/fixture/twin/inputs/plankton.orl              claims 4 (unresolved 0); changed texts 22 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 26, ended before k 20; differences 0
+compat/fixture/twin/inputs/refuse-claim-refuted.orl  claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/0026                                claims 2 (unresolved 0); changed texts 2 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 1, ended before k 1; differences 0
+compat/mutant/s1/0238                                claims 1 (unresolved 0); changed texts 10 (refused 5, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/0272                                claims 1 (unresolved 0); changed texts 11 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/0413                                claims 1 (unresolved 0); changed texts 50 (refused 50, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/0492                                claims 1 (unresolved 0); changed texts 10 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/0568                                claims 1 (unresolved 0); changed texts 180 (refused 2, budget 8); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+compat/mutant/s1/1452                                claims 1 (unresolved 0); changed texts 13 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/1546                                claims 1 (unresolved 0); changed texts 16 (refused 16, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/1671                                claims 1 (unresolved 0); changed texts 208 (refused 0, budget 2); outside S(k), (text, claim) pairs compared 8, ended before k 28; differences 0
+compat/mutant/s1/1706                                claims 2 (unresolved 0); changed texts 2 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 1, ended before k 1; differences 0
+compat/mutant/s1/1886                                claims 1 (unresolved 0); changed texts 8 (refused 8, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/2005                                claims 1 (unresolved 0); changed texts 14 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/2067                                claims 1 (unresolved 0); changed texts 1 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/2127                                claims 4 (unresolved 0); changed texts 22 (refused 2, budget 0); outside S(k), (text, claim) pairs compared 17, ended before k 23; differences 0
+compat/mutant/s1/2200                                claims 1 (unresolved 0); changed texts 9 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 8, ended before k 0; differences 0
+compat/mutant/s1/2545                                claims 1 (unresolved 0); changed texts 9 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 0, ended before k 0; differences 0
+compat/mutant/s1/2700                                claims 4 (unresolved 0); changed texts 21 (refused 0, budget 0); outside S(k), (text, claim) pairs compared 12, ended before k 33; differences 0
+compat/mutant/s1/2795                                claims 1 (unresolved 0); changed texts 50 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 9, ended before k 0; differences 0
+compat/mutant/s1/2956                                claims 1 (unresolved 0); changed texts 37 (refused 1, budget 0); outside S(k), (text, claim) pairs compared 6, ended before k 0; differences 0
+inside S(k), recorded and not graded: 459 of 635 (claim, literal) pairs ever changed their claim over the evaluations both runs made; 836 (text, claim) pairs inside S(k) ended before k
+plant O1 (slice.py without control dependence, S3): CAUGHT, 2 difference(s)
+  O1 DIFFERENCE S3-control claim §6: clause §1 token 3 -> 7: [1], then [0]
+  O1 DIFFERENCE S3-control claim §6: clause §1 token 3 -> 1000003: [1], then [0]
+plant O2 (lower.py lowering a constant's read as its literal, S1): CAUGHT, 5 difference(s)
+  O2 DIFFERENCE S1-assignment claim §4: clause §1 token 7 -> 0: [1], then [0]
+  O2 DIFFERENCE S1-assignment claim §4: clause §1 token 7 -> 1: [1], then [0]
+  O2 DIFFERENCE S1-assignment claim §4: clause §1 token 7 -> 8: [1], then [0]
+plant O3 (the comparison forced to equal): O1 then 0, O2 then 0 difference(s): the comparison decides both
+SLICE ORACLE HELD: 0 differences over 323 comparisons (78 programs with COMPAT-0, 107 claims, 0 unresolved; 3000 changed texts, refused 97, budget 45; outside S(k), 303 (text, claim) pairs ended before k); 405 s

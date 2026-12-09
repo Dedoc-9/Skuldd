@@ -17,7 +17,7 @@ with binary64 operations and a Coq model of two Direct3D square-root kernels on 
 **Ørlǫg**, a prose language whose programs are held to byte-identical results (measured on 11 programs of its corpus)
 on
 a reference interpreter and on Python, C99 and Rust backends; and **Verðandi**, a deterministic studio and renderer.
-The guarantee proved today is narrow and exact: twenty-three statement files, twenty-two about the kernel's binary32
+The guarantee proved today is narrow and exact: twenty-seven statement files, twenty-six about the kernel's binary32
 functions and one about a Coq model of two Direct3D square-root kernels, are proved in
 Coq 8.20.1 with Flocq 4.2.1 under exactly four standard axioms (PROVEN). For one function pair, sine and cosine of
 2πx, an exhaustive run over all 2^32 binary32 inputs found no result that is not faithfully rounded, every zero with
@@ -50,11 +50,12 @@ behaviour by specification, and prove what each function computes.
 1. A discipline for numeric kernels in which each statement is to be written and hashed before its proof, each check
    is to be shown to fail on a planted fault, and the owner, not the author, is to compute the hashes that anchor the
    claims (DESIGNED; in use in part: `compose`'s statement claims no such order, not every check has been shown to
-   fail, and the owner holds the statement hashes of twelve folders only, `sincos32i`, `sincos32z`, the eight added
-   later, `dxsqrt32` and `sqrt32cr`).
-2. Twenty-three proved statement files: twenty-two for binary32 functions computed in binary64 and one for a Coq
-   model of two Direct3D square-root kernels on 32-bit words (PROVEN; twenty-one approved as stated and two
-   candidates, section 3).
+   fail, and the owner holds the statement hashes of thirteen folders only, `sincos32i`, `sincos32z`, the eight added
+   later, `dxsqrt32`, `sqrt32cr` and `sincos32c`).
+2. Twenty-seven proved statement files: twenty-two for binary32 functions computed in binary64, four for a binary32
+   sine and cosine of 2πx computed in integer arithmetic (one of them given a finite check measured outside
+   the proof), and one for a Coq model of two Direct3D square-root kernels on 32-bit words (PROVEN; twenty-one
+   approved as stated and six candidates, section 3).
 3. A bit-level law for the turns kernel (sine and cosine of 2πx) that speaks of 32-bit patterns in and out, of both
    conversions, of NaN bytes and of every intermediate value (stated; NOT PROVEN in this tree).
 4. An exhaustive measurement of that law over all 2^32 inputs against a correctly rounded oracle (MEASURED).
@@ -65,7 +66,7 @@ behaviour by specification, and prove what each function computes.
 
 **What this paper does not claim.** No human outside the authors has read a statement here, and no reader has
 confirmed that one says what its owner meant; one model outside the authors' family has read the first thirteen
-statement files (G6), and no reader outside that family the eight added later, `dxsqrt32`'s or `sqrt32cr`'s.
+statement files (G6), and no reader outside that family the eight added later, `dxsqrt32`'s, `sqrt32cr`'s or `sincos32c`'s.
 None is adopted by its owner as final.
 Only the gates and feature rows of the first thirteen folders, the manifest check and the floating-point guard
 have run beyond one host, on GitHub-hosted runners (§9).
@@ -81,7 +82,7 @@ operations, it is tied to the graph by a theorem. For the turns kernel two more 
 the sign of the result wherever the function is exactly zero (that no other result is zero is MEASURED, section
 5.3, and PROVEN for the graphs in Flocq's model by `sincos32n`, not at the IEEE level), and the law, stated on 32-bit
 patterns. The kernel's folders (`kernel/coq`) hold
-twenty-three proved statement files, their proofs, their plants (deliberately wrong files each gate must refuse) and
+twenty-seven proved statement files, their proofs, their plants (deliberately wrong files each gate must refuse) and
 their freeze lists.
 
 **Ørlǫg.** A program is a numbered legal text. A reference interpreter is its authority by declaration, and three
@@ -95,16 +96,16 @@ a design tool, and rendered deterministically (READ, its own brief).
 
 | | Guarantee | Grade today | Evidence | What it does not show |
 |---|---|---|---|---|
-| G1 | Each of the 23 statement files is implied by its proof, with exactly four standard axioms | PROVEN | each folder's gate; for two folders the stricter harness | that the statements are the right ones; anything about compiled code |
+| G1 | Each of the 27 statement files is implied by its proof, with exactly four standard axioms | PROVEN | each folder's gate; for two folders the stricter harness | that the statements are the right ones; anything about compiled code |
 | G2 | The turns kernel on 32-bit patterns: every finite input gives a faithful rounding; zero signs as specified; every infinite or NaN input gives 0x7FC00000; every intermediate finite and moderate | stated, MEASURED on all 2^32 inputs | the T2 sweep (section 5.3), whose transcription and consoles are withheld from this tree with the law | a proof; that the transcription equals the law outside 2,096 sampled patterns; other hosts, compilers or MPFR builds; MPFR's correctness, which is trusted |
 | G3 | Every backend (C99, Rust, Python; one for Ørlǫg planned, not yet designed) gives the same bytes as the proved program on every input | DESIGNED | none yet | — |
 | G4 | The admitted floating-point state is checked at entry; conversions on integer bits make the turns kernel immune to flush-to-zero and denormals-are-zero | DESIGNED; immunity ARGUED from G2's measured ranges | T2's measured intermediate ranges | a check called at entry: a prototype (`kernel/runtime`; MEASURED on one Windows host with clang 22.1.8, 2026-11-17, and on GitHub-hosted Ubuntu 24.04, x86-64 and arm64, with GCC 13.3.0 and clang 18.1.3, run 44211905832, 2026-11-18 UTC) exists, and no library calls it |
 | G5 | Every file of the tree is accounted for: two parts were blob-exact copies of pinned commits at the import, with every later change listed in `CHANGES-AFTER-IMPORT.md`, and the kernel's freeze lists match | MEASURED | the assembler's manifests; 665 of 665 freeze entries at the import | who wrote each file's content |
 | G6 | A statement is read by someone outside the authors' model family before its owner adopts it | MET at statement level for the 13 statement files: one model outside the authors' family (ChatGPT, OpenAI), administered by the owner, 2026-11-17; NOT MET for the eight added later (`SINCOS32_NONZERO`, `EXP32_ADJ`, `FLOOR32`, `CEIL32`, `RTI32`, `ORDER32`, `BITS32`, `FCLINK`) and for `DXSQRT32` and `SQRT32_CR`, which no reader outside the authors' family has read | the review's findings, verified against the files (docs/GUARANTEES-LEDGER.md §1) | that a human outside the authors has read them; that the statements say what their owner meant; the law (G2), which was not in the review |
 
-**G1 in plain words.** Of the twenty-three statements, twenty-one are approved as stated: proved, and read by the
-owner, who confirms that each says what he meant and is as designed (2026-11-30); two, `dxsqrt32`'s and
-`sqrt32cr`'s, are candidates: proved, and not yet read by the owner as approved. A proof shows that a
+**G1 in plain words.** Of the twenty-seven statements, twenty-one are approved as stated: proved, and read by the
+owner, who confirms that each says what he meant and is as designed (2026-11-30); six, `dxsqrt32`'s,
+`sqrt32cr`'s and the four of `sincos32c`, are candidates: proved, and not yet read by the owner as approved. A proof shows that a
 statement follows from four axioms; it does not show that the statement says what its owner meant. That second
 question is why G6 exists, and why the law (G2) is withheld from the published tree until an independent reviewer
 has written a blind formalisation of the same convention.
@@ -112,13 +113,15 @@ has written a blind formalisation of the same convention.
 **G2's scope.** Faithful rounding means the result is one of the two binary32 numbers around the real value; it is not
 correct rounding, and the measurement shows the difference matters: 762 sine and 14,556 cosine results of
 4,278,190,080 are faithful but not correctly rounded (MEASURED). Every NaN input becomes the one pattern 0x7FC00000,
-by the owner's ruling; NaN payloads are not kept.
+by the owner's ruling; NaN payloads are not kept. A different kernel, crq, is proved correctly rounded at every input
+with the same conventions, if a finite check holds that is measured outside the proof (`docs/engineering/SINCOS32C.md`;
+`BOUNDARIES.md` rows B119 and B120); it is not the law's kernel.
 
 ## 4 Design
 
 **One tree, one direction.** Verðandi and Ørlǫg may use the kernel; the kernel's proofs and gates use neither (the `corpus` steps of two of its emitters, `kernel/coq/orl/emit.py` and `emit2.py`, run Ørlǫg's arbiter as a cross-check), and Ørlǫg is optional.
 Each part keeps its own brief and its own checks; the root holds what spans them (licence, provenance, the tree
-gate to come). Logical names in Coq are permanent once a frozen file imports them: the kernel's twenty-three prefixes
+gate to come). Logical names in Coq are permanent once a frozen file imports them: the kernel's twenty-four prefixes
 stay, unmoved, and shared code is planned under a new sibling prefix (DESIGNED).
 
 **From hand renderings to one source** (DESIGNED, R7 design sheet). Today there are at least nine hand-kept
@@ -155,7 +158,7 @@ row refuses recursive definitions, checking-flag changes and the Coq features na
 that the tier does not use. Under the owner's custody ruling the owner computes the sha256 of each statement and
 freeze list; the recorded verdicts of the eleven older folders were given freeze-list hashes the authors computed;
 `sincos32i` and `sincos32z` have the owner's own statement hashes and harness anchors, and the eight folders added
-later, `dxsqrt32` and `sqrt32cr` the owner's own statement hashes and freeze-list anchors (the harness has not run on
+later, `dxsqrt32`, `sqrt32cr` and `sincos32c` the owner's own statement hashes and freeze-list anchors (the harness has not run on
 them). Since 2026-11-18 the owner has also set a freeze-list anchor for each of the first 13 folders, which the Linux
 CI's gates are given (run 44211905832). For `sincos32i` and `sincos32z` the harness is given the owner's values, never
 values read from the tree. Planned: one tree verdict, one append-only anchors file whose head the owner computes
@@ -173,12 +176,12 @@ All runs in this section are on one Windows host, in a pinned container image (C
 ### 5.1 Proof checking
 
 The gates of the first thirteen folders held on 2026-11-14 to 2026-11-16, and those of the eight added later on
-2026-11-21 and 2026-11-22 UTC, that of `dxsqrt32` on 2026-12-01 and that of `sqrt32cr` on 2026-12-05 (the gate
-counts are in the README, dxsqrt32's and sqrt32cr's in THEOREMS.md). The minimal
+2026-11-21 and 2026-11-22 UTC, that of `dxsqrt32` on 2026-12-01, that of `sqrt32cr` on 2026-12-05 and that of `sincos32c` on 2026-12-07 (the gate
+counts are in the README, dxsqrt32's, sqrt32cr's and sincos32c's in THEOREMS.md). The minimal
 harness
 held
 8 of 8 rows on `sincos32i` and `sincos32z` with the owner's own anchors, both in the workspace and on this tree's
-copy; it has not run on the eight folders added later, on `dxsqrt32` or on `sqrt32cr`.
+copy; it has not run on the eight folders added later, on `dxsqrt32`, on `sqrt32cr` or on `sincos32c`.
 
 <details>
 <summary>The harness's rows, its canaries, and what they do not show</summary>
@@ -212,7 +215,7 @@ Of the 59 plants of `sincos32i` and `sincos32z`, 45 are refuted by a Coq theorem
 named input, by vm_compute only), 4 are possibly-true variants, none is function-equivalent, and 10 change no
 statement and are refused by the assumption reading or by compilation. A refusal by a gate shows that the gate
 rejects the file, not that the planted claim is false; the refutations show the latter for 45 of them. The 99 plants
-of the eight folders added later, the 9 of `dxsqrt32` and the 7 of `sqrt32cr` are not labelled.
+of the eight folders added later, the 9 of `dxsqrt32`, the 7 of `sqrt32cr` and the 10 of `sincos32c` are not labelled.
 
 </details>
 
@@ -255,9 +258,23 @@ unclear. The check refuted one label: the tier's `field` calls reach the `vm_cas
 - the triggers of most are constructs the tier does not use, which the version-3 source row now refuses on every
   run (MEASURED: it holds on the tier and refuses each of its plants);
 - the tier does use Coq's virtual machine (vm_compute, and the lia, lra, ring and field tactics build VM casts), so
-  the VM entries are covered by a different fact: every proof is re-checked by coqchk, which does not use the VM;
+  the VM entries are covered by a different fact: every proof of the folders' gates is re-checked by coqchk, which
+  does not use the VM; the long gate of `sincos32c` (its three proof files and its 160 slices, which close CRQ_CLEAR
+  by `vm_compute`) is re-checked without the VM only by the strict series of ruling LG-1 (c), which
+  held over all 180 modules (a1-strict-1, 2026-12-07 to 2026-12-09 UTC);
 - fifteen entries could be reached only through library code, chiefly guard-checker and module-system bugs; closing
   them needs a second, later Coq release to re-check the libraries, which needs a download and the owner's word.
+
+Three guard-checker bugs were published after that reading, on 2026-10-26: CVE-2026-72703, CVE-2026-72704 and
+CVE-2026-72705. Each lets the checker accept a recursive definition that does not terminate, and so a proof of False;
+Coq 8.20.1 is in the range of all three, the first and the third are fixed in Rocq 9.2.0, and no release fixes the
+second (REPORTED: the NVD entries and the oss-security posts of that day). Each needs a recursive definition in the
+source being checked, and the tier's own files hold none: outside the plants, no `.v` file under `kernel/` or
+`verdandi/mathkernel/` declares a `Fixpoint`, `CoFixpoint`, `Function` or `Equations` definition or uses a `fix` or
+`cofix` term (MEASURED on 2026-12-07 by a text search, which does not read what a notation or a tactic could build),
+and the source rows refuse recursive definitions on every run (MEASURED, as above). So the three could be reached only
+through library code, like the fifteen entries above. coqchk shares the kernel's code, so its re-check does not cover
+them (ARGUED); a later release would close the first and the third, and none yet closes the second.
 
 ### 5.6 Assembly and provenance
 
@@ -328,7 +345,7 @@ What is different here: exact equality with an explicitly rounded graph rather t
 patterns that covers NaN bytes, zero signs and discarded branches (stated and measured; withheld from this tree and
 not proved in it); and a custody discipline in which the owner, not the author, holds the hashes (so far the
 statement and harness hashes of `sincos32i` and `sincos32z` and of the law, the statement hashes and freeze-list
-anchors of the eight folders added later, of `dxsqrt32` and of `sqrt32cr`, and since
+anchors of the eight folders added later, of `dxsqrt32`, of `sqrt32cr` and of `sincos32c`, and since
 2026-11-18 the freeze-list anchors of the first 13 folders, which the Linux CI is given).
 
 ## 8 Intellectual property
@@ -361,8 +378,8 @@ printed HELD 50 of 50 on GitHub's runners, and its job was refused at the gate-l
 `docs/engineering/MATHKERNEL-LINUX-CI.md`).
 One model family wrote and checked the statements, the proofs and the checks, and agreement within
 one family is corroboration, not proof. Coq's kernel and checker share one code base. MPFR, the compilers, the meaning
-in C of the text FCLINK's printer prints, and the printers to come are trusted. Of the twenty-three statements,
-twenty-one are approved as stated by the owner (2026-11-30) and two, `dxsqrt32`'s and `sqrt32cr`'s, are candidates; no
+in C of the text FCLINK's printer prints, and the printers to come are trusted. Of the twenty-seven statements,
+twenty-one are approved as stated by the owner (2026-11-30) and six, `dxsqrt32`'s, `sqrt32cr`'s and the four of `sincos32c`, are candidates; no
 human third party has read them, and a secondary verification with acceptance by one, which would be useful further
 support, has not been made. This tree holds no proof of the law of section 3. The benefits of section 6 are not
 measured. No GPU result is part of this guarantee; `docs/engineering/GPU-BIT-EXACTNESS.md` says how a GPU kernel can
@@ -370,7 +387,7 @@ stay outside Direct3D's 32-bit floating-point latitude, and what one device meas
 
 ## 10 Conclusion
 
-The repository's present guarantee is small and exact: twenty-three proved statement files that a reader can check,
+The repository's present guarantee is small and exact: twenty-seven proved statement files that a reader can check,
 two function pairs measured exhaustively on one host (sine and cosine of 2πx; floor32 and ceil32, whose sweep
 records are in `kernel/records/`), and a record of every file's origin. Its design shows how the same proved source can
 reach four languages and a studio without any claim outrunning its evidence. The next steps are the ones that change a
