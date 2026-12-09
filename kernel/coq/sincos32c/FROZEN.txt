@@ -1,0 +1,9 @@
+# FROZEN of sincos32c: the statement-set files (version 2 of the statements and the tie statement of ruling V2-1 (a)), written before the proofs. Each sha256 below is the owner's, given on 2026-12-07 (before 03:57 UTC) and computed with Get-FileHash on the staged copy; each line is sha256, two spaces, path from the tree's root. A correction is a new file or a dated note beside this one.
+3144f95ebfac66d557981de721e2c79c9b7f6bd95e5042e7c662ce2eb54d9842  sincos32c/CRQ_Consts.v
+fc95f005faae6da25c988b7b5261950aa72d2a72319dded3baee24d72630cce4  sincos32c/CRQ_Kernel.v
+11b0050517d1fdc839c9057ba8c275284e606e9be22ce17e55f2bec1483d57fd  sincos32c/CRQ_Clear.v
+272186c7c3b278ead2c2f82fc92f51d62dbf92b2e5fbfcfc9f262a7a808414fc  sincos32c/CRQ_Guard.v
+42f909c6a2c510fcfa833e44afb1ba4fc4581c7e2750b2e7413c857e4e783bd5  sincos32c/SINCOS32_CR_Statement.v
+39b76cc868a986056224be7970065c2ec7bd95020ceaec14c937032b9ea125a6  sincos32c/CRQ_NoWrap_Statement.v
+f544e13f1f51c4d321617d4ad64db81465dea01c782fbf53d7b1dd0b8510fe2d  sincos32c/CRQL_Limb_Statement.v
+5afda6fdeeee6f278d94c88cd179915c36907407ac5c66acfd9bc5818d0db377  sincos32c/CRQ_Value_Statement.v
