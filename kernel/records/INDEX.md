@@ -13,7 +13,8 @@ folders is in this tree. Written by the assistant on 2026-11-22 with Push A's ba
 adds, was added on 2026-12-01; its two consoles ran with the guard's host lines written to a separate file, so they
 hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30). The last section, on
 `kernel/records/sqrt32cr/`, the gate record of the folder `sqrt32cr`, was added on 2026-12-05; its console ran the
-same way and is in this tree (ruling LS-5 (a) of 2026-12-05).
+same way and is in this tree (ruling LS-5 (a) of 2026-12-05). The section on `kernel/records/sincos32c/`, the gate
+record of the folder `sincos32c`, was added on 2026-12-07; its console ran the same way and is in this tree.
 
 How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
 it shows and what it does not show. Every run below ran once, on the authors' one x86-64 Windows host, by the authors
@@ -495,3 +496,44 @@ freeze lists and the fourth on this one; the first two were red and the last two
   RN32 (sqrt x) is the one above); and g_sqrt32 x = RN32 (sqrt x) on a sample of 3008 binary32 x >= 0. EXACT CHECKS
   HELD: 0 failed.
   Does not show (these two): anything the gate checks; they are arithmetic outside Coq, for the plants and a sample.
+
+## sincos32c: its gate run (`kernel/records/sincos32c/`)
+
+The anchored gate run of `sincos32c` wrote the guard's host lines to a separate file, kept outside this tree, so that
+its console holds no detail of the authors' host; the console is here, byte for byte. The folder's earlier runs,
+listed below by sha256, hold the host's memory figures and a local path and are not in this tree: three unanchored
+rehearsals of the gate, on earlier freeze lists for the first two and on this one for the third, and four probe runs
+that placed the plants. All of them held, or printed what they were run to print.
+
+- `kernel/records/sincos32c/gate1-console.txt` (in this tree), the run given the owner's anchor, with --recheck
+  sha256 a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12
+  Shows: "SINCOS32C GATE4 HELD: 88 of 88", anchor 8897cd9c061a729c; 304 outside libraries, each checked in this
+  run by coqchk -norec, exit 0 and clean.
+  Does not show: CRQ_CLEAR, which no row of the gate checks (the long gate's record: `BOUNDARIES.md` rows B119 and
+  B120); anything on another host or Coq build; the library hashes of CI's image; anything about a C or HLSL
+  program, a compiler or a device (rows B121 and B122).
+- `stage2-1-console` (not in this tree: it holds host details)
+  sha256 039ab5a838e191e785af7df8d4024ae5c8a00fceb0797126a34290e5c36fa70d
+  Shows: the first rehearsal, without the owner's anchor and without plants: 63 of 63.
+- `stage2-2-console` (not in this tree: it holds host details)
+  sha256 a42901db58dea661ae12868d9b6804730551d9ada907552971b6459fb763aa60
+  Shows: the second rehearsal, without the owner's anchor, with nine plants of the first version of
+  `make_plants.py`: 82 of 82.
+- `stage2-3-console` (not in this tree: it holds host details)
+  sha256 715adc327ccb2d29bc6a023fed9b8be8717b55ec2ce0e1feb48006ac8b5a54ac
+  Shows: the third rehearsal, without the owner's anchor, on this freeze list, with the ten plants of this tree:
+  87 of 87; every failing plant stopped at the module and line its prediction named.
+- `probe-1-console` and `probe-2-console` (not in this tree: they hold host details)
+  sha256 234109607b0ff8e0fba30416a2e98a41a107e6c3bc3386178698311631cbda22 and
+  4b0f035d291b691cc42ac9dc707766455c49594f70380edf1eb0309f250d3334
+  Shows: where each candidate plant is refused, module, line and characters, nine and four plants.
+- `probe-3-console` (not in this tree: it holds host details)
+  sha256 35a201f6b133307b8113bbfd64eb75cb3799ecfcd89fad7c739f6e4a311baaf0
+  Shows: on 219 sample patterns, by Coq's evaluation, where planted statements disagree with the kernel: the plant
+  that asks CRQ_NEAREST at every pattern is false at the infinities and NaNs; two candidate limb plants agreed with crq
+  at every sample and were not taken.
+- `probe-4-console` (not in this tree: it holds host details)
+  sha256 780d863310364e34925ab6ed21ae66c197d92c084f1114abc1e5e00351ca5b88
+  Shows: on 2,007 sample patterns, by Coq lemmas checked with Print Assumptions, that the plants `nowrap-domain`,
+  `prem-nonfinite` and `sub-borrow` state something false (the last at 1,156 of the 2,007).
+  Does not show (the four probes): anything the gate checks; they placed and judged the plants.

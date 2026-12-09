@@ -16,8 +16,8 @@ checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the sta
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and
   is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
-- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements,
-  the two rows of the proved table that are not approved as stated.
+- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements
+  and the four of `sincos32c`, the three rows of the proved table that are not approved as stated.
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
   `BOUNDARIES.md`, one row per stop. `tools/ci/check_boundaries.py` holds every statement of the proved table below
@@ -82,6 +82,16 @@ authors' host; the console is in this tree, byte for byte, under `kernel/records
 
 - `sqrt32cr`, 50 of 50: `f784a13455422c8a53d71e03ba0ceb2a626c9f302a039f83b240a9d9553c85dd`
 
+The gate of `sincos32c` ran with `--recheck` on 2026-12-07 (UTC) on one host, given the owner's own sha256 of
+its folder's `FROZEN4.txt` as its anchor, on a clone holding that freeze list and every source it lists as this tree
+holds them. It ran with the guard's host lines written to a separate file, so its console holds no detail of the
+authors' host; the console is in this tree, byte for byte, under `kernel/records/sincos32c/`, and
+`kernel/records/INDEX.md` lists it. Its first statement, SINCOS32_CR_OF_CLEAR, says that SINCOS32_CR holds if the
+finite check CRQ_CLEAR does; the folder gate does not check CRQ_CLEAR. The long gate of `kernel/longgate/sincos32c/`
+does, outside CI, on one host (`BOUNDARIES.md` rows B119 and B120, and `docs/engineering/SINCOS32C.md`):
+
+- `sincos32c`, 88 of 88: `a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12`
+
 | Folder | Statement (`MKF.` …) | Statement file | Closing theorem (`MKF.` …) | Gate |
 |---|---|---|---|---|
 | `f32` | `f32.F32_Statement.F32_REL` | `f32/F32_Statement.v` | `f32.F32.F32_rel` | 20 of 20 |
@@ -107,6 +117,7 @@ authors' host; the console is in this tree, byte for byte, under `kernel/records
 | `fclink` | `fclink.FCLINK_Statement.FCLINK` | `fclink/FCLINK_Statement.v` | `fclink.Closed.fclink_holds` | 294 of 294 |
 | `dxsqrt32` | `dxsqrt32.DXSQRT32_Statement.DXSQRT32` | `dxsqrt32/DXSQRT32_Statement.v` | `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved` | 55 of 55 |
 | `sqrt32cr` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | `sqrt32cr/SQRT32CR_Statement.v` | `sqrt32cr.SQRT32CR.sqrt32_cr` | 50 of 50 |
+| `sincos32c` | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP`, `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ` | `sincos32c/SINCOS32_CR_Statement.v`, `sincos32c/CRQ_NoWrap_Statement.v`, `sincos32c/CRQL_Limb_Statement.v`, `sincos32c/CRQ_Value_Statement.v` | `sincos32c.Closed.sincos32_cr_of_clear_holds`, `sincos32c.Closed.crq_nowrap_holds`, `sincos32c.Closed.crql_limb_holds`, `sincos32c.Closed.crq_value_flocq_holds` | 88 of 88 |
 
 <details>
 <summary>What the gate counts and the harness show, and what they do not</summary>
@@ -142,6 +153,11 @@ For `sqrt32cr`, 19 of the 50 counted rows concern the folders it depends on (`f3
 that `p32/Graphs.v` is what its generator emits), and 8 check that a file is what `sqrt32cr/plants/make_plants.py`
 emits (`gate.json` and the seven plants). None of its 7 plants is labelled, and the harness has not run on it. Its
 proof's work is Flocq's theorem `round_round_sqrt_FLT` (`docs/engineering/SQRT32CR.md`).
+For `sincos32c`, which depends on no other folder, 14 of the counted rows check that a file is what its generator
+emits (`gate.json` and the ten plants, by `sincos32c/plants/make_plants.py`; `CRQ_Consts.v`, `crql_consts.inc` and
+`crql.h`, by `sincos32c/mk_consts.py`, which prints `crql.h` only if that file has the sha256 it pins). None of its
+10 plants is labelled, and the harness has not run on it. No row of its gate checks CRQ_CLEAR, compiles `crql.h` or
+runs a program (`docs/engineering/SINCOS32C.md`).
 None of this shows that a statement is the right one, or anything on another host or Coq release.
 
 </details>
@@ -155,7 +171,8 @@ still does not say; and the date. The old statement keeps its row above. `tools/
 whose names are not statements of the proved table. The rows below are those of the four statements that add to
 `FLOOR32` and `CEIL32`, of `SINCOS32_NONZERO`, which adds to `SINCOS32_ALL`, of `EXP32_ADJ`, which adds to
 `EXP32` and `EXP32_RANGE`, and of `SQRT32_CR`, which adds to `SQRT32`; `SINCOS32_IEEE_ZERO` landed as a proved
-row only, with no row here.
+row only, with no row here. The four statements of `sincos32c` have no row here: they are about a new kernel, crq,
+beside the turns law's, and add to, narrow or replace no statement of the proved table.
 
 | Old statement | Successor | Relation | What the successor still does not say | Date |
 |---|---|---|---|---|

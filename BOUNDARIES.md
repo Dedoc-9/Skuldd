@@ -12,6 +12,8 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 (`README.md`, `AGENTS.md`, `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`, `kernel/notes/LIMITATIONS.md`,
 `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, `kernel/notes/CORRECTIONS-2026-11-16.md`, the paper, the ledger,
 `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/SQRT32CR.md`,
+`docs/engineering/SINCOS32C.md`, `kernel/longgate/sincos32c/README.md`,
+`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `demo/dxsqrt32/` (its comments and hash lists),
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
@@ -102,14 +104,15 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 ### B004 That a statement says what its owner meant
 - Claim: the statements are the right ones (G1's and G6's question); the twenty-one statements are approved as stated:
   proved, and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30); and
-  dxsqrt32's and sqrt32cr's are candidates: proved, and not yet read by the owner as approved
+  dxsqrt32's, sqrt32cr's and sincos32c's four are candidates: proved, and not yet read by the owner as approved
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`,
   `kernel/notes/LIMITATIONS.md`
 - Stop: whether a statement's text says what its owner meant
 - Kind: trust
 - Covers beyond: one model outside the authors' family read the first thirteen statement files on 2026-11-17, as the
   owner reports (DECLARED, `docs/GUARANTEES-LEDGER.md`, section Outside reading); no reader outside the family has read
-  the eight added later, dxsqrt32's or sqrt32cr's, and no human outside the authors has read any (NOT_MEASURED)
+  the eight added later, dxsqrt32's, sqrt32cr's or sincos32c's, and no human outside the authors has read any
+  (NOT_MEASURED)
 - Grade: DECLARED, NOT_MEASURED
 - Proof again: never: whether a text means what its owner meant is a reading, not a theorem; the owner's adoption and
   outside reviews narrow it
@@ -594,6 +597,96 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   logged them (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a library is rechecked and pinned by its hash, not proved
+
+### B119 SINCOS32_CR_OF_CLEAR: the finite check CRQ_CLEAR, outside every folder gate
+- Claim: `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SINCOS32C.md`, `kernel/longgate/sincos32c/README.md`
+- Stop: the statement is an implication: SINCOS32_CR holds if the finite check CRQ_CLEAR of
+  `kernel/coq/sincos32c/CRQ_Clear.v` holds; no folder gate and no CI job checks CRQ_CLEAR
+- Kind: trust
+- Covers beyond: the long gate of `kernel/longgate/sincos32c/` (ruling CR-L4 (a)) regenerates the 161 slice files,
+  compares them with `kernel/longgate/sincos32c/SLICES-SHA256.txt` and compiles them with the 19 sources in the
+  pinned image; its run lg2-long-1 of 2026-11-29 held 14 of 14 on one host, the assembly's Print Assumptions naming
+  the tier's four axioms and nothing else (MEASURED, console sha256
+  08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e); the tree it compiled equals, in all 185 files,
+  the tree that `kernel/longgate/sincos32c/make_tree.py` builds from this tree, with the same 180 logical names
+  (MEASURED, 2026-12-07, by sha256, console sha256 9a3a27b0118de6babc69406f072089f036a96f5053321e1b64b7561fe3bf4a42,
+  not in this tree); each
+  slice's check is closed by Coq's virtual machine (row B120); no second host or image has run the long gate
+  (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: later: a CI workflow that gates the slices, the sharded form ruling CR-L4 (b) describes, is not built
+
+### B120 CRQ_CLEAR: the virtual machine
+- Claim: `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`
+- Claimed in: `THEOREMS.md`, `kernel/longgate/sincos32c/README.md`
+- Stop: each slice's check is closed by `vm_compute`, so the long gate's compilation trusts Coq's virtual machine as
+  well as its kernel (row B001)
+- Kind: trust
+- Covers beyond: the long gate's canary shows a check closed by the virtual machine accepted when it says true and
+  refused when it says false (MEASURED, console sha256
+  08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e); coqchk, which re-checks the virtual machine's
+  conversions without it by the authors' statement (row B001), over every slice and every other file of the long
+  gate (rulings LG-1 (c), LG-3 (a) and SC-2 (a)): PLACEHOLDER-SC (the strict series' runs and console sha256, once
+  it has run; until then NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: as for row B001, a checker cannot prove its own soundness inside the project
+
+### B121 SINCOS32_CR: the kernel crq and its two transcriptions
+- Claim: `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP`,
+  `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SINCOS32C.md`, `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`
+- Stop: SINCOS32_CR is about crq, a Coq function on unbounded integers; CRQ_NOWRAP and CRQL_LIMB are about crqc and
+  crqlc, the authors' Coq transcriptions of the C prototype crq.h (128-bit words, not in this tree) and of
+  `kernel/coq/sincos32c/crql.h` (16-bit limbs in 32-bit words); no statement is about a C or HLSL text
+- Kind: layer
+- Covers beyond: at every 32-bit pattern no guarded step of either transcription leaves its word, and each returns
+  crq's pair (GATED, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP` and `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`);
+  that crqc follows crq.h and crqlc follows crql.h line by line is read, not proved (ARGUED, the headers of
+  `kernel/coq/sincos32c/CRQ_NoWrap_Statement.v` and `kernel/coq/sincos32c/CRQL_Limb_Statement.v`); CRQL_LIMB names
+  crql.h's second version, and the third, in this tree, gives the same preprocessed tokens alone and in each of the 12
+  translation units of the authors' runs that were compared (MEASURED, 12 of 12, console sha256
+  79fd5f99239d24c58fcbf99e8a920c7bd1ee14698986401945bce0234176b9a4)
+- Grade: GATED, ARGUED, MEASURED
+- Proof again: later: a statement about the C text itself, under a semantics of C in Coq, is not drafted
+
+### B122 CRQL_LIMB: compilers, a shader compiler and devices
+- Claim: `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`
+- Claimed in: `docs/engineering/SINCOS32C.md`, `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`
+- Stop: no statement says that a compiler, a shader compiler, a driver or a device computes what crql.h's text says
+  (row B006)
+- Kind: trust
+- Covers beyond: on one host, builds of crql.h's second version were compared with crq.h's table at all 2^32 inputs:
+  clang as C, 0 results differing and 512 of 512 chunk hashes equal (MEASURED, console sha256
+  0328b49d79c4badfc9a7dda8a98561ecf011a480b108023c45162e416a2169af), and DXC as HLSL on one hardware adapter and on
+  the software rasterizer, equal at every input (MEASURED, console sha256
+  967c04d98e390d1210dc03aba8c98248630a3fa413399af1d21db834fc0e4b07); on the third version, the C run again (clang
+  22.1.8), PASS 17 of 17 (MEASURED, console sha256 d1ede28bee6b7098e37525daf010a69130c18f64ebe489da3fd8740f849c86b4),
+  two more builds, MSVC 19.44 and clang-cl (the same clang release through its MSVC-compatible driver), 512 of 512
+  chunks each (MEASURED, console sha256 e7e054ffa3a342e8048d08372c4358593c2ea6c108e2229d2ddfd737e5680ded), the
+  device gate's shader blobs, each equal to the device run's (MEASURED, console sha256
+  fadbacb3d6bf9f34fe7895755c3f78da406291aa90e6a5be5ca6794e0f6b7a69), and the device run itself, DXC as HLSL on the
+  hardware adapter and on the software rasterizer, equal at every input, PASS 15 of 15 (MEASURED, console sha256
+  8a36234c4facce6a70e234d70028049a2e691a6a58613ff088353ce6626d35b7); the third version's runs read the constants
+  file dbbc355ff815240f52f79468e92191fbf1df270115346cbd41b18d59557fae53, which differs from this tree's
+  `crql_consts.inc` only by one comment line wrapped in two (`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`);
+  crq.h's table, the reference, was written and checked by
+  the authors alone; no other host, adapter, driver or compiler release (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a compiler and a device are measured, not proved, inside the project (row B006)
+
+### B123 CRQ_VALUE_FLOCQ: the reading of a pattern
+- Claim: `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ`, `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SINCOS32C.md`
+- Stop: SINCOS32_CR reads a pattern by its own value32; CRQ_VALUE_FLOCQ ties value32 to Flocq's binary32 decoding
+  at finite patterns only, and no statement of this tree joins the two into SINCOS32_CR in Flocq's words
+- Kind: trust
+- Covers beyond: at every finite pattern value32 is Flocq's B2R of b32_of_bits, the functions through which bits32's
+  statement reads a pattern (GATED, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ`); the sign bit, the infinities
+  and the NaNs are read in value32's own words (CRQ_ZERO and CRQ_NONFINITE); that Flocq's decoding is IEEE 754's is
+  row B005's trust
+- Grade: GATED
+- Proof again: later: the composed statement does not land with this folder (ruling SC-1 (a))
 
 ## 3. RTI32, ORDER32, BITS32 and FCLINK: what each adds to FLOOR32 and CEIL32, and where it stops
 

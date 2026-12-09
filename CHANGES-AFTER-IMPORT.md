@@ -1574,3 +1574,108 @@ judge file, so the judge's digest moves with it. The table lists the file with i
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `BOUNDARIES.md` | 2aabf7ef7263be8e21bf33a62f8cc1baaf156f785235fda15c69737c34937790 | 3732fa6d82c71de58fd982546f1455407b88038819de633095b59e3e6b8004c1 |
+
+## The sincos32c landing: an integer turns kernel correctly rounded if a finite check holds, `sincos32c` (2026-12-07)
+
+The landing's files as they stand against commit 3611ff3 (main's head when the work was cut). Under the owner's rulings
+CR-L4 (a), CR-L6 (a), SR-1 (a), V2-1 (a), LG-1 (c), LG-3 (a) and SC-1 (a) to SC-4 (d) (adopted by his
+representation) it adds the folder `kernel/coq/sincos32c`: the four statement files `SINCOS32_CR_Statement.v`,
+`CRQ_NoWrap_Statement.v`, `CRQL_Limb_Statement.v` and `CRQ_Value_Statement.v` with the three files the first names by
+sha256 (`CRQ_Consts.v`, `CRQ_Kernel.v`, `CRQ_Clear.v`) and the guards of the second (`CRQ_Guard.v`), and
+`FROZEN.txt`, holding the owner's sha256 of those eight; the proofs; the identity check of the four statements; the
+gate's description with ten plants, written with it by `plants/make_plants.py`; `mk_consts.py`, which prints
+`CRQ_Consts.v`, `crql_consts.inc` and `crql.h` (the last only when its sha256 is the one pinned); the limb build
+`crql.h`, version 3, and its constants file, with a dated note beside them, `NOTE-crql-2026-12-07.md`; and the freeze
+list `FROZEN4.txt`. It adds the folder `kernel/longgate/sincos32c`: the generator of the 161 slice files, the list of
+their sha256, the three files of the slices' folder written by hand, the compile list, the runner, the tree builder
+`make_tree.py` and a README with the record of the long gate's run. The statements land as candidates: proved, and
+not yet read by the owner as approved. The landing also adds the conclusion `docs/engineering/SINCOS32C.md`; a row in
+THEOREMS.md's proved table, a paragraph on the anchored gate run, a paragraph on its counted rows and a sentence on
+why it has no Successors row; the `sincos32c` row of `kernel/coq/ANCHORS.md`; the boundary map's rows B119 to B123,
+three entries of its list of the files it covers and the status words of its rows B004; two rows of the ledger, the
+row of the gate run and a date in its introduction; the counts and status words of README.md and the statements' row
+in its table, and the counts and the kernel's description of AGENTS.md; the counts and status words of the paper and `kernel/notes/LIMITATIONS.md`,
+which also name `sincos32c` in their sentences on the owner's hashes and anchors, the gate runs, the harness and the
+plants' labels, and a sentence of the paper on G2's scope and one of LIMITATIONS.md on the C text; and two
+prediction files of the CI tests, each with its name in its test's lists: `PREDICTIONS-check_gate_log-repo-9.txt`
+(the honest cases of sincos32c) and `PREDICTIONS-inventory-18.txt` (twelve cases of the inventory's test predicted
+again with sincos32c's row beside sqrt32cr's, superseding -17's lines; generated from -17 by a script that adds
+those lines). The console of the anchored run of the folder gate is under
+`kernel/records/sincos32c/` and listed in `kernel/records/INDEX.md`. No other folder and no freeze list of another
+folder changes. The first table lists each changed file with its sha256 before (at that commit) and after; the
+second, each added file. This file and PROVENANCE.md are the manifests check's own and have no rows.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 93b3e6edd742a7d06aeb91458c2ef25960fc7f189a36bfcc955e18e5bfcdec2c | b6b8712f7546ede264b41f69f9d75bc2efb2f1facda17e396847ec3c053d97f5 |
+| `BOUNDARIES.md` | 3732fa6d82c71de58fd982546f1455407b88038819de633095b59e3e6b8004c1 | 89a06502d15f559173fcbb1f024ebf45ed0af74c29095c3da86317760c03ec19 |
+| `README.md` | e294727e6ad1f517e9f371f5543a6164cb890a922c81e7367ce6bf21be06d086 | 18974697beddc25379b0a663e1b33ea6dbd9350c3636981cecd26d75cf64560f |
+| `THEOREMS.md` | bdb82e71998bcb720e17bf1a81c0be4d08d6901b1a57c2261777e1e694f4c01e | f141b3526696d75bd93461e468f0da1d0715f42ea5074e55fa70f45d8700794b |
+| `docs/GUARANTEES-LEDGER.md` | 0cfd3ccaeed5cef6fe01ef568240d19ec629f1be5ab4531396e00a603e464b80 | 668b9474cd7b4f5bad41df1c0c140dff7a9813b9287d24d1ac8533bf9286df72 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 2583d68c318459b4b6ec26ff0908a48bc1402a20e916f7f7125f08f1acf504e2 | 9a73f7dbb9f75b09788ce0a02fea73f1db17531f012d2a1b53f604f467130c7b |
+| `kernel/coq/ANCHORS.md` | 5f8506593a8f6cb781640b3f81f92a5807077c3f30668b46be7b31bdcdc16e80 | 846c6e3503fadd26ae0090963597ad3f4c3f44491843c092ccd6894ef5b0933e |
+| `kernel/notes/LIMITATIONS.md` | 81608846583cf4ece4b6a103bf7912861f6cfb97ca9388673cfb5adcbd1c1ab0 | 8aa0a9d81fc781bf6977052e5e9d0f09c0ffb7fd6a114e35fdd93ebc2bd00afa |
+| `kernel/records/INDEX.md` | 358548ba990c3c2e4d759e337b39bd25baba009c22f4d16c863dd26d9526aff1 | 82953e0fab9b47ac3cf11e46c7440aee5940b851a065c3f4fb52816e615a6d3a |
+| `tools/ci/tests/test_check_gate_log.py` | cf8b279262014ff26417a980d4f2585845ce46069ae2e442c73f2c474394d118 | 9969a6418451da814bd9339885c8400f5b863dec079a9eb3ad46c739ccf5a9ba |
+| `tools/ci/tests/test_inventory.py` | 2638314a39794a00297856673ac206887bc10eaf49187c33a5d8e63449bfbe9c | 6b443cdbc4aaa361183ac2dd61da58346c7eee797eb10af60eef643a38755d9c |
+
+| File | sha256 |
+|---|---|
+| `docs/engineering/SINCOS32C.md` | 1234d1f14e404eced3c13acbb241fdab9e6d5b5e2361b42cdadbd4c8bf12d2df |
+| `kernel/coq/sincos32c/CRQL_Limb.v` | 0d08d48ac47ec445a543292a754a7c59fd9a5ae894050a76d62fdc002825d6d4 |
+| `kernel/coq/sincos32c/CRQL_Limb_Statement.v` | f544e13f1f51c4d321617d4ad64db81465dea01c782fbf53d7b1dd0b8510fe2d |
+| `kernel/coq/sincos32c/CRQL_Ops.v` | 4272193293d31e87e8a844a7bd54e699c2ba843454f7f7b6b72d74cf9e241cac |
+| `kernel/coq/sincos32c/CRQL_Unfold.v` | e6373f47d15571db734ac128b7ebeaa2eac09d80022f47284b7906bfa176e775 |
+| `kernel/coq/sincos32c/CRQL_Words.v` | 60359b42ad45d93251a6fdc61da4511ec95766d96f364c18dc7e58aca5e33854 |
+| `kernel/coq/sincos32c/CRQ_Clear.v` | 11b0050517d1fdc839c9057ba8c275284e606e9be22ce17e55f2bec1483d57fd |
+| `kernel/coq/sincos32c/CRQ_Consts.v` | 3144f95ebfac66d557981de721e2c79c9b7f6bd95e5042e7c662ce2eb54d9842 |
+| `kernel/coq/sincos32c/CRQ_Fold.v` | 5e61e169655e963877ca2dd73ce4bd87a0ab584dbacdf7d063353f9b4bb4ced5 |
+| `kernel/coq/sincos32c/CRQ_FoldInt.v` | 0e03c30cc168d5fe28bcbc2dc814d10e81e5f02f819b2803bc08406919f0ac5c |
+| `kernel/coq/sincos32c/CRQ_Format.v` | ed8c8cf644e854ca06f4ed80d9bda6a11922b7f1a36dbb62a933810b09d5d970 |
+| `kernel/coq/sincos32c/CRQ_Guard.v` | 272186c7c3b278ead2c2f82fc92f51d62dbf92b2e5fbfcfc9f262a7a808414fc |
+| `kernel/coq/sincos32c/CRQ_Horner.v` | ffac0037b04db66719a125ddc38020a05b1fbab4749b40b32460d4354e40a20d |
+| `kernel/coq/sincos32c/CRQ_KErr.v` | 25ed9c287563fcd11150278f6dcad2908634ec65e58a08787cf90087a04f470e |
+| `kernel/coq/sincos32c/CRQ_Kernel.v` | fc95f005faae6da25c988b7b5261950aa72d2a72319dded3baee24d72630cce4 |
+| `kernel/coq/sincos32c/CRQ_Main.v` | b79906be81359b7f5a9d1718ed9530e7112dd6d6019d3c8a536e6737ac418030 |
+| `kernel/coq/sincos32c/CRQ_NoWrap.v` | 4593ec51fafe3f532e2462d2fad274ec20910e73aaef6d7036cfd662ce7b613d |
+| `kernel/coq/sincos32c/CRQ_NoWrap_Statement.v` | 39b76cc868a986056224be7970065c2ec7bd95020ceaec14c937032b9ea125a6 |
+| `kernel/coq/sincos32c/CRQ_Pi.v` | 4f2464076e4007163a5d601c291ee3e1003fa3dca84fdb2a259a24f5f80b51d6 |
+| `kernel/coq/sincos32c/CRQ_Round.v` | 1589e796ddf1e079108373df8cf6709d531c05d415e0e03a0f6c3fefa89dc10e |
+| `kernel/coq/sincos32c/CRQ_Series.v` | 5b79c9bbb3d73e65fb93f2b3981a12591bc3cdf8f18d83422599ea478912b12c |
+| `kernel/coq/sincos32c/CRQ_Transfer.v` | 9f1c046ebe6dc9c7738cfc5695c84db59b7a217b3d4b3465cce80ce6c8526bfe |
+| `kernel/coq/sincos32c/CRQ_Unfold.v` | 1db57906eca5aefed48fbebaeee4d1d6ee42f1f067a3e7057feebf9935445f63 |
+| `kernel/coq/sincos32c/CRQ_Value.v` | 855b261c902775a2fd28aa83207fcb3fb56f826f0795c6c7b52a496ce98781ce |
+| `kernel/coq/sincos32c/CRQ_Value_Statement.v` | 5afda6fdeeee6f278d94c88cd179915c36907407ac5c66acfd9bc5818d0db377 |
+| `kernel/coq/sincos32c/Closed.v` | e87c70eee11e7b6af9a8a995b20664d543ab370394f55f859e7e098811de0996 |
+| `kernel/coq/sincos32c/FROZEN.txt` | 35303a71dbcd0d4359e455dac261c9ae0dd7a2552fb3b9668740951a607f343c |
+| `kernel/coq/sincos32c/FROZEN4.txt` | 8897cd9c061a729cbfe9ef81841857efcb602e93407a1a98538c40fd11743193 |
+| `kernel/coq/sincos32c/Identity.v` | 46a0f900823f829511df31b836a7462f429a77d00752b23e248e01641037d246 |
+| `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` | 459801f5100019b414f0d200b712a3df0b08d58d8adec0f4e704cd3956d9c5a2 |
+| `kernel/coq/sincos32c/SINCOS32_CR_Statement.v` | 42f909c6a2c510fcfa833e44afb1ba4fc4581c7e2750b2e7413c857e4e783bd5 |
+| `kernel/coq/sincos32c/crql.h` | dc805105590eb7103e87863161bbebbd1ce5b1a61853d7cfe40ae40c88971281 |
+| `kernel/coq/sincos32c/crql_consts.inc` | dc3c12affd479613f44ffa9975fbf74e94b40455584642cb1771ac6a741cc0bf |
+| `kernel/coq/sincos32c/gate.json` | 21a09180836ddba2b47f61da63332cb3c2e439b3678119c865daadec87ca417e |
+| `kernel/coq/sincos32c/mk_consts.py` | 5e00fe94edf73d7f0a1eae33e87bc4d6bb57da624b91cf5499c486f3e9302970 |
+| `kernel/coq/sincos32c/plants/CRQL_Limb_Statement_sub_borrow.v` | 32f8b319ac781da2bd36f2549c73af5a28d701a0cf4cc4ff3bb78b68373cf3ad |
+| `kernel/coq/sincos32c/plants/CRQ_Clear_prem_margin.v` | 5b7bc4d0bd5b6b0da00a9c6c2d7590242aa77f3d302ffe53bde42d2e276366ae |
+| `kernel/coq/sincos32c/plants/CRQ_NoWrap_Statement_nowrap_domain.v` | cc38b463b6813c619663ebc7557a3cffbed20abb64820cf65db02e50aa55bbb6 |
+| `kernel/coq/sincos32c/plants/CRQ_Unfold_admitted_step.v` | f5a9dc02abd8e192c589df4539931d13e0ce22435de2f1cfdf0e729f02604dd9 |
+| `kernel/coq/sincos32c/plants/CRQ_Unfold_axiom_step.v` | dd8bf1e27158ca71dbb4c1bbe7de20a7129321c664a8af93a366126fbdf638e7 |
+| `kernel/coq/sincos32c/plants/CRQ_Value_Statement_tie_negated.v` | 9170f85db5e409223d3446df624b9867b9c01823c17b4251a16a01d42a3d12cc |
+| `kernel/coq/sincos32c/plants/Closed_guard.v` | b798c8a6d5022faf375ce2674baac7665fe1d37840bd38c8de7717cc8a07fd7d |
+| `kernel/coq/sincos32c/plants/Closed_other_statement.v` | 8efaa82ccd5cd4c7073f3ce97e0b246be2b8ddf7611e10ff011ccd7a05182530 |
+| `kernel/coq/sincos32c/plants/SINCOS32_CR_Statement_concl_subnormal_exp.v` | bfad1c253d78aaa7ca49c5520f29e3f6928a82e6cbb1870e685aadb5bcff25d6 |
+| `kernel/coq/sincos32c/plants/SINCOS32_CR_Statement_prem_nonfinite.v` | fcaebff7d3df317a667270bdcf7d57ad398ed282ff76000cdfc340a5372896b1 |
+| `kernel/coq/sincos32c/plants/make_plants.py` | 354468985dc850a713ce350d5b3ca4e45ca1c4825069e34c8facf55397bde5fb |
+| `kernel/longgate/sincos32c/CRQ_Check.v` | 9484309a2e64976693fc2217114185acdd49c6bb600f7f90894be794f0f68add |
+| `kernel/longgate/sincos32c/CRQ_NDefs.v` | 28ff8bdac75089244eaa535d28664131a746b92e21cc8f2d4d1e6764cb859515 |
+| `kernel/longgate/sincos32c/CRQ_Narrow.v` | fb184111baee6b29815f955bb87a36c05690834b0236d1995823c7303163f0e2 |
+| `kernel/longgate/sincos32c/FILES.txt` | 4b31a0f3c29faa5b2c456e0217c13dbea1c1a28b1996ce8ab91339ac77bb12a3 |
+| `kernel/longgate/sincos32c/README.md` | 8eda24a1f16d89285b5a32dfa210bdf11703bfc5a773acf17e89c75d0f59535e |
+| `kernel/longgate/sincos32c/SLICES-SHA256.txt` | 951b6111807ef43d0fd6c3a3c0f19d31d619fd736c537ff930cfd70c2b0b9541 |
+| `kernel/longgate/sincos32c/lg_in.sh` | 74dcbfc09bd728f3cb025b0d1488992c3995d41cb6274fcdab8f2e47bbec065c |
+| `kernel/longgate/sincos32c/make_tree.py` | bb2e42efbfe1bc7ee210f97890e856856ab0f4feaed85e595a9610caa9832266 |
+| `kernel/longgate/sincos32c/mk_slices.py` | 886a291b5f2e6d27b2087f3320de952a971b8c1ce014f83f00e32c6885b3b94a |
+| `kernel/records/sincos32c/gate1-console.txt` | a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-9.txt` | dad2ed8d03363fe4b0bcbd545a8886548b8211c3966c296d43c2c3beab5e9804 |
+| `tools/ci/tests/PREDICTIONS-inventory-18.txt` | 7012fb4d74f2d7e2eb8f4264d50cdd146cbfaa8d456cc932bfe8e5732390deae |
