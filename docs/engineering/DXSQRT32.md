@@ -88,10 +88,10 @@ executes the operations.
   What a GPU driver compiles the DXIL into is covered by no hash (ARGUED).
 - **Every input on one GPU and on WARP.** On 2026-11-18 (UTC), the earlier study's sources of K1b and K2b, compiled
   by DXC 1.8.2502.11 at -O0 into those two blobs, returned output streams whose sha256 equals the reference stream's,
-  c9d1f6d15cc804e9b80da9e9c5e714a116ad8d09ecdfbdb3c268f40f79fe3c6b, on all 4,294,967,296 input patterns, on one GPU,
-  `AMD Radeon(TM) 890M Graphics`, and on WARP, a software rasterizer (MEASURED: exhaustive, one host, one driver,
-  one DXC release; the runs on WARP printed its adapter as `Microsoft Basic Render Driver`). The reference is
-  the output of a C program, `demo/dxsqrt32/ref.h`'s, on every pattern: on every positive finite pattern that is
+  c9d1f6d15cc804e9b80da9e9c5e714a116ad8d09ecdfbdb3c268f40f79fe3c6b, on all 4,294,967,296 input patterns, on one GPU
+  (its model is not named in this repository), and on WARP, a software rasterizer (MEASURED: exhaustive, one host,
+  one driver, one DXC release; the runs on WARP printed its adapter as `Microsoft Basic Render Driver`). The reference
+  is the output of a C program, `demo/dxsqrt32/ref.h`'s, on every pattern: on every positive finite pattern that is
   not zero, the frozen sqrt32 graph's binary64 operation sequence (`kernel/coq/p32/Graphs.v`) run as C; on every
   other pattern, the S1 policy's output, which `DX_POLICY_SPEC` also states (+0, -0 and +infinity as they are,
   0x7FC00000 for every NaN, -infinity and negative pattern that is not zero), as `ref.h` and the chunk list's

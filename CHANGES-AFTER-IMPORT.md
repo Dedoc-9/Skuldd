@@ -1574,3 +1574,17 @@ judge file, so the judge's digest moves with it. The table lists the file with i
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `BOUNDARIES.md` | 2aabf7ef7263be8e21bf33a62f8cc1baaf156f785235fda15c69737c34937790 | 3732fa6d82c71de58fd982546f1455407b88038819de633095b59e3e6b8004c1 |
+
+## Two documents stop naming the GPU's model (2026-12-07)
+
+`docs/GUARANTEES-LEDGER.md` (its row on the square-root kernels K1b and K2b on a Direct3D 12 GPU and on WARP) and
+`docs/engineering/DXSQRT32.md` (its paragraph on every input on one GPU and on WARP) named the model of the one GPU
+that the exhaustive runs of 2026-11-18 (UTC) used. The tree names no host's hardware, so both now say the runs were on
+one GPU whose model this repository does not name. The measurement, its grade and its scope (one host, one driver, one
+DXC release) do not change, and the earlier commits keep the old text. Neither file is a CI judge file, and no row of
+`BOUNDARIES.md` changes. The table lists each file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/GUARANTEES-LEDGER.md` | 0cfd3ccaeed5cef6fe01ef568240d19ec629f1be5ab4531396e00a603e464b80 | af71e687002adaa90e8ba5d7d734f2247f5a676992407f5810035ae4cffb5258 |
+| `docs/engineering/DXSQRT32.md` | 39e25d6897b898fe642c71881acdc3e3e3f29e2ab21da05e3a80afb1818e25be | c498d172415d4aec98c7beea5a47f6e533354da23dbf4a8c8f22ac6c91411cc6 |
