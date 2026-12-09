@@ -186,7 +186,7 @@ procedure bodies. Claims are numbered 0, 1, … and musts 0, 1, … the same way
 - `CERTIFICATE-TARGET` (a certificate ref that is not an earlier, executed, non-procedure, non-define,
   non-claim clause);
 - `AGREEMENT-TARGET`;
-- `PREMISE-TARGET` (a premise that is not a claim clause);
+- `PREMISE-TARGET` (a premise that is not a claim clause; narrowed in §13 by DH-6: nor a definition);
 - `UNKNOWN-CLAUSE`;
 - `DECIMALS-PLACE`;
 - `DEFINE-PLACE`;
@@ -603,6 +603,17 @@ Code changed.
 
 **The differential run.** `tests/diff_twin.py`. (This line first read "results below", and no results followed: the
 twin's third round found it. The results are in §14.)
+
+**PREMISE-TARGET, narrowed (DH-6, 2026-12-06: the owner's ruling DS-2 (a), adopted by his representation).** A
+premise names a claim's clause, as item 32 says, or a definition: a Let, a Set, an Increase or a Decrease, or a rule's
+Define. Any other clause is still `PREMISE-TARGET`, at the same point of phase 6 (a claim checks its premises last).
+A definition named as a premise is a declared leaf. It enters the claim's law statement by its clause id, as a claim
+premise does, so the claim's seal and any ratification of it sign it by name. It is not a claim: it is never
+evaluated, has no support of its own and grounds nothing by itself. Its one effect is in the court's rule R10, where a
+constant or rule definition so named counts as declared (DOCTRINE T12, limit 3). Code changed: `sema.py`. No text v0
+accepted changes: such a text names only claims as premises, and its law bytes are unchanged. A text v0 refused only
+for naming a definition as a premise is now accepted, which COMPAT-0 counts as newly accepted. The clean-room twin,
+written before this reading, still refuses such a premise.
 
 ## 14. Amendments v0.4 (2026-10-25), settling the twin's third round (twin/probes3/EXPECTED.md)
 

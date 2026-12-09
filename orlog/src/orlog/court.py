@@ -6,7 +6,9 @@ Two engines, both monotone operators on finite lattices:
             every evaluation, and every backend agreed with the reference byte for byte. lfp(G) is WELL-FOUNDED.
             gfp(G) \\ lfp(G) is CIRCULAR: held claims, all of whose declared support is held, with some support
             chain reaching a cycle (on one, or resting on one). Premises are what the author declared: undeclared
-            dependence is invisible to this operator (court finding L10).
+            dependence is invisible to this operator (court finding L10). Grounding sees it: R10 reads each claim's
+            backward slice of the lowered program (slice.py, DH-6), and a claim whose slice reaches a constant or a
+            rule definition nothing declared, or whose slice cannot be computed, is never GROUNDED.
             When lfp = gfp, G has exactly one fixed point, and iteration from any assignment reaches it
             (monotonicity and finite height: G^n(empty) <= G^n(X) <= G^n(all)). A closure over an empty lfp, or over
             a run whose backends disagreed, is VACUOUS and is never reported as closed (L10).
@@ -28,7 +30,7 @@ import random
 import re
 
 from .sema import law_stmt
-from .syntax import RawIf
+from .syntax import Claim, RawIf
 
 COURT_RULES = [
     "R1 integrity: a claim is held only if every backend agreed with the reference byte for byte (otherwise the "
@@ -66,6 +68,14 @@ COURT_RULES = [
     "its premises apart. Nothing authenticates a person; the registry's anchors are stated, not read; a certificate "
     "shows that its line equals a record reachable from the root, not that the recorded run took place nor that the "
     "theorem says what the claim uses it for.",
+    "R10 slice: a claim is GROUNDED only if its backward slice of the lowered program (every clause its condition "
+    "can depend on, by data or control, through procedures, rules and lists: a sound over-approximation, ARGUED) is "
+    "RESOLVED and every constant and rule definition in it is declared: named by the claim's own clause, by the "
+    "clause its channel cites (whose own slice it then covers), or by a premise (a premise claim covers its slice; a "
+    "premise naming a definition is a declared leaf that grounds nothing by itself). Otherwise it reads "
+    "UNDECLARED-DEPENDENCY, or UNRESOLVED with its reason. This rule only withholds, and only GROUNDED: WELL-FOUNDED "
+    "is unchanged. The slice reads the lowering, not the reference, so a dependence the lowering drops is not seen "
+    "(DOCTRINE T11); a declared constant is not shown to have the value its author meant.",
 ]
 CHEAP_RATIO = (1, 2)
 
@@ -656,9 +666,12 @@ def premise_closure(k, prem):
 
 
 # ------------------------------------------------------------------ the panel
-def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None):
+def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r10=True):
     """One row per claim (by claim id), side by side; no scalar. r8: see refusal_in_claim. registry: the certificate
-    registry as read_registry returns it, or None (no registry: a certificate grounds nothing, R9)."""
+    registry as read_registry returns it, or None (no registry: a certificate grounds nothing, R9). r10: the court's
+    R10 (DH-6), a parameter like r8 and never a module switch; only tests/court_monotone.py's comparison passes False,
+    to measure what R10 withholds."""
+    from .slice import slice_claims
     an = comp.an
     # the receipts first, by their exact grammar, each backend's bound to its chain: a torn, malformed, forged or moved
     # receipt fails closed with RECEIPT-BROKEN before anything is read (DH-2, a draft)
@@ -686,6 +699,8 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None):
     ratified = {e["claim_seal"]: e for e in ledger if e.get("kind") == "claim"}
     theorems = {e["name"]: e for e in ledger if e.get("kind") == "theorem"}
     certs = {(e["statement_sha256"], e["theorem"]): e for e in ledger if e.get("kind") == "certificate"}
+    slices = slice_claims(comp)             # R10 (DH-6): what each condition can depend on, and what is undeclared
+    kind_words = {"constant": "a constant", "rule definition": "a rule definition"}
 
     rows, base, prem, label, kinds = {}, {}, {}, {}, {}
     for site in an.claims:
@@ -752,9 +767,23 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None):
                 ext = kinds[k] is not None
         row["external_bits"] = ("none beyond the text" if o[0] in ("computation", "agreement") else
                                 "only through a ledger line ratifying this claim")
+        sl = slices.get(k, {"slice": "UNRESOLVED (no slice was computed)"})
+        declared = sl["slice"] == "RESOLVED" and not sl["undeclared"]
+        if sl["slice"] == "RESOLVED":
+            row["slice"] = "RESOLVED"
+            row["reaches"] = ", ".join("§" + clause_label[c] for c in sl["reaches"])
+            row["undeclared"] = "none" if not sl["undeclared"] else (
+                "UNDECLARED-DEPENDENCY: %s: not grounded (R10)" % ", ".join(
+                    "§%s (%s)" % (clause_label[c], kind_words[sl["kinds"][c]]) for c in sl["undeclared"]))
+            if sl["declared_leaves"]:
+                row["declared_leaves"] = "rests on %s: declared by name, not ratified; grounds nothing by itself" % (
+                    ", ".join("§" + clause_label[c] for c in sl["declared_leaves"]))
+        else:
+            row["slice"] = sl["slice"] + ": not grounded (R10)"
         base[k] = held
-        prem[k] = {comp.prog.by_label[p].stmt.id for p in s.premises}
-        rows[k] = (row, held and ext)
+        # a premise naming a definition (DS-2 (a)) is a declared leaf: it enters the slice's coverage, never support
+        prem[k] = {comp.prog.by_label[p].stmt.id for p in s.premises if isinstance(comp.prog.by_label[p].stmt, Claim)}
+        rows[k] = (row, held and ext and (declared or not r10))
     ids = set(rows)
     sup_lo, sup_hi = support_sets(ids, base, prem)
     gr_lo, _ = support_sets(ids, {k: rows[k][1] for k in ids}, prem)
@@ -801,10 +830,22 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None):
         "refused_evaluation": sum(1 for r in out if r["evaluation"].endswith("(R8)")),
         "grounded": sum(1 for r in out if r["grounding"] == "GROUNDED"),
         "grounded_by": {g: sum(1 for r in out if r.get("grounded_by") == g) for g in GROUNDS},
+        "undeclared_dependency": sum(1 for r in out if r.get("undeclared", "").startswith("UNDECLARED-DEPENDENCY")),
+        "slice_unresolved": sum(1 for r in out if r["slice"].startswith("UNRESOLVED")),
         "sandwich": sandwich,
         "ledger_entries": len(list(ledger)),
     }
-    return {"rules": COURT_RULES, "rows": out, "summary": summary}
+    # both graphs (DH-6): the declared one, as the author wrote the premises, and the slice, as the lowering reads it
+    declared_graph, slice_graph = [], []
+    for site in an.claims:
+        k = site.stmt.id
+        for p in site.stmt.premises:
+            declared_graph.append([label[k], "§" + comp.prog.by_label[p].label])
+        sl = slices.get(k, {})
+        for c in sl.get("reaches", ()):
+            slice_graph.append([label[k], "§" + clause_label[c]])
+    graphs = {"declared": declared_graph, "slice": slice_graph}
+    return {"rules": COURT_RULES, "rows": out, "summary": summary, "graphs": graphs}
 
 
 def court_artifact(comp, p, registry=None):
@@ -829,12 +870,17 @@ def court_artifact(comp, p, registry=None):
                                                     "that a record's statement path is its folder's statement file "
                                                     "(the root reaches any file its anchored freeze list lists, plant "
                                                     "proofs and the gate's files included)",
-                                                    "dependence the author did not declare as a premise"],
+                                                    "a dependence the lowering drops: R10's slice reads the lowered "
+                                                    "program, not the reference (DOCTRINE T11)",
+                                                    "that a declared constant or rule definition has the value its "
+                                                    "author meant (R10 shows only that it is named)"],
                                "unmeasured": ["time or work: operations are counted at unit cost",
                                               "any input but this one"]},
             "forbidden_interpretations": ["GROUNDED means true", "WELL-FOUNDED means correct",
                                           "CHEAPER means the check is independent of the computation",
-                                          "a closed sandwich means the author's premises are complete"]}
+                                          "a closed sandwich means the author's premises are complete",
+                                          "a RESOLVED slice with nothing undeclared means the declared constants "
+                                          "are right"]}
     body["chain_hash"] = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=True).encode()).hexdigest()
     return body
 

@@ -225,8 +225,11 @@ class Analysis:
                         self.err("AGREEMENT-TARGET", c, "the agreeing clauses must come earlier")
             for r in s.premises:
                 tgt = self.ref_clause(c, r)
-                if not isinstance(tgt.stmt, Claim):
-                    self.err("PREMISE-TARGET", c, "a premise names another claim's clause")
+                # DS-2 (a) (DH-6): a premise may also name a definition (a Let, Set, Change or rule definition), a
+                # declared leaf that grounds nothing by itself (court R10; SPEC §13)
+                if not isinstance(tgt.stmt, (Claim, Let, SetS, Change, Define)):
+                    self.err("PREMISE-TARGET", c, "a premise names another claim's clause, or a definition (a Let, "
+                             "Set, Change or rule definition)")
         elif isinstance(s, Define):
             s.over = []                     # written first, checked first (§13)
             for r in s.overrides:

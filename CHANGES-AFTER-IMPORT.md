@@ -1716,3 +1716,54 @@ lists each file with its sha256 before and after.
 | `docs/paper/SYSTEM-GUARANTEES.md` | 7051b9d1ba7e30da52f314e1acc8f8ac63c6167ab8f7195892d749711eee2721 | 0114a1d7db7e4c86c733c77df7c19f5ec63a5ab046c9a41dd14a85344dc92208 |
 | `kernel/records/INDEX.md` | 82953e0fab9b47ac3cf11e46c7440aee5940b851a065c3f4fb52816e615a6d3a | 1e643009935b0ca2c075071a6a6ecfd56b532462655d34780ca51e3a5bd4f5c2 |
 | `kernel/records/sincos32c/a1-strict-1-VERDICT.txt` | added | 9a1db93d3c2f1030fce06a9b61962fe25ff68fa2ca287febf6d7c033f9950717 |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit d1cf4aa, the merge of its pull request #17 (2026-12-09)
+
+`orlog/` is now pinned at Ørlǫg's commit d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 (tree
+91455337f602369b0324b9374e6cd1ff3610dda8), the merge into Ørlǫg's main of its pull request #17 (DH-6): the court's grounding
+base gains R10, which reads each claim's backward slice, and a premise may name a definition. The commit's first
+parent is the previous pin e72060e, as the dated note in `PROVENANCE.md` says, and `orlog/` is now its tree, byte
+for byte. It changes 8 files and adds 5; it removes none, and every file has mode 100644. The manifests are not
+rewritten. The first table lists each changed file with its sha256 before (here, equal to e72060e's) and after
+(at d1cf4aa); the second, each added file.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `orlog/AGENTS.md` | 09ccc4ffd04cb374887c857b89f7a1d9532755a45a252e4af60c6abcf9421ef5 | 3ff4716a6a928c5888aee403e9666d594bb163bdb09ea9950067ae6b1f427622 |
+| `orlog/DOCTRINE.md` | 9dc44ec5921d313f79c25628ef222f62bd8a538d2a249957faebdf2078a04210 | c183d309180c3c20a4020a5a09b8e347dd1adc0e1bd7f0c4a54265940e84227b |
+| `orlog/SPEC.md` | 98348be8473827d39bc73adc80e10d7beb5096c5573d3494e199e124e9827f32 | 3cd50c552032a9da9cf7f173fa0ede8069d2e288db690ec7197c7d1b805a86f1 |
+| `orlog/orl.py` | 767b25b0708cfc363e9918b9a74922c34d6a4f0b0985c7060008830b5f31fd64 | b28718e8bb746a622f2c14146f73b9b6a153e9044df36f3728a8eb9b6510368a |
+| `orlog/src/orlog/court.py` | 0e8aba24b00a957d00f3dcb16db2b5bcf3fa84bb3a4a79c833b2fd2cc86ee508 | 44a9b81e25d6a24155c0bcb081fcc3d851704a66569b4ed38fc695e36b3b3455 |
+| `orlog/src/orlog/sema.py` | 6ef212630b480d8fdaa9113e6b640a4043f30821f9f053eeb897d5d5f183f763 | 4f080aa7db3bb2558c83891cc7565fb1634e69ef108891c73b4e9d9ccbbfe060 |
+| `orlog/tests/court_monotone.py` | e3a1635ce7d849e648aca13aeb821a2ba1bf44356d8d157c9a1f0941f68683de | 942e6027a30bffba61da3e1a9080393ca50faaa5f6f546ed264f3653b0f277cc |
+| `orlog/tests/selftest.py` | 2a81a8ec7aec2db01dcb6b28f1d9f6125e1cdbebc8094c979f09627fafaf1711 | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d |
+
+| File | sha256 |
+|---|---|
+| `orlog/evidence/court-r10.txt` | 51bc04492ca714cb9533cf35e061e1e42f75ad4f14471c1a5ced2f684ba343a2 |
+| `orlog/evidence/slice-oracle.txt` | ee75b30b5f955ca65b5bdd80c9dfd806e8bc02b35b19284cd6e5af5d030dddb6 |
+| `orlog/src/orlog/slice.py` | 8276e47733bcfa705c0822dc40885a3b8e0250a39e8a1dc79402410bc3159a16 |
+| `orlog/tests/dh6_programs.py` | ff289783ca5fc84f39af794c7d3163035bff45369b86b9baea8964685c00767b |
+| `orlog/tests/slice_oracle.py` | 81ed2fb8db13c4e59eae4015e3298862c09746a99f6226ce52eb0da5f6fcb8d7 |
+
+## Drift classification (the re-pin of `orlog/` to d1cf4aa) (2026-12-09)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to
+d1cf4aa changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file),
+after its blob at d1cf4aa. `orlog/` has no other row: no other file of it differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/AGENTS.md` | 09ccc4ffd04cb374887c857b89f7a1d9532755a45a252e4af60c6abcf9421ef5 | 3ff4716a6a928c5888aee403e9666d594bb163bdb09ea9950067ae6b1f427622 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/DOCTRINE.md` | 9dc44ec5921d313f79c25628ef222f62bd8a538d2a249957faebdf2078a04210 | c183d309180c3c20a4020a5a09b8e347dd1adc0e1bd7f0c4a54265940e84227b | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/SPEC.md` | 98348be8473827d39bc73adc80e10d7beb5096c5573d3494e199e124e9827f32 | 3cd50c552032a9da9cf7f173fa0ede8069d2e288db690ec7197c7d1b805a86f1 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/evidence/court-r10.txt` | absent | 51bc04492ca714cb9533cf35e061e1e42f75ad4f14471c1a5ced2f684ba343a2 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/evidence/slice-oracle.txt` | absent | ee75b30b5f955ca65b5bdd80c9dfd806e8bc02b35b19284cd6e5af5d030dddb6 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/orl.py` | 767b25b0708cfc363e9918b9a74922c34d6a4f0b0985c7060008830b5f31fd64 | b28718e8bb746a622f2c14146f73b9b6a153e9044df36f3728a8eb9b6510368a | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/src/orlog/court.py` | 0e8aba24b00a957d00f3dcb16db2b5bcf3fa84bb3a4a79c833b2fd2cc86ee508 | 44a9b81e25d6a24155c0bcb081fcc3d851704a66569b4ed38fc695e36b3b3455 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/src/orlog/sema.py` | 6ef212630b480d8fdaa9113e6b640a4043f30821f9f053eeb897d5d5f183f763 | 4f080aa7db3bb2558c83891cc7565fb1634e69ef108891c73b4e9d9ccbbfe060 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/src/orlog/slice.py` | absent | 8276e47733bcfa705c0822dc40885a3b8e0250a39e8a1dc79402410bc3159a16 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/tests/court_monotone.py` | e3a1635ce7d849e648aca13aeb821a2ba1bf44356d8d157c9a1f0941f68683de | 942e6027a30bffba61da3e1a9080393ca50faaa5f6f546ed264f3653b0f277cc | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/tests/dh6_programs.py` | absent | ff289783ca5fc84f39af794c7d3163035bff45369b86b9baea8964685c00767b | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/tests/selftest.py` | 2a81a8ec7aec2db01dcb6b28f1d9f6125e1cdbebc8094c979f09627fafaf1711 | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+| `orlog/tests/slice_oracle.py` | absent | 81ed2fb8db13c4e59eae4015e3298862c09746a99f6226ce52eb0da5f6fcb8d7 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |

@@ -122,10 +122,21 @@ def cmd_court(a):
     for r in p["rows"]:
         print("%s  %s" % (r["clause"], r["text"][:110]))
         for k in ("channel", "integrity", "evaluation", "condition", "theorem", "ratification", "cost", "cost_reading",
-                  "external_bits", "ground", "support", "cycle", "grounding", "grounded_by", "ground_premises",
-                  "claim_seal"):
+                  "external_bits", "ground", "support", "cycle", "slice", "reaches", "undeclared", "declared_leaves",
+                  "grounding", "grounded_by", "ground_premises", "claim_seal"):
             if k in r:
                 print("    %-13s %s" % (k, r[k]))
+    # both graphs (DH-6), the declared one first: premises as the author wrote them, then what each condition can
+    # depend on in the lowered program (R10)
+    for name, words in (("declared", "premises, as written"), ("slice", "what each condition can depend on, R10")):
+        print("graph %s (%s)" % (name, words))
+        by = {}
+        for claim, reached in p["graphs"][name]:
+            by.setdefault(claim, []).append(reached)
+        for claim in by:
+            print("    %s -> %s" % (claim, ", ".join(by[claim])))
+        if not by:
+            print("    (none)")
     print("summary", json.dumps(p["summary"], sort_keys=True))
     if a.json:
         with open(a.json, "wb") as fh:

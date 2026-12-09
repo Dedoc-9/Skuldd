@@ -27,6 +27,20 @@ backwards, and so tested only the comparator):
   out of CIRCULAR was counted neither way. cycle_refusal.orl's two moves must then go uncounted.
 - a court that grants: the shipped court with a refuted claim counted as held, read as the court after R8. It must
   show gains, on the fixtures.
+
+R10 (DH-6: a claim is GROUNDED only if its backward slice is RESOLVED and reaches no constant or rule definition left
+undeclared) is measured the same way from the same runs: the court read with R10 off, and as shipped. Its losses are
+counted by reason:
+- undeclared: the claim's own slice reaches a constant or rule definition nothing declares;
+- unresolved: the slicer could not compute the claim's slice;
+- through premises: the claim's own slice is declared, and a premise lost its standing.
+Its two plants, each of which must be caught:
+- standing-without-grounding: a comparator that reads support and held only, so that R10's moves (which are all in
+  grounding) go uncounted;
+- court-r10-base-reads-channel-only: the shipped court whose grounding base (R10's line) reads the claim's channel
+  alone, read as the court after R10. It must show gains, on the fixtures. A base that keeps held and the channel
+  cannot: the court with R10 off is the ceiling of R10's own condition, and on these fixtures no claim is held with
+  a declared slice and an inadmissible channel (a plant dropping the channel alone gained nothing, 2026-12-06).
 """
 import argparse
 import gzip
@@ -42,6 +56,17 @@ FIXTURE = "FIXTURE written by tests/court_monotone.py; not a person's act"
 FIXTURE_DIRS = ("r8", "court")
 GRANTS = [('        held = hit is None and r["evals"] > 0 and r["trues"] == r["evals"] and agreed\n',
            '        held = hit is None and r["evals"] > 0 and agreed\n')]
+GRANTS_R10 = [("        rows[k] = (row, held and ext and (declared or not r10))\n",
+               "        rows[k] = (row, ext)\n")]
+R8_REASONS = ("exact", "possible", "through premises")
+R10_REASONS = ("undeclared", "unresolved", "through premises")
+
+
+def why_r10(a):
+    """The shipped row's reason for an R10 loss."""
+    if a["slice"].startswith("UNRESOLVED"):
+        return "unresolved"
+    return "undeclared" if a.get("undeclared", "none") != "none" else "through premises"
 
 
 def budgets():
@@ -50,9 +75,11 @@ def budgets():
         return json.loads(fh.read().decode("utf-8").split("\n", 1)[0])["budgets"]
 
 
-def readings(raw, budget, granting=False):
-    """[(claim label, before, after)] for one text, each reading (evaluation, support, grounding); None if refused or
-    stopped. before: R8 off; after: the court as shipped, or with granting the planted court that grants."""
+def readings(raw, budget, granting=None):
+    """{"r8": [(claim label, before, after)], "r10": [(claim label, before, after, reason)]} for one text, each
+    reading (evaluation, support, grounding); None if refused or stopped. R8: before is R8 off; R10: before is R10
+    off, and reason is the shipped row's reason should it withhold. after: the court as shipped, or with granting
+    ("r8" or "r10") the planted court that grants, read as that rule's court after."""
     from orlog import court as C
     from orlog.front import compile_bytes
     from orlog.interp import HostStop, Interp
@@ -72,11 +99,13 @@ def readings(raw, budget, granting=False):
     if granting:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from plants import planted
-        after_court = planted("src/orlog/court.py", GRANTS)
+        after_court = planted("src/orlog/court.py", GRANTS if granting == "r8" else GRANTS_R10)
     before = C.panel(comp, witness, lines, ledger, r8=False)["rows"]
+    before10 = C.panel(comp, witness, lines, ledger, r10=False)["rows"]
     after = after_court.panel(comp, witness, lines, ledger)["rows"]
     reading = lambda r: (r["evaluation"], r["support"], r["grounding"])
-    return [(b["clause"], reading(b), reading(a)) for b, a in zip(before, after)]
+    return {"r8": [(b["clause"], reading(b), reading(a)) for b, a in zip(before, after)],
+            "r10": [(b["clause"], reading(b), reading(a), why_r10(a)) for b, a in zip(before10, after)]}
 
 
 def _work(item):
@@ -88,28 +117,31 @@ def _init():
     sys.path.insert(0, SRC)
 
 
-def standing(r, circular=True):
-    """The three orders, as a tuple of ranks; without circular, the comparator before the repair (a plant)."""
+def standing(r, circular=True, grounding=True):
+    """The three orders, as a tuple of ranks; without circular, the comparator before the repair, and without
+    grounding, a comparator blind to grounding (plants)."""
     support = 2 if r[1] == "WELL-FOUNDED" else (1 if r[1].startswith("CIRCULAR") and circular else 0)
-    return support, r[2] == "GROUNDED", r[0].startswith("true in")
+    return support, r[2] == "GROUNDED" and grounding, r[0].startswith("true in")
 
 
-def compare(results, circular=True):
+def compare(results, circular=True, reasons=R8_REASONS, grounding=True):
     """Counts of claims, of changed readings, of gains (must be none), of losses by reason, and of changed readings
-    counted neither way (must be none)."""
+    counted neither way (must be none). A row's reason is its fourth item where it has one (R10), else read from its
+    evaluation (R8)."""
     claims, changed, gained, neither = 0, [], [], []
-    lost = {"exact": [], "possible": [], "through premises": []}
+    lost = {why: [] for why in reasons}
     for ident, rows in sorted(results.items()):
-        for label, before, after in rows or ():
+        for item in rows or ():
+            label, before, after = item[:3]
             claims += 1
             if before == after:
                 continue
             changed.append((ident, label, before, after))
-            s0, s1 = standing(before, circular), standing(after, circular)
+            s0, s1 = standing(before, circular, grounding), standing(after, circular, grounding)
             if any(y > x for x, y in zip(s0, s1)):
                 gained.append((ident, label, before, after))
             elif any(y < x for x, y in zip(s0, s1)):
-                why = ("exact" if "REFUSED at evaluation" in after[0] else
+                why = (item[3] if len(item) > 3 else "exact" if "REFUSED at evaluation" in after[0] else
                        "possible" if "REFUSED at its clause" in after[0] else "through premises")
                 lost[why].append((ident, label, before, after))
             else:
@@ -117,9 +149,9 @@ def compare(results, circular=True):
     return claims, changed, gained, lost, neither
 
 
-def report(name, results):
+def report(name, results, reasons=R8_REASONS):
     texts = sum(1 for r in results.values() if r)
-    claims, changed, gained, lost, neither = compare(results)
+    claims, changed, gained, lost, neither = compare(results, reasons=reasons)
     print("== %s: %d texts, %d ran with claims, %d claims, every seal ratified (fixture), the witness agreed" % (
         name, len(results), texts, claims))
     print("  readings changed: %d; standings gained: %d; lost: %d; counted neither way: %d" % (
@@ -162,7 +194,10 @@ def main(argv=None):
     else:
         frozen = dict(_work(i) for i in items)
     raws = fixture_texts()
-    fixtures = {k: readings(v, FIXTURE_BUDGET) for k, v in raws.items()}
+    both = {k: readings(v, FIXTURE_BUDGET) for k, v in raws.items()}
+    frozen_both = frozen
+    rule = lambda results, r: {k: (v[r] if v else None) for k, v in results.items()}
+    frozen, fixtures = rule(frozen_both, "r8"), rule(both, "r8")
     f_changed, f_gained, f_lost, f_neither = report("COMPAT-0's frozen texts (the blast radius on what exists)", frozen)
     if f_changed == 0:
         print("  R8 changes nothing here: no frozen text refuses inside a claim's condition. A coverage gap, not a "
@@ -175,7 +210,7 @@ def main(argv=None):
     plant_blind = len(blind) > 0
     print("plant standing-without-circular (the comparator read WELL-FOUNDED and GROUNDED only): %s, %d changed "
           "reading(s) counted neither way" % ("CAUGHT" if plant_blind else "NOT CAUGHT", len(blind)))
-    granting = {k: readings(v, FIXTURE_BUDGET, granting=True) for k, v in raws.items()}
+    granting = rule({k: readings(v, FIXTURE_BUDGET, granting="r8") for k, v in raws.items()}, "r8")
     gains = compare(granting)[2]
     plant_grants = len(gains) > 0
     print("plant court-grants-a-refuted-claim (a court that grants, read as the court after R8): %s, %d standing(s) "
@@ -184,7 +219,27 @@ def main(argv=None):
           and plant_blind and plant_grants)
     print("COURT R8 ONE-SIDED: %d gained, %d lost (frozen texts %d, fixtures %d; cycle_refusal.orl %d)" % (
         f_gained + x_gained, f_lost + x_lost, f_lost, x_lost, cycle_lost) if ok else "COURT R8 NOT ONE-SIDED")
-    return 0 if ok else 1
+    # R10 (DH-6), from the same runs
+    frozen10, fixtures10 = rule(frozen_both, "r10"), rule(both, "r10")
+    g_changed, g_gained, g_lost, g_neither = report("R10: COMPAT-0's frozen texts (the blast radius on what exists)",
+                                                    frozen10, R10_REASONS)
+    y_changed, y_gained, y_lost, y_neither = report("R10: the court's fixtures (tests/fixtures/r8/, "
+                                                    "tests/fixtures/court/)", fixtures10, R10_REASONS)
+    unresolved = sum(len(compare(r, reasons=R10_REASONS)[3]["unresolved"]) for r in (frozen10, fixtures10))
+    blind10 = compare(fixtures10, reasons=R10_REASONS, grounding=False)[4]
+    plant_blind10 = len(blind10) > 0
+    print("plant standing-without-grounding (the comparator read support and held only): %s, %d changed reading(s) "
+          "counted neither way" % ("CAUGHT" if plant_blind10 else "NOT CAUGHT", len(blind10)))
+    granting10 = rule({k: readings(v, FIXTURE_BUDGET, granting="r10") for k, v in raws.items()}, "r10")
+    gains10 = compare(granting10, reasons=R10_REASONS)[2]
+    plant_grants10 = len(gains10) > 0
+    print("plant court-r10-base-reads-channel-only (a court that grants, read as the court after R10): %s, %d "
+          "standing(s) gained" % ("CAUGHT" if plant_grants10 else "NOT CAUGHT", len(gains10)))
+    ok10 = (g_gained == 0 and y_gained == 0 and g_neither == 0 and y_neither == 0 and y_lost > 0 and plant_blind10
+            and plant_grants10)
+    print("COURT R10 ONE-SIDED: %d gained, %d lost (frozen texts %d, fixtures %d; unresolved %d)" % (
+        g_gained + y_gained, g_lost + y_lost, g_lost, y_lost, unresolved) if ok10 else "COURT R10 NOT ONE-SIDED")
+    return 0 if ok and ok10 else 1
 
 
 if __name__ == "__main__":

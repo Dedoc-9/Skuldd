@@ -66,3 +66,10 @@ checked against a registry with a stated trust root) into its main, whose first 
 b4175ee. Since b4175ee it changes 5 files and adds 24, none removed. Each is now its blob at e72060e, byte for
 byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes
 with this re-pin.
+
+Re-pin 2026-12-09: `orlog/` pinned at commit d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6, tree 91455337f602369b0324b9374e6cd1ff3610dda8.
+Ørlǫg's commit d1cf4aa is the merge of its pull request #17 (DH-6: the court's grounding base gains R10, which
+reads each claim's backward slice; a premise may name a definition) into its main, whose first parent is the
+previous pin e72060e. Since e72060e it changes 8 files and adds 5, none removed. Each is now its blob at
+d1cf4aa, byte for byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of
+`orlog/` changes with this re-pin.
