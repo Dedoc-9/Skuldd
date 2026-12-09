@@ -1575,6 +1575,20 @@ judge file, so the judge's digest moves with it. The table lists the file with i
 |---|---|---|
 | `BOUNDARIES.md` | 2aabf7ef7263be8e21bf33a62f8cc1baaf156f785235fda15c69737c34937790 | 3732fa6d82c71de58fd982546f1455407b88038819de633095b59e3e6b8004c1 |
 
+## Two documents stop naming the GPU's model (2026-12-07)
+
+`docs/GUARANTEES-LEDGER.md` (its row on the square-root kernels K1b and K2b on a Direct3D 12 GPU and on WARP) and
+`docs/engineering/DXSQRT32.md` (its paragraph on every input on one GPU and on WARP) named the model of the one GPU
+that the exhaustive runs of 2026-11-18 (UTC) used. The tree names no host's hardware, so both now say the runs were on
+one GPU whose model this repository does not name. The measurement, its grade and its scope (one host, one driver, one
+DXC release) do not change, and the earlier commits keep the old text. Neither file is a CI judge file, and no row of
+`BOUNDARIES.md` changes. The table lists each file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/GUARANTEES-LEDGER.md` | 0cfd3ccaeed5cef6fe01ef568240d19ec629f1be5ab4531396e00a603e464b80 | af71e687002adaa90e8ba5d7d734f2247f5a676992407f5810035ae4cffb5258 |
+| `docs/engineering/DXSQRT32.md` | 39e25d6897b898fe642c71881acdc3e3e3f29e2ab21da05e3a80afb1818e25be | c498d172415d4aec98c7beea5a47f6e533354da23dbf4a8c8f22ac6c91411cc6 |
+
 ## The sincos32c landing: an integer turns kernel correctly rounded if a finite check holds, `sincos32c` (2026-12-07)
 
 The landing's files as they stand against commit 3611ff3 (main's head when the work was cut). Under the owner's rulings
@@ -1778,3 +1792,17 @@ judge file, so the judge's digest moves with it. The table lists the file with i
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `BOUNDARIES.md` | 25b9fab1fc5ba60fedea6010b02ee0c981028194aff01116398dfadff5c2c3bc | 1f53c88665459d26a7b3480ed72d7b02225a178ce3938a2628daf66d2ef9b411 |
+
+## The two changes meet: main's pull request #10 merged into this landing (2026-12-09)
+
+Pull request #10 (the section "Two documents stop naming the GPU's model" above) reached main first, as merge
+commit c514505, while this landing was open on 3611ff3. Both changed `docs/GUARANTEES-LEDGER.md` and this file.
+Main was merged into the landing: this file keeps both sections, #10's first; the ledger keeps the row this
+landing added and takes #10's wording of the row on the square-root kernels K1b and K2b, so the ledger
+names no GPU model. `docs/engineering/DXSQRT32.md` is #10's, unchanged by this landing. No CI judge file and no
+row of `BOUNDARIES.md` changes in the merge. The table lists the ledger with its sha256 on each side and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/GUARANTEES-LEDGER.md` (this landing) | f74f7d3112691dc05b4c4db7e12d0fbeedf9130863acf58f4a64d5edf558593a | 844bf374341566172129864ff2c2efa14e36a4f022759491f31ceb1c6d9bd8b8 |
+| `docs/GUARANTEES-LEDGER.md` (#10) | af71e687002adaa90e8ba5d7d734f2247f5a676992407f5810035ae4cffb5258 | 844bf374341566172129864ff2c2efa14e36a4f022759491f31ceb1c6d9bd8b8 |
