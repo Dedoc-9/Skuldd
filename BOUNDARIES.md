@@ -630,9 +630,11 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   refused when it says false (MEASURED, console sha256
   08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e); coqchk, which re-checks the virtual machine's
   conversions without it by the authors' statement (row B001), over every slice and every other file of the long
-  gate (rulings LG-1 (c), LG-3 (a) and SC-2 (a)): PLACEHOLDER-SC (the strict series' runs and console sha256, once
-  it has run; until then NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  gate (rulings LG-1 (c), LG-3 (a) and SC-2 (a)): held on one host in the strict series a1-strict-1 of
+  2026-12-07 to 2026-12-09 UTC, 180 modules each exiting 0 with no timeout, its files tied to the long gate's tree (1089
+  files) (MEASURED, "STRICT-SERIES PASS 5 of 5", `kernel/records/sincos32c/a1-strict-1-VERDICT.txt`, sha256
+  9a1db93d3c2f1030fce06a9b61962fe25ff68fa2ca287febf6d7c033f9950717)
+- Grade: MEASURED
 - Proof again: never: as for row B001, a checker cannot prove its own soundness inside the project
 
 ### B121 SINCOS32_CR: the kernel crq and its two transcriptions

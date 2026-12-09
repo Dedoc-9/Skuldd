@@ -14,7 +14,8 @@ adds, was added on 2026-12-01; its two consoles ran with the guard's host lines 
 hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30). The last section, on
 `kernel/records/sqrt32cr/`, the gate record of the folder `sqrt32cr`, was added on 2026-12-05; its console ran the
 same way and is in this tree (ruling LS-5 (a) of 2026-12-05). The section on `kernel/records/sincos32c/`, the gate
-record of the folder `sincos32c`, was added on 2026-12-07; its console ran the same way and is in this tree.
+record of the folder `sincos32c`, was added on 2026-12-07; its console ran the same way and is in this tree. The
+verdict of its strict series, which holds no detail of the host, was added beside it on 2026-12-09.
 
 How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
 it shows and what it does not show. Every run below ran once, on the authors' one x86-64 Windows host, by the authors
@@ -512,6 +513,16 @@ that placed the plants. All of them held, or printed what they were run to print
   Does not show: CRQ_CLEAR, which no row of the gate checks (the long gate's record: `BOUNDARIES.md` rows B119 and
   B120); anything on another host or Coq build; the library hashes of CI's image; anything about a C or HLSL
   program, a compiler or a device (rows B121 and B122).
+- `kernel/records/sincos32c/a1-strict-1-VERDICT.txt` (in this tree), the verdict of the strict series a1-strict-1 of
+  ruling LG-1 (c), 2026-12-07 to 2026-12-09 UTC: coqchk without the virtual machine over every compiled file of the
+  long gate (`BOUNDARIES.md` row B120)
+  sha256 9a1db93d3c2f1030fce06a9b61962fe25ff68fa2ca287febf6d7c033f9950717
+  Shows: "STRICT-SERIES PASS 5 of 5": 180 modules rechecked, each exit 0 with no timeout; the checker's 11 plants
+  held; the checked files tied to the tree of the long gate run lg2-long-1 (1089 files); the fast and strict series
+  agree on every module; every slice's strict processor time at least its fast time.
+  Does not show: the per-module consoles, or the manifest that lists them (sha256
+  83eb545774d2b4cd7369ddced3d3e51c9b91b3257afc968a3fca5436b42f8458, not in this tree: it holds a local path);
+  anything on another host or Coq build; that coqchk itself is sound (row B001).
 - `stage2-1-console` (not in this tree: it holds host details)
   sha256 039ab5a838e191e785af7df8d4024ae5c8a00fceb0797126a34290e5c36fa70d
   Shows: the first rehearsal, without the owner's anchor and without plants: 63 of 63.

@@ -1696,3 +1696,23 @@ the judge's digest moves with it. The table lists each file with its sha256 befo
 | `BOUNDARIES.md` | 89a06502d15f559173fcbb1f024ebf45ed0af74c29095c3da86317760c03ec19 | e9e7b08c04a2c01efe3d60284b5e1c94c4b29a1e9ae8662953176c1c8ba4c1a7 |
 | `docs/paper/SYSTEM-GUARANTEES.md` | 9a73f7dbb9f75b09788ce0a02fea73f1db17531f012d2a1b53f604f467130c7b | 7051b9d1ba7e30da52f314e1acc8f8ac63c6167ab8f7195892d749711eee2721 |
 | `kernel/notes/LIMITATIONS.md` | 8aa0a9d81fc781bf6977052e5e9d0f09c0ffb7fd6a114e35fdd93ebc2bd00afa | 89f091cac828e7bc818a806e51e8fc9220b99653d096d6e9e372ccd4c8f3abbc |
+
+## The strict series held: the long gate re-checked without the virtual machine (2026-12-09)
+
+The strict series of ruling LG-1 (c), named a1-strict-1, ran coqchk without Coq's virtual machine over every compiled
+file of the long gate of `kernel/longgate/sincos32c/` (its three proof files and its 160 slices among 180 modules),
+from 2026-12-07 to 2026-12-09 UTC, and held: "STRICT-SERIES PASS 5 of 5". Its verdict is added to
+`kernel/records/sincos32c/` and listed in `kernel/records/INDEX.md`; the four places that waited for it are filled:
+row B120 of `BOUNDARIES.md` (now graded MEASURED), `docs/engineering/SINCOS32C.md`, row G1 of
+`docs/GUARANTEES-LEDGER.md` (ruling LG-3 (a) let it say so only once every landed file had held) and section 5.5 of
+`docs/paper/SYSTEM-GUARANTEES.md`. `BOUNDARIES.md` is a CI judge file, so the judge's digest moves with it. The table
+lists each file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | e9e7b08c04a2c01efe3d60284b5e1c94c4b29a1e9ae8662953176c1c8ba4c1a7 | 25b9fab1fc5ba60fedea6010b02ee0c981028194aff01116398dfadff5c2c3bc |
+| `docs/GUARANTEES-LEDGER.md` | 668b9474cd7b4f5bad41df1c0c140dff7a9813b9287d24d1ac8533bf9286df72 | f74f7d3112691dc05b4c4db7e12d0fbeedf9130863acf58f4a64d5edf558593a |
+| `docs/engineering/SINCOS32C.md` | 1234d1f14e404eced3c13acbb241fdab9e6d5b5e2361b42cdadbd4c8bf12d2df | 9a9cef46d9b4bc0193661c761d7a285fd5808099c02661ecd01ff1409b021fa8 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 7051b9d1ba7e30da52f314e1acc8f8ac63c6167ab8f7195892d749711eee2721 | 0114a1d7db7e4c86c733c77df7c19f5ec63a5ab046c9a41dd14a85344dc92208 |
+| `kernel/records/INDEX.md` | 82953e0fab9b47ac3cf11e46c7440aee5940b851a065c3f4fb52816e615a6d3a | 1e643009935b0ca2c075071a6a6ecfd56b532462655d34780ca51e3a5bd4f5c2 |
+| `kernel/records/sincos32c/a1-strict-1-VERDICT.txt` | added | 9a1db93d3c2f1030fce06a9b61962fe25ff68fa2ca287febf6d7c033f9950717 |

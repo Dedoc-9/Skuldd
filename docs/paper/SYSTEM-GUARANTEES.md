@@ -260,7 +260,8 @@ unclear. The check refuted one label: the tier's `field` calls reach the `vm_cas
 - the tier does use Coq's virtual machine (vm_compute, and the lia, lra, ring and field tactics build VM casts), so
   the VM entries are covered by a different fact: every proof of the folders' gates is re-checked by coqchk, which
   does not use the VM; the long gate of `sincos32c` (its three proof files and its 160 slices, which close CRQ_CLEAR
-  by `vm_compute`) is re-checked without the VM only by the strict series of ruling LG-1 (c), PLACEHOLDER-SC;
+  by `vm_compute`) is re-checked without the VM only by the strict series of ruling LG-1 (c), which
+  held over all 180 modules (a1-strict-1, 2026-12-07 to 2026-12-09 UTC);
 - fifteen entries could be reached only through library code, chiefly guard-checker and module-system bugs; closing
   them needs a second, later Coq release to re-check the libraries, which needs a download and the owner's word.
 

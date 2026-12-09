@@ -45,8 +45,9 @@ finite computation over about 1.7 x 10^8 numerators, too long for CI. It is chec
 `kernel/longgate/sincos32c/` (ruling CR-L4 (a)): a generator writes 160 slices and their assembly, the list of their
 sha256 lands beside it, and the slices are compiled in the pinned image. Its run of 2026-11-29 held on one host
 (MEASURED; its README gives the console's sha256 and what the run does not show). Each slice's check is closed by
-Coq's virtual machine; the re-check of every slice by coqchk is PLACEHOLDER-SC (the strict series, rulings LG-1 (c)
-and SC-2 (a)). So SINCOS32_CR itself rests on a proved implication, gated in CI, and a finite check, measured on one
+Coq's virtual machine; every slice was re-checked without it by coqchk in the strict series a1-strict-1 of
+2026-12-07 to 2026-12-09 UTC (MEASURED: STRICT-SERIES PASS 5 of 5 over 180 modules; rulings LG-1 (c) and SC-2 (a)).
+So SINCOS32_CR itself rests on a proved implication, gated in CI, and a finite check, measured on one
 host: `BOUNDARIES.md` rows B119 and B120.
 
 ## The proof
