@@ -1767,3 +1767,14 @@ after its blob at d1cf4aa. `orlog/` has no other row: no other file of it differ
 | `orlog/tests/dh6_programs.py` | absent | ff289783ca5fc84f39af794c7d3163035bff45369b86b9baea8964685c00767b | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
 | `orlog/tests/selftest.py` | 2a81a8ec7aec2db01dcb6b28f1d9f6125e1cdbebc8094c979f09627fafaf1711 | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
 | `orlog/tests/slice_oracle.py` | absent | 81ed2fb8db13c4e59eae4015e3298862c09746a99f6226ce52eb0da5f6fcb8d7 | RE-PIN d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 |
+
+## The boundary map's row B100 names the present pin (2026-12-09)
+
+`BOUNDARIES.md` row B100 named the pin e72060e for `orlog/`; the re-pin above moves it to d1cf4aa. The row's claim
+now names the pin that the last re-pin note for `orlog/` in `PROVENANCE.md` names. No other row changes, and the
+row's measurement of 2026-11-22 stays as it is: it already says which pin it measured. `BOUNDARIES.md` is a CI
+judge file, so the judge's digest moves with it. The table lists the file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 25b9fab1fc5ba60fedea6010b02ee0c981028194aff01116398dfadff5c2c3bc | 1f53c88665459d26a7b3480ed72d7b02225a178ce3938a2628daf66d2ef9b411 |

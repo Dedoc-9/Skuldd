@@ -1251,7 +1251,7 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Proof again: later: in Verðandi's own repository, not in this tree
 
 ### B100 The orlog/ copy and its original (ruling SY-1)
-- Claim: the folder orlog/ is Ørlǫg's tree at its pinned commit e72060ee1cbf2fd0c04f7da1e6ca5891bde3dd2a
+- Claim: the folder orlog/ is Ørlǫg's tree at its pinned commit d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6
 - Claimed in: `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`
 - Stop: drift from the original's main is measured at a time, against a clone's last fetch
 - Kind: trust
