@@ -1,0 +1,11 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: the cases of the sincos32c landing. The honest
+# cases of the folder sincos32c, which the test builds for every kernel/coq/<folder>/gate.json (as repo-8 holds those
+# of sqrt32cr). test_check_gate_log.py reads it in the --repo-data mode only (PRED_REPO_ADDENDA); it names no case the
+# other files name. Written by the assistant on 2026-12-07 (UTC); its sha256 was recorded then, and no line changes
+# after it. A case whose result differs from its line stays red and is explained. Not blind: both cases ran once
+# before this file was written, in a local run of the checks on a scratch clone of the landing's staged tree, where
+# each failed only for want of a prediction ("no prediction"); the test does not print a case's outcome when no
+# prediction names it. The prediction rests on the test's own header: its honest consoles hold rows 11, 12, 14 and 15
+# by construction.
+h-repo-sincos32c | none | honest console built from the tree: sincos32c
+h-repo-job-sincos32c | none | the honest console as a job log: sincos32c
