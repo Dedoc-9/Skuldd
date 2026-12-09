@@ -1679,3 +1679,20 @@ second, each added file. This file and PROVENANCE.md are the manifests check's o
 | `kernel/records/sincos32c/gate1-console.txt` | a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12 |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-9.txt` | dad2ed8d03363fe4b0bcbd545a8886548b8211c3966c296d43c2c3beab5e9804 |
 | `tools/ci/tests/PREDICTIONS-inventory-18.txt` | 7012fb4d74f2d7e2eb8f4264d50cdd146cbfaa8d456cc932bfe8e5732390deae |
+
+## Three guard-checker bugs of 2026-10-26 named (2026-12-07)
+
+Three guard-checker bugs were published after the reading of Coq's list of critical bugs that
+`docs/paper/SYSTEM-GUARANTEES.md` section 5.5 reports: CVE-2026-72703, CVE-2026-72704 and CVE-2026-72705. The paper's
+section 5.5 gets a paragraph naming
+them, what their advisories report (Coq 8.20.1 in range of all three; the first and third fixed in Rocq 9.2.0, the
+second in no release) and why the tier's own files cannot reach them (no recursive definition outside the plants, by a
+text search of 2026-12-07, and the source rows' refusal on every run); `kernel/notes/LIMITATIONS.md` gets the same in
+one sentence; and row B001 of `BOUNDARIES.md` lists them among what stays open. `BOUNDARIES.md` is a CI judge file, so
+the judge's digest moves with it. The table lists each file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 89a06502d15f559173fcbb1f024ebf45ed0af74c29095c3da86317760c03ec19 | e9e7b08c04a2c01efe3d60284b5e1c94c4b29a1e9ae8662953176c1c8ba4c1a7 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 9a73f7dbb9f75b09788ce0a02fea73f1db17531f012d2a1b53f604f467130c7b | 7051b9d1ba7e30da52f314e1acc8f8ac63c6167ab8f7195892d749711eee2721 |
+| `kernel/notes/LIMITATIONS.md` | 8aa0a9d81fc781bf6977052e5e9d0f09c0ffb7fd6a114e35fdd93ebc2bd00afa | 89f091cac828e7bc818a806e51e8fc9220b99653d096d6e9e372ccd4c8f3abbc |

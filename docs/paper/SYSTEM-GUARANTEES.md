@@ -264,6 +264,17 @@ unclear. The check refuted one label: the tier's `field` calls reach the `vm_cas
 - fifteen entries could be reached only through library code, chiefly guard-checker and module-system bugs; closing
   them needs a second, later Coq release to re-check the libraries, which needs a download and the owner's word.
 
+Three guard-checker bugs were published after that reading, on 2026-10-26: CVE-2026-72703, CVE-2026-72704 and
+CVE-2026-72705. Each lets the checker accept a recursive definition that does not terminate, and so a proof of False;
+Coq 8.20.1 is in the range of all three, the first and the third are fixed in Rocq 9.2.0, and no release fixes the
+second (REPORTED: the NVD entries and the oss-security posts of that day). Each needs a recursive definition in the
+source being checked, and the tier's own files hold none: outside the plants, no `.v` file under `kernel/` or
+`verdandi/mathkernel/` declares a `Fixpoint`, `CoFixpoint`, `Function` or `Equations` definition or uses a `fix` or
+`cofix` term (MEASURED on 2026-12-07 by a text search, which does not read what a notation or a tactic could build),
+and the source rows refuse recursive definitions on every run (MEASURED, as above). So the three could be reached only
+through library code, like the fifteen entries above. coqchk shares the kernel's code, so its re-check does not cover
+them (ARGUED); a later release would close the first and the third, and none yet closes the second.
+
 ### 5.6 Assembly and provenance
 
 The import commit's tree is built by one script from three sources; every later change is listed in `CHANGES-AFTER-IMPORT.md`. Ørlǫg and Verðandi are taken blob by blob at pinned commits, each

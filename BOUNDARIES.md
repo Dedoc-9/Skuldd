@@ -61,7 +61,10 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   `kernel/notes/FCLINK-TRUSTED-2026-11-22.md` section 3.4); the source rows refuse the constructs behind most entries of
   Coq's list of critical bugs (MEASURED, `kernel/hardening/features/PREDICTIONS-row3-2026-11-17.md`); the reading of
   that list, entry by entry, by agents of the authors' family (ARGUED, reported in `docs/paper/SYSTEM-GUARANTEES.md`
-  section 5.5); 15 entries reachable only through library code stay open
+  section 5.5); 15 entries reachable only through library code stay open, and so do three guard-checker bugs published
+  on 2026-10-26 (CVE-2026-72703, -72704 and -72705, as their advisories report), whose triggers need a recursive
+  definition, which no Coq source file of the tier outside its plants holds (MEASURED, a text search of 2026-12-07,
+  `docs/paper/SYSTEM-GUARANTEES.md` section 5.5)
 - Grade: MEASURED, ARGUED, DECLARED
 - Proof again: never: a checker cannot prove its own soundness inside the project; a second, later Coq release
   (proposed under ruling A6, not run) or an independent checker would narrow this, not close it

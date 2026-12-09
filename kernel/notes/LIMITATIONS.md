@@ -108,6 +108,9 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   list of critical bugs has 45
   entries that affect that release and one unclear (REPORTED: read by agents of the authors' model family; an adversarial check upheld 45 of 46 labels). The tier does use Coq's virtual machine: its entries, and #16891, which the tier's `field` calls reach, are covered only by coqchk's re-check without the virtual machine. The constructs behind most of the other entries
   are refused by a source row on every run, and the 15 reachable only through library code wait for a second release.
+  Three guard-checker bugs published on 2026-10-26 (CVE-2026-72703, -72704 and -72705; REPORTED) need a recursive
+  definition, which the tier's own files do not hold (MEASURED, the paper's section 5.5); they stay open through
+  library code, and no release yet fixes the second.
 - **The eleven older folders' recorded verdicts have no anchor of the owner's**: the gate runs behind them were given
   freeze-list hashes the authors computed. Since 2026-11-18 the Linux CI runs every folder's gate against an anchor
   the owner set from the owner's own copy, and all 13 gates of that tree held (run 44211905832). Only `sincos32i` and
