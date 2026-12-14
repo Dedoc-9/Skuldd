@@ -1,0 +1,4 @@
+# rayline7s: a NOTE, not a freeze record made at the statement's freeze (RL-3 (a)). Written by the builder (the assistant, Opus 5.5), 2026-12-14, by tools/s2_split.py at the split. RAYLINE7S_Statement.v here is carried byte for byte from ext-work/pioneer1/coq/rayline7/RAYLINE7S_Statement.v; its scratch freeze record is ext-work/pioneer1/coq/rayline7/FROZEN-S.txt (sha256 86b26bd1bb4d82cb2416047eb588840ac06c6ba4e4cb49cb4f2d28fd6904596f), whose lines are quoted next, unchanged:
+#   # rayline7 second freeze list (candidate, scratch). Frozen 2026-12-13T04:28:33Z by the assistant (Fable 5.2), before any proof of it existed (Rayline7s.v not yet written).
+#   f2648a55091e26a25bdda76bc5712497c26bf4b40f967c222632f7d8eed76d90  rayline7/RAYLINE7S_Statement.v
+f2648a55091e26a25bdda76bc5712497c26bf4b40f967c222632f7d8eed76d90  rayline7s/RAYLINE7S_Statement.v
