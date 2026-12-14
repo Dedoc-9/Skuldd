@@ -1,0 +1,132 @@
+[heavy_run] 2026-12-14T02:11:48Z: rl-s12-g5-run1 took the lock (waited 0 s)
+[heavy_run] 2026-12-14T02:11:49Z: admitted: free memory 1767 MB (gate 1200 MB), commit free 3532 MB; containers: none running
+[heavy_run] capped run: this Python's folder leads PATH, so `python` starts inside the job (the WindowsApps alias would start it outside), and no WindowsApps folder is on the child's PATH
+=== GATE5 rayline7
+gate5.py 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9 judges rayline7 (identity rayline7.Identity; sources of rayline7) in /tmp/c
+  reader accepts the closed line alone, empty expected list      ok  
+  reader plant refused: an axiom listed                          ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P; no closed line
+  reader plant refused: an axiom listed beside the closed line   ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P
+  reader plant refused: two answers                              ok  two answers: the closed line 2 times
+  reader plant refused: a tier that expects axioms, given the closed line ok  a tier that expects axioms (1 listed): this reader serves only the no-axiom tier
+  reader plant refused: an unexpected line                       ok  unexpected line: Warning: a note
+  reader plant refused: an unexpected line: a blank before the closed line ok  blank line
+anchor 8c5b67c6214647daf78234bad875c5a48445a1005522fa8d3344f780050d715c
+  freeze list: every line is readable                            ok  11 entries
+  freeze list: no path is listed twice                           ok  
+  freeze list: every required entry is on it                     ok  11 required, 11 listed
+  frozen inputs unchanged                                        ok  11 files
+  freeze list is the anchored one                                ok  ANCHOR 8c5b67c6214647da
+  fresh root holds only the listed sources                       ok  4 sources of 1 folders, no other file
+  compile rayline7/RAYLINE7_Statement                            ok  exit 0
+  compile rayline7/Rayline7                                      ok  exit 0
+  compile rayline7/Closed                                        ok  exit 0
+  compile rayline7/Identity                                      ok  exit 0
+  identity: Print Assumptions is exactly the closed line         ok  Closed under the global context
+  coqchk -norec rayline7/RAYLINE7_Statement                      ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Rayline7                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Closed                                  ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Identity                                ok  exit 0, unsafe sections <none>
+  sources judged: rayline7/RAYLINE7_Statement.v d02ca0105011, rayline7/Rayline7.v fc1be35873cd, rayline7/Closed.v ef852d61bd8e, rayline7/Identity.v 6d7b0a5ff208
+  closure: every MKF library is one compiled and rechecked above ok  4 of ours in the closure
+  closure: every outside library passed coqchk -norec, unsafe <none> ok  182 libraries by the sha256 of their files: 182 from the log, 0 checked in this run
+  plant eight-is-nine refused                                    ok  Rayline7 exit 1: allb (chk chi8) (quads 8) = true a, b, c, d : nat Hab : a < b Hbc : b < c Hcd : c < d Hd : d < 9 The term "Hd" has type "d < 9" while it is expected to have type "d < 8".
+  plant lift-no-f4 refused                                       ok  Rayline7 exit 1: File "/tmp/gate5-d3qb1vff/plant/lift-no-f4/rayline7/Rayline7.v", line 421, characters 6-10: Error: Not an inductive goal with 2 constructors.
+  plant nine-is-eight refused                                    ok  Rayline7 exit 1: vironment chi : nat -> nat -> ray H : GP 8 chi The term "H" has type "GP 8 chi" while it is expected to have type "GP (6 + 3) chi" (cannot unify "d < 6 + 3" and "d < 8").
+  nothing written to the tree outside out5 and the library log   ok  36 files as they were
+RAYLINE7 GATE5 HELD: 28 of 28  [anchor 8c5b67c6214647da]
+GATE5-EXIT rayline7 0 SECONDS 360
+--- rayline7/out5 identity output:
+Closed under the global context
+=== END g5one rayline7; the verdict is judged on the host
+=== GATE5 rayline7s
+gate5.py 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9 judges rayline7s (identity rayline7s.Identity; sources of rayline7, rayline7s) in /tmp/c
+  reader accepts the closed line alone, empty expected list      ok  
+  reader plant refused: an axiom listed                          ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P; no closed line
+  reader plant refused: an axiom listed beside the closed line   ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P
+  reader plant refused: two answers                              ok  two answers: the closed line 2 times
+  reader plant refused: a tier that expects axioms, given the closed line ok  a tier that expects axioms (1 listed): this reader serves only the no-axiom tier
+  reader plant refused: an unexpected line                       ok  unexpected line: Warning: a note
+  reader plant refused: an unexpected line: a blank before the closed line ok  blank line
+anchor 29b44ff3eea1f41d0f2683960be1e93416044edd8a49c871fa9be2714d4531bf
+  freeze list: every line is readable                            ok  14 entries
+  freeze list: no path is listed twice                           ok  
+  freeze list: every required entry is on it                     ok  14 required, 14 listed
+  frozen inputs unchanged                                        ok  14 files
+  freeze list is the anchored one                                ok  ANCHOR 29b44ff3eea1f41d
+  fresh root holds only the listed sources                       ok  8 sources of 2 folders, no other file
+  compile rayline7/RAYLINE7_Statement                            ok  exit 0
+  compile rayline7/Rayline7                                      ok  exit 0
+  compile rayline7/Closed                                        ok  exit 0
+  compile rayline7/Identity                                      ok  exit 0
+  compile rayline7s/RAYLINE7S_Statement                          ok  exit 0
+  compile rayline7s/Rayline7s                                    ok  exit 0
+  compile rayline7s/ClosedS                                      ok  exit 0
+  compile rayline7s/Identity                                     ok  exit 0
+  identity: Print Assumptions is exactly the closed line         ok  Closed under the global context
+  coqchk -norec rayline7/RAYLINE7_Statement                      ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Rayline7                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Closed                                  ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Identity                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7s/RAYLINE7S_Statement                    ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7s/Rayline7s                              ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7s/ClosedS                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7s/Identity                               ok  exit 0, unsafe sections <none>
+  sources judged: rayline7/RAYLINE7_Statement.v d02ca0105011, rayline7/Rayline7.v fc1be35873cd, rayline7/Closed.v ef852d61bd8e, rayline7/Identity.v 6d7b0a5ff208, rayline7s/RAYLINE7S_Statement.v f2648a55091e, rayline7s/Rayline7s.v d0b74c6eb4fa, rayline7s/ClosedS.v 02b52920d15c, rayline7s/Identity.v 44c22a38a556
+  closure: every MKF library is one compiled and rechecked above ok  6 of ours in the closure
+  closure: every outside library passed coqchk -norec, unsafe <none> ok  182 libraries by the sha256 of their files: 182 from the log, 0 checked in this run
+  plant exact-no-f4 refused                                      ok  Rayline7s exit 1: ized7 n chi \/ realized4 n chi" while it is expected to have type "GP n chi -> realized7 n chi" (cannot unify "realized7 n chi \/ realized4 n chi" and "realized7 n chi").
+  nothing written to the tree outside out5 and the library log   ok  36 files as they were
+RAYLINE7S GATE5 HELD: 34 of 34  [anchor 29b44ff3eea1f41d]
+GATE5-EXIT rayline7s 0 SECONDS 119
+--- rayline7s/out5 identity output:
+Closed under the global context
+=== END g5one rayline7s; the verdict is judged on the host
+=== GATE5 rayline7w
+gate5.py 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9 judges rayline7w (identity rayline7w.Identity; sources of rayline7, rayline7w) in /tmp/c
+  reader accepts the closed line alone, empty expected list      ok  
+  reader plant refused: an axiom listed                          ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P; no closed line
+  reader plant refused: an axiom listed beside the closed line   ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P
+  reader plant refused: two answers                              ok  two answers: the closed line 2 times
+  reader plant refused: a tier that expects axioms, given the closed line ok  a tier that expects axioms (1 listed): this reader serves only the no-axiom tier
+  reader plant refused: an unexpected line                       ok  unexpected line: Warning: a note
+  reader plant refused: an unexpected line: a blank before the closed line ok  blank line
+anchor 8b3c90d77cef2f148dc3b1593d7afdd58aeb32d19021ff8680dd72ff25416858
+  freeze list: every line is readable                            ok  16 entries
+  freeze list: no path is listed twice                           ok  
+  freeze list: every required entry is on it                     ok  16 required, 16 listed
+  frozen inputs unchanged                                        ok  16 files
+  freeze list is the anchored one                                ok  ANCHOR 8b3c90d77cef2f14
+  fresh root holds only the listed sources                       ok  8 sources of 2 folders, no other file
+  compile rayline7/RAYLINE7_Statement                            ok  exit 0
+  compile rayline7/Rayline7                                      ok  exit 0
+  compile rayline7/Closed                                        ok  exit 0
+  compile rayline7/Identity                                      ok  exit 0
+  compile rayline7w/RL7_CODE_Statement                           ok  exit 0
+  compile rayline7w/Rayline7w                                    ok  exit 0
+  compile rayline7w/Closed                                       ok  exit 0
+  compile rayline7w/Identity                                     ok  exit 0
+  identity: Print Assumptions is exactly the closed line         ok  Closed under the global context
+  coqchk -norec rayline7/RAYLINE7_Statement                      ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Rayline7                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Closed                                  ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Identity                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7w/RL7_CODE_Statement                     ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7w/Rayline7w                              ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7w/Closed                                 ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7w/Identity                               ok  exit 0, unsafe sections <none>
+  sources judged: rayline7/RAYLINE7_Statement.v d02ca0105011, rayline7/Rayline7.v fc1be35873cd, rayline7/Closed.v ef852d61bd8e, rayline7/Identity.v 6d7b0a5ff208, rayline7w/RL7_CODE_Statement.v 5db6df1f35a8, rayline7w/Rayline7w.v a6d2608c2640, rayline7w/Closed.v ab0c34bf9db6, rayline7w/Identity.v a6c3f477021c
+  closure: every MKF library is one compiled and rechecked above ok  6 of ours in the closure
+  closure: every outside library passed coqchk -norec, unsafe <none> ok  182 libraries by the sha256 of their files: 182 from the log, 0 checked in this run
+  plant code-number refused                                      ok  Rayline7w exit 1: File "/tmp/gate5-95nu6d0u/plant/code-number/rayline7w/Rayline7w.v", line 54, characters 19-30: Error: Unable to unify "true" with "false".
+  plant dist-nine refused                                        ok  Rayline7w exit 1:  v w)) CODE = true B : (8 <=? trit_dist v w) = true The term "B" has type "(8 <=? trit_dist v w) = true" while it is expected to have type "(9 <=? trit_dist v w) = true".
+  plant test-wide refused                                        ok  Rayline7w exit 1: ", line 210, characters 63-65: Error: In environment w : N Hw : (w < 3 ^ 21)%N The term "Hw" has type "(w < 3 ^ 21)%N" while it is expected to have type "(w < 3 ^ 20)%N".
+  nothing written to the tree outside out5 and the library log   ok  36 files as they were
+RAYLINE7W GATE5 HELD: 36 of 36  [anchor 8b3c90d77cef2f14]
+GATE5-EXIT rayline7w 0 SECONDS 324
+--- rayline7w/out5 identity output:
+Closed under the global context
+=== END g5one rayline7w; the verdict is judged on the host
+=== END g5all12
+[heavy_run] capped run: 2 process(es) ran in the job, job peak counter 67 MB, cap 3 GB
+[heavy_run] 2026-12-14T02:25:12Z: rl-s12-g5-run1 released the lock
+heavy_run exit 0

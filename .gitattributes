@@ -4,6 +4,8 @@
 # Evidence is kept byte for byte. Consoles and records are hashed as captured, and some were written with CR LF line
 # ends by the Windows tools that produced them; git must never convert them, or their recorded sha256 would break.
 kernel/**/*-console.txt -text
+kernel/records/rayline7/consoles/** -text
+kernel/records/rayline7/probe/** -text
 kernel/hardening/**/runs/** -text
 kernel/hardening/**/runs2/** -text
 kernel/hardening/harness/canaries/** -text

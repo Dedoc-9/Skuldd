@@ -1,0 +1,3 @@
+s8-law-run3-law-plant-z3 law kofaj-kizin-vizas-muvih  ref REFUSED CLAIM-REFUTED 120  agree [python]  dissent [] NONE
+ray lines over H7, grown one point at a time
+points 4: lines 6, from F7 5, from F4 only 0, from neither 1

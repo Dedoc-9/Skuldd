@@ -1,0 +1,18 @@
+[heavy_run] 2026-12-14T01:28:38Z: rl-s8-law-run3 took the lock (waited 0 s)
+[heavy_run] 2026-12-14T01:28:38Z: waiting for free memory: 2552 MB free (commit 3174 MB free), 3500 MB wanted
+[heavy_run] 2026-12-14T01:33:38Z: waiting for free memory: 2389 MB free (commit 3851 MB free), 3500 MB wanted
+[heavy_run] 2026-12-14T01:38:38Z: waiting for free memory: 2757 MB free (commit 5494 MB free), 3500 MB wanted
+[heavy_run] 2026-12-14T01:43:38Z: waiting for free memory: 2642 MB free (commit 5350 MB free), 3500 MB wanted
+[heavy_run] 2026-12-14T01:45:53Z: admitted: free memory 3657 MB (gate 3500 MB), commit free 6346 MB; containers: none running
+[heavy_run] capped run: this Python's folder leads PATH, so `python` starts inside the job (the WindowsApps alias would start it outside), and no WindowsApps folder is on the child's PATH
+  1 the law-writer writes the recorded law again, byte for byte          ok  edbcda4b80b53272
+  2 the model prints 128 lines, equal to pioneer1 model-lines-run1.txt   ok  128 lines
+  3 law runs: reference COMPLETED, c99, python, rust agree, none dissents ok  exit 0; rayline7 law vabad-bumil-nakiz-nojup ref COMPLETED agree [c99,python,rust] dissent [] NONE
+  4 the law's 128 lines equal the model's                                ok  128 lines
+  5 the law's words equal the recorded sweep list                        ok  120 and 120 words
+  6 plant: a law with a wrong table is REFUSED, its claim refuted        ok  s8-law-run3-law-plant-z3 law kofaj-kizin-vizas-muvih ref REFUSED CLAIM-REFUTED 120 agree [python] dissent [] NONE
+  7 o8/ equals the kernel copy's orlog/ before and after                 ok  1325 files
+LAW8 HELD: 7 of 7
+[heavy_run] capped run: 23 process(es) ran in the job, job peak counter 3891 MB, cap 5 GB
+[heavy_run] 2026-12-14T01:49:30Z: rl-s8-law-run3 released the lock
+heavy_run exit 0

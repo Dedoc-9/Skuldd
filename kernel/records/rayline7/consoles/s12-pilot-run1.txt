@@ -1,0 +1,226 @@
+[heavy_run] 2026-12-14T02:25:23Z: rl-s12-pilot-run1 took the lock (waited 0 s)
+[heavy_run] 2026-12-14T02:25:24Z: admitted: free memory 1896 MB (gate 1200 MB), commit free 3499 MB; containers: none running
+[heavy_run] capped run: this Python's folder leads PATH, so `python` starts inside the job (the WindowsApps alias would start it outside), and no WindowsApps folder is on the child's PATH
+=== PILOT rayline7 start 2026-12-14T02:25:24Z
+library log emptied: 0 bytes
+gate5.py 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9 judges rayline7 (identity rayline7.Identity; sources of rayline7) in /tmp/p  --recheck
+  reader accepts the closed line alone, empty expected list      ok  
+  reader plant refused: an axiom listed                          ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P; no closed line
+  reader plant refused: an axiom listed beside the closed line   ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P
+  reader plant refused: two answers                              ok  two answers: the closed line 2 times
+  reader plant refused: a tier that expects axioms, given the closed line ok  a tier that expects axioms (1 listed): this reader serves only the no-axiom tier
+  reader plant refused: an unexpected line                       ok  unexpected line: Warning: a note
+  reader plant refused: an unexpected line: a blank before the closed line ok  blank line
+anchor 8c5b67c6214647daf78234bad875c5a48445a1005522fa8d3344f780050d715c
+  freeze list: every line is readable                            ok  11 entries
+  freeze list: no path is listed twice                           ok  
+  freeze list: every required entry is on it                     ok  11 required, 11 listed
+  frozen inputs unchanged                                        ok  11 files
+  freeze list is the anchored one                                ok  ANCHOR 8c5b67c6214647da
+  fresh root holds only the listed sources                       ok  4 sources of 1 folders, no other file
+  compile rayline7/RAYLINE7_Statement                            ok  exit 0
+  compile rayline7/Rayline7                                      ok  exit 0
+  compile rayline7/Closed                                        ok  exit 0
+  compile rayline7/Identity                                      ok  exit 0
+  identity: Print Assumptions is exactly the closed line         ok  Closed under the global context
+  coqchk -norec rayline7/RAYLINE7_Statement                      ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Rayline7                                ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Closed                                  ok  exit 0, unsafe sections <none>
+  coqchk -norec rayline7/Identity                                ok  exit 0, unsafe sections <none>
+  sources judged: rayline7/RAYLINE7_Statement.v d02ca0105011, rayline7/Rayline7.v fc1be35873cd, rayline7/Closed.v ef852d61bd8e, rayline7/Identity.v 6d7b0a5ff208
+  closure: every MKF library is one compiled and rechecked above ok  4 of ours in the closure
+  checked in this run: Coq.Arith.Arith 9fb6be697193905d080ca02f20435fe15eacd7c1a6337cdba08a7db51941c39f exit 0 clean
+  checked in this run: Coq.Arith.Arith_base e365dd301de4102b139743ff24e0e371e9cab0c7932a094355bbf7919e198b12 exit 0 clean
+  checked in this run: Coq.Arith.Between add3e65e4ee1c561f2d069447a9be96edb6ce03609c34e806c3ab700bb67ee5b exit 0 clean
+  checked in this run: Coq.Arith.Compare_dec 58093a6a1d365db53414e24dfff3271d94c0f4b19df1845d07e57c28dc361592 exit 0 clean
+  checked in this run: Coq.Arith.EqNat 325ac958a98d466175be35d7d00f174142915220f6d1608cd5b693dadae8721e exit 0 clean
+  checked in this run: Coq.Arith.Factorial fa6ef3e2af682ad1949ba02f1d1232ebb78fc013b420caad2b9ceba7650c241d exit 0 clean
+  checked in this run: Coq.Arith.PeanoNat 2c3fea54835d8ebc34ef9bbc135ab73a864dbe254068dc1795fc645d31ac4d1c exit 0 clean
+  checked in this run: Coq.Arith.Peano_dec b5fb63bdc50151f4162aee7acfdbd4598f47a29d7b1cec0761a7e60c62966499 exit 0 clean
+  checked in this run: Coq.Arith.Wf_nat c14b1babd24d8c43be5a6131aaa7954632d3e72d624ad1798ca632730980dc51 exit 0 clean
+  checked in this run: Coq.Bool.Bool 79b5cbe069360c20cb5bc9e926714d38af75184f37ecf96b2d1f428a916d32eb exit 0 clean
+  checked in this run: Coq.Bool.Sumbool 51d1d895819e9e1e3982fb3305e632d1c8164f6120f3d42cddde8a5d6f27a194 exit 0 clean
+  checked in this run: Coq.Classes.CMorphisms 309d4810ec99501e726924f928663516cba414e6de1766ae56b8e0b3ef38d271 exit 0 clean
+  checked in this run: Coq.Classes.CRelationClasses d4739abbdc51cfdf814ce7a8ee3ab1597fcb15777b65fef962e7ffde06af84c5 exit 0 clean
+  checked in this run: Coq.Classes.DecidableClass b2c2353dd827250da8abb16d92f366643d04eb8854bb2d0f197b3d590bfa2b1f exit 0 clean
+  checked in this run: Coq.Classes.Equivalence 5763d4377ba8aa0b0e1f0511b96ed9b14ea482d58fcd1985c634deeb36b17c93 exit 0 clean
+  checked in this run: Coq.Classes.Init 299ea717e37b9bf62a032e30b7902d0d77f03418b2f46a476699e80afd8554e8 exit 0 clean
+  checked in this run: Coq.Classes.Morphisms 002c9125f6f31faf63f223504c164f5e6415e732aa782041ea93c96b412466ff exit 0 clean
+  checked in this run: Coq.Classes.Morphisms_Prop 5bbc54ae8eb200d53ccabc35f659baa8deb0e357f900d59120102f6273cb2e7f exit 0 clean
+  checked in this run: Coq.Classes.RelationClasses f3a480595bba153aea4d0160ad5a30f075aee9affe8b6419856ae4e5aa72d0c9 exit 0 clean
+  checked in this run: Coq.Classes.SetoidTactics 2e88fa80a781931e02cf1e6dc7e68ee99e709e72233c42278bda47423888ae8a exit 0 clean
+  checked in this run: Coq.Init.Byte c1b0653cb9ba1ee21950e43d1bd2ddc921ffd7fde8b0e7ad148bcba86c93d8c4 exit 0 clean
+  checked in this run: Coq.Init.Datatypes 7e3f60c885f4587cba69ff5cfa993cf477141a0665410b7d1ee96a6a713d946e exit 0 clean
+  checked in this run: Coq.Init.Decimal c93380cd8cbe6b64689a0acdc8266fb7aa35cc8890fe117a4e2fb24a68a037af exit 0 clean
+  checked in this run: Coq.Init.Hexadecimal b9e604df2f7dba62fac8bb73b298952360c2eb1b01706b22c5bbe3d63bb49225 exit 0 clean
+  checked in this run: Coq.Init.Logic 250dbdf2e11cf175e4dbc77838f284cb001be028637ddf013a20aff353aba96d exit 0 clean
+  checked in this run: Coq.Init.Ltac f8537350da927674c470303b342cda44e32dde95a56af2a867da710611d94209 exit 0 clean
+  checked in this run: Coq.Init.Nat 475131d84ca21e26a5c3f6cd2118f8a3195267f2d9c835dab9252427c41ea990 exit 0 clean
+  checked in this run: Coq.Init.Notations 211cd53fa1af3e840f941db1734127fdf4895155b95e1d0fd48d96afe5b31a42 exit 0 clean
+  checked in this run: Coq.Init.Number 9bae16adaa0437534813ce9e6c3e7fcad4268111a7df87d91019a3c035a5bd9d exit 0 clean
+  checked in this run: Coq.Init.Peano ea00e627f209747f55a5e53f1de9b6d4306ade502923a372041e4bbe210a4c65 exit 0 clean
+  checked in this run: Coq.Init.Prelude 1d88fe157c2c60fc05b6413950ffbf79851c73ca817ee852fb1a566e7d1ea7ba exit 0 clean
+  checked in this run: Coq.Init.Specif 54311a8bbbaa088f9b4d78a20c08bcc8b5551ce47eb4f60e6a28454a838deea4 exit 0 clean
+  checked in this run: Coq.Init.Tactics b2c832b69604d752fa602c02378be60d517f8efe833657f3f4d65a0d80f147bd exit 0 clean
+  checked in this run: Coq.Init.Tauto 1eeb0cb19412328362121436fb2e146d6f9c869ccfa6d5f3c18cfa287ebb57dd exit 0 clean
+  checked in this run: Coq.Init.Wf 61a491001b78be414c8dcd0714c70288918fa64343176ddf5be1c50695889035 exit 0 clean
+  checked in this run: Coq.Lists.List b8081010fd390301acf3abdead597c85efc90f678f6ce233dc4c097230642680 exit 0 clean
+  checked in this run: Coq.Lists.ListTactics 6c8146183aad06939b90b86ff668c950c101a61bc9e3e23abaa77ff24647601d exit 0 clean
+  checked in this run: Coq.Logic.Decidable cd8f7cc68b936c2bdf4fd08086d2b77be7b4e5f16a2afb2c2c6dc299d7e6e333 exit 0 clean
+  checked in this run: Coq.Logic.EqdepFacts 796b8e6de19252432f2382a8a4d4af28ba74da8017e9b2db9079e14f00b708e9 exit 0 clean
+  checked in this run: Coq.Logic.Eqdep_dec 351492db9d77c7bfcfc78049a514b455d75d2ccb6739211b20d15d866c89e39e exit 0 clean
+  checked in this run: Coq.NArith.BinNat 9e115a6b491fb606cfad17188a9feac1e62f597216be3c148705295dad64cfbd exit 0 clean
+  checked in this run: Coq.NArith.BinNatDef 1ba025a91e96de1cb20a6fadb6d1d6203c4ee2b9b96fc1c531d442164faa2742 exit 0 clean
+  checked in this run: Coq.NArith.NArith 4b4c3c9f30a06c32307c0f2603ba92486c2e17dbc57b67fe6955754c39324454 exit 0 clean
+  checked in this run: Coq.NArith.Ndiv_def 6c95584a8578f6146e5bcd6770e52b271154c4b41f1b70c9b598b3f3f18d017c exit 0 clean
+  checked in this run: Coq.NArith.Ngcd_def 9a6c4d7be375a53fca3b1aa88483d3e2f7c4baaf73e56e516065887a1bda7938 exit 0 clean
+  checked in this run: Coq.NArith.Nnat 1147ac48fdd26dce43335301d77d284541f0f6000a3e35f163e710f0cdcef2d6 exit 0 clean
+  checked in this run: Coq.NArith.Nsqrt_def 58434c9f6dab5707befcc24af88b524412d0f125fa2ab82fccc58614697ed34d exit 0 clean
+  checked in this run: Coq.Numbers.BinNums f2e25847cd7642577a3ecf11f25302a1501e0f3f2c25c386401e51342b1ec5c2 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZAdd abf6630823e815932615402b025b622e796786bcc3699748588129b245198516 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZAddOrder b16a3738c4a40d85ea770b686957a0c50288ff0dfdd5c798cf73fefb97e8213b exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZAxioms ff6004daf7a08b840190c1a2d22b89541d37ead4a10576d0c0e76300cb4ce623 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZBase 5ed33b988fb31f15fe33fed3a239cbcce419b0e5046d682398141ed1d2333c3f exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZBits d45e1adc55c0833086d539e8dc03fe5822ce78cfb45a1b7eb3751e543ac6cff9 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZDivFloor 427f28c85c44be7864c768510f9e2aced90fca4e28251a0cb2de9cf506911a6f exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZDivTrunc 121d8aa0f78ca546ecd55245509ff5702209587dc4eb116de3c53a5e58832218 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZGcd f7f2013006845c1bd7ec3335fd75ed4c96a99b22568c11653d9657aea8a0b417 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZLcm f5f32ea7c24978e7e99f3fb8e7d6a78ed85c0eb403e91cb5127ef174bca1ff60 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZLt cd5bacf66039fbb23e1866ec2cfe867d9532010f071e44b568a50fa7cca2ccc5 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZMaxMin 72b112bdf972f870405d8eebedf8cad8d59e64d58564cb52fac0a3a147ea64a7 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZMul 099d8d6874461d5d9dfbdb3e5e8572f659449fb122a03fbc82614c8dd940f606 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZMulOrder 1fce2ef2cdc9c7c39896f4c1e942082325a8d85ce03cbe3f20f1a5627413a5eb exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZParity f8ae935989911abc2edbcbfbce5b7098a5276f8c79a3165faf8b389fe02be660 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZPow f0782f8bd3273027319d5c50a06d0119d5696e96bf7ce36a843fba6a55f9daf8 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZProperties 9a7b3c0cf1d8e2de425aa32502e222c33b7d7c020d275ed4b48fb6107f677c85 exit 0 clean
+  checked in this run: Coq.Numbers.Integer.Abstract.ZSgnAbs e6ce9a16a0e61f9081913325dbda781b05a869f91df52bd90da65592aba4009b exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZAdd 404dc0513d8f59d07a82bf226c60767fc98dbd30959f96c0c54461c3643a358d exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZAddOrder 25095c7b51e438db5ff615cb3f7a14dd43f7e1258e772d339403ca2ad7fb56b2 exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZAxioms cf16e94c242cb81b3b0ea1ff99aa26fe7a25e622d03b95ba22c9d90510c03e1f exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZBase e88d0e818a82a726c302cbadf9a60e44da6df07557c3feb38c9299d0a46bb5c1 exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZBits cd75136ce28eec6cc0fe71a0539b05b7a5104a810812c71c00f657a1c2e52c23 exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZDiv 16f301b710232fb8b183187cd967b594c4d2dac015a5d0d90ae33afb80981d8a exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZGcd 7dd3e27ff2035f3902d6099521144a82b42573b82fffc35044995c25ae98776d exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZLog 52a8a9a0bdc2d14b550520dda0b22997a7c675905cc3768de64f5c68c0d590d3 exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZMul 1480ac0e6beef2076b593664c5f0e7b8687ed679bf05c33583f8a8d4f667a81d exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZMulOrder bfe99495beeb077fb15d09f57f573be3fd3ae6d28f03f0ec73e42fed9658b7d4 exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZOrder 0b50fa702a8288b2c05155e0fae19bc043837d71fccb4f238fafb722e933ac3d exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZParity a57f67cb3493a75f044b4ac39500de2d9335f09d75ba42bcffb880f9f8fbfd1d exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZPow 5bcfa76ae1b58d50ecee5423577c4c39fab122f61f594011e8c49a75e04d7445 exit 0 clean
+  checked in this run: Coq.Numbers.NatInt.NZSqrt e5f100b02037c830c70d6e76241bf7ce539a2a40a4cebffc3d9929d59e4363d4 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NAdd 18e182f73015f0b13cedd02bcfc53b8a5d057e20d8089d8acc203c28a142558e exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NAddOrder 5671353dfe177b7e7d64c0391c837a38eaf3094de561e4487c94818dee13efec exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NAxioms 3ba4d421febd3b99f688aa5d17024e1519c6c422a9f430628455f18cb6e64fca exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NBase d30fac432454790f76e39e59c6846885da1d88e3d5e72ef99a7f3ba80440aa61 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NBits f2b5060f884a88b0ee83ee04bb2f7cbc4079a9b895eb591a029bcb42ed24e785 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NDiv 75d7fb8ed0a8252adf8776a4e93c61efc8318b8197aa41634c52651ff682653f exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NDiv0 517f03c4bdc59a877172234336898d53ea48cb11553899a3a8ac9285e181e873 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NGcd ea7d8eefcbdf975db5d11db4d03ea6d1f6843fa218682c81c59279cccdd136c0 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NLcm 8ae927d35518f389b7be85551807cde8eb787c6421226d6e28241d9d1a11aa7a exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NLcm0 e08ca0af8a532edf4d69e3d194322b588295d9b73bbb88ef84f3024f0c8e2d24 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NLog 7d861242cff96e895cfcb1c0791f35bb662b9cce98561fb378baffd2863c6382 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NMaxMin 0a3e4ff4ff9ade4c0963e3070e73c72b545f5a16a531844043b96afca8c2a631 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NMulOrder 1759c47c6e83029cc9673307e0adf3fa28c0beeb24a1233978a49f703880b116 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NOrder 79af9e530170cac006456710dc34e53787f9c854f5132ee568240269b08963e0 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NParity 5da2c2977745c3b9aa9f7f123cceb824c413960430a981e1a826c454ddf95903 exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NPow 4cd695e2d102e636f40d15e84a37a4b9a9da738843a8426c69e7cdb942d1eebd exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NProperties acd8f7fbf884a437d68de72f10b3841ca8469bad122cb89e3ede05e241a1cb3a exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NSqrt 0a5c139094a7ef190e8bbea6e92ef796ad8b93729c4de68d50938fcae828d30c exit 0 clean
+  checked in this run: Coq.Numbers.Natural.Abstract.NSub 242b6023f9bd923cceea52617b9d67302057be9d7483988ea46e11b7470f8aaf exit 0 clean
+  checked in this run: Coq.Numbers.NumPrelude 78542720d3a767f3cbbf9e63e01d46be09dec52361823d760c9c62af3e1bd0c7 exit 0 clean
+  checked in this run: Coq.PArith.BinPos df7d03e0417a23785f8e98c2b3d0d27f52422ad9146bd3b94cbfda0057b1bcea exit 0 clean
+  checked in this run: Coq.PArith.BinPosDef 71480b4908717959b5c6a9372c762f9514f59b61679762ec55690aeb9e4fcc45 exit 0 clean
+  checked in this run: Coq.PArith.PArith 5e8777e2bec75f74e631c9ae87fc7d74a900904c5581cd47bee58728fd0afcc4 exit 0 clean
+  checked in this run: Coq.PArith.POrderedType 86b0db325f216ce7627289c8e6b64491a1b84b35c01a1cca2ec4f6408e3a77e0 exit 0 clean
+  checked in this run: Coq.PArith.Pnat c339b84a6b253cab35e385008ec33809e6ef49a4277554c4d5507ede0f7966ec exit 0 clean
+  checked in this run: Coq.Program.Basics cd3347b2ed070ccb420ee432eadbd3b7ea8aae453873cfde4da1138fb589b1d6 exit 0 clean
+  checked in this run: Coq.Program.Tactics 11b3723899d173e6e90e569c1f273611ab480f1508f365e68340adf4b582f55a exit 0 clean
+  checked in this run: Coq.QArith.QArith f9659337ad35659edb357df2a88be37cb5320c8644ca80f853f0ca4840dc6082 exit 0 clean
+  checked in this run: Coq.QArith.QArith_base f21a20a8b749910a4c3decda22cf9f0c6fcb16baf5e259bfb7bdb8162bd8a48b exit 0 clean
+  checked in this run: Coq.QArith.Qfield 0cd006d208d9ed9ce121a794e7356583efb6ed38f8bc26bc30c5450d3561f1b2 exit 0 clean
+  checked in this run: Coq.QArith.Qreduction 6db0c8cc39460dc89bd72fb241ce91d1d46b46339ee154188f853d5554a125c1 exit 0 clean
+  checked in this run: Coq.QArith.Qring e4143fe6f4fb9f47f651e6fa1408e5e0eb9d930fcbdf5e68b0acc57aaeaf4b08 exit 0 clean
+  checked in this run: Coq.Relations.Operators_Properties 96c2e24cb571cf8cc42bffb09dc291cfcfcff7720d5ca9cfe8ff0d9346a6456c exit 0 clean
+  checked in this run: Coq.Relations.Relation_Definitions 11080484cc3682f893cb21d868b073715f783c73c3fe2e08958ba54a634fbf83 exit 0 clean
+  checked in this run: Coq.Relations.Relation_Operators 32e59c7b1a7f122f557916d70099846dd4fa671615d41ea1e72b1e1edb3ae3da exit 0 clean
+  checked in this run: Coq.Relations.Relations 84a0c5615ca39bced8bf42707afeef93d3176e5a5d9a49fe59048a77f5973d73 exit 0 clean
+  checked in this run: Coq.Setoids.Setoid 5c9f4472026ab1ae93f7f84728c66b5b35f9ec00072e529844cb40a6caef5a7b exit 0 clean
+  checked in this run: Coq.Structures.Equalities 4621d3efe800ea326ef341492e771e485b5aef96e50851eded11a1214e164ddc exit 0 clean
+  checked in this run: Coq.Structures.GenericMinMax d73c7616adf0533f60e6a0c3fbbaa5372f931f77afc92fc6f512e5c9dd09b39e exit 0 clean
+  checked in this run: Coq.Structures.Orders d69e0f8518b2cc7d0722a6849455ac34f09f729979a9f789ab2ed4c4d7383016 exit 0 clean
+  checked in this run: Coq.Structures.OrdersFacts 120d74d7ea1c692954f2a9017e813a23f102dfd4a1cf4069f74bc9b8f7bb97ea exit 0 clean
+  checked in this run: Coq.Structures.OrdersTac 5388d036101bc8f533c20eee7431aebc4d12bb0654524e50530f3cfc3847b380 exit 0 clean
+  checked in this run: Coq.ZArith.BinInt 357169922978d95da3dab9391d86c0248622edc6374167458af43df64e28cd2c exit 0 clean
+  checked in this run: Coq.ZArith.BinIntDef 45eac3a5ec42bc44ee87e7a7256095916bc5106f2b05b51b544e2c62157c64f1 exit 0 clean
+  checked in this run: Coq.ZArith.Wf_Z ebc9185686dbc4a8181b214c1eaf4040da4c72a7d5e74d4bab5116d3989cad62 exit 0 clean
+  checked in this run: Coq.ZArith.ZArith 6d13a4dc32e16bfabffaa1c562c8df663e998f9c9ed6d419167e5034c2403255 exit 0 clean
+  checked in this run: Coq.ZArith.ZArith_base 587e2acce91e03d8ec6c7b466bf5062ec37a50bfd8882b003eb562d50277a9ae exit 0 clean
+  checked in this run: Coq.ZArith.ZArith_dec 2b36153eb4ef8aa62d309c9a7563adaa7248d01460f7c27cbc4da5de6696fb6b exit 0 clean
+  checked in this run: Coq.ZArith.Zabs 031833172344a3d36662343cb50f5571f5052b2c24254db3ee1382e08753b137 exit 0 clean
+  checked in this run: Coq.ZArith.Zbitwise e0efe93bc48ad3435efa020f7dba8a572283164ce339e2cf8d1ac7284a7a3432 exit 0 clean
+  checked in this run: Coq.ZArith.Zbool 9f4284eacebc3523fe6c03b6c633e8c9d47ee28bc88c2b0c71833dd494e6caf6 exit 0 clean
+  checked in this run: Coq.ZArith.Zcompare 1e783dec5c79b7fb1bb0c51e3e9e63780187376af7564dbe3250cdd5f2287b35 exit 0 clean
+  checked in this run: Coq.ZArith.Zcomplements 11931332a2dab575073e4a56ed03d531935a267881615263ac1119cf658edfdf exit 0 clean
+  checked in this run: Coq.ZArith.Zdiv 1ab8d5e5fe669bd2668bd4c28095c3a455eabf940afb35c5e389f9ae331d89b2 exit 0 clean
+  checked in this run: Coq.ZArith.Zeven 35b1a258e4f56bb1439ee940c7910ad8928b7c131e75aff781c1b8d0a09b9999 exit 0 clean
+  checked in this run: Coq.ZArith.Zhints dcf3499d10a233aac6450fe4e9259698f7d128eac6bd14c99ea8509c131e6c63 exit 0 clean
+  checked in this run: Coq.ZArith.Zmax 9875972c23b6faf7db643a077a0dbe24bb1d4f683782110d4746ce2f78d783ee exit 0 clean
+  checked in this run: Coq.ZArith.Zmin 74c8a0c93d4c83bfa05e4fff3ecc0ec185d2b1f0fa82fade5a414c9d83136d79 exit 0 clean
+  checked in this run: Coq.ZArith.Zminmax 040f53018a378d0a3c5e742433dbf4103c72c443aa3607aef84ea0cbebf8e5eb exit 0 clean
+  checked in this run: Coq.ZArith.Zmisc 1d0154fd69ebea0e2ca7dc2cd39281d6aca7c617d524658b6ce946c8df503952 exit 0 clean
+  checked in this run: Coq.ZArith.Znat ac528c1426139fb2c0e189d83ef7f01afe55b1df0e77465505623192f4885c5e exit 0 clean
+  checked in this run: Coq.ZArith.Znumtheory c83e4cc0558d8db63366d688ac0a3546866d9f582d6b660adc84bc1b80b13bc8 exit 0 clean
+  checked in this run: Coq.ZArith.Zorder d36aee337a916ff38f2d6c79d5e6f84c3b71a3fdbef78ad2c05b5fde55d4a26f exit 0 clean
+  checked in this run: Coq.ZArith.Zpow_def 0e0ce193a4720230d8534c9fdaa1af174001971408dc4f98238aaacda6a7d5c5 exit 0 clean
+  checked in this run: Coq.ZArith.Zpower 0b54a11f92026ff2114b1472cc0558dc2081c8d2a19832b23c354dfaad6655c9 exit 0 clean
+  checked in this run: Coq.ZArith.auxiliary d17101bb01f728d3d14b1515d8ceb471f121f9d572013e879d4d8feaacf42d03 exit 0 clean
+  checked in this run: Coq.btauto.Algebra 7148e0d66660e266758e2b74ac24c33107cc742089f887bc64ab6ac3c69591be exit 0 clean
+  checked in this run: Coq.btauto.Btauto c331d6b671ee093eb06fc64ea9ef27455f9a423a05c91bd4e653c72fb1590604 exit 0 clean
+  checked in this run: Coq.btauto.Reflect ecdef29e6abe2e0e4d746c76cc63ebb4e20bfad966313d42aea8442b16830be0 exit 0 clean
+  checked in this run: Coq.micromega.DeclConstant 6812deb3fb27ade948757e732f5e2393f3583fa15d3140749cb27991e7aca400 exit 0 clean
+  checked in this run: Coq.micromega.Env 3ce71765d829e5f240d636239b994bac0526c8c4660a4182cb73bcace041389e exit 0 clean
+  checked in this run: Coq.micromega.EnvRing 496b630f00d273db68614bfe4e9d0223415d5691f3d6a6f874111889826960cb exit 0 clean
+  checked in this run: Coq.micromega.Lia da4edf72be910a94eef741a8a8929738291015e42f6360884389f3d0bce32961 exit 0 clean
+  checked in this run: Coq.micromega.OrderedRing 2c4987da4c4e095f26e9bb358a1337a3693123292eb19193414702d661292364 exit 0 clean
+  checked in this run: Coq.micromega.Refl 8a7d05d1434fa945d9bba7f88f3ed9eb77a70d4ea51f088efab98ab4b55c48b2 exit 0 clean
+  checked in this run: Coq.micromega.RingMicromega 427afca35cec5f18aa9bbb734c4f75e826891c2b72f47e7fa6b56efeae0b5ff6 exit 0 clean
+  checked in this run: Coq.micromega.Tauto dca1575cc4b3fe9f000ff954f16fd05c4a561072c5ac9c10bdfa6883cd1b1ed2 exit 0 clean
+  checked in this run: Coq.micromega.VarMap 80f92f2ad7f994ba8d2aebcc4474743c014744b7c7ab4df59b3022597357ea30 exit 0 clean
+  checked in this run: Coq.micromega.ZArith_hints 2504c8899219e088dfeca8c7368d449055c9269e16079533f7ee14a3cee60328 exit 0 clean
+  checked in this run: Coq.micromega.ZCoeff 6c3fa33854c82ba37c320117c5366a5765d4a4e5f6f349413d995a505d68ef3c exit 0 clean
+  checked in this run: Coq.micromega.ZMicromega 4d07e513448f3f7a527d79a16f6c4c7e23e749db0910c6526e9f6c6453288813 exit 0 clean
+  checked in this run: Coq.micromega.Zify 8a876191dd6f7b0238f3428dea616a3b718f35eb5e45d6394366bad250f3a869 exit 0 clean
+  checked in this run: Coq.micromega.ZifyClasses d6b994a073046fb59c4d1f4c272978e27c5b256e7c97030a26676cc48cec6d65 exit 0 clean
+  checked in this run: Coq.micromega.ZifyInst e84509a0360a570c4a2288a0017ceecde032a2251a43d4f523b9865345cf9cc2 exit 0 clean
+  checked in this run: Coq.micromega.Ztac da01251d671effcc87ef57e033dc036cbb9f723b250755e2506bb7b75ee51341 exit 0 clean
+  checked in this run: Coq.omega.OmegaLemmas 8f8892940e374a5a644a90ea16cdd71d9c3722b5a434b5e5f1443c00e087c57d exit 0 clean
+  checked in this run: Coq.omega.PreOmega df76c2a96557ffd8ff7049097c19e0323561479a50cc2f6783057c5c28d2e842 exit 0 clean
+  checked in this run: Coq.setoid_ring.ArithRing 07c7606046c439dcc4fc306a897c6fdf13f2fabc81d69e3fa1ca2c745ded8c44 exit 0 clean
+  checked in this run: Coq.setoid_ring.BinList c48cc34137b8b1c6dd722f743fe4f969604d6543b6b8f1513b6b0acf49103296 exit 0 clean
+  checked in this run: Coq.setoid_ring.Field a82199083d518edcfae2e117afa0c5d6cbdddc274a88fbedbab9ca692634dfb9 exit 0 clean
+  checked in this run: Coq.setoid_ring.Field_tac ad3ec0d3adf2919dad4bc402eaa960d6f8d396a3a6ff157f3ec7913e0c3c5623 exit 0 clean
+  checked in this run: Coq.setoid_ring.Field_theory 4e6c09e0588ef94de49a9bc1bd23487b9df8416cd9faa3ce348e3e4dc5b5c39b exit 0 clean
+  checked in this run: Coq.setoid_ring.InitialRing 9419a5a6e4d47bda36413b281485438885491a822e4a1518c5647b5655648e8d exit 0 clean
+  checked in this run: Coq.setoid_ring.NArithRing a8de99df35d885680ad679abb509fba663ef421a9ff9c88d7f1747478c11c168 exit 0 clean
+  checked in this run: Coq.setoid_ring.Ring 2a06a89d89214ea3036f17783b60e21e99d1d51ed102099d6d9a78bfe52f0886 exit 0 clean
+  checked in this run: Coq.setoid_ring.Ring_base 40fd2dd1c279af4f6fd222731eda63a2f2508cfbf606f51f86e415a5e4012753 exit 0 clean
+  checked in this run: Coq.setoid_ring.Ring_polynom 22b033955a89ae98f2702ca6a291022fdd35ecc2955e5ccd2679b1270cb0ac3c exit 0 clean
+  checked in this run: Coq.setoid_ring.Ring_tac d1278297b52d49f5e3083cc3a0938c6beac231e6a78527cc668703794569ae5d exit 0 clean
+  checked in this run: Coq.setoid_ring.Ring_theory de920707467cf2e7fe2a1736555c8228f089735060d6644a1c6634d913924f8d exit 0 clean
+  checked in this run: Coq.setoid_ring.ZArithRing 79f04543da0a43c5bc8e4597f9cd13981e47ddfde1b78acabc5679ef958b576c exit 0 clean
+  checked in this run: Coq.ssr.ssrclasses 4ec696b01d03d5fded86262974e7179f5b319afe6f353218e18c8a462a9833d3 exit 0 clean
+  checked in this run: Coq.ssr.ssrsetoid ad8b4729f1d220b49819f2ecbf335de4aa528c58a61fad358fb88bd104a696b4 exit 0 clean
+  checked in this run: Coq.ssr.ssrunder f38a3de14bebf20a98d989cb448f33122966d8050f182223691311e7887ec97a exit 0 clean
+  closure: every outside library passed coqchk -norec, unsafe <none> ok  182 libraries by the sha256 of their files: 0 from the log, 182 checked in this run
+  plant eight-is-nine refused                                    ok  Rayline7 exit 1: allb (chk chi8) (quads 8) = true a, b, c, d : nat Hab : a < b Hbc : b < c Hcd : c < d Hd : d < 9 The term "Hd" has type "d < 9" while it is expected to have type "d < 8".
+  plant lift-no-f4 refused                                       ok  Rayline7 exit 1: File "/tmp/gate5-mw3h__zn/plant/lift-no-f4/rayline7/Rayline7.v", line 421, characters 6-10: Error: Not an inductive goal with 2 constructors.
+  plant nine-is-eight refused                                    ok  Rayline7 exit 1: vironment chi : nat -> nat -> ray H : GP 8 chi The term "H" has type "GP 8 chi" while it is expected to have type "GP (6 + 3) chi" (cannot unify "d < 6 + 3" and "d < 8").
+  nothing written to the tree outside out5 and the library log   ok  36 files as they were
+RAYLINE7 GATE5 HELD: 28 of 28  [anchor 8c5b67c6214647da]
+GATE5-EXIT rayline7 0
+PILOT-WALL-SECONDS 383
+library log lines after the run: 182
+=== END pilot rayline7 2026-12-14T02:31:47Z; the verdict is judged on the host
+[heavy_run] capped run: 2 process(es) ran in the job, job peak counter 67 MB, cap 3 GB
+[heavy_run] 2026-12-14T02:31:47Z: rl-s12-pilot-run1 released the lock
+heavy_run exit 0

@@ -1,0 +1,132 @@
+Title: The Ray Line over H7.
+Note: Tables of three rays (0 is +, 1 is -, 2 is |) on the pairs of n things. A table passes when every four things pass the three-term test of H7, the field of seven elements with its cubes divided out.
+Note: Lines are grown one point at a time in normal form, 20 trits for eight points. Each carries the coordinates of its points over F7 and over F4 as base-8 digits, or -1 when it has none.
+Note: The two claims cite theorems proved in Coq in scratch (RAYLINE7, a candidate); the run also checks them.
+§1 Let maxpts be 9.
+§2 Let z3 be a list of 27 copies of 0.
+§3 Let rx be 0.
+§4 Let ry be 0.
+§5 Let rz be 0.
+§6 For each ux from 1 to 6, do the following.
+§6.1 Set rx to the quotient of the remainder of ux times ux by 7 by 2.
+§6.2 For each uy from 1 to 6, do the following.
+§6.2.1 Set ry to the quotient of the remainder of uy times uy by 7 by 2.
+§6.2.2 For each uz from 1 to 6, do the following.
+§6.2.2.1 Set rz to the quotient of the remainder of uz times uz by 7 by 2.
+§6.2.2.2 If the remainder of ux plus uy plus uz by 7 is 0, set item (rx times 9 plus ry times 3 plus rz plus 1) of z3 to 1.
+§7 Let add4 be the list 0, 1, 2, 3, 1, 0, 3, 2, 2, 3, 0, 1, 3, 2, 1 and 0.
+§8 Let pow3 be a list of 1 copies of 1.
+§9 For each i3 from 1 to 28, do the following.
+§9.1 Append 3 times item i3 of pow3 to pow3.
+§10 Let pow8 be a list of 1 copies of 1.
+§11 For each i8 from 1 to 9, do the following.
+§11.1 Append 8 times item i8 of pow8 to pow8.
+§12 Let tbl be a list of 36 copies of 0.
+§13 Let words be a list of 1 copies of 0.
+§14 Let k7s be a list of 1 copies of 8.
+§15 Let k4s be a list of 1 copies of 8.
+§16 Let lo be 1.
+§17 Let hi be 1.
+§18 Let lo8 be 1.
+§19 Let hi8 be 0.
+§20 Let wd be 0.
+§21 Let k7 be 0.
+§22 Let k4 be 0.
+§23 Let tp be 0.
+§24 Let op be 0.
+§25 Let base be 0.
+§26 Let rows be 0.
+§27 Let tb be 0.
+§28 Let ob be 0.
+§29 Let tc be 0.
+§30 Let ok be 0.
+§31 Let x1 be 0.
+§32 Let x2 be 0.
+§33 Let x3 be 0.
+§34 Let g7 be 0.
+§35 Let g4 be 0.
+§36 Let fits be 0.
+§37 Let xa be 0.
+§38 Let dd be 0.
+§39 Let rd be 0.
+§40 Let ss be 0.
+§41 Let c7 be 0.
+§42 Let c4 be 0.
+§43 Let c0 be 0.
+§44 Let total be 0.
+§45 Say "ray lines over H7, grown one point at a time".
+§46 For each np from 3 to maxpts minus 1, do the following.
+§46.1 Set tp to the quotient of np times (np minus 1) by 2.
+§46.2 Set op to (the quotient of (np minus 1) times (np minus 2) by 2) minus 1.
+§46.3 Set base to item (op plus 1) of pow3.
+§46.4 Set rows to item np of pow3.
+§46.5 Set hi to the length of words.
+§46.6 For each ix from lo to hi, do the following.
+§46.6.1 Set wd to item ix of words.
+§46.6.2 Set k7 to item ix of k7s.
+§46.6.3 Set k4 to item ix of k4s.
+§46.6.4 For each b1 from 3 to np minus 1, do the following.
+§46.6.4.1 Set tb to the quotient of b1 times (b1 minus 1) by 2.
+§46.6.4.2 Set ob to (the quotient of (b1 minus 1) times (b1 minus 2) by 2) minus 1.
+§46.6.4.3 For each a1 from 1 to b1 minus 1, do the following.
+§46.6.4.3.1 Set item (tb plus a1 plus 1) of tbl to the remainder of (the quotient of wd by item (ob plus a1) of pow3) by 3.
+§46.6.5 For each row from 0 to rows minus 1, do the following.
+§46.6.5.1 For each a2 from 1 to np minus 1, do the following.
+§46.6.5.1.1 Set item (tp plus a2 plus 1) of tbl to the remainder of (the quotient of row by item a2 of pow3) by 3.
+§46.6.5.2 Set ok to 1.
+§46.6.5.3 For each ic from 2 to np minus 1, do the following.
+§46.6.5.3.1 If ok is 1, do the following.
+§46.6.5.3.1.1 Set tc to the quotient of ic times (ic minus 1) by 2.
+§46.6.5.3.1.2 For each ib from 1 to ic minus 1, do the following.
+§46.6.5.3.1.2.1 If ok is 1, do the following.
+§46.6.5.3.1.2.1.1 Set tb to the quotient of ib times (ib minus 1) by 2.
+§46.6.5.3.1.2.1.2 For each ia from 0 to ib minus 1, do the following.
+§46.6.5.3.1.2.1.2.1 Set x1 to the remainder of item (tb plus ia plus 1) of tbl plus item (tp plus ic plus 1) of tbl by 3.
+§46.6.5.3.1.2.1.2.2 Set x2 to the remainder of item (tc plus ia plus 1) of tbl plus item (tp plus ib plus 1) of tbl by 3.
+§46.6.5.3.1.2.1.2.3 Set x3 to the remainder of item (tp plus ia plus 1) of tbl plus item (tc plus ib plus 1) of tbl by 3.
+§46.6.5.3.1.2.1.2.4 If item (x1 times 9 plus x2 times 3 plus x3 plus 1) of z3 is 0, set ok to 0.
+§46.6.5.4 If ok is 1, do the following.
+§46.6.5.4.1 Append wd plus row times base to words.
+§46.6.5.4.2 Set g7 to -1.
+§46.6.5.4.3 If k7 is at least 0, do the following.
+§46.6.5.4.3.1 For each x7 from 0 to 6, do the following.
+§46.6.5.4.3.1.1 If g7 is less than 0, do the following.
+§46.6.5.4.3.1.1.1 Set fits to 1.
+§46.6.5.4.3.1.1.2 For each a7 from 1 to np minus 1, do the following.
+§46.6.5.4.3.1.1.2.1 Set xa to the remainder of (the quotient of k7 by item a7 of pow8) by 8.
+§46.6.5.4.3.1.1.2.2 Set dd to the remainder of xa minus x7 by 7.
+§46.6.5.4.3.1.1.2.3 Set rd to the quotient of the remainder of dd times dd by 7 by 2.
+§46.6.5.4.3.1.1.2.4 If dd is 0 or rd is not item (tp plus a7 plus 1) of tbl, set fits to 0.
+§46.6.5.4.3.1.1.3 If fits is 1, set g7 to k7 plus x7 times item np of pow8.
+§46.6.5.4.4 Append g7 to k7s.
+§46.6.5.4.5 Set g4 to -1.
+§46.6.5.4.6 If k4 is at least 0, do the following.
+§46.6.5.4.6.1 For each x4 from 0 to 3, do the following.
+§46.6.5.4.6.1.1 If g4 is less than 0, do the following.
+§46.6.5.4.6.1.1.1 Set fits to 1.
+§46.6.5.4.6.1.1.2 For each a4 from 1 to np minus 1, do the following.
+§46.6.5.4.6.1.1.2.1 Set xa to the remainder of (the quotient of k4 by item a4 of pow8) by 8.
+§46.6.5.4.6.1.1.2.2 Set ss to item (xa times 4 plus x4 plus 1) of add4.
+§46.6.5.4.6.1.1.2.3 If ss is 0 or ss minus 1 is not item (tp plus a4 plus 1) of tbl, set fits to 0.
+§46.6.5.4.6.1.1.3 If fits is 1, set g4 to k4 plus x4 times item np of pow8.
+§46.6.5.4.7 Append g4 to k4s.
+§46.7 Set lo to hi plus 1.
+§46.8 Set hi to the length of words.
+§46.9 Set c7 to 0.
+§46.10 Set c4 to 0.
+§46.11 Set c0 to 0.
+§46.12 For each jx from lo to hi, do the following.
+§46.12.1 If item jx of k7s is at least 0, increase c7 by 1.
+§46.12.2 Otherwise, if item jx of k4s is at least 0, increase c4 by 1.
+§46.12.3 Otherwise, increase c0 by 1.
+§46.13 Say "points " followed by np plus 1 followed by ": lines " followed by hi minus lo plus 1 followed by ", from F7 " followed by c7 followed by ", from F4 only " followed by c4 followed by ", from neither " followed by c0.
+§46.14 We claim that c0 is 0, by the theorem "RL7_LIFT: a table over H7 that passes the four-point test comes from points over F7 or over F4".
+§46.15 If np plus 1 is 8, do the following.
+§46.15.1 Set lo8 to lo.
+§46.15.2 Set hi8 to hi.
+§46.16 If np plus 1 is 9, do the following.
+§46.16.1 We claim that hi minus lo plus 1 is 0, by the theorem "RL7_NINE: no table over H7 passes the four-point test on nine things".
+§47 For each j8 from lo8 to hi8, do the following.
+§47.1 Say "word " followed by item j8 of words.
+§47.2 Increase total by item j8 of words.
+§48 Say "sum of the eight-point words: " followed by total.
