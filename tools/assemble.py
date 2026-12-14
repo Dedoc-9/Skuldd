@@ -16,7 +16,7 @@
 import argparse, hashlib, os, re, subprocess, sys
 sys.dont_write_bytecode = True
 
-KERNEL_SKIP_DIRS = {'out4', 'build', 'libcache', '__pycache__', 'wd'}
+KERNEL_SKIP_DIRS = {'out4', 'out5', 'build', 'libcache', '__pycache__', 'wd'}   # out4, out5: gate outputs
 KERNEL_SKIP_SUFFIXES = ('.vo', '.vos', '.vok', '.glob', '.aux', '.pyc', '.cache')
 # (workspace-relative source, repository-relative destination); a directory is copied whole under the same skip rules
 # The law statement draft, its sidecar, its printed terms and the T2 transcription of it (kernel/law/,

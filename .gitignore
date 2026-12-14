@@ -9,5 +9,6 @@
 __pycache__/
 kernel/coq/libcache/
 kernel/coq/*/out4/
+kernel/coq/*/out5/
 
 # orlog/ and verdandi/ carry their own .gitignore, which apply inside them.
