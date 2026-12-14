@@ -1,0 +1,46 @@
+{
+ "name": "RAYLINE7",
+ "tier": "noaxiom",
+ "deps": [],
+ "files": [
+  "RAYLINE7_Statement.v",
+  "Rayline7.v",
+  "Closed.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "RAYLINE7_Statement.v",
+  "sha256": "d02ca01050118db42ed6ab7c227103f2d809b6e398b6a174603a8790e708314a"
+ },
+ "note": "A candidate folder in the kernel's shape, scratch (ext-work/rl). Tier noaxiom: the fifth gate form's tier (RL-2 (c)), whose identity must print exactly 'Closed under the global context'. Split from ext-work/pioneer1/coq/rayline7 (RL-3 (a)); the plants are pioneer1's, their 'what' texts as written there (their run paths are pioneer1's runs/). coq2 (2026-12-14): Rayline7.v is version 2, its five recursive definitions written with nat_rect and list_rect (the kernel's ruling Q4); the plants' lines moved by the seven lines its header gained.",
+ "plants": {
+  "lift-no-f4": {
+   "replace": {
+    "RAYLINE7_Statement.v": "plants/RAYLINE7_Statement_lift_no_f4.v"
+   },
+   "fails": "Rayline7",
+   "text": "rayline7/Rayline7.v\", line 421, characters",
+   "class": "claim",
+   "what": "RL7_LIFT without 'or F_4'. KNOWN FALSE: MEASURED on the lists tried (runs/model2-audit-run1.txt, candidates at five points: F4 only 2; runs/tower-run1.txt: the F_4 and F_7 families share no table), ARGUED for every point list over F_7 (rescaling to normal form; not a Coq theorem). Refused in RL7_LIFT_proof at its first 'left': the goal is no longer a disjunction."
+  },
+  "nine-is-eight": {
+   "replace": {
+    "RAYLINE7_Statement.v": "plants/RAYLINE7_Statement_nine_is_eight.v"
+   },
+   "fails": "Rayline7",
+   "text": "rayline7/Rayline7.v\", line 410, characters",
+   "class": "claim",
+   "what": "RL7_NINE with eight for nine. KNOWN FALSE, PROVED: RL7_EIGHT_proof gives a table that passes on eight things. Refused in RL7_NINE_proof where the hypothesis GP 8 chi is offered for GP (6 + 3) chi."
+  },
+  "eight-is-nine": {
+   "replace": {
+    "RAYLINE7_Statement.v": "plants/RAYLINE7_Statement_eight_is_nine.v"
+   },
+   "fails": "Rayline7",
+   "text": "rayline7/Rayline7.v\", line 445, characters",
+   "class": "claim",
+   "what": "RL7_EIGHT with nine for eight. KNOWN FALSE, PROVED: RL7_NINE_proof. Refused in RL7_EIGHT_proof where the bound d < 9 is offered for d < 8."
+  }
+ }
+}

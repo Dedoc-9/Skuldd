@@ -1,0 +1,15 @@
+# FROZEN5 of rayline7s: a manifest of the sources gate5.py judges, written after the proofs (the older FROZEN.txt, written before the proofs, is kept beside it); each line is sha256, two spaces, path from the tree's root; the sha256 of this file is the anchor, to be recorded outside the tree.
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  gate/expected-pa-noaxiom.txt
+27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9  gate/gate5.py
+c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b  gate/strict_read5.py
+ef852d61bd8eef54f92f3859ae04ce9b68fb4f0558d0c07f179760e7e243736e  rayline7/Closed.v
+6d7b0a5ff2081a0c003856d1b5d0a2a450c5b1dd62eb11f4d10eeba39d98726f  rayline7/Identity.v
+d02ca01050118db42ed6ab7c227103f2d809b6e398b6a174603a8790e708314a  rayline7/RAYLINE7_Statement.v
+fc1be35873cdaed4815590bdb28322dbdaae7e6280ff89131401a4a2f1d15f98  rayline7/Rayline7.v
+e5dacf862fa6f1079d98bb7aac975c2970995d117b607af542080404d4d3a311  rayline7/gate.json
+02b52920d15ccf465a18f3d37e2cb50cd65d529c9a7bda5b3f337db1b146541c  rayline7s/ClosedS.v
+44c22a38a5564b727b13a9c76c51e6cc4b4811b4de9f0e5c7f6fac0f3ade0d27  rayline7s/Identity.v
+f2648a55091e26a25bdda76bc5712497c26bf4b40f967c222632f7d8eed76d90  rayline7s/RAYLINE7S_Statement.v
+d0b74c6eb4fa644351d67179280ccd315c587beeab67847374f2d6e3d8669bc3  rayline7s/Rayline7s.v
+76fff41f07cc65ede32967508131bb80062bd65ac9cb3b7c1a4c8ecdaed81765  rayline7s/gate.json
+a8aec56483b6500d27156d4cff84f61a726f6a7ed381b1db5f54c28a09ac4c6e  rayline7s/plants/RAYLINE7S_Statement_exact_no_f4.v

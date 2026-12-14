@@ -70,7 +70,10 @@
 # authors' model family); and PREDICTIONS-inventory-18.txt, which adds no case and is in SUPERSEDING: written for
 # the tree that adds the folder sincos32c (no Successors row), it predicts again each case of
 # PREDICTIONS-inventory-17.txt with the same row of sincos32c beside sqrt32cr's, after those cases had run once on
-# that tree, as its header says;
+# that tree, as its header says; and PREDICTIONS-inventory-19.txt, which adds no case and is in SUPERSEDING: written
+# for the tree that adds the folders rayline7, rayline7s and rayline7w (the fifth gate form; no Successors row), it
+# predicts again each case of PREDICTIONS-inventory-18.txt with the same rows of those three folders, in folder
+# order, after those cases had run once on that tree, as its header says;
 # their plants and decoys must be exactly the ones defined here. Last line: "TEST inventory HELD: n of n cases" or
 # "TEST inventory FAILED: k of n cases failed"; exit 0 only when every case held.
 #
@@ -104,12 +107,13 @@ PREDICTIONS = ('PREDICTIONS-inventory.txt', 'PREDICTIONS-inventory-2.txt', 'PRED
                'PREDICTIONS-inventory-7.txt', 'PREDICTIONS-inventory-8.txt', 'PREDICTIONS-inventory-9.txt',
                'PREDICTIONS-inventory-10.txt', 'PREDICTIONS-inventory-11.txt', 'PREDICTIONS-inventory-12.txt',
                'PREDICTIONS-inventory-13.txt', 'PREDICTIONS-inventory-14.txt', 'PREDICTIONS-inventory-15.txt',
-               'PREDICTIONS-inventory-16.txt', 'PREDICTIONS-inventory-17.txt', 'PREDICTIONS-inventory-18.txt')
+               'PREDICTIONS-inventory-16.txt', 'PREDICTIONS-inventory-17.txt', 'PREDICTIONS-inventory-18.txt',
+               'PREDICTIONS-inventory-19.txt')
 # Files that predict earlier cases again on a later tree: each case such a file names must be one an earlier file
 # predicts, with the same id and name, named once there; its lines then replace the earlier ones. A case named twice
 # anywhere else is refused.
 SUPERSEDING = ('PREDICTIONS-inventory-14.txt', 'PREDICTIONS-inventory-16.txt', 'PREDICTIONS-inventory-17.txt',
-               'PREDICTIONS-inventory-18.txt')
+               'PREDICTIONS-inventory-18.txt', 'PREDICTIONS-inventory-19.txt')
 COPIED = ('kernel/coq', 'verdandi/mathkernel/F32', 'THEOREMS.md')
 ANCHORS = 'kernel/coq/ANCHORS.md'
 Z_GATE = 'kernel/coq/sincos32z/gate.json'

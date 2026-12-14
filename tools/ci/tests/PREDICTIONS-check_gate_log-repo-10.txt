@@ -1,0 +1,16 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: the cases of the ray line's landing (scratch, the
+# CJ-1 (a) work). The honest cases of the folders rayline7, rayline7s and rayline7w, which the test builds for every
+# kernel/coq/<folder>/gate.json (as repo-9 holds those of sincos32c); these three are gated in the fifth form (tier
+# noaxiom), and the test writes their consoles in gate5.py's form. test_check_gate_log.py reads it in the --repo-data
+# mode only (PRED_REPO_ADDENDA); it names no case the other files name. Written by the builder (the assistant, Opus
+# 5.5) on 2026-12-14 (UTC); its sha256 is recorded in the builder's anchors file, and no line changes after it. A case
+# whose result differs from its line stays red and is explained. Blind for the test as taught the fifth form: the
+# six cases ran once before, on the landed tree with the test not yet taught, where they failed only for want of a
+# prediction ("no prediction"); the taught test has not run them. The prediction rests on the test's own header: its
+# honest consoles hold rows 11, 12, 14 and 15 by construction.
+h-repo-rayline7 | none | honest console built from the tree: rayline7
+h-repo-rayline7s | none | honest console built from the tree: rayline7s
+h-repo-rayline7w | none | honest console built from the tree: rayline7w
+h-repo-job-rayline7 | none | the honest console as a job log: rayline7
+h-repo-job-rayline7s | none | the honest console as a job log: rayline7s
+h-repo-job-rayline7w | none | the honest console as a job log: rayline7w

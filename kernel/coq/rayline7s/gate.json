@@ -1,0 +1,30 @@
+{
+ "name": "RAYLINE7S",
+ "tier": "noaxiom",
+ "deps": [
+  "rayline7"
+ ],
+ "files": [
+  "RAYLINE7S_Statement.v",
+  "Rayline7s.v",
+  "ClosedS.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "RAYLINE7S_Statement.v",
+  "sha256": "f2648a55091e26a25bdda76bc5712497c26bf4b40f967c222632f7d8eed76d90"
+ },
+ "note": "A candidate folder in the kernel's shape, scratch (ext-work/rl). Tier noaxiom (RL-2 (c)). Split from ext-work/pioneer1/coq/rayline7 (RL-3 (a)): the statement is carried byte for byte (FROZEN.txt here is a note naming its scratch freeze record); Rayline7s.v and ClosedS.v differ from pioneer1's in one import line each. The plant is pioneer1's; its 'text' names this folder.",
+ "plants": {
+  "exact-no-f4": {
+   "replace": {
+    "RAYLINE7S_Statement.v": "plants/RAYLINE7S_Statement_exact_no_f4.v"
+   },
+   "fails": "Rayline7s",
+   "text": "rayline7s/Rayline7s.v\", line 123, characters",
+   "class": "claim",
+   "what": "RL7_EXACT without 'or F_4'. KNOWN FALSE on the grounds of lift-no-f4. Refused in RL7_EXACT_proof at its first branch, where RL7_LIFT_proof proves a disjunction."
+  }
+ }
+}
