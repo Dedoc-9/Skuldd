@@ -1364,3 +1364,59 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Grade: MEASURED
 - Proof again: never: a text search, a count and the reading of a console are measured on the files and runs as they
   stand, not proved
+
+### B124 RAYLINE7, RAYLINE7S, RL7_CODE: trust in Coq and the image
+- Claim: `rayline7.RAYLINE7_Statement.RAYLINE7`, `rayline7s.RAYLINE7S_Statement.RAYLINE7S` and
+  `rayline7w.RL7_CODE_Statement.RL7_CODE`, each implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAYLINE7.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the container image the three gates ran in; each gate ran on
+  one host, on a copy of the folder tree; the image is not CI's (its library files differ from CI's expected
+  list, measured on one host), so the gate-log check against CI's list is not measured here: the pull request's
+  own CI run first exercises it
+- Kind: trust
+- Covers beyond: each gate held under its anchor, Print Assumptions exactly "Closed under the global context", every
+  module rechecked by coqchk -norec with unsafe sections <none> (MEASURED, the consoles under
+  `kernel/records/rayline7/`); the outside libraries were taken from the library log, not checked in those runs; the
+  pilot with `--recheck` checked all 182 afresh for `rayline7` and held 28 of 28 in 383 s (MEASURED, one run, on
+  version 2 of `kernel/coq/rayline7/Rayline7.v`; version 1's pilot took 388 s)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B125 RAYLINE7, RL7_CODE: the layer from Coq to the law and to C
+- Claim: the counts 5, 22, 60, 120, 120, 0 and the 120 words, as the law and the sweep print them
+- Claimed in: `docs/engineering/RAYLINE7.md`, `kernel/records/rayline7/README.md`
+- Stop: the law (an Orlog program) and the sweep (a C program) are not Coq's definitions; that their tables are the
+  statement's `zero3` and their words the statement's `word_chi` is argued, not proved
+- Kind: layer
+- Covers beyond: RL7_CODE proves the 120 words in Coq (GATED, `rayline7w.RL7_CODE_Statement.RL7_CODE`); the
+  law's 120 words equal the sweep's list and the model's, and its 128 lines equal the model's, on Python,
+  C99 and Rust at the pinned commit (MEASURED,
+  `kernel/records/rayline7/`); the counts per number of things are computed inside the proof of RAYLINE7 but not
+  stated in Coq
+- Grade: GATED, MEASURED, ARGUED
+- Proof again: later: a statement of the counts in Coq would move the counts across; the programs stay measured
+
+### B126 RAYLINE7, RAYLINE7S: the input class (F_7 only)
+- Claim: `rayline7.RAYLINE7_Statement.RAYLINE7`, `rayline7s.RAYLINE7S_Statement.RAYLINE7S`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAYLINE7.md`
+- Stop: the statements are about F_7 with its cubes divided out; over F_13 with its cubes divided out the lift
+  statement is false
+- Kind: input class
+- Covers beyond: nothing in this tree; over F_13 / cubes the same statement is reported to fail (the evidence
+  block of `docs/engineering/RAYLINE7.md`, one script, not rerun, not stated in Coq); no other field is stated
+  or measured
+- Grade: NOT_MEASURED
+- Proof again: never: over F_13 the statement is reported false; any other field needs a new statement
+
+### B127 RAYLINE7, RAYLINE7S, RL7_CODE: the model (a table as a function)
+- Claim: the three statements
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAYLINE7.md`
+- Stop: a table is a function from pairs of natural numbers to rays, read only at a < b < n; the statements say
+  nothing of its values elsewhere; RL7_CODE's numbering of the pairs is the statement's own definition
+- Kind: model
+- Covers beyond: the normal form and the numbering are definitions of the statement files
+  (`kernel/coq/rayline7/RAYLINE7_Statement.v`, `kernel/coq/rayline7s/RAYLINE7S_Statement.v`,
+  `kernel/coq/rayline7w/RL7_CODE_Statement.v`), read there: RAYLINE7 and RAYLINE7S by their author only,
+  RL7_CODE by its author and one reader of one model family
+- Grade: ARGUED
+- Proof again: never: a model is chosen, not proved

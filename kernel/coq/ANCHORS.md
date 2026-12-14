@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Anchors
 
-An anchor is the sha256 of a gated folder's freeze list, `kernel/coq/<folder>/FROZEN4.txt`; a gated folder is a folder
-of `kernel/coq/` that holds a `gate.json`. A folder's gate is given its anchor and compares it with the freeze list it
-reads (the row `freeze list is the anchored one` of `gate/gate4.py`), so a change that rewrites both a folder's sources
+An anchor is the sha256 of the folder's freeze list (`FROZEN4.txt`, or `FROZEN5.txt` for the noaxiom tier),
+`kernel/coq/<folder>/FROZEN4.txt` or `kernel/coq/<folder>/FROZEN5.txt`; a gated folder is a folder of `kernel/coq/` that
+holds a `gate.json`. A folder's gate is given its anchor and compares it with the freeze list it reads (the row
+`freeze list is the anchored one` of `gate/gate4.py`, or of `gate/gate5.py` for the noaxiom tier), so a change that
+rewrites both a folder's sources
 and its freeze list fails against the anchor. That holds only when the anchor comes from outside the checkout being
 judged: CI gives each gate the value of a repository Actions variable, `MK_ANCHOR_<FOLDER>` (the folder's name in
 capitals). This file is not where that value comes from.
@@ -17,8 +19,11 @@ owner on 2026-12-01; he sets it as an Actions variable after the first CI run of
 (ruling NP-22 (a)). That of `sqrt32cr` was minted by the owner on 2026-12-05; he sets it as an Actions variable
 before the first push of the pull request that adds the folder (ruling LS-4 (a)). That of `sincos32c` was minted
 by the owner on 2026-12-07; he set it as an Actions variable on 2026-12-07 (UTC), before the first push of the
-pull request that adds the folder (by his report). Each value
-is the sha256 of its folder's `FROZEN4.txt` in this tree. `tools/ci/inventory.py` checks that the table has
+pull request that adds the folder (by his report). Those of `rayline7`, `rayline7s` and `rayline7w` were minted
+by the owner on 2026-12-14 and set as Actions variables on 2026-12-14 (UTC), before the first push of the pull
+request that adds the folders (by the owner's report). Each value
+is the sha256 of the folder's freeze list (`FROZEN4.txt`, or `FROZEN5.txt` for the noaxiom tier) in this tree.
+`tools/ci/inventory.py` checks that the table has
 exactly one row per gated folder and none for another folder, that each row names its folder's variable and a
 record, that no line outside the table reads as a table line and no line under it reads as one more row as GitHub
 reads tables, that the file holds no block quote and no list item holding a bar, which its reader does not open (the
@@ -27,7 +32,7 @@ Markdown that script's header names (among its rules: no HTML after line 1, no s
 fence, no character outside printable ASCII, no left square bracket, no number sign before a blank or a line's end
 but on a top-level heading's line, and no line of equals signs or hyphens only under a line that is not blank), and
 that each value is the sha256 of that folder's
-`FROZEN4.txt`. A folder, its freeze list and its row here
+freeze list (`FROZEN4.txt`, or `FROZEN5.txt` for the noaxiom tier). A folder, its freeze list and its row here
 changed together still pass that check: such a change fails only against the variable, which is why the variable, not
 this file, is the anchor. This file is itself a CI judge file (`tools/ci/judge_digest.py`), so a change to its prose
 or its Record column moves `MK_ANCHOR_CI` too.
@@ -36,10 +41,11 @@ or its Record column moves `MK_ANCHOR_CI` too.
 (`tools/ci/judge_digest.py`), which the owner sets after review. It anchors no folder, and this file holds no value for
 it. So no gated folder may be named `ci`: the inventory refuses one, whose variable would be `MK_ANCHOR_CI`.
 
-To check a row: `sha256sum kernel/coq/<folder>/FROZEN4.txt`, then compare with the row and with the variable in the
+To check a row: `sha256sum kernel/coq/<folder>/FROZEN4.txt` (`FROZEN5.txt` for the noaxiom tier), then
+compare with the row and with the variable in the
 repository's settings (Secrets and variables, Actions, Variables).
 
-| Folder | Variable | sha256 of FROZEN4.txt | Record |
+| Folder | Variable | sha256 of the folder's freeze list (FROZEN4.txt, or FROZEN5.txt for the noaxiom tier) | Record |
 |---|---|---|---|
 | `f32` | `MK_ANCHOR_F32` | `53880a185dd4b23539f38a446d94f16dcb1f1cf1f69a061c78ec32c1f23ca002` | set by the owner on 2026-11-17 local time (2026-11-18 UTC) |
 | `p32` | `MK_ANCHOR_P32` | `9adba8eecba84425d258869e9a644622281644a1adcf4ebc40b147390ac7ee45` | set by the owner on 2026-11-17 local time (2026-11-18 UTC) |
@@ -65,3 +71,6 @@ repository's settings (Secrets and variables, Actions, Variables).
 | `dxsqrt32` | `MK_ANCHOR_DXSQRT32` | `197e668823d112c61acbf5fcf2bb6e9b6ce59bb86f76abc9b8a8b63ca73c3409` | minted by the owner on 2026-12-01; the owner sets the Actions variable after the first CI run of the pull request that adds this folder (ruling NP-22 (a)) |
 | `sqrt32cr` | `MK_ANCHOR_SQRT32CR` | `a4065047ee4a5435c56ec79bd40e836000c7e6805619e481b46c89adec4079a8` | minted by the owner on 2026-12-05; the owner sets the Actions variable before the first push of the pull request that adds this folder (ruling LS-4 (a)) |
 | `sincos32c` | `MK_ANCHOR_SINCOS32C` | `8897cd9c061a729cbfe9ef81841857efcb602e93407a1a98538c40fd11743193` | minted by the owner on 2026-12-07; set by the owner as the Actions variable on 2026-12-07 (UTC), before the first push of the pull request that adds this folder (by his report) |
+| `rayline7` | `MK_ANCHOR_RAYLINE7` | `8c5b67c6214647daf78234bad875c5a48445a1005522fa8d3344f780050d715c` | minted by the owner on 2026-12-14; set by the owner as the Actions variable on 2026-12-14 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |
+| `rayline7s` | `MK_ANCHOR_RAYLINE7S` | `29b44ff3eea1f41d0f2683960be1e93416044edd8a49c871fa9be2714d4531bf` | minted by the owner on 2026-12-14; set by the owner as the Actions variable on 2026-12-14 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |
+| `rayline7w` | `MK_ANCHOR_RAYLINE7W` | `8b3c90d77cef2f148dc3b1593d7afdd58aeb32d19021ff8680dd72ff25416858` | minted by the owner on 2026-12-14; set by the owner as the Actions variable on 2026-12-14 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |
