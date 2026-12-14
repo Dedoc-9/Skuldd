@@ -8,6 +8,9 @@
 #   - the boundary map (tools/ci/check_boundaries.py, ruling BM-2 (a)): BOUNDARIES.md has a row for every statement of
 #     THEOREMS.md's proved table, every row has its seven fields, and every grade is one the ruling lists;
 #   - feature rows 3 and 4 on every freeze list the inventory finds: each gated folder's and each of Verdandi's copies;
+#     a gated folder of the fifth gate form (its inventory entry holds frozen5_sha256: its gate.json names the tier
+#     noaxiom) is read on its FROZEN5.txt, every other one on its FROZEN4.txt, as before (2026-12-14, the ray
+#     line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner sets MK_ANCHOR_CI);
 #   - the tests of tools/ci (tools/ci/tests/run_all.py): each checker held on honest inputs and seen to fail on each
 #     of its plants. Every test runs every case here: a test that needs saved CI logs builds its inputs from the
 #     tree's own records instead (each test's header says what that does not show), PYTHONSAFEPATH (below) is
@@ -101,21 +104,23 @@ jobs:
           import sys
           with open(sys.argv[1], 'rb') as fh:
               inventory = json.loads(fh.read().decode('utf-8'))
-          lines = ['kernel/coq %s\n' % entry['folder'] for entry in inventory['gated']]
-          lines += ['verdandi/mathkernel/F32 %s\n' % entry['folder'] for entry in inventory['mirrors']]
+          lines = ['kernel/coq %s %s\n' % (entry['folder'], 'FROZEN5.txt' if 'frozen5_sha256' in entry
+                                            and 'frozen4_sha256' not in entry else 'FROZEN4.txt')
+                   for entry in inventory['gated']]
+          lines += ['verdandi/mathkernel/F32 %s FROZEN4.txt\n' % entry['folder'] for entry in inventory['mirrors']]
           sys.stdout.buffer.write(''.join(lines).encode('ascii'))
           EOF
           runs=0
           failed=0
           gated=0
-          while read -r root folder; do
+          while read -r root folder list; do
             if [ "$root" = kernel/coq ]; then
               gated=$((gated + 1))
             fi
             for row in 3 4; do
               runs=$((runs + 1))
-              echo "== feature row $row on $root/$folder/FROZEN4.txt"
-              python3 -B "kernel/hardening/features/feature_row$row.py" "$root" --list "$root/$folder/FROZEN4.txt" \
+              echo "== feature row $row on $root/$folder/$list"
+              python3 -B "kernel/hardening/features/feature_row$row.py" "$root" --list "$root/$folder/$list" \
                 < /dev/null || failed=$((failed + 1))
             done
           done < "$RUNNER_TEMP/lists.txt"

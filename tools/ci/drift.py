@@ -61,8 +61,9 @@
 #   - that a ruling id names a real ruling, or that a SENT BACK patch or pull request exists or was applied (words);
 #   - that the later branch is the original's main on GitHub: a local clone shows what it last fetched (the line
 #     "later" gives the branch's commit and date, and when the clone last fetched, if git recorded it);
-#   - files in folders named .git, out4, libcache, build or __pycache__ (skipped, as tools/check_manifests.py skips
-#     them), a file's mode, or a link's target as git would store it (a link here is read through);
+#   - files in folders named .git, out4, out5, libcache, build or __pycache__ (skipped, as tools/check_manifests.py
+#     skips them but for out5, the fifth gate form's outputs, which it does not yet skip), a file's mode, or a link's
+#     target as git would store it (a link here is read through);
 #   - line-ending conversion: it compares the bytes on disk with git's blobs; .gitattributes (eol=lf) and the
 #     manifests check are what keep a checkout's bytes the blob's bytes.
 import argparse
@@ -81,7 +82,7 @@ except (AttributeError, ValueError):
 
 NAME = 'DRIFT'
 PARTS = ('orlog', 'verdandi')
-SKIP = {'.git', 'out4', 'libcache', 'build', '__pycache__'}
+SKIP = {'.git', 'out4', 'out5', 'libcache', 'build', '__pycache__'}
 HEX40 = re.compile(r'[0-9a-f]{40}')
 HEX64 = re.compile(r'[0-9a-f]{64}')
 IMPORT_ROW = re.compile(r'^\| `(orlog|verdandi)/` \|.*?\bcommit ([0-9a-f]{40}), tree ([0-9a-f]{40})\b')

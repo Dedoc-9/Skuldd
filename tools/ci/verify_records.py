@@ -24,6 +24,12 @@
 #                every record's workflow_sha256, and its digest is every record's
 #   toolchain    the toolchain JSON (schema skuldd-toolchain/1) is HELD, and its digest is every record's
 #   folders      one record per gated folder of the inventory: none missing, none extra, none twice
+#   (THE TWO GATE FORMS, 2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
+#   owner sets MK_ANCHOR_CI: a record of a folder gated in the fifth form, for a gate.json naming the tier
+#   "noaxiom", holds frozen5_sha256 in place of frozen4_sha256 and a GATE5 verdict line; the inventory names that
+#   folder with its frozen5_sha256. In the rows below, frozen4_sha256, FROZEN4.txt and GATE4 read as frozen5_sha256,
+#   FROZEN5.txt and GATE5 for such a record, and a record's form must be the inventory's form for its folder. Every
+#   other record is judged exactly as before.)
 #   anchors      each record's anchor is its frozen4_sha256 and the inventory's sha256 of that folder's FROZEN4.txt
 #   gates        each record's gate verdict line is "<NAME> GATE4 HELD: n of n  [anchor <16>]", n at least 1, the 16
 #                digits its frozen4_sha256's first
@@ -89,6 +95,18 @@ SHARED = ('commit', 'tree', 'kernel_tree', 'workflow_blob', 'workflow_sha256', '
 ENV_OF = (('commit', 'GITHUB_SHA'), ('run_id', 'GITHUB_RUN_ID'), ('repository', 'GITHUB_REPOSITORY'),
           ('ref', 'GITHUB_REF'), ('workflow_ref', 'GITHUB_WORKFLOW_REF'))
 GATE_HELD = re.compile(r'(\S+) GATE4 HELD: (\d+) of (\d+)  \[anchor ([0-9a-f]{16})\]')
+# The fifth form's record (see the header): frozen5_sha256 for frozen4_sha256, a GATE5 verdict line.
+FORMS5 = dict((('frozen5_sha256' if k == 'frozen4_sha256' else k), v) for k, v in FORMS.items())
+FORMS5['gate_verdict_line'] = re.compile(r'[^\n\r]*GATE5 (?:HELD|FAILED):[^\n\r]*')
+GATE_HELD5 = re.compile(r'(\S+) GATE5 HELD: (\d+) of (\d+)  \[anchor ([0-9a-f]{16})\]')
+
+
+def frozen_of(r):
+    """(key, tag, sha256) of a record's or an inventory entry's freeze list: the fifth form's when it holds
+    frozen5_sha256 and not frozen4_sha256, else the fourth's."""
+    if isinstance(r, dict) and 'frozen5_sha256' in r and 'frozen4_sha256' not in r:
+        return 'frozen5_sha256', 'FROZEN5', r['frozen5_sha256']
+    return 'frozen4_sha256', 'FROZEN4', r.get('frozen4_sha256') if isinstance(r, dict) else None
 CHECK_HELD = re.compile(r'GATE LOG HELD: (\d+) of (\d+) rows')
 # The number of rows tools/ci/check_gate_log.py prints (its NAMES); tools/ci/tests/test_records.py compares this
 # value with the count that script prints, so a log check of another version, with other rows, is refused.
@@ -153,14 +171,15 @@ def record_problems(obj):
     """What keeps a parsed object from being a record (empty when it is one)."""
     bad = []
     keys = set(obj)
-    missing, extra = sorted(set(FORMS) - keys), sorted(keys - set(FORMS))
+    F = FORMS5 if frozen_of(obj)[0] == 'frozen5_sha256' else FORMS
+    missing, extra = sorted(set(F) - keys), sorted(keys - set(F))
     if missing:
         bad.append('lacks %s' % ', '.join(missing))
     if extra:
         bad.append('has keys no record has: %s' % ', '.join(k[:40] for k in extra[:6]))
-    for k in sorted(keys & set(FORMS)):
+    for k in sorted(keys & set(F)):
         val = obj[k]
-        if not isinstance(val, str) or not FORMS[k].fullmatch(val):
+        if not isinstance(val, str) or not F[k].fullmatch(val):
             bad.append('%s is not well formed: %r' % (k, str(val)[:80]))
     return bad
 
@@ -328,13 +347,13 @@ def main(argv):
         else:
             for g in gated:
                 f = g.get('folder') if isinstance(g, dict) else None
-                h = g.get('frozen4_sha256') if isinstance(g, dict) else None
+                fk, _, h = frozen_of(g)
                 if not (isinstance(f, str) and FOLDER.fullmatch(f) and isinstance(h, str) and HEX64.fullmatch(h)):
                     bad.append('a gated entry has no folder and FROZEN4 sha256: %r' % str(g)[:80])
                 elif f in folders:
                     bad.append('it names %s twice' % f)
                 else:
-                    folders[f] = h
+                    folders[f] = h if fk == 'frozen4_sha256' else (fk, h)   # a fifth-form folder: (its key, sha256)
             if not folders:
                 bad.append('it names no gated folder')
         inputs['inventory'] = {'digest': d, 'folders': folders}
@@ -439,11 +458,15 @@ def main(argv):
             return False, 'the inventory JSON was not read'
         bad = []
         for _, r in records:
-            if r['anchor'] != r['frozen4_sha256']:
-                bad.append('%s: anchor %s, FROZEN4 %s' % (r['folder'], r['anchor'][:16], r['frozen4_sha256'][:16]))
-            elif r['folder'] in inv and inv[r['folder']] != r['anchor']:
-                bad.append('%s: anchor %s, the inventory\'s FROZEN4 %s' % (r['folder'], r['anchor'][:16],
-                                                                          inv[r['folder']][:16]))
+            rk, rt, rh = frozen_of(r)
+            want = rh if rk == 'frozen4_sha256' else (rk, r['anchor'])
+            if r['anchor'] != rh:
+                bad.append('%s: anchor %s, %s %s' % (r['folder'], r['anchor'][:16], rt, rh[:16]))
+            elif r['folder'] in inv and inv[r['folder']] != want:
+                got = inv[r['folder']]
+                bad.append('%s: anchor %s, the inventory\'s %s %s' % (
+                    r['folder'], r['anchor'][:16], 'FROZEN4' if isinstance(got, str) else 'FROZEN5',
+                    (got if isinstance(got, str) else got[1])[:16]))
         if bad:
             return False, '; '.join(bad)[:400]
         return True, 'each record\'s anchor is its FROZEN4.txt\'s sha256'
@@ -453,10 +476,11 @@ def main(argv):
             return False, 'no readable record'
         bad = []
         for _, r in records:
-            m = GATE_HELD.fullmatch(r['gate_verdict_line'])
+            rk, _, rh = frozen_of(r)
+            m = (GATE_HELD if rk == 'frozen4_sha256' else GATE_HELD5).fullmatch(r['gate_verdict_line'])
             if not m:
                 bad.append('%s: %s' % (r['folder'], r['gate_verdict_line'][:100]))
-            elif m.group(2) != m.group(3) or int(m.group(2)) < 1 or m.group(4) != r['frozen4_sha256'][:16]:
+            elif m.group(2) != m.group(3) or int(m.group(2)) < 1 or m.group(4) != rh[:16]:
                 bad.append('%s: %s' % (r['folder'], r['gate_verdict_line'][:100]))
         if bad:
             return False, '; '.join(bad)[:400]

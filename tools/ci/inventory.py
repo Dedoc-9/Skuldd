@@ -7,8 +7,18 @@
 # Paths are relative to ROOT, written with "/". A gated folder is kernel/coq/<f> holding a gate.json; a mirror is
 # verdandi/mathkernel/F32/<f> holding one (Verdandi's copy of a gated folder); <f> is a plain lower-case name.
 #
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
+# owner sets MK_ANCHOR_CI). A gated folder whose gate.json names the tier "noaxiom" is gated in the fifth form
+# (kernel/coq/gate/gate5.py, which judges only that tier): its freeze list is FROZEN5.txt, read by the same grammar,
+# its gate requires gate/gate5.py and gate/strict_read5.py where gate4.py's rule names gate/gate4.py and
+# gate/strict_read.py, its digest entry holds frozen5_sha256 where a fourth-form entry holds frozen4_sha256, and its
+# rows below that name FROZEN4.txt name FROZEN5.txt. When at least one gated folder is of the fifth form, the gate dir
+# row also requires the fifth form's four files (GATE_DIR_FILES5: expected-pa-noaxiom.txt, freeze5.py, gate5.py,
+# strict_read5.py), and only then are they its own; a "tier" may name an expected-pa file of either form. Every other
+# folder, and a tree with no fifth-form folder, is read exactly as before. A mirror is of the fourth form only.
+#
 # ROWS, one line each, "  <row> ok|FAIL  <detail>":
-#   discovery  Every gate.json under ROOT (.git, out4 and __pycache__ skipped) is a gated folder's or a mirror's. At
+#   discovery  Every gate.json under ROOT (.git, out4, out5, __pycache__ skipped) is a gated folder's or a mirror's. At
 #              least one folder is gated. No gated folder is one whose anchor variable would be MK_ANCHOR_CI (a folder
 #              named ci), which holds the CI judge digest: such a folder is refused, not gated. No .v file under
 #              kernel/coq lies outside a gated folder, and none under verdandi/mathkernel/F32 outside a mirror. A
@@ -161,6 +171,8 @@
 #   --json OUT         writes {schema "skuldd-inventory/1", the digest's obj, digest, held, rows, verdict}, always.
 #   --matrix-out FILE  writes one line {"include":[{"folder":"<f>","anchor":"MK_ANCHOR_<F>"},...]}, folders sorted,
 #                      only when every row held; otherwise it removes FILE if it exists, so no stale matrix is used.
+#                      A fifth-form folder's entry also holds "form":"5" (its inventory entry holds frozen5_sha256),
+#                      which the gate job reads as GATE_FORM; a fourth-form folder's entry is as before.
 #
 # WHAT A PASS SHOWS. The gated folders are found from the tree, so a new folder is gated without a list to edit (and
 # fails here until its ANCHORS.md and THEOREMS.md rows exist). Each gated folder's .v files are exactly its gate.json
@@ -203,8 +215,10 @@ SCHEMA = 'skuldd-inventory/1'
 KERNEL = 'kernel/coq'
 MIRROR_ROOT = 'verdandi/mathkernel/F32'
 GATE_DIR_FILES = ('expected-pa-flocq4.txt', 'freeze4.py', 'gate4.py', 'strict_read.py')
+GATE_DIR_FILES5 = ('expected-pa-noaxiom.txt', 'freeze5.py', 'gate5.py', 'strict_read5.py')   # the fifth form's four
+TIER5 = 'noaxiom'
 MIRROR_GATE_FILES = ('gate4.py', 'strict_read.py')
-SKIP = ('.git', 'out4', '__pycache__')
+SKIP = ('.git', 'out4', 'out5', '__pycache__')   # out5: the fifth gate form's outputs, as out4 the fourth's
 FOLDER = re.compile(r'[a-z][a-z0-9_]*')
 LINE = re.compile(r'([0-9a-f]{64})  ([A-Za-z0-9_][A-Za-z0-9_.+-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.+-]*)*)')
 VNAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*\.v')
@@ -393,8 +407,14 @@ def read_list(b):
     return entries, unread, sorted(p for p, k in count.items() if k > 1)
 
 
+def form_of(cfg):
+    """5 for a gate.json object naming the tier "noaxiom" (the fifth form), else 4."""
+    return 5 if isinstance(cfg, dict) and cfg.get('tier') == TIER5 else 4
+
+
 def needed(f, cfgs):
-    """(set of paths under kernel/coq that folder f's gate requires on its freeze list, problem), by gate4.py's rule;
+    """(set of paths under kernel/coq that folder f's gate requires on its freeze list, problem), by gate4.py's rule
+    (gate5.py's for a fifth-form folder: its gate and reader in place of gate4.py's);
     (None, problem) when a gate.json it needs does not give them. cfgs: {folder: gate.json object or None}."""
     cfg = cfgs.get(f)
     if cfg is None:
@@ -404,7 +424,8 @@ def needed(f, cfgs):
         bad = [d for d in deps if cfgs.get(d) is None]
         if bad:
             return None, 'the gate.json of its dependency %s does not parse or is absent' % few(bad)
-        need = {'gate/gate4.py', 'gate/strict_read.py', 'gate/expected-pa-%s.txt' % cfg['tier']}
+        need = ({'gate/gate5.py', 'gate/strict_read5.py'} if form_of(cfg) == 5 else
+                {'gate/gate4.py', 'gate/strict_read.py'}) | {'gate/expected-pa-%s.txt' % cfg['tier']}
         for d in deps + [f]:
             need.add(d + '/gate.json')
             need.update(d + '/' + x for x in cfgs[d]['files'])
@@ -1381,17 +1402,19 @@ def inventory(root, obj):
     mfiles = outside_v(root, MIRROR_ROOT, mirrors,
                        'discovery: no .v file under verdandi/mathkernel/F32 outside a mirror')
 
-    # the gate's own folder
+    # the gate's own folder: the fourth form's files, and the fifth form's when a gated folder is of that form
+    fifth = any(form_of(load_json(raw(at(root, KERNEL + '/' + g + '/gate.json')))[0]) == 5 for g in gated)
+    own = GATE_DIR_FILES + (GATE_DIR_FILES5 if fifth else ())
     gfiles, gdirs, gerr = walk(at(root, KERNEL + '/gate'))
     if gfiles is None:
         add('gate dir: kernel/coq/gate holds exactly its own files', False, 'kernel/coq/gate is absent')
     else:
         seen = sorted(gfiles + [d + '/' for d in gdirs])
         obj['gate_dir_files'] = seen
-        extra = sorted(set(seen) - set(GATE_DIR_FILES))
-        missing = sorted(set(GATE_DIR_FILES) - set(gfiles))
+        extra = sorted(set(seen) - set(own))
+        missing = sorted(set(own) - set(gfiles))
         add('gate dir: kernel/coq/gate holds exactly its own files', not extra and not missing and not gerr,
-            ' '.join(GATE_DIR_FILES) if not extra and not missing and not gerr else
+            ' '.join(own) if not extra and not missing and not gerr else
             joined('not its own: %s' % few(extra) if extra else '', 'absent: %s' % few(missing) if missing else '',
                    'not read: %s' % few(gerr) if gerr else ''))
 
@@ -1454,16 +1477,18 @@ def inventory(root, obj):
     cfgs = {g: load_json(raw(at(root, KERNEL + '/' + g + '/gate.json')))[0] for g in gated}
     for f in gated:
         fdir = KERNEL + '/' + f
-        entry = {'folder': f, 'files': None, 'plants': None, 'frozen4_sha256': None, 'identity_names': None}
+        form = form_of(cfgs.get(f))   # the folder's gate form, by its gate.json (see the header)
+        FZ, FKEY = ('FROZEN5.txt', 'frozen5_sha256') if form == 5 else ('FROZEN4.txt', 'frozen4_sha256')
+        entry = {'folder': f, 'files': None, 'plants': None, FKEY: None, 'identity_names': None}
         obj['gated'].append(entry)
-        fb = raw(at(root, fdir + '/FROZEN4.txt'))
+        fb = raw(at(root, fdir + '/' + FZ))
         if fb is None:
-            add('%s: FROZEN4.txt present and readable' % f, False, '%s/FROZEN4.txt is absent' % fdir)
-            add('%s: FROZEN4.txt entries hold in the tree' % f, False, 'no FROZEN4.txt')
+            add('%s: %s present and readable' % (f, FZ), False, '%s/%s is absent' % (fdir, FZ))
+            add('%s: %s entries hold in the tree' % (f, FZ), False, 'no %s' % FZ)
         else:
-            entry['frozen4_sha256'] = sha(fb)
+            entry[FKEY] = sha(fb)
             entries, unread, twice = read_list(fb)
-            add('%s: FROZEN4.txt present and readable' % f, entries and not unread and not twice,
+            add('%s: %s present and readable' % (f, FZ), entries and not unread and not twice,
                 '%d entries' % len(entries) if entries and not unread and not twice else
                 joined('no entry' if not entries else '', 'not readable: %s' % few(unread) if unread else '',
                        'listed twice: %s' % few(twice) if twice else ''))
@@ -1471,7 +1496,7 @@ def inventory(root, obj):
             need, nprob = needed(f, cfgs)
             unlisted = sorted(need - set(p for _, p in entries)) if need is not None else []
             ok = entries and not off and need is not None and not unlisted
-            add('%s: FROZEN4.txt entries hold in the tree' % f, ok,
+            add('%s: %s entries hold in the tree' % (f, FZ), ok,
                 '%d files as listed; the %d its gate requires are all listed' % (len(entries), len(need)) if ok else
                 joined('no entry' if not entries else '',
                        '%d of %d differ: %s' % (len(off), len(entries), few(off)) if off else '',
@@ -1503,7 +1528,7 @@ def inventory(root, obj):
             elif files is not None and 'Identity.v' not in files:
                 probs.append('Identity.v is not one of "files"')
             tier = cfg.get('tier')
-            if not (isinstance(tier, str) and 'expected-pa-%s.txt' % tier in GATE_DIR_FILES):
+            if not (isinstance(tier, str) and 'expected-pa-%s.txt' % tier in GATE_DIR_FILES + GATE_DIR_FILES5):
                 probs.append('"tier" names no expected-pa file of kernel/coq/gate')
             deps = cfg.get('deps', [])
             if not (isinstance(deps, list) and all(isinstance(d, str) for d in deps)):
@@ -1623,14 +1648,14 @@ def inventory(root, obj):
 
         a = anchors.get(f)
         if a is None:
-            add('%s: ANCHORS.md value is sha256 of FROZEN4.txt' % f, False,
+            add('%s: ANCHORS.md value is sha256 of %s' % (f, FZ), False,
                 'no row for %s in kernel/coq/ANCHORS.md' % f)
         elif fb is None:
-            add('%s: ANCHORS.md value is sha256 of FROZEN4.txt' % f, False, 'no FROZEN4.txt')
+            add('%s: ANCHORS.md value is sha256 of %s' % (f, FZ), False, 'no %s' % FZ)
         else:
-            add('%s: ANCHORS.md value is sha256 of FROZEN4.txt' % f, a[1] == sha(fb),
+            add('%s: ANCHORS.md value is sha256 of %s' % (f, FZ), a[1] == sha(fb),
                 '%s %s' % (a[0], sha(fb)[:16]) if a[1] == sha(fb) else
-                'ANCHORS.md %s; FROZEN4.txt %s' % (a[1][:64], sha(fb)))
+                'ANCHORS.md %s; %s %s' % (a[1][:64], FZ, sha(fb)))
 
     # each mirror
     for m in mirrors:
@@ -1754,7 +1779,9 @@ def main(argv):
             write(a.json_out, (json.dumps(out, sort_keys=True, indent=1) + '\n').encode('utf-8'))
         if a.matrix_out:
             if held:
-                matrix = {'include': [{'folder': f, 'anchor': 'MK_ANCHOR_' + f.upper()} for f in gated]}
+                fifth = set(g['folder'] for g in obj['gated'] if 'frozen5_sha256' in g)
+                matrix = {'include': [dict({'folder': f, 'anchor': 'MK_ANCHOR_' + f.upper()},
+                                           **({'form': '5'} if f in fifth else {})) for f in gated]}
                 write(a.matrix_out, (json.dumps(matrix, separators=(',', ':')) + '\n').encode('utf-8'))
             elif os.path.lexists(a.matrix_out):
                 os.remove(a.matrix_out)
