@@ -79,6 +79,12 @@
 # matter most; anything about a change no plant makes; that a row turns red for every change of its kind; the
 # "internal" and "output" rows of the inventory, which no plant reaches (they guard against a crash and a failed
 # write).
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
+# list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
+# such a folder in that form, its freeze list and key from its gate.json's tier and its matrix entry with
+# "form":"5". Every other folder is read exactly as before, and with no such folder in the tree this test's output
+# is the one it printed before the change.
 import hashlib
 import json
 import os
@@ -293,10 +299,21 @@ def q13(t):
     write(t, 'THEOREMS.md', b'\n'.join(lines))
 
 
+def frozen_rel(t, f):
+    """kernel/coq/<f>/FROZEN5.txt when the copy's kernel/coq/<f>/gate.json names the tier "noaxiom" (the fifth gate
+    form), else kernel/coq/<f>/FROZEN4.txt."""
+    try:
+        cfg = json.loads(read(t, 'kernel/coq/%s/gate.json' % f).decode('utf-8'))
+    except (OSError, ValueError):
+        cfg = None
+    five = isinstance(cfg, dict) and cfg.get('tier') == 'noaxiom'
+    return 'kernel/coq/%s/%s' % (f, 'FROZEN5.txt' if five else 'FROZEN4.txt')
+
+
 def refreeze(t, folder, rel):
     """After a change to kernel/coq/<rel>, its line in the folder's FROZEN4.txt and the folder's ANCHORS.md value are
     rewritten to follow it, as a party who rewrites all three would."""
-    fz = 'kernel/coq/%s/FROZEN4.txt' % folder
+    fz = frozen_rel(t, folder)
     before = sha(read(t, fz)).encode()
     lines = read(t, fz).split(b'\n')
     hits = [k for k, line in enumerate(lines) if line.endswith(b'  ' + rel.encode())]
@@ -310,7 +327,7 @@ def refreeze(t, folder, rel):
 def unlist(t, folder, rel):
     """The folder's FROZEN4.txt without its line for rel, and its ANCHORS.md value changed to the new list's sha256, so
     that only a row that requires rel on the list can fail."""
-    fz = 'kernel/coq/%s/FROZEN4.txt' % folder
+    fz = frozen_rel(t, folder)
     before = sha(read(t, fz)).encode()
     lines = read(t, fz).split(b'\n')
     hits = [k for k, line in enumerate(lines) if line.endswith(b'  ' + rel.encode())]
@@ -346,7 +363,7 @@ def reseal(t, rel):
     new = sha(read(t, 'kernel/coq/' + rel)).encode()
     changed = 0
     for f in sorted(os.listdir(at(t, 'kernel/coq'))):
-        fz = 'kernel/coq/%s/FROZEN4.txt' % f
+        fz = frozen_rel(t, f)
         if not os.path.isfile(at(t, fz)):
             continue
         lines = read(t, fz).split(b'\n')
@@ -358,8 +375,9 @@ def reseal(t, rel):
             lines[k] = new + b'  ' + rel.encode()
         write(t, fz, b'\n'.join(lines))
         edit_line(t, ANCHORS, b'| `%s` |' % f.encode(), before, sha(read(t, fz)).encode())
-        if os.path.isfile(at(t, 'verdandi/mathkernel/F32/%s/FROZEN4.txt' % f)):
-            write(t, 'verdandi/mathkernel/F32/%s/FROZEN4.txt' % f, read(t, fz))
+        mz = 'verdandi/mathkernel/F32/%s/%s' % (f, fz.rsplit('/', 1)[1])
+        if os.path.isfile(at(t, mz)):
+            write(t, mz, read(t, fz))
         changed += 1
     if os.path.isfile(at(t, 'verdandi/mathkernel/F32/' + rel)):
         write(t, 'verdandi/mathkernel/F32/' + rel, read(t, 'kernel/coq/' + rel))
@@ -1269,10 +1287,17 @@ def main():
                 folders = [g['folder'] for g in j['gated']]
                 if folders != sorted(set(folders)) or not folders:
                     bad.append('JSON gated folders not sorted, unique and present')
+                fifth = set()
                 for g in j['gated']:
-                    if g['frozen4_sha256'] != sha(read(t, 'kernel/coq/%s/FROZEN4.txt' % g['folder'])):
-                        bad.append('%s: frozen4_sha256 is not the file\'s' % g['folder'])
-                want = json.dumps({'include': [{'folder': f, 'anchor': 'MK_ANCHOR_' + f.upper()} for f in folders]},
+                    fz = frozen_rel(t, g['folder'])
+                    key, other = (('frozen5_sha256', 'frozen4_sha256') if fz.endswith('/FROZEN5.txt')
+                                  else ('frozen4_sha256', 'frozen5_sha256'))
+                    if key == 'frozen5_sha256':
+                        fifth.add(g['folder'])
+                    if other in g or g.get(key) != sha(read(t, fz)):
+                        bad.append('%s: %s is not the file\'s' % (g['folder'], key))
+                want = json.dumps({'include': [dict({'folder': f, 'anchor': 'MK_ANCHOR_' + f.upper()},
+                                                    **({'form': '5'} if f in fifth else {})) for f in folders]},
                                   separators=(',', ':')).encode('utf-8') + b'\n'
                 if mb != want:
                     bad.append('the matrix is not the one line expected')
