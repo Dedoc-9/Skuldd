@@ -1934,3 +1934,26 @@ Under the owner's rulings LQ-7 (a) and LQ-8 (a):
 | `kernel/records/rayline7/words/sweep-full-words-run1.txt` | 4af8dc095d8320396842a2f171d218f1c61b2eea4c15c13be96b4da0fc997dee |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-10.txt` | 93c87535d9fb583230f8135c4547806d64c02d139ffccebe778dcfa2eb99abd7 |
 | `tools/ci/tests/PREDICTIONS-inventory-19.txt` | 65b44729133506919f11a543fb0bc4c7c50b78c8532d65ad8515b73711e8732f |
+
+## The long gate of sincos32c on hosted runners, started by hand (2026-12-15)
+
+Under the owner's rulings HT-1 (a) of 2026-12-14 and HL-1 (a) and HL-2 (a) of 2026-12-15. Added (no file before):
+
+- `.github/workflows/longgate-sincos32c.yml`: started by hand (`workflow_dispatch`) and on main only. Its first job
+  holds the CI judge to `MK_ANCHOR_CI`, as MathKernel on Linux's first job does, and the others need it; then one
+  job per slice family (20) compiles the 19 sources and the family's 8 slices in CI's image; then one job places
+  the 160 compiled slices in a fresh tree, runs `kernel/longgate/sincos32c/lg_in.sh` unchanged on it, and reads the
+  verdict. It is a CI judge file, so it moves the judge's digest.
+- `kernel/longgate/sincos32c/lg_part.sh`: one family's part, run inside the container.
+- `kernel/longgate/sincos32c/check_split.py`: the verdict over the 21 consoles and the uploaded compiled slices,
+  13 rows; its last line is `LONG GATE SPLIT HELD: 13 of 13 rows` or RED.
+
+`kernel/longgate/` is in no CI judge group, so the two scripts do not move the digest. No other file changes but
+this one. The long gate's own files (`lg_in.sh`, `make_tree.py`, `mk_slices.py`, the three hand-written sources and
+the lists) keep their bytes; its `README.md` does not yet name the two scripts.
+
+| File | sha256 |
+|---|---|
+| `.github/workflows/longgate-sincos32c.yml` | 2b20a29a70243828a17f8fbf834dac9810ce3dad6caa1f0c1235279cf666d6bc |
+| `kernel/longgate/sincos32c/check_split.py` | 853f8439d29cb25c36f5a1b182060c0995de89311baa0699966544ce9a051a69 |
+| `kernel/longgate/sincos32c/lg_part.sh` | 1d967bd2f8c914c13570e4712e5dca0e642b083ffd570edda04eaa251f9cea7e |
