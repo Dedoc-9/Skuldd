@@ -1,0 +1,12 @@
+# FROZEN5 of cubicsign: a manifest of the sources gate5.py judges, written after the proofs (the older FROZEN.txt, written before the proofs, is kept beside it); each line is sha256, two spaces, path from the tree's root; the sha256 of this file is the anchor, to be recorded outside the tree.
+38365d2b4b3a9a6d6613a3ce4de61c11c76d5ab1550d940ff96d6ec857246f85  cubicsign/CUBICSIGN_Statement.v
+61346563fa11b91dd6b5c889499a49a02141f3b4e4c5eb4cb82cbe3a16101004  cubicsign/Closed.v
+1b008e1425189a52645263af70abae2b797feece7547eeceb68f6a4661f49817  cubicsign/CubicSign.v
+4b4f01143938d32c21243fe96016b99b5c47d9812ff2819cdc4d26bb2150cad7  cubicsign/Identity.v
+f6ccf04d40cee3040f76c15ed9d5565edfce34ac99dc461139c80ace469512fe  cubicsign/gate.json
+12d7f25b1ec3f5d85678a5c1c2e34e8c82eb47c82c80a7161b9853d3a77c217f  cubicsign/plants/CUBICSIGN_Statement_gauss_minus_7.v
+d1108f4c17030cb3f1abf0296f5be6d9e89178ac97eeb8f15f495cd3073d0b20  cubicsign/plants/CUBICSIGN_Statement_thin_only_7.v
+c227a172cd5154d9a7ce525305d832555e0a06d0f433a4b38f1beb0fa6bce481  cubicsign/plants/CubicSign_hint_cube_19.v
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  gate/expected-pa-noaxiom.txt
+27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9  gate/gate5.py
+c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b  gate/strict_read5.py

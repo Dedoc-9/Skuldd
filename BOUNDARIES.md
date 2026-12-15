@@ -1420,3 +1420,27 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   RL7_CODE by its author and one reader of one model family
 - Grade: ARGUED
 - Proof again: never: a model is chosen, not proved
+
+### B128 CUBICSIGN: trust in Coq, the image and a computation
+- Claim: `cubicsign.CUBICSIGN_Statement.CUBICSIGN`, implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the container image the gate runs in; the proof's last step
+  is a computation over every prime up to 999, run by vm_compute when the proof is compiled and run again by
+  coqchk's own reduction, without the VM
+- Kind: trust
+- Covers beyond: the folder's gate (`kernel/coq/cubicsign/gate.json`) requires Print Assumptions to be exactly
+  "Closed under the global context", rechecks every module with coqchk -norec, and refuses three plants: two false
+  statements and a checker whose hint is a cube, refused where the computation's result is checked (GATED,
+  `cubicsign.CUBICSIGN_Statement.CUBICSIGN`)
+- Grade: GATED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B129 CUBICSIGN: the input class (primes up to 999)
+- Claim: `cubicsign.CUBICSIGN_Statement.CUBICSIGN`
+- Claimed in: `THEOREMS.md`
+- Stop: CUBICSIGN is T 999: it states, for the primes p up to 999 with p mod 3 = 1, when the cubic classes are thin
+  and Gauss's count of consecutive cubes; it says nothing of a larger prime
+- Kind: input class
+- Covers beyond: nothing in this tree; for a prime above 999 neither part is stated or measured
+- Grade: NOT_MEASURED
+- Proof again: later: a larger bound needs its own computation; every prime needs a proof of the theorems themselves

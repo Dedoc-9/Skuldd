@@ -1,0 +1,46 @@
+{
+ "name": "CUBICSIGN",
+ "tier": "noaxiom",
+ "deps": [],
+ "files": [
+  "CUBICSIGN_Statement.v",
+  "CubicSign.v",
+  "Closed.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "CUBICSIGN_Statement.v",
+  "sha256": "38365d2b4b3a9a6d6613a3ce4de61c11c76d5ab1550d940ff96d6ec857246f85"
+ },
+ "note": "Tier noaxiom (the fifth gate form): Print Assumptions of the identity must be exactly \"Closed under the global context\". CUBICSIGN is T 999: for every prime p <= 999 with p mod 3 = 1, the cubic classes mod p are thin exactly at 7 and 13, and 9 N00(p) = p - 8 + L for 4p = L^2 + 27 M^2, L mod 3 = 1 (Gauss). The statement was frozen before any proof of it (FROZEN.txt); the proof is a checker run by vm_compute, with its soundness proved.",
+ "plants": {
+  "thin-only-7": {
+   "replace": {
+    "CUBICSIGN_Statement.v": "plants/CUBICSIGN_Statement_thin_only_7.v"
+   },
+   "fails": "CubicSign",
+   "text": "cubicsign/CubicSign.v\", line 567, characters",
+   "class": "claim",
+   "what": "The statement with 13 left out of the thin primes: false, since 13 is thin. Refused in allp_sound, where the proof is typed against the statement's text: it shows the proof is tied to the statement, not that the computation finds 13."
+  },
+  "gauss-minus-7": {
+   "replace": {
+    "CUBICSIGN_Statement.v": "plants/CUBICSIGN_Statement_gauss_minus_7.v"
+   },
+   "fails": "CubicSign",
+   "text": "cubicsign/CubicSign.v\", line 568, characters",
+   "class": "claim",
+   "what": "p - 7 + L for p - 8 + L: false for every p, since the two differ by one. Refused in allp_sound, as the plant above."
+  },
+  "hint-cube-19": {
+   "replace": {
+    "CubicSign.v": "plants/CubicSign_hint_cube_19.v"
+   },
+   "fails": "CubicSign",
+   "text": "cubicsign/CubicSign.v\", line 573, characters",
+   "class": "checker",
+   "what": "The checker's hint for p = 19 is 1, a cube, so the class table gives one place two labels and the check returns false. Refused at T999 (\"Unable to unify true with false\"): the computation runs and checks the table."
+  }
+ }
+}
