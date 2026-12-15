@@ -1957,3 +1957,56 @@ the lists) keep their bytes; its `README.md` does not yet name the two scripts.
 | `.github/workflows/longgate-sincos32c.yml` | 2b20a29a70243828a17f8fbf834dac9810ce3dad6caa1f0c1235279cf666d6bc |
 | `kernel/longgate/sincos32c/check_split.py` | 853f8439d29cb25c36f5a1b182060c0995de89311baa0699966544ce9a051a69 |
 | `kernel/longgate/sincos32c/lg_part.sh` | 1d967bd2f8c914c13570e4712e5dca0e642b083ffd570edda04eaa251f9cea7e |
+
+## Cubic classes modulo the primes up to 999: the folder cubicsign, of the noaxiom tier (2026-12-15)
+
+Under the owner's rulings of 2026-12-15 (the NT items and their addenda). Added (no file before): the folder
+`kernel/coq/cubicsign/`, gated in the fifth form (tier noaxiom).
+
+- `CUBICSIGN_Statement.v`: T N says that for every prime p <= N with p mod 3 = 1, the cubic classes mod p are thin
+  exactly when p = 7 or p = 13 (two classes A, B with no u in 1 .. p-2 having u in A and u+1 in B); that
+  9 N00(p) = p - 8 + L for every L, M with 4p = L^2 + 27 M^2 and L mod 3 = 1, N00(p) counting the u with u and u+1
+  both cubes (Gauss); and that such L, M exist. CUBICSIGN is T 999. The text below the file's header was frozen
+  before any proof of it was written; its last sentence, which names T 999 for the identity, was added after.
+  `FROZEN.txt` holds the file's sha256, written before any proof file of the folder existed.
+- `CubicSign.v`: T999, by a checker run by vm_compute whose soundness is proved. The cubic classes are computed and
+  checked (no place labelled twice, every place labelled), not assumed. The file holds no recursive definition: the
+  table is a function from places to labels, wrapped once per place set, and ranges, the fill, trial division and
+  the hint are folds and searches of the standard library's lists; it loads no library beyond the statement's and
+  Lia.
+- `Closed.v` (the closing theorem `cubicsign_holds`) and `Identity.v`: Print Assumptions of the identity is exactly
+  "Closed under the global context".
+- `gate.json`, `FROZEN5.txt` and three plants: the statement with 13 left out of the thin primes, and with
+  p - 7 + L, each refused where the proof is typed against the statement; the checker given the cube 1 as its hint
+  for p = 19, refused at T999's check.
+
+Changed: one row in `THEOREMS.md`'s proved table and one in `kernel/coq/ANCHORS.md` (`MK_ANCHOR_CUBICSIGN`, the
+sha256 of `FROZEN5.txt`); two rows in `BOUNDARIES.md` (B128, trust; B129, the input class); the inventory test's
+predictions again for the twelve cases whose plants reach the two tables, with cubicsign's row
+(`PREDICTIONS-inventory-20.txt`, listed in `test_inventory.py`); the gate-log test's two honest cases of the folder
+(`PREDICTIONS-check_gate_log-repo-11.txt`, listed in `test_check_gate_log.py`). No other file changes but this one.
+
+The gate in a local image (not CI's): CUBICSIGN GATE5 HELD: 28 of 28 under its anchor, in about 4 minutes on one
+host. On that host the proof compiled in about 57 s and coqchk took about 115 s (the computation runs again in
+coqchk's reduction, without the VM). Not shown: T N for any N above 999, which is not claimed; CI's hashes of the
+outside libraries, first held by the pull request's own run.
+
+| File | sha256 |
+|---|---|
+| `kernel/coq/cubicsign/CUBICSIGN_Statement.v` | 38365d2b4b3a9a6d6613a3ce4de61c11c76d5ab1550d940ff96d6ec857246f85 |
+| `kernel/coq/cubicsign/Closed.v` | 61346563fa11b91dd6b5c889499a49a02141f3b4e4c5eb4cb82cbe3a16101004 |
+| `kernel/coq/cubicsign/CubicSign.v` | 1b008e1425189a52645263af70abae2b797feece7547eeceb68f6a4661f49817 |
+| `kernel/coq/cubicsign/FROZEN.txt` | 05e00d65b0a5fc8b474c8fdc9fd35bbafbd24831819b8d5d81eb6dac0e035871 |
+| `kernel/coq/cubicsign/FROZEN5.txt` | b4826c87caa6bc9706d586b437688e40d322b1f6ccdee87f8f2aad9ed2e2a3e3 |
+| `kernel/coq/cubicsign/Identity.v` | 4b4f01143938d32c21243fe96016b99b5c47d9812ff2819cdc4d26bb2150cad7 |
+| `kernel/coq/cubicsign/gate.json` | f6ccf04d40cee3040f76c15ed9d5565edfce34ac99dc461139c80ace469512fe |
+| `kernel/coq/cubicsign/plants/CUBICSIGN_Statement_gauss_minus_7.v` | 12d7f25b1ec3f5d85678a5c1c2e34e8c82eb47c82c80a7161b9853d3a77c217f |
+| `kernel/coq/cubicsign/plants/CUBICSIGN_Statement_thin_only_7.v` | d1108f4c17030cb3f1abf0296f5be6d9e89178ac97eeb8f15f495cd3073d0b20 |
+| `kernel/coq/cubicsign/plants/CubicSign_hint_cube_19.v` | c227a172cd5154d9a7ce525305d832555e0a06d0f433a4b38f1beb0fa6bce481 |
+| `THEOREMS.md` | 334d30df8001413c2e5fad6000745f5c216ece97d4c4b519a60e460faf346559 |
+| `kernel/coq/ANCHORS.md` | c79745112e63b935919554258dad84ff5d92df3a451a3a094aa9a46fd99f3a27 |
+| `BOUNDARIES.md` | fe128e07342461fdaab140210275993bbca11b83749cc1559a0f4909ae258ba5 |
+| `tools/ci/tests/PREDICTIONS-inventory-20.txt` | 454251af114a31c3ee65a801e9359723faddd1946def19e1208c32842e6943a7 |
+| `tools/ci/tests/test_inventory.py` | 6535907a392676ab6d469b9cc8da02c258f5a7c3239a7f4b533f691cc2ee1032 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-11.txt` | 7e2a31a3b10f4efdfe6cf1ab28b5156e8026ef8029aaa8889e5fcc51c5c7bc8c |
+| `tools/ci/tests/test_check_gate_log.py` | 8307f64ef6a54fbdf6846b91f45ea073163936775b23992324d49717c0927186 |
