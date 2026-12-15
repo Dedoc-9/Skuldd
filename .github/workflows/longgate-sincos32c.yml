@@ -1,0 +1,240 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The long gate of sincos32c, by hand only and on main only (rulings HT-1 (a) of 2026-12-14 and HL-1 (a) and HL-2 (a)
+# of 2026-12-15). It checks the finite computation CRQ_CLEAR, the premise of the gated folder kernel/coq/sincos32c,
+# on hosted runners in the image MathKernel on Linux builds and checks: a second host and a second image beside the
+# one host of kernel/longgate/sincos32c/README.md. Its jobs:
+#   judge     the inventory and the CI judge against the repository Actions variable MK_ANCHOR_CI, as in MathKernel
+#             on Linux's first job: the run stops unless the judge's digest equals it. kernel/longgate/ is in no judge
+#             group, so a change there does not move the digest; the review of its diff is the barrier.
+#   part      after judge, one job per slice family (20). The tree made by kernel/longgate/sincos32c/make_tree.py;
+#             the 19 sources and the family's 8 slices compiled in the image by kernel/longgate/sincos32c/lg_part.sh,
+#             each slice by lg_in.sh's own slice mode. It keeps its console and its 8 compiled slices.
+#   assemble  a fresh tree holding the parts' 160 compiled slices and nothing else compiled, then the repository's
+#             lg_in.sh unchanged: the 19 sources again, each slice kept, the assembly CRQ_Slices.v with its Print
+#             Assumptions, the probe and the canary. Coq loads a compiled slice only if the CRQ_NDefs it was compiled
+#             against is the one loaded now. kernel/longgate/sincos32c/check_split.py reads the 21 consoles and the
+#             uploaded slices; the job fails unless its last line is LONG GATE SPLIT HELD.
+# The image is the one MathKernel on Linux cached on main for this Dockerfile: restored, never built here (a cache
+# miss fails the run; run MathKernel on Linux on main first), and its toolchain checked against
+# ci/mathkernel/EXPECTED-TOOLCHAIN.txt in every job. Every value reaches a script through env. Every action is pinned
+# by a full commit sha, its release tag beside it. Re-run all jobs, never only the failed ones: the assembly reads
+# the parts of its own attempt. A green run shows that the long gate's compile of CRQ_CLEAR held on GitHub's runners
+# in CI's image, the assembly's axioms being those of kernel/coq/gate/expected-pa-flocq4.txt. It does not show the
+# strict check (coqchk, a separate run), nor anything about another image or host.
+name: Long gate of sincos32c (by hand)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: longgate-sincos32c
+  cancel-in-progress: false
+
+env:
+  PYTHONHASHSEED: "0"
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONSAFEPATH: "1"
+  IMAGE: skuldd-mathkernel-ci:local
+
+jobs:
+  judge:
+    name: Inventory and CI judge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MK_ANCHOR_CI: ${{ vars.MK_ANCHOR_CI }}
+      REF: ${{ github.ref }}
+    steps:
+      - name: Only on main
+        run: |
+          [ "$REF" = refs/heads/main ] || { echo "REFUSED: the long gate runs on main only, not $REF" >&2; exit 2; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: No compiled Python is tracked
+        run: |
+          set -euo pipefail
+          git ls-files -z > "$RUNNER_TEMP/tracked.z"
+          found=$(tr '\0' '\n' < "$RUNNER_TEMP/tracked.z" | grep -E '(^|/)__pycache__/|\.py[co]$' || true)
+          if [ -n "$found" ]; then
+            echo "REFUSED: compiled Python is tracked; Python could run it in place of a reviewed source:" >&2
+            printf '%s\n' "$found" >&2
+            exit 2
+          fi
+          echo "no compiled Python among $(tr -cd '\0' < "$RUNNER_TEMP/tracked.z" | wc -c) tracked files"
+      - name: The inventory, found from the tree
+        run: |
+          set -euo pipefail
+          python3 -B tools/ci/inventory.py --root "$GITHUB_WORKSPACE" --json "$RUNNER_TEMP/inventory.json"
+      - name: The CI judge against MK_ANCHOR_CI (fail closed when it is missing or differs)
+        run: |
+          python3 -B tools/ci/judge_digest.py --root "$GITHUB_WORKSPACE" \
+            --inventory-json "$RUNNER_TEMP/inventory.json" --json "$RUNNER_TEMP/judge.json" --expect "$MK_ANCHOR_CI"
+      - name: Keep the inventory and the judge
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: inventory-attempt${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/inventory.json
+            ${{ runner.temp }}/judge.json
+          if-no-files-found: warn
+
+  part:
+    name: Long gate part ${{ matrix.family }}
+    needs: judge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [F26, G, K27, K28, K29, K30, K31, K32, K33, K34, K35, K36, K37, K38, K39, S40, S41, S42, S43, U]
+    env:
+      FAMILY: ${{ matrix.family }}
+      REF: ${{ github.ref }}
+      ATTEMPT: ${{ github.run_attempt }}
+    steps:
+      - name: Only on main
+        run: |
+          [ "$REF" = refs/heads/main ] || { echo "REFUSED: the long gate runs on main only, not $REF" >&2; exit 2; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Restore the image MathKernel on Linux cached on main
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /tmp/mk-image
+          key: mk-image-v2-${{ runner.os }}-${{ hashFiles('ci/mathkernel/Dockerfile') }}
+          fail-on-cache-miss: true
+      - name: Load it and check its toolchain
+        run: |
+          set -euo pipefail
+          docker load -i /tmp/mk-image/image.tar
+          id=$(docker image inspect "$IMAGE" --format '{{.Id}}')
+          printf 'host-image-id %s\n' "$id" > "$RUNNER_TEMP/image-id.txt"
+          cat "$RUNNER_TEMP/image-id.txt"
+          probe=0
+          docker run --rm --network none -e PYTHONSAFEPATH -v "$GITHUB_WORKSPACE:/work:ro" -w /work "$IMAGE" \
+            sh tools/ci/toolchain_probe.sh > "$RUNNER_TEMP/toolchain-observed.txt" || probe=$?
+          python3 -B tools/ci/check_toolchain.py --observed "$RUNNER_TEMP/toolchain-observed.txt" \
+            --expected ci/mathkernel/EXPECTED-TOOLCHAIN.txt --json "$RUNNER_TEMP/toolchain.json"
+          [ "$probe" -eq 0 ] || { echo "REFUSED: the toolchain probe exited $probe" >&2; exit 1; }
+      - name: Make the long gate's tree
+        run: |
+          set -euo pipefail
+          python3 -B kernel/longgate/sincos32c/make_tree.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lg" \
+            | tee "$RUNNER_TEMP/make-tree.txt"
+          tail -n 1 "$RUNNER_TEMP/make-tree.txt" | grep -q '^LONG GATE TREE MADE: ' \
+            || { echo "REFUSED: the tree was not made" >&2; exit 2; }
+          chmod -R a+rwX "$RUNNER_TEMP/lg"
+      - name: Compile the sources and this family's slices in the image
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out/vo"
+          {
+            cat "$RUNNER_TEMP/image-id.txt"
+            docker run --rm --network none -v "$RUNNER_TEMP/lg:/work" \
+              -v "$GITHUB_WORKSPACE/kernel/longgate/sincos32c:/src:ro" "$IMAGE" sh /src/lg_part.sh /work "$FAMILY" 2
+          } > "$RUNNER_TEMP/out/console.txt"
+          grep -E '^(part-begin|files-end|slice |part-end)' "$RUNNER_TEMP/out/console.txt" || true
+          for f in "$RUNNER_TEMP/lg/sincos32c_clear/${FAMILY}"_*.vo; do
+            if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/out/vo/"; fi
+          done
+      - name: Keep the console and the compiled slices
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: part-${{ matrix.family }}-attempt${{ github.run_attempt }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+
+  assemble:
+    name: Long gate assembly and verdict
+    needs: part
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REF: ${{ github.ref }}
+      ATTEMPT: ${{ github.run_attempt }}
+    steps:
+      - name: Only on main
+        run: |
+          [ "$REF" = refs/heads/main ] || { echo "REFUSED: the long gate runs on main only, not $REF" >&2; exit 2; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Restore the image MathKernel on Linux cached on main
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /tmp/mk-image
+          key: mk-image-v2-${{ runner.os }}-${{ hashFiles('ci/mathkernel/Dockerfile') }}
+          fail-on-cache-miss: true
+      - name: Load it and check its toolchain
+        run: |
+          set -euo pipefail
+          docker load -i /tmp/mk-image/image.tar
+          id=$(docker image inspect "$IMAGE" --format '{{.Id}}')
+          printf 'host-image-id %s\n' "$id" > "$RUNNER_TEMP/image-id.txt"
+          cat "$RUNNER_TEMP/image-id.txt"
+          probe=0
+          docker run --rm --network none -e PYTHONSAFEPATH -v "$GITHUB_WORKSPACE:/work:ro" -w /work "$IMAGE" \
+            sh tools/ci/toolchain_probe.sh > "$RUNNER_TEMP/toolchain-observed.txt" || probe=$?
+          python3 -B tools/ci/check_toolchain.py --observed "$RUNNER_TEMP/toolchain-observed.txt" \
+            --expected ci/mathkernel/EXPECTED-TOOLCHAIN.txt --json "$RUNNER_TEMP/toolchain.json"
+          [ "$probe" -eq 0 ] || { echo "REFUSED: the toolchain probe exited $probe" >&2; exit 1; }
+      - name: Make the long gate's tree
+        run: |
+          set -euo pipefail
+          python3 -B kernel/longgate/sincos32c/make_tree.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lg" \
+            | tee "$RUNNER_TEMP/make-tree.txt"
+          tail -n 1 "$RUNNER_TEMP/make-tree.txt" | grep -q '^LONG GATE TREE MADE: ' \
+            || { echo "REFUSED: the tree was not made" >&2; exit 2; }
+      - name: The parts of this attempt
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: part-*-attempt${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dl
+      - name: Put the parts' compiled slices into the tree
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parts"
+          for d in "$RUNNER_TEMP"/dl/part-*-attempt"$ATTEMPT"; do
+            fam=${d##*/part-}
+            fam=${fam%-attempt"$ATTEMPT"}
+            mv "$d" "$RUNNER_TEMP/parts/part-$fam"
+          done
+          n=0
+          for f in "$RUNNER_TEMP"/parts/part-*/vo/*.vo; do
+            cp "$f" "$RUNNER_TEMP/lg/sincos32c_clear/"
+            n=$((n + 1))
+          done
+          echo "compiled slices placed: $n"
+          chmod -R a+rwX "$RUNNER_TEMP/lg"
+      - name: The repository's long-gate runner on that tree
+        run: |
+          set -euo pipefail
+          {
+            cat "$RUNNER_TEMP/image-id.txt"
+            docker run --rm --network none -v "$RUNNER_TEMP/lg:/work" "$IMAGE" sh /work/lg_in.sh /work 1
+          } > "$RUNNER_TEMP/assembly.txt"
+          grep -E '^(lg-begin|fresh tree|files-end|coqc sincos32c_clear/CRQ_Slices.v|probe |canary |lg-end)' \
+            "$RUNNER_TEMP/assembly.txt" || true
+      - name: The verdict over the 21 consoles
+        run: |
+          set -euo pipefail
+          python3 -B kernel/longgate/sincos32c/check_split.py --root "$GITHUB_WORKSPACE" \
+            --parts "$RUNNER_TEMP/parts" --assembly "$RUNNER_TEMP/assembly.txt" | tee "$RUNNER_TEMP/verdict.txt"
+      - name: Keep the assembly's console and the verdict
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: longgate-assembly-attempt${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/assembly.txt
+            ${{ runner.temp }}/verdict.txt
+            ${{ runner.temp }}/toolchain.json
+          if-no-files-found: warn
