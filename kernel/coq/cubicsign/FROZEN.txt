@@ -1,0 +1,2 @@
+# cubicsign freeze list. Frozen 2026-12-15T08:10:57Z by the assistant (Opus 5.5), before any proof file of this folder existed.
+38365d2b4b3a9a6d6613a3ce4de61c11c76d5ab1550d940ff96d6ec857246f85  cubicsign/CUBICSIGN_Statement.v
