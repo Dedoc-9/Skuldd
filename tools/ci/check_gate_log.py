@@ -2,6 +2,16 @@
 # check_gate_log.py: holds the console of one folder gate run to the anchor, to the tree it ran on, to the libraries
 # CI expects, and to the closure the run wrote. It reads; it writes nothing but the --json record.
 #
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
+# owner sets MK_ANCHOR_CI). A folder whose gate.json names the tier "noaxiom" is judged in the fifth form: its log is
+# that of kernel/coq/gate/gate5.py, its freeze list FROZEN5.txt, its outputs out5/, its verdict word GATE5, and its
+# identity row "identity: Print Assumptions is exactly the closed line  ok  Closed under the global context" with
+# gate/expected-pa-noaxiom.txt listing no axiom. Every other folder is judged in the fourth form, exactly as before:
+# every name, row and line below that says gate4, GATE4, FROZEN4 or out4 says gate5, GATE5, FROZEN5 or out5 for a
+# fifth-form folder (FORMS below). Row 2 counts the header and verdict lines of either form, so a log holding both
+# forms' lines fails there; rows 3 and 6 accept only the folder's own form. The form is chosen by the tree's
+# gate.json, which row 13 holds to the anchored freeze list of that form.
+#
 #   python3 -B tools/ci/check_gate_log.py --log F --folder f --anchor HEX --root R --expected-libs F [--json OUT]
 #
 # --log is the output of `kernel/coq/gate/gate4.py <f> --recheck` as tee wrote it, or a saved CI job log. A byte-order
@@ -71,11 +81,14 @@ except Exception:
 SCHEMA = 'skuldd-gate-log-check/1'
 TS = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{1,9}Z ')
 FOLDER = re.compile(r'[a-z][a-z0-9_]*')   # the inventory's folder names
-HEADER_ANY = re.compile(r'gate4\.py \S+ judges ')
-HEADER = re.compile(r'gate4\.py ([0-9a-f]{64}) judges (\S+) \(identity (\S+); sources of ([^)]*)\) '
-                    r'in (.*?)(  --recheck)?')
-VERDICT_ANY = re.compile(r'(?:\S+ )?GATE4 (?:HELD|FAILED)')
-VERDICT_COUNTS = re.compile(r'GATE4 (?:HELD|FAILED): (\d+) of (\d+)')
+HEADER_ANY = re.compile(r'gate[45]\.py \S+ judges ')   # either form's header, counted in row 2
+VERDICT_ANY = re.compile(r'(?:\S+ )?GATE[45] (?:HELD|FAILED)')   # either form's verdict, counted in row 2
+# The two gate forms (see the header). The fourth is every folder's but a "noaxiom" one's.
+TIER5 = 'noaxiom'
+FORMS = {4: {'gate': 'gate4.py', 'frozen': 'FROZEN4.txt', 'out': 'out4', 'word': 'GATE4'},
+         5: {'gate': 'gate5.py', 'frozen': 'FROZEN5.txt', 'out': 'out5', 'word': 'GATE5'}}
+CLOSED = 'Closed under the global context'
+IDENTITY5 = 'identity: Print Assumptions is exactly the closed line'
 ROW = re.compile(r'  (\S.*?) +(ok|FAIL)(?:  (.*))?')
 LIB_PREFIX = '  checked in this run: '
 LIB = re.compile(r'  checked in this run: ([A-Za-z_][\w.]*) ([0-9a-f]{64}) exit (-?\d+) (clean|notclean)')
@@ -97,7 +110,7 @@ ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'}),
 EXPECTED_LINE = re.compile(r'([A-Za-z_][\w.]*) ([0-9a-f]{64})')
 V_FILE = re.compile(r'[A-Za-z_]\w*\.v')
 
-NAMES = (
+NAMES4 = (
     'log: read as UTF-8 text',
     'log: one gate4 run, its header before its verdict',
     "header: this folder and sources, --recheck, the tree's gate4",
@@ -114,6 +127,12 @@ NAMES = (
     'out4/Closure.out: every own module of the folder',
     'out4/Closure.out: its outside libraries are those logged',
 )
+NAMES5 = tuple(n.replace('gate4', 'gate5').replace('GATE4', 'GATE5').replace('FROZEN4', 'FROZEN5')
+               .replace('out4', 'out5') for n in NAMES4[:11]) + (
+    'identity row: the closed line, expected-pa-noaxiom lists none',) + tuple(
+    n.replace('gate4', 'gate5').replace('GATE4', 'GATE5').replace('FROZEN4', 'FROZEN5').replace('out4', 'out5')
+    for n in NAMES4[12:])
+NAMES = NAMES4   # the fourth form's names; a run judging a fifth-form folder prints NAMES5
 
 
 def read_bytes(path):
@@ -178,12 +197,20 @@ def main():
     coq = os.path.join(a.root, 'kernel', 'coq')
     rows = []
 
-    def rep(ok, detail):
-        rows.append((NAMES[len(rows)], bool(ok), detail))
-
-    # The tree's inputs: gate.json, gate4.py, the expected axioms, FROZEN4.txt, out4/Closure.out.
+    # The tree's inputs: gate.json, the form's gate, the expected axioms, its freeze list, its Closure.out.
     cfg, cfg_why = load_cfg(os.path.join(coq, F, 'gate.json'))
-    gate4 = read_bytes(os.path.join(coq, 'gate', 'gate4.py'))
+    form = 5 if cfg and cfg['tier'] == TIER5 else 4
+    FM = FORMS[form]
+    names = NAMES5 if form == 5 else NAMES4
+    GW, GP, FZ, OUT = FM['word'], FM['gate'], FM['frozen'], FM['out']
+    HEADER = re.compile(re.escape(GP) + r' ([0-9a-f]{64}) judges (\S+) \(identity (\S+); sources of ([^)]*)\) '
+                        r'in (.*?)(  --recheck)?')
+    VERDICT_COUNTS = re.compile(GW + r' (?:HELD|FAILED): (\d+) of (\d+)')
+
+    def rep(ok, detail):
+        rows.append((names[len(rows)], bool(ok), detail))
+
+    gate4 = read_bytes(os.path.join(coq, 'gate', GP))
     epa_rel = 'gate/expected-pa-%s.txt' % cfg['tier'] if cfg else None
     epa = read_bytes(os.path.join(coq, *epa_rel.split('/'))) if cfg else None
 
@@ -244,9 +271,9 @@ def main():
     bad = []
     hm = HEADER.fullmatch(lines[h0]) if h0 is not None else None
     if h0 is None:
-        bad.append('no line "gate4.py <sha256> judges <folder> ..."')
+        bad.append('no line "%s <sha256> judges <folder> ..."' % GP)
     elif not hm:
-        bad.append('the header is not in the form gate4 prints')
+        bad.append('the header is not in the form %s prints' % GP[:-3])
     else:
         if hm.group(2) != F:
             bad.append('it judges %s, not %s' % (hm.group(2)[:40], F))
@@ -261,11 +288,11 @@ def main():
         if not hm.group(6):
             bad.append('run without --recheck')
         if gate4 is None:
-            bad.append('kernel/coq/gate/gate4.py cannot be read')
+            bad.append('kernel/coq/gate/%s cannot be read' % GP)
         elif hm.group(1) != sha(gate4):
-            bad.append('the gate4.py that ran is %s, the tree\'s is %s' % (hm.group(1)[:16], sha(gate4)[:16]))
-    rep(not bad, '; '.join(bad) if bad else 'judges %s, sources of %s, --recheck, gate4.py %s'
-        % (F, hm.group(4), hm.group(1)[:16]))
+            bad.append('the %s that ran is %s, the tree\'s is %s' % (GP, hm.group(1)[:16], sha(gate4)[:16]))
+    rep(not bad, '; '.join(bad) if bad else 'judges %s, sources of %s, --recheck, %s %s'
+        % (F, hm.group(4), GP, hm.group(1)[:16]))
 
     # 4. the anchor line
     if len(anch) != 1:
@@ -289,9 +316,9 @@ def main():
     elif cfg is None:
         rep(False, cfg_why)
     else:
-        m = re.fullmatch(re.escape(cfg['name']) + r' GATE4 HELD: (\d+) of (\d+)  \[anchor ' + A16 + r'\]', vline)
+        m = re.fullmatch(re.escape(cfg['name']) + r' ' + GW + r' HELD: (\d+) of (\d+)  \[anchor ' + A16 + r'\]', vline)
         ok = m and m.group(1) == m.group(2) and int(m.group(2)) >= 1
-        rep(ok, vline if ok else '"%s" is not "%s GATE4 HELD: n of n  [anchor %s]"' % (vline[:120], cfg['name'], A16))
+        rep(ok, vline if ok else '"%s" is not "%s %s HELD: n of n  [anchor %s]"' % (vline[:120], cfg['name'], GW, A16))
 
     # 7. every row ok, as many as the verdict counts, nothing else
     fails = [r[0] for r in rowl if r[1] == 'FAIL']
@@ -303,7 +330,7 @@ def main():
     elif len(rowl) != total:
         bad.append('%d rows, the verdict counts %d' % (len(rowl), total))
     if unknown:
-        bad.append('%d lines gate4 does not print, first: "%s"' % (len(unknown), unknown[0][:100]))
+        bad.append('%d lines %s does not print, first: "%s"' % (len(unknown), GP[:-3], unknown[0][:100]))
     rep(not bad, '; '.join(bad) if bad else '%d rows ok, none FAIL, no other line' % len(rowl))
 
     # 8. the closure row: CI confirms 0
@@ -404,28 +431,34 @@ def main():
             want = len(set(' '.join(x.split()) for x in epa.decode('utf-8').splitlines() if x.strip()))
         except UnicodeDecodeError:
             want = None
-        m = (re.fullmatch(r'  ' + re.escape(IDENTITY + cfg['tier']) + r' list +ok  (\d+) axioms', ir[0][3])
-             if len(ir) == 1 else None)
-        ok = m and want is not None and int(m.group(1)) == want
-        rep(ok, '%d axioms, as %s lists' % (want, epa_rel[5:]) if ok else
+        if form == 5:   # the fifth form: the closed line, and an expected list that holds no axiom
+            m = (re.fullmatch(r'  ' + re.escape(IDENTITY5) + r' +ok  ' + re.escape(CLOSED), ir[0][3])
+                 if len(ir) == 1 else None)
+            ok = m and want == 0
+        else:
+            m = (re.fullmatch(r'  ' + re.escape(IDENTITY + cfg['tier']) + r' list +ok  (\d+) axioms', ir[0][3])
+                 if len(ir) == 1 else None)
+            ok = m and want is not None and int(m.group(1)) == want
+        rep(ok, ('the closed line, %s lists none' % epa_rel[5:] if form == 5 else
+                 '%d axioms, as %s lists' % (want, epa_rel[5:])) if ok else
             '%d identity rows; %s lists %s axioms%s' % (len(ir), epa_rel[5:], want,
                                                        '' if len(ir) != 1 else
                                                        '; the row: "%s"' % ' '.join(ir[0][3].split())[:120]))
 
     # 13. the tree's inputs are the anchored ones
-    fz = read_bytes(os.path.join(coq, F, 'FROZEN4.txt'))
+    fz = read_bytes(os.path.join(coq, F, FZ))
     bad = [] if cfg else [cfg_why]
     if fz is None:
-        bad.append('kernel/coq/%s/FROZEN4.txt cannot be read' % F)
+        bad.append('kernel/coq/%s/%s cannot be read' % (F, FZ))
     else:
         if sha(fz) != A:
-            bad.append('kernel/coq/%s/FROZEN4.txt is %s, not the anchor' % (F, sha(fz)[:16]))
+            bad.append('kernel/coq/%s/%s is %s, not the anchor' % (F, FZ, sha(fz)[:16]))
         listed = {}
         for x in fz.decode('latin-1').split('\n'):
             m = FROZEN_LINE.fullmatch(x)
             if m:
                 listed.setdefault(m.group(2), []).append(m.group(1))
-        for p in ['%s/gate.json' % F, 'gate/gate4.py'] + ([epa_rel] if epa_rel else []):
+        for p in ['%s/gate.json' % F, 'gate/' + GP] + ([epa_rel] if epa_rel else []):
             hs, now = listed.get(p, []), read_bytes(os.path.join(coq, *p.split('/')))
             if len(hs) != 1:
                 bad.append('%s is on the list %d times' % (p, len(hs)))
@@ -433,12 +466,12 @@ def main():
                 bad.append('%s cannot be read' % p)
             elif sha(now) != hs[0]:
                 bad.append('%s is %s, the list holds %s' % (p, sha(now)[:16], hs[0][:16]))
-    rep(not bad, '; '.join(bad) if bad else 'FROZEN4.txt is the anchor; %s/gate.json, gate/gate4.py, %s as listed'
-        % (F, epa_rel))
+    rep(not bad, '; '.join(bad) if bad else '%s is the anchor; %s/gate.json, gate/%s, %s as listed'
+        % (FZ, F, GP, epa_rel))
 
     # 14 and 15. the closure the run wrote
-    co_rel = 'kernel/coq/%s/out4/Closure.out' % F
-    co = read_bytes(os.path.join(coq, F, 'out4', 'Closure.out'))
+    co_rel = 'kernel/coq/%s/%s/Closure.out' % (F, OUT)
+    co = read_bytes(os.path.join(coq, F, OUT, 'Closure.out'))
     absent = '%s cannot be read: the gate writes it, so this check runs in the job that ran the gate' % co_rel
     entries = set()
     if co is not None:

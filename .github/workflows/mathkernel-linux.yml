@@ -25,7 +25,13 @@
 #              checks its toolchain again; runs feature rows 3 and 4 on the folder's freeze list; runs the folder's gate
 #              with --recheck; checks the gate's log (tools/ci/check_gate_log.py: the anchored row, HELD n of n, every
 #              outside library checked in this run and none taken from a log, each with the sha256 CI expects, the
-#              closure complete); and writes its run record (tools/ci/run_record.py).
+#              closure complete); and writes its run record (tools/ci/run_record.py). (The two gate forms,
+#              2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner
+#              sets MK_ANCHOR_CI: a matrix entry holding "form":"5", which the inventory writes for a folder whose
+#              gate.json names the tier noaxiom, is gated with gate/gate5.py on its FROZEN5.txt and keeps out5; every
+#              other entry with gate/gate4.py on its FROZEN4.txt and keeps out4, as before. GATE_FORM carries the
+#              form, 4 when the entry names none; the log check and the run record choose the form from the tree's
+#              gate.json themselves; the inventory step's matrix check admits that key, with the value 5 only.)
 #   verdict    "MathKernel verdict" runs after every other job, also when one failed. It fails unless every one
 #              succeeded, each fpenv leg's evidence of this attempt holds its HELD line, each sweep leg's its HELD
 #              line for GCC and clang on that leg's machine (both legs one source), and
@@ -91,7 +97,7 @@ jobs:
             --matrix-out "$RUNNER_TEMP/matrix.json"
           matrix=$(cat "$RUNNER_TEMP/matrix.json")
           case $matrix in *$'\n'*|*$'\r'*) echo "REFUSED: the gate matrix is not one line" >&2; exit 2 ;; esac
-          entry='[{]"folder":"[a-z][a-z0-9_]*","anchor":"MK_ANCHOR_[A-Z][A-Z0-9_]*"[}]'
+          entry='[{]"folder":"[a-z][a-z0-9_]*","anchor":"MK_ANCHOR_[A-Z][A-Z0-9_]*"(,"form":"5")?[}]'
           if ! printf '%s\n' "$matrix" | LC_ALL=C grep -Eqx "[{]\"include\":[[]$entry(,$entry)*[]][}]"; then
             echo "REFUSED: the gate matrix is not one line of folders and their anchor variables" >&2
             exit 2
@@ -376,6 +382,7 @@ jobs:
       FOLDER: ${{ matrix.folder }}
       ANCHOR_NAME: ${{ matrix.anchor }}
       ANCHOR: ${{ vars[matrix.anchor] }}
+      GATE_FORM: ${{ matrix.form || '4' }}
       MK_ANCHOR_CI: ${{ vars.MK_ANCHOR_CI }}
       BUILT_IMAGE_ID: ${{ needs.image.outputs.image_id }}
       BUILT_BASE_IMAGE: ${{ needs.image.outputs.base_image }}
@@ -391,7 +398,11 @@ jobs:
           fi
           if ! LC_ALL=C bash -c '[[ $ANCHOR =~ ^[0-9a-f]{64}$ ]]'; then
             echo "REFUSED: the repository Actions variable $ANCHOR_NAME is missing or is not exactly 64 lower-case hex digits." >&2
-            echo "It must hold the owner's own sha256 of kernel/coq/$FOLDER/FROZEN4.txt (docs/engineering/MATHKERNEL-LINUX-CI.md)." >&2
+            echo "It must hold the owner's own sha256 of kernel/coq/$FOLDER/FROZEN${GATE_FORM:-4}.txt (docs/engineering/MATHKERNEL-LINUX-CI.md)." >&2
+            exit 2
+          fi
+          if [ "${GATE_FORM:-4}" != 4 ] && [ "${GATE_FORM:-4}" != 5 ]; then
+            echo "REFUSED: the matrix entry's gate form is neither 4 nor 5" >&2
             exit 2
           fi
           echo "anchor $ANCHOR_NAME = ${ANCHOR:0:16}..."
@@ -477,14 +488,14 @@ jobs:
             docker run --rm --network none -e PYTHONHASHSEED -e PYTHONUTF8 -e PYTHONDONTWRITEBYTECODE \
               -e PYTHONSAFEPATH -v "$GITHUB_WORKSPACE:/work:ro" -w /work "$IMAGE" \
               python3 -B "kernel/hardening/features/feature_row$row.py" kernel/coq \
-              --list "kernel/coq/$FOLDER/FROZEN4.txt"
+              --list "kernel/coq/$FOLDER/FROZEN${GATE_FORM:-4}.txt"
           done
       - name: The folder's gate, with its anchor, every library rechecked
         run: |
           set -euo pipefail
           docker run --rm --network none -e ANCHOR -e PYTHONHASHSEED -e PYTHONUTF8 -e PYTHONDONTWRITEBYTECODE \
             -e PYTHONSAFEPATH -v "$GITHUB_WORKSPACE/kernel/coq:/work" -w /work "$IMAGE" \
-            python3 -B gate/gate4.py "$FOLDER" --recheck | tee "$RUNNER_TEMP/gate.log"
+            python3 -B "gate/gate${GATE_FORM:-4}.py" "$FOLDER" --recheck | tee "$RUNNER_TEMP/gate.log"
           grep -Eq "^  freeze list is the anchored one +ok  ANCHOR ${ANCHOR:0:16}\$" "$RUNNER_TEMP/gate.log" \
             || { echo "REFUSED: the gate's output does not show the anchored row passing" >&2; exit 2; }
       - name: The gate's log, held to the anchor, the tree, the expected libraries and the closure
@@ -522,6 +533,7 @@ jobs:
             ${{ runner.temp }}/inventory.json
             ${{ runner.temp }}/judge.json
             ${{ github.workspace }}/kernel/coq/${{ matrix.folder }}/out4/*.out
+            ${{ github.workspace }}/kernel/coq/${{ matrix.folder }}/out5/*.out
           if-no-files-found: warn
 
   verdict:

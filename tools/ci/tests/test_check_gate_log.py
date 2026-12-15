@@ -13,8 +13,9 @@
 # this mode only: the honest cases of the folders gated after the first file was frozen) and -repo-3.txt to
 # -repo-6.txt (also this mode only: r01-r09, the cases of ruling RD-2 (a)), -repo-7.txt (also this mode only: the
 # honest cases of dxsqrt32 and r10, the case of ruling NP-3 (a)), -repo-8.txt (also this mode only: the honest
-# cases of sqrt32cr) and -repo-9.txt (also this mode only: the honest cases of sincos32c). For each gated folder the
-# test writes the console
+# cases of sqrt32cr), -repo-9.txt (also this mode only: the honest cases of sincos32c) and -repo-10.txt (also this
+# mode only: the honest cases of rayline7, rayline7s and rayline7w, gated in the fifth form). For each gated folder
+# the test writes the console
 # gate4.py prints for a --recheck run that holds, in its exact form: the header with the sha256 of the tree's
 # kernel/coq/gate/gate4.py, the anchor (the sha256 of the folder's FROZEN4.txt), every row gate4.py prints for that
 # folder (its freeze-list rows, its generated files, its and its deps' compile and coqchk rows, the identity row with
@@ -53,6 +54,12 @@
 #
 # Prints one line per case, then TEST check_gate_log HELD: n of n cases (exit 0) or TEST check_gate_log FAILED: k of
 # n cases failed (exit 1). Exit 2 on a usage error. Writes only in a temporary folder it removes.
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
+# list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
+# such a folder in that form, kernel/coq/gate/gate5.py's console (its reader rows, the closed-line identity row)
+# included. Every other folder is read exactly as before, and with no such folder in the tree this test's output is
+# the one it printed before the change.
 import argparse
 import glob
 import hashlib
@@ -78,7 +85,7 @@ PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),)
 # its rule for the identity's module); repo-7, the honest cases of dxsqrt32 and the case of ruling NP-3 (a)
 # (dxsqrt32's model check on row 14's list); repo-8, the honest cases of sqrt32cr (the independent review's run its
 # header names was a reviewing agent's, of the authors' model family; the file's bytes stay as recorded); repo-9, the
-# honest cases of sincos32c.
+# honest cases of sincos32c; repo-10, the honest cases of rayline7, rayline7s and rayline7w (the fifth gate form).
 PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-3.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'),
@@ -86,7 +93,8 @@ PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt')
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-6.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-7.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-8.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-9.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-9.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-10.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')
@@ -162,14 +170,16 @@ def read_predictions(pred, addenda=()):
     return legend, preds
 
 
-def section(path):
-    """The gate's own lines of a saved job log: timestamps removed, from its header to its verdict."""
+def section(path, fm=None):
+    """The gate's own lines of a saved job log: timestamps removed, from its header to its verdict (of the form
+    fm, the fourth when none is given)."""
+    fm = fm or FORMS[4]
     t = rb(path).decode('utf-8')
     if t.startswith('\ufeff'):
         t = t[1:]
     lines = [STAMP.sub('', x) for x in t.split('\n')]
-    h = [i for i, x in enumerate(lines) if x.startswith('gate4.py ')]
-    v = [i for i, x in enumerate(lines) if re.match(r'^\S+ GATE4 (HELD|FAILED): ', x)]
+    h = [i for i, x in enumerate(lines) if x.startswith(fm['gate'] + ' ')]
+    v = [i for i, x in enumerate(lines) if re.match(r'^\S+ ' + fm['word'] + r' (HELD|FAILED): ', x)]
     if len(h) != 1 or len(v) != 1 or v[0] < h[0]:
         raise PlantMiss('the saved log holds %d headers and %d verdicts' % (len(h), len(v)))
     return lines[h[0]:v[0] + 1]
@@ -187,16 +197,28 @@ def closure_text(folder, files, libs, deps=()):
             + ''.join('  MKF.%s.%s\n' % (folder, f[:-2]) for f in files) + '\n')
 
 
+TIER5 = 'noaxiom'   # the fifth gate form's tier (see THE TWO GATE FORMS above)
+FORMS = {4: {'gate': 'gate4.py', 'reader': 'strict_read.py', 'frozen': 'FROZEN4.txt', 'out': 'out4', 'word': 'GATE4'},
+         5: {'gate': 'gate5.py', 'reader': 'strict_read5.py', 'frozen': 'FROZEN5.txt', 'out': 'out5', 'word': 'GATE5'}}
+
+
+def form_of(cfg):
+    """The gate form's names for a gate.json object: the fifth form's for the tier "noaxiom", else the fourth's."""
+    return FORMS[5 if isinstance(cfg, dict) and cfg.get('tier') == TIER5 else 4]
+
+
 def make_tree(dst, src_coq, folder, closure):
     """A --root holding what the checker reads: kernel/coq/<folder>/{gate.json, FROZEN4.txt, out4/Closure.out} and
-    kernel/coq/gate/{gate4.py, expected-pa-<tier>.txt}, copied byte for byte from src_coq."""
+    kernel/coq/gate/{gate4.py, expected-pa-<tier>.txt}, copied byte for byte from src_coq (FROZEN5.txt, out5 and
+    gate5.py for a folder of the fifth form)."""
     cfg = json.loads(rb(os.path.join(src_coq, folder, 'gate.json')).decode('utf-8'))
+    fm = form_of(cfg)
     coq = os.path.join(dst, 'kernel', 'coq')
-    for rel in ('%s/gate.json' % folder, '%s/FROZEN4.txt' % folder, 'gate/gate4.py',
+    for rel in ('%s/gate.json' % folder, '%s/%s' % (folder, fm['frozen']), 'gate/' + fm['gate'],
                 'gate/expected-pa-%s.txt' % cfg['tier']):
         wb(os.path.join(coq, *rel.split('/')), rb(os.path.join(src_coq, *rel.split('/'))))
     if closure is not None:
-        wb(os.path.join(coq, folder, 'out4', 'Closure.out'), closure)
+        wb(os.path.join(coq, folder, fm['out'], 'Closure.out'), closure)
     return dst
 
 
@@ -204,6 +226,19 @@ def run_checker(args, checker=CHECKER):
     p = subprocess.run([sys.executable, '-B', checker] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        env=ENV, timeout=600)
     return p.returncode, p.stdout.decode('utf-8', 'replace').replace('\r\n', '\n')
+
+
+IDENTITY5_ROW = 'identity row: the closed line, expected-pa-noaxiom lists none'   # row 12 in the fifth form
+
+
+def legend5(legend):
+    """The rows the checker prints for a fifth-form folder: the predictions' legend with gate4, GATE4, FROZEN4 and
+    out4 read as gate5, GATE5, FROZEN5 and out5, and row 12 the fifth form's identity row."""
+    out = [x.replace('gate4', 'gate5').replace('GATE4', 'GATE5').replace('FROZEN4', 'FROZEN5').replace('out4', 'out5')
+           for x in legend]
+    if len(out) >= 12:
+        out[11] = IDENTITY5_ROW
+    return out
 
 
 def judge(pred, legend, rc, out):
@@ -252,7 +287,7 @@ class Ctx:
         if self.repo:
             path = os.path.join(self.tmp, 'job-%s.log' % folder)
             if not os.path.exists(path):
-                wb(path, job_log(self.section(folder), folder))
+                wb(path, job_log(self.section(folder), folder, form_of(self.cfg(folder))))
             return path
         found = glob.glob(os.path.join(self.a.ci_logs, 'run%s-attempt*-gate-%s-job*.log' % (self.a.ci_run, folder)))
         if len(found) != 1:
@@ -261,14 +296,15 @@ class Ctx:
 
     def section(self, folder):
         if folder not in self.cache:
-            self.cache[folder] = synthetic(self, folder) if self.repo else section(self.log_path(folder))
+            self.cache[folder] = (synthetic(self, folder) if self.repo
+                                  else section(self.log_path(folder), form_of(self.cfg(folder))))
         return list(self.cache[folder])
 
     def cfg(self, folder):
         return json.loads(rb(os.path.join(COQ, folder, 'gate.json')).decode('utf-8'))
 
     def anchor(self, folder):
-        return sha(rb(os.path.join(COQ, folder, 'FROZEN4.txt')))
+        return sha(rb(os.path.join(COQ, folder, form_of(self.cfg(folder))['frozen'])))
 
 
 def expected_libs():
@@ -283,21 +319,24 @@ def expected_libs():
     return sorted(out.items())
 
 
-def tree_file_count():
+def tree_file_count(out='out4'):
     n = 0
     for dp, dn, fn in os.walk(COQ):
-        dn[:] = [d for d in dn if d not in ('out4', 'libcache', '__pycache__')]
+        dn[:] = [d for d in dn if d not in (out, 'libcache', '__pycache__')]
         n += len(fn)
     return n
 
 
 def synthetic(ctx, folder):
     """The console gate4.py prints for a --recheck run of the folder in which every row holds, written from the
-    tree's files only: its lines from the header to the verdict, in gate4.py's order and form."""
+    tree's files only: its lines from the header to the verdict, in gate4.py's order and form (for a folder of the
+    fifth form, gate5.py's: its reader rows after the header, and the closed-line identity row)."""
     cfg = ctx.cfg(folder)
+    fm = form_of(cfg)
+    five = fm is FORMS[5]
     dirs = [d.strip('/') for d in cfg.get('deps', [])] + [folder]
     cfgs = dict((d, ctx.cfg(d)) for d in dirs)
-    fz = rb(os.path.join(COQ, folder, 'FROZEN4.txt'))
+    fz = rb(os.path.join(COQ, folder, fm['frozen']))
     anchor = sha(fz)
     entries = [(m.group(1), m.group(2)) for m in (FROZEN_LINE.fullmatch(x) for x in fz.decode('latin-1').split('\n'))
                if m]
@@ -305,7 +344,7 @@ def synthetic(ctx, folder):
     epa_rel = 'gate/expected-pa-%s.txt' % cfg['tier']
     epa = rb(os.path.join(COQ, *epa_rel.split('/'))).decode('utf-8')
     axioms = len(set(' '.join(x.split()) for x in epa.splitlines() if x.strip()))
-    need = set(['gate/gate4.py', 'gate/strict_read.py', epa_rel])
+    need = set(['gate/' + fm['gate'], 'gate/' + fm['reader'], epa_rel])
     for d in dirs:
         need.add(d + '/gate.json')
         need.update(d + '/' + f for f in cfgs[d]['files'])
@@ -319,8 +358,31 @@ def synthetic(ctx, folder):
     def row(name, det):
         n[0] += 1
         out.append('  %-62s %s  %s' % (name, 'ok', det))
-    out.append('gate4.py %s judges %s (identity %s.%s; sources of %s) in /work  --recheck'
-               % (sha(rb(os.path.join(COQ, 'gate', 'gate4.py'))), folder, folder, cfg['identity'], ', '.join(dirs)))
+    out.append('%s %s judges %s (identity %s.%s; sources of %s) in /work  --recheck'
+               % (fm['gate'], sha(rb(os.path.join(COQ, 'gate', fm['gate']))), folder, folder, cfg['identity'],
+                  ', '.join(dirs)))
+    if five:   # gate5.py's reader rows, each detail as its reader, read from the tree, gives it
+        import types
+        src = rb(os.path.join(COQ, 'gate', fm['reader']))
+        S = types.ModuleType('strict_read5')
+        exec(compile(src, fm['reader'], 'exec'), S.__dict__)
+        closed, ax = 'Closed under the global context', 'Axioms:\nclassic : forall P : Prop, P \\/ ~ P\n'
+        # the reader's own verdict is asserted before a row is printed "ok" (the review's F5): gate5.py prints its
+        # row ok only for acceptance of the closed line alone and for a refusal, with a reason, of each plant
+        if S.read_pa_only(closed + '\n', set())[0] is not True:
+            raise PlantMiss('%s does not accept the closed line alone' % fm['reader'])
+        row('reader accepts the closed line alone, empty expected list', '')
+        for what, text, exp in (('an axiom listed', ax, set()),
+                                ('an axiom listed beside the closed line', closed + '\n' + ax, set()),
+                                ('two answers', closed + '\n' + closed + '\n', set()),
+                                ('a tier that expects axioms, given the closed line', closed + '\n',
+                                 {'classic : forall P : Prop, P \\/ ~ P'}),
+                                ('an unexpected line', closed + '\nWarning: a note\n', set()),
+                                ('an unexpected line: a blank before the closed line', '\n' + closed + '\n', set())):
+            got, _, why = S.read_pa_only(text, exp)
+            if got is not False or not why:
+                raise PlantMiss('%s does not refuse the reader plant: %s' % (fm['reader'], what))
+            row('reader plant refused: %s' % what, '; '.join(why)[:120])
     out.append('anchor %s' % anchor)
     row('freeze list: every line is readable', '%d entries' % len(entries))
     row('freeze list: no path is listed twice', '')
@@ -333,7 +395,10 @@ def synthetic(ctx, folder):
     row('fresh root holds only the listed sources', '%d sources of %d folders, no other file' % (len(want), len(dirs)))
     for p in want:
         row('compile %s' % p[:-2], 'exit 0')
-    row('identity: Print Assumptions is exactly the %s list' % cfg['tier'], '%d axioms' % axioms)
+    if five:
+        row('identity: Print Assumptions is exactly the closed line', 'Closed under the global context')
+    else:
+        row('identity: Print Assumptions is exactly the %s list' % cfg['tier'], '%d axioms' % axioms)
     for p in want:
         row('coqchk -norec %s' % p[:-2], 'exit 0, unsafe sections <none>')
     out.append('  sources judged: %s' % ', '.join('%s %s' % (p, listed.get(p, 'MISSING')[:12]) for p in want))
@@ -350,17 +415,18 @@ def synthetic(ctx, folder):
         else:
             det = 'compiled; PA: unexpected line: %s' % pl.get('reader', '')
         row('plant %s refused' % pname, det)
-    row('nothing written to the tree outside out4 and the library log', '%d files as they were' % tree_file_count())
-    out.append('%s GATE4 HELD: %d of %d  [anchor %s]' % (cfg['name'], n[0], n[0], anchor[:16]))
+    row('nothing written to the tree outside %s and the library log' % fm['out'],
+        '%d files as they were' % tree_file_count(fm['out']))
+    out.append('%s %s HELD: %d of %d  [anchor %s]' % (cfg['name'], fm['word'], n[0], n[0], anchor[:16]))
     return out
 
 
-def job_log(lines, folder):
+def job_log(lines, folder, fm=None):
     """The console as GitHub serves a job log for download: a byte-order mark, a timestamp on every line, and the
     runner's own lines before and after the step's output."""
     before = ['##[group]Run set -euo pipefail', 'set -euo pipefail',
               'docker run --rm --network none -e ANCHOR -v "$GITHUB_WORKSPACE/kernel/coq:/work" -w /work "$IMAGE" '
-              'python3 -B gate/gate4.py "$FOLDER" --recheck | tee "$RUNNER_TEMP/gate.log"',
+              'python3 -B gate/%s "$FOLDER" --recheck | tee "$RUNNER_TEMP/gate.log"' % (fm or FORMS[4])['gate'],
               'shell: /usr/bin/bash -e {0}', 'env:', '  FOLDER: %s' % folder, '##[endgroup]']
     after = ['##[group]Run python3 -B tools/ci/check_gate_log.py --log "$RUNNER_TEMP/gate.log"', '##[endgroup]',
              'Post job cleanup.']
@@ -398,7 +464,7 @@ def ci_args(ctx, cid, folder, mode='section', log=None, log_bytes=None, closure=
     anchor = ctx.anchor(folder)
     lines = log(sec) if log else sec
     if reanchor:
-        new = sha(rb(os.path.join(root, 'kernel', 'coq', folder, 'FROZEN4.txt')))
+        new = sha(rb(os.path.join(root, 'kernel', 'coq', folder, form_of(ctx.cfg(folder))['frozen'])))
         if new == anchor:
             raise PlantMiss('the tree\'s FROZEN4.txt did not change')
         lines, anchor = reanchor_lines(lines, anchor, new), new
@@ -939,7 +1005,10 @@ def main():
                 results.append((cid, False, 'the case could not be built: %s' % e))
                 continue
             rc, out = run_checker(*args) if isinstance(args, tuple) else run_checker(args)
-            ok, det = judge(preds[cid], legend, rc, out)
+            f = (cid[len(ctx.raw):] if cid.startswith(ctx.raw)
+                 else cid[len(ctx.honest):] if cid.startswith(ctx.honest) else None)
+            five = f in ctx.folders and form_of(ctx.cfg(f)) is FORMS[5]
+            ok, det = judge(preds[cid], legend5(legend) if five else legend, rc, out)
             if ok and extra_check:
                 ok, det2 = extra_check(args, out)
                 det = '%s; %s' % (det, det2)

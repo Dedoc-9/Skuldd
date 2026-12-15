@@ -62,10 +62,11 @@ def sha(b):
 
 
 def tree_files(root):
-    """{path: sha256} of every file under root, .git and build folders left out."""
+    """{path: sha256} of every file under root, .git and build folders left out (out4 and out5: the gates'
+    outputs, of the fourth and the fifth gate form)."""
     out = {}
     for dp, dn, fn in os.walk(root):
-        dn[:] = [d for d in dn if d not in (".git", "out4", "libcache", "build", "__pycache__")]
+        dn[:] = [d for d in dn if d not in (".git", "out4", "out5", "libcache", "build", "__pycache__")]
         for f in fn:
             p = os.path.join(dp, f)
             with open(p, "rb") as fh:

@@ -1,0 +1,5 @@
+SWEEP words 4294967296, not tables 808182895, tables 3486784401, passing 120
+
+real	0m18.684s
+user	0m0.000s
+sys	0m0.062s

@@ -91,6 +91,26 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   from an unofficial copy, and no one has set it beside the standard's text (2008 or 2019): that it says what the
   standard says is trusted, as RTI32's header says, not proved.
 
+## The ray line over F_7 (folders rayline7, rayline7s, rayline7w)
+
+- **Readers.** RAYLINE7 and RAYLINE7S were read by their author only (pioneer1, Fable 5.2; the owner's decision B
+  (b) of 2026-12-13, no second reading for now); RL7_CODE was read by its author (the builder, the assistant, Opus
+  5.5) and one reader (the lead, then on Fable 5.2). The owner has not approved them and no human third party has
+  read them.
+- **F_7 only.** They speak of F_7 with its cubes divided out; over F_13 the same statement fails (reported, one
+  script). Nothing is stated for any other field.
+- **The law and the sweep are not Coq.** The record's Orlog law and C sweep agree with the proof's word list; that
+  they compute the statement's definitions is argued.
+- **CI with the fifth form.** The kernel's CI judge files learn the fifth gate form in this landing; on one host,
+  in a scratch clone, the inventory, the boundary map, the gate-log check and the record check hold the three
+  folders (measured; the workflows themselves were read, not run), the gate-log check against a list of the
+  local image's libraries: the local image is not CI's (measured), so the check against CI's list is not
+  measured here and the pull request's own CI run first exercises it. The kernel's feature rows 3 and 4 pass
+  on the three folders (measured on this host). The toolchain and image values of the local run records are
+  stand-ins, not measured CI evidence. The local record set holds 4 records of the 27 gated folders, so the record
+  set check fails its folders row, as it should. The full record set and the real image are the pull request's
+  own CI run.
+
 ## Everything
 
 - **Approved as stated, and six candidates.** Every one of the twenty-seven statements was written, and every proof

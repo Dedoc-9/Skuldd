@@ -1,0 +1,2 @@
+# rayline7 freeze list (candidate, scratch). Frozen 2026-12-13T04:14:59Z by the assistant (Fable 5.2), before any proof file existed.
+d02ca01050118db42ed6ab7c227103f2d809b6e398b6a174603a8790e708314a  rayline7/RAYLINE7_Statement.v

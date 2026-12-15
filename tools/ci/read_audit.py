@@ -11,7 +11,10 @@
 #   - tools/ci/tests/run_all.py with no option (the CI form);
 #   - kernel/hardening/features/feature_row3.py and feature_row4.py, "<base> --list <base>/<f>/FROZEN4.txt", on every
 #     freeze list the inventory JSON (tools/ci/inventory.py's) names: kernel/coq for each gated folder,
-#     verdandi/mathkernel/F32 for each of Verdandi's copies; standard input empty.
+#     verdandi/mathkernel/F32 for each of Verdandi's copies; standard input empty. (The two gate forms, 2026-12-14,
+#     the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner sets MK_ANCHOR_CI: a
+#     folder the inventory names with frozen5_sha256 and no frozen4_sha256, a fifth-form folder, is read and bound
+#     by its FROZEN5.txt; every other folder by its FROZEN4.txt, exactly as before.)
 # Every Python process of those runs that is started with the hook's variables (each run, and every process it starts
 # that the hook judges as keeping them, at any depth) loads an audit hook (sys.addaudithook) from a sitecustomize
 # module that this script writes into its temporary folder and puts first on PYTHONPATH. The hook imports nothing but
@@ -479,6 +482,12 @@ class Usage(Exception):
     pass
 
 
+def freeze_name(entry):
+    """The freeze list of an inventory entry: FROZEN5.txt for a fifth-form folder (frozen5_sha256 and no
+    frozen4_sha256), else FROZEN4.txt."""
+    return 'FROZEN5.txt' if 'frozen5_sha256' in entry and 'frozen4_sha256' not in entry else 'FROZEN4.txt'
+
+
 def row(rows, name, ok, detail):
     rows.append({'name': name, 'ok': bool(ok), 'detail': detail})
     print('  %-60s %s  %s' % (name, 'ok' if ok else 'FAIL', detail))
@@ -572,7 +581,7 @@ def bindings(root, inventory):
             if not isinstance(f, str) or not FOLDER.fullmatch(f):
                 problems.append('the inventory JSON names %r in %s' % (f, field))
                 continue
-            fz = '%s/%s/FROZEN4.txt' % (base, f)
+            fz = '%s/%s/%s' % (base, f, freeze_name(entry))
             bind(os.path.join(root, *fz.split('/')), 'freeze list %s' % fz)
             for p in listed(root, fz):
                 bind(os.path.join(root, *(base + '/' + p).split('/')), 'listed in %s' % fz)
@@ -664,7 +673,7 @@ def main(argv):
             if isinstance(f, str) and FOLDER.fullmatch(f):
                 for script in ROWS:
                     runs.append(('%s on %s/%s' % (script.rsplit('/', 1)[1], base, f),
-                                 [script, base, '--list', '%s/%s/FROZEN4.txt' % (base, f)]))
+                                 [script, base, '--list', '%s/%s/%s' % (base, f, freeze_name(entry))]))
     tmp = tempfile.mkdtemp(prefix='read-audit-')
     rows, record = [], {'schema': SCHEMA, 'runs': [], 'unbound': [], 'unhooked': []}
     try:

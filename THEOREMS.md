@@ -10,14 +10,16 @@ checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the sta
 - A **statement file** is the claim: read it, not a summary of it. Its sha256 is in its folder's `FROZEN4.txt`.
 - The **closing theorem** is the proof's name. Each folder's `Identity.v` types it by the statement, so Coq itself
   checks that the proof proves exactly that statement.
-- Every closing theorem rests on exactly four axioms of Coq's standard library:
+- Every closing theorem of the `flocq4` tier rests on exactly four axioms of Coq's standard library:
   `ClassicalDedekindReals.sig_not_dec`, `ClassicalDedekindReals.sig_forall_dec`,
-  `FunctionalExtensionality.functional_extensionality_dep` and `Classical_Prop.classic`.
+  `FunctionalExtensionality.functional_extensionality_dep` and `Classical_Prop.classic`. The closing theorems of
+  the `noaxiom` tier (the folders `rayline7`, `rayline7s` and `rayline7w`) rest on none: their gate's Print
+  Assumptions row reads exactly "Closed under the global context".
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and
   is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
-- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements
-  and the four of `sincos32c`, the three rows of the proved table that are not approved as stated.
+- **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements,
+  the four of `sincos32c`, and `RAYLINE7`, `RAYLINE7S` and `RL7_CODE` (`rayline7`, `rayline7s`, `rayline7w`).
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
   `BOUNDARIES.md`, one row per stop. `tools/ci/check_boundaries.py` holds every statement of the proved table below
@@ -92,6 +94,13 @@ does, outside CI, on one host (`BOUNDARIES.md` rows B119 and B120, and `docs/eng
 
 - `sincos32c`, 88 of 88: `a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12`
 
+The gates of the three `noaxiom` rows ran on 2026-12-14 (UTC) on one host, each on a copy of the folder tree, each
+given its folder's `FROZEN5.txt` sha256 as its anchor; they use the fifth form of the folder gate, `gate/gate5.py`
+(the fourth form with a tier whose identity row accepts only the closed line), and their consoles are under
+`kernel/records/rayline7/`. The local image is not CI's: its library files differ from CI's expected list
+(measured), so CI's gate-log check against that list is not measured for these runs; the pull request's own
+CI run first exercises it.
+
 | Folder | Statement (`MKF.` …) | Statement file | Closing theorem (`MKF.` …) | Gate |
 |---|---|---|---|---|
 | `f32` | `f32.F32_Statement.F32_REL` | `f32/F32_Statement.v` | `f32.F32.F32_rel` | 20 of 20 |
@@ -118,6 +127,9 @@ does, outside CI, on one host (`BOUNDARIES.md` rows B119 and B120, and `docs/eng
 | `dxsqrt32` | `dxsqrt32.DXSQRT32_Statement.DXSQRT32` | `dxsqrt32/DXSQRT32_Statement.v` | `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved` | 55 of 55 |
 | `sqrt32cr` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | `sqrt32cr/SQRT32CR_Statement.v` | `sqrt32cr.SQRT32CR.sqrt32_cr` | 50 of 50 |
 | `sincos32c` | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP`, `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ` | `sincos32c/SINCOS32_CR_Statement.v`, `sincos32c/CRQ_NoWrap_Statement.v`, `sincos32c/CRQL_Limb_Statement.v`, `sincos32c/CRQ_Value_Statement.v` | `sincos32c.Closed.sincos32_cr_of_clear_holds`, `sincos32c.Closed.crq_nowrap_holds`, `sincos32c.Closed.crql_limb_holds`, `sincos32c.Closed.crq_value_flocq_holds` | 88 of 88 |
+| `rayline7` | `rayline7.RAYLINE7_Statement.RAYLINE7` | `rayline7/RAYLINE7_Statement.v` | `rayline7.Closed.rayline7_holds` | 28 of 28 |
+| `rayline7s` | `rayline7s.RAYLINE7S_Statement.RAYLINE7S` | `rayline7s/RAYLINE7S_Statement.v` | `rayline7s.ClosedS.rayline7s_holds` | 34 of 34 |
+| `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
 
 <details>
 <summary>What the gate counts and the harness show, and what they do not</summary>

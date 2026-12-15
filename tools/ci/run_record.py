@@ -10,6 +10,13 @@
 # GITHUB_REPOSITORY, GITHUB_REF and GITHUB_WORKFLOW_REF from the environment and asks git about ROOT. When every row
 # passes it writes FILE: one JSON object, schema "skuldd-mathkernel-run-record/1", keys sorted. When a row fails it
 # writes nothing. It never overwrites: an existing FILE is a usage error (exit 2).
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
+# owner sets MK_ANCHOR_CI). A folder whose kernel/coq/<folder>/gate.json names the tier "noaxiom" was gated in the
+# fifth form (kernel/coq/gate/gate5.py, its freeze list FROZEN5.txt, its verdict word GATE5); its record holds
+# frozen5_sha256 where a fourth-form record holds frozen4_sha256, and every row and label below that says gate4,
+# GATE4 or FROZEN4 says gate5, GATE5 or FROZEN5 for it. Every other folder is recorded exactly as before. A gate.json
+# that cannot be read or parsed, or names another tier, means the fourth form. The verdict row counts the verdict
+# lines of either form and requires the folder's own.
 # Rows:
 #   environment   the six GITHUB_ values are set and well formed, and the workflow they name is mathkernel-linux.yml
 #   git top       ROOT is the top folder of a git checkout
@@ -97,8 +104,22 @@ FORMATS = {
 IMAGE_ID = re.compile(r'sha256:[0-9a-f]{64}')
 BASE_IMAGE = re.compile(r'[^\s@]+@sha256:[0-9a-f]{64}')
 TIMESTAMP = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{1,9}Z ')   # check_gate_log.py's form
-VERDICT = re.compile(r'(?:\S+ )?GATE4 (?:HELD|FAILED):.*')
-HEADER = re.compile(r'gate4\.py ([0-9a-f]{64}) judges (\S+) .*')
+VERDICT_ANY = re.compile(r'(?:\S+ )?GATE[45] (?:HELD|FAILED):.*')   # either form's verdict line, counted
+TIER5 = 'noaxiom'
+FORMS = {4: {'gate': 'gate4.py', 'frozen': 'FROZEN4.txt', 'word': 'GATE4', 'key': 'frozen4_sha256', 'tag': 'FROZEN4'},
+         5: {'gate': 'gate5.py', 'frozen': 'FROZEN5.txt', 'word': 'GATE5', 'key': 'frozen5_sha256', 'tag': 'FROZEN5'}}
+
+
+def form_of(root, folder):
+    """5 when kernel/coq/<folder>/gate.json is a JSON object whose "tier" is "noaxiom", else 4."""
+    if not FOLDER.fullmatch(folder):
+        return 4
+    try:
+        with open(os.path.join(root, 'kernel', 'coq', folder, 'gate.json'), 'rb') as fh:
+            c = json.loads(fh.read().decode('utf-8'))
+    except (OSError, ValueError, UnicodeDecodeError, RecursionError):
+        return 4
+    return 5 if isinstance(c, dict) and c.get('tier') == TIER5 else 4
 ANCHOR_LINE = re.compile(r'anchor ([0-9a-f]{64})')
 
 
@@ -219,6 +240,10 @@ def main(argv):
     root = os.path.abspath(a.root)
     env = {k: os.environ.get(k, '') for k in ENV_KEYS}
     v = {}  # the record's values, filled by the rows
+    FM = FORMS[form_of(root, a.folder)]   # the folder's gate form (see the header)
+    FK, FZ, GP, GW, FT = FM['key'], FM['frozen'], FM['gate'], FM['word'], FM['tag']
+    VERDICT = re.compile(r'(?:\S+ )?' + GW + r' (?:HELD|FAILED):.*')
+    HEADER = re.compile(re.escape(GP) + r' ([0-9a-f]{64}) judges (\S+) .*')
     seen = {}  # values read on the way: the inventory JSON's digest, compared with the judge's even when its row fails
     rows = Rows()
 
@@ -304,16 +329,16 @@ def main(argv):
     def anchor():
         if not FOLDER.fullmatch(a.folder):
             return False, '--folder is not a folder name: %r' % a.folder[:40]
-        b, why = read_bytes(os.path.join(root, 'kernel', 'coq', a.folder, 'FROZEN4.txt'))
+        b, why = read_bytes(os.path.join(root, 'kernel', 'coq', a.folder, FZ))
         if b is None:
-            return False, 'kernel/coq/%s/FROZEN4.txt cannot be read' % a.folder
+            return False, 'kernel/coq/%s/%s cannot be read' % (a.folder, FZ)
         v['folder'] = a.folder
-        v['frozen4_sha256'] = h = sha(b)
+        v[FK] = h = sha(b)
         if not HEX64.fullmatch(a.anchor):
             return False, '--anchor is not 64 lower-case hex digits'
         v['anchor'] = a.anchor
         if h != a.anchor:
-            return False, 'kernel/coq/%s/FROZEN4.txt is %s, the anchor is %s' % (a.folder, h, a.anchor)
+            return False, 'kernel/coq/%s/%s is %s, the anchor is %s' % (a.folder, FZ, h, a.anchor)
         return True, '%s %s' % (a.folder, h)
 
     def inventory():
@@ -342,10 +367,10 @@ def main(argv):
         mine = [g for g in gated if isinstance(g, dict) and g.get('folder') == a.folder]
         if len(mine) != 1:
             bad.append('names the folder %s %d times' % (a.folder, len(mine)))
-        elif 'frozen4_sha256' not in v:
-            bad.append('no FROZEN4.txt sha256 of this checkout to compare')
-        elif mine[0].get('frozen4_sha256') != v['frozen4_sha256']:
-            bad.append('its FROZEN4 sha256 for %s is %s' % (a.folder, str(mine[0].get('frozen4_sha256'))[:64]))
+        elif FK not in v:
+            bad.append('no %s sha256 of this checkout to compare' % FZ)
+        elif mine[0].get(FK) != v[FK]:
+            bad.append('its %s sha256 for %s is %s' % (FT, a.folder, str(mine[0].get(FK))[:64]))
         if bad:
             return False, '; '.join(bad)
         v['inventory_digest'] = d
@@ -405,12 +430,14 @@ def main(argv):
         lines, why = gate_lines()
         if lines is None:
             return False, why
-        found = [i for i, line in enumerate(lines) if VERDICT.fullmatch(line)]
+        found = [i for i, line in enumerate(lines) if VERDICT_ANY.fullmatch(line)]
         last = max([i for i, line in enumerate(lines) if line.strip()] or [-1])
         if len(found) != 1:
             return False, '%d verdict lines' % len(found)
         if found[0] != last:
             return False, 'the verdict line is not the last line'
+        if not VERDICT.fullmatch(lines[found[0]]):
+            return False, 'the verdict line is not a %s verdict: %s' % (GW, lines[found[0]][:100])
         v['gate_verdict_line'] = lines[found[0]]
         return True, lines[found[0]]
 
@@ -418,27 +445,27 @@ def main(argv):
         lines, why = gate_lines()
         if lines is None:
             return False, why
-        gb, why = read_bytes(os.path.join(root, 'kernel', 'coq', 'gate', 'gate4.py'))
+        gb, why = read_bytes(os.path.join(root, 'kernel', 'coq', 'gate', GP))
         if gb is None:
-            return False, 'kernel/coq/gate/gate4.py cannot be read'
+            return False, 'kernel/coq/gate/%s cannot be read' % GP
         heads = [HEADER.fullmatch(line) for line in lines]
         heads = [m for m in heads if m]
         anchors = [m.group(1) for m in (ANCHOR_LINE.fullmatch(line) for line in lines) if m]
         bad = []
         if len(heads) != 1:
-            bad.append('%d gate4.py header lines' % len(heads))
+            bad.append('%d %s header lines' % (len(heads), GP))
         else:
             if heads[0].group(1) != sha(gb):
-                bad.append('written by gate4.py %s, this checkout\'s is %s' % (heads[0].group(1)[:16], sha(gb)[:16]))
+                bad.append('written by %s %s, this checkout\'s is %s' % (GP, heads[0].group(1)[:16], sha(gb)[:16]))
             if heads[0].group(2) != a.folder:
                 bad.append('it judges %s, not %s' % (heads[0].group(2)[:40], a.folder))
         if len(anchors) != 1:
             bad.append('%d anchor lines' % len(anchors))
-        elif anchors[0] != v.get('frozen4_sha256'):
-            bad.append('it read FROZEN4.txt as %s' % anchors[0])
+        elif anchors[0] != v.get(FK):
+            bad.append('it read %s as %s' % (FZ, anchors[0]))
         if bad:
             return False, '; '.join(bad)
-        return True, 'it names gate4.py %s, %s and FROZEN4 %s' % (sha(gb)[:16], a.folder, anchors[0][:16])
+        return True, 'it names %s %s, %s and %s %s' % (GP, sha(gb)[:16], a.folder, FT, anchors[0][:16])
 
     def gate_check():
         obj, why = load_json(a.gate_check_json)
@@ -483,12 +510,12 @@ def main(argv):
     rows.run('git: HEAD is GITHUB_SHA', git_head)
     rows.run('git: the tree, kernel/coq and the workflow resolve', git_objects)
     rows.run('git: no tracked file differs from HEAD', git_clean)
-    rows.run('anchor: FROZEN4.txt\'s sha256 is --anchor', anchor)
+    rows.run('anchor: %s\'s sha256 is --anchor' % FZ, anchor)
     rows.run('inventory: HELD, names the folder with that sha256', inventory)
     rows.run('judge: HELD, equal to MK_ANCHOR_CI, same inventory', judge)
     rows.run('toolchain: the toolchain check HELD, with a digest', toolchain)
     rows.run('gate log: one verdict line, and it is the last', gate_verdict)
-    rows.run('gate log: this gate4.py judged this folder and FROZEN4', gate_header)
+    rows.run('gate log: this %s judged this folder and %s' % (GP, FT), gate_header)
     rows.run('gate check: this folder, anchor and log; a verdict, a map', gate_check)
     rows.run('image: an image id and a pinned base image', image)
 
@@ -496,7 +523,7 @@ def main(argv):
         if rows.failed():
             return False, 'not written: %d rows failed' % rows.failed()
         keys = ('commit', 'tree', 'kernel_tree', 'workflow_blob', 'workflow_sha256', 'run_id', 'run_attempt',
-                'repository', 'ref', 'workflow_ref', 'folder', 'anchor', 'frozen4_sha256', 'image_id', 'base_image',
+                'repository', 'ref', 'workflow_ref', 'folder', 'anchor', FK, 'image_id', 'base_image',
                 'toolchain_digest', 'library_map_digest', 'inventory_digest', 'judge_digest', 'gate_log_sha256',
                 'gate_verdict_line', 'gate_check_verdict')
         missing = [k for k in keys if k not in v]

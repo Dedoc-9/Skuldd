@@ -23,6 +23,12 @@
 # What it does not show: that the other scripts write the JSON this test writes (their tests and the CI run show that);
 # anything about GitHub's runners beyond the environment values set here; a plant not listed.
 # Last line: "TEST records HELD: n of n cases" (exit 0) or "TEST records FAILED: k of n cases failed" (exit 1).
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
+# list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
+# such a folder in that form, gate5.py and its FROZEN5.txt in the fixture, its log, inventory entry and record in
+# that form. Every other folder is read exactly as before, and with no such folder in the tree this test's output is
+# the one it printed before the change.
 import hashlib
 import importlib.util
 import json
@@ -48,6 +54,8 @@ CHECK_GATE_LOG = os.path.join(ROOT, 'tools', 'ci', 'check_gate_log.py')
 PREDICTIONS = os.path.join(HERE, 'PREDICTIONS-records.txt')
 WORKFLOW = '.github/workflows/mathkernel-linux.yml'
 GATE4 = 'kernel/coq/gate/gate4.py'
+GATE5 = 'kernel/coq/gate/gate5.py'   # the fifth form's gate, for a folder whose gate.json names the tier "noaxiom"
+TIER5 = 'noaxiom'
 IMAGE = 'sha256:b058dd7c3e52381007f54f13adbb7931baaf214d0435cad192da8d353963a51a'
 BASE = 'docker.io/library/ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8'
 # V44's path prefix: a long-path prefix on Windows; a leading "//" on POSIX, which has none
@@ -142,8 +150,12 @@ class Fixture:
         self.F = 'f32' if 'f32' in self.folders else self.folders[0]
         self.G = 'p32' if 'p32' in self.folders and self.F != 'p32' else [f for f in self.folders if f != self.F][0]
         self.repo = os.path.join(tmp, 'repo')
-        paths = [WORKFLOW, GATE4] + ['kernel/coq/%s/%s' % (f, n) for f in self.folders
-                                     for n in ('gate.json', 'FROZEN4.txt')]
+        self.five = set(f for f in self.folders if json.loads(read(os.path.join(coq, f, 'gate.json')).decode(
+            'utf-8')).get('tier') == TIER5)
+        self.fz = dict((f, 'FROZEN5.txt' if f in self.five else 'FROZEN4.txt') for f in self.folders)
+        self.gates = [GATE4] + ([GATE5] if self.five else [])
+        paths = [WORKFLOW] + self.gates + ['kernel/coq/%s/%s' % (f, n) for f in self.folders
+                                           for n in ('gate.json', self.fz[f])]
         for p in paths:
             write(os.path.join(self.repo, *p.split('/')), read(os.path.join(ROOT, *p.split('/'))))
         self.git('-c', 'init.defaultBranch=main', 'init', '-q')
@@ -156,9 +168,10 @@ class Fixture:
         self.workflow_blob = self.git('rev-parse', 'HEAD:' + WORKFLOW)
         self.workflow_sha = sha(read(os.path.join(ROOT, *WORKFLOW.split('/'))))
         self.gate4_sha = sha(read(os.path.join(ROOT, *GATE4.split('/'))))
+        self.gate5_sha = sha(read(os.path.join(ROOT, *GATE5.split('/')))) if self.five else None
         self.frozen, self.name, self.files = {}, {}, {}
         for f in self.folders:
-            self.frozen[f] = sha(read(os.path.join(coq, f, 'FROZEN4.txt')))
+            self.frozen[f] = sha(read(os.path.join(coq, f, self.fz[f])))
             cfg = json.loads(read(os.path.join(coq, f, 'gate.json')).decode('utf-8'))
             self.name[f], self.files[f] = cfg['name'], list(cfg['files'])
         self.inp = os.path.join(tmp, 'in')
@@ -195,20 +208,28 @@ class Fixture:
         write(path, data)
         return path
 
+    def key(self, f):
+        """The inventory's and the record's key for the folder's freeze list's sha256."""
+        return 'frozen5_sha256' if f in self.five else 'frozen4_sha256'
+
     def gate_log(self, f, gate4_sha=None):
-        """A gate log in gate4.py's form (its header, anchor, row and verdict lines)."""
+        """A gate log in gate4.py's form (its header, anchor, row and verdict lines); gate5.py's for a folder of the
+        fifth form."""
         a16 = self.frozen[f][:16]
+        five = f in self.five
+        ident = (('identity: Print Assumptions is exactly the closed line', 'Closed under the global context') if five
+                 else ('identity: Print Assumptions is exactly the flocq4 list', '4 axioms'))
         lines = [
-            'gate4.py %s judges %s (identity %s.Identity; sources of %s) in /work  --recheck'
-            % (gate4_sha or self.gate4_sha, f, f, f),
+            '%s %s judges %s (identity %s.Identity; sources of %s) in /work  --recheck'
+            % ('gate5.py' if five else 'gate4.py', gate4_sha or (self.gate5_sha if five else self.gate4_sha), f, f, f),
             'anchor %s' % self.frozen[f],
             '  %-62s %s  %s' % ('freeze list: every line is readable', 'ok', '12 entries'),
             '  %-62s %s  %s' % ('freeze list is the anchored one', 'ok', 'ANCHOR %s' % a16),
-            '  %-62s %s  %s' % ('identity: Print Assumptions is exactly the flocq4 list', 'ok', '4 axioms'),
+            '  %-62s %s  %s' % (ident[0], 'ok', ident[1]),
             '  checked in this run: Coq.Init.Logic %s exit 0 clean' % ('ab' * 32),
             '  closure: every outside library passed coqchk -norec, unsafe <none> ok  1 libraries by the sha256 '
             'of their files: 0 from the log, 1 checked in this run',
-            '%s GATE4 HELD: 20 of 20  [anchor %s]' % (self.name[f], a16),
+            '%s %s HELD: 20 of 20  [anchor %s]' % (self.name[f], 'GATE5' if five else 'GATE4', a16),
         ]
         return ('\n'.join(lines) + '\n').encode('ascii')
 
@@ -230,10 +251,13 @@ class Fixture:
         return obj
 
     def inventory_obj(self, frozen, **over):
-        gated = [{'folder': f, 'files': self.files[f], 'plants': [], 'frozen4_sha256': frozen[f],
+        gated = [{'folder': f, 'files': self.files[f], 'plants': [], self.key(f): frozen[f],
                   'identity_names': {'statements': [], 'theorems': []}} for f in sorted(frozen)]
         obj = {'gated': gated, 'mirrors': [], 'gate_dir_files': ['expected-pa-flocq4.txt', 'freeze4.py', 'gate4.py',
                                                                  'strict_read.py']}
+        if self.five:
+            obj['gate_dir_files'] = sorted(obj['gate_dir_files'] + ['expected-pa-noaxiom.txt', 'freeze5.py',
+                                                                    'gate5.py', 'strict_read5.py'])
         obj['digest'] = sha(canonical(obj))
         obj.update(schema='skuldd-inventory/1', held=True, rows=[], verdict='INVENTORY HELD: 40 of 40 rows')
         obj.update(over)
@@ -291,7 +315,7 @@ class Fixture:
                 'kernel_tree': self.kernel_tree, 'workflow_blob': self.workflow_blob,
                 'workflow_sha256': self.workflow_sha, 'run_id': RUN_ID, 'run_attempt': '1', 'repository': REPO,
                 'ref': REF, 'workflow_ref': WREF, 'folder': f, 'anchor': self.frozen[f],
-                'frozen4_sha256': self.frozen[f], 'image_id': IMAGE, 'base_image': BASE,
+                self.key(f): self.frozen[f], 'image_id': IMAGE, 'base_image': BASE,
                 'toolchain_digest': self.toolchain_digest, 'library_map_digest': self.map_digest[f],
                 'inventory_digest': self.inv_digest, 'judge_digest': self.judge_digest,
                 'gate_log_sha256': sha(log_bytes), 'gate_verdict_line': last, 'gate_check_verdict': CHECK_VERDICT}
@@ -500,8 +524,8 @@ def main():
         r06 = os.path.join(tmp, 'r06')
         shutil.copytree(fx.repo, r06)
         inner = os.path.join(r06, 'inner')
-        for p in [WORKFLOW, GATE4] + ['kernel/coq/%s/%s' % (f, n) for f in fx.folders
-                                     for n in ('gate.json', 'FROZEN4.txt')]:
+        for p in [WORKFLOW] + fx.gates + ['kernel/coq/%s/%s' % (f, n) for f in fx.folders
+                                          for n in ('gate.json', fx.fz[f])]:
             write(os.path.join(inner, *p.split('/')), read(os.path.join(fx.repo, *p.split('/'))))
         rr('R06', root=inner)
         for cid, data in (('R07', read(fx.log[F]) + fx.vline[F].encode('ascii') + b'\n'),

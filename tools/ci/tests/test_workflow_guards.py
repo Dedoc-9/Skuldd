@@ -60,6 +60,12 @@
 # expressions, the actions, docker, the image or the gate (stand-ins replace them); a step this test does not name.
 # Last line: "TEST workflow_guards HELD: n of n cases" (exit 0) or "TEST workflow_guards FAILED: k of n cases failed"
 # (exit 1); exit 2 on a usage error.
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
+# list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
+# such a folder in that form, its anchor the sha256 of its FROZEN5.txt (its matrix entry holds "form":"5"). Every
+# other folder is read exactly as before, and with no such folder in the tree this test's output is the one it
+# printed before the change.
 import argparse
 import hashlib
 import json
@@ -350,7 +356,11 @@ class Ctx(object):
             self.folders = []
         else:
             self.folders = [x['folder'] for x in json.loads(self.matrix.decode('utf-8'))['include']]
-        self.anchor = {f: sha(rb(os.path.join(ROOT, 'kernel', 'coq', f, 'FROZEN4.txt'))) for f in self.folders}
+        # a folder whose matrix entry holds "form":"5" (the fifth gate form) is anchored by its FROZEN5.txt
+        five = set(x['folder'] for x in json.loads(self.matrix.decode('utf-8'))['include']
+                   if x.get('form') == '5') if self.matrix is not None else set()
+        self.anchor = {f: sha(rb(os.path.join(ROOT, 'kernel', 'coq', f, 'FROZEN5.txt' if f in five else 'FROZEN4.txt')))
+                       for f in self.folders}
         dockerfile = rb(os.path.join(ROOT, 'ci', 'mathkernel', 'Dockerfile')).decode('utf-8')
         froms = re.findall(r'(?m)^FROM ([^ @\n]+)@(sha256:[0-9a-f]{64})$', dockerfile)
         if len(froms) != 1:

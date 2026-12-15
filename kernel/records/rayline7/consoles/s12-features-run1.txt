@@ -1,0 +1,11 @@
+2026-12-14T02:10:52Z (6:10:52 PM PST)
+  feature row 3 on coq2/rayline7/FROZEN5.txt                         ok  exit 0; FEATURE ROW 3 HELD: 4 file(s), none of the refused constructs
+  feature row 4 on coq2/rayline7/FROZEN5.txt                         ok  exit 0; FEATURE ROW 4 HELD: 5 of 5 rows
+  feature row 3 on coq2/rayline7s/FROZEN5.txt                        ok  exit 0; FEATURE ROW 3 HELD: 8 file(s), none of the refused constructs
+  feature row 4 on coq2/rayline7s/FROZEN5.txt                        ok  exit 0; FEATURE ROW 4 HELD: 9 of 9 rows
+  feature row 3 on coq2/rayline7w/FROZEN5.txt                        ok  exit 0; FEATURE ROW 3 HELD: 8 file(s), none of the refused constructs
+  feature row 4 on coq2/rayline7w/FROZEN5.txt                        ok  exit 0; FEATURE ROW 4 HELD: 9 of 9 rows
+  plant: row 3 refuses a Fixpoint put back (ins, line 344)           ok  exit 1; FEATURE ROW 3 FAILED: 1 refused occurrence(s) in 4 file(s)
+  plant: row 4 refuses a Fixpoint put back (ins, line 344)           ok  exit 1; FEATURE ROW 4 FAILED: 1 of 5 rows failed
+FEATURES12 HELD: 8 of 8
+exit 0

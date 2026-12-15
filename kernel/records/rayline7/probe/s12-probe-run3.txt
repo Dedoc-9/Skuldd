@@ -1,0 +1,26 @@
+[heavy_run] 2026-12-14T02:03:35Z: rl-s12-probe-run3 took the lock (waited 0 s)
+[heavy_run] 2026-12-14T02:03:35Z: admitted: free memory 2196 MB (gate 1200 MB), commit free 3522 MB; containers: none running
+[heavy_run] capped run: this Python's folder leads PATH, so `python` starts inside the job (the WindowsApps alias would start it outside), and no WindowsApps folder is on the child's PATH
+d02ca01050118db42ed6ab7c227103f2d809b6e398b6a174603a8790e708314a  rayline7/RAYLINE7_Statement.v
+fc1be35873cdaed4815590bdb28322dbdaae7e6280ff89131401a4a2f1d15f98  rayline7/Rayline7.v
+a590d63ae19b429924c7d8a5a82d32af31cfe8ec84f44080d27e7f317f5f38da  old7/Rayline7.v
+d8f0383fe634605e25cacb5400ab9335e0a06000477d429b81d2786978a038f6  probe/Probe7.v
+ff90d3798f965e1058248eaeeffb677a736ab3100314a45a45d2eff375a77df8  /work/probe7/plants/Rayline7_ins_last.v
+COMPILE rayline7/RAYLINE7_Statement.v exit 0 seconds 0
+COMPILE old7/Rayline7.v exit 0 seconds 82
+COMPILE rayline7/Rayline7.v exit 0 seconds 82
+COMPILE probe/Probe7.v exit 0 seconds 0
+Closed under the global context
+PROBE closed: the five definitions equal on every argument
+--- plant: ins with x put last (the same lists, in another order)
+COMPILE planted rayline7/Rayline7.v exit 0 seconds 81
+COMPILE probe/Probe7.v against the plant exit 1
+File "./probe/Probe7.v", line 56, characters 2-76:
+Error: Not convertible.
+
+
+PLANT refused by the probe (in ins_same)
+PROBE7 HELD: five equalities closed, the plant refused
+[heavy_run] capped run: 2 process(es) ran in the job, job peak counter 68 MB, cap 3 GB
+[heavy_run] 2026-12-14T02:07:42Z: rl-s12-probe-run3 released the lock
+heavy_run exit 0

@@ -1,0 +1,2 @@
+# rayline7w freeze list (candidate, scratch). Frozen 2026-12-14T00:33:09Z by the builder (the assistant, Opus 5.5), before any proof file of it existed (coq/rayline7w held the statement alone). Its proof starts only after the lead has read it (PO-1 (a); the brief's stage 6).
+5db6df1f35a8c9f509a1fb0cb9a45c0bde7b6a01ac89984f63bb45f15501cc7e  rayline7w/RL7_CODE_Statement.v

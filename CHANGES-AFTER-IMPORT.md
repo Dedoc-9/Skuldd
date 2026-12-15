@@ -1806,3 +1806,131 @@ row of `BOUNDARIES.md` changes in the merge. The table lists the ledger with its
 |---|---|---|
 | `docs/GUARANTEES-LEDGER.md` (this landing) | f74f7d3112691dc05b4c4db7e12d0fbeedf9130863acf58f4a64d5edf558593a | 844bf374341566172129864ff2c2efa14e36a4f022759491f31ceb1c6d9bd8b8 |
 | `docs/GUARANTEES-LEDGER.md` (#10) | af71e687002adaa90e8ba5d7d734f2247f5a676992407f5810035ae4cffb5258 | 844bf374341566172129864ff2c2efa14e36a4f022759491f31ceb1c6d9bd8b8 |
+
+## The ray line over F_7: three folders of the noaxiom tier, and the fifth gate form (2026-12-14)
+
+Under the owner's rulings RL-1 (b), RL-2 (c), RL-3 (a), RL-4 (a), RL-5 (a), RL-6 (b) and RL-7 (a). Added (no file
+before):
+
+- `kernel/coq/gate/gate5.py` (27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9),
+  `kernel/coq/gate/strict_read5.py` (c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b),
+  `kernel/coq/gate/freeze5.py` (fcf42adaba2fe27b41445d16fa0e719ffee271b5011dffe6058b9726880c089d),
+  `kernel/coq/gate/expected-pa-noaxiom.txt` (e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, empty):
+  the fifth form. New names it brings: the tier `noaxiom`, the freeze list `FROZEN5.txt`, the output folder `out5/`,
+  the verdict word `GATE5`. The fourth form's files keep their bytes.
+- `kernel/coq/rayline7/` (11 entries on its `FROZEN5.txt`), `kernel/coq/rayline7s/` (14), `kernel/coq/rayline7w/`
+  (16), each with `gate.json`, `FROZEN.txt`, `FROZEN5.txt`, its statement, proof, closing file, `Identity.v` and
+  plants. `rayline7s/Rayline7s.v` and `ClosedS.v` differ from pioneer1's in one import line each (the split,
+  RL-3 (a)). `rayline7/Rayline7.v` (sha256
+  fc1be35873cdaed4815590bdb28322dbdaae7e6280ff89131401a4a2f1d15f98) differs from pioneer1's
+  (a590d63ae19b429924c7d8a5a82d32af31cfe8ec84f44080d27e7f317f5f38da) in its five recursive definitions, `cfg_of`,
+  `all_rows`, `level`, `ins` and `perms`, written with the standard library's recursors `nat_rect` and
+  `list_rect` (the kernel's ruling Q4: feature rows 3 and 4 refuse a recursive definition of its own), with the
+  same names, types, cases and steps, and in a header paragraph saying so; nothing else. That each equals
+  pioneer1's on every argument is proved by a Coq probe outside the gated folders, which compiles both files and
+  proves the five equalities by induction (`five_same`, Print Assumptions "Closed under the global context"); a
+  copy with one step of `ins` changed is refused by it (`kernel/records/rayline7/probe/`). (Version 1 of this
+  entry said `Rayline7.v` differed in an import line: it did not; it had pioneer1's bytes.)
+- `kernel/records/rayline7/`: the law, its writer and model, the sweep's source, the 120-word list
+  (4af8dc095d8320396842a2f171d218f1c61b2eea4c15c13be96b4da0fc997dee), WordCheck.v, and the consoles.
+- `docs/engineering/RAYLINE7.md`.
+
+Changed (sha256 before and after to be filled by the landing): `THEOREMS.md`, `BOUNDARIES.md`,
+`kernel/notes/LIMITATIONS.md`, `kernel/coq/ANCHORS.md`, and whichever CI judge files the landing changes for the fifth
+form (`CI-PREDICTIONS.md`). Each moves the CI judge's digest; the landing restatement names the digest the judge
+prints. Among the CI judge files: `tools/ci/inventory.py` and `tools/ci/drift.py` skip `out5/` as they skip `out4/`
+(review Q3).
+
+Under the owner's rulings LQ-7 (a) and LQ-8 (a):
+
+- `.gitattributes` gains `kernel/records/rayline7/consoles/** -text` and `kernel/records/rayline7/probe/** -text`,
+  beside the kernel's existing rule that keeps evidence byte for byte. Eight of those files were captured with CR LF
+  line ends (`consoles/s12-features-run1.txt`, `consoles/s12-g5-run1.txt`, `consoles/s12-pilot-run1.txt`,
+  `consoles/s8-law-console-run3.txt`, `consoles/s8-law-run3-law-plant-z3-run.txt`,
+  `consoles/s8-law-run3-law-run.txt`, `consoles/sweep-full-run1.txt` and `probe/s12-probe-run3.txt`); they land byte
+  for byte as captured, so the sha256 that `kernel/records/rayline7/README.md` gives each one holds on every
+  checkout.
+- `.gitignore` ignores `kernel/coq/*/out5/` beside `kernel/coq/*/out4/`, and `tools/check_manifests.py` and
+  `tools/assemble.py` skip `out5` beside `out4`, as `tools/ci/inventory.py` and `tools/ci/drift.py` do. The fifth
+  gate form writes its outputs to `out5/`; none of the four reads them as part of the tree.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.gitattributes` | dc16c8260c1f18fdb4b60ec9b7db44caaa75d15bf1c939165f88cc7d10200f0e | 6371a6f888629ccee2d18061006b1fd6174d547816e871b2090c3afc2030b0e9 |
+| `.github/workflows/integrity.yml` | 5c6c61ae7c671fbbd22b7ed901ea2def8ff5308c4e1303b62e897bc0fdd26241 | 1d3a174c013c8f2eab84cce100bc418bbd8a6cd679b738bda598f85603c3f1aa |
+| `.github/workflows/mathkernel-linux.yml` | d174b12215918ac85847de963c91c92494c56d2b8b1a40528789af3f192ca60a | f83d0dc321c3a89757fd6f0d0bc315ecd7638e5441a57f8c9ed36fc9186fabc4 |
+| `.gitignore` | 8e05959cc8a9fa7aba9cd8fd16d9db0da13d83911b0cb539fb366ebd19055971 | 8d17e42e702398b07a2089e3da7dabebd65782903e16806985f24c6fb4254e32 |
+| `BOUNDARIES.md` | 1f53c88665459d26a7b3480ed72d7b02225a178ce3938a2628daf66d2ef9b411 | 40675218b6410e08207eee5bf790b9a73c1a7f3394e1b39842b59a0c65d74fb7 |
+| `THEOREMS.md` | f141b3526696d75bd93461e468f0da1d0715f42ea5074e55fa70f45d8700794b | e5acccc69e9398cd12082993cc4738a94984fae2447391cd4f183be467e8179c |
+| `kernel/coq/ANCHORS.md` | 846c6e3503fadd26ae0090963597ad3f4c3f44491843c092ccd6894ef5b0933e | 0daa1e5816dc9a23fab7489c92710df3b40745b91f6ab16fd2b456ca084b9551 |
+| `kernel/notes/LIMITATIONS.md` | 89f091cac828e7bc818a806e51e8fc9220b99653d096d6e9e372ccd4c8f3abbc | 6a9c94c62b6a5061881d4e7ce769ebda22a421e069f5256d9905ef4d0c72ee71 |
+| `tools/assemble.py` | 7df7ec73c836f1c2735910fab5dc5bf531d770b109d0bc612854e312f62125ab | baf893704bcdd14b89b3f47eb0d6882b0ebcec2df411cd02c552fb470dc5c727 |
+| `tools/check_manifests.py` | 99055e86cfcfb0dad86e537292285b2e10bf9334e4e866b3c85338d3b29e1fce | eec017fd3ef7e103b50b582735bf8f99db75bda46200a5bff6de47b6e49f8c77 |
+| `tools/ci/check_gate_log.py` | 46addafc1bc7d21271ce02f65e4055d1818a7a3d397b927fa571d08007081c33 | 410542e51c8d296c5b804ce84688cebb8d1146ecc4342ac2e1c087153d0281f8 |
+| `tools/ci/drift.py` | c6d213002836f497d68a6880a6eb9ba3e55845f273f7cdd549eaf99f90c3c016 | 730eddcd21f011f888cf81489d57790611fb78eee70b847de9983d0dff506ce8 |
+| `tools/ci/inventory.py` | 9f7bff61a71bc9cd0a5bf196a69822ca5bb27653a1c9f559b975aaf7a0e9d69e | 67e301d4deff492086531822e839f7accfd955f95769a065264eba867dc55db0 |
+| `tools/ci/read_audit.py` | 219a41cef2642b63ff8d000aca3b27d29f102ebe578a66033bfc62dc070a556a | ac1747cc03c28251f44dad31b5fc901617d128f82e9c7d46786359635951ff02 |
+| `tools/ci/run_record.py` | 60b6d7d724bd4c40b7fdc842b69828f9e26a111df8ef3a9339ef01ddb923d908 | e65a0844da1ad01cb96b037a63d4fe3fa173f21ab4ac9494c5daa47ea57a94c3 |
+| `tools/ci/tests/test_check_gate_log.py` | 9969a6418451da814bd9339885c8400f5b863dec079a9eb3ad46c739ccf5a9ba | 1a010ec8d699171bda0f872ccbbbdc301dc5e74ef1d26a64b56f336763ade7ad |
+| `tools/ci/tests/test_inventory.py` | 6b443cdbc4aaa361183ac2dd61da58346c7eee797eb10af60eef643a38755d9c | 4b390bdaa95b7a348434bb59e2a2dce95aad6937f2bc769b13bc4b787ffbec9e |
+| `tools/ci/tests/test_records.py` | ff65805d029086bac880f3855df6d186737ced73e4ccc577e6bad8fb67136af1 | fdf790fb34941640abca8e60cb3038dc526f83244d805f4e9879c1a26cba95d7 |
+| `tools/ci/tests/test_workflow_guards.py` | c93075813320e86def992984362e976812228e1750209d31e892803dea22f38b | 67f96fe05690bed746934a1b1df11427325d6ca84ad6f6f18034bd7ba643b705 |
+| `tools/ci/verify_records.py` | a21e450e1da56194c268aa3431901cfe64829578075f6ff77ab0d63aef4ee279 | c2552d9cfe6cefb202b53f6fe724caf5ac79b2001f77ec1a5dcdd16aef6a79f8 |
+
+| File | sha256 |
+|---|---|
+| `docs/engineering/RAYLINE7.md` | 58b8feade6e9c1818412746a447180c6a3b7749cfde03a5ebc37279f1a112fc4 |
+| `kernel/coq/gate/expected-pa-noaxiom.txt` | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| `kernel/coq/gate/freeze5.py` | fcf42adaba2fe27b41445d16fa0e719ffee271b5011dffe6058b9726880c089d |
+| `kernel/coq/gate/gate5.py` | 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9 |
+| `kernel/coq/gate/strict_read5.py` | c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b |
+| `kernel/coq/rayline7/Closed.v` | ef852d61bd8eef54f92f3859ae04ce9b68fb4f0558d0c07f179760e7e243736e |
+| `kernel/coq/rayline7/FROZEN.txt` | 2bc13fadaeecdf946b51e7143f52f330a1c4be589a28df22861c2440524db72c |
+| `kernel/coq/rayline7/FROZEN5.txt` | 8c5b67c6214647daf78234bad875c5a48445a1005522fa8d3344f780050d715c |
+| `kernel/coq/rayline7/Identity.v` | 6d7b0a5ff2081a0c003856d1b5d0a2a450c5b1dd62eb11f4d10eeba39d98726f |
+| `kernel/coq/rayline7/RAYLINE7_Statement.v` | d02ca01050118db42ed6ab7c227103f2d809b6e398b6a174603a8790e708314a |
+| `kernel/coq/rayline7/Rayline7.v` | fc1be35873cdaed4815590bdb28322dbdaae7e6280ff89131401a4a2f1d15f98 |
+| `kernel/coq/rayline7/gate.json` | e5dacf862fa6f1079d98bb7aac975c2970995d117b607af542080404d4d3a311 |
+| `kernel/coq/rayline7/plants/RAYLINE7_Statement_eight_is_nine.v` | a3748cde95b36c2b99f474b83d687f9713b9fcdd42a3e0ce0a779be1ce088133 |
+| `kernel/coq/rayline7/plants/RAYLINE7_Statement_lift_no_f4.v` | f3faf0097fbae235bb5a8b672593fcbf20cc9e2bdc19e7f6ade6b19a1f7e89bf |
+| `kernel/coq/rayline7/plants/RAYLINE7_Statement_nine_is_eight.v` | 64660ab1a5358c3cc2e5a64609049a4526fd90a24985ed6cddbcb1c165330224 |
+| `kernel/coq/rayline7s/ClosedS.v` | 02b52920d15ccf465a18f3d37e2cb50cd65d529c9a7bda5b3f337db1b146541c |
+| `kernel/coq/rayline7s/FROZEN.txt` | edcf632d9e2cb87298cc305982b57d91ca36b132b37f523d915caa0b75605f15 |
+| `kernel/coq/rayline7s/FROZEN5.txt` | 29b44ff3eea1f41d0f2683960be1e93416044edd8a49c871fa9be2714d4531bf |
+| `kernel/coq/rayline7s/Identity.v` | 44c22a38a5564b727b13a9c76c51e6cc4b4811b4de9f0e5c7f6fac0f3ade0d27 |
+| `kernel/coq/rayline7s/RAYLINE7S_Statement.v` | f2648a55091e26a25bdda76bc5712497c26bf4b40f967c222632f7d8eed76d90 |
+| `kernel/coq/rayline7s/Rayline7s.v` | d0b74c6eb4fa644351d67179280ccd315c587beeab67847374f2d6e3d8669bc3 |
+| `kernel/coq/rayline7s/gate.json` | 76fff41f07cc65ede32967508131bb80062bd65ac9cb3b7c1a4c8ecdaed81765 |
+| `kernel/coq/rayline7s/plants/RAYLINE7S_Statement_exact_no_f4.v` | a8aec56483b6500d27156d4cff84f61a726f6a7ed381b1db5f54c28a09ac4c6e |
+| `kernel/coq/rayline7w/Closed.v` | ab0c34bf9db6c12adc106222246a0c1c085afe7a40a4963b18984ff300701c1b |
+| `kernel/coq/rayline7w/FROZEN.txt` | a018f5c283d7e86cef730a7d8ec947878712707f3e3cc1af236e8a1f60abbcde |
+| `kernel/coq/rayline7w/FROZEN5.txt` | 8b3c90d77cef2f148dc3b1593d7afdd58aeb32d19021ff8680dd72ff25416858 |
+| `kernel/coq/rayline7w/Identity.v` | a6c3f477021c25914b31b8a7bff867ebe7599d221627d4e349ba3900ada23b5e |
+| `kernel/coq/rayline7w/RL7_CODE_Statement.v` | 5db6df1f35a8c9f509a1fb0cb9a45c0bde7b6a01ac89984f63bb45f15501cc7e |
+| `kernel/coq/rayline7w/Rayline7w.v` | a6d2608c2640952c1f64ccc552b0f64c961843c199901036bce9bd74b5dc9f6c |
+| `kernel/coq/rayline7w/gate.json` | dbfa3adf9d33d408eeffe21283ff1dfeb05edd99a73d01630ff502198d5ce29b |
+| `kernel/coq/rayline7w/plants/RL7_CODE_Statement_code_number.v` | b318b5cc530e7eba369cfe54355b04f6137a45a8250285bc1f09b33dddf80e0c |
+| `kernel/coq/rayline7w/plants/RL7_CODE_Statement_dist_nine.v` | c727cb52faf28b662bc8acedbb7f7a04ddb6a6a51a77c0e788cb51776335910d |
+| `kernel/coq/rayline7w/plants/RL7_CODE_Statement_test_wide.v` | ae8baf0b3212728f45014650394634ec238c7c2d342a53b8304a4367d9657cef |
+| `kernel/records/rayline7/README.md` | c0c59ab99ebd77f22d858885ba487d247fc5e52e3e29bf4722a45093d80780fb |
+| `kernel/records/rayline7/consoles/s12-features-run1.txt` | 94b178400550d073805a4574c0e3982b097bc399f6c466bda15782892c180106 |
+| `kernel/records/rayline7/consoles/s12-g5-run1.txt` | 85a7f69d629058ed38e691347313b3ce68a80f55922f262eaeacabb8158ee34f |
+| `kernel/records/rayline7/consoles/s12-pilot-run1.txt` | a424da5b3d6e1e08b995a75c693bedf54ff457199bd08730932bfa11929d059e |
+| `kernel/records/rayline7/consoles/s8-law-console-run3.txt` | 36d253fbfe32f68212df8e66a8292427ef42556d346dbbb651bc91d883d8b701 |
+| `kernel/records/rayline7/consoles/s8-law-run3-law-plant-z3-run.txt` | d97b0beff0829027048aa91103eb1bb2c640c4861b717eda5775e27f367bdb26 |
+| `kernel/records/rayline7/consoles/s8-law-run3-law-plant-z3.orl` | aaf5f48bc58f24c9cac05e2cf7ad47b5bc060cff1014e68ceab7e8216aaba823 |
+| `kernel/records/rayline7/consoles/s8-law-run3-law-run.txt` | 1c79413c3876c5db81d356b30f192e1073951bead3430f3baf567c034dd83b0b |
+| `kernel/records/rayline7/consoles/s8-law-run3-model-lines.txt` | 0252d97aaf113099140b0a1e2b1bdf366151a96b23e5ae1dd01a694e440c2eaf |
+| `kernel/records/rayline7/consoles/sweep-full-run1.txt` | a35c61190c9a4e7db85af039df7ea53a3e3a0401264472c6258764bbaa0527ef |
+| `kernel/records/rayline7/law/gen_law.py` | 2b5e01592a61c8eb7d1cc12255877074ee724354a9ab29ef06e18c8824b43d87 |
+| `kernel/records/rayline7/law/model.py` | 441d31f4ac29e36c12a420e8236b97786f5eea42719f5f5adcbedb7875a3c337 |
+| `kernel/records/rayline7/law/rayline7.orl` | edbcda4b80b5327275204e3093aa6237a30ce2fac8b7fd2c1854fc06badceabb |
+| `kernel/records/rayline7/probe/Probe7.v` | d8f0383fe634605e25cacb5400ab9335e0a06000477d429b81d2786978a038f6 |
+| `kernel/records/rayline7/probe/Rayline7_ins_last.v` | ff90d3798f965e1058248eaeeffb677a736ab3100314a45a45d2eff375a77df8 |
+| `kernel/records/rayline7/probe/probe7b.sh` | 7f987047c2ef8556be3d18e8be54f0e88014bd06ac3e949c4868257ceaf6b857 |
+| `kernel/records/rayline7/probe/s12-probe-run3.txt` | 4be3cb5692cc11deb98c597bd2591aa1c626729701508a7ef5cce9f944a03acc |
+| `kernel/records/rayline7/sweep/sweep.c` | 17afa21ad0a552cb77b9fd76a6baca323c92ec7cd6d2f28c37afae1dadd6d355 |
+| `kernel/records/rayline7/wordcheck/WordCheck.v` | 22ec56465450921b3fcbbd56ebb03fa1381cc0dd8e530d076414df3b1a971d05 |
+| `kernel/records/rayline7/words/sweep-full-words-run1.txt` | 4af8dc095d8320396842a2f171d218f1c61b2eea4c15c13be96b4da0fc997dee |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-10.txt` | 93c87535d9fb583230f8135c4547806d64c02d139ffccebe778dcfa2eb99abd7 |
+| `tools/ci/tests/PREDICTIONS-inventory-19.txt` | 65b44729133506919f11a543fb0bc4c7c50b78c8532d65ad8515b73711e8732f |

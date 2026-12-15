@@ -1,0 +1,48 @@
+{
+ "name": "RAYLINE7W",
+ "tier": "noaxiom",
+ "deps": [
+  "rayline7"
+ ],
+ "files": [
+  "RL7_CODE_Statement.v",
+  "Rayline7w.v",
+  "Closed.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "RL7_CODE_Statement.v",
+  "sha256": "5db6df1f35a8c9f509a1fb0cb9a45c0bde7b6a01ac89984f63bb45f15501cc7e"
+ },
+ "note": "A candidate folder in the kernel's shape, scratch (ext-work/rl). Tier noaxiom (RL-2 (c)). The third statement, RL7_CODE (RL-1 (b)), written and frozen by the builder (FROZEN.txt here names its scratch freeze record) and read by the lead before the proof; Rayline7w.v, Closed.v and Identity.v are the builder's. Each plant replaces the statement with a copy that differs in one place.",
+ "plants": {
+  "code-number": {
+   "replace": {
+    "RL7_CODE_Statement.v": "plants/RL7_CODE_Statement_code_number.v"
+   },
+   "fails": "Rayline7w",
+   "text": "rayline7w/Rayline7w.v\", line 54, characters",
+   "class": "claim",
+   "what": "The list's first number 243177901 changed to 243177902 (one trit). KNOWN FALSE: 243177902 is not in the swept list of passing words. Refused where Coq computes the four-point test on each word of the list."
+  },
+  "dist-nine": {
+   "replace": {
+    "RL7_CODE_Statement.v": "plants/RL7_CODE_Statement_dist_nine.v"
+   },
+   "fails": "Rayline7w",
+   "text": "rayline7w/Rayline7w.v\", line 96, characters",
+   "class": "claim",
+   "what": "The distance bound raised from 8 to 9. KNOWN FALSE: 780 pairs of the list differ in exactly 8 trits. Refused in RL7W_DIST_proof, whose computed check is against 8."
+  },
+  "test-wide": {
+   "replace": {
+    "RL7_CODE_Statement.v": "plants/RL7_CODE_Statement_test_wide.v"
+   },
+   "fails": "Rayline7w",
+   "text": "rayline7w/Rayline7w.v\", line 210, characters",
+   "class": "claim",
+   "what": "RL7W_TEST over words below 3^21 instead of 3^20. KNOWN FALSE in the test-to-list direction: word_chi reads only trits 0 to 19, so a list word plus 3^20 passes the test and is not in the list. Refused in RL7W_TEST_proof, where test_to_list needs a word below 3^20."
+  }
+ }
+}
