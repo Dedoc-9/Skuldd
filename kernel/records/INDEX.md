@@ -15,11 +15,15 @@ hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 20
 `kernel/records/sqrt32cr/`, the gate record of the folder `sqrt32cr`, was added on 2026-12-05; its console ran the
 same way and is in this tree (ruling LS-5 (a) of 2026-12-05). The section on `kernel/records/sincos32c/`, the gate
 record of the folder `sincos32c`, was added on 2026-12-07; its console ran the same way and is in this tree. The
-verdict of its strict series, which holds no detail of the host, was added beside it on 2026-12-09.
+verdict of its strict series, which holds no detail of the host, was added beside it on 2026-12-09. The section on
+`kernel/records/sincos32c/hosted-1/`, the record of the hosted long gate's first run, was added on 2026-12-15
+(ruling RH-1 (a), adopted by the owner's representation); that run is the one record below that did not run on the
+authors' host.
 
 How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
-it shows and what it does not show. Every run below ran once, on the authors' one x86-64 Windows host, by the authors
-and their agents (all of one model family): the gates in a container, the sweeps natively. Every gate console below
+it shows and what it does not show. Every run below but the hosted long gate's (its section says where it ran) ran
+once, on the authors' one x86-64 Windows host, by the authors and their agents (all of one model family): the gates
+in a container, the sweeps natively. Every gate console below
 names the pinned image (sha256:e5d68b0139b5...) but the six of `sincos32n` and `exp32a` made on 2026-11-18, which name
 no image, and the consoles of `dxsqrt32` and `sqrt32cr` kept in this tree, whose image line went with the guard's host
 lines to the separate file. A gate verdict shows what `THEOREMS.md` says a gate shows, about the Coq model its statement
@@ -548,3 +552,44 @@ that placed the plants. All of them held, or printed what they were run to print
   Shows: on 2,007 sample patterns, by Coq lemmas checked with Print Assumptions, that the plants `nowrap-domain`,
   `prem-nonfinite` and `sub-borrow` state something false (the last at 1,156 of the 2,007).
   Does not show (the four probes): anything the gate checks; they placed and judged the plants.
+
+## sincos32c: the hosted long gate's first run (`kernel/records/sincos32c/hosted-1/`)
+
+The long gate of `kernel/longgate/sincos32c/` ran on GitHub's hosted runners, in CI's image, by the workflow
+`.github/workflows/longgate-sincos32c.yml`, started by hand on main (rulings HT-1 (a), HL-1 (a), HL-2 (a) and
+HL-3 (a)): run 49503315928 of this repository's Actions, on main dabd37fa6f6d4bad3b041f02f2533eec070b9feb, attempt
+1, from 09:01:52Z to 09:44:31Z on 2026-12-15, its 22 jobs (the inventory and judge, 20 parts, the assembly) each a
+success. Between that commit and the one that adds this section, none of the long gate's inputs changed: no file
+under `kernel/longgate/`, `kernel/coq/sincos32c/`, `kernel/coq/gate/` or `ci/mathkernel/`, nor the workflow
+(compared by git on 2026-12-15). The three files below
+are the assembly job's artifact, `longgate-assembly-attempt1`, downloaded once on 2026-12-15 and kept byte for byte
+(ruling RH-1 (a)). They hold the image's id, the runner's processor count and the container's memory peak, figures of
+GitHub's runner, and no detail of the authors' host. The run's other artifacts (the 20 parts' consoles and compiled
+slices, the inventory and the judge) and its logs are not in this tree; GitHub keeps them until 2027-03-15.
+
+- `kernel/records/sincos32c/hosted-1/verdict.txt` (in this tree), the verdict of
+  `kernel/longgate/sincos32c/check_split.py` over the run's 21 consoles
+  sha256 27252413885f4141e4854096e8f0f2f7a854688c096a0261f49bff9f768dafbe
+  Shows: "LONG GATE SPLIT HELD: 13 of 13 rows": 20 parts for 20 families; 160 slices, each once, exit 0; the 160
+  compiled slices uploaded and loaded; one CRQ_NDefs and one image over the 21 consoles; the assembly
+  `CRQ_Slices.v` with exit 0, its Print Assumptions naming the four axioms of
+  `kernel/coq/gate/expected-pa-flocq4.txt` and no other; the probe and the canary each accepted where true and
+  refused where false.
+  Does not show: the 20 parts' consoles, which it read (not in this tree); coqchk's strict check, which has run on
+  one host only (`BOUNDARIES.md` row B120); that `check_split.py` reads the consoles right.
+- `kernel/records/sincos32c/hosted-1/assembly.txt` (in this tree), the assembly job's console
+  sha256 cca41010d992254082078bcaa12e74ffb1dd9013c7982306f7cf4f30e09014b9
+  Shows: the image's id; the 19 sources compiled again in a fresh tree, each with exit 0; the 160 slices kept as
+  the parts compiled them; the 345 files of that tree by sha256, of which the 185 that are not compiled slices
+  equal, file for file, the tree `kernel/longgate/sincos32c/make_tree.py` builds from this tree (compared by
+  sha256 on 2026-12-15, the comparison's console sha256
+  23073c917f05f809393a28edaa8f1066c700499f0313131a1ead1f33689dc3f8, not in this tree); the assembly's Print
+  Assumptions; the probe and the canary.
+  Does not show: the slices' compiles, which ran in the parts (their consoles are not in this tree).
+- `kernel/records/sincos32c/hosted-1/toolchain.json` (in this tree), the assembly job's toolchain check
+  sha256 1e587d0c670d8998036b443cf7d2e3e22da8e2a584ed0539a3183a91aa9226de
+  Shows: "TOOLCHAIN HELD: 9 of 9 rows" against `ci/mathkernel/EXPECTED-TOOLCHAIN.txt` (sha256
+  fde0bdb465ace340f2033fe5f77242d3edff0569ed4a3dbcece695b0baefe8c8, the file as this tree holds it): Coq 8.20.1,
+  Flocq 4.2.1, the sha256 of coqc, coqchk, the opam switch's export and the image's Python.
+  Does not show: the 20 part jobs' own toolchain checks (in their job logs only, not in this tree); anything about
+  another image.

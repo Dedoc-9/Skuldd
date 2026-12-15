@@ -1,0 +1,14 @@
+  PARTS   ok   20 parts for 20 families; missing none; extra none
+  START   ok   21 consoles read; every expected file as listed
+  FILES   ok   21 consoles, 19 sources each, exit 0
+  SLICES  ok   160 slices, each once, exit 0
+  VO      ok   160 compiled slices, uploaded and loaded as printed
+  NDEFS   ok   parts 20 of 20, 1 distinct values; the assembly's 227d2946340aef8f
+  IMAGE   ok   21 of 21 consoles name one image; distinct ids 1, coqc versions 1
+  KEPT    ok   160 kept, 0 compiled or absent
+  ASM     ok   coqc sincos32c_clear/CRQ_Slices.v exit 0 secs 3 peak-kB 444112
+  PA      ok   1 Axioms blocks; 4 axioms named, 4 expected; equal
+  PROBE   ok   probe exit 0, its negative twin exit 1
+  CANARY  ok   canary true exit 0, false exit 1
+  END     ok   20 of 20 parts ended; assembly ended
+LONG GATE SPLIT HELD: 13 of 13 rows
