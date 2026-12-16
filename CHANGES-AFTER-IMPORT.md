@@ -2044,3 +2044,54 @@ compiles (kept by GitHub until 2027-03-15, not in this tree); coqchk on any host
 | `docs/engineering/SINCOS32C.md` | 2a83d3592b651d9d21bc2d1b75cb1fcdc93e808325401ebcc17dc91c8626e2c0 |
 | `kernel/notes/LIMITATIONS.md` | 081b48718b699305aba785072d6695307def984c2f19992aeffe6c9daade61c3 |
 | `docs/GUARANTEES-LEDGER.md` | 2fd8cf2b5eac6b1bb7b248a2a75d4040a51952de5dd67723ecf67b55093137cc |
+
+## Sums of two cubes modulo 7: the folder cubesum7, of the noaxiom tier (2026-12-16)
+
+Under the owner's rulings on E9's sheet of 2026-12-15 and its addendum (the CB items). Added (no file before): the
+folder `kernel/coq/cubesum7/`, gated in the fifth form (tier noaxiom).
+
+- `CUBESUM7_Statement.v`: for all integers x, y, z, if x^3 + y^3 and z^3 leave the same remainder on division by 7,
+  then 7 divides x y z; so, in particular, if x^3 + y^3 = z^3, then 7 divides x y z. The file was frozen before any
+  proof of it was written; `FROZEN.txt` holds its sha256, written before any proof file of the folder existed.
+- `CubeSum7.v`: x, y and z are replaced by their remainders on division by 7 (the remainders of sums and products
+  are those of the remainders), and the 343 triples of remainders are checked by a boolean run by vm_compute, whose
+  soundness is proved; a lemma shows the list of remainders holds every remainder, so no triple is left out. The
+  integer form follows from the remainder form. It loads no library beyond the statement's, List, Bool and Lia.
+- `Closed.v` (the closing theorem `cubesum7_holds`) and `Identity.v`: Print Assumptions of the identity is exactly
+  "Closed under the global context".
+- `gate.json`, `FROZEN5.txt` and three plants: the statement with 19 for 7 (1^3 + 4^3 = 2^3 mod 19) and with 7
+  dividing x y for x y z (1^3 + 3^3 = 0^3 mod 7), each refused where the proof is typed against the statement; the
+  list of remainders without 6, refused where the list is proved to hold every remainder.
+
+Changed: one row in `THEOREMS.md`'s proved table and one in `kernel/coq/ANCHORS.md` (`MK_ANCHOR_CUBESUM7`, the
+sha256 of `FROZEN5.txt`); two rows in `BOUNDARIES.md` (B130, trust; B131, the model); the inventory test's
+predictions again for the twelve cases whose plants reach the two tables, with cubesum7's row
+(`PREDICTIONS-inventory-21.txt`, listed in `test_inventory.py`); the gate-log test's two honest cases of the folder
+(`PREDICTIONS-check_gate_log-repo-12.txt`, listed in `test_check_gate_log.py`). No other file changes but this one.
+
+The gate in a local image (not CI's): CUBESUM7 GATE5 HELD: 28 of 28 under its anchor, in about one minute on one
+host. Prior work: the statement is the first condition of Sophie Germain's theorem for the exponent 3 at the
+auxiliary prime 7 (x^3 + y^3 + (-z)^3 = 0 mod 7 forces 7 to divide x y z); her theorem is formalized in Isabelle's
+Archive of Formal Proofs (the entry Sophie_Germain), not compared with this proof. Not shown: Fermat's theorem for the
+exponent 3, which is not stated (7 dividing x y z leaves solutions with x y z nonzero unexcluded); any modulus but 7;
+CI's hashes of the outside libraries, first held by the pull request's own run.
+
+| File | sha256 |
+|---|---|
+| `kernel/coq/cubesum7/CUBESUM7_Statement.v` | 62cfb8311ae731e5ed92126656a415701202b0a661c3cbca32894d04d2c7d368 |
+| `kernel/coq/cubesum7/Closed.v` | 29577aecb287331dc697f2d86761bac684a2a3850c6100d11201faf2ff32f57b |
+| `kernel/coq/cubesum7/CubeSum7.v` | 948995aa159bf279638377519b61dac91b7f1726d5182941b0962d9f71b6baf8 |
+| `kernel/coq/cubesum7/FROZEN.txt` | 6172a470c9f100f2a4283191c711d1f0887855c8e1148f6f8ef9206268f776b9 |
+| `kernel/coq/cubesum7/FROZEN5.txt` | 858c4f192f4a07d1416a021e6c0a9be6ebced8082aa32a66c0041e7e74be3f68 |
+| `kernel/coq/cubesum7/Identity.v` | 8e229abfa293fe3458f2658930291b6e288846666f0d78486fe55e064899ff3c |
+| `kernel/coq/cubesum7/gate.json` | 42f4a5cbcdd5059f90f6aee18cf53ae53e5b0b4b179f8132f17ae24ea6857791 |
+| `kernel/coq/cubesum7/plants/CUBESUM7_Statement_divides_xy.v` | bc2c967a5cdbc35758cbe32e03573d70de7ac5dddd4a1a3f0b00af03400e5ca1 |
+| `kernel/coq/cubesum7/plants/CUBESUM7_Statement_mod_19.v` | a116749d0003433ec20d93159c38c7a79c9fcd909302c9380dc5af1e2feb3136 |
+| `kernel/coq/cubesum7/plants/CubeSum7_remainder_6_left_out.v` | 63e2ebf0e72a77c4f23147c8993c4facdfd512f0931f55e8f268374391cd2f71 |
+| `THEOREMS.md` | 28cd107ab577b816f31d1d4531f88b451cbc4656a6ceb31ddb5d494fc8cd9e7f |
+| `kernel/coq/ANCHORS.md` | 6761998636b2c5c3c0d83564857e9873f1917cb190fe758c75ebf5776a9521ad |
+| `BOUNDARIES.md` | da55210be04499337734e447ea8a1d01d808e54667ffa507bcc06f062a538806 |
+| `tools/ci/tests/PREDICTIONS-inventory-21.txt` | 7d07969c38c2cb0aa7153e969aae49904b753082f3b3b044f467d16d203837bb |
+| `tools/ci/tests/test_inventory.py` | ad87e90b1e85b9e6919df4a3bf0bd99c6126f0dc0d46469891a11b327f46d8bb |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-12.txt` | ded193180e21289ee3bf382576c71103b1a4fece7368350f8e86445e78012d54 |
+| `tools/ci/tests/test_check_gate_log.py` | dd955bb827110b817b7c2e1d56a6c74c738e35f895d45a41f14815fa11530d52 |
