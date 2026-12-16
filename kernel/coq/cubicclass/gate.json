@@ -1,0 +1,55 @@
+{
+ "name": "CUBICCLASS",
+ "tier": "noaxiom",
+ "deps": [],
+ "files": [
+  "CUBICCLASS_Statement.v",
+  "CubicClass.v",
+  "Closed.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "CUBICCLASS_Statement.v",
+  "sha256": "f58bd39ddbb8ff0d57e7a09a5ad1088615f35c937f3fac75ff4388ff8b7b0212"
+ },
+ "note": "Tier noaxiom (the fifth gate form): Print Assumptions of the identity must be exactly \"Closed under the global context\". CUBICCLASS is a census of the primes p <= 999 with p mod 3 = 1, COVER and SHIFT for every such prime, and TB 999: Gauss's nine cyclotomic numbers of order 3 at shift 1 for every such p <= 999. The statement was frozen before any proof of it (FROZEN.txt, a note carrying the scratch record); COVER and SHIFT are proved by elementary proofs, the census and TB 999 by checkers run by vm_compute, with their soundness proved.",
+ "plants": {
+  "gauss-minus-7": {
+   "replace": {
+    "CUBICCLASS_Statement.v": "plants/CUBICCLASS_Statement_gauss_minus_7.v"
+   },
+   "fails": "CubicClass",
+   "text": "cubicclass/CubicClass.v\", line 522, characters",
+   "class": "claim",
+   "what": "Gauss's first count with p - 7 + L for p - 8 + L: false for every p, since the two differ by one. Refused in allp_sound, where the proof is typed against the statement's text: it shows the proof is tied to the statement, not that the computation finds it."
+  },
+  "census-997-is-1": {
+   "replace": {
+    "CUBICCLASS_Statement.v": "plants/CUBICCLASS_Statement_census_997_is_1.v"
+   },
+   "fails": "CubicClass",
+   "text": "cubicclass/CubicClass.v\", line 392, characters",
+   "class": "claim",
+   "what": "The census list with 1 for 997: false, since 1 is not prime and 997 is a prime with 997 mod 3 = 1. Refused at census_holds, where the census's computation is checked."
+  },
+  "shift-plus-c": {
+   "replace": {
+    "CUBICCLASS_Statement.v": "plants/CUBICCLASS_Statement_shift_plus_c.v"
+   },
+   "fails": "CubicClass",
+   "text": "cubicclass/CubicClass.v\", line 822, characters",
+   "class": "claim",
+   "what": "SHIFT with i + c and j + c for i - c and j - c: false whenever some d is labelled 1, which would make N22 = N11, so 9M = 0. Refused in shift_holds, where the proof is typed against the statement's text."
+  },
+  "hint-19-near": {
+   "replace": {
+    "CubicClass.v": "plants/CubicClass_hint_19_near.v"
+   },
+   "fails": "CubicClass",
+   "text": "cubicclass/CubicClass.v\", line 528, characters",
+   "class": "checker",
+   "what": "The checker's hint for p = 19 is (-7, 1), which meets 4p = L^2 + 27 M^2 but not L mod 3 = 1, so the check of a pair for 19 returns false. Refused at TB999: the computation runs and checks the hint."
+  }
+ }
+}
