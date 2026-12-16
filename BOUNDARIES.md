@@ -1454,3 +1454,28 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Covers beyond: nothing in this tree; for a prime above 999 neither part is stated or measured
 - Grade: NOT_MEASURED
 - Proof again: later: a larger bound needs its own computation; every prime needs a proof of the theorems themselves
+
+### B130 CUBESUM7: trust in Coq, the image and a computation
+- Claim: `cubesum7.CUBESUM7_Statement.CUBESUM7`, implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the container image the gate runs in; the proof's last step
+  is a computation over the 343 triples of remainders mod 7, run by vm_compute when the proof is compiled and run
+  again by coqchk's own reduction, without the VM
+- Kind: trust
+- Covers beyond: the folder's gate (`kernel/coq/cubesum7/gate.json`) requires Print Assumptions to be exactly
+  "Closed under the global context", rechecks every module with coqchk -norec, and refuses three plants: two false
+  statements and a list of remainders without 6, refused where the list is proved to hold every remainder (GATED,
+  `cubesum7.CUBESUM7_Statement.CUBESUM7`)
+- Grade: GATED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B131 CUBESUM7: the model (integers, and what is not stated)
+- Claim: `cubesum7.CUBESUM7_Statement.CUBESUM7`
+- Claimed in: `THEOREMS.md`
+- Stop: x, y and z are Coq's integers (Z), unbounded; the statement says nothing of a fixed-width integer type; of
+  the equation x^3 + y^3 = z^3 it says only that 7 divides x y z, not that the equation has no solution with x y z
+  nonzero (Fermat's theorem for the exponent 3 is not stated here)
+- Kind: model
+- Covers beyond: the statement file (`kernel/coq/cubesum7/CUBESUM7_Statement.v`), read there by its author only
+- Grade: ARGUED
+- Proof again: never: a model is chosen, not proved
