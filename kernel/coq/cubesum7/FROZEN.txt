@@ -1,0 +1,2 @@
+# cubesum7 freeze list. Frozen 2026-12-15T23:28:07Z by the assistant (Opus 5.5), before any proof file of this folder existed.
+62cfb8311ae731e5ed92126656a415701202b0a661c3cbca32894d04d2c7d368  cubesum7/CUBESUM7_Statement.v
