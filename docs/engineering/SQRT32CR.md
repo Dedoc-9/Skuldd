@@ -2,7 +2,7 @@
 # SQRT32CR: the sqrt32 graph is correctly rounded on non-negative binary32 inputs, in p32's model
 
 The conclusion of the work on `kernel/coq/sqrt32cr`, written by the assistant on 2026-12-05 (UTC) under the owner's
-rulings GD-2 (a) and GD2-D (a) (adopted by his representation). It is read with `THEOREMS.md`, which lists what is
+rulings GD-2 (a) and GD2-D (a) (adopted by their representation). It is read with `THEOREMS.md`, which lists what is
 proved and the folder gate's verdict. Every claim below carries its grade: PROVEN (a theorem, checked), MEASURED (a
 run produced it), READ (read in a file), ARGUED (an inference), DECLARED (the authors' word), NOT_MEASURED.
 

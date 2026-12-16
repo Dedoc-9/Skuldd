@@ -116,6 +116,21 @@ and `drift.py`, are held by their own tests (`test_check_boundaries.py` U03 and 
 and `test_workflow_guards.py` holds the verdict job's `needs:` list to the list its first step compares the jobs
 with (both since this note, each with a plant). The drift workflow has not run on GitHub: NOT MEASURED.
 
+Note of 2026-12-16 on the fifth gate form and on what has run on GitHub since: the ray line's pull request (#12,
+merged on 2026-12-15 UTC) taught the gate job the fifth form of the folder gate, `gate/gate5.py`, for a folder whose
+`gate.json` names the tier `noaxiom`: the inventory writes `"form":"5"` in that folder's matrix entry, the gate's
+Print Assumptions row accepts only "Closed under the global context", and the job keeps `out5` (the workflow's top
+comment says how). Five folders use it, `rayline7`, `rayline7s`, `rayline7w`, `cubicsign` and `cubesum7`, each with
+its own `MK_ANCHOR_<FOLDER>` (`kernel/coq/ANCHORS.md`). `integrity.yml`, `mathkernel-linux.yml` and `drift.yml` run on
+every push and pull request; `longgate-sincos32c.yml` runs only when started by hand. On main, at `a9916e63` all 28
+gate jobs held (run 49680266584), and at `adb87cec`, after `cubesum7` landed, every check run of the commit
+succeeded, 41 of 41 (run 49726435529 of `mathkernel-linux.yml`, with run 49726435589 of `integrity.yml` and run
+49726435683 of `drift.yml`): the 29 gate jobs, the five of the fifth form and `sqrt32cr`'s among them, the
+floating-point guard, the sweep and the dxsqrt32 model check's C step on both machines, the two drift reports and the
+MathKernel verdict (MEASURED: the commit's check runs, read through GitHub's API on 2026-12-16 UTC). So the note of
+2026-12-05 on `sqrt32cr`'s leg, the note above on the drift workflow, and the lines of this file that say a folder's
+gate has not run on GitHub describe the time they were written; this note supersedes them, and they stay as written.
+
 ## The hardened workflows (2026-11-18)
 
 Both workflows run on every push and every pull request, whatever it touches, and by hand. GitHub starts no run for

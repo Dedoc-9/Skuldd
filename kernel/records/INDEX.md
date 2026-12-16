@@ -2,7 +2,7 @@
 # Records of the gated folders added in Push A and Push B2
 
 The gate and sweep records of the eight gated folders that Push A adds (`sincos32n`, `exp32a`, `floor32`, `ceil32`,
-`rti32`, `order32`, `bits32` and `fclink`), kept under the owner's ruling S280-12 (a) of 2026-11-22 (adopted by his
+`rti32`, `order32`, `bits32` and `fclink`), kept under the owner's ruling S280-12 (a) of 2026-11-22 (adopted by their
 representation). Every record is listed below by name and sha256, red runs included and named as red. A record that
 holds no detail of the authors' host is in this tree, byte for byte as it ran, under `kernel/records/<folder>/`. A
 record that holds one is not in this tree and is cited here by its sha256 only: every gate console and every monitor
