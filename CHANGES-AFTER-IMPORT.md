@@ -2159,3 +2159,78 @@ file with its sha256 before (at main, `d9a06ef5`) and after.
 | `docs/engineering/SINCOS32C.md` | 2a83d3592b651d9d21bc2d1b75cb1fcdc93e808325401ebcc17dc91c8626e2c0 | 4a672064e501834fa4f1034d06a5056fe223bd64c7e00dd6fe79065386077cd9 |
 | `docs/engineering/SQRT32CR.md` | 4ddf811f55239bf8905fffcf8fd074abc86a06eae78d9c53d2a3bb5cab2b530f | a5f2cc959a79bbcdf621a3d8d9c97d9724861f35e2a5140358b99a145bb5528b |
 | `kernel/records/INDEX.md` | da82fa510589f94688ad89e8cc7e56c4912af6830bc98dd1068d5ec83d6055f1 | 49bc83537d4435c06b1b80c49c6b110270786fad1a2cd85678a62428ae52789d |
+
+## Cubic classes and a two-valued autocorrelation: the folders cubicclass and cubicacf, of the noaxiom tier (2026-12-16)
+
+Under the owner's rulings CC-1 (a), CC-2 (a), CC-3 (c) and CC-4 (a) of 2026-12-16. Added (no file before): the
+folders `kernel/coq/cubicclass/` and `kernel/coq/cubicacf/` (the second depends on the first), each gated in the
+fifth form (tier noaxiom).
+
+- `CUBICCLASS_Statement.v`: for a prime p with p mod 3 = 1 and L, M with 4p = L^2 + 27 M^2 and L mod 3 = 1, each u
+  is labelled 0, 1 or 2 by three tests on u^((p-1)/3), fixed by L and M with no generator chosen (3 if none holds).
+  CUBICCLASS is four parts: a census of the primes p <= 999 with p mod 3 = 1 (80 of them); COVER, for every such p,
+  every u in 1 .. p-1 has a label in 0 .. 2; SHIFT, for every such p, the count of u labelled i with u + d labelled
+  j is the count at shift 1 with i and j moved by d's label; and TB 999, Gauss's nine cyclotomic numbers of order 3
+  at shift 1 for every such p <= 999, with 2 labelled 0 exactly when M is even, and L, M existing. The file was
+  frozen before any proof of it was written; `FROZEN.txt`, a note, carries its sha256 and that freeze's scratch
+  record.
+- `CubicClass.v`: COVER and SHIFT for every prime by elementary proofs (Fermat's little theorem from the product of
+  1 .. p-1, the factorization (r - 1)(a r - b)(b r - a) = 4p (r - 1)^3 - 108 M^2 (r^3 - 1) with a = L + 9M,
+  b = L - 9M, labels that add under multiplication, and the substitution u = d v); the census and TB 999 by
+  checkers run by vm_compute, whose soundness is proved (every L, M with 4p = L^2 + 27 M^2 is tried). It loads no
+  library beyond the statement's and Lia.
+- `CUBICACF_Statement.v`: the sequence s(u) = 0 when p divides u and u's label otherwise has periodic
+  autocorrelation C(t) = 1 when t is labelled 0 and -2 otherwise, for every t in 1 .. p-1, for the primes
+  p <= 999 with p mod 3 = 1, C(t) written as a pair over a formal cube root of unity. Frozen before any proof of it.
+- `CubicAcf.v`: the sum is split at u = 0, at u = p - t and over the nine pairs of labels; SHIFT moves each count to
+  shift 1 and TB 999 gives them.
+- `Closed.v` (the closing theorems `cubicclass_holds`, `cubicacf_holds`) and `Identity.v`: Print Assumptions of each
+  identity is exactly "Closed under the global context".
+- `gate.json`, `FROZEN5.txt` and plants: in cubicclass, Gauss's first count with p - 7 (refused where the proof is
+  typed against the statement), the census with 1 for 997 (refused where the census's computation is checked),
+  SHIFT with i + c (refused where the proof is typed against the statement), and a checker whose hint for 19 is
+  (-7, 1), which meets 4p = L^2 + 27 M^2 but not L mod 3 = 1 (refused where TB 999's computation is checked); in
+  cubicacf, the statement with -1 for -2 (refused where the proof is typed against the statement).
+
+Changed: two rows in `THEOREMS.md`'s proved table and two in `kernel/coq/ANCHORS.md` (`MK_ANCHOR_CUBICCLASS`,
+`MK_ANCHOR_CUBICACF`, each the sha256 of its `FROZEN5.txt`); six rows in `BOUNDARIES.md` (B132 to B134 for
+cubicclass, B135 to B137 for cubicacf: trust, input class, model); the inventory test's predictions again for the
+twelve cases whose plants reach the two tables, with the two folders' rows (`PREDICTIONS-inventory-22.txt`, listed
+in `test_inventory.py`); the gate-log test's four honest cases of the folders
+(`PREDICTIONS-check_gate_log-repo-13.txt`, listed in `test_check_gate_log.py`). No other file changes but this one.
+
+The gates in a local image (not CI's), with --recheck and no anchor: CUBICCLASS GATE5 HELD: 28 of 28 and CUBICACF GATE5
+HELD: 33 of 33, on one host. Prior work: Gauss's cyclotomic numbers of order 3 (Disquisitiones Arithmeticae, section
+VII) are classical, and the autocorrelation follows from the classical value -1 of the sum of a cubic character
+times its conjugate shifted; neither was compared with a formalization in another prover. Not shown: Gauss's
+counts or the autocorrelation for a prime above 999; that label 0 falls exactly on the cubes; CI's hashes of the
+outside libraries, first held by a pull request's own run.
+
+| File | sha256 |
+|---|---|
+| `kernel/coq/cubicclass/CUBICCLASS_Statement.v` | f58bd39ddbb8ff0d57e7a09a5ad1088615f35c937f3fac75ff4388ff8b7b0212 |
+| `kernel/coq/cubicclass/Closed.v` | 29564a67eaca11f4cd5e7b3275615a3825073a78ace6c2577a63834b08f795eb |
+| `kernel/coq/cubicclass/CubicClass.v` | abbeaf57d17bdc49b146ba23eeb3df85378889535a1f5184d7fc2d3ef99212da |
+| `kernel/coq/cubicclass/FROZEN.txt` | c90294637ab9ee2c46e0dae73c4d1144b9c4aeb705aec29d685fa5986199be70 |
+| `kernel/coq/cubicclass/FROZEN5.txt` | 8c80ba0c5b04624add9955e9d9ef7e73c2aed735fd7e6063d27244cd66039816 |
+| `kernel/coq/cubicclass/Identity.v` | 29c8dc65bbd932da549beea5daba38faf4620136a2b641a471f61514aa2a641f |
+| `kernel/coq/cubicclass/gate.json` | 6f0ada6d05e075a1bee3b09752898b41414e3bd46b076c1abfdcd4f066cccd50 |
+| `kernel/coq/cubicclass/plants/CUBICCLASS_Statement_census_997_is_1.v` | 9123b97f462b8a16cdcccc092be28e1c4b8a33b96547b56c730958444bc9d902 |
+| `kernel/coq/cubicclass/plants/CUBICCLASS_Statement_gauss_minus_7.v` | 7a9fe5880d1bc8d382d9d5fc071b9d89a5c6a8e04a40a0a47e5e84855ee5b30e |
+| `kernel/coq/cubicclass/plants/CUBICCLASS_Statement_shift_plus_c.v` | 7e7c38fb02746dc060cc5d721e4be12ebf40c8d0c723e9558884a513aede1096 |
+| `kernel/coq/cubicclass/plants/CubicClass_hint_19_near.v` | d2e04c803dc024b0024353b10da3b18e64bc4d686c0e4f4d89a5e0de5cc89856 |
+| `kernel/coq/cubicacf/CUBICACF_Statement.v` | 026d1c60da722264b08d9854a6d763a2cf9137e538369414a4d3955d3dfc5c9a |
+| `kernel/coq/cubicacf/Closed.v` | 7807acb802e91f5f4bcf51a64287de36f16137c3c62cd5b06e0e9ef6c2d300da |
+| `kernel/coq/cubicacf/CubicAcf.v` | c5b6f1a554f8e1b8423a93f0631430b27abca07491375872cb2b14af306b3a19 |
+| `kernel/coq/cubicacf/FROZEN.txt` | 732f958ac8a7072d3a05430a5134eef69b014b43b8cf625cb5413e763322b311 |
+| `kernel/coq/cubicacf/FROZEN5.txt` | c8c261d1d148d6e57f321fc4b707f337ee91fa27a22bbe124eb55bb8a76b0c22 |
+| `kernel/coq/cubicacf/Identity.v` | f0af0448fb9bfd5cfe438e235dcccdc37dd636bbb6a89d8ed7cd4dcabd0a650d |
+| `kernel/coq/cubicacf/gate.json` | 27b500d25ff38fddffc770f2a1e798bc5fa64493b13835cea228331c2e84964b |
+| `kernel/coq/cubicacf/plants/CUBICACF_Statement_acf_minus_one.v` | 669b19e37c86b79b8882ffef46f45d4ee34aa5787eeb9509e81a3d9520eedaf1 |
+| `THEOREMS.md` | d8344ca07f838b2046b9bdb39c3dac3aafe8e4c2ad48de5813b246d2d485cd22 |
+| `kernel/coq/ANCHORS.md` | 245df42c469818c1747e0d0c96397ccb3981b0ab36d75fd8f78ebde256b15481 |
+| `BOUNDARIES.md` | 5bf2a983b37509547c83ca2a32435883113f554b547f7ecd828dc542cc84a4b9 |
+| `tools/ci/tests/PREDICTIONS-inventory-22.txt` | cc6b2d90ee5c99f8808ac458dcbccb80cc261e99c03aab12f78f00433b85fbb7 |
+| `tools/ci/tests/test_inventory.py` | 0fc0eb76c44d8075ced02f0bd474c976492aff2f17498370a511709cafd89158 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-13.txt` | 8cb71d9b42921a400600d0dc6750062c3eb83283014ac27dff679d003ef2eada |
+| `tools/ci/tests/test_check_gate_log.py` | a44fabe059c521733421d95acb8971d3f323a40cd4f3be9f00a4d5db4d0fd74c |
