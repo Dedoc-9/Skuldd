@@ -1,0 +1,12 @@
+# FROZEN5 of cubesum7: a manifest of the sources gate5.py judges, written after the proofs (the older FROZEN.txt, written before the proofs, is kept beside it); each line is sha256, two spaces, path from the tree's root; the sha256 of this file is the anchor, to be recorded outside the tree.
+62cfb8311ae731e5ed92126656a415701202b0a661c3cbca32894d04d2c7d368  cubesum7/CUBESUM7_Statement.v
+29577aecb287331dc697f2d86761bac684a2a3850c6100d11201faf2ff32f57b  cubesum7/Closed.v
+948995aa159bf279638377519b61dac91b7f1726d5182941b0962d9f71b6baf8  cubesum7/CubeSum7.v
+8e229abfa293fe3458f2658930291b6e288846666f0d78486fe55e064899ff3c  cubesum7/Identity.v
+42f4a5cbcdd5059f90f6aee18cf53ae53e5b0b4b179f8132f17ae24ea6857791  cubesum7/gate.json
+bc2c967a5cdbc35758cbe32e03573d70de7ac5dddd4a1a3f0b00af03400e5ca1  cubesum7/plants/CUBESUM7_Statement_divides_xy.v
+a116749d0003433ec20d93159c38c7a79c9fcd909302c9380dc5af1e2feb3136  cubesum7/plants/CUBESUM7_Statement_mod_19.v
+63e2ebf0e72a77c4f23147c8993c4facdfd512f0931f55e8f268374391cd2f71  cubesum7/plants/CubeSum7_remainder_6_left_out.v
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  gate/expected-pa-noaxiom.txt
+27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9  gate/gate5.py
+c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b  gate/strict_read5.py
