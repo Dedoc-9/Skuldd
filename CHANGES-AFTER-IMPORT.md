@@ -2119,3 +2119,43 @@ No other file changes. The table lists the changed file with its sha256 before (
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `README.md` | 18974697beddc25379b0a663e1b33ea6dbd9350c3636981cecd26d75cf64560f | a135456990749e566bfed9a929499bfb53ae30366a26180635a7edadf2e3d9f4 |
+
+## Five documents brought up to date, and the owner's pronoun in five more (2026-12-16)
+
+Under the owner's ruling DC-1 (a) of 2026-12-16. Brings five documents up to date with the tree as it stands after
+the folder `cubesum7` and the README landed, and refers to the owner as they in five more:
+
+- `AGENTS.md`: the kernel's description names both tiers (flocq4: four axioms, `FROZEN4.txt`, `gate/gate4.py`;
+  noaxiom: no axiom, `FROZEN5.txt`, `gate/gate5.py`) and the statements about finite structures and integers; it
+  counts twenty-three of the thirty-two statement files as declaring they were written before their proofs; the
+  frozen-files rule, the container line and the gate bullet name the noaxiom tier's files; the owner is they;
+- `docs/GUARANTEES-LEDGER.md`: G1 has a row for each tier; section 1 gains rows for the ray line, `cubicsign` and
+  `cubesum7`; the rows that said the Linux CI had not run the folders added later say it has since, beside a new row
+  for every folder's gate on main (runs 49680266584 and 49726435529); a row for the noaxiom tier's gates on one host;
+  rows for the outside readings of `sincos32c`'s four and the noaxiom tier's five statement files (none);
+- `docs/paper/SYSTEM-GUARANTEES.md`: thirty-two statement files in two tiers, eleven of them candidates; what has run
+  beyond one host; G1 and G6; sections 5.1 and 9 name the noaxiom tier's gates and the Linux CI's run on main; its
+  last-revised date; the owner is they;
+- `kernel/notes/LIMITATIONS.md`: a section on `cubicsign` and `cubesum7`; the ray line's section says the Linux CI
+  has since run its gates on main; Everything counts thirty-two statements, eleven candidates and nineteen statement
+  files with no outside reader, and says the Linux CI has run the gates of the folders added later; the owner is they;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: a note of 2026-12-16 on the fifth gate form and on what has run on
+  GitHub since; the earlier text stays as written;
+- `docs/engineering/BRANCH-PROTECTION.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/SINCOS32C.md`,
+  `docs/engineering/SQRT32CR.md` and `kernel/records/INDEX.md`: one word each, the owner's pronoun.
+
+No judge file changes, so the CI judge's digest stays as it was. No other file changes. The table lists each changed
+file with its sha256 before (at main, `d9a06ef5`) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | b6b8712f7546ede264b41f69f9d75bc2efb2f1facda17e396847ec3c053d97f5 | 6af2092cf156fe98ecca3866917537177bb3a3c8744748d5dc8c482fd51ad9f4 |
+| `docs/GUARANTEES-LEDGER.md` | 2fd8cf2b5eac6b1bb7b248a2a75d4040a51952de5dd67723ecf67b55093137cc | a70ca387fc63deb76f19985b4d7280b03767153615e3b5498f3a8b8e9af098e6 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 0114a1d7db7e4c86c733c77df7c19f5ec63a5ab046c9a41dd14a85344dc92208 | 8007017371cb458c35e051ae98e9ec93a04bfeff9371975fb226dcf526de786b |
+| `kernel/notes/LIMITATIONS.md` | 081b48718b699305aba785072d6695307def984c2f19992aeffe6c9daade61c3 | 099c216b0760a74b43f9e2ebe2cff4cdc276d38d273f1596be1f488329f53b93 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | d14e934057b8d4f737bfcdaa42fc699b4fbe40dea737a8ea2544b2f222c1395d | d0ac4e489f5353a59096ac19b0f5178c6388e5b69bcd95b2f4172f4e5ebd3904 |
+| `docs/engineering/BRANCH-PROTECTION.md` | 4b7ecb8be166f29447b1822c5eb44477a65565185b73232b7413d718eeed676b | abee739e23a76d3b9f333a754bee066c022a7328920263bd5de4943e024942f1 |
+| `docs/engineering/DXSQRT32.md` | c498d172415d4aec98c7beea5a47f6e533354da23dbf4a8c8f22ac6c91411cc6 | 1d4894b13f31b15ac3ffc73676cc7faf8f88db2aebe571bc1da2da7ae1e167db |
+| `docs/engineering/SINCOS32C.md` | 2a83d3592b651d9d21bc2d1b75cb1fcdc93e808325401ebcc17dc91c8626e2c0 | 4a672064e501834fa4f1034d06a5056fe223bd64c7e00dd6fe79065386077cd9 |
+| `docs/engineering/SQRT32CR.md` | 4ddf811f55239bf8905fffcf8fd074abc86a06eae78d9c53d2a3bb5cab2b530f | a5f2cc959a79bbcdf621a3d8d9c97d9724861f35e2a5140358b99a145bb5528b |
+| `kernel/records/INDEX.md` | da82fa510589f94688ad89e8cc7e56c4912af6830bc98dd1068d5ec83d6055f1 | 49bc83537d4435c06b1b80c49c6b110270786fad1a2cd85678a62428ae52789d |

@@ -2,7 +2,7 @@
 # The Direct3D square-root kernels K1b and K2b: what is proved, what is measured, what is trusted
 
 The conclusion of the DirectX work for its two kernels K1b and K2b, written by the assistant for Push B2 on 2026-12-01
-(UTC) under the owner's rulings (adopted by his representation). It is read with `THEOREMS.md`, which lists what is
+(UTC) under the owner's rulings (adopted by their representation). It is read with `THEOREMS.md`, which lists what is
 proved, and with the boundary map, `BOUNDARIES.md`, whose rows B080 and B107 to B113 say where this proof stops.
 `docs/engineering/GPU-BIT-EXACTNESS.md` is the earlier engineering note on the same GPU work, and it says why a kernel
 whose output bits only integer operations decide is outside Direct3D's floating-point latitude. Every claim below

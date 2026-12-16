@@ -2,7 +2,7 @@
 # SINCOS32C: an integer turns kernel whose sine and cosine of 2 pi x are correctly rounded if a finite check holds
 
 The conclusion of the work on `kernel/coq/sincos32c`, written by the assistant on 2026-12-07 (UTC) under the owner's
-rulings CR-L4 (a), CR-L6 (a), SC-1 (a) and SC-2 (a) (adopted by his representation). It is read with `THEOREMS.md`,
+rulings CR-L4 (a), CR-L6 (a), SC-1 (a) and SC-2 (a) (adopted by their representation). It is read with `THEOREMS.md`,
 which lists what is proved and the folder gate's verdict, and with `BOUNDARIES.md`, rows B119 to B123. Every claim
 below carries its grade: PROVEN (a theorem, checked), MEASURED (a run produced it), READ (read in a file), ARGUED (an
 inference), DECLARED (the authors' word), NOT_MEASURED.

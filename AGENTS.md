@@ -8,12 +8,15 @@ A brief for a coding agent working in this tree. Read it first, then the brief o
 
 One repository holding three subsystems that were built apart and are meant to strengthen each other:
 - `kernel/`: MathKernel, binary32 mathematical functions computed with binary64 operations (`sincos32c`'s with
-  integer arithmetic) and a Coq model of two Direct3D square-root kernels on 32-bit words, whose statements are
-  checked in Coq 8.20.1 with Flocq 4.2.1 (`kernel/coq`; nineteen of the twenty-seven statement files declare that they
-  were written before their proofs (`order32`'s: before any proof script, after a prose outline of its proof), which
-  this tree does not show, and `compose`'s says it makes no such claim; `sincos32i`'s, `sincos32z`'s,
-  `dxsqrt32`'s and the four of `sincos32c` say nothing of it in their headers), with the gates, plants and
-  canaries that test them (`kernel/coq/gate`, `kernel/hardening`). `kernel/evidence/` is withheld with the law draft;
+  integer arithmetic), a Coq model of two Direct3D square-root kernels on 32-bit words, and statements about finite
+  structures and integers (the ray line over F_7, cubic classes modulo primes, sums of two cubes modulo 7). Their
+  statements are checked in Coq 8.20.1 (`kernel/coq`) in two tiers: flocq4, with Flocq 4.2.1 and exactly four axioms
+  of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), and noaxiom, five folders with no axiom
+  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). Twenty-three of the thirty-two statement files declare that they were
+  written before their proofs (`order32`'s: before any proof script, after a prose outline of its proof), which this
+  tree does not show; `compose`'s says it makes no such claim; `sincos32i`'s, `sincos32z`'s, `dxsqrt32`'s, the four
+  of `sincos32c` and `cubesum7`'s say nothing of it in their headers. With them are the gates, plants and canaries
+  that test them (`kernel/coq/gate`, `kernel/hardening`). `kernel/evidence/` is withheld with the law draft;
   the exhaustive sweeps of kernel functions in this tree are Verðandi's records for sqrt32, rsqrt32 and exp32 (narrow
   was swept at five binary64 values per finite binary32 number, except the values of magnitude at or above the
   largest binary32 number), under `verdandi/mathkernel/F32/orl/`, and the records of the floor32 and ceil32 sweeps
@@ -38,8 +41,9 @@ nothing in `kernel/` or `verdandi/` needs it.
   `tools/ci/check_boundaries.py` holds every statement of `THEOREMS.md`'s proved table to a row, and a review before
   each push holds every other sentence to its row. A row changes only in a push that carries the evidence for the
   change.
-- **Frozen files are never edited.** A file named in a freeze list (`kernel/coq/<folder>/FROZEN4.txt`) or a statement
-  file keeps its bytes. A correction is a new file or a dated note beside the old one.
+- **Frozen files are never edited.** A file named in a freeze list (`kernel/coq/<folder>/FROZEN4.txt`, or
+  `FROZEN5.txt` in the noaxiom tier) or a statement file keeps its bytes. A correction is a new file or a dated note
+  beside the old one.
 - **Records are never overwritten.** A rerun gets a new run name and new files; consoles stay byte for byte (see
   `.gitattributes`: evidence is stored without line-ending conversion).
 - **Every check is seen to fail.** A new row, gate or harness comes with a plant or canary that makes it fail, run
@@ -91,7 +95,7 @@ compares one by one, and the plugins they declare, which are the image's); and a
 (tab, line feed, carriage return and form feed allowed) anywhere in a file). Its runs are graded apart
 from the records below, which were all made in the first image.
 
-All run in a container image with Coq 8.20.1 and Flocq 4.2.1 (its recipe is not in this tree and no file under `kernel/` names it; the harness consoles print the sha256 of the coqc and coqchk they ran), with `kernel/coq` mounted read-only, except for the folder gate, which writes `<folder>/out4/` and `libcache/` inside the tree it judges and so needs it mounted writable:
+All run in a container image with Coq 8.20.1 and Flocq 4.2.1 (its recipe is not in this tree and no file under `kernel/` names it; the harness consoles print the sha256 of the coqc and coqchk they ran), with `kernel/coq` mounted read-only, except for the folder gate, which writes `<folder>/out4/` (or `out5/`) and `libcache/` inside the tree it judges and so needs it mounted writable:
 - the feature row: `python3 -B kernel/hardening/features/feature_row3.py <coq-root> --list <coq-root>/<folder>/FROZEN4.txt`
   (refuses recursive definitions, checking-flag changes and the Coq features behind the upstream critical-bugs list
   that the tier does not use; earlier versions are kept beside it with their runs);
@@ -102,9 +106,11 @@ All run in a container image with Coq 8.20.1 and Flocq 4.2.1 (its recipe is not 
   --anchor <the owner's sha256 of that list> --statement <Module.NAME> --theorem <Module.name> --axioms
   gate/expected-pa-flocq4.txt`: eight rows, among them a fresh root, compilation in import order, the harness's own
   check file and one recursive coqchk with its summary read strictly;
-- the folder gate: `kernel/coq/gate/gate4.py` (it writes only `<folder>/out4/` and `libcache/`).
-The owner computes every statement's and every freeze list's sha256 himself; a check is given his value, never one
-read from the tree.
+- the folder gate: `kernel/coq/gate/gate4.py` (it writes only `<folder>/out4/` and `libcache/`); in the noaxiom tier,
+  `kernel/coq/gate/gate5.py`, whose Print Assumptions row accepts only "Closed under the global context" (it writes
+  only `<folder>/out5/` and `libcache/`).
+The owner computes every statement's and every freeze list's sha256 on their own; a check is given the owner's value,
+never one read from the tree.
 
 ## Inside Skuldd: commands written for a repository of their own
 

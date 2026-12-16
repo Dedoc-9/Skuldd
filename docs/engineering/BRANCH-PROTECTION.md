@@ -62,7 +62,7 @@ GitHub does not let the author of a pull request approve it. With one maintainer
 - a rule that requires an approving review blocks every pull request the owner opens, unless the rule lets the owner
   bypass it, and a bypass that covers reviews usually covers the required checks as well;
 - "Require review from Code Owners" is the same requirement for the files `.github/CODEOWNERS` names, and the owner,
-  being their only code owner, cannot meet it on his own pull request.
+  being their only code owner, cannot meet it on their own pull request.
 
 So in this repository the barrier against a change to the CI judge is the owner's own reading of the diff, which
 `.github/CODEOWNERS` marks, and `MK_ANCHOR_CI`, which turns both workflows red after any change to a judge file until
