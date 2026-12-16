@@ -2095,3 +2095,27 @@ CI's hashes of the outside libraries, first held by the pull request's own run.
 | `tools/ci/tests/test_inventory.py` | ad87e90b1e85b9e6919df4a3bf0bd99c6126f0dc0d46469891a11b327f46d8bb |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-12.txt` | ded193180e21289ee3bf382576c71103b1a4fece7368350f8e86445e78012d54 |
 | `tools/ci/tests/test_check_gate_log.py` | dd955bb827110b817b7c2e1d56a6c74c738e35f895d45a41f14815fa11530d52 |
+
+## The README brought up to date: both tiers, what is here to use, how the claims are kept (2026-12-16)
+
+Under the owner's ruling DOC-1 (a) of 2026-12-16. Changes `README.md` only, in its existing sections and in new
+ones, for the tree as it stands after the folder `cubesum7` landed:
+
+- the kernel's description in the table of parts, and the opening of the Proved section, name both tiers: flocq4
+  (four axioms, `FROZEN4.txt`) and noaxiom (no axiom, `FROZEN5.txt`, `gate/gate5.py`);
+- the proved table gains the rows of `rayline7`, `rayline7s`, `rayline7w`, `cubicsign` and `cubesum7`, as
+  candidates, and a closed section reads each statement in words, as a reading aid;
+- the sentences on the owner's approval and on outside readers name the five, and refer to the owner as they;
+- the closed section of evidence gains the gate runs of `dxsqrt32`, `sqrt32cr`, `sincos32c` and the five, and the
+  Linux CI's run of every folder's gate on main (run 49680266584);
+- new sections: What is here to use (with Portable NaN bits), How the claims are kept, What is trusted, Where things
+  are, Prior art, Citing, Reporting a problem and Contributing;
+- Not done yet no longer says that the folders added after the first thirteen have run on one host only, and points
+  to the boundary rows of the noaxiom tier; Checking it yourself gives the commands of the checks and of one folder's
+  gate.
+
+No other file changes. The table lists the changed file with its sha256 before (at that commit) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 18974697beddc25379b0a663e1b33ea6dbd9350c3636981cecd26d75cf64560f | a135456990749e566bfed9a929499bfb53ae30366a26180635a7edadf2e3d9f4 |
