@@ -90,7 +90,9 @@ holds them. It ran with the guard's host lines written to a separate file, so it
 authors' host; the console is in this tree, byte for byte, under `kernel/records/sincos32c/`, and
 `kernel/records/INDEX.md` lists it. Its first statement, SINCOS32_CR_OF_CLEAR, says that SINCOS32_CR holds if the
 finite check CRQ_CLEAR does; the folder gate does not check CRQ_CLEAR. The long gate of `kernel/longgate/sincos32c/`
-does, outside CI, on one host (`BOUNDARIES.md` rows B119 and B120, and `docs/engineering/SINCOS32C.md`):
+does: on one host, and on GitHub's hosted runners in CI's image when started by hand on main (run 49503315928 on main
+dabd37fa held); no CI run on a push or a pull request does, and coqchk's strict check of it has run on one host only
+(`BOUNDARIES.md` rows B119 and B120, and `docs/engineering/SINCOS32C.md`):
 
 - `sincos32c`, 88 of 88: `a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12`
 

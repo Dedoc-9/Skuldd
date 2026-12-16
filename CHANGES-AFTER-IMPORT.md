@@ -2010,3 +2010,37 @@ outside libraries, first held by the pull request's own run.
 | `tools/ci/tests/test_inventory.py` | 6535907a392676ab6d469b9cc8da02c258f5a7c3239a7f4b533f691cc2ee1032 |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-11.txt` | 7e2a31a3b10f4efdfe6cf1ab28b5156e8026ef8029aaa8889e5fcc51c5c7bc8c |
 | `tools/ci/tests/test_check_gate_log.py` | 8307f64ef6a54fbdf6846b91f45ea073163936775b23992324d49717c0927186 |
+
+## The hosted long gate's first run: its record, and the lines it made stale (2026-12-15)
+
+Under the owner's rulings RH-1 (a) and RH-2 (a) of 2026-12-15 (adopted by the owner's representation). Added (no
+file before): `kernel/records/sincos32c/hosted-1/`, the assembly job's artifact of run 49503315928 of
+`.github/workflows/longgate-sincos32c.yml` (on main dabd37fa, started by hand, 2026-12-15), downloaded once and kept
+byte for byte: `verdict.txt` ("LONG GATE SPLIT HELD: 13 of 13 rows"), `assembly.txt` (the assembly's console) and
+`toolchain.json` ("TOOLCHAIN HELD: 9 of 9 rows").
+
+Changed: `kernel/records/INDEX.md` (a section listing the three files with what they show and do not show, and two
+sentences of its opening: the section's date, and that this run is the one that did not run on the authors' host);
+row B119 of `BOUNDARIES.md` (its Stop, Covers beyond and Proof again); and the matching lines of
+`docs/engineering/SINCOS32C.md` (the section "Where CRQ_CLEAR is checked" and a line of "What it does not show"),
+`THEOREMS.md` (the paragraph on the gate of `sincos32c`), `kernel/notes/LIMITATIONS.md` and
+`docs/GUARANTEES-LEDGER.md` (the row of crq). Each now says that the long gate's compile of CRQ_CLEAR held also on
+GitHub's hosted runners in CI's image, that no CI run on a push or a pull request checks it, and that coqchk's
+strict check has run on one host only. No other file changes but this one. `BOUNDARIES.md` and `THEOREMS.md` are
+judge files: the CI judge's digest moves.
+
+Measured before this landing: the 185 files of the hosted assembly's tree that are not compiled slices equal by
+sha256 those `kernel/longgate/sincos32c/make_tree.py` builds from this tree. Not shown: the 20 parts' consoles and
+compiles (kept by GitHub until 2027-03-15, not in this tree); coqchk on any host but the authors'.
+
+| File | sha256 |
+|---|---|
+| `kernel/records/sincos32c/hosted-1/assembly.txt` | cca41010d992254082078bcaa12e74ffb1dd9013c7982306f7cf4f30e09014b9 |
+| `kernel/records/sincos32c/hosted-1/toolchain.json` | 1e587d0c670d8998036b443cf7d2e3e22da8e2a584ed0539a3183a91aa9226de |
+| `kernel/records/sincos32c/hosted-1/verdict.txt` | 27252413885f4141e4854096e8f0f2f7a854688c096a0261f49bff9f768dafbe |
+| `kernel/records/INDEX.md` | da82fa510589f94688ad89e8cc7e56c4912af6830bc98dd1068d5ec83d6055f1 |
+| `BOUNDARIES.md` | 3a61ea90f1830a6a506c8f5a23e664a98731330dc74f2558652c69c04ea0897d |
+| `THEOREMS.md` | 531d9b671ea25789b6a9a1d6fe097d2c60579da6353ec06817dea5c40bed0eee |
+| `docs/engineering/SINCOS32C.md` | 2a83d3592b651d9d21bc2d1b75cb1fcdc93e808325401ebcc17dc91c8626e2c0 |
+| `kernel/notes/LIMITATIONS.md` | 081b48718b699305aba785072d6695307def984c2f19992aeffe6c9daade61c3 |
+| `docs/GUARANTEES-LEDGER.md` | 2fd8cf2b5eac6b1bb7b248a2a75d4040a51952de5dd67723ecf67b55093137cc |

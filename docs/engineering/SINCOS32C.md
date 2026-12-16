@@ -41,14 +41,19 @@ the statements follow; it does not show that they are the right ones.
 
 CRQ_CLEAR (`kernel/coq/sincos32c/CRQ_Clear.v`) says that for every folded argument of a turn in three stated ranges
 the true sine and cosine lie strictly between the two ties around one binary32 value, with a stated margin. It is a
-finite computation over about 1.7 x 10^8 numerators, too long for CI. It is checked by the long gate of
-`kernel/longgate/sincos32c/` (ruling CR-L4 (a)): a generator writes 160 slices and their assembly, the list of their
-sha256 lands beside it, and the slices are compiled in the pinned image. Its run of 2026-11-29 held on one host
-(MEASURED; its README gives the console's sha256 and what the run does not show). Each slice's check is closed by
-Coq's virtual machine; every slice was re-checked without it by coqchk in the strict series a1-strict-1 of
-2026-12-07 to 2026-12-09 UTC (MEASURED: STRICT-SERIES PASS 5 of 5 over 180 modules; rulings LG-1 (c) and SC-2 (a)).
-So SINCOS32_CR itself rests on a proved implication, gated in CI, and a finite check, measured on one
-host: `BOUNDARIES.md` rows B119 and B120.
+finite computation over about 1.7 x 10^8 numerators, too long for the CI run on every push and pull request. It is
+checked by the long gate of `kernel/longgate/sincos32c/` (ruling CR-L4 (a)): a generator writes 160 slices and their
+assembly, the list of their sha256 lands beside it, and the slices are compiled in the pinned image. Its run of
+2026-11-29 held on one host (MEASURED; its README gives the console's sha256 and what the run does not show). The
+hosted long gate, `.github/workflows/longgate-sincos32c.yml`, compiles the same tree on GitHub's hosted runners in
+CI's image, in 20 parts and an assembly, when it is started by hand on main: its run 49503315928 on main dabd37fa of
+2026-12-15 held, "LONG GATE SPLIT HELD: 13 of 13 rows" (MEASURED; its verdict, the assembly's console and its
+toolchain record are under `kernel/records/sincos32c/hosted-1/`). No CI run on a push or a pull request checks
+CRQ_CLEAR. Each slice's check is closed by Coq's virtual machine; every slice was re-checked without it by coqchk in
+the strict series a1-strict-1 of 2026-12-07 to 2026-12-09 UTC, on one host only (MEASURED: STRICT-SERIES PASS 5 of 5
+over 180 modules; rulings LG-1 (c) and SC-2 (a)). So SINCOS32_CR itself rests on a proved implication, gated in CI,
+and a finite check, compiled on the authors' host in the pinned image and on GitHub's hosted runners in CI's image,
+and re-checked by coqchk on the authors' host only: `BOUNDARIES.md` rows B119 and B120.
 
 ## The proof
 
@@ -90,7 +95,8 @@ say right, without changing their bytes.
 
 ## What it does not show
 
-- That CRQ_CLEAR holds, as a theorem checked in CI or by coqchk on more than one host: see above.
+- That CRQ_CLEAR holds, as a theorem checked on every push or pull request, or by coqchk on more than one host: the
+  hosted long gate runs only when started by hand, and coqchk's strict check has run on one host (see above).
 - Anything about a compiler, a shader compiler, a driver or a device, beyond the comparisons measured on one host.
 - That crq.h, the 128-bit C prototype that CRQ_NOWRAP is about, is in this tree: it is not (ruling SC-1 (a)).
 - The statement joining SINCOS32_CR and Flocq's reading of binary32 into one: it does not land with this folder

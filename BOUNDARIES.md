@@ -605,7 +605,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Claim: `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`
 - Claimed in: `THEOREMS.md`, `docs/engineering/SINCOS32C.md`, `kernel/longgate/sincos32c/README.md`
 - Stop: the statement is an implication: SINCOS32_CR holds if the finite check CRQ_CLEAR of
-  `kernel/coq/sincos32c/CRQ_Clear.v` holds; no folder gate and no CI job checks CRQ_CLEAR
+  `kernel/coq/sincos32c/CRQ_Clear.v` holds; no folder gate checks CRQ_CLEAR, and no CI run on a push or a pull
+  request: only the long gate does, started by hand
 - Kind: trust
 - Covers beyond: the long gate of `kernel/longgate/sincos32c/` (ruling CR-L4 (a)) regenerates the 161 slice files,
   compares them with `kernel/longgate/sincos32c/SLICES-SHA256.txt` and compiles them with the 19 sources in the
@@ -614,11 +615,20 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e); the tree it compiled equals, in all 185 files,
   the tree that `kernel/longgate/sincos32c/make_tree.py` builds from this tree, with the same 180 logical names
   (MEASURED, 2026-12-07, by sha256, console sha256 9a3a27b0118de6babc69406f072089f036a96f5053321e1b64b7561fe3bf4a42,
-  not in this tree); each
-  slice's check is closed by Coq's virtual machine (row B120); no second host or image has run the long gate
-  (NOT_MEASURED)
+  not in this tree); the hosted long gate, `.github/workflows/longgate-sincos32c.yml` (rulings HT-1 (a), HL-1 (a)
+  and HL-2 (a)), started by hand on main, compiled the same check on GitHub's hosted runners in CI's image: its run
+  49503315928 on main dabd37fa of 2026-12-15 compiled the 19 sources and the 160 slices in 20 parts and the
+  assembly in a fresh tree, its Print Assumptions naming the same four axioms, and held "LONG GATE SPLIT HELD: 13 of
+  13 rows" over the 21 consoles and "TOOLCHAIN HELD: 9 of 9 rows" (MEASURED,
+  `kernel/records/sincos32c/hosted-1/verdict.txt`, with the assembly's console and toolchain record beside it; the
+  20 parts' consoles are not in this tree); the 185 files of that assembly's tree that are not compiled slices equal
+  by sha256 those `kernel/longgate/sincos32c/make_tree.py` builds from this tree (MEASURED, 2026-12-15, console
+  sha256 23073c917f05f809393a28edaa8f1066c700499f0313131a1ead1f33689dc3f8, not in this tree); each slice's check is
+  closed by Coq's virtual machine (row B120), and coqchk's strict check of the slices has run on one host only, not
+  on a hosted runner or in CI's image (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
-- Proof again: later: a CI workflow that gates the slices, the sharded form ruling CR-L4 (b) describes, is not built
+- Proof again: later: the hosted long gate runs only when started by hand on main; no CI run on a push or a pull
+  request gates the slices
 
 ### B120 CRQ_CLEAR: the virtual machine
 - Claim: `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`

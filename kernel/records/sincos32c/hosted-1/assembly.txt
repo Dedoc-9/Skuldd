@@ -1,0 +1,1094 @@
+host-image-id sha256:55f7c958c357f3ea54ecea205e2aa7f9e759a4f2da786b11e1bd04f763dcf028
+lg-begin root /work parallel 1 processors 4 caps 600 1800 900 poll 1 at 2026-12-15T09:43:41Z
+coqc-version The Coq Proof Assistant, version 8.20.1 compiled with OCaml 4.14.2 
+lg-runner sha256 74dcbfc09bd728f3cb025b0d1488992c3995d41cb6274fcdab8f2e47bbec065c
+fresh tree: 160 compiled files, 180 sources, 345 files
+tree-start begin
+4b31a0f3c29faa5b2c456e0217c13dbea1c1a28b1996ce8ab91339ac77bb12a3  ./FILES.txt
+084e11e6100703639fe05916f8f24cab0d62ad9f0b21ad8be1eb2413bbfe823a  ./SLICE-LIST.txt
+29fa5b7859edc686218b7a19f4369575abb8a26ff61f106b313bafb72f6cca36  ./SLICE-PLAN.txt
+951b6111807ef43d0fd6c3a3c0f19d31d619fd736c537ff930cfd70c2b0b9541  ./SLICES-SHA256.txt
+74dcbfc09bd728f3cb025b0d1488992c3995d41cb6274fcdab8f2e47bbec065c  ./lg_in.sh
+f544e13f1f51c4d321617d4ad64db81465dea01c782fbf53d7b1dd0b8510fe2d  ./sincos32c/CRQL_Limb_Statement.v
+11b0050517d1fdc839c9057ba8c275284e606e9be22ce17e55f2bec1483d57fd  ./sincos32c/CRQ_Clear.v
+3144f95ebfac66d557981de721e2c79c9b7f6bd95e5042e7c662ce2eb54d9842  ./sincos32c/CRQ_Consts.v
+5e61e169655e963877ca2dd73ce4bd87a0ab584dbacdf7d063353f9b4bb4ced5  ./sincos32c/CRQ_Fold.v
+ed8c8cf644e854ca06f4ed80d9bda6a11922b7f1a36dbb62a933810b09d5d970  ./sincos32c/CRQ_Format.v
+272186c7c3b278ead2c2f82fc92f51d62dbf92b2e5fbfcfc9f262a7a808414fc  ./sincos32c/CRQ_Guard.v
+ffac0037b04db66719a125ddc38020a05b1fbab4749b40b32460d4354e40a20d  ./sincos32c/CRQ_Horner.v
+25ed9c287563fcd11150278f6dcad2908634ec65e58a08787cf90087a04f470e  ./sincos32c/CRQ_KErr.v
+fc95f005faae6da25c988b7b5261950aa72d2a72319dded3baee24d72630cce4  ./sincos32c/CRQ_Kernel.v
+b79906be81359b7f5a9d1718ed9530e7112dd6d6019d3c8a536e6737ac418030  ./sincos32c/CRQ_Main.v
+39b76cc868a986056224be7970065c2ec7bd95020ceaec14c937032b9ea125a6  ./sincos32c/CRQ_NoWrap_Statement.v
+4f2464076e4007163a5d601c291ee3e1003fa3dca84fdb2a259a24f5f80b51d6  ./sincos32c/CRQ_Pi.v
+1589e796ddf1e079108373df8cf6709d531c05d415e0e03a0f6c3fefa89dc10e  ./sincos32c/CRQ_Round.v
+5b79c9bbb3d73e65fb93f2b3981a12591bc3cdf8f18d83422599ea478912b12c  ./sincos32c/CRQ_Series.v
+9f1c046ebe6dc9c7738cfc5695c84db59b7a217b3d4b3465cce80ce6c8526bfe  ./sincos32c/CRQ_Transfer.v
+42f909c6a2c510fcfa833e44afb1ba4fc4581c7e2750b2e7413c857e4e783bd5  ./sincos32c/SINCOS32_CR_Statement.v
+9484309a2e64976693fc2217114185acdd49c6bb600f7f90894be794f0f68add  ./sincos32c_clear/CRQ_Check.v
+28ff8bdac75089244eaa535d28664131a746b92e21cc8f2d4d1e6764cb859515  ./sincos32c_clear/CRQ_NDefs.v
+fb184111baee6b29815f955bb87a36c05690834b0236d1995823c7303163f0e2  ./sincos32c_clear/CRQ_Narrow.v
+fc075a0f587b321c134b4eb41176ab32f53c258434d43f300f2e61195994bead  ./sincos32c_clear/CRQ_Slices.v
+0342b7e47f0d426376e54095797485bb4d98a1f6d00ee9fb668cd59268ff6ef7  ./sincos32c_clear/F26_00.v
+4ff8436ba7302a5d4e3b705465d981210964b83cfcdf71c9e4e58997be534833  ./sincos32c_clear/F26_00.vo
+432cc83f2dc9f4f10fd25f597bfc3709a12724b5f9753fed4ff297ead4b1cfa0  ./sincos32c_clear/F26_01.v
+64d3b61ed2b221498cf2a74140ad3f0f03a2e66a0221f8ad8a0e58ec37b4633b  ./sincos32c_clear/F26_01.vo
+03d100d8c81ec6cc88d0a83a4cfb470dd2d110b2a024ba96ae04a78faeb0b14d  ./sincos32c_clear/F26_02.v
+689ef3de37d15178517d3e9c645a4960110d5365dc32a04e03fb3249528bfce2  ./sincos32c_clear/F26_02.vo
+2eaf26d029df18a3bb30bb7d6c509f48b3b811662edf75bb30682a67fa4f4308  ./sincos32c_clear/F26_03.v
+544b432143698deecd894e8b53f6a04057f33e97c3845515b130a8463562b0a2  ./sincos32c_clear/F26_03.vo
+4211fb847643460fb58fcf7c4270de1ebb1c18b89f89591f54dd293ba76528ac  ./sincos32c_clear/F26_04.v
+69115b0fd8afd5b450b7d2e20ce2e7b0c953ad12d3909c5e0c6190e2dbef0e9e  ./sincos32c_clear/F26_04.vo
+d4d7f365df8ed2fd1406b405a2f7db954df7f782cd2ff101bd251ed6db9593a2  ./sincos32c_clear/F26_05.v
+6aeddbb95bfa1bc3139352a8c05805ebced5324a2e28a9a13e5180479ae47533  ./sincos32c_clear/F26_05.vo
+580715ba3229a59aef68573818e065ad0fb3cd7ccb12bde5720bc98389463ad0  ./sincos32c_clear/F26_06.v
+b2485396886f62b1b2ad283dcc27d89098dafc22979deaa2f765e7591ae184fc  ./sincos32c_clear/F26_06.vo
+572b9308f79121fcd7feb9ff1007a110625a67548e8014fed775c1d8fea64162  ./sincos32c_clear/F26_07.v
+148837af0f7420f409ed8d7b50ffbcbd536e3e8efe3e0a33de0fc46bff3ae03a  ./sincos32c_clear/F26_07.vo
+9692bf9e5ab13fc62467d071640c6fecdb9142f26aeab9b9a723c7cb0997dee7  ./sincos32c_clear/G_0.v
+ea17215e66d6998912f3c78de59c129d1b06abb18feefefc4221127b65d99769  ./sincos32c_clear/G_0.vo
+0a92848b6acba5fb068a6a4533ff14a3da30e11a81079c14e5f58a4f9aa3eddf  ./sincos32c_clear/G_1.v
+fa8567a4fea990ec1faeec21c7b9545d81da19f4baa5984705ac1a393413c344  ./sincos32c_clear/G_1.vo
+74b19b841f844e118d34659f9d01c3432bd635a53759a95dd9c732c4a95a8082  ./sincos32c_clear/G_2.v
+90197a881cfb378879152b8287fcb95bf93f63c3d76849815f2b4f36589db5de  ./sincos32c_clear/G_2.vo
+08921a5bd96faf0e704e90a7dc4b67bf816c4d03df81bb29cd657bcc17c219fa  ./sincos32c_clear/G_3.v
+558f7f68ccc217d935f5eb8b2b47525cf916f1a8798e9eba9e0b0bc0c8a94f04  ./sincos32c_clear/G_3.vo
+9a634514bb2751b7fa5d86836e00b8f9a4db24ffe8e2260f68e4ae0c77421e52  ./sincos32c_clear/G_4.v
+b179a6bb4f8e9ae92afeb636a17455b3ad3ccf90fad830d0d5bbf55c559d3d3b  ./sincos32c_clear/G_4.vo
+8adc2a8235d2984cdf57e8ef33c1da27dae2e883cf839c3a96777dec6198230c  ./sincos32c_clear/G_5.v
+4cf0f9dc4ac92c0d886bdd0e2f3acc497bb4e4abd703875eab3c1039224f568e  ./sincos32c_clear/G_5.vo
+9b81e3333d8a9251d58b1d0e53cc6146e790bfa9af7d785a8c0151b518d35fbb  ./sincos32c_clear/G_6.v
+a2abe357153467a2f8a58ece754cd6d54b7415374acc348075be115a9b4e3c80  ./sincos32c_clear/G_6.vo
+2855cd410560451449fbf4a478bb636d66f92ca36442a259bff9ba229724321b  ./sincos32c_clear/G_7.v
+87d221e38358c2e8f1ebcca88477b4adf7b3dfa539b970c88c89ea349828a051  ./sincos32c_clear/G_7.vo
+1dea133c585ac7fb82dcd9ec7cffabc0e97778c4438d9c31ae8a1e9dc44e7f74  ./sincos32c_clear/K27_0.v
+db49b840f0d4bfe365b0bd3d3b132eca54786b42a9a02c12c352ff01de07dcb5  ./sincos32c_clear/K27_0.vo
+dd530b6c556fcb6b85f25ecde163a4e50ece09fe8077ef480addeddc4eb7ba6a  ./sincos32c_clear/K27_1.v
+25b6cb76266679b58584cdb752b8d66094c138670073b5291d045d6944ec2c86  ./sincos32c_clear/K27_1.vo
+cf36df522bca5a4e327b6919d3af92770ddc46ecda85eda24e80b5970a5713a3  ./sincos32c_clear/K27_2.v
+0547e08ae519b39a2d98e9ff0fa016d4c08c107f6358ce0c638e2142c2aaed91  ./sincos32c_clear/K27_2.vo
+e8c28ba9bb9e12fe540fe3ecbc2ed64fca932130beb4060b87c26db965d356c7  ./sincos32c_clear/K27_3.v
+b0b3b5fe333952113930b4d08451d4a4c62752cd049a64d99a4c84228f6d0b72  ./sincos32c_clear/K27_3.vo
+157c6380a56039c97f5d371aa81b4be24a8e6861bba732d364ed21998fd24a90  ./sincos32c_clear/K27_4.v
+7305c5dfa385e41f609d554f3ade06a3c1bd2a18af43fe97c4923ebd0524d8dc  ./sincos32c_clear/K27_4.vo
+fe9dd492eacd09856e773efbf2a03d01bf618962f53cf47b611e6ef8b60b1711  ./sincos32c_clear/K27_5.v
+8f060c1cd986838778cb7468a97ea16e810393aee6ec0cc79c06724e55f5b8cc  ./sincos32c_clear/K27_5.vo
+82e3c18eafec1400d131a87683900ad039053f13f12c224207a0660d7e1275f0  ./sincos32c_clear/K27_6.v
+a4c7e7d5aa4f17e8e2f4f1eb277f224a0dadb739c4795ec48abccdd1eb515a4a  ./sincos32c_clear/K27_6.vo
+c955aead7145136b9503c501517fd6f9d4b2e4481a0d651948785f2477e109a7  ./sincos32c_clear/K27_7.v
+1bb84cbe558071958e1ba08338bcd896a4b00c1888353a4e787161b316eb1325  ./sincos32c_clear/K27_7.vo
+3a97bc0a95591dd6e97f25331a906ce731b70f27081002c048f2ddbdd20dd58a  ./sincos32c_clear/K28_0.v
+096cc2e25badfd3d06bf3c87c2f4da37f9e33f26ec83d81dfb380f7ccb43d9a2  ./sincos32c_clear/K28_0.vo
+2a9a617f7990de2695ef1adb00e639d2e1e9cacad95b2dec4cc0815ffee487ae  ./sincos32c_clear/K28_1.v
+43176b65f0b3907eb2bdf34ad5e5b024128dc369471b79d5a1f59916ef9d68a5  ./sincos32c_clear/K28_1.vo
+77dcb3078029ffcce85bfa1eb8378b565ff41ba3a4170990c9700c16688b4f2f  ./sincos32c_clear/K28_2.v
+8ca935a90d4736a7748312955561818ccc2f8cfd6f8e3c91dda1dfb31292db19  ./sincos32c_clear/K28_2.vo
+c3bdd3cdd33c1ddfb624a3760529e9715e634c4f9d961a225348e22c812a2662  ./sincos32c_clear/K28_3.v
+b7d98dda266f945bb7012eac2b61a917ef6200dd717a4d3b4763fee9e4dc2c1c  ./sincos32c_clear/K28_3.vo
+014b7be01780b7a48fcd8a40ab63e810dabf283926d3a5096e6cba5a3b43e2ad  ./sincos32c_clear/K28_4.v
+853c3be871a10c7ecea6fce18256585d6cadc23e7d4f0f4ccb1892651f2371b4  ./sincos32c_clear/K28_4.vo
+e8b78963703ea5c203d89da88e0b5f08fca9d4ef74e09aa8f491f2c4ad218cbd  ./sincos32c_clear/K28_5.v
+d05a293a0d01c53e2c7906d249f218c095984fdd5b63deb8be5bf4c74ca14f9d  ./sincos32c_clear/K28_5.vo
+866a432093feacbaac35b66edd55f53d6a43a76d9fe35118e6d78a9334339407  ./sincos32c_clear/K28_6.v
+93bf5dfae1025dc79b23f9a619ff92f808c0cb2f77dbe334b5281874a872c1dc  ./sincos32c_clear/K28_6.vo
+a1f0a47aeaaecb22f4f4adb471ceaff04efd2cbb18581b7accfd1765fe99fb40  ./sincos32c_clear/K28_7.v
+ea263adb310e36f96b64fcf75a75633e53e15dd289d93e8267c2101517d3c2c8  ./sincos32c_clear/K28_7.vo
+d674bb1f3f8c140214f27dd173d71ac90b9f43f97d9f673ac9535cfba65d2a1c  ./sincos32c_clear/K29_0.v
+cff0ffcb173426a901ad6fbaca6342b76ae4b33756d978344cf5e6716081e7ed  ./sincos32c_clear/K29_0.vo
+9e679a5b10e7dd2f1932adb774c5ca7c3889bccdfbc164a4e37e4284a7b748b7  ./sincos32c_clear/K29_1.v
+4bde5d6094c5f119dcf8031dc41f6c232a7bcb29527e0eaeb76d8c2d86af05d4  ./sincos32c_clear/K29_1.vo
+a857f760f0e8771a1fe31bd06a4caf98a45793d1249a2e6acbd5a2a9b3d6b55b  ./sincos32c_clear/K29_2.v
+d5e8f2c572fe88ddb32ffc56543c5cc80f65f9868c879ac7249d65562addd33b  ./sincos32c_clear/K29_2.vo
+a4d972e279adb0804e9f2682b3dc0934fac5b246cd92f4aa1dfb012ff267e3ad  ./sincos32c_clear/K29_3.v
+d2d46e8fa00ba15ebfa8b877df9f3afd3158541723e60a3e7820775296408617  ./sincos32c_clear/K29_3.vo
+7253014090b2b3a0a2d26832ecabc55a223c3574a17f7ef853f96ea1759f65d1  ./sincos32c_clear/K29_4.v
+b5e93d0a7de1824c32408d66545c24683976df01791f0fe2c291772e4968ff42  ./sincos32c_clear/K29_4.vo
+299515cf71b0ec39de088ec6b81dd02a004025fac33d09b5a1b41332625dacd5  ./sincos32c_clear/K29_5.v
+7247bded29737e9c53dab4ec8cc7bdde89cbb11092c710b5288a63ee8060719b  ./sincos32c_clear/K29_5.vo
+6feaf10a4e7f716ed1f09cb74885faa80fefdfef0b6b23f73e112af798caabe1  ./sincos32c_clear/K29_6.v
+d6bd470639bbcd3d72b15c4b360fdcc8561beaa8ae84046b13ef385c1a87f3cc  ./sincos32c_clear/K29_6.vo
+8f0c6428711617ed9ee7415b68a369a26a9ecfb60f5d5d368f4e1560c346935a  ./sincos32c_clear/K29_7.v
+98da76aad2fa69b372a05fa5aeac8bbe848b3b324af784ec3726b5f6c11c87dd  ./sincos32c_clear/K29_7.vo
+9e8a62249f06a365526094dc5476629ec63b196ad0bec7a3d0e102497614eec2  ./sincos32c_clear/K30_0.v
+aca4b5a615a9cc3981ed64de99e86b0b71648708358c1ebcf56cad215ef120ed  ./sincos32c_clear/K30_0.vo
+abac775a0fb25ff3841531638ed12c167c468f23db511e57f285cce9ca6ddb4b  ./sincos32c_clear/K30_1.v
+de306c399e6a671aa5d3b018b9131c9419cef6989bda215c9b93e8ec855a83b3  ./sincos32c_clear/K30_1.vo
+7ff54434d22c5460412ae2f1c85c6106d20ed36e196c3478c61f82db8fdf1c32  ./sincos32c_clear/K30_2.v
+8e0067d5ebbe055ebc34f11770ad9be4bf80a24233db8606a6344016fb00d796  ./sincos32c_clear/K30_2.vo
+0b7202b27867a1023a4c12cd2db67fe613c8c1598d15c549e4f010db4edd8b26  ./sincos32c_clear/K30_3.v
+789754becf4661e4a0bfc620bba6cfc2508d1337d9b7527dd6f77a5ad294dd89  ./sincos32c_clear/K30_3.vo
+452787d0f4b6d003d96928f66f9ef9b9899dc4a89341677e290d6bba4c3271af  ./sincos32c_clear/K30_4.v
+5d414e0da34561ba143d5f7795c3d7db5b6b21e3fe7d69d2baacb14080ac349c  ./sincos32c_clear/K30_4.vo
+d806c26f0daf247888f3c12f4e8c4f5fb658fa84b4e78002ac650cd9a34a09cc  ./sincos32c_clear/K30_5.v
+c1391a64416b4119eb2ce82032865dec5d159ad137586f98a538af49c61edb19  ./sincos32c_clear/K30_5.vo
+3011ec58ef194446d7bedb0222573d967853825c3dd7e195f06aa25195cf9eb2  ./sincos32c_clear/K30_6.v
+1f805d5dfd36a23de2a4fcaa078e4e9922a7b822a96c1036110c6486b6292f4f  ./sincos32c_clear/K30_6.vo
+585ee9714a7db7be1cdc5ea2a2a20913d8d7d39caa7164c9cc8ff3f36d57f45d  ./sincos32c_clear/K30_7.v
+e8b2ac413b3f7d35c6289cdb13f313ef2b2a983edf7d867578fe9e5e5bad4605  ./sincos32c_clear/K30_7.vo
+8c6da3cb27695d9837074b76b6e4f06c6d4dfc90172050043264f702d9b144af  ./sincos32c_clear/K31_0.v
+a2adf26937b1a2f400994711fa10d96ac940c1569854484b8a1319fc70e7c0c2  ./sincos32c_clear/K31_0.vo
+e38811e93ad50329db97104113a6919e0b7d04d5191fad222a4f6ec2e3f2ca25  ./sincos32c_clear/K31_1.v
+89bc117f2f836f9788aa53ce858b3778e4991ee3606b19f4260cce7622909293  ./sincos32c_clear/K31_1.vo
+48c7911faa0b9b87ceadae7d073281df8bddc5691250eb2393bfd73b2fe20b6e  ./sincos32c_clear/K31_2.v
+c69bde39ca6fa2f3ae5ee3f7e844f69afe4ba2063fd41b2c15e4ecbfa89e7973  ./sincos32c_clear/K31_2.vo
+7ed829725531ef543ecd5ed11720ff13f870531b2f3923a6f02e635bc79bab99  ./sincos32c_clear/K31_3.v
+e61851184711fe4b90c294c1f63321203d01b8fc27af135f8b5dc704bc044a2a  ./sincos32c_clear/K31_3.vo
+3bf712fd6b0d3ea1881f8806a91a42a3f1487061867a7b28af9226a53fa9290f  ./sincos32c_clear/K31_4.v
+1581c63dab1423742c0cff4126e2cc4827e081875142200ac9f8e764cc538e39  ./sincos32c_clear/K31_4.vo
+1242ed1709cf26425c050433bafdd742931fe7a2851e4de2268832c49c233bbd  ./sincos32c_clear/K31_5.v
+c3d9cec4f454cfdfaadb42b5d4b78fa9987973af14812bd8d7dd147ec0811390  ./sincos32c_clear/K31_5.vo
+e0317cca50a2a76ee6f6394726b9a5ba0e156f19986d8ccd64965cfb215f46b7  ./sincos32c_clear/K31_6.v
+dab27ba0b2a3fdd7c22a655a990a31680bbb7ca6ce0c632fd8bb134604730e62  ./sincos32c_clear/K31_6.vo
+d6004efb97c83c1897bf6d8b04ec3607779a7d64e3e592356b022ecd233262cd  ./sincos32c_clear/K31_7.v
+08794b22ae29b4d1d523965375ac34911fae5bfb35bc0ff3923cc5b8eab4c43f  ./sincos32c_clear/K31_7.vo
+1e5c9b32cc33dc0d26c6834125dec61b5f275a47f79be85c8d0f2a4bb02d281e  ./sincos32c_clear/K32_0.v
+9113221a45e6da420ba92eb7d400e26e31189630fba97ad4ee18276d3f0aa4af  ./sincos32c_clear/K32_0.vo
+095ee928f51f101ebe7cb30e975acad0bfe142c0d2b71141bff9564a6d92a2d8  ./sincos32c_clear/K32_1.v
+df1b9bc89894667bd0c4140c24ba8ae7944806fe5595cf22adf060df129f4dbb  ./sincos32c_clear/K32_1.vo
+a10f477a2cf0902a8a634311f653440b950f8b725b0c279c80fc5387de307aaf  ./sincos32c_clear/K32_2.v
+a62baddbf4a60c587afaffbeb238a918d2d97da9c8189e173d41e3c1603c3873  ./sincos32c_clear/K32_2.vo
+66790918c206158eeff1df443a8fefee476fababf0348e84bc543ad63ef20db3  ./sincos32c_clear/K32_3.v
+7880bf64fdaf3077f5fdad5a47e55d99f199d2a470a3f233679c9f973cbebf80  ./sincos32c_clear/K32_3.vo
+b0ed1cd41637130b40381aad4419adc0692339ca354f0d5b30e57b35b9da8843  ./sincos32c_clear/K32_4.v
+5a31dcce53b4a388b48b31792b171497504c9bd824ac52e2485dc7b0e0350a68  ./sincos32c_clear/K32_4.vo
+3a7aa5d437740a2d6bf7e2bafc42117f103ba9082d5ef9f8ba97be69e703c18b  ./sincos32c_clear/K32_5.v
+69ce1e037e778e377537f0a8c3521983189bbc25dd76f424b44d91f5b5bc4199  ./sincos32c_clear/K32_5.vo
+3ccfec647ac2b386b0f90092db7bfaa1737a79fb363a68b3387ba10bb8623784  ./sincos32c_clear/K32_6.v
+5b3c3af051aa9b014212ec52b6b2130c20bd36b1d46e3789e284d8affb7ae689  ./sincos32c_clear/K32_6.vo
+93b6bc31854fbfc0d674154c39834dadaac378187e8ae589207399c1b8a63b5c  ./sincos32c_clear/K32_7.v
+ecf2430894db762aaf6736b4b84690c85ad56ac4e4b23071a582a6025d284bb3  ./sincos32c_clear/K32_7.vo
+6e63ae7ba92056b28535996b294cad30757dd5d7ae059cb20251699bdf17fc2b  ./sincos32c_clear/K33_0.v
+a91d7609da3d63c96cc20b4df74086ae15853a3ad64ea289055c3c3626d5886a  ./sincos32c_clear/K33_0.vo
+1d417276b26422510abf3458f5fa33944894b201f94d420b8fca164a0bebc5b6  ./sincos32c_clear/K33_1.v
+392d20b10daf499c2a20ecc1ed702535f2209459c795e9c80a9db763338af4c0  ./sincos32c_clear/K33_1.vo
+c71354e8c7885fb1c798302e8a6b885e8a95233a509496fd4fe41e6a7ee790b5  ./sincos32c_clear/K33_2.v
+a1e471843c82c68b3f528f1b6e20303d7afc7f1cb4556148b979a872785102e9  ./sincos32c_clear/K33_2.vo
+d54926b4cdcd608ac94d3b6c00c964f22967d38f4b11f57a58135d0bdd3cd8e6  ./sincos32c_clear/K33_3.v
+26721a0414caa493c4e9e31eb16d00b9b18a68194c11aad06eb0eb400c411b96  ./sincos32c_clear/K33_3.vo
+2fd695a769a1644c3e28e12456e732e6a338df1f933530cbc193006352fba6d3  ./sincos32c_clear/K33_4.v
+207150082ced62c20ce947e10def387e89072c20dab620d7542996e9fbd4ed27  ./sincos32c_clear/K33_4.vo
+50249f7acea109b00217e7c407526aac920ecabdca35ab93d2fe172362197eb1  ./sincos32c_clear/K33_5.v
+730d7c0fe4baa0a54176dbf5bd6b8ab434e963e535b613b15efd3bf5aed57e33  ./sincos32c_clear/K33_5.vo
+e1970a4a0c09fa85702b92c54bac5913da6ff6ae0dbfbc8c487fa2f82393f9c4  ./sincos32c_clear/K33_6.v
+6396d34828119ec183f342af8540c91100b8827577460ce376f81f507c27a9a1  ./sincos32c_clear/K33_6.vo
+6469a634c8ee8680cd80b454da10d5545a339b1463bc88471e18fab186f5f9be  ./sincos32c_clear/K33_7.v
+3e83a13cdd161cc201b978b6e0888b5cb3ace315ba60b0c16799fd5212f0b765  ./sincos32c_clear/K33_7.vo
+93ef9abcaa5e2d40155569a3fb5f7d21ac8218f2b3d174c24ffc6609693bdc0b  ./sincos32c_clear/K34_0.v
+a6a7c21473aae8f04ebbbe2192035e806fa9c5f714fad9295b5baaa966582709  ./sincos32c_clear/K34_0.vo
+48f834aeada616b54696fdd63d011e6865adf353e1a78b41e024e1ddab43ff3e  ./sincos32c_clear/K34_1.v
+508e33740f42e9722e8a86c31e5d2bb128aedd59ab087ce3c4a6951287dd545c  ./sincos32c_clear/K34_1.vo
+2d392e0821dcb8e5efb6d8bd99a82e8928a363d38847ffeffb8ac09b96e54c77  ./sincos32c_clear/K34_2.v
+d7a6e1573e3de024fd796d3ac093839c4ef8976f530f5c49b30b51eecf2b64b9  ./sincos32c_clear/K34_2.vo
+29daabfb54fa81e47c6d70668a6ed5c0ff15e9758f0e129511ab56171faa45e5  ./sincos32c_clear/K34_3.v
+318c6e0b22c8716412b2eb70d289530b908de20e5be362a8a376a143133c7cca  ./sincos32c_clear/K34_3.vo
+4567659aedd123c536c11bcd543ae70906ffc1dac587d120bcb53512df60bc73  ./sincos32c_clear/K34_4.v
+2aedd8ead75856947ebabbf07dd4838a436b66823745d9cf7fe0237d218e1710  ./sincos32c_clear/K34_4.vo
+92fd3123dbcd2c98135036a19f97463aa807a6b99ea5e0a5de6a0bb36e666af1  ./sincos32c_clear/K34_5.v
+562f04117957660b9b267ca29b335370c42eace18ae189a98b20ca81293e1a79  ./sincos32c_clear/K34_5.vo
+aceb42158f794bb7f42fafe3f1534895f41d548937c8b710da79fd122d9c75f0  ./sincos32c_clear/K34_6.v
+590246814202dc5d64dab8f9567bbc29c79d9c78827076cf511e14f5540b18fe  ./sincos32c_clear/K34_6.vo
+54eb93ce20a2d38a42da7b9d1b0adbd69c4e90306817f2e69f8c8e344d625550  ./sincos32c_clear/K34_7.v
+38d3fd67501307d15706c2e743a5242486f6600d1be526ae21bfdfd1c3b20064  ./sincos32c_clear/K34_7.vo
+adabc5c04ad62d78a5dc1afcf1cd73311d85117f0fd869202128794a3ab06d13  ./sincos32c_clear/K35_0.v
+3b6660a931355104c664f7045d141c70d5a07f20a1b5a63aec0d86b20e56ae1e  ./sincos32c_clear/K35_0.vo
+6eed878672d5c6f5e81c3bdf1e435716fd3d801769ebf1acb0ce588bf316c5f4  ./sincos32c_clear/K35_1.v
+0d984da3e29e0a9e372131c3e8dcf59416e209d818f5dc4d1ea8310b3ea032aa  ./sincos32c_clear/K35_1.vo
+8de2d77ef04b271c3385991f1da2d3cf901e7cb4eaa6acfbb6de9471b996e195  ./sincos32c_clear/K35_2.v
+2959f09da7dead7213632d37302e2db6925550a7d129d135d4754171a80bba44  ./sincos32c_clear/K35_2.vo
+f66136d315eb09a89a2bc1882ec347a819797517d6d1a7117b9f8acd8bf9d7e9  ./sincos32c_clear/K35_3.v
+0c790e60d7019372dff602c807dd3a45b82d6807c8b66b48d4398543304dc9ad  ./sincos32c_clear/K35_3.vo
+827d1abb7736818020d5f7b3c12e459a22cf79739a94afbd144a28b029d72ac6  ./sincos32c_clear/K35_4.v
+938e62af92858b606393b9cf8cd3f8c073bf5375d025a6226bbd76d08a642a13  ./sincos32c_clear/K35_4.vo
+651e28db64811c85be81365918e6096e885155c28b9e06ef96659d312437d144  ./sincos32c_clear/K35_5.v
+382cd0ae2672b9be96bc319a84bba7ae73503c43091b2cd1eb327f5bb656a886  ./sincos32c_clear/K35_5.vo
+abc51c6dd14ce3ff58ec34efaea1637b7c8f69d80b9fa8f41db1cb45e0bb8157  ./sincos32c_clear/K35_6.v
+36f548fc27af8315a54215401b17f177a80e49e6b0595d008e83c76de98ded2e  ./sincos32c_clear/K35_6.vo
+1fd867c91ec0513a0ed7367394861d0025cae0e4544484c0f51fa746f067511e  ./sincos32c_clear/K35_7.v
+0ce506ec718bb5f85e23fd95fa8c241881d1f345df1f9ffbfae0704d5b30353f  ./sincos32c_clear/K35_7.vo
+3d14d631daeb827d09f146710ec1fd61c9f2590b40f77bd7b4122d2b5f4fa7e7  ./sincos32c_clear/K36_0.v
+95c5f62b56bfe09ae85db3e0dc434e4492466fbd56bffba73190dffd2e17b024  ./sincos32c_clear/K36_0.vo
+ef18b511cdb72726d9dcf056b51e65c6f78b13cb8a5ec723fa909f1529450026  ./sincos32c_clear/K36_1.v
+aa4392b83f169b7562a2800ec5982c4bbf767260b867cc66c1116bd35e6434a0  ./sincos32c_clear/K36_1.vo
+cd2eca783c0de1cadc31d7eab53d432b6e77909e1fd5c8ffb4c718ba462564c3  ./sincos32c_clear/K36_2.v
+f95bb0ee0c650110e5e8d136f0722bf5e0a936940297737c89fc7e0edcc0cdb7  ./sincos32c_clear/K36_2.vo
+742134a12fb62e58d1ef121476a5abc1699efde01a3bf1aaf7b4976ed01d5820  ./sincos32c_clear/K36_3.v
+bc85eaf660b1fcd80ed6b6120ac52048d77aa0283e047b3a6358e9bfd31bd1a6  ./sincos32c_clear/K36_3.vo
+c97c6805924dc62cb041886a0ad5185d2a80a51d265acf60282e10220d512d3e  ./sincos32c_clear/K36_4.v
+14fbc6a37988c2f0dcb2f93f767b945c0ebd87be2460f1a891e09a8be5a09285  ./sincos32c_clear/K36_4.vo
+5e0ab4c19684204753cb3756bc91b5cd1b1299921ccfada36cb4f26c5401dbae  ./sincos32c_clear/K36_5.v
+727fb8c7cb2bc1b98d18365a9b189b9ac8edc4333f867efb785ef01c78b25c0b  ./sincos32c_clear/K36_5.vo
+3ca265c76d870174e0ba8c4f058dfaac90e923cb5f8593e21a1e1e8c851bdac8  ./sincos32c_clear/K36_6.v
+87ea4dff12a5c8f60f5be354a958b8a2a7fae18e280e3fe6dae2139d745a5b39  ./sincos32c_clear/K36_6.vo
+8793c3b850e3dcfd97e7380771c0fccf6ba2305ae57f2249a88849ed3b95eba3  ./sincos32c_clear/K36_7.v
+a1bdf6d2cd9d4fd5f47350c93cb7d933255abc26b8346d289bcf9eac3d61e6fb  ./sincos32c_clear/K36_7.vo
+60273984d894651ea09335834911409c88b84e8cd85c7a90580f1cfa53b79362  ./sincos32c_clear/K37_0.v
+588627edbd48e573ce6e505797e940c28e768c9a0e0d23cbbca01bfc09137e12  ./sincos32c_clear/K37_0.vo
+bd71cd85728997a3330762a4416222334509531ff3fb12fdb88611cca220fda8  ./sincos32c_clear/K37_1.v
+223fa2dff2e561a2dceb11a27e1e5ef877cd4a20c0d20258cbf2625fcafa2336  ./sincos32c_clear/K37_1.vo
+a1c93c69918a645a159e4ecbd18ab0ad3a892c3b6307f9b0e9974377f982de29  ./sincos32c_clear/K37_2.v
+dc589d7b2d6234acc075b95a70a32d23d970548be045d683127d9d18d487211e  ./sincos32c_clear/K37_2.vo
+7724cb36dcab817aa55260ec5f02e2e34c244da70e57f435e54e7d707469df5d  ./sincos32c_clear/K37_3.v
+04c3655431328e80ed56ba7716942dfbe90847d42fe2967a04b3e8bd4e70cc5c  ./sincos32c_clear/K37_3.vo
+0e5989984805dcc86836c82a9fc8a46be821519e369d000b51d6e28bcfc16466  ./sincos32c_clear/K37_4.v
+81649785cc107dfa44d069a30a98e0476b468eb5e801a1b0a988afea70d426e4  ./sincos32c_clear/K37_4.vo
+347a568a6d8f3b12c17fd9aff53d41ac9c0c7571e9448b45a3b0e6e9ec3df4b3  ./sincos32c_clear/K37_5.v
+bca6da7fba01c3d1715ab6b7f529e6bb8021ead4ccd3b25282203ae9e2bafa79  ./sincos32c_clear/K37_5.vo
+58ce893324477bc5e0b42d3e6f3dc23e0f823d0a8933209decc05303a75bc61e  ./sincos32c_clear/K37_6.v
+531569511067a8f7d1b5f659dc0eec6eaefe9eba2551d413111ad6a9885d935b  ./sincos32c_clear/K37_6.vo
+3fa748d2c52be88dc5ca31037c1db77c73dc539e38d7bd05625768f395cf532b  ./sincos32c_clear/K37_7.v
+90d9616c89de75cbb06cd269327f2f85c1c642e71fe7889483e9546d8af223be  ./sincos32c_clear/K37_7.vo
+1f28fe16ecfa0b22593f9fc5d09eefc118bc629f9bcdb40beadf2f9f48a17a4b  ./sincos32c_clear/K38_0.v
+34e635d15ac0384cf4bbe38a60a846e09cdaaa90d86124d86d5c7c0e7f4f6621  ./sincos32c_clear/K38_0.vo
+6fab6927de303ab5507dab00473dd657f38fd0d2f41630e87f9dae29cf98a15d  ./sincos32c_clear/K38_1.v
+744c8717c17d2aa8e3609f355aaf0a933a61a95019bbd8f7a66255aaa014801c  ./sincos32c_clear/K38_1.vo
+be77af5fab87bdfe68f3f19548490cb435f274825638fdee8b5892395e9a74be  ./sincos32c_clear/K38_2.v
+a8dc87b2bb174592b1b1d820f1560b4bb52d7ee0045f5c8660ec5f3a40c81389  ./sincos32c_clear/K38_2.vo
+8ab0b512e4fa3357625ae1f9900e6e8cf74361bcbac305492b6a683e8f7a42a5  ./sincos32c_clear/K38_3.v
+d51a7bf62aaaa38ffa331d435779c85eceffc2e9098fcd452a7203bd3c9b5936  ./sincos32c_clear/K38_3.vo
+4ad68eca504bd8dcf533a5bd5d5559ad47bdb13518c8fe63b2b6387818d8984f  ./sincos32c_clear/K38_4.v
+a2d03ea941e2892291e32ca37b89f0a49f3f5c524b606e96d47a9b5f88e50e64  ./sincos32c_clear/K38_4.vo
+881f669c1319c9b32314f2ab3e841eb03ed8a6e2e59d1cfca930087b83562624  ./sincos32c_clear/K38_5.v
+d81adad3d918a4d2af103e919a9efbaa592456fbbde50355b6a3482b2422312f  ./sincos32c_clear/K38_5.vo
+d8ef04edb2a062c4c44f4b90021cec8f9d750442a5050c501fa6f287e75f6803  ./sincos32c_clear/K38_6.v
+8b7ae5488cbdbacbe77393c3762002704da34dbc07dd6941e3c6fbc8238eb1fb  ./sincos32c_clear/K38_6.vo
+b57f6639a07425bde3efc6074f751f93712da2ce9bfcf3da448d3eb483949b8a  ./sincos32c_clear/K38_7.v
+4ab34c85a8bb460083ed770a7b1f853bea438efbc0b129a07b44b95627000dcc  ./sincos32c_clear/K38_7.vo
+ec3036d8f0d23265b9fd483831883228b5a98bebb32c450a0816da71d384b0e1  ./sincos32c_clear/K39_0.v
+cef9a1a1ec2be4720cbca167eacc786ab8d2c009aa56f3d27804ebe698ab0c30  ./sincos32c_clear/K39_0.vo
+17cb42cd16b46b808fe3b18781702251ba7f5ae5517196e26bc350f6c7dcf08e  ./sincos32c_clear/K39_1.v
+925f8cd4ef7d1bb1109d4da0091d41cc83db72431a1ee226e68d2a8d387670c9  ./sincos32c_clear/K39_1.vo
+534ab1f462215242589d14504ca4a778a9482bf5e5bfe9aaa7c9a27d68824726  ./sincos32c_clear/K39_2.v
+5a5909d1dddf8d133bc0c3b67c4a49f922f2ae628e773051a9181964b450e4e3  ./sincos32c_clear/K39_2.vo
+a31499f3a55be39be84168fb3f7b54fcf812e6ba7bde56a107048715a0b46d14  ./sincos32c_clear/K39_3.v
+1f544e9d5be36642df9dd554a4c076fd3c5098a9ccc6e937c9fe0990d19cdc48  ./sincos32c_clear/K39_3.vo
+aac5f3f09941ce211d03e6291bb5eaccee1b45d3edf434e443ef2322e2624935  ./sincos32c_clear/K39_4.v
+9f8b4edd4c62d760a4b3c0741119707def64c20fdf3214d2050486b9bb365c5b  ./sincos32c_clear/K39_4.vo
+a7b060f6e0b554a9a8c0635436916ea7f0d852455d2f7bf2043028a49145f072  ./sincos32c_clear/K39_5.v
+e1563bd8d35944591e1897cae8e65cc9bb1116dd21e9aa68d6aaa4af8dfb556e  ./sincos32c_clear/K39_5.vo
+e34e5e11ba1278f10aec549f4fd62545e8bc16c2913eeab51f9ff0548baf5f2b  ./sincos32c_clear/K39_6.v
+89d6d2a8093825d581b1e3ce2f9d37363436fb444d162d2f2eb72f30ab5320d6  ./sincos32c_clear/K39_6.vo
+72fbbab59e0c38ee425e1b0fa32cdf275d56502982609b027c2dafe8bc95ab79  ./sincos32c_clear/K39_7.v
+9b4aee19b791fbabe2bc98cd0b411d157b222a9732d5ac5aeca286e7974bc9e1  ./sincos32c_clear/K39_7.vo
+0b12d584d8996af972f59487cd9fae9048cb23f28b2fd2fea9bbd5752d46d720  ./sincos32c_clear/S40_0.v
+0271bfce6cde1ef010efb8b0b2d4af20ffd713cdda6896fdff15f545fe74c8cb  ./sincos32c_clear/S40_0.vo
+49e7d7f087f8d4836bd537470272ae85c82ffb9a1561a7971e5f5b46d0be0f19  ./sincos32c_clear/S40_1.v
+209a0a28d14703ae036ce02a8c71f93eb728744690bdbb48b8c895fe30646196  ./sincos32c_clear/S40_1.vo
+4514a64e93aab60ea23a155d6f76b87443b72cd1f4cd09a38c72d01270e87ca6  ./sincos32c_clear/S40_2.v
+f87d1849c36a29c6098013ba98e3a1d34fbd3d02798fb16925bd598c469081b5  ./sincos32c_clear/S40_2.vo
+a0fc06ddb301a81a07fb7fd22593c48ce3530aa0710a6044b852336765d9a8fc  ./sincos32c_clear/S40_3.v
+9ef5cd5f390c6be0ff7fc91f846d70c6e6e4f56e2c84fc6bf8d6c00ed32ffabd  ./sincos32c_clear/S40_3.vo
+f78dca7292f5c8e25cb6b2129a512cb06c700f7bb0737017393833ed48c8f0ab  ./sincos32c_clear/S40_4.v
+6dcdea45076fff149688d02c7e75286906f394548dfcab801f265942c2737ce4  ./sincos32c_clear/S40_4.vo
+13fd49eb3c6d3e815a1de17b548a5ee6b3fc039199858049169ff8c6dfc47875  ./sincos32c_clear/S40_5.v
+75d05de4947bf9cd6ae9459be6d39b35261a334aeeadd27a82afa371a69c95f9  ./sincos32c_clear/S40_5.vo
+11ea73a7843ea28090fec489134e34d3c658af34ff0e67dce9a27ef486b90f70  ./sincos32c_clear/S40_6.v
+c9b7e5052447b39153c9f207ed68b726fcf7dccd87fb4b0d3cc9f183b0d2ad7f  ./sincos32c_clear/S40_6.vo
+d9a20b5ab1253a5edd40b35fd7556d1e5b4c1c511c279a538301d00550d25355  ./sincos32c_clear/S40_7.v
+f6e3b08e644e40e972d52dfc420a5457338b1137e9518ee6355168d4a888b491  ./sincos32c_clear/S40_7.vo
+65cdad3550fb9382d3af84c2cd2ad815a498d14b77172ba207133cf4560b7c19  ./sincos32c_clear/S41_0.v
+c96618650d8788a700938928f82adf7f7268ab30ccb020ba150d254f01209e8b  ./sincos32c_clear/S41_0.vo
+b3fcc5c4c23fafdbe65b3ae113aa7d618fbada0079d36aa072cff65926f03e23  ./sincos32c_clear/S41_1.v
+428e27125ba9a3f46d9e3a0950e85e5b7394dd9b9687a9dae5627d1a9104dc69  ./sincos32c_clear/S41_1.vo
+cd4fe6956a31a981d8b89c079814ecbf659863f3fc9c314b3a1608e07624f672  ./sincos32c_clear/S41_2.v
+43c49ab28aea8adcba52c90da17adc54bf4f49b22f1a8f2ce6cfd45aa339ad1a  ./sincos32c_clear/S41_2.vo
+64ca673774a3b86feb1c17e36aea70a63750ad45b964facf408593bd1db4bab5  ./sincos32c_clear/S41_3.v
+003430f9771e15c9e7d4358cd91785ed195cac35e775833b77e002cad6aa75b8  ./sincos32c_clear/S41_3.vo
+c5b6e6645518a29178704abe2aceec49a8924a200fe029acb7a7423fbe40f063  ./sincos32c_clear/S41_4.v
+e740b57a31a7407c2b0f1f52b28e27bb4b56de595230dbb72aaa34134daaef07  ./sincos32c_clear/S41_4.vo
+c4b5806c400a858e0d0dc8a6f59aa056c55c474842f81cccba80b03c475ae268  ./sincos32c_clear/S41_5.v
+7753e35d904b10a912daae0d1c4b6e78d173c94d7f9813b57254726c0f493459  ./sincos32c_clear/S41_5.vo
+4a5ec92b591742114b2cfb3a2401f1dffb42249a7e191a220a54941909e11bcc  ./sincos32c_clear/S41_6.v
+b53e2076c23aab34f51bfa0c4f60ac41a8ec6c632eef8c430be103dc427c0426  ./sincos32c_clear/S41_6.vo
+fa301371c102a3e7e921a299ea3830d0f83ac5a624f2aee402743521fdc064b0  ./sincos32c_clear/S41_7.v
+7e9917a079ca6a4c328bb136455c12eb775a3d290b687c8918ab1645d6bc97cd  ./sincos32c_clear/S41_7.vo
+a400eb8c234dcff7d28c9deb80544d700eb20e742a6fdd824ea904f94350fcfc  ./sincos32c_clear/S42_0.v
+32201ce890c5c6282e190e1fce310d89cef6495b28b9034ee2e801782f66610c  ./sincos32c_clear/S42_0.vo
+d64e4f99b7189b80061bafbb300f0fad6147f2db67f06b7ec31d5ee179dafdde  ./sincos32c_clear/S42_1.v
+a7f4ac731e376c1655b813148a340a66789b71f4ddaa90cf292fe159a9e76d4b  ./sincos32c_clear/S42_1.vo
+4b5ef4182934172b2bd4023fe7c655f26da0b725464e7674214f71e03526301c  ./sincos32c_clear/S42_2.v
+00171359e5865e381ce5874765eaf497c3f58d6d9656108ebda17540df4f8782  ./sincos32c_clear/S42_2.vo
+1d4bf75b4a17c70bd5bf6937378471d4f2c7d4bcf6f1ad4e78cfcf67e5b378a7  ./sincos32c_clear/S42_3.v
+7008f49247931f398a506642e74e9d902cc5fe370c02221be84320ea29135db4  ./sincos32c_clear/S42_3.vo
+9f4d5fbe1dad6e4f7343d1a9c73943a8a73ef267947a7cb40f3da156589b0f21  ./sincos32c_clear/S42_4.v
+f675aa50e0c12b3efdb2409165caaed5fe5bb4fdd57f146dac725e3227ba5b7f  ./sincos32c_clear/S42_4.vo
+f135a6e0792cde964c29932610a2f07e0ab2c9952e586616bee799330864dfc4  ./sincos32c_clear/S42_5.v
+96812f211f95bfeefda50c0378e574eef700d28bc8e2ec49bf6907d671fb58a2  ./sincos32c_clear/S42_5.vo
+7af02788840f8f96963304025f8a13c3936bb170984fde05c2c5918869fbf412  ./sincos32c_clear/S42_6.v
+ccb7a73722f541693f02a44d8dc91d6b2417001351133991aa8b43217651cbee  ./sincos32c_clear/S42_6.vo
+aab0e0c2dbfd509a03fca316b330d06800f0834d82757610cc70f34e397e65d2  ./sincos32c_clear/S42_7.v
+b69d62816ef4da06170d961282152de1aa1d0845cabb2f0b6a303b9886b2f96a  ./sincos32c_clear/S42_7.vo
+656188bf801be06f1003bdb8622cab45ce166365cf9dd78ed904e877e42214ca  ./sincos32c_clear/S43_0.v
+bf8f3d834bcab8f1c5a04ff73ac538760e634c928f5ebd4fa829296c972f3b78  ./sincos32c_clear/S43_0.vo
+d67356883af84e2a1c140c4ebc1bae891347148f0a8b6b05933bd926a3fc702f  ./sincos32c_clear/S43_1.v
+c982dd3d7c253ed807966bfa6bd345abd646d36a8613e44376f9ff6b0e66ac78  ./sincos32c_clear/S43_1.vo
+a2807a866848b814f828b1187cb52498ec00bb5789059cbd0d8bec3c1c2f7378  ./sincos32c_clear/S43_2.v
+111a310a6e6d0d27731445d8221e188597fceb83db8aa5da18c224de6f5be073  ./sincos32c_clear/S43_2.vo
+1599c6c5006c4b875056987b5f23ecfe38a62826a20b67b900f935fcc987065a  ./sincos32c_clear/S43_3.v
+7056e5893daf193a8258d8f2c98e1792b1cd794729e09772acc2f6619859a307  ./sincos32c_clear/S43_3.vo
+889fed79316184389c5adee2779c06220e23f230dcd2a767481c4f130bc74743  ./sincos32c_clear/S43_4.v
+80f9030081fc2a4b6853adb686e6d5ac871b14c34184e2d37b85079225bfbd18  ./sincos32c_clear/S43_4.vo
+2e3b05590033d5e5525274531f659ea5ac64078b36b2649477859c280cd9f86b  ./sincos32c_clear/S43_5.v
+7c7ca1cbfc00655a5ef0272ec8faf0c79e137ad70f0e4cb4109d88521341db86  ./sincos32c_clear/S43_5.vo
+2f550a1cc597d92e1115ff7904015df3a89c0ff8698d9c8ed301688d2c8b2b70  ./sincos32c_clear/S43_6.v
+bc2c466cbb87a93bfd7a3e43aff60b66ffb920035cb15b7912d2678fc338f50d  ./sincos32c_clear/S43_6.vo
+5a9a5a8942eb3d718608e7700a117d6941c73c3372651b593ce8e19562f6ed3e  ./sincos32c_clear/S43_7.v
+f3e4ff905c2c8ab64814c711508164fa42dfceeb58efd8d8634a3004c441bbe2  ./sincos32c_clear/S43_7.vo
+b306307574593659ef1f831fceb2102c6930fca94861f3649b489a19a57227e5  ./sincos32c_clear/U_00.v
+ad5a13955264fb2107ce4b8011c4556b0c1248c56ece7122fb5f9d9c579dff1c  ./sincos32c_clear/U_00.vo
+ff337ee7b7949c2b3406ff0e14a64eda9cfb7b95914aa0c419afa7a0665aff3b  ./sincos32c_clear/U_01.v
+2f3c7f3702841d0d7ff992b0400c7dfcee3ea57d63d8e67b82f664a7787a8b1a  ./sincos32c_clear/U_01.vo
+239c3a5f60af1af6b742d0496225b516db665e50b43664bb6f59390799f51db1  ./sincos32c_clear/U_02.v
+beae75208df6b34543c7db08d0f52b8263e103e96d5bc9fdb452432fe3dcca82  ./sincos32c_clear/U_02.vo
+82555d59d6a843835144f87b3d1fa1ea2ca3d3035b4a7c0292b05a6dbf0592ef  ./sincos32c_clear/U_03.v
+cb46a1850e86ee55f9a3a9e82a563aab2bfa8bd6e769d1cd0f0de4ab687e07bd  ./sincos32c_clear/U_03.vo
+d387e194ae9907aabc730079c8d732db5f892e86f093699d5663a3c2acb3151c  ./sincos32c_clear/U_04.v
+3abeaa50b2703c7a1a56d80b4742c9f3fbf27d3e933bbe2dbba923c1dc7cded5  ./sincos32c_clear/U_04.vo
+24dd80406ec8a4543493c5eb233996c4a0555b7a16bab482e64b012ed4d43cd9  ./sincos32c_clear/U_05.v
+c50f08566e1aac146d1be34c063105d90a9e71facdbfb3ff92696ad95844288e  ./sincos32c_clear/U_05.vo
+af22a9620e71b286231fa8c564fe3cc21ab72b8f0b18ded404a00b03ca537f08  ./sincos32c_clear/U_06.v
+0ac32dca895b372f2c64155c015c06bb8439360e55c0f3fbfe661e981f602697  ./sincos32c_clear/U_06.vo
+e4cc8dce5e6dcbc848ccee93f032a28df364879a3c491ff927824e17539f912e  ./sincos32c_clear/U_07.v
+9d17691ef1f1cece6f7c2cbe7c6e0a0c504eb2c338ebabf1a2d7f4eb4a3b84d9  ./sincos32c_clear/U_07.vo
+tree-start end
+coqc sincos32c/CRQ_Consts.v exit 0 secs 1 peak-kB 2164
+coqc sincos32c/CRQ_Kernel.v exit 0 secs 1 peak-kB 2292
+coqc sincos32c/CRQ_Clear.v exit 0 secs 1 peak-kB 2116
+coqc sincos32c/CRQ_Guard.v exit 0 secs 1 peak-kB 2228
+coqc sincos32c/SINCOS32_CR_Statement.v exit 0 secs 1 peak-kB 2116
+coqc sincos32c/CRQ_NoWrap_Statement.v exit 0 secs 1 peak-kB 1964
+coqc sincos32c/CRQL_Limb_Statement.v exit 0 secs 1 peak-kB 2328
+coqc sincos32c/CRQ_Format.v exit 0 secs 1 peak-kB 1908
+coqc sincos32c/CRQ_Round.v exit 0 secs 1 peak-kB 2092
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+coqc sincos32c/CRQ_Transfer.v exit 0 secs 2 peak-kB 463496
+coqc sincos32c/CRQ_Horner.v exit 0 secs 1 peak-kB 2216
+coqc sincos32c/CRQ_Pi.v exit 0 secs 10 peak-kB 434916
+coqc sincos32c/CRQ_Series.v exit 0 secs 6 peak-kB 441364
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+coqc sincos32c/CRQ_KErr.v exit 0 secs 3 peak-kB 476672
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+coqc sincos32c/CRQ_Fold.v exit 0 secs 2 peak-kB 431124
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+coqc sincos32c/CRQ_Main.v exit 0 secs 2 peak-kB 446324
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+coqc sincos32c_clear/CRQ_Check.v exit 0 secs 2 peak-kB 437164
+coqc sincos32c_clear/CRQ_NDefs.v exit 0 secs 1 peak-kB 2236
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+coqc sincos32c_clear/CRQ_Narrow.v exit 0 secs 4 peak-kB 465772
+files-end exit 0 at 2026-12-15T09:44:23Z
+slices-begin 160 listed at 2026-12-15T09:44:23Z
+slice F26_04 kept
+slice F26_05 kept
+slice F26_06 kept
+slice F26_07 kept
+slice K27_0 kept
+slice K27_1 kept
+slice K27_2 kept
+slice K27_3 kept
+slice K27_4 kept
+slice K27_5 kept
+slice K27_6 kept
+slice K27_7 kept
+slice F26_02 kept
+slice F26_03 kept
+slice K28_0 kept
+slice K28_1 kept
+slice K28_2 kept
+slice K28_3 kept
+slice K28_4 kept
+slice K28_5 kept
+slice K28_6 kept
+slice K28_7 kept
+slice F26_01 kept
+slice K29_0 kept
+slice K29_1 kept
+slice K29_2 kept
+slice K29_3 kept
+slice K29_4 kept
+slice K29_5 kept
+slice K29_6 kept
+slice K29_7 kept
+slice K30_0 kept
+slice K30_1 kept
+slice K30_2 kept
+slice K30_3 kept
+slice K30_4 kept
+slice K30_5 kept
+slice K30_6 kept
+slice K30_7 kept
+slice F26_00 kept
+slice K31_0 kept
+slice K31_1 kept
+slice K31_2 kept
+slice K31_3 kept
+slice K31_4 kept
+slice K31_5 kept
+slice K31_6 kept
+slice K31_7 kept
+slice K32_0 kept
+slice K32_1 kept
+slice K32_2 kept
+slice K32_3 kept
+slice K32_4 kept
+slice K32_5 kept
+slice K32_6 kept
+slice K32_7 kept
+slice K33_0 kept
+slice K33_1 kept
+slice K33_2 kept
+slice K33_3 kept
+slice K33_4 kept
+slice K33_5 kept
+slice K33_6 kept
+slice K33_7 kept
+slice K34_0 kept
+slice K34_1 kept
+slice K34_2 kept
+slice K34_3 kept
+slice K34_4 kept
+slice K34_5 kept
+slice K34_6 kept
+slice K34_7 kept
+slice K35_0 kept
+slice K35_1 kept
+slice K35_2 kept
+slice K35_3 kept
+slice K35_4 kept
+slice K35_5 kept
+slice K35_6 kept
+slice K35_7 kept
+slice K36_0 kept
+slice K36_1 kept
+slice K36_2 kept
+slice K36_3 kept
+slice K36_4 kept
+slice K36_5 kept
+slice K36_6 kept
+slice K36_7 kept
+slice K37_0 kept
+slice K37_1 kept
+slice K37_2 kept
+slice K37_3 kept
+slice K37_4 kept
+slice K37_5 kept
+slice K37_6 kept
+slice K37_7 kept
+slice K38_0 kept
+slice K38_1 kept
+slice K38_2 kept
+slice K38_3 kept
+slice K38_4 kept
+slice K38_5 kept
+slice K38_6 kept
+slice K38_7 kept
+slice K39_0 kept
+slice K39_1 kept
+slice K39_2 kept
+slice K39_3 kept
+slice K39_4 kept
+slice K39_5 kept
+slice K39_6 kept
+slice K39_7 kept
+slice G_0 kept
+slice G_1 kept
+slice G_2 kept
+slice G_3 kept
+slice G_4 kept
+slice G_5 kept
+slice G_6 kept
+slice G_7 kept
+slice S40_0 kept
+slice S40_1 kept
+slice S40_2 kept
+slice S40_3 kept
+slice S40_4 kept
+slice S40_5 kept
+slice S40_6 kept
+slice S40_7 kept
+slice S41_0 kept
+slice S41_1 kept
+slice S41_2 kept
+slice S41_3 kept
+slice S41_4 kept
+slice S41_5 kept
+slice S41_6 kept
+slice S41_7 kept
+slice S42_0 kept
+slice S42_1 kept
+slice S42_2 kept
+slice S42_3 kept
+slice S42_4 kept
+slice S42_5 kept
+slice S42_6 kept
+slice S42_7 kept
+slice S43_0 kept
+slice S43_1 kept
+slice S43_2 kept
+slice S43_3 kept
+slice S43_4 kept
+slice S43_5 kept
+slice S43_6 kept
+slice S43_7 kept
+slice U_01 kept
+slice U_02 kept
+slice U_03 kept
+slice U_04 kept
+slice U_05 kept
+slice U_06 kept
+slice U_07 kept
+slice U_00 kept
+slices-end at 2026-12-15T09:44:23Z; container memory peak so far: 492797952 bytes
+==== CRQ_Slices.v output begins
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+==== CRQ_Slices.v output ends
+coqc sincos32c_clear/CRQ_Slices.v exit 0 secs 3 peak-kB 444112
+probe LG2_Probe exit 0
+probe-out LG2_ProbeNeg | File "./LG2_ProbeNeg.v", line 5, characters 2-18:
+probe-out LG2_ProbeNeg | Error: Tactic failure: Not equal.
+probe-out LG2_ProbeNeg | 
+probe LG2_ProbeNeg exit 1
+canary true exit 0
+canary-out false | File "./LG2_Can_false.v", line 5, characters 40-44:
+canary-out false | Error:
+canary-out false | The term "eq_refl" has type "true = true" while it is expected to have type
+canary-out false |  "all_range (sin_ok 1 30 149) 0 1 = false".
+canary-out false | 
+canary false exit 1
+container memory peak before the final list: 492797952 bytes
+tree-final begin
+c9fd12f7eae4c7513bc687e94ab7d452ebeb45a7167c76a47d5091efb73a5614  ./.lia.cache
+33aff86e8f540e91584d1e3b3bf9c148003dd032b9f17b4091f45582cac43023  ./.nia.cache
+ddd99cb1d52c39f5a47d362c8b8348a4ebcc3772fe27098be966fecdd1132e55  ./.nra.cache
+4b31a0f3c29faa5b2c456e0217c13dbea1c1a28b1996ce8ab91339ac77bb12a3  ./FILES.txt
+084e11e6100703639fe05916f8f24cab0d62ad9f0b21ad8be1eb2413bbfe823a  ./SLICE-LIST.txt
+29fa5b7859edc686218b7a19f4369575abb8a26ff61f106b313bafb72f6cca36  ./SLICE-PLAN.txt
+951b6111807ef43d0fd6c3a3c0f19d31d619fd736c537ff930cfd70c2b0b9541  ./SLICES-SHA256.txt
+74dcbfc09bd728f3cb025b0d1488992c3995d41cb6274fcdab8f2e47bbec065c  ./lg_in.sh
+e3830c2133b9af72f4cce8aecbbf84381c9cef8513aa12307fa909f57e9f404f  ./sincos32c/.CRQL_Limb_Statement.aux
+7369814fcc54f80aac1f14a57c04d0c74a84c90ef78153b2ca2763d7d033d8c3  ./sincos32c/.CRQ_Clear.aux
+2b10cd2d33efdcf9862dab4ee7bb8719cce662fea2451040aaea55d214ae6844  ./sincos32c/.CRQ_Consts.aux
+67c6bd585123adc33b43c678a4881ff671e7570ece5ab7d509576018081c0e58  ./sincos32c/.CRQ_Fold.aux
+506c9777b1b446f43ecddc3cfe04ab290cf16a53a632d6b234f4ad9ace0c0cee  ./sincos32c/.CRQ_Format.aux
+2c18ed7d26c492c4ebdd9b11833caab2bd2ad8694653f80718d4c1465d6eddff  ./sincos32c/.CRQ_Guard.aux
+3e767094f2768b3472dc5000d08237172ea1d0249afe7773b2815dd83731d0ff  ./sincos32c/.CRQ_Horner.aux
+9e64db1147a1b4162518fe642dff89fda7f93d7483fa96799be4b94684ae9f59  ./sincos32c/.CRQ_KErr.aux
+5c566d7594eb0ef3cdbbfe76485e800e1bf7271856ca68fbc35acf160579d984  ./sincos32c/.CRQ_Kernel.aux
+72613e8f600c28ea01ea69d751727159a4f097c7ae878d8de4eacbe1a26d689e  ./sincos32c/.CRQ_Main.aux
+3715934aa60084dca10c0f15956b84040fd3200aca30d4ccde3ff3c693e4e195  ./sincos32c/.CRQ_NoWrap_Statement.aux
+046f7585956bfac8bf90e63eccb0452447f1e9d3a32b57a4f4a0e37290150c0a  ./sincos32c/.CRQ_Pi.aux
+4ede51db3bf0412ba986ba371eeb19227369b3c0675bb657975d7c01561d5277  ./sincos32c/.CRQ_Round.aux
+cc89356ccbd07820ab4cc072acaeaaa77391bbbee6e9e3a7094b5d1a2d53cbd4  ./sincos32c/.CRQ_Series.aux
+148a00e981d8558048e2f77f3d9eccf071177b68fbd1774f5a72933850c884ce  ./sincos32c/.CRQ_Transfer.aux
+cf2fd9f882819cd4d0adc6b14418dafff0891a54cb1c9bf64d38ec278ade3519  ./sincos32c/.SINCOS32_CR_Statement.aux
+c8e6eafa28427cf36308d652d922b71179575e755fed6682941c188cf06ce644  ./sincos32c/CRQL_Limb_Statement.glob
+f544e13f1f51c4d321617d4ad64db81465dea01c782fbf53d7b1dd0b8510fe2d  ./sincos32c/CRQL_Limb_Statement.v
+bbca1fe008e6e2a48723f3c4fb03d216afe5b1156b53204b5c73c83b4183a9e0  ./sincos32c/CRQL_Limb_Statement.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQL_Limb_Statement.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQL_Limb_Statement.vos
+07d13b48537abc69619e195b9af2b0e52c45bbbcf1b4348a62d512d87e18aad9  ./sincos32c/CRQ_Clear.glob
+11b0050517d1fdc839c9057ba8c275284e606e9be22ce17e55f2bec1483d57fd  ./sincos32c/CRQ_Clear.v
+1662615d75f801585ce49215729616b0896dfdd215f42943d576439250d45211  ./sincos32c/CRQ_Clear.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Clear.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Clear.vos
+aaf96450c303ca7365fbe17deecde9052d72c96f3d29b5e8fda8c2c235d49ff0  ./sincos32c/CRQ_Consts.glob
+3144f95ebfac66d557981de721e2c79c9b7f6bd95e5042e7c662ce2eb54d9842  ./sincos32c/CRQ_Consts.v
+e81b5ec782604f3ecaf58555355bec8cbef48d5648dc708e2833ff79fb5f2112  ./sincos32c/CRQ_Consts.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Consts.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Consts.vos
+648c90c5dcf0a2a626bc9f0a183fabcf511c8ba908fcc0170d9ebb9b88f34cf4  ./sincos32c/CRQ_Fold.glob
+5e61e169655e963877ca2dd73ce4bd87a0ab584dbacdf7d063353f9b4bb4ced5  ./sincos32c/CRQ_Fold.v
+bdb22c033998654e1dba281730b420e1e265f28c8936fbe82d33848fef4a58a5  ./sincos32c/CRQ_Fold.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Fold.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Fold.vos
+bb6becf3665453ef3c0f89e81a2617616a666c1158153bd4521f82e75513bd90  ./sincos32c/CRQ_Format.glob
+ed8c8cf644e854ca06f4ed80d9bda6a11922b7f1a36dbb62a933810b09d5d970  ./sincos32c/CRQ_Format.v
+ff7b605c3e1b80310e425766d38767329c249a9343cb05436bdd6c682765ee1a  ./sincos32c/CRQ_Format.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Format.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Format.vos
+805bee691f858e08fe587f027f290f343993d0fd918a38f0e87f5e6fb3141f8a  ./sincos32c/CRQ_Guard.glob
+272186c7c3b278ead2c2f82fc92f51d62dbf92b2e5fbfcfc9f262a7a808414fc  ./sincos32c/CRQ_Guard.v
+667375cda2ed528ee4a96ed61aaa97f603902edbded32e0b926da6b12f25002e  ./sincos32c/CRQ_Guard.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Guard.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Guard.vos
+703b2f716c1344952707603d9de8cb8a19f30f6f6901dda9d6763fb2ccd603fa  ./sincos32c/CRQ_Horner.glob
+ffac0037b04db66719a125ddc38020a05b1fbab4749b40b32460d4354e40a20d  ./sincos32c/CRQ_Horner.v
+b6a00430bce40f92a289a9512b719feb7ef8ebc2accca8016440d51e01268a12  ./sincos32c/CRQ_Horner.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Horner.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Horner.vos
+00f1d5d07e2b659afa7974a601a9299ebe57f96913f022c3fbd3725a35386b0c  ./sincos32c/CRQ_KErr.glob
+25ed9c287563fcd11150278f6dcad2908634ec65e58a08787cf90087a04f470e  ./sincos32c/CRQ_KErr.v
+5d23a696464b6efe8a0394f69d1fbe8c03f2d72ac247988c50cb5ae77a909d16  ./sincos32c/CRQ_KErr.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_KErr.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_KErr.vos
+d4bf976eb3c61448516b57806f0fdfef5cff903dc5190379e69794b41e4e6369  ./sincos32c/CRQ_Kernel.glob
+fc95f005faae6da25c988b7b5261950aa72d2a72319dded3baee24d72630cce4  ./sincos32c/CRQ_Kernel.v
+18d6166f977c00767e5c37dc24fd7774340c1deb051502494604bd7a16fd79a6  ./sincos32c/CRQ_Kernel.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Kernel.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Kernel.vos
+c02ea30ad567ac540aa9481765f77d6dd62161ce61f856d27282f5f644252702  ./sincos32c/CRQ_Main.glob
+b79906be81359b7f5a9d1718ed9530e7112dd6d6019d3c8a536e6737ac418030  ./sincos32c/CRQ_Main.v
+37b4ebc317a725ea9517980f37bb7e2018b0936f94c4d48cc8fc8207e7e338be  ./sincos32c/CRQ_Main.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Main.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Main.vos
+35073e88dad723103aaff8abd550d4f0508b25cef49375cdf094d12b0b9b8bf1  ./sincos32c/CRQ_NoWrap_Statement.glob
+39b76cc868a986056224be7970065c2ec7bd95020ceaec14c937032b9ea125a6  ./sincos32c/CRQ_NoWrap_Statement.v
+56ceb6b9fe0a0d086c25e35008482d2f8d4ebde361393edbb485a86a49af9166  ./sincos32c/CRQ_NoWrap_Statement.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_NoWrap_Statement.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_NoWrap_Statement.vos
+a36a61bb18dca19a8d46fdbc9a36e0c81247b6833943a38ededb5bca2991dbf0  ./sincos32c/CRQ_Pi.glob
+4f2464076e4007163a5d601c291ee3e1003fa3dca84fdb2a259a24f5f80b51d6  ./sincos32c/CRQ_Pi.v
+6bb02f1c4b927e6311b697c0ae7671157e7d83983e6496a3b029e3d73707cea8  ./sincos32c/CRQ_Pi.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Pi.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Pi.vos
+914023e13c69da42a472794068ec130715ff5518b8cb37bb8a2ad6e481456122  ./sincos32c/CRQ_Round.glob
+1589e796ddf1e079108373df8cf6709d531c05d415e0e03a0f6c3fefa89dc10e  ./sincos32c/CRQ_Round.v
+5135bbfc90ccb139b1a84991d0d7bbe310a59002332c7f7fb207aa629e842955  ./sincos32c/CRQ_Round.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Round.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Round.vos
+689bd52cb788be45730056ee5330f496c4080ea00f4a908e0bf1b996dbce3fd8  ./sincos32c/CRQ_Series.glob
+5b79c9bbb3d73e65fb93f2b3981a12591bc3cdf8f18d83422599ea478912b12c  ./sincos32c/CRQ_Series.v
+33118c611f4ba6321eda20df8843b21013f4518eb9f504358df6cace1e9c8e9d  ./sincos32c/CRQ_Series.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Series.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Series.vos
+05a9d3bb42666642125a8c773b13be8c1b01465849583f7960e400052ed74b81  ./sincos32c/CRQ_Transfer.glob
+9f1c046ebe6dc9c7738cfc5695c84db59b7a217b3d4b3465cce80ce6c8526bfe  ./sincos32c/CRQ_Transfer.v
+9fa19ed7c46c370f7a649b91df9eabbd0be419174871f689bed5f07b51926f75  ./sincos32c/CRQ_Transfer.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Transfer.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/CRQ_Transfer.vos
+893fcf72ad5cc6c9ea5ff42e05303eac8b819f4b60c886a0812b43dfc825f45a  ./sincos32c/SINCOS32_CR_Statement.glob
+42f909c6a2c510fcfa833e44afb1ba4fc4581c7e2750b2e7413c857e4e783bd5  ./sincos32c/SINCOS32_CR_Statement.v
+9e807aa60d0f48ac5e91e829886694b581ea48d2904ef6e38610750e1f22ba6f  ./sincos32c/SINCOS32_CR_Statement.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/SINCOS32_CR_Statement.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c/SINCOS32_CR_Statement.vos
+9b0cb0153788dedfd4dbf96490fbf61822c66197f9a4945e9c61490b733ba157  ./sincos32c_clear/.CRQ_Check.aux
+77a8b372ccc285c19c66ff7042c3006908178e183834fb23adec3572b56d3d80  ./sincos32c_clear/.CRQ_NDefs.aux
+769a6d44ce124adaebc85ed9cd6909f0958c455c15f7def6034454626141fcbf  ./sincos32c_clear/.CRQ_Narrow.aux
+7edee53db6e8ac092441b7c3e3a0bb4af0127c88219eed0bf58719dc917b0884  ./sincos32c_clear/.CRQ_Slices.aux
+01fca5a70dd946a68b5dbaabbcdd34fdb5f57a68afa730def242abf484f7bd2d  ./sincos32c_clear/CRQ_Check.glob
+9484309a2e64976693fc2217114185acdd49c6bb600f7f90894be794f0f68add  ./sincos32c_clear/CRQ_Check.v
+0cdab4f96f61cd180c0e8822c576171478ff97765178f2a88cd4d94c7c932dce  ./sincos32c_clear/CRQ_Check.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_Check.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_Check.vos
+5ebd2b8835d88f26da3c0c2129db7c044d4c44194abd2cbd4b29d47ce8d36e94  ./sincos32c_clear/CRQ_NDefs.glob
+28ff8bdac75089244eaa535d28664131a746b92e21cc8f2d4d1e6764cb859515  ./sincos32c_clear/CRQ_NDefs.v
+227d2946340aef8f55ff73af8d0a864d9efadc2bbd34ac60c722ca1dc00dc2de  ./sincos32c_clear/CRQ_NDefs.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_NDefs.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_NDefs.vos
+d706c45ad60b085d3ee695b933e6cc08087767ed6b776b9f62a5892087756bd5  ./sincos32c_clear/CRQ_Narrow.glob
+fb184111baee6b29815f955bb87a36c05690834b0236d1995823c7303163f0e2  ./sincos32c_clear/CRQ_Narrow.v
+7569143e13a3d847af966c850c8f6d59529d037a459dbd68288c64f9d1d642e8  ./sincos32c_clear/CRQ_Narrow.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_Narrow.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_Narrow.vos
+8b68c81f7e76e967f0acc7526793a82030be4cdc59f9e2889b6adf6d9aee407b  ./sincos32c_clear/CRQ_Slices.glob
+fc075a0f587b321c134b4eb41176ab32f53c258434d43f300f2e61195994bead  ./sincos32c_clear/CRQ_Slices.v
+7f72fe94608302407b7e5a33b9e5704c93f869bb3b1fde208b4df700d307eb3c  ./sincos32c_clear/CRQ_Slices.vo
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_Slices.vok
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./sincos32c_clear/CRQ_Slices.vos
+0342b7e47f0d426376e54095797485bb4d98a1f6d00ee9fb668cd59268ff6ef7  ./sincos32c_clear/F26_00.v
+4ff8436ba7302a5d4e3b705465d981210964b83cfcdf71c9e4e58997be534833  ./sincos32c_clear/F26_00.vo
+432cc83f2dc9f4f10fd25f597bfc3709a12724b5f9753fed4ff297ead4b1cfa0  ./sincos32c_clear/F26_01.v
+64d3b61ed2b221498cf2a74140ad3f0f03a2e66a0221f8ad8a0e58ec37b4633b  ./sincos32c_clear/F26_01.vo
+03d100d8c81ec6cc88d0a83a4cfb470dd2d110b2a024ba96ae04a78faeb0b14d  ./sincos32c_clear/F26_02.v
+689ef3de37d15178517d3e9c645a4960110d5365dc32a04e03fb3249528bfce2  ./sincos32c_clear/F26_02.vo
+2eaf26d029df18a3bb30bb7d6c509f48b3b811662edf75bb30682a67fa4f4308  ./sincos32c_clear/F26_03.v
+544b432143698deecd894e8b53f6a04057f33e97c3845515b130a8463562b0a2  ./sincos32c_clear/F26_03.vo
+4211fb847643460fb58fcf7c4270de1ebb1c18b89f89591f54dd293ba76528ac  ./sincos32c_clear/F26_04.v
+69115b0fd8afd5b450b7d2e20ce2e7b0c953ad12d3909c5e0c6190e2dbef0e9e  ./sincos32c_clear/F26_04.vo
+d4d7f365df8ed2fd1406b405a2f7db954df7f782cd2ff101bd251ed6db9593a2  ./sincos32c_clear/F26_05.v
+6aeddbb95bfa1bc3139352a8c05805ebced5324a2e28a9a13e5180479ae47533  ./sincos32c_clear/F26_05.vo
+580715ba3229a59aef68573818e065ad0fb3cd7ccb12bde5720bc98389463ad0  ./sincos32c_clear/F26_06.v
+b2485396886f62b1b2ad283dcc27d89098dafc22979deaa2f765e7591ae184fc  ./sincos32c_clear/F26_06.vo
+572b9308f79121fcd7feb9ff1007a110625a67548e8014fed775c1d8fea64162  ./sincos32c_clear/F26_07.v
+148837af0f7420f409ed8d7b50ffbcbd536e3e8efe3e0a33de0fc46bff3ae03a  ./sincos32c_clear/F26_07.vo
+9692bf9e5ab13fc62467d071640c6fecdb9142f26aeab9b9a723c7cb0997dee7  ./sincos32c_clear/G_0.v
+ea17215e66d6998912f3c78de59c129d1b06abb18feefefc4221127b65d99769  ./sincos32c_clear/G_0.vo
+0a92848b6acba5fb068a6a4533ff14a3da30e11a81079c14e5f58a4f9aa3eddf  ./sincos32c_clear/G_1.v
+fa8567a4fea990ec1faeec21c7b9545d81da19f4baa5984705ac1a393413c344  ./sincos32c_clear/G_1.vo
+74b19b841f844e118d34659f9d01c3432bd635a53759a95dd9c732c4a95a8082  ./sincos32c_clear/G_2.v
+90197a881cfb378879152b8287fcb95bf93f63c3d76849815f2b4f36589db5de  ./sincos32c_clear/G_2.vo
+08921a5bd96faf0e704e90a7dc4b67bf816c4d03df81bb29cd657bcc17c219fa  ./sincos32c_clear/G_3.v
+558f7f68ccc217d935f5eb8b2b47525cf916f1a8798e9eba9e0b0bc0c8a94f04  ./sincos32c_clear/G_3.vo
+9a634514bb2751b7fa5d86836e00b8f9a4db24ffe8e2260f68e4ae0c77421e52  ./sincos32c_clear/G_4.v
+b179a6bb4f8e9ae92afeb636a17455b3ad3ccf90fad830d0d5bbf55c559d3d3b  ./sincos32c_clear/G_4.vo
+8adc2a8235d2984cdf57e8ef33c1da27dae2e883cf839c3a96777dec6198230c  ./sincos32c_clear/G_5.v
+4cf0f9dc4ac92c0d886bdd0e2f3acc497bb4e4abd703875eab3c1039224f568e  ./sincos32c_clear/G_5.vo
+9b81e3333d8a9251d58b1d0e53cc6146e790bfa9af7d785a8c0151b518d35fbb  ./sincos32c_clear/G_6.v
+a2abe357153467a2f8a58ece754cd6d54b7415374acc348075be115a9b4e3c80  ./sincos32c_clear/G_6.vo
+2855cd410560451449fbf4a478bb636d66f92ca36442a259bff9ba229724321b  ./sincos32c_clear/G_7.v
+87d221e38358c2e8f1ebcca88477b4adf7b3dfa539b970c88c89ea349828a051  ./sincos32c_clear/G_7.vo
+1dea133c585ac7fb82dcd9ec7cffabc0e97778c4438d9c31ae8a1e9dc44e7f74  ./sincos32c_clear/K27_0.v
+db49b840f0d4bfe365b0bd3d3b132eca54786b42a9a02c12c352ff01de07dcb5  ./sincos32c_clear/K27_0.vo
+dd530b6c556fcb6b85f25ecde163a4e50ece09fe8077ef480addeddc4eb7ba6a  ./sincos32c_clear/K27_1.v
+25b6cb76266679b58584cdb752b8d66094c138670073b5291d045d6944ec2c86  ./sincos32c_clear/K27_1.vo
+cf36df522bca5a4e327b6919d3af92770ddc46ecda85eda24e80b5970a5713a3  ./sincos32c_clear/K27_2.v
+0547e08ae519b39a2d98e9ff0fa016d4c08c107f6358ce0c638e2142c2aaed91  ./sincos32c_clear/K27_2.vo
+e8c28ba9bb9e12fe540fe3ecbc2ed64fca932130beb4060b87c26db965d356c7  ./sincos32c_clear/K27_3.v
+b0b3b5fe333952113930b4d08451d4a4c62752cd049a64d99a4c84228f6d0b72  ./sincos32c_clear/K27_3.vo
+157c6380a56039c97f5d371aa81b4be24a8e6861bba732d364ed21998fd24a90  ./sincos32c_clear/K27_4.v
+7305c5dfa385e41f609d554f3ade06a3c1bd2a18af43fe97c4923ebd0524d8dc  ./sincos32c_clear/K27_4.vo
+fe9dd492eacd09856e773efbf2a03d01bf618962f53cf47b611e6ef8b60b1711  ./sincos32c_clear/K27_5.v
+8f060c1cd986838778cb7468a97ea16e810393aee6ec0cc79c06724e55f5b8cc  ./sincos32c_clear/K27_5.vo
+82e3c18eafec1400d131a87683900ad039053f13f12c224207a0660d7e1275f0  ./sincos32c_clear/K27_6.v
+a4c7e7d5aa4f17e8e2f4f1eb277f224a0dadb739c4795ec48abccdd1eb515a4a  ./sincos32c_clear/K27_6.vo
+c955aead7145136b9503c501517fd6f9d4b2e4481a0d651948785f2477e109a7  ./sincos32c_clear/K27_7.v
+1bb84cbe558071958e1ba08338bcd896a4b00c1888353a4e787161b316eb1325  ./sincos32c_clear/K27_7.vo
+3a97bc0a95591dd6e97f25331a906ce731b70f27081002c048f2ddbdd20dd58a  ./sincos32c_clear/K28_0.v
+096cc2e25badfd3d06bf3c87c2f4da37f9e33f26ec83d81dfb380f7ccb43d9a2  ./sincos32c_clear/K28_0.vo
+2a9a617f7990de2695ef1adb00e639d2e1e9cacad95b2dec4cc0815ffee487ae  ./sincos32c_clear/K28_1.v
+43176b65f0b3907eb2bdf34ad5e5b024128dc369471b79d5a1f59916ef9d68a5  ./sincos32c_clear/K28_1.vo
+77dcb3078029ffcce85bfa1eb8378b565ff41ba3a4170990c9700c16688b4f2f  ./sincos32c_clear/K28_2.v
+8ca935a90d4736a7748312955561818ccc2f8cfd6f8e3c91dda1dfb31292db19  ./sincos32c_clear/K28_2.vo
+c3bdd3cdd33c1ddfb624a3760529e9715e634c4f9d961a225348e22c812a2662  ./sincos32c_clear/K28_3.v
+b7d98dda266f945bb7012eac2b61a917ef6200dd717a4d3b4763fee9e4dc2c1c  ./sincos32c_clear/K28_3.vo
+014b7be01780b7a48fcd8a40ab63e810dabf283926d3a5096e6cba5a3b43e2ad  ./sincos32c_clear/K28_4.v
+853c3be871a10c7ecea6fce18256585d6cadc23e7d4f0f4ccb1892651f2371b4  ./sincos32c_clear/K28_4.vo
+e8b78963703ea5c203d89da88e0b5f08fca9d4ef74e09aa8f491f2c4ad218cbd  ./sincos32c_clear/K28_5.v
+d05a293a0d01c53e2c7906d249f218c095984fdd5b63deb8be5bf4c74ca14f9d  ./sincos32c_clear/K28_5.vo
+866a432093feacbaac35b66edd55f53d6a43a76d9fe35118e6d78a9334339407  ./sincos32c_clear/K28_6.v
+93bf5dfae1025dc79b23f9a619ff92f808c0cb2f77dbe334b5281874a872c1dc  ./sincos32c_clear/K28_6.vo
+a1f0a47aeaaecb22f4f4adb471ceaff04efd2cbb18581b7accfd1765fe99fb40  ./sincos32c_clear/K28_7.v
+ea263adb310e36f96b64fcf75a75633e53e15dd289d93e8267c2101517d3c2c8  ./sincos32c_clear/K28_7.vo
+d674bb1f3f8c140214f27dd173d71ac90b9f43f97d9f673ac9535cfba65d2a1c  ./sincos32c_clear/K29_0.v
+cff0ffcb173426a901ad6fbaca6342b76ae4b33756d978344cf5e6716081e7ed  ./sincos32c_clear/K29_0.vo
+9e679a5b10e7dd2f1932adb774c5ca7c3889bccdfbc164a4e37e4284a7b748b7  ./sincos32c_clear/K29_1.v
+4bde5d6094c5f119dcf8031dc41f6c232a7bcb29527e0eaeb76d8c2d86af05d4  ./sincos32c_clear/K29_1.vo
+a857f760f0e8771a1fe31bd06a4caf98a45793d1249a2e6acbd5a2a9b3d6b55b  ./sincos32c_clear/K29_2.v
+d5e8f2c572fe88ddb32ffc56543c5cc80f65f9868c879ac7249d65562addd33b  ./sincos32c_clear/K29_2.vo
+a4d972e279adb0804e9f2682b3dc0934fac5b246cd92f4aa1dfb012ff267e3ad  ./sincos32c_clear/K29_3.v
+d2d46e8fa00ba15ebfa8b877df9f3afd3158541723e60a3e7820775296408617  ./sincos32c_clear/K29_3.vo
+7253014090b2b3a0a2d26832ecabc55a223c3574a17f7ef853f96ea1759f65d1  ./sincos32c_clear/K29_4.v
+b5e93d0a7de1824c32408d66545c24683976df01791f0fe2c291772e4968ff42  ./sincos32c_clear/K29_4.vo
+299515cf71b0ec39de088ec6b81dd02a004025fac33d09b5a1b41332625dacd5  ./sincos32c_clear/K29_5.v
+7247bded29737e9c53dab4ec8cc7bdde89cbb11092c710b5288a63ee8060719b  ./sincos32c_clear/K29_5.vo
+6feaf10a4e7f716ed1f09cb74885faa80fefdfef0b6b23f73e112af798caabe1  ./sincos32c_clear/K29_6.v
+d6bd470639bbcd3d72b15c4b360fdcc8561beaa8ae84046b13ef385c1a87f3cc  ./sincos32c_clear/K29_6.vo
+8f0c6428711617ed9ee7415b68a369a26a9ecfb60f5d5d368f4e1560c346935a  ./sincos32c_clear/K29_7.v
+98da76aad2fa69b372a05fa5aeac8bbe848b3b324af784ec3726b5f6c11c87dd  ./sincos32c_clear/K29_7.vo
+9e8a62249f06a365526094dc5476629ec63b196ad0bec7a3d0e102497614eec2  ./sincos32c_clear/K30_0.v
+aca4b5a615a9cc3981ed64de99e86b0b71648708358c1ebcf56cad215ef120ed  ./sincos32c_clear/K30_0.vo
+abac775a0fb25ff3841531638ed12c167c468f23db511e57f285cce9ca6ddb4b  ./sincos32c_clear/K30_1.v
+de306c399e6a671aa5d3b018b9131c9419cef6989bda215c9b93e8ec855a83b3  ./sincos32c_clear/K30_1.vo
+7ff54434d22c5460412ae2f1c85c6106d20ed36e196c3478c61f82db8fdf1c32  ./sincos32c_clear/K30_2.v
+8e0067d5ebbe055ebc34f11770ad9be4bf80a24233db8606a6344016fb00d796  ./sincos32c_clear/K30_2.vo
+0b7202b27867a1023a4c12cd2db67fe613c8c1598d15c549e4f010db4edd8b26  ./sincos32c_clear/K30_3.v
+789754becf4661e4a0bfc620bba6cfc2508d1337d9b7527dd6f77a5ad294dd89  ./sincos32c_clear/K30_3.vo
+452787d0f4b6d003d96928f66f9ef9b9899dc4a89341677e290d6bba4c3271af  ./sincos32c_clear/K30_4.v
+5d414e0da34561ba143d5f7795c3d7db5b6b21e3fe7d69d2baacb14080ac349c  ./sincos32c_clear/K30_4.vo
+d806c26f0daf247888f3c12f4e8c4f5fb658fa84b4e78002ac650cd9a34a09cc  ./sincos32c_clear/K30_5.v
+c1391a64416b4119eb2ce82032865dec5d159ad137586f98a538af49c61edb19  ./sincos32c_clear/K30_5.vo
+3011ec58ef194446d7bedb0222573d967853825c3dd7e195f06aa25195cf9eb2  ./sincos32c_clear/K30_6.v
+1f805d5dfd36a23de2a4fcaa078e4e9922a7b822a96c1036110c6486b6292f4f  ./sincos32c_clear/K30_6.vo
+585ee9714a7db7be1cdc5ea2a2a20913d8d7d39caa7164c9cc8ff3f36d57f45d  ./sincos32c_clear/K30_7.v
+e8b2ac413b3f7d35c6289cdb13f313ef2b2a983edf7d867578fe9e5e5bad4605  ./sincos32c_clear/K30_7.vo
+8c6da3cb27695d9837074b76b6e4f06c6d4dfc90172050043264f702d9b144af  ./sincos32c_clear/K31_0.v
+a2adf26937b1a2f400994711fa10d96ac940c1569854484b8a1319fc70e7c0c2  ./sincos32c_clear/K31_0.vo
+e38811e93ad50329db97104113a6919e0b7d04d5191fad222a4f6ec2e3f2ca25  ./sincos32c_clear/K31_1.v
+89bc117f2f836f9788aa53ce858b3778e4991ee3606b19f4260cce7622909293  ./sincos32c_clear/K31_1.vo
+48c7911faa0b9b87ceadae7d073281df8bddc5691250eb2393bfd73b2fe20b6e  ./sincos32c_clear/K31_2.v
+c69bde39ca6fa2f3ae5ee3f7e844f69afe4ba2063fd41b2c15e4ecbfa89e7973  ./sincos32c_clear/K31_2.vo
+7ed829725531ef543ecd5ed11720ff13f870531b2f3923a6f02e635bc79bab99  ./sincos32c_clear/K31_3.v
+e61851184711fe4b90c294c1f63321203d01b8fc27af135f8b5dc704bc044a2a  ./sincos32c_clear/K31_3.vo
+3bf712fd6b0d3ea1881f8806a91a42a3f1487061867a7b28af9226a53fa9290f  ./sincos32c_clear/K31_4.v
+1581c63dab1423742c0cff4126e2cc4827e081875142200ac9f8e764cc538e39  ./sincos32c_clear/K31_4.vo
+1242ed1709cf26425c050433bafdd742931fe7a2851e4de2268832c49c233bbd  ./sincos32c_clear/K31_5.v
+c3d9cec4f454cfdfaadb42b5d4b78fa9987973af14812bd8d7dd147ec0811390  ./sincos32c_clear/K31_5.vo
+e0317cca50a2a76ee6f6394726b9a5ba0e156f19986d8ccd64965cfb215f46b7  ./sincos32c_clear/K31_6.v
+dab27ba0b2a3fdd7c22a655a990a31680bbb7ca6ce0c632fd8bb134604730e62  ./sincos32c_clear/K31_6.vo
+d6004efb97c83c1897bf6d8b04ec3607779a7d64e3e592356b022ecd233262cd  ./sincos32c_clear/K31_7.v
+08794b22ae29b4d1d523965375ac34911fae5bfb35bc0ff3923cc5b8eab4c43f  ./sincos32c_clear/K31_7.vo
+1e5c9b32cc33dc0d26c6834125dec61b5f275a47f79be85c8d0f2a4bb02d281e  ./sincos32c_clear/K32_0.v
+9113221a45e6da420ba92eb7d400e26e31189630fba97ad4ee18276d3f0aa4af  ./sincos32c_clear/K32_0.vo
+095ee928f51f101ebe7cb30e975acad0bfe142c0d2b71141bff9564a6d92a2d8  ./sincos32c_clear/K32_1.v
+df1b9bc89894667bd0c4140c24ba8ae7944806fe5595cf22adf060df129f4dbb  ./sincos32c_clear/K32_1.vo
+a10f477a2cf0902a8a634311f653440b950f8b725b0c279c80fc5387de307aaf  ./sincos32c_clear/K32_2.v
+a62baddbf4a60c587afaffbeb238a918d2d97da9c8189e173d41e3c1603c3873  ./sincos32c_clear/K32_2.vo
+66790918c206158eeff1df443a8fefee476fababf0348e84bc543ad63ef20db3  ./sincos32c_clear/K32_3.v
+7880bf64fdaf3077f5fdad5a47e55d99f199d2a470a3f233679c9f973cbebf80  ./sincos32c_clear/K32_3.vo
+b0ed1cd41637130b40381aad4419adc0692339ca354f0d5b30e57b35b9da8843  ./sincos32c_clear/K32_4.v
+5a31dcce53b4a388b48b31792b171497504c9bd824ac52e2485dc7b0e0350a68  ./sincos32c_clear/K32_4.vo
+3a7aa5d437740a2d6bf7e2bafc42117f103ba9082d5ef9f8ba97be69e703c18b  ./sincos32c_clear/K32_5.v
+69ce1e037e778e377537f0a8c3521983189bbc25dd76f424b44d91f5b5bc4199  ./sincos32c_clear/K32_5.vo
+3ccfec647ac2b386b0f90092db7bfaa1737a79fb363a68b3387ba10bb8623784  ./sincos32c_clear/K32_6.v
+5b3c3af051aa9b014212ec52b6b2130c20bd36b1d46e3789e284d8affb7ae689  ./sincos32c_clear/K32_6.vo
+93b6bc31854fbfc0d674154c39834dadaac378187e8ae589207399c1b8a63b5c  ./sincos32c_clear/K32_7.v
+ecf2430894db762aaf6736b4b84690c85ad56ac4e4b23071a582a6025d284bb3  ./sincos32c_clear/K32_7.vo
+6e63ae7ba92056b28535996b294cad30757dd5d7ae059cb20251699bdf17fc2b  ./sincos32c_clear/K33_0.v
+a91d7609da3d63c96cc20b4df74086ae15853a3ad64ea289055c3c3626d5886a  ./sincos32c_clear/K33_0.vo
+1d417276b26422510abf3458f5fa33944894b201f94d420b8fca164a0bebc5b6  ./sincos32c_clear/K33_1.v
+392d20b10daf499c2a20ecc1ed702535f2209459c795e9c80a9db763338af4c0  ./sincos32c_clear/K33_1.vo
+c71354e8c7885fb1c798302e8a6b885e8a95233a509496fd4fe41e6a7ee790b5  ./sincos32c_clear/K33_2.v
+a1e471843c82c68b3f528f1b6e20303d7afc7f1cb4556148b979a872785102e9  ./sincos32c_clear/K33_2.vo
+d54926b4cdcd608ac94d3b6c00c964f22967d38f4b11f57a58135d0bdd3cd8e6  ./sincos32c_clear/K33_3.v
+26721a0414caa493c4e9e31eb16d00b9b18a68194c11aad06eb0eb400c411b96  ./sincos32c_clear/K33_3.vo
+2fd695a769a1644c3e28e12456e732e6a338df1f933530cbc193006352fba6d3  ./sincos32c_clear/K33_4.v
+207150082ced62c20ce947e10def387e89072c20dab620d7542996e9fbd4ed27  ./sincos32c_clear/K33_4.vo
+50249f7acea109b00217e7c407526aac920ecabdca35ab93d2fe172362197eb1  ./sincos32c_clear/K33_5.v
+730d7c0fe4baa0a54176dbf5bd6b8ab434e963e535b613b15efd3bf5aed57e33  ./sincos32c_clear/K33_5.vo
+e1970a4a0c09fa85702b92c54bac5913da6ff6ae0dbfbc8c487fa2f82393f9c4  ./sincos32c_clear/K33_6.v
+6396d34828119ec183f342af8540c91100b8827577460ce376f81f507c27a9a1  ./sincos32c_clear/K33_6.vo
+6469a634c8ee8680cd80b454da10d5545a339b1463bc88471e18fab186f5f9be  ./sincos32c_clear/K33_7.v
+3e83a13cdd161cc201b978b6e0888b5cb3ace315ba60b0c16799fd5212f0b765  ./sincos32c_clear/K33_7.vo
+93ef9abcaa5e2d40155569a3fb5f7d21ac8218f2b3d174c24ffc6609693bdc0b  ./sincos32c_clear/K34_0.v
+a6a7c21473aae8f04ebbbe2192035e806fa9c5f714fad9295b5baaa966582709  ./sincos32c_clear/K34_0.vo
+48f834aeada616b54696fdd63d011e6865adf353e1a78b41e024e1ddab43ff3e  ./sincos32c_clear/K34_1.v
+508e33740f42e9722e8a86c31e5d2bb128aedd59ab087ce3c4a6951287dd545c  ./sincos32c_clear/K34_1.vo
+2d392e0821dcb8e5efb6d8bd99a82e8928a363d38847ffeffb8ac09b96e54c77  ./sincos32c_clear/K34_2.v
+d7a6e1573e3de024fd796d3ac093839c4ef8976f530f5c49b30b51eecf2b64b9  ./sincos32c_clear/K34_2.vo
+29daabfb54fa81e47c6d70668a6ed5c0ff15e9758f0e129511ab56171faa45e5  ./sincos32c_clear/K34_3.v
+318c6e0b22c8716412b2eb70d289530b908de20e5be362a8a376a143133c7cca  ./sincos32c_clear/K34_3.vo
+4567659aedd123c536c11bcd543ae70906ffc1dac587d120bcb53512df60bc73  ./sincos32c_clear/K34_4.v
+2aedd8ead75856947ebabbf07dd4838a436b66823745d9cf7fe0237d218e1710  ./sincos32c_clear/K34_4.vo
+92fd3123dbcd2c98135036a19f97463aa807a6b99ea5e0a5de6a0bb36e666af1  ./sincos32c_clear/K34_5.v
+562f04117957660b9b267ca29b335370c42eace18ae189a98b20ca81293e1a79  ./sincos32c_clear/K34_5.vo
+aceb42158f794bb7f42fafe3f1534895f41d548937c8b710da79fd122d9c75f0  ./sincos32c_clear/K34_6.v
+590246814202dc5d64dab8f9567bbc29c79d9c78827076cf511e14f5540b18fe  ./sincos32c_clear/K34_6.vo
+54eb93ce20a2d38a42da7b9d1b0adbd69c4e90306817f2e69f8c8e344d625550  ./sincos32c_clear/K34_7.v
+38d3fd67501307d15706c2e743a5242486f6600d1be526ae21bfdfd1c3b20064  ./sincos32c_clear/K34_7.vo
+adabc5c04ad62d78a5dc1afcf1cd73311d85117f0fd869202128794a3ab06d13  ./sincos32c_clear/K35_0.v
+3b6660a931355104c664f7045d141c70d5a07f20a1b5a63aec0d86b20e56ae1e  ./sincos32c_clear/K35_0.vo
+6eed878672d5c6f5e81c3bdf1e435716fd3d801769ebf1acb0ce588bf316c5f4  ./sincos32c_clear/K35_1.v
+0d984da3e29e0a9e372131c3e8dcf59416e209d818f5dc4d1ea8310b3ea032aa  ./sincos32c_clear/K35_1.vo
+8de2d77ef04b271c3385991f1da2d3cf901e7cb4eaa6acfbb6de9471b996e195  ./sincos32c_clear/K35_2.v
+2959f09da7dead7213632d37302e2db6925550a7d129d135d4754171a80bba44  ./sincos32c_clear/K35_2.vo
+f66136d315eb09a89a2bc1882ec347a819797517d6d1a7117b9f8acd8bf9d7e9  ./sincos32c_clear/K35_3.v
+0c790e60d7019372dff602c807dd3a45b82d6807c8b66b48d4398543304dc9ad  ./sincos32c_clear/K35_3.vo
+827d1abb7736818020d5f7b3c12e459a22cf79739a94afbd144a28b029d72ac6  ./sincos32c_clear/K35_4.v
+938e62af92858b606393b9cf8cd3f8c073bf5375d025a6226bbd76d08a642a13  ./sincos32c_clear/K35_4.vo
+651e28db64811c85be81365918e6096e885155c28b9e06ef96659d312437d144  ./sincos32c_clear/K35_5.v
+382cd0ae2672b9be96bc319a84bba7ae73503c43091b2cd1eb327f5bb656a886  ./sincos32c_clear/K35_5.vo
+abc51c6dd14ce3ff58ec34efaea1637b7c8f69d80b9fa8f41db1cb45e0bb8157  ./sincos32c_clear/K35_6.v
+36f548fc27af8315a54215401b17f177a80e49e6b0595d008e83c76de98ded2e  ./sincos32c_clear/K35_6.vo
+1fd867c91ec0513a0ed7367394861d0025cae0e4544484c0f51fa746f067511e  ./sincos32c_clear/K35_7.v
+0ce506ec718bb5f85e23fd95fa8c241881d1f345df1f9ffbfae0704d5b30353f  ./sincos32c_clear/K35_7.vo
+3d14d631daeb827d09f146710ec1fd61c9f2590b40f77bd7b4122d2b5f4fa7e7  ./sincos32c_clear/K36_0.v
+95c5f62b56bfe09ae85db3e0dc434e4492466fbd56bffba73190dffd2e17b024  ./sincos32c_clear/K36_0.vo
+ef18b511cdb72726d9dcf056b51e65c6f78b13cb8a5ec723fa909f1529450026  ./sincos32c_clear/K36_1.v
+aa4392b83f169b7562a2800ec5982c4bbf767260b867cc66c1116bd35e6434a0  ./sincos32c_clear/K36_1.vo
+cd2eca783c0de1cadc31d7eab53d432b6e77909e1fd5c8ffb4c718ba462564c3  ./sincos32c_clear/K36_2.v
+f95bb0ee0c650110e5e8d136f0722bf5e0a936940297737c89fc7e0edcc0cdb7  ./sincos32c_clear/K36_2.vo
+742134a12fb62e58d1ef121476a5abc1699efde01a3bf1aaf7b4976ed01d5820  ./sincos32c_clear/K36_3.v
+bc85eaf660b1fcd80ed6b6120ac52048d77aa0283e047b3a6358e9bfd31bd1a6  ./sincos32c_clear/K36_3.vo
+c97c6805924dc62cb041886a0ad5185d2a80a51d265acf60282e10220d512d3e  ./sincos32c_clear/K36_4.v
+14fbc6a37988c2f0dcb2f93f767b945c0ebd87be2460f1a891e09a8be5a09285  ./sincos32c_clear/K36_4.vo
+5e0ab4c19684204753cb3756bc91b5cd1b1299921ccfada36cb4f26c5401dbae  ./sincos32c_clear/K36_5.v
+727fb8c7cb2bc1b98d18365a9b189b9ac8edc4333f867efb785ef01c78b25c0b  ./sincos32c_clear/K36_5.vo
+3ca265c76d870174e0ba8c4f058dfaac90e923cb5f8593e21a1e1e8c851bdac8  ./sincos32c_clear/K36_6.v
+87ea4dff12a5c8f60f5be354a958b8a2a7fae18e280e3fe6dae2139d745a5b39  ./sincos32c_clear/K36_6.vo
+8793c3b850e3dcfd97e7380771c0fccf6ba2305ae57f2249a88849ed3b95eba3  ./sincos32c_clear/K36_7.v
+a1bdf6d2cd9d4fd5f47350c93cb7d933255abc26b8346d289bcf9eac3d61e6fb  ./sincos32c_clear/K36_7.vo
+60273984d894651ea09335834911409c88b84e8cd85c7a90580f1cfa53b79362  ./sincos32c_clear/K37_0.v
+588627edbd48e573ce6e505797e940c28e768c9a0e0d23cbbca01bfc09137e12  ./sincos32c_clear/K37_0.vo
+bd71cd85728997a3330762a4416222334509531ff3fb12fdb88611cca220fda8  ./sincos32c_clear/K37_1.v
+223fa2dff2e561a2dceb11a27e1e5ef877cd4a20c0d20258cbf2625fcafa2336  ./sincos32c_clear/K37_1.vo
+a1c93c69918a645a159e4ecbd18ab0ad3a892c3b6307f9b0e9974377f982de29  ./sincos32c_clear/K37_2.v
+dc589d7b2d6234acc075b95a70a32d23d970548be045d683127d9d18d487211e  ./sincos32c_clear/K37_2.vo
+7724cb36dcab817aa55260ec5f02e2e34c244da70e57f435e54e7d707469df5d  ./sincos32c_clear/K37_3.v
+04c3655431328e80ed56ba7716942dfbe90847d42fe2967a04b3e8bd4e70cc5c  ./sincos32c_clear/K37_3.vo
+0e5989984805dcc86836c82a9fc8a46be821519e369d000b51d6e28bcfc16466  ./sincos32c_clear/K37_4.v
+81649785cc107dfa44d069a30a98e0476b468eb5e801a1b0a988afea70d426e4  ./sincos32c_clear/K37_4.vo
+347a568a6d8f3b12c17fd9aff53d41ac9c0c7571e9448b45a3b0e6e9ec3df4b3  ./sincos32c_clear/K37_5.v
+bca6da7fba01c3d1715ab6b7f529e6bb8021ead4ccd3b25282203ae9e2bafa79  ./sincos32c_clear/K37_5.vo
+58ce893324477bc5e0b42d3e6f3dc23e0f823d0a8933209decc05303a75bc61e  ./sincos32c_clear/K37_6.v
+531569511067a8f7d1b5f659dc0eec6eaefe9eba2551d413111ad6a9885d935b  ./sincos32c_clear/K37_6.vo
+3fa748d2c52be88dc5ca31037c1db77c73dc539e38d7bd05625768f395cf532b  ./sincos32c_clear/K37_7.v
+90d9616c89de75cbb06cd269327f2f85c1c642e71fe7889483e9546d8af223be  ./sincos32c_clear/K37_7.vo
+1f28fe16ecfa0b22593f9fc5d09eefc118bc629f9bcdb40beadf2f9f48a17a4b  ./sincos32c_clear/K38_0.v
+34e635d15ac0384cf4bbe38a60a846e09cdaaa90d86124d86d5c7c0e7f4f6621  ./sincos32c_clear/K38_0.vo
+6fab6927de303ab5507dab00473dd657f38fd0d2f41630e87f9dae29cf98a15d  ./sincos32c_clear/K38_1.v
+744c8717c17d2aa8e3609f355aaf0a933a61a95019bbd8f7a66255aaa014801c  ./sincos32c_clear/K38_1.vo
+be77af5fab87bdfe68f3f19548490cb435f274825638fdee8b5892395e9a74be  ./sincos32c_clear/K38_2.v
+a8dc87b2bb174592b1b1d820f1560b4bb52d7ee0045f5c8660ec5f3a40c81389  ./sincos32c_clear/K38_2.vo
+8ab0b512e4fa3357625ae1f9900e6e8cf74361bcbac305492b6a683e8f7a42a5  ./sincos32c_clear/K38_3.v
+d51a7bf62aaaa38ffa331d435779c85eceffc2e9098fcd452a7203bd3c9b5936  ./sincos32c_clear/K38_3.vo
+4ad68eca504bd8dcf533a5bd5d5559ad47bdb13518c8fe63b2b6387818d8984f  ./sincos32c_clear/K38_4.v
+a2d03ea941e2892291e32ca37b89f0a49f3f5c524b606e96d47a9b5f88e50e64  ./sincos32c_clear/K38_4.vo
+881f669c1319c9b32314f2ab3e841eb03ed8a6e2e59d1cfca930087b83562624  ./sincos32c_clear/K38_5.v
+d81adad3d918a4d2af103e919a9efbaa592456fbbde50355b6a3482b2422312f  ./sincos32c_clear/K38_5.vo
+d8ef04edb2a062c4c44f4b90021cec8f9d750442a5050c501fa6f287e75f6803  ./sincos32c_clear/K38_6.v
+8b7ae5488cbdbacbe77393c3762002704da34dbc07dd6941e3c6fbc8238eb1fb  ./sincos32c_clear/K38_6.vo
+b57f6639a07425bde3efc6074f751f93712da2ce9bfcf3da448d3eb483949b8a  ./sincos32c_clear/K38_7.v
+4ab34c85a8bb460083ed770a7b1f853bea438efbc0b129a07b44b95627000dcc  ./sincos32c_clear/K38_7.vo
+ec3036d8f0d23265b9fd483831883228b5a98bebb32c450a0816da71d384b0e1  ./sincos32c_clear/K39_0.v
+cef9a1a1ec2be4720cbca167eacc786ab8d2c009aa56f3d27804ebe698ab0c30  ./sincos32c_clear/K39_0.vo
+17cb42cd16b46b808fe3b18781702251ba7f5ae5517196e26bc350f6c7dcf08e  ./sincos32c_clear/K39_1.v
+925f8cd4ef7d1bb1109d4da0091d41cc83db72431a1ee226e68d2a8d387670c9  ./sincos32c_clear/K39_1.vo
+534ab1f462215242589d14504ca4a778a9482bf5e5bfe9aaa7c9a27d68824726  ./sincos32c_clear/K39_2.v
+5a5909d1dddf8d133bc0c3b67c4a49f922f2ae628e773051a9181964b450e4e3  ./sincos32c_clear/K39_2.vo
+a31499f3a55be39be84168fb3f7b54fcf812e6ba7bde56a107048715a0b46d14  ./sincos32c_clear/K39_3.v
+1f544e9d5be36642df9dd554a4c076fd3c5098a9ccc6e937c9fe0990d19cdc48  ./sincos32c_clear/K39_3.vo
+aac5f3f09941ce211d03e6291bb5eaccee1b45d3edf434e443ef2322e2624935  ./sincos32c_clear/K39_4.v
+9f8b4edd4c62d760a4b3c0741119707def64c20fdf3214d2050486b9bb365c5b  ./sincos32c_clear/K39_4.vo
+a7b060f6e0b554a9a8c0635436916ea7f0d852455d2f7bf2043028a49145f072  ./sincos32c_clear/K39_5.v
+e1563bd8d35944591e1897cae8e65cc9bb1116dd21e9aa68d6aaa4af8dfb556e  ./sincos32c_clear/K39_5.vo
+e34e5e11ba1278f10aec549f4fd62545e8bc16c2913eeab51f9ff0548baf5f2b  ./sincos32c_clear/K39_6.v
+89d6d2a8093825d581b1e3ce2f9d37363436fb444d162d2f2eb72f30ab5320d6  ./sincos32c_clear/K39_6.vo
+72fbbab59e0c38ee425e1b0fa32cdf275d56502982609b027c2dafe8bc95ab79  ./sincos32c_clear/K39_7.v
+9b4aee19b791fbabe2bc98cd0b411d157b222a9732d5ac5aeca286e7974bc9e1  ./sincos32c_clear/K39_7.vo
+0b12d584d8996af972f59487cd9fae9048cb23f28b2fd2fea9bbd5752d46d720  ./sincos32c_clear/S40_0.v
+0271bfce6cde1ef010efb8b0b2d4af20ffd713cdda6896fdff15f545fe74c8cb  ./sincos32c_clear/S40_0.vo
+49e7d7f087f8d4836bd537470272ae85c82ffb9a1561a7971e5f5b46d0be0f19  ./sincos32c_clear/S40_1.v
+209a0a28d14703ae036ce02a8c71f93eb728744690bdbb48b8c895fe30646196  ./sincos32c_clear/S40_1.vo
+4514a64e93aab60ea23a155d6f76b87443b72cd1f4cd09a38c72d01270e87ca6  ./sincos32c_clear/S40_2.v
+f87d1849c36a29c6098013ba98e3a1d34fbd3d02798fb16925bd598c469081b5  ./sincos32c_clear/S40_2.vo
+a0fc06ddb301a81a07fb7fd22593c48ce3530aa0710a6044b852336765d9a8fc  ./sincos32c_clear/S40_3.v
+9ef5cd5f390c6be0ff7fc91f846d70c6e6e4f56e2c84fc6bf8d6c00ed32ffabd  ./sincos32c_clear/S40_3.vo
+f78dca7292f5c8e25cb6b2129a512cb06c700f7bb0737017393833ed48c8f0ab  ./sincos32c_clear/S40_4.v
+6dcdea45076fff149688d02c7e75286906f394548dfcab801f265942c2737ce4  ./sincos32c_clear/S40_4.vo
+13fd49eb3c6d3e815a1de17b548a5ee6b3fc039199858049169ff8c6dfc47875  ./sincos32c_clear/S40_5.v
+75d05de4947bf9cd6ae9459be6d39b35261a334aeeadd27a82afa371a69c95f9  ./sincos32c_clear/S40_5.vo
+11ea73a7843ea28090fec489134e34d3c658af34ff0e67dce9a27ef486b90f70  ./sincos32c_clear/S40_6.v
+c9b7e5052447b39153c9f207ed68b726fcf7dccd87fb4b0d3cc9f183b0d2ad7f  ./sincos32c_clear/S40_6.vo
+d9a20b5ab1253a5edd40b35fd7556d1e5b4c1c511c279a538301d00550d25355  ./sincos32c_clear/S40_7.v
+f6e3b08e644e40e972d52dfc420a5457338b1137e9518ee6355168d4a888b491  ./sincos32c_clear/S40_7.vo
+65cdad3550fb9382d3af84c2cd2ad815a498d14b77172ba207133cf4560b7c19  ./sincos32c_clear/S41_0.v
+c96618650d8788a700938928f82adf7f7268ab30ccb020ba150d254f01209e8b  ./sincos32c_clear/S41_0.vo
+b3fcc5c4c23fafdbe65b3ae113aa7d618fbada0079d36aa072cff65926f03e23  ./sincos32c_clear/S41_1.v
+428e27125ba9a3f46d9e3a0950e85e5b7394dd9b9687a9dae5627d1a9104dc69  ./sincos32c_clear/S41_1.vo
+cd4fe6956a31a981d8b89c079814ecbf659863f3fc9c314b3a1608e07624f672  ./sincos32c_clear/S41_2.v
+43c49ab28aea8adcba52c90da17adc54bf4f49b22f1a8f2ce6cfd45aa339ad1a  ./sincos32c_clear/S41_2.vo
+64ca673774a3b86feb1c17e36aea70a63750ad45b964facf408593bd1db4bab5  ./sincos32c_clear/S41_3.v
+003430f9771e15c9e7d4358cd91785ed195cac35e775833b77e002cad6aa75b8  ./sincos32c_clear/S41_3.vo
+c5b6e6645518a29178704abe2aceec49a8924a200fe029acb7a7423fbe40f063  ./sincos32c_clear/S41_4.v
+e740b57a31a7407c2b0f1f52b28e27bb4b56de595230dbb72aaa34134daaef07  ./sincos32c_clear/S41_4.vo
+c4b5806c400a858e0d0dc8a6f59aa056c55c474842f81cccba80b03c475ae268  ./sincos32c_clear/S41_5.v
+7753e35d904b10a912daae0d1c4b6e78d173c94d7f9813b57254726c0f493459  ./sincos32c_clear/S41_5.vo
+4a5ec92b591742114b2cfb3a2401f1dffb42249a7e191a220a54941909e11bcc  ./sincos32c_clear/S41_6.v
+b53e2076c23aab34f51bfa0c4f60ac41a8ec6c632eef8c430be103dc427c0426  ./sincos32c_clear/S41_6.vo
+fa301371c102a3e7e921a299ea3830d0f83ac5a624f2aee402743521fdc064b0  ./sincos32c_clear/S41_7.v
+7e9917a079ca6a4c328bb136455c12eb775a3d290b687c8918ab1645d6bc97cd  ./sincos32c_clear/S41_7.vo
+a400eb8c234dcff7d28c9deb80544d700eb20e742a6fdd824ea904f94350fcfc  ./sincos32c_clear/S42_0.v
+32201ce890c5c6282e190e1fce310d89cef6495b28b9034ee2e801782f66610c  ./sincos32c_clear/S42_0.vo
+d64e4f99b7189b80061bafbb300f0fad6147f2db67f06b7ec31d5ee179dafdde  ./sincos32c_clear/S42_1.v
+a7f4ac731e376c1655b813148a340a66789b71f4ddaa90cf292fe159a9e76d4b  ./sincos32c_clear/S42_1.vo
+4b5ef4182934172b2bd4023fe7c655f26da0b725464e7674214f71e03526301c  ./sincos32c_clear/S42_2.v
+00171359e5865e381ce5874765eaf497c3f58d6d9656108ebda17540df4f8782  ./sincos32c_clear/S42_2.vo
+1d4bf75b4a17c70bd5bf6937378471d4f2c7d4bcf6f1ad4e78cfcf67e5b378a7  ./sincos32c_clear/S42_3.v
+7008f49247931f398a506642e74e9d902cc5fe370c02221be84320ea29135db4  ./sincos32c_clear/S42_3.vo
+9f4d5fbe1dad6e4f7343d1a9c73943a8a73ef267947a7cb40f3da156589b0f21  ./sincos32c_clear/S42_4.v
+f675aa50e0c12b3efdb2409165caaed5fe5bb4fdd57f146dac725e3227ba5b7f  ./sincos32c_clear/S42_4.vo
+f135a6e0792cde964c29932610a2f07e0ab2c9952e586616bee799330864dfc4  ./sincos32c_clear/S42_5.v
+96812f211f95bfeefda50c0378e574eef700d28bc8e2ec49bf6907d671fb58a2  ./sincos32c_clear/S42_5.vo
+7af02788840f8f96963304025f8a13c3936bb170984fde05c2c5918869fbf412  ./sincos32c_clear/S42_6.v
+ccb7a73722f541693f02a44d8dc91d6b2417001351133991aa8b43217651cbee  ./sincos32c_clear/S42_6.vo
+aab0e0c2dbfd509a03fca316b330d06800f0834d82757610cc70f34e397e65d2  ./sincos32c_clear/S42_7.v
+b69d62816ef4da06170d961282152de1aa1d0845cabb2f0b6a303b9886b2f96a  ./sincos32c_clear/S42_7.vo
+656188bf801be06f1003bdb8622cab45ce166365cf9dd78ed904e877e42214ca  ./sincos32c_clear/S43_0.v
+bf8f3d834bcab8f1c5a04ff73ac538760e634c928f5ebd4fa829296c972f3b78  ./sincos32c_clear/S43_0.vo
+d67356883af84e2a1c140c4ebc1bae891347148f0a8b6b05933bd926a3fc702f  ./sincos32c_clear/S43_1.v
+c982dd3d7c253ed807966bfa6bd345abd646d36a8613e44376f9ff6b0e66ac78  ./sincos32c_clear/S43_1.vo
+a2807a866848b814f828b1187cb52498ec00bb5789059cbd0d8bec3c1c2f7378  ./sincos32c_clear/S43_2.v
+111a310a6e6d0d27731445d8221e188597fceb83db8aa5da18c224de6f5be073  ./sincos32c_clear/S43_2.vo
+1599c6c5006c4b875056987b5f23ecfe38a62826a20b67b900f935fcc987065a  ./sincos32c_clear/S43_3.v
+7056e5893daf193a8258d8f2c98e1792b1cd794729e09772acc2f6619859a307  ./sincos32c_clear/S43_3.vo
+889fed79316184389c5adee2779c06220e23f230dcd2a767481c4f130bc74743  ./sincos32c_clear/S43_4.v
+80f9030081fc2a4b6853adb686e6d5ac871b14c34184e2d37b85079225bfbd18  ./sincos32c_clear/S43_4.vo
+2e3b05590033d5e5525274531f659ea5ac64078b36b2649477859c280cd9f86b  ./sincos32c_clear/S43_5.v
+7c7ca1cbfc00655a5ef0272ec8faf0c79e137ad70f0e4cb4109d88521341db86  ./sincos32c_clear/S43_5.vo
+2f550a1cc597d92e1115ff7904015df3a89c0ff8698d9c8ed301688d2c8b2b70  ./sincos32c_clear/S43_6.v
+bc2c466cbb87a93bfd7a3e43aff60b66ffb920035cb15b7912d2678fc338f50d  ./sincos32c_clear/S43_6.vo
+5a9a5a8942eb3d718608e7700a117d6941c73c3372651b593ce8e19562f6ed3e  ./sincos32c_clear/S43_7.v
+f3e4ff905c2c8ab64814c711508164fa42dfceeb58efd8d8634a3004c441bbe2  ./sincos32c_clear/S43_7.vo
+b306307574593659ef1f831fceb2102c6930fca94861f3649b489a19a57227e5  ./sincos32c_clear/U_00.v
+ad5a13955264fb2107ce4b8011c4556b0c1248c56ece7122fb5f9d9c579dff1c  ./sincos32c_clear/U_00.vo
+ff337ee7b7949c2b3406ff0e14a64eda9cfb7b95914aa0c419afa7a0665aff3b  ./sincos32c_clear/U_01.v
+2f3c7f3702841d0d7ff992b0400c7dfcee3ea57d63d8e67b82f664a7787a8b1a  ./sincos32c_clear/U_01.vo
+239c3a5f60af1af6b742d0496225b516db665e50b43664bb6f59390799f51db1  ./sincos32c_clear/U_02.v
+beae75208df6b34543c7db08d0f52b8263e103e96d5bc9fdb452432fe3dcca82  ./sincos32c_clear/U_02.vo
+82555d59d6a843835144f87b3d1fa1ea2ca3d3035b4a7c0292b05a6dbf0592ef  ./sincos32c_clear/U_03.v
+cb46a1850e86ee55f9a3a9e82a563aab2bfa8bd6e769d1cd0f0de4ab687e07bd  ./sincos32c_clear/U_03.vo
+d387e194ae9907aabc730079c8d732db5f892e86f093699d5663a3c2acb3151c  ./sincos32c_clear/U_04.v
+3abeaa50b2703c7a1a56d80b4742c9f3fbf27d3e933bbe2dbba923c1dc7cded5  ./sincos32c_clear/U_04.vo
+24dd80406ec8a4543493c5eb233996c4a0555b7a16bab482e64b012ed4d43cd9  ./sincos32c_clear/U_05.v
+c50f08566e1aac146d1be34c063105d90a9e71facdbfb3ff92696ad95844288e  ./sincos32c_clear/U_05.vo
+af22a9620e71b286231fa8c564fe3cc21ab72b8f0b18ded404a00b03ca537f08  ./sincos32c_clear/U_06.v
+0ac32dca895b372f2c64155c015c06bb8439360e55c0f3fbfe661e981f602697  ./sincos32c_clear/U_06.vo
+e4cc8dce5e6dcbc848ccee93f032a28df364879a3c491ff927824e17539f912e  ./sincos32c_clear/U_07.v
+9d17691ef1f1cece6f7c2cbe7c6e0a0c504eb2c338ebabf1a2d7f4eb4a3b84d9  ./sincos32c_clear/U_07.vo
+tree-final end
+lg-end at 2026-12-15T09:44:27Z

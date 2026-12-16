@@ -141,7 +141,9 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   the harness has run on them. The gate of sqrt32cr ran on one host against an anchor equal to the owner's own
   sha256 of its freeze list, computed by the owner on 2026-12-05; the harness has not run on it. The gate of
   sincos32c ran likewise, against the owner's sha256 computed on 2026-12-07; the harness has not run on it, and
-  its finite check CRQ_CLEAR is checked by a long gate outside CI, on one host (BOUNDARIES.md rows B119 and B120).
+  its finite check CRQ_CLEAR is checked by a long gate on one host and, started by hand on main, on GitHub's hosted
+  runners in CI's image, never by a CI run on a push or a pull request; coqchk's strict check of it has run on one
+  host only (BOUNDARIES.md rows B119 and B120).
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are
   designed, not built, but for one: `coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq.
   `coq/sincos32c/crql.h` is a C and HLSL text of the integer turns kernel crq, written by hand: CRQL_LIMB is about
