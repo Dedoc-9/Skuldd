@@ -1479,3 +1479,74 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Covers beyond: the statement file (`kernel/coq/cubesum7/CUBESUM7_Statement.v`), read there by its author only
 - Grade: ARGUED
 - Proof again: never: a model is chosen, not proved
+
+### B132 CUBICCLASS: trust in Coq, the image and a computation
+- Claim: `cubicclass.CUBICCLASS_Statement.CUBICCLASS`, implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the container image the gate runs in; two of the statement's
+  four parts, the census and TB 999, are proved by computations over the numbers up to 999, run by vm_compute when
+  the proof is compiled and checked again by coqchk
+- Kind: trust
+- Covers beyond: the folder's gate (`kernel/coq/cubicclass/gate.json`) requires Print Assumptions to be exactly
+  "Closed under the global context", rechecks every module with coqchk -norec, and refuses four plants: three false
+  statements (a Gauss count, the census, SHIFT), each refused where the proof is typed against the statement or
+  where the census's computation is checked, and a checker whose hint for 19 fails rep, refused where the
+  computation's result is checked (GATED, `cubicclass.CUBICCLASS_Statement.CUBICCLASS`)
+- Grade: GATED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B133 CUBICCLASS: the input class (the counts for primes up to 999)
+- Claim: `cubicclass.CUBICCLASS_Statement.CUBICCLASS`
+- Claimed in: `THEOREMS.md`
+- Stop: COVER and SHIFT are stated for every prime p with p mod 3 = 1; TB 999 (Gauss's nine counts at shift 1, the
+  rule for 2, and that L and M exist) is stated only for those primes up to 999, and the census only for 1 to 999;
+  nothing is stated of a larger prime's counts
+- Kind: input class
+- Covers beyond: nothing in this tree; for a prime above 999 the counts are neither stated nor measured
+- Grade: NOT_MEASURED
+- Proof again: later: a larger bound needs its own computation; every prime needs a proof of Gauss's counts themselves
+
+### B134 CUBICCLASS: the model (labels fixed by L and M)
+- Claim: `cubicclass.CUBICCLASS_Statement.CUBICCLASS`
+- Claimed in: `THEOREMS.md`
+- Stop: a number's class is the statement's own label cls, fixed by L and M through three tests on u^((p-1)/3), with
+  no generator chosen, and 3 for a number that passes none; that label 0 falls exactly on the cubes mod p, and any
+  form with a chosen generator, are not stated
+- Kind: model
+- Covers beyond: the statement file (`kernel/coq/cubicclass/CUBICCLASS_Statement.v`), read there by its author only
+- Grade: ARGUED
+- Proof again: never: a model is chosen, not proved
+
+### B135 CUBICACF: trust in Coq, the image and a computation
+- Claim: `cubicacf.CUBICACF_Statement.CUBICACF`, implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the container image the gate runs in; the proof uses
+  CUBICCLASS's proof (row B132), whose TB 999 is proved by a computation
+- Kind: trust
+- Covers beyond: the folder's gate (`kernel/coq/cubicacf/gate.json`) requires Print Assumptions to be exactly
+  "Closed under the global context", compiles and rechecks the folder cubicclass it depends on, rechecks every
+  module with coqchk -norec, and refuses one plant: the statement with -1 for -2, refused where the proof is typed
+  against the statement (GATED, `cubicacf.CUBICACF_Statement.CUBICACF`)
+- Grade: GATED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B136 CUBICACF: the input class (primes up to 999)
+- Claim: `cubicacf.CUBICACF_Statement.CUBICACF`
+- Claimed in: `THEOREMS.md`
+- Stop: CUBICACF is stated for the primes p up to 999 with p mod 3 = 1, where TB 999 gives Gauss's counts; it says
+  nothing of a larger prime
+- Kind: input class
+- Covers beyond: nothing in this tree; for a prime above 999 the autocorrelation is neither stated nor measured
+- Grade: NOT_MEASURED
+- Proof again: later: a larger bound needs CUBICCLASS's counts at that bound; every prime needs Gauss's counts proved
+
+### B137 CUBICACF: the model (a formal cube root of unity)
+- Claim: `cubicacf.CUBICACF_Statement.CUBICACF`
+- Claimed in: `THEOREMS.md`
+- Stop: the autocorrelation is a pair (a, b) standing for a + b w with w^2 = -1 - w, a formal cube root of unity,
+  not a complex number; the sequence is 0 at the multiples of p by the statement's choice, and its other values are
+  CUBICCLASS's labels
+- Kind: model
+- Covers beyond: the statement file (`kernel/coq/cubicacf/CUBICACF_Statement.v`), read there by its author only
+- Grade: ARGUED
+- Proof again: never: a model is chosen, not proved

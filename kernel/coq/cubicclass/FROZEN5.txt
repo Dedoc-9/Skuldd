@@ -1,0 +1,13 @@
+# FROZEN5 of cubicclass: a manifest of the sources gate5.py judges, written after the proofs (the older FROZEN.txt, written before the proofs, is kept beside it); each line is sha256, two spaces, path from the tree's root; the sha256 of this file is the anchor, to be recorded outside the tree.
+f58bd39ddbb8ff0d57e7a09a5ad1088615f35c937f3fac75ff4388ff8b7b0212  cubicclass/CUBICCLASS_Statement.v
+29564a67eaca11f4cd5e7b3275615a3825073a78ace6c2577a63834b08f795eb  cubicclass/Closed.v
+abbeaf57d17bdc49b146ba23eeb3df85378889535a1f5184d7fc2d3ef99212da  cubicclass/CubicClass.v
+29c8dc65bbd932da549beea5daba38faf4620136a2b641a471f61514aa2a641f  cubicclass/Identity.v
+6f0ada6d05e075a1bee3b09752898b41414e3bd46b076c1abfdcd4f066cccd50  cubicclass/gate.json
+9123b97f462b8a16cdcccc092be28e1c4b8a33b96547b56c730958444bc9d902  cubicclass/plants/CUBICCLASS_Statement_census_997_is_1.v
+7a9fe5880d1bc8d382d9d5fc071b9d89a5c6a8e04a40a0a47e5e84855ee5b30e  cubicclass/plants/CUBICCLASS_Statement_gauss_minus_7.v
+7e7c38fb02746dc060cc5d721e4be12ebf40c8d0c723e9558884a513aede1096  cubicclass/plants/CUBICCLASS_Statement_shift_plus_c.v
+d2e04c803dc024b0024353b10da3b18e64bc4d686c0e4f4d89a5e0de5cc89856  cubicclass/plants/CubicClass_hint_19_near.v
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  gate/expected-pa-noaxiom.txt
+27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9  gate/gate5.py
+c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b  gate/strict_read5.py

@@ -134,6 +134,8 @@ CI run first exercises it.
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
 | `cubicsign` | `cubicsign.CUBICSIGN_Statement.CUBICSIGN` | `cubicsign/CUBICSIGN_Statement.v` | `cubicsign.Closed.cubicsign_holds` | 28 of 28 |
 | `cubesum7` | `cubesum7.CUBESUM7_Statement.CUBESUM7` | `cubesum7/CUBESUM7_Statement.v` | `cubesum7.Closed.cubesum7_holds` | 28 of 28 |
+| `cubicclass` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | `cubicclass/CUBICCLASS_Statement.v` | `cubicclass.Closed.cubicclass_holds` | 28 of 28 |
+| `cubicacf` | `cubicacf.CUBICACF_Statement.CUBICACF` | `cubicacf/CUBICACF_Statement.v` | `cubicacf.Closed.cubicacf_holds` | 33 of 33 |
 
 <details>
 <summary>What the gate counts and the harness show, and what they do not</summary>

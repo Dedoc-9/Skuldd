@@ -1,0 +1,30 @@
+{
+ "name": "CUBICACF",
+ "tier": "noaxiom",
+ "deps": [
+  "cubicclass"
+ ],
+ "files": [
+  "CUBICACF_Statement.v",
+  "CubicAcf.v",
+  "Closed.v",
+  "Identity.v"
+ ],
+ "identity": "Identity",
+ "statement": {
+  "file": "CUBICACF_Statement.v",
+  "sha256": "026d1c60da722264b08d9854a6d763a2cf9137e538369414a4d3955d3dfc5c9a"
+ },
+ "note": "Tier noaxiom (the fifth gate form): Print Assumptions of the identity must be exactly \"Closed under the global context\". CUBICACF: the ternary cubic-residue sequence modulo each prime p <= 999 with p mod 3 = 1 has periodic autocorrelation 1 at a cube shift and -2 otherwise, over a formal cube root of unity. The statement was frozen before any proof of it (FROZEN.txt, a note carrying the scratch record); the proof uses CUBICCLASS (the folder cubicclass, a dependency): COVER, SHIFT and TB 999.",
+ "plants": {
+  "acf-minus-one": {
+   "replace": {
+    "CUBICACF_Statement.v": "plants/CUBICACF_Statement_acf_minus_one.v"
+   },
+   "fails": "CubicAcf",
+   "text": "cubicacf/CubicAcf.v\", line 182, characters",
+   "class": "claim",
+   "what": "The autocorrelation at a non-cube shift with -1 for -2: false for every such prime. Refused in acf_two_valued, where the proof is typed against the statement's text."
+  }
+ }
+}
