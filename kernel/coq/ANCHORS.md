@@ -15,11 +15,11 @@ thirteen folders below were set by the owner on 2026-11-17 local time (2026-11-1
 variables; those of the next four (`sincos32n`, `exp32a`, `floor32` and `ceil32`) were minted by the owner on
 2026-11-18, and those of the four after them (`rti32`, `order32`, `bits32` and `fclink`) on 2026-11-22; the owner
 sets these eight as Actions variables before the push that adds those folders. That of `dxsqrt32` was minted by the
-owner on 2026-12-01; he sets it as an Actions variable after the first CI run of the pull request that adds the folder
-(ruling NP-22 (a)). That of `sqrt32cr` was minted by the owner on 2026-12-05; he sets it as an Actions variable
+owner on 2026-12-01; they set it as an Actions variable after the first CI run of the pull request that adds the folder
+(ruling NP-22 (a)). That of `sqrt32cr` was minted by the owner on 2026-12-05; they set it as an Actions variable
 before the first push of the pull request that adds the folder (ruling LS-4 (a)). That of `sincos32c` was minted
-by the owner on 2026-12-07; he set it as an Actions variable on 2026-12-07 (UTC), before the first push of the
-pull request that adds the folder (by his report). Those of `rayline7`, `rayline7s` and `rayline7w` were minted
+by the owner on 2026-12-07; they set it as an Actions variable on 2026-12-07 (UTC), before the first push of the
+pull request that adds the folder (by their report). Those of `rayline7`, `rayline7s` and `rayline7w` were minted
 by the owner on 2026-12-14 and set as Actions variables on 2026-12-14 (UTC), before the first push of the pull
 request that adds the folders (by the owner's report). Each value
 is the sha256 of the folder's freeze list (`FROZEN4.txt`, or `FROZEN5.txt` for the noaxiom tier) in this tree.
@@ -70,7 +70,7 @@ repository's settings (Secrets and variables, Actions, Variables).
 | `fclink` | `MK_ANCHOR_FCLINK` | `96ac2c42d44ef185ac8b70ab12da628268ab1471907ac4a5df5a97d3305b0dfa` | minted by the owner on 2026-11-22 (local time and UTC); the owner sets the Actions variable before the push that adds this folder |
 | `dxsqrt32` | `MK_ANCHOR_DXSQRT32` | `197e668823d112c61acbf5fcf2bb6e9b6ce59bb86f76abc9b8a8b63ca73c3409` | minted by the owner on 2026-12-01; the owner sets the Actions variable after the first CI run of the pull request that adds this folder (ruling NP-22 (a)) |
 | `sqrt32cr` | `MK_ANCHOR_SQRT32CR` | `a4065047ee4a5435c56ec79bd40e836000c7e6805619e481b46c89adec4079a8` | minted by the owner on 2026-12-05; the owner sets the Actions variable before the first push of the pull request that adds this folder (ruling LS-4 (a)) |
-| `sincos32c` | `MK_ANCHOR_SINCOS32C` | `8897cd9c061a729cbfe9ef81841857efcb602e93407a1a98538c40fd11743193` | minted by the owner on 2026-12-07; set by the owner as the Actions variable on 2026-12-07 (UTC), before the first push of the pull request that adds this folder (by his report) |
+| `sincos32c` | `MK_ANCHOR_SINCOS32C` | `8897cd9c061a729cbfe9ef81841857efcb602e93407a1a98538c40fd11743193` | minted by the owner on 2026-12-07; set by the owner as the Actions variable on 2026-12-07 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |
 | `rayline7` | `MK_ANCHOR_RAYLINE7` | `8c5b67c6214647daf78234bad875c5a48445a1005522fa8d3344f780050d715c` | minted by the owner on 2026-12-14; set by the owner as the Actions variable on 2026-12-14 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |
 | `rayline7s` | `MK_ANCHOR_RAYLINE7S` | `29b44ff3eea1f41d0f2683960be1e93416044edd8a49c871fa9be2714d4531bf` | minted by the owner on 2026-12-14; set by the owner as the Actions variable on 2026-12-14 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |
 | `rayline7w` | `MK_ANCHOR_RAYLINE7W` | `8b3c90d77cef2f148dc3b1593d7afdd58aeb32d19021ff8680dd72ff25416858` | minted by the owner on 2026-12-14; set by the owner as the Actions variable on 2026-12-14 (UTC), before the first push of the pull request that adds this folder (by the owner's report) |

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Boundaries: where each proof stops, what covers beyond it, and where proof picks up again
 
-This is the tree's boundary map, kept under the owner's ruling BM-2 (a) of 2026-11-21 (adopted by his
+This is the tree's boundary map, kept under the owner's ruling BM-2 (a) of 2026-11-21 (adopted by their
 representation). It was written by the assistant on 2026-11-22 with the Push A batch. [THEOREMS.md](THEOREMS.md) says
 what is proved; [kernel/notes/LIMITATIONS.md](kernel/notes/LIMITATIONS.md) says what is not; this file says, for each
 claim of a result, where its proof stops, what covers the part beyond, and whether proof picks up again.
@@ -70,12 +70,13 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   (proposed under ruling A6, not run) or an independent checker would narrow this, not close it
 
 ### B002 The four axioms
-- Claim: each closing theorem rests on exactly four axioms of Coq's standard library
+- Claim: each closing theorem of the flocq4 tier rests on exactly four axioms of Coq's standard library; those of
+  the noaxiom tier rest on none (rows B124, B128, B130, B132 and B135)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`
 - Stop: the consistency of `ClassicalDedekindReals.sig_not_dec`, `sig_forall_dec`, functional extensionality and
   `classic`
 - Kind: trust
-- Covers beyond: Print Assumptions lists exactly these four in every gate run (MEASURED, against
+- Covers beyond: Print Assumptions lists exactly these four in every gate run of the `flocq4` tier (MEASURED, against
   `kernel/coq/gate/expected-pa-flocq4.txt`); their consistency is a known result outside the project (ARGUED)
 - Grade: MEASURED, ARGUED
 - Proof again: never: the statements are about Coq's classical real numbers, which rest on these axioms
@@ -106,7 +107,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 
 ### B004 That a statement says what its owner meant
 - Claim: the statements are the right ones (G1's and G6's question); the twenty-one statements are approved as stated:
-  proved, and read by the owner, who confirms that each says what he meant and is as designed (2026-11-30); and
+  proved, and read by the owner, who confirms that each says what they meant and is as designed (2026-11-30); and
   dxsqrt32's, sqrt32cr's and sincos32c's four are candidates: proved, and not yet read by the owner as approved
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`,
   `kernel/notes/LIMITATIONS.md`
@@ -510,9 +511,10 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   (MEASURED, `kernel/records/fclink/sweep-real-r1.txt`, sha256
   804868367781649c199df4e8c2e982b696dfe5e17c30c91ca920a77b9f74340a); BITS32 models
   the widening and the result bits (GATED, `bits32.BITS32_Statement.BITS32`); the sweep job of
-  `tools/ci/check_sweep.py` has not run on GitHub
-  (NOT_MEASURED)
-- Grade: MEASURED, ARGUED, GATED, NOT_MEASURED
+  `tools/ci/check_sweep.py` has run on GitHub's hosted runners and succeeded on both of its legs (ubuntu-24.04 and
+  ubuntu-24.04-arm) for main f9eb0ab4 and for the head of pull request #19, 16fd2b50 (MEASURED, a read of those
+  commits' check runs on 2026-12-16 and 2026-12-17 (UTC))
+- Grade: MEASURED, ARGUED, GATED
 - Proof again: now: FCLINK (rows B076 and B067) carries the proof to the printed C text of both shapes, and BITS32
   (row B074) to the widening and the result bits in its model; what the C text means (row B077), the processor's
   conversions (row B069) and the compiler and the processor (row B006) stay outside it
@@ -1197,7 +1199,7 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   runner's Linux CPython 3.12
 - Kind: trust
 - Covers beyond: the tests and their frozen predictions (MEASURED, `tools/ci/tests/run_all.py`); the owner's review
-  when he sets MK_ANCHOR_CI (ARGUED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); that on Linux the hook judges the
+  when they set MK_ANCHOR_CI (ARGUED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); that on Linux the hook judges the
   same starts and reads, some through other events, and does not see a read relative to a folder's descriptor, which
   shutil.rmtree makes there (ARGUED from the documentation of sys.addaudithook and of the audit events,
   `tools/ci/read_audit.py`)
@@ -1381,8 +1383,9 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Claimed in: `THEOREMS.md`, `docs/engineering/RAYLINE7.md`
 - Stop: Coq 8.20.1's kernel and coqchk (row B001), and the container image the three gates ran in; each gate ran on
   one host, on a copy of the folder tree; the image is not CI's (its library files differ from CI's expected
-  list, measured on one host), so the gate-log check against CI's list is not measured here: the pull request's
-  own CI run first exercises it
+  list, measured on one host), so the gate-log check against CI's list is not measured in those runs; CI's gate
+  job, which runs it, succeeded for the three folders on the head of pull request #19, 16fd2b50 (MEASURED, a read
+  of that commit's check runs on 2026-12-17 (UTC))
 - Kind: trust
 - Covers beyond: each gate held under its anchor, Print Assumptions exactly "Closed under the global context", every
   module rechecked by coqchk -norec with unsafe sections <none> (MEASURED, the consoles under

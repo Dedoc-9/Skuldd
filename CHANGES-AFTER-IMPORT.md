@@ -2234,3 +2234,36 @@ outside libraries, first held by a pull request's own run.
 | `tools/ci/tests/test_inventory.py` | 0fc0eb76c44d8075ced02f0bd474c976492aff2f17498370a511709cafd89158 |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-13.txt` | 8cb71d9b42921a400600d0dc6750062c3eb83283014ac27dff679d003ef2eada |
 | `tools/ci/tests/test_check_gate_log.py` | a44fabe059c521733421d95acb8971d3f323a40cd4f3be9f00a4d5db4d0fd74c |
+
+## The judge files brought up to date with the noaxiom tier's seven folders, two gate counts corrected, and the owner's pronoun in three (2026-12-17)
+
+Under the owner's rulings DC-2 (a) of 2026-12-16 and DC-3 (a) of 2026-12-17. Four judge files change:
+
+- `.github/workflows/mathkernel-linux.yml`: its top comment says the fifth gate form is on main since its pull
+  request, #12, merged, not "in scratch; a proposal";
+- `THEOREMS.md`:
+  - the noaxiom tier's sentence names its seven folders;
+  - the candidates add `CUBICSIGN`, `CUBESUM7`, `CUBICCLASS` and `CUBICACF`;
+  - the note on the noaxiom gates covers all seven: where each ran, and that CI's gate job, which runs the gate-log
+    check, succeeded for all seven on the head of #19;
+  - the rows of `cubicclass` and `cubicacf` give their gate counts under their anchors, 29 of 29 and 34 of 34. The
+    rows had the counts of a run with no anchor, 28 and 33, which the entry above gives as such; under an anchor
+    the gate adds the row "freeze list is the anchored one";
+  - the owner is they;
+- `BOUNDARIES.md`:
+  - row B002 claims four axioms for the flocq4 tier and none for the noaxiom tier;
+  - row B064 says the sweep job has run on GitHub and succeeded on both legs for main f9eb0ab4 and for #19's head
+    (its NOT_MEASURED grade is dropped);
+  - row B124 says CI's gate job succeeded for the three ray-line folders on #19's head;
+  - the owner is they;
+- `kernel/coq/ANCHORS.md`: the owner is they.
+
+Judge files change, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest before the
+push. No other file changes. The table lists each changed file with its sha256 before (at main, `cc98e14c`) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `THEOREMS.md` | d8344ca07f838b2046b9bdb39c3dac3aafe8e4c2ad48de5813b246d2d485cd22 | 4d1503f84e530d0b91faee5ea77a9a583bf24f8c1e6d4fb60b33f948c76d05bd |
+| `BOUNDARIES.md` | 5bf2a983b37509547c83ca2a32435883113f554b547f7ecd828dc542cc84a4b9 | 571091a96a1998d03513a790a55597ea3060d878acb3c9fb149e8ee84d13f759 |
+| `kernel/coq/ANCHORS.md` | 245df42c469818c1747e0d0c96397ccb3981b0ab36d75fd8f78ebde256b15481 | 4d49eb9eeff03e13dee301906094a655b71959584ec07706bcbe883b0cd14dbb |
+| `.github/workflows/mathkernel-linux.yml` | f83d0dc321c3a89757fd6f0d0bc315ecd7638e5441a57f8c9ed36fc9186fabc4 | 838fe0d03af7b17e80b6bd6fa37ac83191508492813d830dd12ae94d9bfb456c |

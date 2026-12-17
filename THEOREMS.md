@@ -13,13 +13,14 @@ checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the sta
 - Every closing theorem of the `flocq4` tier rests on exactly four axioms of Coq's standard library:
   `ClassicalDedekindReals.sig_not_dec`, `ClassicalDedekindReals.sig_forall_dec`,
   `FunctionalExtensionality.functional_extensionality_dep` and `Classical_Prop.classic`. The closing theorems of
-  the `noaxiom` tier (the folders `rayline7`, `rayline7s` and `rayline7w`) rest on none: their gate's Print
-  Assumptions row reads exactly "Closed under the global context".
-- **Approved as stated** means proved, and read by the owner, who confirms that each statement says what he meant and
-  is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
+  the `noaxiom` tier (the folders `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass` and
+  `cubicacf`) rest on none: their gate's Print Assumptions row reads exactly "Closed under the global context".
+- **Approved as stated** means proved, and read by the owner, who confirms that each statement says what they meant
+  and is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
 - **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements,
-  the four of `sincos32c`, and `RAYLINE7`, `RAYLINE7S` and `RL7_CODE` (`rayline7`, `rayline7s`, `rayline7w`).
+  the four of `sincos32c`, `RAYLINE7`, `RAYLINE7S` and `RL7_CODE` (`rayline7`, `rayline7s`, `rayline7w`), and
+  `CUBICSIGN`, `CUBESUM7`, `CUBICCLASS` and `CUBICACF` (`cubicsign`, `cubesum7`, `cubicclass`, `cubicacf`).
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
   `BOUNDARIES.md`, one row per stop. `tools/ci/check_boundaries.py` holds every statement of the proved table below
@@ -96,12 +97,14 @@ dabd37fa held); no CI run on a push or a pull request does, and coqchk's strict 
 
 - `sincos32c`, 88 of 88: `a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12`
 
-The gates of the three `noaxiom` rows ran on 2026-12-14 (UTC) on one host, each on a copy of the folder tree, each
-given its folder's `FROZEN5.txt` sha256 as its anchor; they use the fifth form of the folder gate, `gate/gate5.py`
-(the fourth form with a tier whose identity row accepts only the closed line), and their consoles are under
-`kernel/records/rayline7/`. The local image is not CI's: its library files differ from CI's expected list
-(measured), so CI's gate-log check against that list is not measured for these runs; the pull request's own
-CI run first exercises it.
+The gates of the seven `noaxiom` rows use the fifth form of the folder gate, `gate/gate5.py` (the fourth form with a
+tier whose identity row accepts only the closed line). Those of `rayline7`, `rayline7s` and `rayline7w` ran on
+2026-12-14 (UTC) on one host, each on a copy of the folder tree, each given its folder's `FROZEN5.txt` sha256 as its
+anchor, and their consoles are under `kernel/records/rayline7/`. Those of `cubicsign`, `cubesum7`, `cubicclass` and
+`cubicacf` ran on one host before their pull requests; their consoles are not in this tree. The local image is not
+CI's: its library files differ from CI's expected list (measured), so CI's gate-log check against that list is not
+measured for these local runs. CI's gate job, which runs that check, succeeded for all seven folders on the head of
+the pull request that added `cubicclass` and `cubicacf` (#19, commit 16fd2b50, every check run succeeded).
 
 | Folder | Statement (`MKF.` …) | Statement file | Closing theorem (`MKF.` …) | Gate |
 |---|---|---|---|---|
@@ -134,8 +137,8 @@ CI run first exercises it.
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
 | `cubicsign` | `cubicsign.CUBICSIGN_Statement.CUBICSIGN` | `cubicsign/CUBICSIGN_Statement.v` | `cubicsign.Closed.cubicsign_holds` | 28 of 28 |
 | `cubesum7` | `cubesum7.CUBESUM7_Statement.CUBESUM7` | `cubesum7/CUBESUM7_Statement.v` | `cubesum7.Closed.cubesum7_holds` | 28 of 28 |
-| `cubicclass` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | `cubicclass/CUBICCLASS_Statement.v` | `cubicclass.Closed.cubicclass_holds` | 28 of 28 |
-| `cubicacf` | `cubicacf.CUBICACF_Statement.CUBICACF` | `cubicacf/CUBICACF_Statement.v` | `cubicacf.Closed.cubicacf_holds` | 33 of 33 |
+| `cubicclass` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | `cubicclass/CUBICCLASS_Statement.v` | `cubicclass.Closed.cubicclass_holds` | 29 of 29 |
+| `cubicacf` | `cubicacf.CUBICACF_Statement.CUBICACF` | `cubicacf/CUBICACF_Statement.v` | `cubicacf.Closed.cubicacf_holds` | 34 of 34 |
 
 <details>
 <summary>What the gate counts and the harness show, and what they do not</summary>
