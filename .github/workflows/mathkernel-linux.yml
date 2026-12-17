@@ -26,8 +26,8 @@
 #              with --recheck; checks the gate's log (tools/ci/check_gate_log.py: the anchored row, HELD n of n, every
 #              outside library checked in this run and none taken from a log, each with the sha256 CI expects, the
 #              closure complete); and writes its run record (tools/ci/run_record.py). (The two gate forms,
-#              2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner
-#              sets MK_ANCHOR_CI: a matrix entry holding "form":"5", which the inventory writes for a folder whose
+#              2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged: a matrix
+#              entry holding "form":"5", which the inventory writes for a folder whose
 #              gate.json names the tier noaxiom, is gated with gate/gate5.py on its FROZEN5.txt and keeps out5; every
 #              other entry with gate/gate4.py on its FROZEN4.txt and keeps out4, as before. GATE_FORM carries the
 #              form, 4 when the entry names none; the log check and the run record choose the form from the tree's
