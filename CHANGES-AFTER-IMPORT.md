@@ -2267,3 +2267,73 @@ push. No other file changes. The table lists each changed file with its sha256 b
 | `BOUNDARIES.md` | 5bf2a983b37509547c83ca2a32435883113f554b547f7ecd828dc542cc84a4b9 | 571091a96a1998d03513a790a55597ea3060d878acb3c9fb149e8ee84d13f759 |
 | `kernel/coq/ANCHORS.md` | 245df42c469818c1747e0d0c96397ccb3981b0ab36d75fd8f78ebde256b15481 | 4d49eb9eeff03e13dee301906094a655b71959584ec07706bcbe883b0cd14dbb |
 | `.github/workflows/mathkernel-linux.yml` | f83d0dc321c3a89757fd6f0d0bc315ecd7638e5441a57f8c9ed36fc9186fabc4 | 838fe0d03af7b17e80b6bd6fa37ac83191508492813d830dd12ae94d9bfb456c |
+
+## The joined turns statement: the folder sincos32j, of the flocq4 tier (2026-12-18)
+
+Under the owner's rulings JL-1 (a) and JL-2 (a) of 2026-12-18. Added (no file before): the folder
+`kernel/coq/sincos32j/`, gated in the fourth form (tier flocq4), which depends on `f32` and `sincos32c`.
+
+- `SINCOS32_CR_Joined_Statement.v`: SINCOS32_CR_JOINED_OF_CLEAR reads `sincos32c`'s kernel crq as two functions
+  on Flocq's binary32 floats (encode with Bits.bits_of_b32, run crq, decode with Bits.b32_of_bits) and says that,
+  if `sincos32c`'s finite check CRQ_CLEAR holds, at every finite input of value v both results are finite, with
+  the values RN32 (sin (2 pi v)) and RN32 (cos (2 pi v)), RN32 being Flocq's rounding to binary32 with ties to
+  even (J_VALUE); that a zero sine carries the input's sign and a zero cosine is +0 (J_ZERO); and that every
+  infinity and NaN gives the pattern 7FC00000 for both (J_NONFINITE). The file was frozen before any proof of it
+  was written; `FROZEN.txt`, a note, carries its sha256, which the owner computed before the proof's first run,
+  and that freeze's scratch record.
+- `Joined.v`: `joined_of_cr`, that `sincos32c`'s SINCOS32_CR implies SINCOS32_CR_JOINED, from thirteen lemmas;
+  the lemmas and the theorem each end in Qed. Among the lemmas: a number of format32 below 2^128 is a finite
+  pattern's value, and the binary32 number strictly nearest to a real is its RN32.
+- `Closed.v` (the closing theorem `sincos32_cr_joined_of_clear_holds`, from `sincos32c`'s
+  `sincos32_cr_of_clear_holds`) and `Identity.v`: Print Assumptions of the identity is exactly the tier's four
+  axioms.
+- `gate.json`, `FROZEN4.txt` and nine plants: J_VALUE without its premise that the input is finite, the sine
+  rounded down for rounded to nearest, a zero cosine with the input's sign, and the sine's NaN pattern 7FC00001
+  (each refused where `Joined.v` is compiled against the planted statement); `joined_of_cr` and the lemma
+  `j_pattern_of` ending with Admitted, `j_nearest_is_rn` as an Axiom, and the closing theorem from False by a
+  recursion whose termination check is switched off (each refused where Print Assumptions is read); and
+  `Closed.v` stating True under the closing theorem's name (refused where `Identity.v` is compiled).
+
+Changed: in `THEOREMS.md`, the folder's row in the proved table, its gate's paragraph, a table note, the
+Candidate sentence, and a row in the Successors table with the sentence before it (SINCOS32_CR_JOINED_OF_CLEAR
+adds to SINCOS32_CR_OF_CLEAR); a row in `kernel/coq/ANCHORS.md` (`MK_ANCHOR_SINCOS32J`, the sha256 of the
+folder's `FROZEN4.txt`); in `BOUNDARIES.md`, row B123 (its Stop no longer says that no statement of this tree
+joins the two in Flocq's words, and its Proof again is now) and three new rows, B138 to B140 (trust, input
+class, model); the inventory test's predictions again, with the folder's rows (`PREDICTIONS-inventory-23.txt`,
+listed in `test_inventory.py`); the gate-log test's cases of the folder (`PREDICTIONS-check_gate_log-repo-14.txt`,
+listed in `test_check_gate_log.py`). No other file changes but this one.
+
+The gate in a local image (not CI's), with --recheck and the owner's anchor: SINCOS32J GATE4 HELD: 101 of 101, on one
+host; its console is not in this tree. Prior work: CORE-MATH's correctly rounded binary32 `sinpif`, in the GNU C
+Library since 2025, whose review confirms every binary32 input correctly rounded in every rounding mode on x86-64
+(the README's prior-work table); this statement is a theorem about another kernel, for ties to even only, resting
+on CRQ_CLEAR, and was not compared with a formalization in another prover. Not shown: that CRQ_CLEAR holds (the
+long gate of `kernel/longgate/sincos32c/` checks it; this folder's gate does not); what a NaN input's payload or
+sign becomes; another rounding mode, or the exception flags; any program, compiler or device; CI's hashes of the
+outside libraries, first held by a pull request's own run.
+
+| File | sha256 |
+|---|---|
+| `kernel/coq/sincos32j/Closed.v` | 69e0e54fd060f2d8868211f485e3ac727ab20e6300d4f535966ea47343eee067 |
+| `kernel/coq/sincos32j/FROZEN.txt` | 86eebcdda0cf0006112d03ca69df154345a9cebed49c69b11532806a228da259 |
+| `kernel/coq/sincos32j/FROZEN4.txt` | 876ac6cf6e257f4ca1e7c311e29ea0c77791a69458f757e0a69b76150ce4ca9a |
+| `kernel/coq/sincos32j/Identity.v` | 19b95a178b51c2973a46180c817c70022d1414f45d758c1ea9d8a958d02498b7 |
+| `kernel/coq/sincos32j/Joined.v` | 96ee0e2c90d4331f62b8e75aee8b7ac1ab463a5a4294eef8d3e57b9e5f502cfc |
+| `kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v` | a4beaf8ec83417659384412500a2afebbcaa8a11cab2e174baa9d230f9f739b1 |
+| `kernel/coq/sincos32j/gate.json` | 6d3f0fe49cd1ff5959af08fa73a1406de51d2651384b9dd64c2f971ffa9566a4 |
+| `kernel/coq/sincos32j/plants/Closed_guard.v` | 8171b436dc5dafaf3a8156e70fb89405995e0a3317718bc4c2890c3766a812c9 |
+| `kernel/coq/sincos32j/plants/Closed_other_statement.v` | 4133800027ecabfa5e147f38941a2a33112ec9f44d18ff61d7c945ac1d47fcc0 |
+| `kernel/coq/sincos32j/plants/Joined_admitted_part.v` | a7a105de3ab52089e245b072bb31c05ba613bc60cc024813f7fe2ddf4ec9faf9 |
+| `kernel/coq/sincos32j/plants/Joined_admitted_top.v` | f3a55aa57b5313b03bee9556029935f17d5201bf247d7f104e2ae4076d9376a2 |
+| `kernel/coq/sincos32j/plants/Joined_axiom_step.v` | f4f8a61a01a9543c7cef2400df88d6cf35b997f67511e759cd146ae59b30f57b |
+| `kernel/coq/sincos32j/plants/SINCOS32_CR_Joined_Statement_concl_cos_zero_signed.v` | 710ed9225aa65c56a4e2bbb99ca821c67fc6885520948e551324e56d2af6ba7c |
+| `kernel/coq/sincos32j/plants/SINCOS32_CR_Joined_Statement_concl_nonfinite_payload.v` | 327c9cb1833e50fe48392c3c89dd4512b21b0ecc6bc5fa08fd714c5185b7e53f |
+| `kernel/coq/sincos32j/plants/SINCOS32_CR_Joined_Statement_concl_value_rd.v` | aaa0d2cbcce0d88d8e36fd02e5d1ee00b5b3c76faeaab642b6175a9e3b210529 |
+| `kernel/coq/sincos32j/plants/SINCOS32_CR_Joined_Statement_prem_value_all.v` | 1153ea3c927fdd26e616aba62ac980a2e68961902a06c0d7c167b4a4fff64b0f |
+| `THEOREMS.md` | 1653b2451f721692e6d9758e6db66137d2ddfb4f48abaaa7a0ad6401b86601ba |
+| `kernel/coq/ANCHORS.md` | 9daa51edefeca0825334e330b25f0686654e0a13c860ee0146a62e03c27ab60e |
+| `BOUNDARIES.md` | 4b1350a0056208fcf0804d8dd18c78a457888ea3cf6c39e4ab02084b322062ff |
+| `tools/ci/tests/PREDICTIONS-inventory-23.txt` | 07231779b68e40bf9518b94010f625b7da2b413aca363b955c82b81991a6356a |
+| `tools/ci/tests/test_inventory.py` | 977e8def11369d57314695f616c2edd43e59b071e1bfed787e67b1792a4fd338 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-14.txt` | 68425a6077e4d8193e585c425ee62c97a35bc97cfad36726f836203e68004733 |
+| `tools/ci/tests/test_check_gate_log.py` | 6f22827532bcc13bc49f3ddc446b39895a06cec0bf3cfcb6bd0b418394c4f4ef |
