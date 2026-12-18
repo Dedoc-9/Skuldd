@@ -11,12 +11,13 @@ One repository holding three subsystems that were built apart and are meant to s
   integer arithmetic), a Coq model of two Direct3D square-root kernels on 32-bit words, and statements about finite
   structures and integers (the ray line over F_7, cubic classes modulo primes, sums of two cubes modulo 7). Their
   statements are checked in Coq 8.20.1 (`kernel/coq`) in two tiers: flocq4, with Flocq 4.2.1 and exactly four axioms
-  of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), and noaxiom, five folders with no axiom
-  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). Twenty-three of the thirty-two statement files declare that they were
+  of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), and noaxiom, seven folders with no axiom
+  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). Twenty-five of the thirty-five statement files declare that they were
   written before their proofs (`order32`'s: before any proof script, after a prose outline of its proof), which this
   tree does not show; `compose`'s says it makes no such claim; `sincos32i`'s, `sincos32z`'s, `dxsqrt32`'s, the four
-  of `sincos32c` and `cubesum7`'s say nothing of it in their headers. With them are the gates, plants and canaries
-  that test them (`kernel/coq/gate`, `kernel/hardening`). `kernel/evidence/` is withheld with the law draft;
+  of `sincos32c`, `sincos32j`'s and `cubesum7`'s say nothing of it in their headers. With them are the gates,
+  plants and canaries that test them (`kernel/coq/gate`, `kernel/hardening`). `kernel/evidence/` is withheld with
+  the law draft;
   the exhaustive sweeps of kernel functions in this tree are Verðandi's records for sqrt32, rsqrt32 and exp32 (narrow
   was swept at five binary64 values per finite binary32 number, except the values of magnitude at or above the
   largest binary32 number), under `verdandi/mathkernel/F32/orl/`, and the records of the floor32 and ceil32 sweeps

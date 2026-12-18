@@ -2337,3 +2337,42 @@ outside libraries, first held by a pull request's own run.
 | `tools/ci/tests/test_inventory.py` | 977e8def11369d57314695f616c2edd43e59b071e1bfed787e67b1792a4fd338 |
 | `tools/ci/tests/PREDICTIONS-check_gate_log-repo-14.txt` | 68425a6077e4d8193e585c425ee62c97a35bc97cfad36726f836203e68004733 |
 | `tools/ci/tests/test_check_gate_log.py` | 6f22827532bcc13bc49f3ddc446b39895a06cec0bf3cfcb6bd0b418394c4f4ef |
+
+## Six documents brought up to date with the noaxiom tier's seven folders and the joined turns statement (2026-12-18)
+
+Under the owner's ruling JL-2 (a) of 2026-12-18. Brings six documents up to date with the tree as it stands after
+the folders `cubicclass` and `cubicacf` (#19) and `sincos32j` landed; the counts are this tree's, `sincos32j`
+counted:
+
+- `README.md`: the parts table counts twenty-eight statement files in the flocq4 tier and seven in the noaxiom
+  tier; the tiers' ranges of rows end at `sincos32j` and `cubicacf`; the folder table and the reading aid gain
+  `sincos32j`, `cubicclass` and `cubicacf`; the candidates and the outside readings count them; the gate bullets
+  add `sincos32j`'s gate, the anchored counts CUBICCLASS 29 of 29 and CUBICACF 34 of 34, and the Linux CI's run
+  on main at cc98e14c (run 49961931942); where the statements stop names rows B124 to B140; the prior-work table
+  gains rows for `sincos32j`, `cubicclass` and `cubicacf`, each graded as its row says;
+- `AGENTS.md`: noaxiom, seven folders; twenty-five of the thirty-five statement files declare that they were
+  written before their proofs, and `sincos32j`'s header says nothing of it;
+- `docs/GUARANTEES-LEDGER.md`: G1's rows count twenty-eight and seven statement files and their candidates;
+  section 1 gains rows for `sincos32j`, `cubicclass` and `cubicacf`; the Linux CI's row adds main at cc98e14c;
+  a row for `sincos32j`'s gate on one host; the noaxiom gates' row adds CUBICCLASS and CUBICACF; the rows of
+  outside readings name `SINCOS32_CR_Joined_Statement.v` and the noaxiom tier's seven files (none);
+- `docs/paper/SYSTEM-GUARANTEES.md`: thirty-five statement files, twenty-eight and seven, fourteen of them
+  candidates; the owner holds the statement hashes of twenty-one folders; G1 and G6; the paragraphs on what has
+  run name `sincos32j`'s gate and the run on main at cc98e14c; its last-revised date;
+- `kernel/notes/LIMITATIONS.md`: a section on `cubicclass` and `cubicacf`; Everything counts thirty-five
+  statements, fourteen candidates and twenty-two statement files with no outside reader, names the run on main
+  at cc98e14c, and says how `sincos32j`'s gate ran;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: a note on the fifth form's two newer folders and on main at
+  cc98e14c; the earlier text stays as written.
+
+No judge file changes, so the CI judge's digest stays as the commit before this one leaves it. No other file
+changes. The table lists each changed file with its sha256 before (at main, `9e355939`) and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | a135456990749e566bfed9a929499bfb53ae30366a26180635a7edadf2e3d9f4 | 01949a973d534d98806896526441f0d33cfdd9fea63df8fb336a1878f26e501e |
+| `AGENTS.md` | 6af2092cf156fe98ecca3866917537177bb3a3c8744748d5dc8c482fd51ad9f4 | 51b0e0f6c8b67461fe2d066d7c6a5f4717669d0d7f93a93adb7c4158bc80a70c |
+| `docs/GUARANTEES-LEDGER.md` | a70ca387fc63deb76f19985b4d7280b03767153615e3b5498f3a8b8e9af098e6 | 77c913ba183e0f5345ae7d5e44f485eb5d3e132c1ee243c25ce413ecea2bddb6 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 8007017371cb458c35e051ae98e9ec93a04bfeff9371975fb226dcf526de786b | 8d4f0e3c8f1810e5508f5e92992a98d6cd35b3364e9d84c010a535d07c29ba32 |
+| `kernel/notes/LIMITATIONS.md` | 099c216b0760a74b43f9e2ebe2cff4cdc276d38d273f1596be1f488329f53b93 | cc6c8a20abc7a40deea334b7bc2ec4dbfc2ff88f289f49dc99fa77470bb2803c |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | d0ac4e489f5353a59096ac19b0f5178c6388e5b69bcd95b2f4172f4e5ebd3904 | 09bd79d8141deee349bc2afbec9c5b8be0d30a871d110664ee3c19d9b7f641db |
