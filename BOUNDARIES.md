@@ -696,14 +696,16 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Claim: `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ`, `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`
 - Claimed in: `THEOREMS.md`, `docs/engineering/SINCOS32C.md`
 - Stop: SINCOS32_CR reads a pattern by its own value32; CRQ_VALUE_FLOCQ ties value32 to Flocq's binary32 decoding
-  at finite patterns only, and no statement of this tree joins the two into SINCOS32_CR in Flocq's words
+  at finite patterns only, and neither statement joins the two into SINCOS32_CR in Flocq's words
 - Kind: trust
 - Covers beyond: at every finite pattern value32 is Flocq's B2R of b32_of_bits, the functions through which bits32's
   statement reads a pattern (GATED, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ`); the sign bit, the infinities
   and the NaNs are read in value32's own words (CRQ_ZERO and CRQ_NONFINITE); that Flocq's decoding is IEEE 754's is
-  row B005's trust
+  row B005's trust; the joined statement reads crq's results as Flocq's binary32 floats and states their values,
+  a zero result's sign and the NaN in Flocq's words, if CRQ_CLEAR holds (GATED,
+  `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR`)
 - Grade: GATED
-- Proof again: later: the composed statement does not land with this folder (ruling SC-1 (a))
+- Proof again: now: the joined statement of `kernel/coq/sincos32j/` covers it (rows B138 to B140)
 
 ## 3. RTI32, ORDER32, BITS32 and FCLINK: what each adds to FLOOR32 and CEIL32, and where it stops
 
@@ -1551,5 +1553,50 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   CUBICCLASS's labels
 - Kind: model
 - Covers beyond: the statement file (`kernel/coq/cubicacf/CUBICACF_Statement.v`), read there by its author only
+- Grade: ARGUED
+- Proof again: never: a model is chosen, not proved
+
+### B138 SINCOS32_CR_JOINED_OF_CLEAR: the finite check CRQ_CLEAR, as for SINCOS32_CR_OF_CLEAR
+- Claim: `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR`
+- Claimed in: `THEOREMS.md`
+- Stop: the statement is an implication: SINCOS32_CR_JOINED holds if the finite check CRQ_CLEAR of
+  `kernel/coq/sincos32c/CRQ_Clear.v` holds; its proof passes through `sincos32c`'s SINCOS32_CR_OF_CLEAR, so it
+  rests on CRQ_CLEAR exactly as that statement does, and no folder gate checks CRQ_CLEAR
+- Kind: trust
+- Covers beyond: what covers CRQ_CLEAR is row B119's: the long gate of `kernel/longgate/sincos32c/` and its hosted
+  run (MEASURED, `kernel/records/sincos32c/hosted-1/verdict.txt`), whose slices coqchk's strict check has checked on
+  one host only (NOT_MEASURED); the folder's gate (`kernel/coq/sincos32j/gate.json`) requires Print Assumptions
+  to be exactly the tier's four axioms, so CRQ_CLEAR stays a hypothesis and is assumed nowhere (GATED,
+  `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR`)
+- Grade: GATED, MEASURED, NOT_MEASURED
+- Proof again: later: as for row B119, no CI run on a push or a pull request gates the slices
+
+### B139 SINCOS32_CR_JOINED: the input class (crq at the patterns of Flocq's binary32 floats)
+- Claim: `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR`
+- Claimed in: `THEOREMS.md`
+- Stop: the statement quantifies over Flocq's binary32 floats x and runs crq, a function on the integers, at
+  Bits.bits_of_b32 x only; of crq at any other integer it says nothing, and that Bits.bits_of_b32 reaches every
+  32-bit pattern is Flocq's, not stated here; every NaN is one class, whose results it states (the pattern
+  7FC00000 twice) whatever the input's payload or sign
+- Kind: input class
+- Covers beyond: at every 32-bit pattern the transcription crqlc of `kernel/coq/sincos32c/crql.h` returns crq's
+  pair (GATED, `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`), so where the statement speaks of crq it speaks of what
+  crqlc returns
+- Grade: ARGUED, GATED
+- Proof again: never: the class is every binary32 input, and an integer outside 32 bits is no binary32 pattern
+
+### B140 SINCOS32_CR_JOINED: the model (crq read through Flocq's encoding, RN32, and no program)
+- Claim: `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR`
+- Claimed in: `THEOREMS.md`
+- Stop: the kernel's two functions are read on Flocq's binary32 floats through Flocq's Bits.bits_of_b32 and
+  Bits.b32_of_bits; a result's value is compared with RN32, Flocq's rounding with FLT_exp (-149) 24 and ties to
+  even, which has no overflow and no infinity; it names no other rounding mode and no exception flag; and it is
+  about crq, a Coq function, not about a C or HLSL text, a compiler, a device or another kernel (the faithful
+  kernel of `sincos32` is not raised)
+- Kind: model
+- Covers beyond: that Flocq's decoding is IEEE 754's is row B005's trust; the statement file
+  (`kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v`) says how RN32 is read and why every result J_VALUE
+  speaks of is finite, read there by its authors only; that crqlc follows crql.h, and what compilers and devices
+  compute from it, are rows B121 and B122
 - Grade: ARGUED
 - Proof again: never: a model is chosen, not proved
