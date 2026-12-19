@@ -15,7 +15,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `docs/engineering/SINCOS32C.md`, `kernel/longgate/sincos32c/README.md`,
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
-`demo/dxsqrt32/` (its comments and hash lists),
+`demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, and the comments of
 `.github/workflows/`). One row stands for one
@@ -1140,6 +1140,26 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   not in this tree)
 - Grade: MEASURED, DECLARED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B141 The DXIL gate of crql.h's shader, on one host
+- Claim: crql.h compiled as a compute shader passes the rules of the DXIL gate of demo/dxsincos32c, the count of
+  each of its operations equals its pinned list, and eleven plants are each refused by the rule they were made for
+- Claimed in: `docs/engineering/SINCOS32C.md`, `README.md`, `CHANGES-AFTER-IMPORT.md`, `demo/dxsincos32c/gate_crql.py`
+- Stop: the listing of one compiled blob, from one release of DXC (1.8.2502.11), on one host, in one run; the gate
+  dispatches nothing, so no device, no driver and no time; its rules read the listing line by line with patterns
+  and are not a model of DXIL; it has no rule on compare predicates; a plant shows that a rule can refuse one
+  form, not every form, and eight of the gate's refusals have no plant in its self-test; it names crql.h by its
+  sha256 and does not compare it; no CI run compiles a shader
+- Kind: layer
+- Covers beyond: the gate's self-test held 14 of 14 rows and its check 6 of 6 rows, PASS, with the kernel shader's
+  blob of sha256 ac3049fe2b9e7876e13a41566e0c77a2839592f78565c119d912a4f177b2a464 (MEASURED, one run of 2026-12-19
+  UTC, console sha256 2723499d3b55ad6d54b486b53f58d3d18900bfeeb0be708ebc2961ff2119404a, not in this tree; the gate
+  and its pinned lists are `demo/dxsincos32c/gate_crql.py` and `demo/dxsincos32c/pins/K-O0.txt`); seven of the
+  eight refusals without a plant were probed outside this tree in the same run, each probe refused (MEASURED,
+  the same console); the device runs of crql.h are row B122's, and this gate adds none; another release of DXC,
+  another host, the driver's compiler and latency on a device (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a compiler's output is measured, not proved, inside the project (row B006)
 
 ## 5. The other guarantees and measured sentences
 

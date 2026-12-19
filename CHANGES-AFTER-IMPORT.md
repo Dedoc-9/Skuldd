@@ -2376,3 +2376,51 @@ changes. The table lists each changed file with its sha256 before (at main, `9e3
 | `docs/paper/SYSTEM-GUARANTEES.md` | 8007017371cb458c35e051ae98e9ec93a04bfeff9371975fb226dcf526de786b | 8d4f0e3c8f1810e5508f5e92992a98d6cd35b3364e9d84c010a535d07c29ba32 |
 | `kernel/notes/LIMITATIONS.md` | 099c216b0760a74b43f9e2ebe2cff4cdc276d38d273f1596be1f488329f53b93 | cc6c8a20abc7a40deea334b7bc2ec4dbfc2ff88f289f49dc99fa77470bb2803c |
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | d0ac4e489f5353a59096ac19b0f5178c6388e5b69bcd95b2f4172f4e5ebd3904 | 09bd79d8141deee349bc2afbec9c5b8be0d30a871d110664ee3c19d9b7f641db |
+
+## The DXIL gate of the turns kernel's shader: the folder demo/dxsincos32c (2026-12-19)
+
+Under the owner's rulings TG-1 (a) and TG-2 (a) of 2026-12-19. Adds `demo/dxsincos32c/`, a gate for
+`kernel/coq/sincos32c/crql.h` compiled as a compute shader, in the manner of `demo/dxsqrt32/`. No file of `kernel/`
+changes: `crql.h`, `crql_consts.inc` and every frozen or statement file keep their bytes.
+
+- `demo/dxsincos32c/gate_crql.py`: the rules of `demo/dxsqrt32/gate2.py` as the authors' workspace fitted them to
+  this kernel (it has no floating-point operation and no intrinsic of its own, so both are refused outright), and
+  two more: in the shader's one function an integer type other than i1, i8 and i32 is refused, and so is an undef
+  value, except in the three value operands that the store call's write mask leaves out. Its check has six rows and
+  its self-test 14, with one plant for each of the two new rules. Its header lists the refusals that have no plant
+  and says that it has no rule on compare predicates;
+- `demo/dxsincos32c/crql_k.hlsl`, `crql_one.hlsl`, `crql_c0.hlsl` and `crql_c1.hlsl`: the kernel's shader, a plant
+  with one result bit flipped, and two controls the gate must refuse (a division, a floating-point square root).
+  Each includes `crql.h` from its own folder;
+- `demo/dxsincos32c/pins/K-O0.txt` and `ONE-O0.txt`: the pinned operation lists of the first two, 7,662 and 7,670
+  operations, byte for byte as the authors' workspace pinned them with DXC 1.8.2502.11;
+- `docs/engineering/SINCOS32C.md`: a section, "The DXIL gate of the kernel's shader", with the run's results, what
+  the gate does not show and its nearest prior work;
+- `README.md`: a row for the folder in the table of programs and a row in the table of folders;
+- `BOUNDARIES.md`: row B141, the gate on one host, and `demo/dxsincos32c/` (its comments) in the list of what the
+  map covers.
+
+What ran, on one host on 2026-12-19 UTC: the gate's self-test held 14 of 14 rows and its check 6 of 6 rows, PASS,
+on the files this entry lists (MEASURED; console sha256
+2723499d3b55ad6d54b486b53f58d3d18900bfeeb0be708ebc2961ff2119404a, not in this tree). The run dispatched nothing: it
+adds no device run and no latency figure, and no CI run compiles a shader.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+before the push. No other file changes. The first table lists each new file with its sha256; the second lists each
+changed file with its sha256 before (at main, `961b730b`) and after.
+
+| New file | sha256 |
+|---|---|
+| `demo/dxsincos32c/gate_crql.py` | 4d4dae7cb82cf0d9f1e6d6a218a66819bc8cb9c3d9f7a164076d0fb0910afd07 |
+| `demo/dxsincos32c/crql_k.hlsl` | df239f2f552cea0f0b2b8f72c6adb2c3d753432443e9ac4a591b2bccae98f970 |
+| `demo/dxsincos32c/crql_one.hlsl` | c9f2794cfc0313b099a72fcfd4a3d2c3743010db9f189a830ec79369c02045ed |
+| `demo/dxsincos32c/crql_c0.hlsl` | d77202d5440a445d639812347041f11368310039e450fe803d6b2c37914de221 |
+| `demo/dxsincos32c/crql_c1.hlsl` | 3013869882b40d00312cea1156ad8d8f4d3b8fc8776186c248cbd7c35faf72c8 |
+| `demo/dxsincos32c/pins/K-O0.txt` | 8d4becdaeb0f23ef92a9ec4261b6e6d3aaf20f944442a0dcce76462adada7319 |
+| `demo/dxsincos32c/pins/ONE-O0.txt` | 3d216712961e48d5ec0a562447b99609442a93e8303e7c58519056b7436664b4 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 01949a973d534d98806896526441f0d33cfdd9fea63df8fb336a1878f26e501e | 1ef911240b209fb4f3b3d0acf94189d8ac3e77a4e84bba39e84e4820122237f4 |
+| `BOUNDARIES.md` | 4b1350a0056208fcf0804d8dd18c78a457888ea3cf6c39e4ab02084b322062ff | 196b02441c66d47615d7d6c0e8d143c0cf691b417781367490031e21e6723762 |
+| `docs/engineering/SINCOS32C.md` | 4a672064e501834fa4f1034d06a5056fe223bd64c7e00dd6fe79065386077cd9 | 3661bec787709fc88aec1baa1f2529d2703250c4a13b600b0d3128757c3d4c20 |

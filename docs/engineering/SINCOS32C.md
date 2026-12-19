@@ -93,6 +93,70 @@ every input (MEASURED, row B122, which names each console by sha256).
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` says what crql.h's header and its constants file's record no longer
 say right, without changing their bytes.
 
+## The DXIL gate of the kernel's shader
+
+`demo/dxsincos32c/` holds a gate for crql.h compiled as a compute shader, in the manner of `demo/dxsqrt32/`:
+`gate_crql.py`, four shaders and two pinned operation lists. A row of the gate compiles one shader with DXC at -O0,
+reads the listing of the exact blob and refuses it unless its one function passes every rule and the count of each
+operation equals the shader's pinned list. The rules refuse: a compile error or warning; a listing with more than
+one function; a division or a remainder; a floating-point type,
+conversion or fast-math flag; the flags nsw, nuw and exact; an intrinsic outside the four the wrapper needs; a shift
+amount that is neither a constant from 0 to 31 nor masked to 31; a variable index outside the two constant tables;
+an integer type other than i1, i8 and i32; an undef value, except in the three value operands that the store
+call's write mask leaves out; the DisableOptimizations bit; and a container whose validator digest is zeroed or a
+bypass. A lint refuses a function of crql.h without the `crql_` prefix. The gate reads
+`kernel/coq/sincos32c/crql.h` in place and changes no file of `kernel/`.
+
+On one host, with DXC 1.8.2502.11, in one run of 2026-12-19 UTC (MEASURED; console sha256
+2723499d3b55ad6d54b486b53f58d3d18900bfeeb0be708ebc2961ff2119404a, kept outside this tree; `BOUNDARIES.md` row
+B141):
+
+- the self-test held 14 of 14 rows: the kernel shader passes every rule, its container's digest passes and the lint
+  is clean; and eleven plants are refused, each by its rule: six changes to the kernel's listing (an unmasked shift
+  amount, the DisableOptimizations bit, a nuw flag, a variable index into a local array, a 64-bit multiply, an undef
+  operand of an add), two control shaders (a division, a floating-point square root), a zeroed digest, a bypass
+  digest, and a function without the prefix added to a copy of the kernel text;
+- the check held 6 of 6 rows, PASS: the kernel shader is accepted against its pinned list of 7,662 operations, and
+  a copy with one result bit flipped against its own list of 7,670; that copy against the kernel's list, the two
+  control shaders and the kernel shader compiled at -Od are refused;
+- the kernel shader's blob has the sha256 ac3049fe2b9e7876e13a41566e0c77a2839592f78565c119d912a4f177b2a464. The
+  authors' workspace's list of device runs names a blob of that sha256 for a verify run on a hardware adapter and
+  for one on the software rasterizer (READ there on 2026-12-19; the list is not in this tree, and which of row
+  B122's runs it names was not traced).
+
+The two pinned lists are the ones the authors' workspace pinned on 2026-11-28 with the same release of DXC, byte
+for byte (READ: the workspace's pin record, which gives the kernel shader's blob and the plant's the sha256 this
+run measured; the record is not in this tree). The four shaders differ from the workspace's in their comments and
+in the path of their include line, and the blobs of this run's six rows have the sha256 that the workspace's
+shaders compiled to earlier on the same day (MEASURED; they were predicted before the gate first ran on these
+shaders).
+
+What the gate does not show:
+
+- Anything on a device or a driver: it dispatches nothing. The device runs of crql.h are row B122's, and this
+  section adds none. Latency on a device is NOT_MEASURED.
+- Anything about another release of DXC, or about the driver's compiler that turns DXIL into machine code.
+- That its rules are complete, or that each refuses all it is meant to. They read the listing line by line with
+  patterns; they are not a model of DXIL. A plant shows that a rule can refuse one form, not every form. Eight of
+  the gate's refusals have no plant in its self-test: a compile error or warning, the flags nsw and exact, a
+  fast-math flag, an intrinsic outside the four, a constant shift amount outside 0 to 31, a second function, and an
+  undef in the store call where the rule forbids it. All but the first were probed on changed copies of the
+  listing, outside this tree, in the same run, and each probe was refused (MEASURED, the same console); this tree
+  does not repeat those probes. It has no rule on compare predicates: the pinned lists count icmp without its
+  predicate.
+- That the kernel text is the file it names: the gate's header names crql.h by its sha256 and the gate does not
+  compare it. The folder gate of `kernel/coq/sincos32c` pins crql.h.
+- A check on every push or pull request: no CI run compiles a shader; the gate runs where DXC is installed.
+
+Nearest prior work: the gate of the square-root kernels, `demo/dxsqrt32/gate2.py`, whose prior work
+`docs/engineering/DXSQRT32.md` lists. This gate keeps that gate's rules, except that it allows no floating-point
+operation and no intrinsic of the kernel's own, and it adds four refusals: a variable index outside the constant
+tables and a second function, both from the gate the authors' workspace ran on this kernel, and, added with this
+folder, an integer type other than i1, i8 and i32 and an undef value. DXC's own document on DXIL lists i1, i8,
+i16, i32 and i64 as DXIL's integer types (READ on 2026-12-19 by a reviewing agent of the authors' model family,
+from the project's `DXIL.rst`), so the gate's rule is narrower than the format's; that document's validation rules
+on undefined values were reported to the authors from a summary and were not read word for word (REPORTED).
+
 ## What it does not show
 
 - That CRQ_CLEAR holds, as a theorem checked on every push or pull request, or by coqchk on more than one host: the
