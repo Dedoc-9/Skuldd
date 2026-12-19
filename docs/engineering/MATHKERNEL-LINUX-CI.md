@@ -131,6 +131,13 @@ MathKernel verdict (MEASURED: the commit's check runs, read through GitHub's API
 2026-12-05 on `sqrt32cr`'s leg, the note above on the drift workflow, and the lines of this file that say a folder's
 gate has not run on GitHub describe the time they were written; this note supersedes them, and they stay as written.
 
+Note of 2026-12-18 on the fifth form's two newer folders and on main at `cc98e14c`: the pull request that added
+`cubicclass` and `cubicacf` (#19, whose merge is `cc98e14c`) gave the fifth form two more folders, so seven use it,
+each with its own `MK_ANCHOR_<FOLDER>` (`kernel/coq/ANCHORS.md`). On main, at `cc98e14c`, every check run of the
+commit succeeded, 43 of 43 (run 49961931942 of `mathkernel-linux.yml`, with run 49961931762 of `integrity.yml`
+and run 49961931903 of `drift.yml`), the 31 gate jobs among them (MEASURED: the commit's check runs, read
+through GitHub's API on 2026-12-17 UTC). The note of 2026-12-16 above stays as written.
+
 ## The hardened workflows (2026-11-18)
 
 Both workflows run on every push and every pull request, whatever it touches, and by hand. GitHub starts no run for

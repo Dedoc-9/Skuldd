@@ -127,23 +127,41 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **Consoles.** Their gate runs on one host held (CUBICSIGN 28 of 28, CUBESUM7 28 of 28); those consoles are not in
   this tree. In the Linux CI, both gates held on main at adb87cec (run 49726435529).
 
+## Gauss's counts and an autocorrelation (folders cubicclass, cubicacf)
+
+- **Readers.** CUBICCLASS and CUBICACF were read by their author only (the assistant, Opus 5.5). The owner has
+  not approved them and no human third party has read them.
+- **Primes up to 999 for the counts.** CUBICCLASS states the labels (COVER) and the shift rule (SHIFT) for every
+  prime p with p mod 3 = 1, and Gauss's nine counts at shift 1 for such p up to 999 only; CUBICACF states the
+  autocorrelation for such p up to 999 only (`BOUNDARIES.md` rows B133 and B136).
+- **Labels, not cubes.** The labels are fixed by tests on u^((p-1)/3) chosen by L and M; that label 0 falls
+  exactly on the cubes is not stated, and CUBICACF counts over a formal cube root of unity, not over the complex
+  numbers (rows B134 and B137).
+- **Proofs partly by computation.** COVER and SHIFT have elementary proofs for every such prime; Gauss's counts
+  and the autocorrelation for p up to 999 end in computations run by Coq's virtual machine when the proof is
+  compiled and again by coqchk without it; the two gates refuse five plants (rows B132 and B135).
+- **Consoles.** Their gate runs on one host held (CUBICCLASS 29 of 29, CUBICACF 34 of 34); those consoles are not
+  in this tree. In the Linux CI, both gates held on main at cc98e14c (run 49961931942).
+
 ## Everything
 
-- **Approved as stated, and eleven candidates.** Every one of the thirty-two statements was written, and every
+- **Approved as stated, and fourteen candidates.** Every one of the thirty-five statements was written, and every
   proof made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has
   read the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader
-  outside the authors' family has read the nineteen added later (sincos32n, exp32a, floor32, ceil32, rti32,
-  order32, bits32, fclink, dxsqrt32, sqrt32cr, sincos32c's four, and the noaxiom tier's five: RAYLINE7, RAYLINE7S,
-  RL7_CODE, CUBICSIGN and CUBESUM7), and no human third party has read any. The owner has read twenty-one of the
-  statements and confirms that each says what they meant and is as designed (2026-11-30): they are approved as
-  stated. Eleven, dxsqrt32's, sqrt32cr's, sincos32c's four and the noaxiom tier's five, are candidates: proved, and
-  not yet read by the owner as approved. A secondary verification with acceptance by a human third party would be
-  useful further support; none has been made.
+  outside the authors' family has read the twenty-two added later (sincos32n, exp32a, floor32, ceil32, rti32,
+  order32, bits32, fclink, dxsqrt32, sqrt32cr, sincos32c's four, sincos32j's, and the noaxiom tier's seven:
+  RAYLINE7, RAYLINE7S, RL7_CODE, CUBICSIGN, CUBESUM7, CUBICCLASS and CUBICACF), and no human third party has read
+  any. The owner has read twenty-one of the statements and confirms that each says what they meant and is as
+  designed (2026-11-30): they are approved as stated. Fourteen, dxsqrt32's, sqrt32cr's, sincos32c's four,
+  sincos32j's and the noaxiom tier's seven, are candidates: proved, and not yet read by the owner as approved. A
+  secondary verification with acceptance by a human third party would be useful further support; none has been
+  made.
 - **One host for the measurements, one compiler per program, one Coq release** (clang for the older functions' C
   programs and rustc for the Rust backend of their corpus step, GCC 14.2.0 for the turns kernel's exhaustive
   measurement; Coq 8.20.1, with Flocq 4.2.1 in the flocq4 tier; the gates of the first 13 folders ran on
   GitHub-hosted runners from 2026-11-18, with the same releases built from opam, and since then every folder's gate
-  has: on main, all 29 held at adb87cec, 2026-12-16 UTC, run 49726435529). Coq's own
+  has: on main, all 29 held at adb87cec, 2026-12-16 UTC, run 49726435529, and all 31 at cc98e14c, 2026-12-17 UTC,
+  run 49961931942). Coq's own
   list of critical bugs has 45
   entries that affect that release and one unclear (REPORTED: read by agents of the authors' model family; an adversarial check upheld 45 of 46 labels). The tier does use Coq's virtual machine: its entries, and #16891, which the tier's `field` calls reach, are covered only by coqchk's re-check without the virtual machine. The constructs behind most of the other entries
   are refused by a source row on every run, and the 15 reachable only through library code wait for a second release.
@@ -158,13 +176,15 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   host against anchors equal to the owner's own sha256 of their freeze lists, computed by the owner on 2026-11-18
   (sincos32n, exp32a, floor32, ceil32) and on 2026-11-22 (rti32, order32, bits32, fclink); the harness has not run
   on them, and the Linux CI, which had not then, has run their gates since (on main, at adb87cec, 2026-12-16 UTC).
-  The gates of the five noaxiom folders ran on one host, each given its folder's `FROZEN5.txt` sha256 as its
+  The gates of the seven noaxiom folders ran on one host, each given its folder's `FROZEN5.txt` sha256 as its
   anchor, and the Linux CI runs them against the owner's anchors; the harness has not run on them. The gate of
   sqrt32cr ran on one host against an anchor equal to the owner's own sha256 of its freeze list, computed by the owner on 2026-12-05; the harness has not run on it. The gate of
   sincos32c ran likewise, against the owner's sha256 computed on 2026-12-07; the harness has not run on it, and
   its finite check CRQ_CLEAR is checked by a long gate on one host and, started by hand on main, on GitHub's hosted
   runners in CI's image, never by a CI run on a push or a pull request; coqchk's strict check of it has run on one
   host only (BOUNDARIES.md rows B119 and B120).
+  The gate of sincos32j ran likewise, against the owner's sha256 of its freeze list computed on 2026-12-18; the
+  harness has not run on it, and its statement rests on the same finite check CRQ_CLEAR (row B138).
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are
   designed, not built, but for one: `coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq.
   `coq/sincos32c/crql.h` is a C and HLSL text of the integer turns kernel crq, written by hand: CRQL_LIMB is about

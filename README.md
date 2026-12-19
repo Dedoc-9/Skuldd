@@ -9,7 +9,7 @@ Three subsystems, built apart, in one tree:
 
 | Part | What it is | Its own brief |
 |---|---|---|
-| [`kernel/`](kernel) | MathKernel: proofs about binary32 functions computed with binary64 operations (for `sincos32c`, with integer arithmetic), and one about a Coq model of two Direct3D square-root kernels on 32-bit words, in Coq models of them (no library of them exists yet; see Not done yet); twenty-seven statement files, nineteen of which their authors declare were written before their proofs (DECLARED; compose's own header claims no such order, and sincos32i's, sincos32z's, dxsqrt32's and the four of sincos32c say nothing of it in their headers), checked in Coq 8.20.1 with Flocq 4.2.1; and, in a second tier whose proofs rest on no axiom, five statement files about finite structures (a ray line over the field of seven elements, cubic classes modulo primes, cubes modulo 7), checked in Coq 8.20.1 | this file and [AGENTS.md](AGENTS.md) |
+| [`kernel/`](kernel) | MathKernel: proofs about binary32 functions computed with binary64 operations (for `sincos32c`, with integer arithmetic), and one about a Coq model of two Direct3D square-root kernels on 32-bit words, in Coq models of them (no library of them exists yet; see Not done yet); twenty-eight statement files, nineteen of which their authors declare were written before their proofs (DECLARED; compose's own header claims no such order, and sincos32i's, sincos32z's, dxsqrt32's, the four of sincos32c and sincos32j's say nothing of it in their headers), checked in Coq 8.20.1 with Flocq 4.2.1; and, in a second tier whose proofs rest on no axiom, seven statement files about finite structures (a ray line over the field of seven elements, cubic classes modulo primes, their counts and an autocorrelation, cubes modulo 7), checked in Coq 8.20.1 | this file and [AGENTS.md](AGENTS.md) |
 | [`orlog/`](orlog) | Ørlǫg: a prose language whose law bytes are held byte-identical across a reference interpreter and Python, C99 and Rust backends | [orlog/AGENTS.md](orlog/AGENTS.md) |
 | [`verdandi/`](verdandi) | Verðandi: the deterministic studio and renderer | [verdandi/AGENTS.md](verdandi/AGENTS.md) |
 
@@ -21,11 +21,11 @@ Verðandi and Ørlǫg may use the kernel; the kernel's proofs and gates use neit
 What Coq accepts, and nothing more. Each statement file below is the claim: read it, not a summary of it. The
 proofs are in two tiers, and each folder's `gate.json` names its tier:
 
-- **flocq4**, the rows from `f32` to `sincos32c`: the statement's sha256 is held in its folder's `FROZEN4.txt`, and
+- **flocq4**, the rows from `f32` to `sincos32j`: the statement's sha256 is held in its folder's `FROZEN4.txt`, and
   each closing theorem rests on exactly four axioms of Coq's standard library, as its gate's Print Assumptions row
   reads: `ClassicalDedekindReals.sig_not_dec`, `ClassicalDedekindReals.sig_forall_dec`,
   `FunctionalExtensionality.functional_extensionality_dep` and `Classical_Prop.classic`.
-- **noaxiom**, the rows from `rayline7` to `cubesum7`: the statement's sha256 is held in its folder's `FROZEN5.txt`,
+- **noaxiom**, the rows from `rayline7` to `cubicacf`: the statement's sha256 is held in its folder's `FROZEN5.txt`,
   and each closing theorem rests on no axiom: its gate (`kernel/coq/gate/gate5.py`) accepts only the Print
   Assumptions line "Closed under the global context".
 
@@ -57,11 +57,14 @@ Each statement's name and closing theorem, and each gate's count, are in [THEORE
 | `dxsqrt32` | [`DXSQRT32_Statement.v`](kernel/coq/dxsqrt32/DXSQRT32_Statement.v) | candidate |
 | `sqrt32cr` | [`SQRT32CR_Statement.v`](kernel/coq/sqrt32cr/SQRT32CR_Statement.v) | candidate |
 | `sincos32c` | [`SINCOS32_CR_Statement.v`](kernel/coq/sincos32c/SINCOS32_CR_Statement.v) (`SINCOS32_CR_OF_CLEAR`), [`CRQ_NoWrap_Statement.v`](kernel/coq/sincos32c/CRQ_NoWrap_Statement.v), [`CRQL_Limb_Statement.v`](kernel/coq/sincos32c/CRQL_Limb_Statement.v), [`CRQ_Value_Statement.v`](kernel/coq/sincos32c/CRQ_Value_Statement.v) | candidate |
+| `sincos32j` | [`SINCOS32_CR_Joined_Statement.v`](kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v) (`SINCOS32_CR_JOINED_OF_CLEAR`) | candidate |
 | `rayline7` | [`RAYLINE7_Statement.v`](kernel/coq/rayline7/RAYLINE7_Statement.v) | candidate |
 | `rayline7s` | [`RAYLINE7S_Statement.v`](kernel/coq/rayline7s/RAYLINE7S_Statement.v) | candidate |
 | `rayline7w` | [`RL7_CODE_Statement.v`](kernel/coq/rayline7w/RL7_CODE_Statement.v) (`RL7_CODE`) | candidate |
 | `cubicsign` | [`CUBICSIGN_Statement.v`](kernel/coq/cubicsign/CUBICSIGN_Statement.v) | candidate |
 | `cubesum7` | [`CUBESUM7_Statement.v`](kernel/coq/cubesum7/CUBESUM7_Statement.v) | candidate |
+| `cubicclass` | [`CUBICCLASS_Statement.v`](kernel/coq/cubicclass/CUBICCLASS_Statement.v) | candidate |
+| `cubicacf` | [`CUBICACF_Statement.v`](kernel/coq/cubicacf/CUBICACF_Statement.v) | candidate |
 
 <details>
 <summary>What each statement says, in words (a reading aid, not the claim)</summary>
@@ -95,11 +98,14 @@ are Flocq's, as each file's header says.
 | `dxsqrt32` | The Coq model of the Direct3D square-root kernels K1b and K2b on 32-bit words gives the correctly rounded square root on every positive finite non-zero binary32 pattern (K2b for every word the device's square root may return); K2b equals K1b on every pattern; +0, -0 and +infinity are returned as they are, and every other pattern gives 0x7FC00000. |
 | `sqrt32cr` | On every binary32 x >= 0, the graph of `sqrt32` is the correctly rounded square root. |
 | `sincos32c` | If the finite check CRQ_CLEAR holds, the integer kernel crq gives the correctly rounded sin(2 pi x) and cos(2 pi x) at every finite binary32 input, with the signs of zero results its statement gives, and 0x7FC00000 twice at every infinity and NaN; two Coq transcriptions of crq's C texts never leave their machine words at a guarded step and return crq's pair; and the statement's reading of a pattern is Flocq's. |
+| `sincos32j` | If the finite check CRQ_CLEAR holds, crq's two results, read as Flocq's binary32 floats, are at every finite input of value v the binary32 numbers nearest to sin(2 pi v) and cos(2 pi v), ties to even; a zero sine has the input's sign and a zero cosine is +0; and every infinity and NaN gives 0x7FC00000 twice. |
 | `rayline7` | A table of rays that passes the four-point test comes from points over the field of seven elements or of four; no table on nine things passes; some table on eight things passes. |
 | `rayline7s` | Tables from points over either field pass, so a table passes exactly when it comes from one. |
 | `rayline7w` | A list of 120 numbers below 3^20 that are exactly the passing tables on eight things in normal form; each comes from eight points over the field of seven; any two differ in at least 8 of 20 base-3 digits. |
 | `cubicsign` | For every prime p <= 999 with p mod 3 = 1: the cubic classes mod p are thin exactly when p = 7 or 13; Gauss's count, 9 N00(p) = p - 8 + L, for every L and M with 4p = L^2 + 27 M^2 and L mod 3 = 1; and such L and M exist. |
 | `cubesum7` | For all integers x, y and z, if x^3 + y^3 and z^3 leave the same remainder on division by 7, then 7 divides x y z. |
+| `cubicclass` | For a prime p with p mod 3 = 1 and L, M with 4p = L^2 + 27 M^2 and L mod 3 = 1, each u in 1 .. p-1 is labelled 0, 1 or 2 by tests on u^((p-1)/3) fixed by L and M; the counts at a shift d are those at shift 1 with the labels moved by d's label (every such prime); for every such p <= 999 the nine counts at shift 1 are Gauss's, and 2 is labelled 0 exactly when M is even. |
+| `cubicacf` | For every such p <= 999, the sequence of labels (0 where p divides u) has periodic autocorrelation 1 at every shift labelled 0 and -2 at every other, counted over a formal cube root of unity. |
 
 </details>
 
@@ -110,13 +116,13 @@ folders added later, [kernel/notes/LIMITATIONS.md](kernel/notes/LIMITATIONS.md),
 [BOUNDARIES.md](BOUNDARIES.md) row B063.
 
 "Approved as stated" means proved, and read by the owner, who confirms that each statement says what they meant and is
-as designed (2026-11-30). `dxsqrt32`'s and `sqrt32cr`'s statements, the four of `sincos32c` and the five of the
-noaxiom tier are candidates: proved, and not yet read by the owner as approved. The statements were written, and Coq's checks of the proofs run, by AI assistants working for the owner. One
+as designed (2026-11-30). `dxsqrt32`'s and `sqrt32cr`'s statements, the four of `sincos32c`, `sincos32j`'s and the
+seven of the noaxiom tier are candidates: proved, and not yet read by the owner as approved. The statements were written, and Coq's checks of the proofs run, by AI assistants working for the owner. One
 model outside that family has read the first thirteen statement files, as the owner reports (G6; its text is not in this
-tree); no reader outside the authors' family has read the fourteen added later (`sincos32n`, `exp32a`, `floor32`,
-`ceil32`, `rti32`, `order32`, `bits32`, `fclink`, `dxsqrt32`, `sqrt32cr` and the four of `sincos32c`), no reading of
-the five of the noaxiom tier by a reader outside that family is reported in this tree, and no human third party has
-read any. A proof shows
+tree); no reader outside the authors' family has read the fifteen added later (`sincos32n`, `exp32a`, `floor32`,
+`ceil32`, `rti32`, `order32`, `bits32`, `fclink`, `dxsqrt32`, `sqrt32cr`, the four of `sincos32c` and
+`sincos32j`'s), no reading of the seven of the noaxiom tier by a reader outside that family is reported in this
+tree, and no human third party has read any. A proof shows
 that the statement follows; it does not show that the statement is the right one, which rests on the owner's reading. A
 secondary verification with acceptance by a human third party would be useful further support; none has been made.
 
@@ -173,14 +179,19 @@ proved statement to a well-formed row there; it does not show that a row is true
   SINCOS32_CR_OF_CLEAR 88 of 88. Their consoles are in this tree, under `kernel/records/<folder>/`. The gate of
   `sincos32c` does not check CRQ_CLEAR; the long gate of `kernel/longgate/sincos32c/` does, on one host and on
   GitHub-hosted runners when started by hand on main.
-- The gates of the five noaxiom folders HELD on one host, each given its folder's `FROZEN5.txt` sha256 as its anchor:
-  RAYLINE7 28 of 28, RAYLINE7S 34 of 34, RL7_CODE 36 of 36, CUBICSIGN 28 of 28, CUBESUM7 28 of 28.
+- The gate of `sincos32j` HELD with `--recheck` on one host on 2026-12-18 (UTC), against the owner's own sha256
+  of its freeze list: SINCOS32_CR_JOINED_OF_CLEAR 101 of 101. Its console is not in this tree. Like `sincos32c`'s,
+  its gate does not check CRQ_CLEAR, on which its statement rests.
+- The gates of the seven noaxiom folders HELD on one host, each given its folder's `FROZEN5.txt` sha256 as its anchor:
+  RAYLINE7 28 of 28, RAYLINE7S 34 of 34, RL7_CODE 36 of 36, CUBICSIGN 28 of 28, CUBESUM7 28 of 28, CUBICCLASS
+  29 of 29, CUBICACF 34 of 34.
   [THEOREMS.md](THEOREMS.md) says where each console is.
 - On GitHub-hosted runners (Ubuntu 24.04, Coq 8.20.1 and Flocq 4.2.1 built from opam), the Linux CI runs every gated
   folder's gate with `--recheck` against the owner's anchor, on every push and pull request. On main at commit
   a9916e63 (2026-12-16 UTC) all 28 gate jobs held, with the toolchain check, the floating-point state guard and the
   floor32/ceil32 sweep on x86-64 and arm64 (run 49680266584); `cubesum7`'s gate held in the run of the pull request
-  that added it.
+  that added it. On main at commit cc98e14c (2026-12-17 UTC), after `cubicclass` and `cubicacf` landed, all 31
+  gate jobs held, and every check run of the commit succeeded, 43 of 43 (run 49961931942).
 - Does not show: anything on another Coq release, or on a host other than the one host and GitHub's runners (the
   Linux CI is described in
   [docs/engineering/MATHKERNEL-LINUX-CI.md](docs/engineering/MATHKERNEL-LINUX-CI.md)); no folder's gate reads
@@ -309,8 +320,10 @@ A theorem here means what its statement file says only if these hold. None of th
   [docs/engineering/MATHKERNEL-LINUX-CI.md](docs/engineering/MATHKERNEL-LINUX-CI.md)); no second Coq release has run
   them, and no CI run on a push or a pull request checks CRQ_CLEAR: only the long gate does.
 - What the kernel's older functions do not state, and other limits: [kernel/notes/LIMITATIONS.md](kernel/notes/LIMITATIONS.md).
-  Where the noaxiom statements stop (`cubicsign` covers the primes up to 999 only; `cubesum7` states that 7 divides
-  x y z, not Fermat's theorem for cubes): [BOUNDARIES.md](BOUNDARIES.md) rows B124 to B131.
+  Where the noaxiom statements stop (`cubicsign`, `cubicclass`'s counts and `cubicacf` cover the primes up to 999
+  only; `cubesum7` states that 7 divides x y z, not Fermat's theorem for cubes): [BOUNDARIES.md](BOUNDARIES.md)
+  rows B124 to B137. Where `sincos32j`'s statement stops (it rests on CRQ_CLEAR, as `sincos32c`'s does, and reads
+  crq through Flocq's encoding with rounding to nearest, ties to even): rows B138 to B140.
 
 ## Checking it yourself
 
@@ -382,12 +395,15 @@ row says or implies that anything here is new, and a search that found nothing d
 | The four axioms of the flocq4 tier | Coq's standard library declares them; its classical real numbers rest on `sig_forall_dec` and `sig_not_dec`, so a development over Coq's reals inherits them | ARGUED from the axioms' names and modules |
 | Flocq's model of IEEE 754 | Flocq (S. Boldo, G. Melquiond), on which the first tier is built | [the paper](docs/paper/SYSTEM-GUARANTEES.md), section 7 |
 | Faithful and correct rounding of binary32 functions | CORE-MATH, RLIBM and LLVM's libc, by testing and analysis | the paper, section 7; [SINCOS32C.md](docs/engineering/SINCOS32C.md) |
+| Correctly rounded sine and cosine of pi times x in binary32 (`sincos32j`) | CORE-MATH's binary32 `sinpif`, taken into the GNU C Library in 2025 (patch 13 of 15 of the series "Add c23 CORE-MATH binary32 implementation"), whose message says the code is correctly rounded in every rounding mode, and whose review (P. Zimmermann) confirms every binary32 input correctly rounded in every rounding mode on x86-64; `cospif` is patch 12 of the same series. `sincos32j`'s values are sin(2 pi v) and cos(2 pi v), sinpi and cospi at 2v | READ: patch 13's message and review on the library's patch tracker, 2026-12-18; patch 12 not read. `SINCOS32_CR_JOINED_OF_CLEAR` is a theorem about crq, for rounding to nearest with ties to even only, on the finite check CRQ_CLEAR; it was not compared with that code |
 | A binary32 square root through binary64 (`sqrt32cr`) | S. A. Figueroa (1995); P. Roux (2014), whose proofs are part of Flocq | [SQRT32CR.md](docs/engineering/SQRT32CR.md) |
 | Printing C from Coq (`fclink`) | fiat-crypto, bedrock2, HACL* | the paper, section 7 |
 | Bit-exact square roots on Direct3D GPUs (`dxsqrt32`) | one row per primitive and axiom | [DXSQRT32.md](docs/engineering/DXSQRT32.md), [GPU-BIT-EXACTNESS.md](docs/engineering/GPU-BIT-EXACTNESS.md) |
 | The ray line over the field of seven elements (`rayline7`, `rayline7s`, `rayline7w`) | matroids over hyperfields and their foundations (M. Baker, N. Bowler, O. Lorscheid, T. Zhang) | [RAYLINE7.md](docs/engineering/RAYLINE7.md) |
 | Cubic classes (`cubicsign`) | C. F. Gauss determined all the cyclotomic numbers of order 3 modulo a prime p with p mod 3 = 1 (as the survey of M. H. Ahmed and J. Tanti, "Jacobi sums and cyclotomic numbers: A survey report", arXiv:1906.09960, says in its introduction) | READ: that introduction, 2026-12-16; that 9 N00(p) = p - 8 + L is Gauss's form of one of them is the attribution of the landing's entry in `CHANGES-AFTER-IMPORT.md`, not read in the survey. `CUBICSIGN` checks it for the primes up to 999 by a computation, and proves no theorem for every prime |
 | Cubes modulo 7 (`cubesum7`) | Sophie Germain's theorem on the first case of Fermat's equation, whose auxiliary prime q must have no two nonzero p-th powers differing by one modulo q; for p = 3 and q = 7 the nonzero cubes modulo 7 are 1 and -1, which gives that 7 divides x y z. Germain's theorem, with auxiliary primes, is formalised in Isabelle in the Archive of Formal Proofs (B. Ballenghien, entry Sophie_Germain, 2025), over its entry for Fermat's theorem for the exponents 3 and 4 | READ: the theorem's statement on its Wikipedia page and the entry's abstract, 2026-12-16; the step to p = 3, q = 7 ARGUED. `CUBESUM7` proves the modulo-7 fact on no axiom, for Coq's integers, and states nothing of Germain's theorem |
+| Cyclotomic numbers of order 3 (`cubicclass`) | C. F. Gauss determined all the cyclotomic numbers of order 3 modulo a prime p with p mod 3 = 1 (as the survey of M. H. Ahmed and J. Tanti, arXiv:1906.09960, says in its introduction) | READ: that introduction, 2026-12-18; that they are in section VII of the Disquisitiones Arithmeticae is the attribution of the landing's entry in `CHANGES-AFTER-IMPORT.md`, not read there. `CUBICCLASS` proves the labels and the shift for every such prime and checks Gauss's counts for the primes up to 999 by a computation |
+| A two-valued autocorrelation (`cubicacf`) | for a nontrivial multiplicative character chi of a finite field, the sum over x of chi(x) times the conjugate of chi(x + g) is -1, as D. Schipani and M. Elia, "Additive decompositions induced by multiplicative characters over finite fields" (arXiv:1107.1364), state and use for the cubic character, with chi(-1) = 1, citing it as known; the two terms where a label is 0 by convention turn -1 into 1 or -2 | READ: those two passages, 2026-12-18; that g must be nonzero, and the step to 1 and -2, ARGUED. `CUBICACF` checks the autocorrelation for the primes up to 999, over a formal cube root of unity, and proves no theorem for every prime |
 | Custody: the owner, not the author, holds the hashes | not searched | the paper, section 7 |
 
 ## Citing

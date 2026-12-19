@@ -19,7 +19,8 @@ checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the sta
   and is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
 - **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements,
-  the four of `sincos32c`, `RAYLINE7`, `RAYLINE7S` and `RL7_CODE` (`rayline7`, `rayline7s`, `rayline7w`), and
+  the four of `sincos32c`, `SINCOS32_CR_JOINED_OF_CLEAR` (`sincos32j`), `RAYLINE7`, `RAYLINE7S` and `RL7_CODE`
+  (`rayline7`, `rayline7s`, `rayline7w`), and
   `CUBICSIGN`, `CUBESUM7`, `CUBICCLASS` and `CUBICACF` (`cubicsign`, `cubesum7`, `cubicclass`, `cubicacf`).
 - **Where each proof stops** (an input class it does not cover, a model it abstracts, a layer it does not reach, or
   a trust it rests on), what covers the part beyond and where proof picks up again: the boundary map,
@@ -97,6 +98,15 @@ dabd37fa held); no CI run on a push or a pull request does, and coqchk's strict 
 
 - `sincos32c`, 88 of 88: `a054b84f04ae7905adaaa5429ddc7135c05aaf33cc196f804b03cf398f204c12`
 
+The gate of `sincos32j` ran with `--recheck` on 2026-12-18 (UTC) on one host, given the owner's own sha256 of its
+folder's `FROZEN4.txt` as its anchor, on a clone holding that freeze list and every source it lists as this tree
+holds them; its console is not in this tree. Its statement, SINCOS32_CR_JOINED_OF_CLEAR, reads `sincos32c`'s
+kernel crq as two functions on Flocq's binary32 floats and says that, if CRQ_CLEAR holds, at every finite input
+of value v both results are finite, with the values RN32 (sin (2πv)) and RN32 (cos (2πv)), that a zero
+result's sign is that of the input for the sine and positive for the cosine, and that every infinity and NaN
+gives the NaN pattern 7FC00000. Its proof uses SINCOS32_CR_OF_CLEAR's conclusion and CRQ_VALUE_FLOCQ, so it rests
+on CRQ_CLEAR as that statement does (`BOUNDARIES.md` rows B119 and B138).
+
 The gates of the seven `noaxiom` rows use the fifth form of the folder gate, `gate/gate5.py` (the fourth form with a
 tier whose identity row accepts only the closed line). Those of `rayline7`, `rayline7s` and `rayline7w` ran on
 2026-12-14 (UTC) on one host, each on a copy of the folder tree, each given its folder's `FROZEN5.txt` sha256 as its
@@ -132,6 +142,7 @@ the pull request that added `cubicclass` and `cubicacf` (#19, commit 16fd2b50, e
 | `dxsqrt32` | `dxsqrt32.DXSQRT32_Statement.DXSQRT32` | `dxsqrt32/DXSQRT32_Statement.v` | `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved` | 55 of 55 |
 | `sqrt32cr` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | `sqrt32cr/SQRT32CR_Statement.v` | `sqrt32cr.SQRT32CR.sqrt32_cr` | 50 of 50 |
 | `sincos32c` | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP`, `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ` | `sincos32c/SINCOS32_CR_Statement.v`, `sincos32c/CRQ_NoWrap_Statement.v`, `sincos32c/CRQL_Limb_Statement.v`, `sincos32c/CRQ_Value_Statement.v` | `sincos32c.Closed.sincos32_cr_of_clear_holds`, `sincos32c.Closed.crq_nowrap_holds`, `sincos32c.Closed.crql_limb_holds`, `sincos32c.Closed.crq_value_flocq_holds` | 88 of 88 |
+| `sincos32j` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | `sincos32j/SINCOS32_CR_Joined_Statement.v` | `sincos32j.Closed.sincos32_cr_joined_of_clear_holds` | 101 of 101 |
 | `rayline7` | `rayline7.RAYLINE7_Statement.RAYLINE7` | `rayline7/RAYLINE7_Statement.v` | `rayline7.Closed.rayline7_holds` | 28 of 28 |
 | `rayline7s` | `rayline7s.RAYLINE7S_Statement.RAYLINE7S` | `rayline7s/RAYLINE7S_Statement.v` | `rayline7s.ClosedS.rayline7s_holds` | 34 of 34 |
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
@@ -179,6 +190,9 @@ emits (`gate.json` and the ten plants, by `sincos32c/plants/make_plants.py`; `CR
 `crql.h`, by `sincos32c/mk_consts.py`, which prints `crql.h` only if that file has the sha256 it pins). None of its
 10 plants is labelled, and the harness has not run on it. No row of its gate checks CRQ_CLEAR, compiles `crql.h` or
 runs a program (`docs/engineering/SINCOS32C.md`).
+For `sincos32j`, 74 of the 101 counted rows concern the folders it depends on (`f32` and `sincos32c`; 14
+of them check that a file is what `sincos32c`'s generators emit). None of its 9 plants is labelled, and the
+harness has not run on it. No row of its gate checks CRQ_CLEAR.
 None of this shows that a statement is the right one, or anything on another host or Coq release.
 
 </details>
@@ -191,9 +205,10 @@ successor, each named as in the proved table above; the relation (adds, narrows 
 still does not say; and the date. The old statement keeps its row above. `tools/ci/inventory.py` refuses a row here
 whose names are not statements of the proved table. The rows below are those of the four statements that add to
 `FLOOR32` and `CEIL32`, of `SINCOS32_NONZERO`, which adds to `SINCOS32_ALL`, of `EXP32_ADJ`, which adds to
-`EXP32` and `EXP32_RANGE`, and of `SQRT32_CR`, which adds to `SQRT32`; `SINCOS32_IEEE_ZERO` landed as a proved
-row only, with no row here. The four statements of `sincos32c` have no row here: they are about a new kernel, crq,
-beside the turns law's, and add to, narrow or replace no statement of the proved table.
+`EXP32` and `EXP32_RANGE`, of `SQRT32_CR`, which adds to `SQRT32`, and of `SINCOS32_CR_JOINED_OF_CLEAR`, which
+adds to `SINCOS32_CR_OF_CLEAR`; `SINCOS32_IEEE_ZERO` landed as a proved row only, with no row here. The four
+statements of `sincos32c` have no row here as successors: they are about a new kernel, crq, beside the turns
+law's, and add to, narrow or replace no statement of the proved table.
 
 | Old statement | Successor | Relation | What the successor still does not say | Date |
 |---|---|---|---|---|
@@ -209,6 +224,7 @@ beside the turns law's, and add to, narrow or replace no statement of the proved
 | `exp32.EXP32_Statement.EXP32` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `exp32r.RANGE_Statement.EXP32_RANGE` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `p32.P32_Statement.SQRT32` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | adds | negative inputs, where Coq's square root is 0 and a machine's is NaN; infinite and NaN inputs; the sign of a zero result; the IEEE binary64 layer as a theorem (BOUNDARIES.md row B116); a program, a compiler, a machine or the floating-point control state | 2026-12-05 |
+| `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | adds | that CRQ_CLEAR holds; the payload and sign of a NaN input, which both results replace by the pattern 7FC00000; a rounding mode other than ties to even, and exception flags; the faithful kernel of `sincos32`, which is not raised; a program, a compiler, a machine or the floating-point control state | 2026-12-18 |
 
 ## Checking a row yourself
 
