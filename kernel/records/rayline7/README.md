@@ -4,7 +4,7 @@ Written by the assistant (Opus 5.5) on 2026-12-14 (UTC), under RL-6 (b). Version
 version 2 (sha256 fc1be35873cdaed4815590bdb28322dbdaae7e6280ff89131401a4a2f1d15f98): its gate and pilot consoles,
 and the probe; an earlier version, for version 1 of `Rayline7.v`, is kept outside this tree. Every file here was
 measured or copied, and none of
-it is checked by Coq, except what the word theorem RL7_CODE proves (below). Each line gives the file, its sha256
+it is checked by Coq, except the probe and what the word theorem RL7_CODE proves (below). Each line gives the file, its sha256
 and where it comes from.
 
 ## What Coq checks and what it does not

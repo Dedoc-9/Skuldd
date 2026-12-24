@@ -11,7 +11,7 @@ folders is in this tree. Written by the assistant on 2026-11-22 with Push A's ba
 `kernel/records/ib32/`, the integer-bit caller's sweep record of ruling IB-1 (a), was added with Push B0 on
 2026-11-28. The section on `kernel/records/dxsqrt32/`, the records of the folder `dxsqrt32` that Push B2
 adds, was added on 2026-12-01; its two consoles ran with the guard's host lines written to a separate file, so they
-hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30). The last section, on
+hold no detail of the authors' host and are in this tree (ruling NP-14 (a) of 2026-11-30). The section on
 `kernel/records/sqrt32cr/`, the gate record of the folder `sqrt32cr`, was added on 2026-12-05; its console ran the
 same way and is in this tree (ruling LS-5 (a) of 2026-12-05). The section on `kernel/records/sincos32c/`, the gate
 record of the folder `sincos32c`, was added on 2026-12-07; its console ran the same way and is in this tree. The
@@ -25,8 +25,8 @@ it shows and what it does not show. Every run below but the hosted long gate's (
 once, on the authors' one x86-64 Windows host, by the authors and their agents (all of one model family): the gates
 in a container, the sweeps natively. Every gate console below
 names the pinned image (sha256:e5d68b0139b5...) but the six of `sincos32n` and `exp32a` made on 2026-11-18, which name
-no image, and the consoles of `dxsqrt32` and `sqrt32cr` kept in this tree, whose image line went with the guard's host
-lines to the separate file. A gate verdict shows what `THEOREMS.md` says a gate shows, about the Coq model its statement
+no image, and the consoles of `dxsqrt32`, `sqrt32cr` and `sincos32c` kept in this tree, whose image line went with the
+guard's host lines to the separate file. A gate verdict shows what `THEOREMS.md` says a gate shows, about the Coq model its statement
 names; it shows nothing about a compiler, a processor or another host. A sweep shows the outputs of the programs it
 built on that host, with that compiler and those flags.
 

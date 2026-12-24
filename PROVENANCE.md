@@ -25,8 +25,9 @@ How each part was taken:
 - `kernel/hardening/` and `kernel/notes/`: named files and folders of the workspace (the law draft and its T2 sweep, `kernel/law/` and `kernel/evidence/`, are withheld: the import was assembled without `--with-law`), listed in
   `tools/assemble.py`, copied byte for byte.
 
-To check a part: recompute the sha256 of each file and compare with its manifest line, then the manifest's own
-sha256 with the table above.
+To check a part as imported, at commit a0a1e46d48a09da0a556f7755da984606e2ff931: recompute the sha256 of each file and
+compare with its manifest line, then the manifest's own sha256 with the table above. On a later commit run
+`python3 -B tools/check_manifests.py .`, which also reads `CHANGES-AFTER-IMPORT.md`.
 
 ## Re-pins after the import
 

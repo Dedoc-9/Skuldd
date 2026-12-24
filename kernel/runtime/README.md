@@ -42,8 +42,9 @@ unmasked, its check trapped inside a probe and returned nothing (measured on 202
 exit 0xC000008F). Measured on 2026-12-04 UTC, on the version that reads the register first, on one x86-64 Windows
 host, clang 22.1.8: `FPENV CHECK HELD: 16 of 16 rows` (the same two equivalent mutants skipped and named); the
 self-test 11 of 11 with the register reads, among them the three exception plants, and 11 of 11 in the contraction
-build. GitHub's runners have not run this version yet, and no AArch64 core that keeps FPCR's trap-enable bits has run
-its exception plants.
+build. This version has held on GitHub's runners since
+([MATHKERNEL-LINUX-CI.md](../../docs/engineering/MATHKERNEL-LINUX-CI.md)). No record here shows its exception plants
+run on an AArch64 core that keeps FPCR's trap-enable bits.
 
 It does not show that the kernel's operations are deterministic, or anything on a compiler, flag set or processor it
 did not run on. It cannot see a part of fast-math the compiler does not announce by a macro, contraction or any

@@ -1,10 +1,11 @@
 # The long gate of sincos32c
 
 The folder `kernel/coq/sincos32c` proves SINCOS32_CR_OF_CLEAR: the finite check CRQ_CLEAR implies SINCOS32_CR, the
-statement that the kernel crq rounds the sine and cosine of 2 pi x correctly at every binary32 input. CI gates that
-implication. CRQ_CLEAR itself is a finite computation over about 1.7 x 10^8 numerators, too long for CI, so it is
-checked here, by a long gate outside `kernel/coq` (ruling CR-L4 (a)): the slices that prove it are not stored, but
-generated, and the list of what the generator must print lands with it.
+statement that the kernel crq rounds the sine and cosine of 2 pi x correctly at every finite binary32 input. CI gates
+that implication. CRQ_CLEAR itself comes down to a finite computation over about 1.7 x 10^8 numerators, by a theorem in
+`CRQ_Narrow.v`. That is too long for a run on every push, so it is checked here, by a long gate outside `kernel/coq`
+(ruling CR-L4 (a)): the slices that prove it are not stored, but generated, and the list of what the generator must
+print lands with it.
 
 ## What is in this folder
 
@@ -16,6 +17,8 @@ generated, and the list of what the generator must print lands with it.
 | `FILES.txt` | the 19 sources in compile order: 16 files of `kernel/coq/sincos32c` and the 3 above |
 | `make_tree.py` | builds the long gate's tree from this repository and checks the generator's outputs against the list |
 | `lg_in.sh` | the runner, inside the container: compiles the 19 files, the 160 slices (several at a time) and the assembly, then a probe and a canary (below), each step printed |
+| `lg_part.sh` | the runner of one of the 20 parts of a split run, as `.github/workflows/longgate-sincos32c.yml` starts it |
+| `check_split.py` | the verdict over the consoles of a split run |
 
 ## How it is run
 
@@ -27,21 +30,34 @@ generated, and the list of what the generator must print lands with it.
    type of `CRQ_CLEAR_proved` is, as a term, the constant `CRQ_CLEAR` of `sincos32c/CRQ_Clear.v`, and that its twin
    against `True` fails. The canary checks that a slice's check closed by the virtual machine is accepted when it
    says `= true` and refused when it says `= false`.
+3. Read the console: `lg_in.sh` exits 0 whatever Coq says. The run held if the assembly named those four axioms and no
+   other; the 19 files, the 160 slices, `CRQ_Slices.v`, `probe LG2_Probe` and `canary true` each say `exit 0`; and
+   `probe LG2_ProbeNeg` and `canary false` do not.
 
 ## Where and how often CRQ_CLEAR was checked
 
+Three times, and it held each time: compiled on the authors' host; rechecked there by `coqchk`, which does not use
+Coq's virtual machine (DECLARED, `BOUNDARIES.md` row B001); and compiled on GitHub's runners. No run on a push or a
+pull request checks it.
+
 <details>
-<summary>The run of 2026-11-29 (MEASURED)</summary>
+<summary>The three checks (MEASURED)</summary>
 
-- One run, lg2-long-1, on 2026-11-29 from 14:28:56Z, in the pinned image, three slices at a time: every one of the
-  19 files, the 160 slices and the assembly compiled once with exit 0; `Print Assumptions CRQ_CLEAR_proved` gave the
-  tier's four axioms and nothing else; probe and canary as above. Wall time about 3.1 hours. Console sha256
+- lg2-long-1, on the authors' host, on 2026-11-29 from 14:28:56Z, in the pinned image, three slices at a time: every
+  one of the 19 files, the 160 slices and the assembly compiled once with exit 0; `Print Assumptions CRQ_CLEAR_proved`
+  gave the tier's four axioms and nothing else; probe and canary as above. Wall time about 3.1 hours. Console sha256
   08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e (kept outside this repository: it holds the
-  host's record). Its checker's verdict: 14 of 14 rows.
-- The tree of that run and the tree `make_tree.py` builds from this repository are the same, file for file: the 19
-  sources, the three lists and the 161 outputs (185 files compared by sha256 on 2026-12-07).
+  host's record). Its checker's verdict: 14 of 14 rows. The 185 files of that run's tree have the sha256 of those that
+  `make_tree.py` builds from this repository (compared on 2026-12-07).
+- a1-strict-1, on the same host, 2026-12-07 to 2026-12-09 (UTC): `coqchk` over all 180 modules compiled from that tree,
+  each with exit 0 and no timeout. Verdict: "STRICT-SERIES PASS 5 of 5"
+  (`kernel/records/sincos32c/a1-strict-1-VERDICT.txt`).
+- hosted-1, on GitHub's runners in CI's image, on 2026-12-15: run 49503315928 of
+  `.github/workflows/longgate-sincos32c.yml`, started by hand on main at dabd37fa, in 20 parts and an assembly. Verdict:
+  "LONG GATE SPLIT HELD: 13 of 13 rows" (`kernel/records/sincos32c/hosted-1/verdict.txt`).
 
-What this does not show: that CRQ_CLEAR is what SINCOS32_CR needs (that is the proved implication, in CI); anything
-on another host or image; that the virtual machine, which closes each slice's check, computes what Coq's kernel
-would (the tier admits `vm_compute`; the slices' re-check by `coqchk` without the virtual machine is a separate run).
+What this does not show: that CRQ_CLEAR is what SINCOS32_CR needs (that is the proved implication, in CI); that the
+recheck by `coqchk` holds on a second host; that `make_tree.py` and `check_split.py` catch a fault (no test plants
+one); anything on another host or image.
+
 </details>

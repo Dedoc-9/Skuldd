@@ -11,24 +11,24 @@ One repository holding three subsystems that were built apart and are meant to s
   integer arithmetic), a Coq model of two Direct3D square-root kernels on 32-bit words, and statements about finite
   structures and integers (the ray line over F_7, cubic classes modulo primes, sums of two cubes modulo 7). Their
   statements are checked in Coq 8.20.1 (`kernel/coq`) in two tiers: flocq4, with Flocq 4.2.1 and exactly four axioms
-  of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), and noaxiom, seven folders with no axiom
-  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). Twenty-six of the thirty-six statement files declare that they were
-  written before their proofs (`order32`'s: before any proof script, after a prose outline of its proof), which this
-  tree does not show; `compose`'s says it makes no such claim; `sincos32i`'s, `sincos32z`'s, `dxsqrt32`'s, the four
-  of `sincos32c`, `sincos32j`'s and `cubesum7`'s say nothing of it in their headers. With them are the gates,
+  of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), and noaxiom, with no axiom
+  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). A statement file's header says whether it was written before its proof,
+  where it says anything; this tree does not show the order. With them are the gates,
   plants and canaries that test them (`kernel/coq/gate`, `kernel/hardening`). `kernel/evidence/` is withheld with
   the law draft;
   the exhaustive sweeps of kernel functions in this tree are Verðandi's records for sqrt32, rsqrt32 and exp32 (narrow
   was swept at five binary64 values per finite binary32 number, except the values of magnitude at or above the
   largest binary32 number), under `verdandi/mathkernel/F32/orl/`, and the records of the floor32 and ceil32 sweeps
-  under `kernel/records/` (the first exhaustive sweep, the all-bits sweep of their NaN bits and the sweep job's local
-  checks; `kernel/records/INDEX.md` lists them with the gate runs of the eight folders added in Push A).
-- `orlog/`: Ørlǫg, a prose language: a program is a numbered legal text whose law bytes are held byte-identical
-  across a reference interpreter and Python, C99 and Rust backends.
+  under `kernel/records/`, which `kernel/records/INDEX.md` lists.
+- `orlog/`: Ørlǫg, a prose language: a program is a numbered legal text. On its corpus programs a reference
+  interpreter and Python, C99 and Rust backends are held to byte-identical output.
 - `verdandi/`: Verðandi, the deterministic studio and renderer over a frozen oracle.
 
-The direction of use is one way: Verðandi and Ørlǫg may use the kernel; the kernel's proofs and gates use neither. Ørlǫg is optional, except for the corpus mode of the emitters (`kernel/coq/orl/emit.py` and `emit2.py`, and the five emitters in `verdandi/mathkernel/F32/orl/`), which runs Ørlǫg's arbiter (`orl.py`); apart from that,
-nothing in `kernel/` or `verdandi/` needs it.
+The direction of use is one way: Verðandi and Ørlǫg may use the kernel; the kernel's proofs and gates use neither.
+Ørlǫg is optional but for two things. The corpus mode of the emitters (`kernel/coq/orl/emit.py` and `emit2.py`, and
+the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`orl.py`), which it looks for in a folder
+`O/` beside the emitter: copy `orlog/` there. And the ray line's recorded law,
+`kernel/records/rayline7/law/rayline7.orl`, is an Ørlǫg program. Nothing else in `kernel/` or `verdandi/` needs it.
 
 ## Rules that hold everywhere
 
@@ -66,9 +66,10 @@ nothing in `kernel/` or `verdandi/` needs it.
   a statement an `Identity.v` names, so a statement file is named so or named by its folder's `Identity.v`.
 - **The CI judge is anchored.** `tools/ci/judge_digest.py` hashes the files that decide what CI says, the boundary map
   `BOUNDARIES.md` and each `kernel/coq/<folder>/FROZEN.txt` (its header lists them; ruling S282-3 (b) added the last
-  two) with the inventory's digest; the two MathKernel workflows (`integrity.yml` and `mathkernel-linux.yml`; the
-  third, `drift.yml`, is a report and does not read it) fail unless that digest equals the repository Actions
-  variable `MK_ANCHOR_CI`. A change to a judge file is proposed with the digest the judge prints; only the owner,
+  two) with the inventory's digest; the workflows `integrity.yml`, `mathkernel-linux.yml` and, when started by hand,
+  `longgate-sincos32c.yml` fail unless that digest equals the repository Actions variable `MK_ANCHOR_CI`
+  (`drift.yml` is a report and does not read it). A change to a judge file is proposed with the digest the judge
+  prints; only the owner,
   after review, sets the variable. Nothing in the tree sets it. Each run takes the judge's code and the workflows
   from the commit it judges, so a change that also edits them could print any digest: the review of the diff is the
   barrier there.
@@ -96,13 +97,13 @@ compares one by one, and the plugins they declare, which are the image's); and a
 (tab, line feed, carriage return and form feed allowed) anywhere in a file). Its runs are graded apart
 from the records below, which were all made in the first image.
 
-All run in a container image with Coq 8.20.1 and Flocq 4.2.1 (its recipe is not in this tree and no file under `kernel/` names it; the harness consoles print the sha256 of the coqc and coqchk they ran), with `kernel/coq` mounted read-only, except for the folder gate, which writes `<folder>/out4/` (or `out5/`) and `libcache/` inside the tree it judges and so needs it mounted writable:
+All run in a container image with Coq 8.20.1 and Flocq 4.2.1 (its recipe is not in this tree; `kernel/records/dxsqrt32/TOOLCHAIN.txt` gives the name and the id of the image of `dxsqrt32`'s runs, and the harness consoles print the sha256 of the coqc and coqchk they ran), with `kernel/coq` mounted read-only, except for the folder gate, which writes `<folder>/out4/` (or `out5/`) and `libcache/` inside the tree it judges and so needs it mounted writable:
 - the feature row: `python3 -B kernel/hardening/features/feature_row3.py <coq-root> --list <coq-root>/<folder>/FROZEN4.txt`
+  or, for a folder of the noaxiom tier, `FROZEN5.txt`
   (refuses recursive definitions, checking-flag changes and the Coq features behind the upstream critical-bugs list
   that the tier does not use; earlier versions are kept beside it with their runs);
-- the minimal harness, for a folder with a `Closed.v` (`ieee64`, `sincos32i`, `sincos32z`, `floor32`, `ceil32`,
-  `rti32`, `order32`, `bits32` and `fclink` have one; version 1 held on `sincos32i` and `sincos32z`, this version on
-  `sincos32z`; neither has run on `floor32`, `ceil32`, `rti32`, `order32`, `bits32` or `fclink`):
+- the minimal harness, for a flocq4 folder that has a `Closed.v` (it requires the tier's four axioms, so it cannot
+  hold on a noaxiom folder; `THEOREMS.md` says on which folders it has run):
   `python3 -B kernel/hardening/harness/harness2.py --src <coq-root> --list <folder>/FROZEN4.txt
   --anchor <the owner's sha256 of that list> --statement <Module.NAME> --theorem <Module.name> --axioms
   gate/expected-pa-flocq4.txt`: eight rows, among them a fresh root, compilation in import order, the harness's own
@@ -110,8 +111,8 @@ All run in a container image with Coq 8.20.1 and Flocq 4.2.1 (its recipe is not 
 - the folder gate: `kernel/coq/gate/gate4.py` (it writes only `<folder>/out4/` and `libcache/`); in the noaxiom tier,
   `kernel/coq/gate/gate5.py`, whose Print Assumptions row accepts only "Closed under the global context" (it writes
   only `<folder>/out5/` and `libcache/`).
-The owner computes every statement's and every freeze list's sha256 on their own; a check is given the owner's value,
-never one read from the tree.
+The owner computes every freeze list's sha256 on their own, and the list holds its statement's; a check is given the
+owner's value, never one read from the tree.
 
 ## Inside Skuldd: commands written for a repository of their own
 
@@ -137,7 +138,7 @@ In `orlog/`:
 | `tests/corpus_seals.py REV` | stops: with an Ørlǫg revision at once, since this history does not hold it; with a Skuldd revision after printing "13 of 13", at its `git show HEAD:src/orlog/canon.py` | Ørlǫg's own checkout |
 | `tests/compat.py history` | stops before computing anything | Ørlǫg's own checkout |
 | `tests/compat.py freeze` (the owner's act) | read, not run: it would stop at its first corpus file, and could see only the imported versions | Ørlǫg's own checkout |
-| the reproducers pinned to commit 2e9805a: `research/law-sufficiency/run_all.py`, `run_all_1.py` and six generators in `research/rust-core/` | refuse unless HEAD is that commit, which this history does not hold (one run, seven read) | Ørlǫg's own checkout at 2e9805a |
+| the reproducers pinned to commit 2e9805a: `research/law-sufficiency/run_all.py`, `run_all_1.py`, and six generators and `run_format.py` in `research/rust-core/` | refuse unless HEAD is that commit, which this history does not hold (one run, eight read) | Ørlǫg's own checkout at 2e9805a |
 | `research/reporting-pass/reproducers/run_all.py` | names a Skuldd commit as Ørlǫg's tree, and its dirty flag reads the whole tree | Ørlǫg's own checkout |
 | `research/stepwalk/compare.py` | prints Skuldd's commit as both the Ørlǫg and the Verðandi HEAD | the commits imported are in `PROVENANCE.md` |
 | `research/run-1/twin-r7/ar_compute.py` and the other commands written relative to the working folder | run only from `orlog/` | change to `orlog/` first |
@@ -171,6 +172,6 @@ In `kernel/` and this folder:
 - Changes reach the main branch through a pull request the owner merges. No outside contribution is accepted until
   the owner sets contribution terms (`LICENSING.txt`).
 - One phase per session; record what was built, what ran and how each result is graded.
-- Every closing theorem of the kernel's folders is listed in `THEOREMS.md` with its statement file and its gate verdict. Other results checked by Coq in `kernel/hardening/` (the 45 plant refutations of `plants/PLANT-LABELS.md`, the examples of `examples/` and `big106/`, the narrowing probe of `r7-probes/`) are stated in their own files; `THEOREMS.md` names them and marks them as not among the statements approved as stated.
+- Every closing theorem of the kernel's folders is listed in `THEOREMS.md` with its statement file and its gate verdict. Other results checked by Coq in `kernel/hardening/` (the plant refutations of `plants/PLANT-LABELS.md`, the examples of `examples/` and `big106/`, the narrowing probe of `r7-probes/`) are stated in their own files and named under the proved table of `THEOREMS.md`; they are not statements of that table.
 - Changes after the import are listed in `CHANGES-AFTER-IMPORT.md`; the manifests describe the import.
 - Licensing: `LICENSE` (AGPL-3.0-only), `LICENSING.txt` (the dual offer), `THIRD-PARTY.md`, `PROVENANCE.md`.

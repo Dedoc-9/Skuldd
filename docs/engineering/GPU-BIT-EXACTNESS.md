@@ -1,12 +1,11 @@
 # Bit-exact results on Direct3D GPUs
 
-An engineering note, written by the assistant at the owner's request of 2026-11-18. Nothing in it is proved in this
-tree, and no GPU result is part of the guarantee of `docs/paper/SYSTEM-GUARANTEES.md`. Every claim carries its grade:
+An engineering note, written by the assistant at the owner's request of 2026-11-18. No GPU result is part of the
+guarantee of `docs/paper/SYSTEM-GUARANTEES.md`. What is proved is about a Coq model of two of the kernels below:
+`docs/engineering/DXSQRT32.md`. Every claim carries its grade:
 READ (a source was read), MEASURED (a run produced the number), REPORTED (an agent of the assistant's model family read
 or ran it, not checked again), DECLARED (a vendor's promise not measured here), ARGUED (reasoned, not run or
 proved), NOT_MEASURED.
-
-Dated line, 2026-12-01: a theorem about a Coq model of two kernels below is proved; see `docs/engineering/DXSQRT32.md`.
 
 ## The statement it answers
 
@@ -34,7 +33,7 @@ and DXC's DXIL.rst; the integer chapter of the D3D11.3 specification was not rea
   the integer kernel. The device's fp32 accuracy then changes the speed, never the answer.
 
 Either way the output bits rest on the integer semantics and on the kernel's own logic, not on the device's
-floating-point accuracy. That is ARGUED, and for one function it is MEASURED below; it is not proved.
+floating-point accuracy. That is ARGUED, and for one function it is MEASURED below.
 
 Three things a compiled shader must also be held to, each found in this work (MEASURED unless marked):
 
@@ -51,10 +50,9 @@ Three things a compiled shader must also be held to, each found in this work (ME
 
 ## What was measured: sqrt32 on Direct3D 12
 
-- The reference: the output for every one of the 2^32 binary32 input patterns, computed from the operation sequence
-  of the frozen sqrt32 graph (`kernel/coq/p32/Graphs.v`), with 512 chunk hashes fixed before any GPU run. MEASURED.
-  Dated line, 2026-12-01: on +0, -0, +infinity and every NaN, -infinity and negative pattern the
-  reference is the S1 policy's output (`demo/dxsqrt32/ref.h`), not the graph's; see `docs/engineering/DXSQRT32.md`.
+- The reference: one output for each of the 2^32 binary32 input patterns, with 512 chunk hashes fixed before any GPU
+  run. On every positive finite pattern that is not zero it comes from the operation sequence of the frozen sqrt32
+  graph (`kernel/coq/p32/Graphs.v`), on every other pattern from the rule in `demo/dxsqrt32/ref.h`. MEASURED.
 - Four kernels, two integer kernels and two proposal-and-decision kernels, returned output bits equal to the reference
   on all 4,294,967,296 input patterns on one hardware GPU (not named here). All four also did so on Microsoft's WARP
   software device, the first integer kernel and the first proposal kernel in their build at DXC's -O0. The output
@@ -69,10 +67,9 @@ Three things a compiled shader must also be held to, each found in this work (ME
 
 ## What it does not show
 
-- No proof. The kernels' correctness on all inputs is MEASURED on one device. That is a certificate of those runs on
-  that device, driver and compiled shader: not a theorem, and not a guarantee for later runs. A Coq model of the
-  integer subset the kernels use, and proofs about it, are in progress outside this tree; none of it is part of this
-  tree.
+- No proof about a device. The kernels' correctness on all inputs is MEASURED on one device. That is a certificate of
+  those runs on that device, driver and compiled shader: not a theorem, and not a guarantee for later runs. The Coq
+  proof covers one kernel of each kind, K1b and K2b, and not the other two (`docs/engineering/DXSQRT32.md`).
 - One GPU, one driver, one DXC release, and WARP. Other vendors and drivers: NOT_MEASURED. The exhaustive check must be
   run again for each device and driver.
 - Not fault or tamper resistance. Every result here assumes hardware that executes its instructions as specified, in
@@ -80,11 +77,12 @@ Three things a compiled shader must also be held to, each found in this work (ME
   integer or float: unprivileged GPU code has flipped bits in GDDR6 memory and used them to read and write other
   processes' GPU memory (GPUHammer, USENIX Security 2025; GPUBreach, IEEE S&P 2026; REPORTED). A mismatch with the
   reference shows that a run was wrong, not whether a fault or a person made it wrong (ARGUED).
-- One function. rsqrt32, hypot32, exp32 and the turns kernel have not run on a GPU. hypot32's frozen graph is faithful,
+- One function. rsqrt32, hypot32, exp32 and the turns kernel of `sincos32` have not run on a GPU; an integer kernel for
+  the sine and cosine of 2 pi x has (`docs/engineering/SINCOS32C.md`). hypot32's frozen graph is faithful,
   not correctly rounded, so it needs binary64 arithmetic emulated in integers, or native doubles. Direct3D's doubles
   are optional and specified as IEEE 754 (DECLARED); the specification contradicts itself on double denormals and on
   the rounding of `dtof`, so neither is relied on here.
 - Other routes were not run here: Vulkan's float controls (round to nearest even, denormals preserved, no contraction)
   and CUDA's `_rn` intrinsics give specified rounding for fp32 add, sub, mul and fma. NOT_MEASURED.
-- The run records name the device and are kept outside this tree. The reference's hashes and the kernels' sources
-  can be given.
+- The run records name the device and are kept outside this tree. `demo/dxsqrt32/` holds the reference's chunk hashes
+  and sources of K1b and K2b that compile to the shaders that ran.

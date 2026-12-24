@@ -2553,3 +2553,62 @@ changed file with its sha256 before (as the entry above leaves it) and after.
 |---|---|---|
 | `BOUNDARIES.md` | 730e4f28ca399374097d3d054be8c6c21c21fd7915392a6a0d2c5e2c9e3dd7cb | a5ac8fbad77fbf6ccf295b646ec233449a03863c6bfc13fc72b999dfcbac214f |
 | `docs/engineering/HYPOT32C.md` | 80cddfb44073fc0bec82604ea4cdcb497decead62fbb403e4c0ad13769402998 | 707b3652656e69fb78c16a152c353633acb72de8a44dea217725dc0362b230c8 |
+
+## The documents say each changing fact in one place (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24.
+An audit of every public document of the kernel against its sources (2026-12-24, by agents of the authors' model family)
+found 410 sentences to repair: 130 said something wrong, 91 left a needed limit out, 78 were unclear and 111 were small
+matters. Most of the wrong ones had been true once: a count, a date or a list of folders stood in many files, and a
+later landing had changed it in some of them only. So each such fact now has one home, and the other places point to it
+or say nothing:
+
+- `THEOREMS.md`: the folders, the statements, the tiers with their axioms, each gate's count, and when each gate ran on
+  the authors' host;
+- `README.md`: which statement is approved as stated and which is a candidate;
+- `docs/GUARANTEES-LEDGER.md`, "Outside reading": who outside the authors has read which statement;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`, "What has run on GitHub": the runs that are cited;
+- `kernel/coq/ANCHORS.md`: each freeze list's sha256, who set it and when;
+- `kernel/longgate/sincos32c/README.md`: where and how often CRQ_CLEAR was checked.
+
+No statement, proof, plant, gate, checker or workflow changes, and no frozen file. The audit's other findings, on
+scripts and workflows, are not part of this change. Every changed sentence was compared with its source by a second
+reader of the same model family (READ); that is no proof that none is wrong.
+
+An AI agent that did not know the project then read the new front page as a visitor would. After its report the page
+opens with what the project is for and who wrote it, says what each grade means, and says that no speed is measured.
+
+One thing that this file says above, corrected here:
+
+- Note, 2026-12-24, on "DH-4: the DirectX host runner, third version", which says that `s1gpu2.c` stays as Push B2's
+  runs ran it: this tree records no device run of Push B2. The device runs of the square roots that it records are the
+  earlier study's, of 2026-11-18; the one recorded run with this text of `s1gpu2.c` is the check of `BOUNDARIES.md`
+  row B091.
+
+`THEOREMS.md` and `BOUNDARIES.md` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to
+the new digest before the push. The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | b0052828bafe45c72e8ab2fb242e526e80daec7f8b0d6e14f5f1dfbd992b351b | f7d58d18d5684c1e94c0f6b3651f734861edda0738e0dc023d9dec382393302c |
+| `BOUNDARIES.md` | a5ac8fbad77fbf6ccf295b646ec233449a03863c6bfc13fc72b999dfcbac214f | 5bc70d7406d8cc507897f4824e92c2b6339e54a1b46bfad3be1c6986e942584f |
+| `PROVENANCE.md` | b94c6d3ec02527cf80b7d04c588c523589fb35b7ba98b1ddcf207d93ec0187a4 | 96e1ae62f03c223f497a803b9d48f6659efd1b8c4376b5077113419d89d05f08 |
+| `README.md` | 604ca075693a7b4df4ba9754dd0befdac03cad42cc4e5b89a3ffce3a43bd6e9f | 0f48be9674396a5d91b862c711fe8ddd3ffb839712f32201237a1b8c6a2c825b |
+| `THEOREMS.md` | 26663bfce5d057233fd8e0d4e5a4fec3815058329ab5dd609d0547bdcf1545c1 | 1db803c1a2c017712c230fde7d47d6eb6a71fb5bdbfe43bf3c967700f5bca671 |
+| `THIRD-PARTY.md` | 055f0f8d5af9590a1f77bc536a9036d8edd6037075b4e676e6d538d160face33 | 942377ad2d3996c9b617465ece0d93e91648ef8a598499ed2d9723271cc2ed7f |
+| `docs/GUARANTEES-LEDGER.md` | 9721d2a348bfd1d44bb59a685623a645e391b9de75bd30827787fd7400029cf8 | 056919875b34409784f32729d97d5233fc6c89cb9de2b69a80fab8bdaff40340 |
+| `docs/engineering/BRANCH-PROTECTION.md` | abee739e23a76d3b9f333a754bee066c022a7328920263bd5de4943e024942f1 | 09e77400ae4967dc1e6f58a2cd1127ac75e55b8850f2a03d285ce254a268a7d7 |
+| `docs/engineering/DXSQRT32.md` | 1d4894b13f31b15ac3ffc73676cc7faf8f88db2aebe571bc1da2da7ae1e167db | b3049d84c003481ada8790625ce327cd726bb6dd05fad17a719b44170655c08a |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | b1a5e9385a9ee484a9417c0a4607efbe9bab26383f202107224398432bc47b92 | b0c4b7b9698aa3905550265d5f1462a10d5653cad0602abd654119ec603035b4 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 09bd79d8141deee349bc2afbec9c5b8be0d30a871d110664ee3c19d9b7f641db | 0f6b6a1367a25cb0e9a92e5a782f1b779ad82e2fa2be1490a3f5a250e41fb08c |
+| `docs/engineering/RAYLINE7.md` | 58b8feade6e9c1818412746a447180c6a3b7749cfde03a5ebc37279f1a112fc4 | 04fbbd4a29a6ee911ccc8a991425c069925ddc65decdec01cb619f98fc0c2bfd |
+| `docs/engineering/SINCOS32C.md` | ecfa88e7a703659abe5be037a6df3f179bb0526b738bef4e0728ba676b32195b | 4e917c0e4e7766e7856d321edcb2ade1257ebe1350d8875c765ea6cb0ed1c64a |
+| `docs/engineering/SQRT32CR.md` | a5f2cc959a79bbcdf621a3d8d9c97d9724861f35e2a5140358b99a145bb5528b | 4aa296da4827ba4c5d62c0df858a49322c07b4d8a2d781089bf5092355fda7f5 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 34d174c6e0ea12f9e5f08bfe2cd8408a2a63b3294fb1679cfa994d5f75280260 | 2ebbe9f97721794ed52d70074b2f8b12db9f69140ce2b8f6e213e22089fc3286 |
+| `kernel/longgate/sincos32c/README.md` | 8eda24a1f16d89285b5a32dfa210bdf11703bfc5a773acf17e89c75d0f59535e | aaf9cb6fa17a0ecddc0c8766cea1c5a96ddeeeabe59c536923b1ee80a71f5089 |
+| `kernel/notes/CORRECTIONS-2026-11-16.md` | 73a0e236eec7a8ea1910c546aac3ea8b7669d6dd834bbbf1603d9f443ea6c5ba | 2964abafc068394abf7d0b24ff4682a95f41363175b4ffdd19042e27d8db209a |
+| `kernel/notes/FCLINK-TRUSTED-2026-11-22.md` | fcbd50a072cd61cd4eedc75a6b8489575bea0fff9c5b8e17090bfd85890cb912 | d401a590b6fceb99c52ffacc9961577b8b09855ee3eef99b549991a43002030d |
+| `kernel/notes/LIMITATIONS.md` | d2fe121f7aa94ae43435a1e12f3efe5df9688964f0dead0dde2d3aaa27d2b5ec | d13a8c444bf2ee5a6cbc2e904e16b9fa0f8a004ec4eee425e022e9ffd8e949bd |
+| `kernel/records/INDEX.md` | 49bc83537d4435c06b1b80c49c6b110270786fad1a2cd85678a62428ae52789d | 9407bb35a3c89fc566d6f41563b57bb9f1c2b7d0cceea2ad7ab9dd79043a8835 |
+| `kernel/records/rayline7/README.md` | c0c59ab99ebd77f22d858885ba487d247fc5e52e3e29bf4722a45093d80780fb | af49ccdd74eb236289e1000ad1f615ea1fb5e225c5dde6505b802a75cac259ee |
+| `kernel/runtime/README.md` | e08569cd911b113191e8ad8ea69f0a3a42a49fa076953c816d5e0a0ab9c738ad | d28d8a3024e3e8213a78b111ae9c1c6f2250478386a2ad361d27698ab46eed0a |

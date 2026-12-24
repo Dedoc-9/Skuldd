@@ -3,7 +3,7 @@
 
 The conclusion of the DirectX work for its two kernels K1b and K2b, written by the assistant for Push B2 on 2026-12-01
 (UTC) under the owner's rulings (adopted by their representation). It is read with `THEOREMS.md`, which lists what is
-proved, and with the boundary map, `BOUNDARIES.md`, whose rows B080 and B107 to B113 say where this proof stops.
+proved, and with the boundary map, `BOUNDARIES.md`, which says where this proof stops.
 `docs/engineering/GPU-BIT-EXACTNESS.md` is the earlier engineering note on the same GPU work, and it says why a kernel
 whose output bits only integer operations decide is outside Direct3D's floating-point latitude. Every claim below
 carries its grade: PROVEN (a theorem, checked), MEASURED (a run produced it), READ (read in a file), ARGUED (an
@@ -13,9 +13,9 @@ inference), DECLARED (a vendor's or an author's statement, not measured here), N
 
 The statement `dxsqrt32.DXSQRT32_Statement.DXSQRT32`, in `kernel/coq/dxsqrt32/DXSQRT32_Statement.v`, is proved by
 `dxsqrt32.DXSQRT32_Closed.DXSQRT32_proved`, which `kernel/coq/dxsqrt32/Identity.v` types by the statement, in Coq
-8.20.1 with Flocq 4.2.1, on exactly the four standard axioms that every closing theorem of `THEOREMS.md` rests on
-(PROVEN; the gate's Print Assumptions row). Read the statement file, not this summary of it. In short, it says of a
-Coq model of the two kernels on 32-bit words, `kernel/coq/dxsqrt32/DXSQRT32_Kernel.v`:
+8.20.1 with Flocq 4.2.1, on exactly the four axioms of the `flocq4` tier (`THEOREMS.md`) (PROVEN; the gate's Print
+Assumptions row). Read the statement file, not this summary of it. In short, it says of a Coq model of the two kernels
+on 32-bit words, `kernel/coq/dxsqrt32/DXSQRT32_Kernel.v`:
 
 - on every positive finite binary32 pattern that is not zero (0x00000001 to 0x7F7FFFFF), the model of K1b returns a
   finite pattern whose value equals Flocq's binary32 round-to-nearest-even of the exact square root of the input's
@@ -25,9 +25,8 @@ Coq model of the two kernels on 32-bit words, `kernel/coq/dxsqrt32/DXSQRT32_Kern
 - what both return on every other pattern: +0, -0 and +infinity as they are, and 0x7FC00000 for every NaN,
   -infinity and every negative pattern that is not zero (`DX_POLICY_SPEC`).
 
-Its status is **candidate**: proved, and not yet read by the owner as approved (`THEOREMS.md`). Twenty-one of the other
-statements of the proved table are approved as stated. A proof shows that the statement follows; it does not show
-that the statement is the right one.
+Its status is in `README.md`, under Proved. A proof shows that the statement follows; it does not show that the
+statement is the right one.
 
 The other two kernels of the earlier GPU work, K1 and K2, are covered by no statement.
 
@@ -47,67 +46,55 @@ DXIL that DXC compiles from it, and not about a driver or a device. Each stop ha
 - B111: IEEE 754's squareRoot outside the positive finite patterns is not stated; the kernels' own convention is.
 - B112: Flocq's reading of binary32 (`Bits.b32_of_bits`, `Binary.B2R`, its rounding), trusted as by every user of
   Flocq; the format in the statement has no upper bound, and that each result is finite is stated.
-- B113: its gate, on one host.
-- B001 to B004, shared by every statement: Coq's kernel and checker, the four axioms, the builds of Coq and Flocq in
-  the pinned image (the local runs' toolchain is recorded in `kernel/records/dxsqrt32/TOOLCHAIN.txt`, which no gate
-  checks yet), and whether the statement says what its owner meant.
+- B113: the runs of its gate.
+- Shared by every statement: Coq's kernel and checker, the four axioms, the builds of Coq and Flocq in the pinned image
+  (the local runs' toolchain is recorded in `kernel/records/dxsqrt32/TOOLCHAIN.txt`, which no gate checks), and whether
+  the statement says what its owner meant.
 
 No exception flag is modelled, and nothing is stated about the order in which a compiler emits or a processor
 executes the operations.
 
 ## What is measured, and on what
 
-- **The gate.** The folder's gate (`gate/gate4.py`) held 55 of 55 with `--recheck`, given the owner's
-  own sha256 of `kernel/coq/dxsqrt32/FROZEN4.txt` as its anchor, on one host, in the pinned image (MEASURED; its
-  console is in this tree and listed in `kernel/records/INDEX.md`). It compiles the folder and `f32`, checks the
-  closing theorem's type and its axioms, rechecks every library with coqchk, checks that the model and the header
-  are what `g1.py` prints, and refuses each of nine plants.
+- **The gate.** The folder's gate (`gate/gate4.py`) held (MEASURED; `THEOREMS.md` says when it ran on the authors' host
+  and where its console is). It compiles the folder and `f32`, checks the closing theorem's type and its axioms,
+  rechecks every library with coqchk, checks that the model and the header are what `g1.py` prints, and refuses its
+  plants.
 - **`DX_INDEPENDENT` uses no axiom.** In a proof run outside the gate, Print Assumptions of
   `dxsqrt32.DXSQRT32_Indep.dxi_independent` printed "Closed under the global context" (MEASURED, one run on one host;
   its console is in this tree and listed in `kernel/records/INDEX.md`). No gate row checks it.
 - **The model against the header compiled as C.** `kernel/coq/dxsqrt32/modelcheck.c`, compiled with the header as C,
   prints 4,105 cases into `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v`; at every gate run Coq checks that the model
   gives each stored case's values (`dx_mc_agree`). `kernel/coq/dxsqrt32/mc_ci.sh` prints that file again from the
-  header and compares it byte for byte; the workflow `.github/workflows/mathkernel-linux.yml` runs it with GCC and
-  clang on GitHub's runners (its job `dxmc`). Version 3 printed the stored file byte for byte with clang 22.1.8 on one
-  host on 2026-12-01 and, on the same bytes in the NP-18 dry run, with gcc 14.2.0 in the pinned image (MEASURED;
-  consoles sha256 be4e4a911a727b01c76b5fa752b9945120e8807291ece9cd88dc227334b80b3b and
-  e981fb648c1651ad2091c8136be221da3286803727bd77d9b607e118de97a6bd, not in this tree); on GitHub's runners it has not
-  run before this push's first run (NOT_MEASURED). It is a sample, of C's expansion of the header and not of
-  HLSL's.
+  header and compares it byte for byte; the workflow `.github/workflows/mathkernel-linux.yml` runs it on every push and
+  pull request (its job `dxmc`). It gave the stored file on one host, with clang 22.1.8 (2026-12-01) and gcc 14.2.0
+  (MEASURED; consoles sha256 be4e4a911a727b01c76b5fa752b9945120e8807291ece9cd88dc227334b80b3b and
+  e981fb648c1651ad2091c8136be221da3286803727bd77d9b607e118de97a6bd, not in this tree), and with GCC and clang on
+  GitHub's x86-64 and arm64 runners (MEASURED; `docs/engineering/MATHKERNEL-LINUX-CI.md`). It is a sample, of C's
+  expansion of the header and not of HLSL's.
 - **The DXIL of the recorded runs.** DXC 1.8.2502.11 at -O0 compiles the two kernel shaders over the header to the
-  DXIL blobs whose sha256 the recorded device runs name, K1b
-  d0395a872413fc5c379cd4d7ca86fa79325c668c6f52b54cf04bbded3bf033da and K2b
-  5d4bd61f2dce52e5ffd9fd6f78316780c3b3b1847a387e20568f4915f7eff5c3 (MEASURED on one host on 2026-11-29, one DXC
-  release; the check's console, sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9, and its host
-  output, sha256 30e824379a79eb646b821916535fbc2375625c2f8dae4f5a7ea1a144b49e635d, are not in this tree). Built again on
-  2026-12-01 from a clean copy of exactly the files that ship (ruling NP-11 (a)), K1b and K2b gave those blobs byte for
-  byte, the control's and the plants' blobs equal the earlier study's, the pins made again equal the shipped pins, and
-  the gate's rows gave K1b, K2b and P1B ACCEPT and C0, P2B and K2b at -Od REFUSE (MEASURED on one host, 25 of 25 rows;
-  console sha256 6c2aa77067874f6bf177ecf33f0a373f78a94f115282356ff16eba68de06aa0e, not in this tree).
-  What a GPU driver compiles the DXIL into is covered by no hash (ARGUED).
+  very DXIL blobs that the recorded device runs used; `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt` gives their sha256
+  (MEASURED on one host with one DXC release, on 2026-11-29 and, from a clean copy of exactly the files that ship, on
+  2026-12-01; consoles sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9 and
+  6c2aa77067874f6bf177ecf33f0a373f78a94f115282356ff16eba68de06aa0e, not in this tree). In the second run the pins made
+  again equal the shipped pins, and the DXIL gate accepted K1b, K2b and a plant with pins of its own, and refused the
+  control, a second plant and K2b at -Od. Any refusal meets a row that expects one; the gate's self-test tries four of
+  its rules one by one. What a GPU driver compiles the DXIL into is covered by no hash (ARGUED).
 - **Every input on one GPU and on WARP.** On 2026-11-18 (UTC), the earlier study's sources of K1b and K2b, compiled
-  by DXC 1.8.2502.11 at -O0 into those two blobs, returned output streams whose sha256 equals the reference stream's,
-  c9d1f6d15cc804e9b80da9e9c5e714a116ad8d09ecdfbdb3c268f40f79fe3c6b, on all 4,294,967,296 input patterns, on one GPU
-  (its model is not named in this repository), and on WARP, a software rasterizer (MEASURED: exhaustive, one host,
-  one driver, one DXC release; the runs on WARP printed its adapter as `Microsoft Basic Render Driver`). The reference
-  is the output of a C program, `demo/dxsqrt32/ref.h`'s, on every pattern: on every positive finite pattern that is
-  not zero, the frozen sqrt32 graph's binary64 operation sequence (`kernel/coq/p32/Graphs.v`) run as C; on every
-  other pattern, the S1 policy's output, which `DX_POLICY_SPEC` also states (+0, -0 and +infinity as they are,
-  0x7FC00000 for every NaN, -infinity and negative pattern that is not zero), as `ref.h` and the chunk list's
-  header say. Its chunk list, sha256 c74f45be6e0390a149c5eedff7485a32f47578b696d249cd9891618ce9282a83, was fixed
-  before any GPU run, and
-  an integer check of the nearest value held on all 2,139,095,039 positive finite inputs (record sha256
-  0e253d674788475680229acfe6d9a3f1901a02733429a694e2d4311f1601c854). The run records name the device's driver and are
-  not in this tree: on the GPU, K1b 2b5963b1468ea1e7582983c10b04ecfa62eb2d8c61cc9d496132e3d8404e0a66 and K2b
-  9e920fe62cce2d4212c3c28a9b788e06c60141e6bd934d76ddd4957463de6f94; on WARP, K1b
-  f48cb36da143fed07661abc89c759cbe6395354429e6e72962797ad2e7a5ee64 and K2b
-  383d082bfca485a70a82e450376be94f465b93d030dd4e3c53ae2875adbcb781; the blob registry
-  0b489c9bfc8db326a93dac7d37ab51f94b2979811fc3b1c1c7147fa47fb46f4b. `kernel/records/INDEX.md` lists them.
+  by DXC 1.8.2502.11 at -O0 into those two blobs, returned the reference's output stream (by its sha256) on all
+  4,294,967,296 input patterns, on one GPU (its model is not named in this repository), and on WARP, a software
+  rasterizer (MEASURED: exhaustive, one host, one driver, one DXC release). The reference is the output of a C program,
+  `demo/dxsqrt32/ref.h`'s: on every positive finite pattern that is not zero, the frozen sqrt32 graph's binary64
+  operation sequence (`kernel/coq/p32/Graphs.v`) run as C; on every other pattern, what `DX_POLICY_SPEC` states. Its
+  chunk list, `demo/dxsqrt32/REFERENCE-sqrt32-chunks.txt`, was fixed before any GPU run, and an integer check of the
+  nearest value held on all 2,139,095,039 positive finite inputs. The records of these runs name the device's driver
+  and are not in this tree; `kernel/records/INDEX.md` lists them by sha256.
 - **The demo.** `demo/dxsqrt32/` holds the kernel shaders over the header, the runner, the study gate with its pins,
-  the reference hash list and the blob and stream sha256; no binary and no run record. Its blob comparison and its
-  DXIL check are steps a reader runs on Windows with DXC; CI runs neither. The runner prints the reader's own
-  adapter, driver and OS build, and no line of the authors' runs ships.
+  the reference hash list and the blob and stream sha256; no binary and no run record. CI runs no step of it. A reader
+  runs it on Windows, in that folder, with the environment variable `DXC` set to `dxc.exe` 1.8.2502.11:
+  `python -B gate3.py check r1` checks the DXIL (`gate2.py` only holds its rules), `python -B blob_check4.py dx-blob1`
+  compares the blobs, and `s1gpu3.c`, built as its header says, runs a blob on the device. The runner prints the
+  reader's own adapter, driver and OS build, and no line of the authors' runs ships.
 
 ## What it does not show
 
@@ -118,8 +105,8 @@ executes the operations.
   and sampled by the model check, not proved (rows B107 and B108).
 - Anything about K1 and K2, about exception flags, or about a NaN's sign and payload (the kernels return 0x7FC00000
   for every NaN).
-- That the statement is the right one: it is a candidate, and no reader outside the authors' model family has read
-  it.
+- That the statement is the right one. Who outside the authors has read it: `docs/GUARANTEES-LEDGER.md`, Outside
+  reading.
 - Faults and tampering: every result assumes hardware that executes its instructions as specified, in runs no one
   alters (row B083).
 
@@ -198,7 +185,7 @@ outside this tree.
 | C1 | The sampled model check (`modelcheck.c`, `DXSQRT32_ModelCheck.v`) | Coq's primitive-float test suite; differential testing | READ (summary), MEASURED |
 | C2 | The CI step (`mc_ci.sh`) | Reproducible Builds | READ (summary) |
 | C3 | The identity check (`Identity.v`) | Lean's Comparator | READ (summary) |
-| C4 | The nine plants (`gate.json`, `plants/`) | Mutation testing | READ (summary), READ (secondary) |
+| C4 | The plants (`gate.json`, `plants/`) | Mutation testing | READ (summary), READ (secondary) |
 | X1 | Axiom `Classical_Prop.classic` | Coq standard library | READ (summary) |
 | X2 | Axiom `FunctionalExtensionality.functional_extensionality_dep` | Coq standard library | READ (summary) |
 | X3 | Axiom `ClassicalDedekindReals.sig_forall_dec` | Coq standard library reals | READ (summary) |
@@ -816,9 +803,9 @@ axiom is the Print Assumptions run of rows S3 and P5.
   was intended.
 - **Grade.** READ (summary).
 
-#### C4. The nine plants
+#### C4. The plants
 
-- **What it is.** Nine planted files, each to be refused by a named gate row (`gate.json`):
+- **What it is.** Planted files, each to be refused by a named gate row (`gate.json`):
   - three statement mutants, each with a counterexample recorded beside it: `indep-k1b-plus-one`,
     `answer-root-plus-one` and `core-zero`;
   - three proof-side cheats, which Print Assumptions or the strict reader must see: `admitted`, `axiom` and

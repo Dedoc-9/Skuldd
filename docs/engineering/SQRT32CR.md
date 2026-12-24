@@ -10,12 +10,10 @@ run produced it), READ (read in a file), ARGUED (an inference), DECLARED (the au
 
 The statement `sqrt32cr.SQRT32CR_Statement.SQRT32_CR`, in `kernel/coq/sqrt32cr/SQRT32CR_Statement.v`, is proved by
 `sqrt32cr.SQRT32CR.sqrt32_cr`, which `kernel/coq/sqrt32cr/Identity.v` types by the statement, in Coq 8.20.1 with
-Flocq 4.2.1, on exactly the four standard axioms that every closing theorem of `THEOREMS.md` rests on (PROVEN; the
-gate's Print Assumptions row). No console in this tree prints a release: Coq's, 8.20.1, is READ from
-`kernel/records/dxsqrt32/TOOLCHAIN.txt`, whose image the anchored run used (the run's host record, kept outside this
-tree, names its id; the 297 outside libraries the two share have equal sha256); Flocq's, 4.2.1, was printed from
-the image's `Version.v` by an unanchored rehearsal outside this tree, and is DECLARED here. Read the statement
-file, not this summary of it:
+Flocq 4.2.1, on exactly the four axioms of the `flocq4` tier (`THEOREMS.md`) (PROVEN; the gate's Print Assumptions
+row). The gate's console prints no release; CI checks that its image has these two
+(`ci/mathkernel/EXPECTED-TOOLCHAIN.txt`).
+Read the statement file, not this summary of it:
 
     Definition SQRT32_CR : Prop :=
       forall x : R, format32 x -> 0 <= x -> g_sqrt32 x = RN32 (sqrt x).
@@ -25,8 +23,8 @@ kernel's narrowing to binary32 built from binary64 operations. SQRT32 (`p32`) st
 the two binary32 values that bracket the square root (faithful rounding). SQRT32_CR states that on the same inputs it
 returns the nearest one, ties to even (correct rounding). SQRT32 stays as it is.
 
-Its status is **candidate**: proved, and not yet read by the owner as approved (`THEOREMS.md`). A proof shows that
-the statement follows; it does not show that the statement is the right one.
+Its status is in `README.md`, under Proved. A proof shows that the statement follows; it does not show that the
+statement is the right one.
 
 ## The proof
 
@@ -41,8 +39,8 @@ Two steps, in `kernel/coq/sqrt32cr/SQRT32CR.v` (PROVEN):
 
 ## The gate
 
-The folder's gate refuses seven plants (MEASURED, on one host; its run is named in `THEOREMS.md`), written with its
-`gate.json` by `kernel/coq/sqrt32cr/plants/make_plants.py` from one table, each with what it shows: the statement
+The folder's gate refuses its plants, deliberately wrong copies (MEASURED; `THEOREMS.md` names the run on the authors'
+host). `kernel/coq/sqrt32cr/plants/make_plants.py` writes them and `gate.json` from one table: the statement
 without `format32 x` (false: ARGUED, and evaluated outside Coq on 26 inputs by a reviewing agent's run listed in
 `kernel/records/INDEX.md`), the statement with rounding down (false at x = 5), the double rounding lemma through 49 bits
 (2p + 1, one bit short of the theorem's condition; false at x = 4 - 2^-22), that lemma admitted, that lemma as an axiom,
@@ -56,9 +54,9 @@ the planted file, not that the plant's claim is false.
 - Anything about a processor's square-root instruction, a compiler, x87 or FMA contraction, floating-point flags or
   modes. The model's binary64 square root is the exact square root rounded to nearest; no row of the gate checks
   that a machine's square root returns that.
+- Anything for an infinite or a NaN input: x is a real number.
 - Anything for x < 0. There Coq's square root is 0, and `g_sqrt32` gives 0 as well, so the statement without the premise
-  `0 <= x` would hold in the model (MEASURED once, outside this tree: without the premise, the same proof, with the
-  premise's binder removed, compiled on the four axioms; the run is listed in `kernel/records/INDEX.md`) while a
+  `0 <= x` would hold in the model (MEASURED once, outside this tree; `kernel/records/INDEX.md` lists the run) while a
   machine's square root returns NaN. The premise is kept so that the statement claims nothing the machine contradicts;
   the proof does not use it.
 - Anything about the sign of a zero result, overflow, or inputs that are not binary32 values: the model is `p32`'s,
