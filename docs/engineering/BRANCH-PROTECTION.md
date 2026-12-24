@@ -77,9 +77,10 @@ with write access reviews.
 `.github/CODEOWNERS` names the repository owner, by the owner's public GitHub handle (the one the repository's address
 holds), for the CI judge's files: the workflows, `.github/CODEOWNERS`, `.github/actions/`, `tools/ci/`,
 `tools/check_manifests.py`, `ci/mathkernel/`, `kernel/coq/gate/`, `kernel/coq/EXPECTED-CI-LIBRARIES.txt`,
-`kernel/coq/ANCHORS.md`, `THEOREMS.md`, the two feature rows, feature row 4's predictions file and its `plants4/`
-folder, `kernel/runtime/check_fpenv.py`, `kernel/runtime/test_fpenv.c`, `BOUNDARIES.md`, each
-`kernel/coq/<folder>/FROZEN.txt` and any `*.py` file at the repository's top.
+`kernel/coq/PLANT-REASONS.tsv`, `kernel/coq/ANCHORS.md`, `THEOREMS.md`, the two feature rows, feature row 4's
+predictions file and its `plants4/` folder, `kernel/runtime/check_fpenv.py`, `kernel/runtime/test_fpenv.c`,
+`BOUNDARIES.md`, each `kernel/coq/<folder>/FROZEN.txt`, `kernel/longgate/` and any `*.py` file at the repository's
+top.
 Without the review requirement, on a pull request someone else opens it requests the owner's review; on the owner's
 own pull request it only marks these files. It blocks nothing. It is itself a judge file, so a change to it also
 moves `MK_ANCHOR_CI`.

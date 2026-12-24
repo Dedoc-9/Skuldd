@@ -1,0 +1,24 @@
+# Addendum 2 to the predictions of tools/ci/tests/test_check_gate_log.py: row 16 of tools/ci/check_gate_log.py, in both
+# modes (--repo-data and the saved-log mode), read after the mode's own file and addendum 1. Written by an agent
+# (Claude Opus 5.6) on 2026-12-24 (UTC), before the row was written and before any run with it; its sha256 was
+# recorded outside the tree before the first run, and no line changes after it. A case whose result differs from its
+# line stays red and is explained.
+# Why: a gate accepts the refusal of a planted copy when the copy fails in the named module and the named text stands
+# somewhere in the output (for a copy that compiles: in the reader's answer). It prints the end of that output, but
+# nothing compared the printed end with anything. Row 16 holds each printed end to kernel/coq/PLANT-REASONS.tsv, which
+# also gives the reason in words. The gate's folder has a random name (/tmp/gate4-XXXXXXXX): the row writes each
+# character of it as * before it compares.
+# Three things are new in the form of these files:
+#   "row 16 | <name>" here adds the row to the rows that every run prints, after the fifteen of the mode's own file;
+#   "<case> | +16 | ..." adds row 16 to the rows that an earlier file predicts for that case; its other rows stay;
+#   "row <k> says "<words>"; ..." at the start of a line's last part: the detail of row k must hold these words, so a
+#   case is noticed for its own reason. "1 fault:" at its start says that the row found this fault and no other.
+# Five earlier cases gain the row, three of them here (both modes) and two in repo-16: without a log no copy has a row,
+# and without a gate.json that can be read the copies are not known. Every other case keeps its rows: p06, p28 and s01
+# change only the state of a copy's row, which row 7 holds, not its text.
+# The four local cases of the saved-log mode keep their predictions. They need files outside this tree and were not run
+# with row 16: whether the consoles they name print the ends that the list gives is not known here.
+row 16 | each planted copy refused as PLANT-REASONS.tsv lists
+p26-log-missing | +16 | row 16 says "4 faults: f32/admitted: 0 rows in the log"; no log, so no copy of f32 has a row
+q05-log-not-utf8 | +16 | row 16 says "4 faults: f32/admitted: 0 rows in the log"; the log is not read, so no copy has a row
+p31-deps-not-a-folder-name | +16 | row 16 says "is not a list of folder names"; gate.json is not read, so its copies are not known

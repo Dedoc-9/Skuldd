@@ -64,7 +64,7 @@ written is not trusted (ARGUED).
 
 ## The gate
 
-The folder's gate refuses its plants, deliberately wrong copies (MEASURED; `THEOREMS.md` names the run on the authors'
+The folder's gate refuses its plants, deliberately changed copies (MEASURED; `THEOREMS.md` names the run on the authors'
 host). `kernel/coq/sincos32c/plants/make_plants.py` writes them and `gate.json` from one table, each with how its
 claim was judged: CRQ_CLEAR with half the margin it asks of the sine (true, ARGUED: a weaker premise; the proof no
 longer fits); CRQ_NEAREST over every pattern instead of every finite one, CRQ_NOWRAP over integers up to 2^33 and

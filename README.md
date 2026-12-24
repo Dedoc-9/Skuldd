@@ -159,8 +159,12 @@ Where each proof stops, what covers the part beyond and where proof picks up aga
 - **What a gate does** (`kernel/coq/gate/gate4.py`, and `gate5.py` in the noaxiom tier). In a pinned container with no
   network it compiles the folder and the folders it depends on, has Coq check the closing theorem against the statement
   that the folder's `Identity.v` names, reads Print Assumptions, rechecks the compiled files with coqchk, and must
-  refuse every plant (a deliberately wrong file). A refusal shows that the gate rejects the file, not that the plant's
-  claim is false: [PLANT-LABELS.md](kernel/hardening/plants/PLANT-LABELS.md) says which claims Coq has refuted.
+  refuse every plant (a deliberately changed file). A refusal shows that the gate rejects the file, not that the
+  plant's claim is false: [PLANT-LABELS.md](kernel/hardening/plants/PLANT-LABELS.md) says which claims Coq has
+  refuted. Of the 359 planted files of all 33 folders, read one by one by agents, 246 change what is claimed (the
+  changed claim is false for 226, as programs found, and still true for 20), 6 change a step of a proof, and 107 rest
+  on something unproved or on a smaller claim; what the gate prints names or shows the change for 276, only follows
+  from it for 82, and has another cause for 1 ([PLANT-REASONS.tsv](kernel/coq/PLANT-REASONS.tsv) gives each reason).
 - **On the authors' host** every folder's gate held. [THEOREMS.md](THEOREMS.md) says when, how many rows it counted and
   what they count, where each console is, and on which folders the minimal harness
   (`kernel/hardening/harness/harness.py`) held too.
@@ -238,7 +242,7 @@ stated at all: [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) section 1 
 | Workflow | When it runs | What it checks |
 |---|---|---|
 | [Integrity](.github/workflows/integrity.yml) | every push and pull request, and by hand; no Coq | no compiled Python is tracked; the import's manifests reconciled with the tree and `CHANGES-AFTER-IMPORT.md` (`tools/check_manifests.py`); the inventory and the CI judge against the owner's anchor; the boundary map well formed (`tools/ci/check_boundaries.py`); feature rows 3 and 4 on every freeze list; the tests of `tools/ci`, each checker held on honest inputs and seen to fail on its plants; the same again under an audit hook, which requires that every file they read is a judge file, on a freeze list, in a manifest or listed with its sha256 in `CHANGES-AFTER-IMPORT.md` (`tools/ci/read_audit.py`) |
-| [MathKernel on Linux](.github/workflows/mathkernel-linux.yml) | every push and pull request, and by hand | the inventory and the CI judge; the floating-point state guard with GCC and clang on x86-64 and arm64; the floor32/ceil32 sweep over all 2^32 inputs on both, with no x87 or fused multiply-add instruction in its objects; the C step of `dxsqrt32`'s model check on both; the Coq image built from [`ci/mathkernel/Dockerfile`](ci/mathkernel/Dockerfile) and its toolchain compared with [`EXPECTED-TOOLCHAIN.txt`](ci/mathkernel/EXPECTED-TOOLCHAIN.txt); one gate job for each gated folder, with its feature rows and the owner's anchor; one verdict over all of them |
+| [MathKernel on Linux](.github/workflows/mathkernel-linux.yml) | every push and pull request, and by hand | the inventory and the CI judge; the floating-point state guard with GCC and clang on x86-64 and arm64; the floor32/ceil32 sweep over all 2^32 inputs on both, with no x87 or fused multiply-add instruction in its objects; the C step of `dxsqrt32`'s model check on both; the Coq image built from [`ci/mathkernel/Dockerfile`](ci/mathkernel/Dockerfile) and its toolchain compared with [`EXPECTED-TOOLCHAIN.txt`](ci/mathkernel/EXPECTED-TOOLCHAIN.txt); one gate job for each gated folder, with its feature rows and the owner's anchor; the examples and refutations of `kernel/hardening/` compiled again; one verdict over all of them |
 | [Drift from the originals](.github/workflows/drift.yml) | every push and pull request, weekly, and by hand | how `orlog/` and `verdandi/` differ from the repositories they were copied from; a report, not a verdict |
 | [Long gate of sincos32c](.github/workflows/longgate-sincos32c.yml) | by hand, on main only | CRQ_CLEAR, the finite check behind `sincos32c`, in parts on hosted runners in CI's image, then assembled |
 
@@ -253,7 +257,7 @@ stated at all: [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) section 1 
   not hash, need not turn a run red: there the owner's reading of the diff is the barrier. Which checks to require
   before a merge, and what each setting closes, is in
   [docs/engineering/BRANCH-PROTECTION.md](docs/engineering/BRANCH-PROTECTION.md); those settings are the owner's.
-- **Plants.** Every gate must refuse each deliberately wrong file of its folder (`plants/` beside the proofs), and
+- **Plants.** Every gate must refuse each deliberately changed file of its folder (`plants/` beside the proofs), and
   every checker of `tools/ci` is tested on its own plants, so one that stopped refusing them would be seen. Which
   plants are refuted by a Coq theorem: [kernel/hardening/plants/PLANT-LABELS.md](kernel/hardening/plants/PLANT-LABELS.md).
 - **Restricted Coq.** Feature rows 3 and 4 (`kernel/hardening/features/`) refuse, in every `.v` file of a freeze list
@@ -282,7 +286,7 @@ A theorem here means what its statement file says only if these hold. None of th
 | The four axioms of the flocq4 tier | a theorem of that tier may rest on these, and on no other axiom; the noaxiom tier rests on none | the Proved section above |
 | Flocq 4.2.1's definitions | most statements of the flocq4 tier use its floating-point formats, its rounding or its IEEE 754 operations | each statement file's header |
 | That each statement says what is meant | a proof shows a statement follows, not that it is the right one | the owner's reading (Proved, above) |
-| The generators, for generated files | a gate checks that each generated file is what its generator prints, not that the generator is right | [BOUNDARIES.md](BOUNDARIES.md) |
+| The generators, for generated files | a gate checks that each generated file that its `gate.json` names is what its generator prints, not that the generator is right | [BOUNDARIES.md](BOUNDARIES.md) |
 | Compilers, processors, GPU drivers and C's semantics | no theorem here is about a compiled program | [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) sections 2 and 3 |
 | The images and the runners | the gates ran in a pinned container on one host and in CI's image on GitHub's runners | [ci/mathkernel/EXPECTED-TOOLCHAIN.txt](ci/mathkernel/EXPECTED-TOOLCHAIN.txt); [docs/engineering/MATHKERNEL-LINUX-CI.md](docs/engineering/MATHKERNEL-LINUX-CI.md) |
 

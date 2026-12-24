@@ -1,0 +1,42 @@
+# Predictions for tools/ci/tests/test_inventory.py, thirty-first file: no new case. Written by an agent (Claude Opus
+# 5.6) on 2026-12-24 (UTC) for the five rows of PREDICTIONS-inventory-30.txt. Form as in PREDICTIONS-inventory.txt.
+# test_inventory.py lists this file in SUPERSEDING: each case below is one an earlier file predicts, with the same id
+# and name, and its lines here replace the earlier ones; the earlier files keep their bytes.
+# Why: eight earlier plants also do something that one of the five new rows refuses. Each fails the rows its earlier
+# file names and one more:
+#   P32        with sincos32z's gate.json gone, no gate names sincos32z/plants/make_plants.py;
+#   P47, P60, P83   the proposition SQRT32 put into log32's statement file is part of no closing statement;
+#   P73, Q17, Q18   a notation of a string stands where it can change how a definition is read (P73's in p32's
+#              statement file, which p32r's imports; the other two before a definition of log32's);
+#   Q12        the comment never closed makes the end of Identity.v unreadable for the row on strings in comments.
+# Found by reading every earlier case, before any of the eight had run with the new rows. Every other earlier case is
+# predicted unchanged. The sha256 of this file was recorded outside the tree before that run. A case whose result
+# differs from its lines stays red and is explained.
+P32 gate-json-removed: as in PREDICTIONS-inventory.txt, with the row on generated files
+  FAIL discovery: no .v file under kernel/coq outside a gated folder
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL generated files: a gate.json names each one, and each script
+  FAIL ANCHORS.md: one row per gated folder with its variable
+P47 second-sqrt32: as in PREDICTIONS-inventory-4.txt, with the row on propositions
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: Identity.v reaches every proposition they state
+P60 names-example: as in PREDICTIONS-inventory-5.txt, with the row on propositions
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: Identity.v reaches every proposition they state
+P73 names-infix-in-two-files: as in PREDICTIONS-inventory-5.txt, with the row on scopes
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: imports first, then the scope, then the definitions
+P83 names-let: as in PREDICTIONS-inventory-5.txt, with the row on propositions
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: Identity.v reaches every proposition they state
+Q12 identity-comment-open: as in PREDICTIONS-inventory-2.txt, with the row on strings in comments
+  FAIL .v files: no string in a comment holds a comment mark
+  FAIL sincos32z: Identity.v names are its THEOREMS.md row
+  FAIL sincos32z: Identity.v is the plain conjunction of that row
+  FAIL sincos32z: FROZEN4.txt entries hold in the tree
+Q17 constructor-bar-after-symbol: as in PREDICTIONS-inventory-6.txt, with the row on scopes
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: imports first, then the scope, then the definitions
+Q18 field-semicolon-after-symbol: as in PREDICTIONS-inventory-6.txt, with the row on scopes
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: imports first, then the scope, then the definitions

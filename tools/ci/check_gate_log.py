@@ -52,15 +52,34 @@
 #     --root at a tree that holds one.
 #  15 closure file: the outside (not MKF.) libraries of Closure.out are exactly the libraries logged. The gate checks
 #     the closure it wrote; this row shows the library lines cover that closure, no more and no less.
+#  16 planted copies: each copy of gate.json ("plants") has one row "plant <copy> refused" in the log and one line in
+#     kernel/coq/PLANT-REASONS.tsv, and the printed end that this line gives is the one of the row. The gate accepts a
+#     refusal when a named text stands somewhere in the output (a copy of a generated file: when it is not the
+#     generator's output); this row holds the part of the output that the gate prints: the last words of the error, and
+#     its line in the file where the message is short (for a copy that compiles, the first words of the answer of the
+#     reader of its assumptions). The gate's folder has a random name (/tmp/gate4-XXXXXXXX): each of its eight
+#     characters that stands in a row is read as *, as the list writes it (plain() below); a character outside printable
+#     ASCII in a row is read as Python escapes it (\u2026 for an ellipsis), as this row prints it. The list itself must
+#     be in order: printable ASCII; each line a # comment or four fields separated by a tab (folder, copy, printed end,
+#     reason); no folder but a gated one; no line twice; the lines sorted by folder, then copy; no reason that is empty,
+#     has fewer than five words, or is still marked PENDING, TODO, TBD or FIXME (in capitals, or as its first word in
+#     any letter case). The whole list is read, so a line of another folder that is not in order fails this row too;
+#     that folder's copies and printed ends are held in its own job only. The row prints every fault with its copy or
+#     its line and, for a printed end that differs, both texts; of a list with a character outside printable ASCII in
+#     more than twenty lines it prints that fault alone. Whether a copy's row says ok is row 7's matter. The list is on
+#     no freeze list: it is a file of the CI judge (tools/ci/judge_digest.py), so a change to it is a review event.
 # Then it prints LIBRARY MAP DIGEST <hex>: the sha256 of the sorted, distinct "<lib> <sha256>\n" lines logged.
 #
 # What a pass shows: this console is one complete --recheck run of the anchored folder by the tree's gate; every row
 # passed; every outside library was checked in this run, none taken from a log; each was the file CI expects, by
 # sha256; the identity has the expected number of axioms; the identity's own module and every file the folder lists
-# are in its identity's closure, except the modules ROW14_OUTSIDE names, each compiled in this run (ruling RD-2 (a)).
+# are in its identity's closure, except the modules ROW14_OUTSIDE names, each compiled in this run (ruling RD-2 (a));
+# each planted copy was refused with the printed end that the list gives, and the list holds a reason for it.
 # What a pass does not show: that the console is the real output of a real run (a forged console can be made to
 # pass; in CI the check reads the file tee wrote in the same job); that the image is sound (the expected file
-# records what four CI image builds loaded, not that it is right); anything a gate row itself does not show.
+# records what four CI image builds loaded, not that it is right); that a reason in the list is right (no program
+# compares it with the printed end), or what the gate leaves out of a refusal (it prints 170 characters at most, the
+# last ones of coqc's output or the first ones of the reader's answer); anything a gate row itself does not show.
 #
 # Output: one line per row, then the digest line, then one verdict line, GATE LOG HELD: n of n rows or GATE LOG
 # FAILED: k of n rows failed. Exit 0 only if HELD, 1 if FAILED, 2 on a usage error. A missing input is a FAIL row; so
@@ -109,6 +128,14 @@ ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'}),
                  'dxsqrt32': frozenset({'DXSQRT32_ModelCheck'})}
 EXPECTED_LINE = re.compile(r'([A-Za-z_][\w.]*) ([0-9a-f]{64})')
 V_FILE = re.compile(r'[A-Za-z_]\w*\.v')
+# Row 16: the list of what the gates print for their planted copies, and why each copy is refused.
+REASONS = 'PLANT-REASONS.tsv'
+PLANT = re.compile(r'plant (.*) refused')
+NOT_PLAIN = re.compile(rb'[^\t -~]')   # a byte that the list may not hold (its lines are split at LF first)
+MANY = 20   # lines with such a byte: with more, the file has another encoding or line end and is read no further
+# The mark of a reason still to be written: in capitals, or as the first word ("there are pending proofs" is none).
+OPEN = re.compile(r'(?:^\W*(?i:(pending|todo|tbd|fixme))|\b(PENDING|TODO|TBD|FIXME))\b')
+FEWEST = 5   # words of a reason: a shorter text ("?", "see above") keeps a place free and gives no reason
 
 NAMES4 = (
     'log: read as UTF-8 text',
@@ -126,6 +153,7 @@ NAMES4 = (
     "tree: FROZEN4 is the anchor's; gate.json, gate4, PA as listed",
     'out4/Closure.out: every own module of the folder',
     'out4/Closure.out: its outside libraries are those logged',
+    'each planted copy refused as PLANT-REASONS.tsv lists',
 )
 NAMES5 = tuple(n.replace('gate4', 'gate5').replace('GATE4', 'GATE5').replace('FROZEN4', 'FROZEN5')
                .replace('out4', 'out5') for n in NAMES4[:11]) + (
@@ -174,6 +202,63 @@ def load_cfg(path):
     if not isinstance(deps, list) or not all(isinstance(d, str) and FOLDER.fullmatch(d) for d in deps):
         return None, 'gate.json "deps" is not a list of folder names'
     return c, ''
+
+
+def plain(det, copy, form):
+    """The detail of a planted copy's row with each character of the gate's random folder name written as *.
+
+    The gate works in tempfile.mkdtemp(prefix='gate4-', dir='/tmp') (gate5.py: 'gate5-'): after the prefix stand eight
+    characters of a-z, 0-9 and _, other ones in every run. The copy stands in plant/<copy>/ of that folder. The row
+    ends with the last 170 characters of coqc's output, after "<module> exit <n>: ": where they start inside the
+    folder's path, the name (or what is left of it) stands before the first /plant/<copy>/ and after no blank."""
+    det = re.sub('(?<=/tmp/gate%d-)[a-z0-9_]{8}(?=/)' % form, '*' * 8, det)
+    m = re.match(r'(\S+ exit \S+: [^ "]*?)([a-z0-9_]{1,8})(/plant/%s/.*)' % re.escape(copy), det)
+    return m.group(1) + '*' * len(m.group(2)) + m.group(3) if m else det
+
+
+def quoted(t):
+    """t in double quotes, a character outside printable ASCII as Python escapes it."""
+    return '"%s"' % ''.join(c if ' ' <= c <= '~' else ascii(c)[1:-1] for c in t)
+
+
+def read_reasons(b):
+    """PLANT-REASONS.tsv, given its bytes: ({(folder, copy): printed end}, [its faults]); (None, [why]) when it cannot
+    be read as a list. A byte that it may not hold is a fault and is read on as ?, so one run names the others too."""
+    if b is None:
+        return None, ['kernel/coq/%s cannot be read' % REASONS]
+    lines, out, bad, last = b.split(b'\n'), {}, [], None
+    if lines[-1] == b'':
+        lines.pop()
+    odd = [str(n) for n, x in enumerate(lines, 1) if NOT_PLAIN.search(x)]
+    if odd:
+        bad.append('a character outside printable ASCII in line %s of the list%s' % (
+            odd[0], ' and in %d more: %s' % (len(odd) - 1, short(odd[1:])) if odd[1:] else ''))
+    if len(odd) > MANY:
+        return None, bad
+    for n, x in enumerate(lines, 1):
+        if x.startswith(b'#'):
+            continue
+        f = NOT_PLAIN.sub(b'?', x).decode('ascii').split('\t')
+        if len(f) != 4:
+            bad.append('%d field%s, not 4, in line %d of the list%s' % (
+                len(f), '' if len(f) == 1 else 's', n, ' (%s/%s)' % (f[0], f[1]) if len(f) > 1 else ''))
+            continue
+        key, who = (f[0], f[1]), '%s/%s' % (f[0], f[1])
+        if key in out:
+            bad.append('%s: stands twice in the list (line %d)' % (who, n))
+        elif last is not None and key < last:
+            bad.append('%s: out of order in the list (line %d)' % (who, n))
+        words, mark = len(f[3].split()), OPEN.search(f[3])
+        if not words:
+            bad.append('%s: no reason in the list (line %d)' % (who, n))
+        elif mark:
+            bad.append('%s: the reason is still %s (line %d)' % (who, mark.group(mark.lastindex).upper(), n))
+        elif words < FEWEST:
+            bad.append('%s: a reason of %d word%s, fewer than %d (line %d)' % (
+                who, words, '' if words == 1 else 's', FEWEST, n))
+        out.setdefault(key, f[2])
+        last = key
+    return out, bad
 
 
 def main():
@@ -503,6 +588,38 @@ def main():
         rep(ok, '%d outside libraries, the same as logged' % len(ext) if ok else
             '%d in Closure.out, %d logged; not logged: %s; not in Closure.out: %s'
             % (len(ext), len(logged), short(a_only) or 'none', short(l_only) or 'none'))
+
+    # 16. the planted copies: the list in order, and each copy's row as its line says
+    listed, bad = read_reasons(read_bytes(os.path.join(coq, REASONS)))
+    plants = cfg.get('plants', {}) if cfg else None
+    if cfg is None:
+        bad.append(cfg_why)
+    elif not isinstance(plants, dict):
+        bad.append('gate.json "plants" is not an object')
+    elif listed is not None:
+        for f in sorted(set(k[0] for k in listed) - {F}):
+            if not FOLDER.fullmatch(f) or read_bytes(os.path.join(coq, f, 'gate.json')) is None:
+                bad.append('%s: on the list, but no gated folder of the tree' % f)
+        want = dict((c, t) for (f, c), t in listed.items() if f == F)
+        said = {}
+        for r in rowl:
+            m = PLANT.fullmatch(r[0])
+            if m:
+                said.setdefault(m.group(1), []).append(plain(r[2], m.group(1), form))
+        for c in sorted(set(plants) | set(want) | set(said)):
+            who, got = '%s/%s' % (F, c), said.get(c, [])
+            if c not in plants:
+                bad += ['%s: a line in the list, no copy in gate.json' % who] if c in want else []
+                bad += ['%s: a row in the log, no copy in gate.json' % who] if got else []
+                continue
+            if len(got) != 1:
+                bad.append('%s: %d rows in the log' % (who, len(got)))
+            if c not in want:
+                bad.append('%s: no line in the list%s' % (who, '; the log prints %s' % quoted(got[0]) if got else ''))
+            elif len(got) == 1 and quoted(got[0]) != quoted(want[c]):
+                bad.append('%s: the log prints %s, the list holds %s' % (who, quoted(got[0]), quoted(want[c])))
+    rep(not bad, '%d fault%s: %s' % (len(bad), '' if len(bad) == 1 else 's', '; '.join(bad)) if bad else
+        '%d planted copies, each with the printed end and a reason that the list gives' % len(plants))
 
     digest = sha(''.join(sorted(set('%s %s\n' % (lib, h) for lib, h in pairs))).encode('utf-8'))
     failed = sum(1 for r in rows if not r[1])

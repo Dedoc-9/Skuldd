@@ -1,0 +1,18 @@
+# Predictions for tools/ci/tests/test_check_examples.py, second file. Written by an agent (Claude Opus 5.6) on
+# 2026-12-24 (UTC), before any run of these cases; the sha256 of this file was recorded then, and no line changes after
+# it. The format is that of PREDICTIONS-check_examples.txt.
+# Two reasons for them. m50 to m52 hold a check that the script gained after its first run: a command after Fail needs
+# a fails line. The others are for edits of the script that no case of the first file would see, found by reading: an
+# exit code or an output that is not read, a comment that is read as Coq, coqchk run on files that did not compile, a
+# planted fault that counts as refused by any row.
+m48 | 1 | probe: the refused command is refused for its reason | the right words at the right line, with 129, the exit code of an anomaly
+m49 | 1 | sums: its files are the listed bytes | a listed file gone (the stand-in compiles what is not there)
+m50 | 1 | sums: its Examples and Theorems are on the list | a command after Fail in a listed file that has no fails line
+m51 | 1 | sums: its Examples and Theorems are on the list | the same, not at the start of its line
+m52 | 0 | - | the word Fail in a comment only
+m53 | 0 | - | a comment that holds a whole Require sentence of a file that is not there
+m54 | 1 | sums: every file compiles | Coq refuses an example, and coqchk would fail: it is not run
+m55 | 1 | planted fault refused: an axiom too many | the fault is refused with the words of its reason, but by the row on compiling, not by the one meant for it
+m56 | 1 | sums: every result proved, on the listed axioms ; plants: every result proved, on the listed axioms ; probe: every result proved, on the listed axioms | every output is written and nothing printed, and coqc ends with 137
+m57 | 1 | sums: every result proved, on the listed axioms ; plants: every result proved, on the listed axioms ; probe: every result proved, on the listed axioms | every output is written, and coqc prints a warning and ends with 0
+m58 | 1 | coqchk accepts them all | coqchk prints an honest summary and exits 1

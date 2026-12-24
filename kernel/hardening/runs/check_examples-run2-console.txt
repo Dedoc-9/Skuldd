@@ -1,0 +1,38 @@
+check_examples.py 7791ae525c8ef6579cb251ad3cbc3478b8ef14ad4c5c896dff58ea55fe01a959, its list 9a51b3fecccf2aff4d97c8cc6aac7a6fe887c64021085c2b2938ae5be4c9e45a
+  the list can be read                                               ok    4 sets, 93 files, 104 results
+  every .v file is compiled here or named with a reason              ok    920 files, 93 of them in the sets
+  big106: its files are the listed bytes                             ok    1 files
+  big106: its Examples and Theorems are on the list                  ok    32 results
+  big106: THEOREMS.md counts it so                                   ok    32 examples at
+  sincos32-examples: its files are the listed bytes                  ok    1 files
+  sincos32-examples: its Examples and Theorems are on the list       ok    25 results
+  sincos32-examples: THEOREMS.md counts it so                        ok    25 examples about
+  narrow-probe: its files are the listed bytes                       ok    1 files
+  narrow-probe: its Examples and Theorems are on the list            ok    2 results
+  narrow-probe: THEOREMS.md counts it so                             ok    one narrowing probe
+  refutations: its files are the listed bytes                        ok    90 files
+  refutations: its Examples and Theorems are on the list             ok    45 results
+  refutations: its planted files are the gates'                      ok    44 files
+  refutations: THEOREMS.md counts it so                              ok    45 refutations of planted claims
+  the files of kernel/coq that they use are on the freeze lists      ok    31 files
+  the files of kernel/coq that they use compile                      ok    31 files, 77 s
+  big106: every file compiles                                        ok    1 files, 4 s
+  big106: every result proved, on the listed axioms                  ok    32 results
+  sincos32-examples: every file compiles                             ok    1 files, 5 s
+  sincos32-examples: every result proved, on the listed axioms       ok    25 results
+  narrow-probe: every file compiles                                  ok    1 files, 7 s
+  narrow-probe: every result proved, on the listed axioms            ok    2 results
+  narrow-probe: the refused command is refused for its reason        ok    cannot unify
+  refutations: every file compiles                                   ok    90 files, 184 s
+  refutations: every result proved, on the listed axioms             ok    45 results
+  coqchk accepts them all                                            ok    93 files and all they need, no axiom but the four, 138 s
+  planted fault refused: a wrong number                              ok    compile:  1, characters 25-32: Error: The term "eq_refl" has type "2 + 2 = 2 + 2" while it is expected to have type "2 + 2 = 5" (cannot unify "2 + 2" and "5").
+  planted fault refused: a proof left out                            ok    results: F.v, x: unexpected assumption: F.x : 0 = 1
+  planted fault refused: an axiom too many                           ok    results: F.v, x: it rests on F.a
+  planted fault refused: a statement for a proof                     ok    results: racters 66-67: Error: The term "Prop" has type "Type" while it is expected to have type "Prop" (universe inconsistency: Cannot enforce Set+1 <= Prop).
+  planted fault refused: another claim proved                        ok    results:  line 2, characters 52-61: Error: The term "F.x" has type "0 <> 1" while it is expected to have type "~ F.CLAIM" (cannot unify "F.CLAIM" and "0 = 1").
+  planted fault refused: a refused command that is accepted          ok    compile: Fault.F: exit 1: File "/tmp/examples-ihirr9uj/fault-5/set-fault/F.v", line 1, characters 0-34: Error: The command has not failed!
+  planted fault refused: a refused command, another reason           ok    fails: xamples-ihirr9uj/fault-6/fails-fault-F/WithoutFail.v", line 1, characters 12-18: Error: The reference nosuch was not found in the current environment.
+  planted fault refused: a check switched off                        ok    coqchk: unsafe section not empty: * Constants/Inductives relying on unsafe (co)fixpoints:; unsafe entry: Fault.F.loop
+time: 364 s, 4 files at once
+EXAMPLES HELD: 35 of 35 rows

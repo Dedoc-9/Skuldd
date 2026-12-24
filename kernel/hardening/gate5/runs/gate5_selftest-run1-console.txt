@@ -1,0 +1,121 @@
+sha256 b15c4b7eb182385a6d22dc6b0b77c6eeeb97639f414d930c71f4dc8e702b5f5b  gate5_selftest.py
+sha256 9dfd4532116b9adbb4422f045a805f82bb38d8e186ace744e2626a7f01c1be2e  PREDICTIONS-gate5_selftest.txt
+sha256 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9  gate5.py
+sha256 fcf42adaba2fe27b41445d16fa0e719ffee271b5011dffe6058b9726880c089d  freeze5.py
+sha256 c4ebbccf0709e93e43d91d3e95c819c47f0e507110f2fef2a1e664bdabe1598b  strict_read5.py
+sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  expected-pa-noaxiom.txt
+setup: cubesum7 copied with honest compiled files beside its sources; its freeze list is the tree's own, anchor 858c4f192f4a07d1416a021e6c0a9be6ebced8082aa32a66c0041e7e74be3f68
+    | gate5.py 27f30ffd0908a1c06246b3f0308de8446739d7ee46fa0db48ee35191743af8c9 judges cubesum7 (identity cubesum7.Identity; sources of cubesum7) in /tmp/g5st/honest
+    |   reader accepts the closed line alone, empty expected list      ok  
+    |   reader plant refused: an axiom listed                          ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P; no closed line
+    |   reader plant refused: an axiom listed beside the closed line   ok  an axiom block; axiom listed: classic : forall P : Prop, P \/ ~ P
+    |   reader plant refused: two answers                              ok  two answers: the closed line 2 times
+    |   reader plant refused: a tier that expects axioms, given the closed line ok  a tier that expects axioms (1 listed): this reader serves only the no-axiom tier
+    |   reader plant refused: an unexpected line                       ok  unexpected line: Warning: a note
+    |   reader plant refused: an unexpected line: a blank before the closed line ok  blank line
+    | anchor 858c4f192f4a07d1416a021e6c0a9be6ebced8082aa32a66c0041e7e74be3f68
+    |   freeze list: every line is readable                            ok  11 entries
+    |   freeze list: no path is listed twice                           ok  
+    |   freeze list: every required entry is on it                     ok  11 required, 11 listed
+    |   frozen inputs unchanged                                        ok  11 files
+    |   freeze list is the anchored one                                ok  ANCHOR 858c4f192f4a07d1
+    |   fresh root holds only the listed sources                       ok  4 sources of 1 folders, no other file
+    |   compile cubesum7/CUBESUM7_Statement                            ok  exit 0
+    |   compile cubesum7/CubeSum7                                      ok  exit 0
+    |   compile cubesum7/Closed                                        ok  exit 0
+    |   compile cubesum7/Identity                                      ok  exit 0
+    |   identity: Print Assumptions is exactly the closed line         ok  Closed under the global context
+    |   coqchk -norec cubesum7/CUBESUM7_Statement                      ok  exit 0, unsafe sections <none>
+    |   coqchk -norec cubesum7/CubeSum7                                ok  exit 0, unsafe sections <none>
+    |   coqchk -norec cubesum7/Closed                                  ok  exit 0, unsafe sections <none>
+    |   coqchk -norec cubesum7/Identity                                ok  exit 0, unsafe sections <none>
+    |   sources judged: cubesum7/CUBESUM7_Statement.v 62cfb8311ae7, cubesum7/CubeSum7.v 948995aa159b, cubesum7/Closed.v 29577aecb287, cubesum7/Identity.v 8e229abfa293
+    |   closure: every MKF library is one compiled and rechecked above ok  4 of ours in the closure
+    |   closure: every outside library passed coqchk -norec, unsafe <none> ok  182 libraries by the sha256 of their files: 0 from the log, 182 checked in this run
+    |   plant divides-xy refused                                       ok  CubeSum7 exit 1: while it is expected to have type "forall x y z : Z, (x * x * x + y * y * y) mod 7 = (z * z * z) mod 7 -> (7 | x * y)" (cannot unify "(7 | x * y * z)" and "(7 | x * y)").
+    |   plant mod-19 refused                                           ok  CubeSum7 exit 1: 19 = (z * z * z) mod 19 -> (19 | x * y * z)" (cannot unify "(x * x * x + y * y * y) mod 19 = (z * z * z) mod 19" and "(x * x * x + y * y * y) mod 7 = (z * z * z) mod 7").
+    |   plant remainder-6-left-out refused                             ok  CubeSum7 exit 1: File "/tmp/gate5-b68zueha/plant/remainder-6-left-out/cubesum7/CubeSum7.v", line 16, characters 21-24: Error: Tactic failure: Cannot find witness.
+    |   nothing written to the tree outside out5 and the library log   ok  34 files as they were
+    | CUBESUM7 GATE5 HELD: 28 of 28  [anchor 858c4f192f4a07d1]
+case honest                           ok    rows that fail: none; 182 libraries checked in this run; CUBESUM7 GATE5 HELD: 28 of 28  [anchor 858c4f192f4a07d1]  (49 s)
+case statement-edited                 ok    rows that fail: frozen inputs unchanged ; fresh root holds only the listed sources; CUBESUM7 GATE5 FAILED: 26 of 28  [anchor 858c4f192f4a07d1]  (7 s)
+    | frozen inputs unchanged: 2 of 11 differ from their line: cubesum7/CUBESUM7_Statement.v, cubesum7/CubeSum7.v
+    | fresh root holds only the listed sources: not as listed: cubesum7/CUBESUM7_Statement.v, cubesum7/CubeSum7.v
+case statement-rehashed               ok    rows that fail: freeze list is the anchored one; CUBESUM7 GATE5 FAILED: 27 of 28  [anchor b6157f5963f9056a]  (7 s)
+    | freeze list is the anchored one: ANCHOR given '858c4f192f4a07d1416a021e6c0a9be6ebced8082aa32a66c0041e7e74be3f68', this list is b6157f5963f9056a18aae60346c44eb080afd078d091d2b431148ac63a4a23b8
+case statement-line-removed           ok    rows that fail: freeze list: every required entry is on it ; fresh root holds only the listed sources; CUBESUM7 GATE5 FAILED: 25 of 27  [anchor 1409bb1334dd02b1]  (8 s)
+    | freeze list: every required entry is on it: missing: cubesum7/CUBESUM7_Statement.v
+    | fresh root holds only the listed sources: not as listed: cubesum7/CUBESUM7_Statement.v
+case statement-line-uppercase         ok    rows that fail: freeze list: every line is readable ; freeze list: every required entry is on it ; fresh root holds only the listed sources; CUBESUM7 GATE5 FAILED: 24 of 27  [anchor cf46e21bbb8c5d39]  (7 s)
+    | freeze list: every line is readable: 1 unreadable: line 2 '8A08ACA144B2F3DB21738BE986E98A765234DA942FDFF8A138A66DCE122645FA  cubesum7/CUBESUM7_Statement.v'
+    | freeze list: every required entry is on it: missing: cubesum7/CUBESUM7_Statement.v
+    | fresh root holds only the listed sources: not as listed: cubesum7/CUBESUM7_Statement.v
+case path-listed-twice                ok    rows that fail: freeze list: no path is listed twice; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor af3b44e226fe86df]  (7 s)
+    | freeze list: no path is listed twice: twice: cubesum7/CUBESUM7_Statement.v
+case admitted-beside-honest-vo        ok    rows that fail: identity: Print Assumptions is exactly the closed line; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor e43db72bf478e54e]  (6 s)
+    | identity: Print Assumptions is exactly the closed line: an axiom block; axiom listed: CubeSum7.cube_mod : forall x : BinNums.Z, BinInt.Z.modulo (BinInt.Z.mul (BinInt.Z.mul x x) x) (BinNums.Zpos (BinNums.xI (BinNums.xI BinNums.xH))) = BinInt.Z.modulo (BinInt.Z.mul (BinInt.Z.mul (BinInt.Z.modulo x
+case axiom-classic-used               ok    rows that fail: identity: Print Assumptions is exactly the closed line; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor 5463ed06bf4f5668]  (8 s)
+    | identity: Print Assumptions is exactly the closed line: an axiom block; axiom listed: Classical_Prop.classic : forall P : Prop, P \/ ~ P; no closed line
+case guard-bypassed                   ok    rows that fail: identity: Print Assumptions is exactly the closed line ; coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity; CUBESUM7 GATE5 FAILED: 23 of 27  [anchor bf5b9ccf7cd790e3]  (8 s)
+    | identity: Print Assumptions is exactly the closed line: an axiom block; unexpected line: CubeSum7.loop is assumed to be guarded.; no closed line
+    | coqchk -norec cubesum7/CubeSum7: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+case guard-bypassed-unused            ok    rows that fail: coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity; CUBESUM7 GATE5 FAILED: 25 of 27  [anchor f7db11bce4f670c9]  (8 s)
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+case universes-bypassed-unused        ok    rows that fail: coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity; CUBESUM7 GATE5 FAILED: 25 of 27  [anchor e68b28bdb0fb79f7]  (7 s)
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+case positivity-bypassed-unused       ok    rows that fail: coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity; CUBESUM7 GATE5 FAILED: 25 of 27  [anchor 431e1d44896d648a]  (7 s)
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+case proof-broken                     ok    rows that fail: compile cubesum7/Closed ; compile cubesum7/Identity ; identity: Print Assumptions is exactly the closed line ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity ; closure: every MKF library is one compiled and rechecked above ; closure: every outside library passed coqchk -norec, unsafe <none>; CUBESUM7 GATE5 FAILED: 20 of 27  [anchor 18e0c728440a05a0]  (5 s)
+    | compile cubesum7/Closed: exit 1 | File "/tmp/gate5-e78f4aqd/root/cubesum7/Closed.v", line 6, characters 8-9: Error: The term "I" has type "True" while it is expected to have type "CUBESUM7".
+    | compile cubesum7/Identity: exit 1 | File "/tmp/gate5-e78f4aqd/root/cubesum7/Identity.v", line 4, characters 45-51: Error: Cannot find a physical path bound to logical path Closed with prefix MKF.cubesum7.
+    | identity: Print Assumptions is exactly the closed line: unexpected line: File "/tmp/gate5-e78f4aqd/root/cubesum7/Identity.v", line 4, characters 45-51:; unexpected line: Error: Cannot find a physical path bound to logical path; unexpected line: Closed with prefix MKF.cubesum7.; blank line; no cl
+    | coqchk -norec cubesum7/Closed: exit 1, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 1, unsafe sections NOT clean
+    | closure: every MKF library is one compiled and rechecked above: 0 of ours in the closure
+    | closure: every outside library passed coqchk -norec, unsafe <none>: 0 libraries by the sha256 of their files: 0 from the log, 0 checked in this run
+case reader-accepts-all               ok    rows that fail: reader plant refused: an axiom listed ; reader plant refused: an axiom listed beside the closed line ; reader plant refused: two answers ; reader plant refused: a tier that expects axioms, given the closed line ; reader plant refused: an unexpected line ; reader plant refused: an unexpected line: a blank before the closed line; CUBESUM7 GATE5 FAILED: 21 of 27  [anchor c115b572d1476f7f]  (8 s)
+    | reader plant refused: an axiom listed: 
+    | reader plant refused: an axiom listed beside the closed line: 
+    | reader plant refused: two answers: 
+    | reader plant refused: a tier that expects axioms, given the closed line: 
+    | reader plant refused: an unexpected line: 
+    | reader plant refused: an unexpected line: a blank before the closed line: 
+case reader-refuses-all               ok    rows that fail: reader accepts the closed line alone, empty expected list ; identity: Print Assumptions is exactly the closed line; CUBESUM7 GATE5 FAILED: 25 of 27  [anchor b2d9396238a1194b]  (7 s)
+    | reader accepts the closed line alone, empty expected list: 
+    | identity: Print Assumptions is exactly the closed line: no
+case generator-prints-other-bytes     ok    rows that fail: cubesum7/CUBESUM7_Statement.v is what cubesum7/gen_stmt.py emits; CUBESUM7 GATE5 FAILED: 27 of 28  [anchor aa5b2c9cd51d1d8d]  (7 s)
+    | cubesum7/CUBESUM7_Statement.v is what cubesum7/gen_stmt.py emits: 
+case generator-writes-in-the-tree     ok    rows that fail: nothing written to the tree outside out5 and the library log; CUBESUM7 GATE5 FAILED: 27 of 28  [anchor 024c1f6c3554647f]  (8 s)
+    | nothing written to the tree outside out5 and the library log: 1 differ: appeared cubesum7/written.txt
+case stray-mkf-library                ok    rows that fail: closure: every MKF library is one compiled and rechecked above; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor b141fdfc54bfc722]  (8 s)
+    | closure: every MKF library is one compiled and rechecked above: 4 of ours in the closure; stray: ['MKF.zz.Extra']
+case unclean-outside-library          ok    rows that fail: coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity ; closure: every outside library passed coqchk -norec, unsafe <none>; CUBESUM7 GATE5 FAILED: 23 of 27  [anchor b0780353a4a713d3]  (8 s)
+    | coqchk -norec cubesum7/CubeSum7: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+    | closure: every outside library passed coqchk -norec, unsafe <none>: 183 libraries by the sha256 of their files: 182 from the log, 1 checked in this run; not passed: Evil.Loop f7b235e0f47f: exit 0 notclean
+case unclean-library-logged-clean     ok    rows that fail: coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity; CUBESUM7 GATE5 FAILED: 24 of 27  [anchor b0780353a4a713d3]  (7 s)
+    | coqchk -norec cubesum7/CubeSum7: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+case unclean-library-logged-recheck   ok    rows that fail: coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity ; closure: every outside library passed coqchk -norec, unsafe <none>; CUBESUM7 GATE5 FAILED: 23 of 27  [anchor b0780353a4a713d3]  (59 s)
+    | coqchk -norec cubesum7/CubeSum7: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Closed: exit 0, unsafe sections NOT clean
+    | coqchk -norec cubesum7/Identity: exit 0, unsafe sections NOT clean
+    | closure: every outside library passed coqchk -norec, unsafe <none>: 183 libraries by the sha256 of their files: 0 from the log, 183 checked in this run; not passed: Evil.Loop f7b235e0f47f: exit 0 notclean
+case log-line-forged                  ok    checked in this run: Coq.ZArith.ZArith; its true line logged: True; CUBESUM7 GATE5 HELD: 28 of 28  [anchor 858c4f192f4a07d1]  (7 s)
+case plant-without-a-fault            ok    rows that fail: plant mod-19 refused; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor 7cfb1ab767c341cc]  (7 s)
+    | plant mod-19 refused: CubeSum7 exit 0: 
+case plant-refused-elsewhere          ok    rows that fail: plant divides-xy refused; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor 2b6d59b91254db91]  (7 s)
+    | plant divides-xy refused: CubeSum7 exit 1: g7v/plant/divides-xy/cubesum7/CubeSum7.v", line 7, characters 33-51: Error: Cannot find a physical path bound to logical path CUBESUM7_Statement with prefix MKF.cubesum7.
+case plant-at-another-line            ok    rows that fail: plant remainder-6-left-out refused; CUBESUM7 GATE5 FAILED: 26 of 27  [anchor f1e1aec5cebbc5ac]  (8 s)
+    | plant remainder-6-left-out refused: CubeSum7 exit 1: File "/tmp/gate5-wr51skfr/plant/remainder-6-left-out/cubesum7/CubeSum7.v", line 16, characters 21-24: Error: Tactic failure: Cannot find witness.
+case tier-of-the-fourth-form          ok    no row was judged; said: gate5: this form judges only the tier 'noaxiom'; gate.json of cubesum7 ('flocq4') names another; GATE5 FAILED: the gate could not start (no row was judged)  (0 s)
+case expected-axioms-not-empty        ok    no row was judged; said: gate5: gate/expected-pa-noaxiom.txt lists 1 axioms; the tier 'noaxiom' has none; GATE5 FAILED: the gate could not start (no row was judged)  (0 s)
+27 cases in 280 s
+GATE5 SELFTEST HELD: 27 of 27 cases

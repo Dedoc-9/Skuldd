@@ -1,0 +1,44 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: the cases of row 16 of tools/ci/check_gate_log.py,
+# "each planted copy refused as PLANT-REASONS.tsv lists". test_check_gate_log.py reads it in the --repo-data mode only
+# (PRED_REPO_ADDENDA), after PREDICTIONS-check_gate_log-addendum2.txt, which says why the row was added and what
+# "+16" and "row 16 says" mean. Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before the row was written
+# and before any run with it; its sha256 was recorded outside the tree before the first run, and no line changes after
+# it. A case whose result differs from its line stays red and is explained.
+# The honest consoles: the test writes a copy's row from the list, with a made-up random name put in place of the *, so
+# row 16 holds on them by construction; the h-repo and h-repo-job case of a folder use two different names. What a real
+# gate prints is compared in the folder's CI gate job.
+# The cases are on f32's console unless the line says another folder; f32's copies are admitted, guard, loose-constant
+# and shadow. The printed end of loose-constant holds the whole random name, that of shadow its last two characters,
+# those of admitted and guard hold none. In every case t02 to t28 every other row holds: before row 16 the check
+# accepted them all.
+s03-tier-not-a-name | +16 | row 16 says "is not a plain name"; gate.json is not read, so its copies are not known
+s04-gatejson-too-deep | +16 | row 16 says "gate.json does not parse"; the same
+t01-other-random-name | none | the log's random name is _0_9_z_a, which holds each kind of character that such a name can hold
+t02-line-missing | 16 | row 16 says "1 fault: f32/guard: no line in the list"; the list without the line of guard
+t03-line-without-copy | 16 | row 16 says "1 fault: f32/nosuch: a line in the list, no copy in gate.json"; the list with a line for f32/nosuch, in its place in the order
+t04-line-of-no-folder | 16 | row 16 says "1 fault: zz32: on the list, but no gated folder of the tree"; the list with a last line for zz32/x
+t05-listed-end-other | 16 | row 16 says "1 fault: f32/loose-constant: the log prints"; the list gives line 39 of F32.v for loose-constant, the log line 38
+t06-reason-empty | 16 | row 16 says "1 fault: f32/guard: no reason in the list"; the reason of guard is empty
+t07-reason-blank | 16 | row 16 says "1 fault: f32/guard: no reason in the list"; the reason of guard is one blank
+t08-reason-pending | 16 | row 16 says "1 fault: f32/guard: the reason is still PENDING"; the reason of guard is PENDING
+t09-line-twice | 16 | row 16 says "1 fault: f32/guard: stands twice in the list"; the line of guard twice
+t10-line-out-of-order | 16 | row 16 says "1 fault: f32/guard: out of order in the list"; the lines of guard and loose-constant change places
+t11-other-folder-order | 16 | row 16 says "1 fault: p32/admitted: out of order in the list"; the first two lines of p32 change places: each run reads the whole list
+t12-three-fields | 16 | row 16 says "1 fault: 3 fields, not 4, in line"; the first line of p32 without its reason and the tab before it
+t13-five-fields | 16 | row 16 says "1 fault: 5 fields, not 4, in line"; a tab at the end of the reason of p32's first line
+t14-list-crlf | 16 | row 16 says "1 fault: a character outside printable ASCII in line 1 of the list"; the list with CR LF line ends
+t15-list-not-ascii | 16 | row 16 says "1 fault: a character outside printable ASCII in line"; a no-break space (U+00A0) at the end of the reason of guard
+t16-list-absent | 16 | row 16 says "1 fault: kernel/coq/PLANT-REASONS.tsv cannot be read"; the tree without the list
+t17-list-without-lines | 16 | row 16 says "4 faults: f32/admitted: no line in the list"; the list with its comments and no other line
+t18-log-other-line | 16 | row 16 says "1 fault: f32/loose-constant: the log prints"; the log says line 39 of F32.v for loose-constant, and still holds the text that gate.json asks for
+t19-log-reader-other | 16 | row 16 says "1 fault: f32/guard: the log prints"; the log names F32.other in place of F32.loop, and still holds the text that gate.json asks for
+t20-log-other-exit | 16 | row 16 says "1 fault: f32/shadow: the log prints"; the log says exit 129 for shadow, not exit 1
+t21-row-missing | 16 | row 16 says "1 fault: f32/guard: 0 rows in the log"; the log without the row of guard, its verdict counting one row less
+t22-row-extra | 16 | row 16 says "1 fault: f32/nosuch: a row in the log, no copy in gate.json"; the log with a row for nosuch, its verdict counting one row more
+t23-row-twice | 16 | row 16 says "1 fault: f32/guard: 2 rows in the log"; the log with the row of guard twice, its verdict counting one row more
+t24-name-with-capital | 16 | row 16 says "1 fault: f32/loose-constant: the log prints"; the random name of loose-constant's path holds a capital letter, which no such name holds
+t25-name-of-nine | 16 | row 16 says "1 fault: f32/loose-constant: the log prints"; the random name of loose-constant's path has nine characters
+t26-cut-name-longer | 16 | row 16 says "1 fault: f32/shadow: the log prints"; three characters of the random name stand in the end of shadow, not two
+t27-cut-name-capital | 16 | row 16 says "1 fault: f32/shadow: the log prints"; the two characters of the random name in the end of shadow are capitals
+t28-fifth-form-end-other | 16 | row 16 says "1 fault: rayline7/lift-no-f4: the log prints"; rayline7 (fifth form): the list gives line 422 of Rayline7.v for lift-no-f4, the log line 421
+t29-plants-not-an-object | 13,16 | row 16 says "is not an object"; the tree's gate.json has a list as "plants" (and no longer its listed sha256)

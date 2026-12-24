@@ -14,6 +14,7 @@
 /ci/mathkernel/ @Dedoc-9
 /kernel/coq/gate/ @Dedoc-9
 /kernel/coq/EXPECTED-CI-LIBRARIES.txt @Dedoc-9
+/kernel/coq/PLANT-REASONS.tsv @Dedoc-9
 /kernel/coq/ANCHORS.md @Dedoc-9
 /THEOREMS.md @Dedoc-9
 /kernel/hardening/features/feature_row3.py @Dedoc-9
@@ -24,4 +25,5 @@
 /kernel/runtime/test_fpenv.c @Dedoc-9
 /BOUNDARIES.md @Dedoc-9
 /kernel/coq/*/FROZEN.txt @Dedoc-9
+/kernel/longgate/ @Dedoc-9
 /*.py @Dedoc-9

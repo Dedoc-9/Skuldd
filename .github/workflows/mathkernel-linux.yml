@@ -32,6 +32,10 @@
 #              other entry with gate/gate4.py on its FROZEN4.txt and keeps out4, as before. GATE_FORM carries the
 #              form, 4 when the entry names none; the log check and the run record choose the form from the tree's
 #              gate.json themselves; the inventory step's matrix check admits that key, with the value 5 only.)
+#   examples   the Coq files that show something and that no folder gate compiles: the examples, the refutations of
+#              planted claims and the probe of kernel/hardening/, which THEOREMS.md counts. In the image the image job
+#              checked (the same id), tools/ci/check_examples.py compiles each file that tools/ci/EXAMPLES.txt names and
+#              holds it to what that list says it shows, planted faults of its own included. Its console is kept.
 #   verdict    "MathKernel verdict" runs after every other job, also when one failed. It fails unless every one
 #              succeeded, each fpenv leg's evidence of this attempt holds its HELD line, each sweep leg's its HELD
 #              line for GCC and clang on that leg's machine (both legs one source), and
@@ -536,9 +540,65 @@ jobs:
             ${{ github.workspace }}/kernel/coq/${{ matrix.folder }}/out5/*.out
           if-no-files-found: warn
 
+  examples:
+    name: Examples and refutations compiled again
+    needs: [inventory, image]
+    runs-on: ubuntu-24.04
+    # in the first image, on one host with other work, the script took 364 s, 4 files at once (MEASURED there; runner
+    # times NOT_MEASURED)
+    timeout-minutes: 60
+    env:
+      BUILT_IMAGE_ID: ${{ needs.image.outputs.image_id }}
+      BUILT_BASE_IMAGE: ${{ needs.image.outputs.base_image }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Restore the checked image for the examples
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: /tmp/mk-image
+          key: mk-image-v2-${{ runner.os }}-${{ hashFiles('ci/mathkernel/Dockerfile') }}
+          fail-on-cache-miss: true
+      - name: Load it for the examples; it is the image the image job checked
+        run: |
+          set -euo pipefail
+          docker load -i /tmp/mk-image/image.tar
+          id=$(docker image inspect "$IMAGE" --format '{{.Id}}')
+          base=$(cat /tmp/mk-image/base-image.txt)
+          echo "image id: $id"
+          echo "base image: $base"
+          if [ "$id" != "$BUILT_IMAGE_ID" ]; then
+            echo "REFUSED: this image is $id; the image job checked $BUILT_IMAGE_ID" >&2
+            exit 2
+          fi
+          if [ "$base" != "$BUILT_BASE_IMAGE" ]; then
+            echo "REFUSED: this base is $base; the image job's is $BUILT_BASE_IMAGE" >&2
+            exit 2
+          fi
+      - name: The examples, the refutations and the probe, each compiled and held to its line of the list
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/examples"
+          docker run --rm --network none -e PYTHONHASHSEED -e PYTHONUTF8 -e PYTHONDONTWRITEBYTECODE -e PYTHONSAFEPATH \
+            -v "$GITHUB_WORKSPACE:/work:ro" -w /work "$IMAGE" python3 -B tools/ci/check_examples.py \
+            | tee "$RUNNER_TEMP/examples/console.txt"
+          verdict=$(tail -n 1 "$RUNNER_TEMP/examples/console.txt")
+          if ! printf '%s\n' "$verdict" | LC_ALL=C grep -Eqx 'EXAMPLES HELD: ([1-9][0-9]*) of \1 rows'; then
+            echo "REFUSED: the check's last line is not its HELD verdict: $verdict" >&2
+            exit 1
+          fi
+      - name: Keep the examples' console (also when a step failed)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: examples-console-attempt${{ github.run_attempt }}
+          path: ${{ runner.temp }}/examples/console.txt
+          if-no-files-found: warn
+
   verdict:
     name: MathKernel verdict
-    needs: [inventory, fpenv, sweep, image, gate, dxmc]
+    needs: [inventory, fpenv, sweep, image, gate, dxmc, examples]
     # always(), never !cancelled(): a skipped job reports Success to a required check (GitHub's docs), so a cancelled
     # run could read as passing. With always() the verdict of a cancelled run runs, and fails at its first step
     # (ARGUED; not run on GitHub).
@@ -555,7 +615,7 @@ jobs:
           import os
           import sys
           needs = json.loads(os.environ['NEEDS'])
-          want = ['dxmc', 'fpenv', 'gate', 'image', 'inventory', 'sweep']
+          want = ['dxmc', 'examples', 'fpenv', 'gate', 'image', 'inventory', 'sweep']
           bad = []
           if sorted(needs) != want:
               bad.append('the jobs needed are %s, not %s' % (', '.join(sorted(needs)), ', '.join(want)))

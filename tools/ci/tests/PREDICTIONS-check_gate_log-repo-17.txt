@@ -1,0 +1,34 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: fourteen more cases of row 16 of
+# tools/ci/check_gate_log.py, "each planted copy refused as PLANT-REASONS.tsv lists", in the --repo-data mode only
+# (PRED_REPO_ADDENDA). Written by a second agent (Claude Opus 5.6) that tried to get past the row, on 2026-12-24 (UTC),
+# before any run with the changes named here; its sha256 was recorded outside the tree before the first run, and no
+# line changes after it. A case whose result differs from its line stays red and is explained.
+# "row 16 says" means what PREDICTIONS-check_gate_log-addendum2.txt says.
+# Why: things that the row did not do, each seen in a trial before the change.
+#   t30 to t35: a place kept free for a reason passed as a reason unless it held PENDING in capitals: "pending", "TODO",
+#     "tbd", "?" and "-" all did. Now PENDING, TODO, TBD and FIXME are refused in any letter case, each as a word of its
+#     own, and so is a reason of fewer than five words (the shortest reason of the list has sixteen).
+#   t36 to t38: after the first character outside printable ASCII the row read no further, so a second one, or a reason
+#     still PENDING, was seen only in the next run. Now one fault names every such line, and the row reads on, but not
+#     when more than twenty lines hold one: such a file has another encoding, or CR LF line ends (t14).
+#   t39 and t40: a printed end with a character outside printable ASCII could not be listed: the list may not hold the
+#     character, and the row compared the text it prints for it (\u2026) with the character itself. Now it compares what
+#     it prints. No printed end of today's list needs this.
+#   t41 and t42: a line with another number of fields was named by its number alone; now by its copy too, where the line
+#     has the two fields for it.
+#   t43 holds a condition that the row had and no case held: a path to a gate.json that exists is no folder name.
+# t31, t35 and t40 are honest: the row must not refuse them. In every case every other row holds.
+t30-reason-pending-small | 16 | row 16 says "1 fault: f32/guard: the reason is still PENDING"; the reason of guard is "pending: the author of the copy is asked for it"
+t31-reason-spending | none | the reason of guard is "The loop never ends, so SPENDING time on it shows nothing.": the letters stand inside another word
+t32-reason-todo | 16 | row 16 says "1 fault: f32/guard: the reason is still TODO"; the reason of guard is "todo: say why the proof stops here"
+t33-reason-one-word | 16 | row 16 says "1 fault: f32/guard: a reason of 1 word, fewer than 5"; the reason of guard is a question mark
+t34-reason-four-words | 16 | row 16 says "1 fault: f32/guard: a reason of 4 words, fewer than 5"; the reason of guard is "see the copy above"
+t35-reason-five-words | none | the reason of guard is "Its loop does not end."
+t36-two-lines-not-ascii | 16 | row 16 says "of the list and in 1 more: "; a curly quote (U+2019) in the reasons of f32's guard and of p32's admitted: one fault that names both lines
+t37-not-ascii-and-pending | 16 | row 16 says "of the list; f32/guard: the reason is still PENDING"; a curly quote in the reason of p32's admitted, and PENDING as the reason of f32's guard: two faults
+t38-list-utf16 | 16 | row 16 says "1 fault: a character outside printable ASCII in line 1 of the list and in "; the list in UTF-16, as a shell on Windows writes it: one fault, not one for every line
+t39-end-not-ascii | 16 | row 16 says "1 fault: f32/guard: the log prints"; the log prints an ellipsis (U+2026) after F32.loop in the row of guard, the list does not
+t40-end-not-ascii-listed | none | the log of t39, and the list gives the ellipsis as row 16 prints it, \u2026
+t41-fields-name-the-copy | 16 | row 16 says "of the list (p32/admitted)"; a tab in place of the first blank in the reason of p32's admitted, so five fields
+t42-line-empty | 16 | row 16 says "1 fault: 1 field, not 4, in line"; an empty line after the last line of the list
+t43-folder-not-a-name | 16 | row 16 says "1 fault: gate/../p32: on the list, but no gated folder of the tree"; a line for the folder gate/../p32, in its place in the order: its gate.json exists, but it is no folder name

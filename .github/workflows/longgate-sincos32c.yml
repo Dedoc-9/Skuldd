@@ -4,8 +4,8 @@
 # on hosted runners in the image MathKernel on Linux builds and checks: a second host and a second image beside the
 # one host of kernel/longgate/sincos32c/README.md. Its jobs:
 #   judge     the inventory and the CI judge against the repository Actions variable MK_ANCHOR_CI, as in MathKernel
-#             on Linux's first job: the run stops unless the judge's digest equals it. kernel/longgate/ is in no judge
-#             group, so a change there does not move the digest; the review of its diff is the barrier.
+#             on Linux's first job: the run stops unless the judge's digest equals it. Every file under
+#             kernel/longgate/ is a judge file (the group longgate), so a change there moves that digest.
 #   part      after judge, one job per slice family (20). The tree made by kernel/longgate/sincos32c/make_tree.py;
 #             the 19 sources and the family's 8 slices compiled in the image by kernel/longgate/sincos32c/lg_part.sh,
 #             each slice by lg_in.sh's own slice mode. It keeps its console and its 8 compiled slices.

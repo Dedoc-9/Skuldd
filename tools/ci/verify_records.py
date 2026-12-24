@@ -34,7 +34,7 @@
 #   gates        each record's gate verdict line is "<NAME> GATE4 HELD: n of n  [anchor <16>]", n at least 1, the 16
 #                digits its frozen4_sha256's first
 #   gate checks  each record's log check verdict is "GATE LOG HELD: n of n rows" with n exactly GATE_LOG_ROWS, the
-#                number of rows tools/ci/check_gate_log.py prints (15; tools/ci/tests/test_records.py compares the two)
+#                number of rows tools/ci/check_gate_log.py prints (16; tools/ci/tests/test_records.py compares the two)
 #   summary      (with --out) FILE written
 # A row over the records fails when there is no readable record: nothing is held over an empty set.
 # --out FILE: run-summary.json, keys sorted: every record's file, folder, anchor and verdict lines, the files that are
@@ -110,7 +110,7 @@ def frozen_of(r):
 CHECK_HELD = re.compile(r'GATE LOG HELD: (\d+) of (\d+) rows')
 # The number of rows tools/ci/check_gate_log.py prints (its NAMES); tools/ci/tests/test_records.py compares this
 # value with the count that script prints, so a log check of another version, with other rows, is refused.
-GATE_LOG_ROWS = 15
+GATE_LOG_ROWS = 16
 # The other scripts' JSON, and what is read from each.
 INVENTORY_SCHEMA = 'skuldd-inventory/1'
 INVENTORY_KEYS = ('gated', 'mirrors', 'gate_dir_files')

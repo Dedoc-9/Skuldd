@@ -16,7 +16,7 @@
 #     tree's own records instead (each test's header says what that does not show), PYTHONSAFEPATH (below) is
 #     seen to stop a module planted beside a checker, and the guards this workflow and mathkernel-linux.yml run
 #     inline are cut from their text by step name and seen to pass honest inputs and refuse plants
-#     (tools/ci/tests/test_workflow_guards.py: every step with an inline check, eighteen; drift.yml, the third
+#     (tools/ci/tests/test_workflow_guards.py: every step with an inline check, twenty; drift.yml, the third
 #     workflow, holds none);
 #   - the same tests and feature rows again under an audit hook (tools/ci/read_audit.py): every file their Python
 #     processes read inside the checkout, by a path its event names, is a judge file, in a freeze list the inventory

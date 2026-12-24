@@ -43,9 +43,10 @@ sys.dont_write_bytecode = True
 NAME = 'CI TESTS'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-KNOWN = ('test_check_boundaries.py', 'test_check_gate_log.py', 'test_check_sweep.py', 'test_check_toolchain.py',
-         'test_drift.py', 'test_feature_row4.py', 'test_inventory.py', 'test_judge_digest.py', 'test_read_audit.py',
-         'test_records.py', 'test_safepath.py', 'test_usage.py', 'test_workflow_guards.py', 'test_workflow_pins.py')
+KNOWN = ('test_check_boundaries.py', 'test_check_examples.py', 'test_check_gate_log.py', 'test_check_sweep.py',
+         'test_check_toolchain.py', 'test_drift.py', 'test_feature_row4.py', 'test_inventory.py',
+         'test_judge_digest.py', 'test_read_audit.py', 'test_records.py', 'test_safepath.py', 'test_usage.py',
+         'test_workflow_guards.py', 'test_workflow_pins.py')
 GATE_LOG_TEST = 'test_check_gate_log.py'
 TOOLCHAIN_TEST = 'test_check_toolchain.py'
 GUARDS_TEST = 'test_workflow_guards.py'

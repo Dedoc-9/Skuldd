@@ -80,7 +80,7 @@ polymorphic over a record of operations; instantiated at Flocq's binary64 operat
 theorem. For the turns kernel two more layers exist: a zero layer that fixes the sign of the result wherever the
 function is exactly zero (that no other result is zero is MEASURED, section 5.3, and PROVEN for the graphs in Flocq's
 model by `sincos32n`, not at the IEEE level), and the law, stated on 32-bit patterns. The kernel's folders
-(`kernel/coq`) hold the proved statement files, their proofs, their plants (deliberately wrong files each gate must
+(`kernel/coq`) hold the proved statement files, their proofs, their plants (deliberately changed files each gate must
 refuse) and their freeze lists.
 
 **Ørlǫg.** A program is a numbered legal text. A reference interpreter is its authority by declaration, and three
@@ -208,7 +208,8 @@ Only the plants of `sincos32i` and `sincos32z` are labelled (`kernel/hardening/p
 counts). Most are refuted by a Coq theorem: the planted claim is shown false at a named input. A few are variants that
 may be true, none is function-equivalent, and the rest change no statement and are refused by the assumption reading or
 by compilation. A refusal by a gate shows that the gate rejects the file, not that the planted claim is false; a
-refutation shows the latter.
+refutation shows the latter. `kernel/coq/PLANT-REASONS.tsv` gives a reason for each of the 359 planted copies of all
+folders, and what the gate prints when it refuses it; `BOUNDARIES.md`, row B148, says what a reading of them found.
 
 </details>
 

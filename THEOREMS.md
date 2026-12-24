@@ -46,7 +46,7 @@ folder's gate makes that check. The long gate does: `kernel/longgate/sincos32c/R
 **What a gate counts.** Each gate compiles its folder and the folders it depends on, has Coq check the closing theorem
 against the statement that the folder's `Identity.v` names (`tools/ci/inventory.py` holds that name to the table of
 proved statements), reads Print Assumptions, rechecks the compiled files with coqchk and refuses every plant (a
-deliberately wrong file) of its folder. The table splits each count. A source file counts twice (it compiles, and it
+deliberately changed file) of its folder. The table splits each count. A source file counts twice (it compiles, and it
 passes the recheck), a generated file once (it is what its generator prints) and a plant once. The last column counts
 the rows about the run as a whole; in the `noaxiom` tier seven of them test the gate's own reader. A row for another
 folder's file that the closing theorem does not load says nothing about that theorem. The numbers are computed from the
@@ -89,8 +89,11 @@ folder's file that the closing theorem does not load says nothing about that the
 |`cubicacf`|34|8|0|4|8|0|1|17|
 
 **What this does not show.** It does not show that a statement is the right one, or anything on another Coq release. A
-refusal shows that the gate rejects a planted file, not that the plant's claim is false; only the plants of `sincos32i`
-and `sincos32z` are labelled with what is known of their claims (`kernel/hardening/plants/PLANT-LABELS.md`). The
+refusal shows that the gate rejects a planted file, not that the plant's claim is false. Coq has refuted 45 of the 59
+plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 359 plants of all
+folders `kernel/coq/PLANT-REASONS.tsv` says why its gate refuses it: 246 change what is claimed, and a program found
+that claim false for 226 of these, while it is still true for 20; 6 change a step of a proof; and 107 rest on
+something unproved, or on a smaller claim under the old name. The
 statement of `dxsqrt32` is about a Coq model of the kernels: no row of its gate compiles the header or runs DXC, a
 driver or a GPU. That its part `DX_INDEPENDENT` rests on no axiom was seen in one run outside the gate (MEASURED,
 `kernel/records/dxsqrt32/dx8-pa1-console.txt`). The work of the proof of `sqrt32cr` is Flocq's theorem
@@ -172,9 +175,9 @@ and other gate runs of these folders, the red ones named as red.
 Coq has also checked the following. None of it is a statement of the table above:
 
 - Under `kernel/hardening/`, on the authors' host only, with their consoles: 57 examples about `sincos32i` and
-  `sincos32z`, 32 of them at and near ±2^106 (`big106/Big106.v`) and 25 elsewhere (`examples/Examples.v`), 45
-  refutations of planted claims (`plants/stage3/`, listed in `plants/PLANT-LABELS.md`), and that `ieee64` and
-  `sincos32i` use the same `narrow` (`r7-probes/NarrowProbe.v`).
+  `sincos32z`, 32 of them at and near ±2^106 (`big106/Big106.v`) and 25 elsewhere (`examples/Examples.v`),
+  45 refutations of planted claims (`plants/stage3/`, listed in `plants/PLANT-LABELS.md`), and
+  that `ieee64` and `sincos32i` use the same `narrow` (`r7-probes/NarrowProbe.v`).
 - `dx_mc_agree`, in `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v`: on the 4,105 tuples stored in that file, the Coq model
   of the Direct3D square-root kernels gives the tuples' values. That the core header, compiled as C, printed those
   tuples is measured, not checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2).

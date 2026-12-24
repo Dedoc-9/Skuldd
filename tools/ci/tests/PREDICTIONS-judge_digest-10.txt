@@ -1,0 +1,26 @@
+# Predictions for tools/ci/tests/test_judge_digest.py, tenth round: cases X01-X07.
+# Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC). The seven predictions below were frozen, and their sha256
+# recorded outside the tree, before any run of these cases, in a file of another clone whose sha256 is
+# d66562db5bda6d863e28b5652e8c4574dd087fc4e78a4e83f1bd5ba0540fac5b
+# and which names them W01-W07 of a ninth round. Another change of the same day has a ninth round of its own, with
+# W01-W03, and went in first. So here the round is the tenth and the names are X01-X07; no outcome and no other word of
+# a line changed. The outcomes were known when this file was written. The format and the outcomes are those of
+# PREDICTIONS-judge_digest.txt.
+# Why this round: the judge gained the required group longgate, every file under kernel/longgate/. The workflow
+# longgate-sincos32c.yml takes its verdict from scripts there (check_split.py, make_tree.py, lg_part.sh and the lists
+# they read). Before, a change to any of them left the digest unmoved, while README.md said that every file that
+# decides the verdicts is hashed. The group's row fails when the folder holds no file; a link there fails the row
+# "judge files are plain files".
+# C01 and C02: with the ninth round's group and this one there are twenty groups, and the judge prints 23 rows without
+# --expect and 24 with it; the test counts them from its own table of the groups. Its own listing of the judge files
+# (C01, C03, C05) takes the group's files too.
+# X01-X03: the expected-digest row must name a new digest.
+# A mutant, the judge without the group's one line in GROUPS, is predicted to fail C01, C02, C03, C05, X01-X05 and
+# X07 and no other case (a comment: the test does not read it).
+X01 | FAILED expected digest | one byte of kernel/longgate/sincos32c/check_split.py changed
+X02 | FAILED expected digest | one byte of kernel/longgate/sincos32c/SLICES-SHA256.txt changed
+X03 | FAILED expected digest | a file added in a new folder under kernel/longgate/ (kernel/longgate/zz32/check.py)
+X04 | FAILED group longgate | every file under kernel/longgate/ removed
+X05 | FAILED judge files are plain files | kernel/longgate/sincos32c moved out and a link to it put in its place
+X06 | HELD | a file added beside the folder (kernel/longgate.txt): in no group
+X07 | USAGE | --json kernel/longgate/sincos32c/check_split.py of a fresh copy: exit 2, no verdict line, its bytes as they were

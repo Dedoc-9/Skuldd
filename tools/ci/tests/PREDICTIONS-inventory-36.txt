@@ -1,0 +1,22 @@
+# Predictions for tools/ci/tests/test_inventory.py, thirty-sixth file: four more cases for the rows of
+# PREDICTIONS-inventory-25.txt. Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC). The four predictions below
+# were frozen, and their sha256 recorded outside the tree, before these cases first ran as cases of the test, in a file
+# of another clone, a twenty-eighth one, whose sha256 is
+# 7f210f45857a663d401e25ac895ff8cab6e718be0fdb03066b6e77d46aaf987a
+# and which names them R54 to R57. PREDICTIONS-inventory-35.txt, another change of the same day, has cases of those
+# names too and went in first. So here R54 is P98, R55 is P99, R56 is R98 and R57 is R99; no outcome and no other word
+# of a line changed. The outcomes were known when this file was written. Form as in PREDICTIONS-inventory.txt. This file
+# names no earlier case and is not in SUPERSEDING.
+# Why these cases: before their repair the rows held on each of these four changes. A table line without its closing bar
+# ended the reading of a count table with no word, so the counts below it were not read either; a count table without
+# outer pipes was not read; a path twice on a FROZEN.txt was accepted, which a FROZEN4.txt is not; and a list named
+# Frozen.txt was read on Windows and not seen on Linux. A change of each kind had been tried on a copy, outside the
+# test, with the repaired rows, before the twenty-eighth file was written.
+P98 count-table-row-without-closing-bar: a table with f32's true counts, then p32's with 999 rows and no closing bar
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+P99 count-table-without-outer-pipes: a table without outer pipes that gives f32 21 rows
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R98 frozen-txt-path-twice: the new folder nw32, its FROZEN.txt holding its one line twice
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R99 frozen-txt-in-other-letters: the new folder nw32, its FROZEN.txt named Frozen.txt
+  FAIL FROZEN.txt files: every listed file holds its sha256

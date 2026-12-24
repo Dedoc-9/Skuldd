@@ -1,0 +1,9 @@
+# Addendum 10 to PREDICTIONS-records.txt, written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before the first
+# run with it; no earlier file is changed and no case is added. tools/ci/check_gate_log.py gains row 16 (each planted
+# copy refused as PLANT-REASONS.tsv lists), so it prints 16 rows. verify_records.py's GATE_LOG_ROWS and this test's
+# CHECK_ROWS become 16 with it, and the test's own log checks now say "GATE LOG HELD: 16 of 16 rows".
+# Every case keeps its predicted outcome. V42 and V43 are built from CHECK_ROWS: their verdicts now read 15 of 15 (one
+# row fewer) and 17 of 17 (one row more), where addendum 5 says 14 and 16.
+# A mutant, verify_records.py with GATE_LOG_ROWS left at 15, is predicted to fail the case "gate log rows", every
+# honest case that ends in verify_records.py, and V42, whose verdict it would then accept (a comment: the test does not
+# read it).

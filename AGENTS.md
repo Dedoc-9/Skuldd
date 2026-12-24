@@ -49,6 +49,11 @@ the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`or
   `.gitattributes`: evidence is stored without line-ending conversion).
 - **Every check is seen to fail.** A new row, gate or harness comes with a plant or canary that makes it fail, run
   before its result is believed. A plant that changes nothing is an equivalent mutant and is said to be one.
+  A new or changed planted copy in a proof folder, or another version of Coq, changes what the folder's gate prints:
+  read the new printed end against the copy, then write it and the reason, in plain words, into the copy's line of
+  `kernel/coq/PLANT-REASONS.tsv`, since row 16 of `tools/ci/check_gate_log.py` fails the folder's gate job until they
+  agree; a refusal alone shows little (of the 359 copies, 20 make a claim that is still true, and for 83 the printed
+  end does not show the change).
 - **A successor is a new statement.** A statement that adds to, narrows or replaces a proved one takes a statement
   name no other statement file defines, and lands with its row in `THEOREMS.md`'s Successors table. `THEOREMS.md`,
   its rows and its prose alike, holds no character outside printable ASCII but the four the inventory allows there

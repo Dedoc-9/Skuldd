@@ -12,11 +12,12 @@
 #               digest equal to the printed one and to the sha256 of its canonical form, its rows equal to the printed
 #               rows, each frozen4_sha256 equal to the copy's file; the matrix one line, its folders the JSON's gated
 #               folders, each with MK_ANCHOR_ and the folder's name in capitals.
-#   P01..P97, Q01..Q99, R01..R33  a planted copy (the predictions files say what each plant does): exit 1,
+#   P01..P99, Q01..Q99, R01..R99  a planted copy (the predictions files say what each plant does): exit 1,
 #               INVENTORY FAILED, and the failing rows exactly the ones predicted, every other row ok. R16 and R17
 #               plant a linked folder: a junction on Windows, a symbolic link on POSIX.
-#   D01..D04, E01..E34  a decoy: a change the inventory must accept; exit 0 and every row ok. E01 is the limit the
-#               inventory states: a folder, its freeze list and its ANCHORS.md row changed together hold there.
+#   D01..D04, E01..E38, E40..E47  a decoy: a change the inventory must accept; exit 0 and every row ok. E01 is
+#               the limit the inventory states: a folder, its freeze list and its ANCHORS.md row changed together
+#               hold there.
 #   U01         a usage case held to its prediction: --json and --matrix-out naming one file in two cases of
 #               letters: exit 2 where os.path.normcase folds case (Windows), else exit 0 with both files written.
 #   U02, U03    --json and --matrix-out naming one file, the second spelled with a long-path prefix (\\?\ on
@@ -90,7 +91,17 @@
 # any of those cases had run on that tree, as its header says; and PREDICTIONS-inventory-24.txt, which adds no case
 # and is in SUPERSEDING: written for the tree that adds the folder hypot32c (the fourth gate form), it predicts
 # again each case of PREDICTIONS-inventory-23.txt with hypot32c's row of the same kind as floor32's, in folder
-# order, before any of those cases had run on that tree, as its header says;
+# order, before any of those cases had run on that tree, as its header says; and PREDICTIONS-inventory-25.txt
+# (R34-R51, E35, E36: the gate.json files' keys and plants, the FROZEN.txt files and the counts THEOREMS.md gives, each
+# refused when wrong, and a new folder with its true counts accepted), frozen before its cases first ran; and
+# PREDICTIONS-inventory-27.txt (R52, R53: two more refusals of those rows, each alone), written after a change of
+# each kind had been tried, as its header says, and frozen before these two first ran; and
+# PREDICTIONS-inventory-36.txt (P98, P99, R98, R99: a count table not read to its end, one without outer pipes, a path
+# twice on a FROZEN.txt, and that file under a name in other letters), written after a change of each kind had been
+# tried and frozen before these four first ran, under other names, as its header says; and
+# PREDICTIONS-inventory-29.txt (E37, E38: a gate file and a
+# plant changed in the kernel and in Verdandi's copy, which the copies' older lists must not refuse), written and
+# frozen in the same way;
 # their plants and decoys must be exactly the ones defined here. Last line: "TEST inventory HELD: n of n cases" or
 # "TEST inventory FAILED: k of n cases failed"; exit 0 only when every case held.
 #
@@ -105,6 +116,15 @@
 # such a folder in that form, its freeze list and key from its gate.json's tier and its matrix entry with
 # "form":"5". Every other folder is read exactly as before, and with no such folder in the tree this test's output
 # is the one it printed before the change.
+# THE FIVE ROWS ON WHAT IS WRITTEN AND READ (2026-12-24). PREDICTIONS-inventory-30.txt holds their cases: the plants R60
+# to R85 and the decoys E40 to E44, on a file that a script writes and no gate.json names, a string in a comment that
+# holds a comment mark, the order of imports, scopes and definitions, a proposition that Identity.v does not reach, and
+# a name defined again in a definition file. PREDICTIONS-inventory-31.txt, in SUPERSEDING, adds no case: it predicts
+# again the eight earlier cases that one of these rows refuses too. PREDICTIONS-inventory-32.txt adds four cases, R86
+# to R88 and E45, found by a second reading of the rows; PREDICTIONS-inventory-33.txt adds seven, R89 to R95, found
+# by changing the rows' code one line at a time. Each file was frozen before its cases first ran.
+# PREDICTIONS-inventory-34.txt, in SUPERSEDING, predicts R35 again with the row on generated files. No file has the
+# numbers 26 and 28: 26 predicted P30 again and is no longer needed, 28 is 36 now.
 import hashlib
 import json
 import os
@@ -126,7 +146,9 @@ PREDICTIONS = ('PREDICTIONS-inventory.txt', 'PREDICTIONS-inventory-2.txt', 'PRED
                'PREDICTIONS-inventory-13.txt', 'PREDICTIONS-inventory-14.txt', 'PREDICTIONS-inventory-15.txt',
                'PREDICTIONS-inventory-16.txt', 'PREDICTIONS-inventory-17.txt', 'PREDICTIONS-inventory-18.txt',
                'PREDICTIONS-inventory-19.txt', 'PREDICTIONS-inventory-20.txt', 'PREDICTIONS-inventory-21.txt',
-               'PREDICTIONS-inventory-22.txt', 'PREDICTIONS-inventory-23.txt', 'PREDICTIONS-inventory-24.txt')
+               'PREDICTIONS-inventory-22.txt', 'PREDICTIONS-inventory-23.txt', 'PREDICTIONS-inventory-24.txt',
+               'PREDICTIONS-inventory-25.txt', 'PREDICTIONS-inventory-27.txt', 'PREDICTIONS-inventory-29.txt',
+               'PREDICTIONS-inventory-36.txt')
 # Files that predict earlier cases again on a later tree: each case such a file names must be one an earlier file
 # predicts, with the same id and name, named once there; its lines then replace the earlier ones. A case named twice
 # anywhere else is refused.
@@ -139,6 +161,10 @@ ANCHORS = 'kernel/coq/ANCHORS.md'
 Z_GATE = 'kernel/coq/sincos32z/gate.json'
 Z_IDENTITY = 'kernel/coq/sincos32z/Identity.v'
 C_GATE = 'kernel/coq/compose/gate.json'
+PREDICTIONS += ('PREDICTIONS-inventory-30.txt', 'PREDICTIONS-inventory-31.txt',
+                'PREDICTIONS-inventory-32.txt', 'PREDICTIONS-inventory-33.txt',
+                'PREDICTIONS-inventory-34.txt')
+SUPERSEDING += ('PREDICTIONS-inventory-31.txt', 'PREDICTIONS-inventory-34.txt')
 ROW = re.compile(r'  (.*?\S) +(ok|FAIL)(?:  (.*))?')
 DIGEST = re.compile(r'INVENTORY DIGEST ([0-9a-f]{64})')
 VERDICT = re.compile(r'INVENTORY (?:HELD: (\d+) of (\d+) rows|FAILED: (\d+) of (\d+) rows failed)')
@@ -381,9 +407,10 @@ def p44(t):
     write(t, 'THEOREMS.md', b'\n'.join(lines[:tab[0]] + lines[end:]))
 
 
-def reseal(t, rel):
+def reseal(t, rel, older=True):
     """After a change to kernel/coq/<rel>: every freeze list that lists it, the Verdandi copy of each such list and
-    of rel itself, and each changed list's ANCHORS.md value follow it, as a party who rewrites them all would."""
+    of rel itself, and each changed list's ANCHORS.md value follow it, as a party who rewrites them all would; the
+    older lists, FROZEN.txt, too, unless older is false."""
     new = sha(read(t, 'kernel/coq/' + rel)).encode()
     changed = 0
     for f in sorted(os.listdir(at(t, 'kernel/coq'))):
@@ -405,6 +432,10 @@ def reseal(t, rel):
         changed += 1
     if os.path.isfile(at(t, 'verdandi/mathkernel/F32/' + rel)):
         write(t, 'verdandi/mathkernel/F32/' + rel, read(t, 'kernel/coq/' + rel))
+    for top in ('kernel/coq/', 'verdandi/mathkernel/F32/') if older else ():
+        for fz in (top + f + '/FROZEN.txt' for f in sorted(os.listdir(at(t, top[:-1])))):
+            if os.path.isfile(at(t, fz)):
+                write(t, fz, re.sub(rb'(?m)^[0-9a-f]{64}(?=  %s$)' % re.escape(rel.encode()), new, read(t, fz)))
     if not changed:
         raise NotApplied('no freeze list lists %s' % rel)
     return '%d freeze lists resealed' % changed
@@ -1096,11 +1127,250 @@ CASES13 = {
     'R33': tail('THEOREMS.md', b'\nSuccessor\n-:\n`f32.F32_Statement.NOPE`\n'),
 }
 CASES.update(CASES13)
+
+
+# ---- the twenty-fifth round (PREDICTIONS-inventory-25.txt and -27.txt) -----------------------------------------------
+# the gate.json files' keys and plants, the FROZEN.txt files and the counts THEOREMS.md gives
+
+def new_folder(count, config=None, frozen=None):
+    """A new gated folder nw32, its deps f32 and p32, with its rows in ANCHORS.md and THEOREMS.md, its records all
+    right. Its gate would count 38 rows: 10 about the run, two for each .v file (its 3, f32's 3, p32's 6), one for the
+    file it generates and one for p32's, one for each of its 2 plants. No gate runs here: its generator and its plants
+    are stand-ins, which a gate would refuse. count is what its Gate cell says; config changes its gate.json's object,
+    and frozen its FROZEN.txt's bytes, before its freeze list is made."""
+    def plant(t):
+        cfg = {'name': 'NW32', 'tier': 'flocq4', 'deps': ['f32', 'p32'], 'identity': 'Identity', 'note': 'a test',
+               'files': ['NW32_Statement.v', 'Closed.v', 'Identity.v'],
+               'generated': {'nw32/Closed.v': ['nw32/gen.py']},
+               'plants': {k: {'replace': {'Closed.v': 'plants/%s.v' % k}, 'fails': 'Closed', 'text': 'Error',
+                              'what': 'a wrong proof'} for k in ('Nw_a', 'Nw_b')}}
+        if config:
+            config(cfg)
+        put = {'NW32_Statement.v': b'Definition NW32 : Prop := True.\n',
+               'Closed.v': b'From MKF.nw32 Require Import NW32_Statement.\nTheorem nw32 : NW32.\nProof. exact I. Qed.',
+               'Identity.v': b'From MKF.nw32 Require NW32_Statement Closed.\nDefinition identity_check : MKF.nw32.'
+                             b'NW32_Statement.NW32 := MKF.nw32.Closed.nw32.\nPrint Assumptions identity_check.\n',
+               'gen.py': b'# prints Closed.v\n', 'gate.json': json.dumps(cfg, indent=1).encode()}
+        for p in cfg.get('plants', {}).values():
+            put.update((src, b'(* a wrong proof *)\n') for src in p['replace'].values())
+        # the freeze list: what p32's gate requires (f32's files among it) and every file of the folder
+        fz = read(t, 'kernel/coq/p32/FROZEN4.txt') + b''.join(
+            ('%s  nw32/%s\n' % (sha(b), n)).encode() for n, b in sorted(put.items()))
+        old = ('# before its proof\n%s  nw32/NW32_Statement.v\n' % sha(put['NW32_Statement.v'])).encode()
+        put.update({'FROZEN4.txt': fz, 'FROZEN.txt': frozen(old) if frozen else old})
+        for n, b in put.items():
+            write(t, 'kernel/coq/nw32/' + n, b)
+        add_line_after(t, ANCHORS, b'| `f32` |',
+                       b'| `nw32` | `MK_ANCHOR_NW32` | `' + sha(fz).encode() + b'` | made by a test |')
+        add_line_after(t, 'THEOREMS.md', b'| `f32` |', b'| `nw32` | `nw32.NW32_Statement.NW32` | '
+                       b'`nw32/NW32_Statement.v` | `nw32.Closed.nw32` | ' + count + b' |')
+    return plant
+
+
+def new_key(t):
+    replace_once(t, 'kernel/coq/f32/gate.json', b'{"name": "F32", ', b'{"name": "F32", "comment": "a new key", ')
+    return reseal(t, 'f32/gate.json')
+
+
+def after_its_freeze(rel):
+    """A comment put at the end of the statement file kernel/coq/<rel>, and every list renewed but the FROZEN.txt
+    files."""
+    def plant(t):
+        append(t, 'kernel/coq/' + rel, b'(* changed after its freeze *)\n')
+        return reseal(t, rel, older=False)
+    return plant
+
+
+COUNTS = b'\n| Folder | Counted rows | Plants |\n|---|---|---|\n|`f32`|%d|%d|\n'
+CASES25 = {
+    'R34': new_key,
+    'R35': new_folder(b'37 of 37', lambda c: c.update(generatd=c.pop('generated'))),
+    'R36': new_folder(b'38 of 38', lambda c: c['plants']['Nw_b'].update(test=c['plants']['Nw_b'].pop('text'))),
+    'R37': new_folder(b'36 of 36', lambda c: c.pop('plants')),
+    'R38': new_folder(b'36 of 36', lambda c: c['plants'].clear()),
+    'R39': after_its_freeze('rti32/RTI32_Statement.v'),
+    'R40': after_its_freeze('f32/F32_Statement.v'),
+    'R41': new_folder(b'38 of 38', frozen=lambda b: re.sub(rb'.(?=  nw32/)',
+                                                           lambda m: b'0' if m[0] != b'0' else b'1', b)),
+    'R42': new_folder(b'38 of 38', frozen=lambda b: b.replace(b'  nw32/', b' nw32/')),
+    'R43': new_folder(b'38 of 38', frozen=lambda b: b.split(b'\n')[0] + b'\n'),
+    'R44': lambda t: edit_line(t, 'THEOREMS.md', b'| `f32` |', b'| 20 of 20 |', b'| held |'),
+    'R45': new_folder(b'37 of 37'),
+    'R46': new_folder(b'38 of 38', lambda c: c['plants'].pop('Nw_b')),
+    'R47': tail('THEOREMS.md', b'\n- `f32`, 20 of 21: its gate.\n'),
+    'R48': tail('THEOREMS.md', b'\nFor `f32`, none of the 21 counted rows is for another folder.\n'),
+    'R49': tail('THEOREMS.md', b'\nFor `f32`, none of\nits 5 plants is labelled.\n'),
+    'R50': tail('THEOREMS.md', COUNTS % (21, 4)),
+    'R51': tail('THEOREMS.md', COUNTS % (20, 5)),
+    'R52': lambda t: append(t, 'kernel/coq/rti32/FROZEN.txt',
+                            sha(read(t, 'kernel/coq/rti32/Closed.v')).encode()[:-1] + b'  rti32/Closed.v\n'),
+    'R53': tail('THEOREMS.md', b'\n- `f23`, 20 of 20: its gate.\n'),
+    'E35': new_folder(b'38 of 38'),
+    'E36': tail('THEOREMS.md', b'\n- `f32`, 20 of 20: its gate.\n\nFor `f32`, none of the 20 counted rows is for '
+                               b'another folder, and none of\nits 4 plants is labelled.\n' + COUNTS % (20, 4)),
+}
+CASES.update(CASES25)
+
+
+# the round of PREDICTIONS-inventory-36.txt: count tables not read to their end; a FROZEN.txt's paths, name
+def other_letters(t):
+    new_folder(b'38 of 38')(t)
+    b = read(t, 'kernel/coq/nw32/FROZEN.txt')
+    remove(t, 'kernel/coq/nw32/FROZEN.txt')
+    write(t, 'kernel/coq/nw32/Frozen.txt', b)
+
+
+CASES36 = {
+    'P98': tail('THEOREMS.md', COUNTS % (20, 4) + b'|`p32`|999|6\n'),
+    'P99': tail('THEOREMS.md', b'\nFolder | Counted rows\n---|---\n`f32` | 21\n'),
+    'R98': new_folder(b'38 of 38', frozen=lambda b: b + b.split(b'\n')[1] + b'\n'),
+    'R99': other_letters,
+}
+CASES.update(CASES36)
+
+
+# the twenty-ninth round (PREDICTIONS-inventory-29.txt): honest changes in a folder that Verdandi's copies hold too
+def reader_remark(t):
+    append(t, 'kernel/coq/gate/strict_read.py', b'# a remark\n')
+    return reseal(t, 'gate/strict_read.py', older=False)
+
+
+def one_more_plant(t):
+    cfg = json.loads(read(t, 'kernel/coq/f32/gate.json').decode('utf-8'))
+    like, body = cfg['plants']['admitted'], b'(* again *)\n'
+    cfg['plants']['again'] = dict(like, replace={f: 'plants/again.v' for f in like['replace']})
+    write(t, 'kernel/coq/f32/gate.json', json.dumps(cfg, indent=1).encode())
+    before = sha(read(t, 'kernel/coq/f32/FROZEN4.txt'))
+    for top in ('kernel/coq/', 'verdandi/mathkernel/F32/'):
+        write(t, top + 'f32/plants/again.v', body)
+        append(t, top + 'f32/FROZEN4.txt', ('%s  f32/plants/again.v\n' % sha(body)).encode())
+    edit_line(t, ANCHORS, b'| `f32` |', before.encode(), sha(read(t, 'kernel/coq/f32/FROZEN4.txt')).encode())
+    edit_line(t, 'THEOREMS.md', b'| `f32` |', b'| 20 of 20 |', b'| 21 of 21 |')
+    # THEOREMS.md splits that count in a second table: one counted row and one plant more
+    edit_line(t, 'THEOREMS.md', b'|`f32`|', b'|20|0|0|0|6|0|4|10|', b'|21|0|0|0|6|0|5|10|')
+    return reseal(t, 'f32/gate.json', older=False)
+
+
+CASES29 = {'E37': reader_remark, 'E38': one_more_plant}
+CASES.update(CASES29)
 # Cases run on the honest copy with arguments, held to their predictions (PREDICTIONS-inventory-4.txt, -8.txt, -9.txt).
 USAGE_CASES = ('U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'U07')
 # U02's second output path: the first's, spelled with a long-path prefix on Windows and a leading "//" on POSIX
 LONG = '\\\\?\\' if os.name == 'nt' else '/'
 CASE_FOLDS = os.path.normcase('A') == os.path.normcase('a')
+
+
+# ---- the thirtieth round (PREDICTIONS-inventory-30.txt) --------------------------------------------------------------
+# what a script writes, what a comment holds, and what a statement file is read with
+
+def new_file(rel, b):
+    """A new file kernel/coq/<rel>."""
+    return lambda t: write(t, 'kernel/coq/' + rel, b)
+
+
+def grown(rel, b):
+    """b at the end of kernel/coq/<rel>, and every list that names the file renewed (reseal)."""
+    def plant(t):
+        append(t, 'kernel/coq/' + rel, b)
+        return reseal(t, rel)
+    return plant
+
+
+def swapped(rel, old, new):
+    """new for old, which stands once in kernel/coq/<rel>, and every list that names the file renewed (reseal)."""
+    def plant(t):
+        replace_once(t, 'kernel/coq/' + rel, old, new)
+        return reseal(t, rel)
+    return plant
+
+
+LOG32, LOG32_GRAPH, ZERO = 'log32/LOG32_Statement.v', 'log32/Graph.v', 'sincos32z/Zero.v'
+LANDING = 'compose/plants/Compose_axiom_landing.v'
+R_SCOPE, GRAPH_IN = b'Open Scope R_scope.\n', b'From MKF.log32 Require Import Graph.\n'
+CASES30 = {
+    'R60': new_file('f32/make_closed.py', b'# prints Closed.v\n'),
+    'R61': swapped('sincos32c/gate.json', b'"sincos32c/crql.h": [', b'"sincos32c/crql2.h": ['),
+    'R62': new_file('f32/table.inc', b'/* made by a script: DO NOT\n   EDIT */\n'),
+    'R63': swapped('compose/gate.json', b'"compose/plants/Compose_axiom_landing.v": [',
+                   b'"compose/plants/Compose_axiom_landed.v": ['),
+    'R64': swapped('compose/gate.json', b'"compose/gate.json": [', b'"compose/gates.json": ['),
+    'R65': grown('dxsqrt32/g1.py', b"FOLDER = 'plants'\n"),
+    'E40': new_file('f32/notes.txt', b'one\ntwo\nthree\nfour\nfive\nA file made by a script: do not edit it.\n'),
+    'R66': grown(ZERO, b'(* "*) Definition hidden : nat := 0. (* " *)\n'),
+    'R67': grown(LANDING, b'(* "(*" *)\n'),
+    'R68': grown(ZERO, b'(* 5" wide *)\n'),
+    'E41': grown(ZERO, b'(* "a string", and "one with "" in it" *)\nDefinition marks := "(* *)"%string.\n'),
+    'R69': grown(LOG32, b'Open Scope Z_scope.\nDefinition sq_z0 : nat := 0.\n'),
+    'R70': swapped(LOG32, GRAPH_IN + R_SCOPE, R_SCOPE + GRAPH_IN),
+    'R71': swapped(LOG32, R_SCOPE, b''),
+    'R72': grown('sincos32c/CRQ_Kernel.v', b'Notation "x + y" := (Z.sub x y) : Z_scope.\n'),
+    'R73': swapped(LOG32_GRAPH, b'From MKF.p32 Require Import Graphs.', b'From MKF.p32 Require Export Graphs.'),
+    'R74': swapped(LOG32, R_SCOPE, R_SCOPE + b'Close Scope R_scope.\n'),
+    'R75': grown(LOG32_GRAPH, b'Arguments Rplus (x y)%R_scope.\n'),
+    'R76': grown('f32/F32_Statement.v', b'Open Scope Z_scope.\n'),
+    'R77': grown(LOG32_GRAPH, b'Section sq_s.\nEnd sq_s.\n'),
+    'E42': swapped(LOG32, R_SCOPE, b'Open Scope Z_scope.\n' + R_SCOPE),
+    'R78': grown(LOG32, b'Definition sq_p1 (x : R) : Prop := x = x.\n'),
+    'R79': grown(LOG32, b'Definition sq_p2 := forall x : R, x = x.\n'),
+    'E43': swapped('rayline7s/RAYLINE7S_Statement.v', b'Definition RAYLINE7S : Prop := ',
+                   b'Definition sq_p3 : Prop := True.\n\nDefinition RAYLINE7S : Prop := sq_p3 /\\ '),
+    'R80': grown('sincos32c/CRQ_Clear.v', b'Definition cos (x : R) : R := 1.\n'),
+    'R81': grown(LOG32, b'Definition ln (x : R) : R := x.\n'),
+    'R82': grown(LOG32_GRAPH, b'Definition SQRT32 : nat := 0.\n'),
+    'R83': grown(LOG32_GRAPH, b'Coercion IZR : Z >-> R.\n'),
+    'R84': swapped(LOG32, GRAPH_IN, b'From MKF.log32 Require Import Graphs.\n'),
+    'R85': swapped(LOG32, b'From Coq Require Import Reals.\n', b'Require Import Reals.\n'),
+    'E44': grown(LOG32_GRAPH, b'Definition sq_g1 : nat := 0.\n'),
+}
+CASES.update(CASES30)
+# the thirty-second file (PREDICTIONS-inventory-32.txt): what a second reading of the five rows added
+CASES32 = {
+    'R86': new_file('f32/MAKE_CLOSED.PY', b'# prints Closed.v\n'),
+    'R87': grown(LOG32_GRAPH, b'Set Implicit Arguments.\n'),
+    'R88': swapped(LOG32, GRAPH_IN, GRAPH_IN + b'Import Z.\n'),
+    'E45': grown(LOG32_GRAPH, b'Set Printing All.\n'),
+}
+CASES.update(CASES32)
+# the thirty-third file (PREDICTIONS-inventory-33.txt): a case for each line of the five rows that had none
+CASES33 = {
+    'R89': grown(ZERO, b'(* "*)" *)\n'),
+    'R90': grown('sincos32c/CRQ_Guard.v', b'Definition add (x y : nat) : nat := x.\n'),
+    'R91': grown('rayline7/RAYLINE7_Statement.v', b'From Coq Require Import ZArith.\n'),
+    'R92': grown(LOG32_GRAPH, b'''Notation "'do' x <- o ; f" := (f o) (at level 200, x name).\n'''),
+    'R93': grown('sincos32c/CRQ_Kernel.v', b'Local Open Scope R_scope.\n'),
+    'R94': grown(LOG32, b'Definition HYPOT32C_MODEL (x : R) : Prop := x = x.\n'),
+    'R95': grown(LOG32_GRAPH, b'Definition caf\xc3\xa9 : nat := 0.\n'),
+}
+CASES.update(CASES33)
+# The thirty-fifth file (PREDICTIONS-inventory-35.txt, frozen before its cases first ran): what another agent's planted
+# changes got past the five rows, the plants R54 to R59, R96 and R97, and two decoys, E46 and E47. A correction to that
+# file, whose bytes stay as recorded: it counts forty-seven planted changes and sixteen honest ones; they were
+# forty-four and twenty-two.
+PREDICTIONS += ('PREDICTIONS-inventory-35.txt',)
+
+
+def files_added(*names):
+    """New files under kernel/coq, each of one line of text."""
+    return lambda t: [write(t, 'kernel/coq/' + x, b'one line of text\n') for x in names]
+
+
+CASES35 = {
+    'R54': new_file('f32/make_closed', b'print(1)\n'),
+    'R55': new_file('f32/closed.sollya', b'print(1);\n'),
+    'R56': new_file('f32/make_closed.txt', b'#!/bin/sh\necho 1\n'),
+    'R57': new_file('f32/table.inc', b"/* made by a script: don't modify */\n1\n"),
+    'R58': new_file('f32/table.txt', b'# SPDX-License-Identifier: AGPL-3.0-only\n# Generated by a script.\n1\n'),
+    'R59': grown(LOG32, b'Definition sq_p4 (x : R) : (Prop)%type := x = x.\n'),
+    'R96': grown(LOG32, b'Fixpoint sq_f (n : nat) : nat := match n with O => O | S m => sq_f m end\n'
+                        b'with sq_p5 (n : nat) : Prop := match n with O => True | S m => sq_p5 m end.\n'),
+    'R97': lambda t: (new_file('log32/Z.v', b'Definition of_nat (n : nat) : nat := n.\n')(t),
+                      swapped(LOG32, GRAPH_IN, GRAPH_IN + b'From MKF.log32 Require Import Z.\n')(t))[1],
+    'E46': files_added('f32/notes.tsv', 'f32/notes.log', 'f32/Closed.vo', 'f32/Closed.glob', 'f32/.Closed.aux',
+                       'f32/.lia.cache'),
+    'E47': lambda t: (new_file('f32/NOTES.md', b'The files on FROZEN4.txt are frozen: do not edit them.\n')(t),
+                      new_file('f32/notes.txt', b'Printed by hand from the first tree, not modified.\n')(t))[1],
+}
+CASES.update(CASES35)
 
 
 # ---- reading the predictions and the checker's output ----------------------------------------------------------------

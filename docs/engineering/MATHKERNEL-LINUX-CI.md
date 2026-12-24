@@ -259,7 +259,10 @@ earlier one failed, so one run shows every failure:
    folder's identity), `Locate.out` (the file each library was loaded from), and for each module of the folder and of
    its dependencies what `coqc` printed and what `coqchk` printed (for `Identity`, its printed assumptions). The
    outputs of the plants' runs, in subfolders, are not kept.
-7. **MathKernel verdict**: runs after every other job, also when one failed or was skipped. It fails unless every
+7. **examples**: in the image the image job checked, `tools/ci/check_examples.py` compiles again the examples, the
+   refutations of planted claims and the probe of `kernel/hardening/` that `THEOREMS.md` counts, and holds each to its
+   line of `tools/ci/EXAMPLES.txt`. It keeps its console as `examples-console-attempt<N>`.
+8. **MathKernel verdict**: runs after every other job, also when one failed or was skipped. It fails unless every
    other job succeeded, the evidence that each fpenv and each sweep leg kept on this attempt names that leg and holds
    a HELD n of n line, and `tools/ci/verify_records.py` holds over the run records of its attempt; it keeps
    `run-summary-attempt<N>`. It waits for the arm64 legs too: `docs/engineering/BRANCH-PROTECTION.md` says what
@@ -281,10 +284,20 @@ Each script's header says in full what it checks and what a pass does not show.
   each `Identity.v` is the plain conjunction of its folder's `THEOREMS.md` row; each value in `kernel/coq/ANCHORS.md`
   is the sha256 of its folder's freeze list; every row of the Successors table names statements of the proved table;
   no name is defined in two statement files (one exception: `FMAX32`); each copy is byte for byte what its freeze list
-  names. `THEOREMS.md` and `ANCHORS.md` are read in a named subset of Markdown, and anything outside it fails, so that
+  names. Every script under `kernel/coq`, `gate/` apart, is named under `generated` in a `gate.json`, and so is every
+  file of a gated folder that one of four signs shows as written by one; no string in a comment holds a comment mark;
+  what a statement file is read with has its imports first, then its scopes, then its definitions; `Identity.v`
+  reaches every proposition of the statement files; no name hides another file's or a library's, as far as the
+  script's two lists of names go. The known exceptions to these five stand in the script, each with its reason.
+  Every key of a `gate.json` is a known word, and each names a planted file; every file that a folder's `FROZEN.txt`
+  lists has the listed sha256 (beside Verdandi's copies: the statement files and the definition files they use); each
+  number of gate rows or of plants that `THEOREMS.md` gives for a folder, in the forms that the script names, is the
+  one its `gate.json` gives.
+  `THEOREMS.md` and `ANCHORS.md` are read in a named subset of Markdown, and anything outside it fails, so that
   the script reads their tables as GitHub shows them. A new folder is gated without editing a list, and fails here
-  until its rows exist. Does not show: a proof (the gate shows that); that every generated file is named under
-  `generated` in its folder's `gate.json` (one left out is compared with its generator nowhere); that an anchor is the
+  until its rows exist, and in the gate-log check until its planted copies stand in `kernel/coq/PLANT-REASONS.tsv`.
+  Does not show: a proof (the gate shows that); a file that a script writes and none of the four signs shows (the
+  script's header names more that gets past these five rows); that an anchor is the
   owner's: a folder, its freeze list and its `ANCHORS.md` row changed together hold here, and fail only against the
   folder's variable; that a copy is still there: a copy that no other copy's list names can be removed with every row
   holding, and only the inventory's digest, hence `MK_ANCHOR_CI`, moves; names as Coq resolves them (it compares names
@@ -299,16 +312,16 @@ Each script's header says in full what it checks and what a pass does not show.
   are, byte for byte, the ones whose digest is the value of `MK_ANCHOR_CI` (the owner's to set). The judge's files
   are every workflow file (`.github/workflows/*.yml` and `*.yaml`), `.github/CODEOWNERS`, every file under
   `tools/ci/`, `tools/check_manifests.py`, every file under `ci/mathkernel/` and under `kernel/coq/gate/`,
-  `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, `kernel/coq/ANCHORS.md`, `THEOREMS.md`, the two feature rows, feature row
-  4's predictions `kernel/hardening/features/PREDICTIONS-row4-2026-11-18.md` and its plants
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt`, `kernel/coq/PLANT-REASONS.tsv`, `kernel/coq/ANCHORS.md`, `THEOREMS.md`,
+  the two feature rows, feature row 4's predictions
+  `kernel/hardening/features/PREDICTIONS-row4-2026-11-18.md` and its plants
   `kernel/hardening/features/plants4/`, the fpenv job's gate `kernel/runtime/check_fpenv.py` and its self-test
   `kernel/runtime/test_fpenv.c`, the boundary map `BOUNDARIES.md` and each `kernel/coq/<folder>/FROZEN.txt` (ruling
-  S282-3 (b)), and, when there are any, every `*.py` file at the repository's top and every file
-  under `.github/actions/`. The tree they judge is bound through the inventory's digest, the import's records through
-  the manifests check. Does not show: that the judge is right (that is the owner's review); a change to a file outside
-  that list, such as `mk_fpenv.c` and `mk_fpenv.h`, the subject the fpenv job judges, or the long gate's scripts in
-  `kernel/longgate/`; a rewrite of an import manifest together with its sha256 in `PROVENANCE.md`; that a `FROZEN.txt`
-  still gives the sha256 of the statement files beside it (no check compares them); a run whose commit also edits the
+  S282-3 (b)), every file under `kernel/longgate/`, and, when there are any, every `*.py` file at the repository's top
+  and every file under `.github/actions/`. The tree they judge is bound through the inventory's digest, the import's
+  records through the manifests check. Does not show: that the judge is right (that is the owner's review); a change
+  to a file outside that list, such as `mk_fpenv.c` and `mk_fpenv.h`, the subject the fpenv job judges; a rewrite of
+  an import manifest together with its sha256 in `PROVENANCE.md`; a run whose commit also edits the
   judge's code (a push or a pull request: each runs its own commit's `judge_digest.py` and workflows), which can print
   any digest.
 - **Read audit** (`tools/ci/read_audit.py`). Shows: in that run no Python process of a test or a feature row read a
@@ -360,7 +373,14 @@ Each script's header says in full what it checks and what a pass does not show.
   file of the folder's `gate.json`, `Identity` included, is a module of the gate's `Closure.out`, except the modules a
   list in the check names (now `ieee64`'s `P32_IEEE_Check` and `EXP32_IEEE_Check` and `dxsqrt32`'s
   `DXSQRT32_ModelCheck`, which their identities do not load), each of which the gate log must show compiled (ruling
-  RD-2 (a)); and the closure's outside libraries are exactly the libraries checked. Does not show: that a folder has
+  RD-2 (a)); and the closure's outside libraries are exactly the libraries checked. **Refusals**: for each planted copy
+  of each `gate.json`, `kernel/coq/PLANT-REASONS.tsv` has one line: what the gate prints when it refuses the copy, and
+  the reason in plain words. The gate accepts a refusal when a named text stands somewhere in coqc's output, or in the
+  answer of the reader of its assumptions; the check compares the 170 characters that the gate prints of it with the
+  list. A copy without a line, a line without a copy, another printed end, or a reason that is missing, shorter than
+  five words or still open fails the check, which names the copy or the line. Each job reads the whole list, so one bad
+  line fails the job of every folder. Does not show: that a reason is right (no program compares it with the printed
+  end); what the gate leaves out of a refusal; that a folder has
   plants, or that the gate's row count is the one `THEOREMS.md` gives (a person compares them, see "What to keep from
   each run"); that the console is a real run's (in CI it reads the file `tee` wrote in the same job); that the
   expected libraries are right: agreement between builds is not soundness.
@@ -376,7 +396,7 @@ Each script's header says in full what it checks and what a pass does not show.
   and its HELD n of n line, each downloaded by its exact name); there is one run record per gated folder of the
   inventory, none missing, extra or twice; all name one commit, tree, workflow, run, attempt, image, toolchain,
   inventory and judge, equal to the run's inventory, judge and toolchain JSON; each record's anchor is the sha256 of
-  its folder's freeze list; each gate held n of n and each gate-log check held 15 of 15, the number of rows
+  its folder's freeze list; each gate held n of n and each gate-log check held 16 of 16, the number of rows
   `check_gate_log.py` prints. So no gate, fpenv or sweep leg rests on how GitHub combines a matrix job's legs into the
   one result the verdict reads, which GitHub's documentation does not state (a failed leg makes it `failure`: ARGUED).
   The two dxmc legs do rest on it: they keep no evidence. Does not show: that a variable holds the right value (the
@@ -430,8 +450,12 @@ repository's caches exceed their size limit, so the first run after a quiet week
 the image again (READ, GitHub's dependency-caching documentation). Its toolchain is then
 compared with `ci/mathkernel/EXPECTED-TOOLCHAIN.txt`, and its libraries, in every gate, with
 `kernel/coq/EXPECTED-CI-LIBRARIES.txt`. A difference fails the job: a review event, not an error to silence. After
-review the new values enter those files, which are judge files, so `MK_ANCHOR_CI` changes with them. The Dockerfile
-pins its base image by digest and names two opam packages on its install line, `coq.8.20.1` and `coq-flocq.4.2.1`, as
+review the new values enter those files, which are judge files, so `MK_ANCHOR_CI` changes with them. Another version
+of Coq or of a library can also change what coqc prints about a planted copy: row 16 of the gate-log check then fails
+and prints the new text beside the one of `kernel/coq/PLANT-REASONS.tsv`, a judge file too. The new text enters that
+list only after the copy's reason was read against it. A new copy, or a new gated folder, brings its lines of that list
+with it, the printed ends read from a run of the folder's gate. The Dockerfile pins its base image by digest and names
+two opam packages on its install line, `coq.8.20.1` and `coq-flocq.4.2.1`, as
 in the four builds the records come from; it names no dependency, because opam would make a named package a root of
 the switch and change the switch export the record holds. The dependencies are held by the record instead: it lists
 every opam package those builds installed, at its version, apart from the compiler's three base-* packages, which the

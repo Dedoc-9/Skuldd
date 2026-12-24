@@ -19,8 +19,8 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
 `demo/nearest/` (its page and its program's text),
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
-`kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, and the comments of
-`.github/workflows/`). One row stands for one
+`kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`,
+`kernel/coq/PLANT-REASONS.tsv`, and the comments of `.github/workflows/`). One row stands for one
 stop of one claim, or of a group of claims that share it. As THEOREMS.md says, the imported documents of `orlog/` and
 `verdandi/` and the comments inside frozen files keep their own words: their claims have no rows here, except where
 Skuldd's own documents cite them. Sentences graded ARGUED or DESIGNED that claim no result (the paper's section 6)
@@ -1174,10 +1174,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: input class
 - Covers beyond: their consoles (MEASURED, `kernel/hardening/big106/runs/big1-console.txt`,
   `kernel/hardening/examples/runs/ex2-console.txt`, `kernel/hardening/plants/runs/refute4-console.txt`,
-  `kernel/hardening/r7-probes/narrow1-console.txt`); that +2^106 is the only input of size 2^23 or more
-  that the kernel's rounding to a whole number changes (MEASURED by the exhaustive run,
+  `kernel/hardening/r7-probes/narrow1-console.txt`); all of them compiled again, each held to its claim and its axioms
+  (MEASURED on one host, 35 of 35 rows, `kernel/hardening/runs/check_examples-run2-console.txt`); the CI job that does
+  this on every push, which has not run on GitHub yet (NOT_MEASURED); that +2^106 is the only input of size 2^23 or
+  more that the kernel's rounding to a whole number changes (MEASURED by the exhaustive run,
   `docs/paper/SYSTEM-GUARANTEES.md` section 5.4)
-- Grade: MEASURED
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: Push B or later: the general lemma comes with the law's proof (row B050)
 
 ### B096 Plant labels
@@ -1185,11 +1187,92 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Claimed in: `kernel/hardening/plants/PLANT-LABELS.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `THEOREMS.md`,
   `kernel/notes/CORRECTIONS-2026-11-16.md` (its item 11)
 - Stop: a gate's refusal shows that it rejects a file, not that the plant's claim is false; the plants of the other
-  folders have no labels
+  folders have no labels; row B148 says what a reading found of the claims of all of them
 - Kind: input class
 - Covers beyond: the labels and refutations (MEASURED, `kernel/hardening/plants/PLANT-LABELS.md`)
 - Grade: MEASURED
 - Proof again: later: labels for the other folders' plants are not scheduled
+
+### B147 The printed end and the reason of each planted copy's refusal
+- Claim: for each of the 359 planted copies of the 33 gated folders the tree says what the gate prints when it refuses
+  the copy, and why the copy is refused; the log of every gate job in CI is held to the printed ends
+- Claimed in: `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/coq/PLANT-REASONS.tsv`
+- Stop: a printed end is 170 characters at most of what coqc, or the reader of the assumptions, says, not why the copy
+  is refused: of the 269 copies that must not compile, 138 show the line of the error, and 114 show only the end of a
+  long message, without the word Error; no program compares a reason with a printed end, so a wrong reason passes; and a
+  refusal shows that the gate rejects a file, not that the copy's claim is false (rows B096 and B148)
+- Kind: trust
+- Covers beyond: the printed ends, read from the gate jobs of two public CI runs, 51614447978 for hypot32c's ten and
+  50431905892 for the other 349; 340 of these are in the run 50015149627 too, and are equal there once the random name
+  of the gate's folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of
+  its plants (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family
+  from the change that each copy makes and from its printed end, and read again by others, but for hypot32c's ten
+  (ARGUED, `kernel/coq/PLANT-REASONS.tsv`)
+- Grade: MEASURED, ARGUED
+- Proof again: never: a reason explains a refusal and is no statement
+
+### B148 What the planted copies change, and which of their claims are false
+- Claim: of the 359 planted copies, 246 change what is claimed (227 a statement or a definition that it speaks of, 19 a
+  table, a generated text or a generated file), 6 a step of a proof, and 107 rest on something unproved, or on a smaller
+  claim under the old name; the changed claim is false for 226 of the 246 and still true for 20; the printed end of the
+  refusal names or shows the change for 276 copies, only follows from it for 82, and has another cause for 1
+- Claimed in: `README.md`, `THEOREMS.md`, `AGENTS.md`, `CHANGES-AFTER-IMPORT.md`
+- Stop: agents of one model family read the copies, and their tables are not in this tree; false means that a program
+  found an input, a number or a line of text at which the claim fails, on the definitions written again outside Coq; Coq
+  has refuted 44 of the 226 (row B096); false is said of the claim as the copy makes it, which can be that two texts are
+  equal, so the function of such a copy need not give a wrong result; that the 20 are still true is argued, not proved
+- Kind: trust
+- Covers beyond: the tables, one line a copy with its evidence (MEASURED and ARGUED as each line says, on 2026-12-24;
+  the list of their seven sha256 has the sha256 1e7c8259ec17ab5c186ee98c33aa87aeaa3669afd4e0f9ffab8c2c8d6a304abd); the
+  44 refutations, and a 45th, of a changed step of a proof (MEASURED, `kernel/hardening/plants/PLANT-LABELS.md`)
+- Grade: MEASURED, ARGUED
+- Proof again: later: refutations in Coq for the other folders' copies are not scheduled
+
+### B149 Five rows of the inventory: what scripts write, and what a statement is read with
+- Claim: but for the exceptions that the script lists, each with a reason: under kernel/coq, the gate's own folder
+  apart, each script and each file that a script writes is named in a gate.json; no string in a comment holds a comment
+  mark; a statement file, and each file it is read with, has its imports first, then its scopes, then its definitions;
+  each of the 178 propositions of the statement files is reached from the statements that its folder's closing theorem
+  proves; no name hides another file's or a library's
+- Claimed in: `docs/engineering/MATHKERNEL-LINUX-CI.md`, `tools/ci/inventory.py`
+- Stop: the rows read text by their script's rules, not by Coq's; a file that a script writes is known by four signs
+  only, a library's name by two lists that are not complete; the planted changes that still pass are named in the
+  script, among them a plant that a script writes and no gate.json names; the known exceptions stand there with a reason
+  each, among them five plants of exp32r, which no gate compares with their script, and one optional statement of
+  hypot32c, which is proved beside the closing theorem
+- Kind: trust
+- Covers beyond: the rows, each seen to fail on its plants (MEASURED, `tools/ci/tests/test_inventory.py`); what a file
+  says to Coq is checked by the gate that compiles it (row B001)
+- Grade: MEASURED
+- Proof again: never: a reading of texts is no proof
+
+### B150 gate5.py's own rows: a test on one folder
+- Claim: the fifth form of the gate refused each of 25 planted faults of a copy of cubesum7, 23 by exactly the rows
+  predicted and two before any row; it held the honest copy, and did not believe a forged line of its library log
+- Claimed in: `CHANGES-AFTER-IMPORT.md`, `kernel/hardening/gate5/gate5_selftest.py`
+- Stop: one folder without dependencies, one run on one host, in the first image; no CI job runs it; it does not show
+  that the gate refuses every fault of these kinds, or that its rows are the right ones; the fourth form has its own
+  test, `verdandi/mathkernel/F32/gate/gate4_selftest.py`
+- Kind: trust
+- Covers beyond: the console of the run (MEASURED, `kernel/hardening/gate5/runs/gate5_selftest-run1-console.txt`); the
+  planted copies that each gate refuses in every CI run (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
+- Proof again: never: a test of a script is no proof of it
+
+### B151 Four rows of the inventory: what gate.json, FROZEN.txt and THEOREMS.md say
+- Claim: every key of a gate.json is a known word, and each gate.json names at least one plant; every file that a
+  folder's FROZEN.txt lists has the listed sha256 (of the lists beside Verdandi's copies, the statement files and the
+  definition files they use); each number of gate rows or of plants that THEOREMS.md gives for a folder, in the forms
+  that the script names, is the one its gate.json gives
+- Claimed in: `docs/engineering/MATHKERNEL-LINUX-CI.md`, `tools/ci/inventory.py`
+- Stop: a number said in other words or by another document is not read; the count is worked out from gate.json, so it
+  does not show that a gate ran with it; that a folder without a FROZEN.txt should have none is not noticed, nor a
+  statement changed together with its line; that a plant tests something is not looked at
+- Kind: trust
+- Covers beyond: the rows, each seen to fail on its plants (MEASURED, `tools/ci/tests/test_inventory.py`); the gate jobs
+  of CI, which print their counts and are held to them (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
+- Proof again: never: a reading of texts is no proof
 
 ### B097 The minimal harness
 - Claim: the harness held 8 of 8 on sincos32i and sincos32z with the owner's anchors

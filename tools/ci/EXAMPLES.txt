@@ -1,0 +1,225 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# EXAMPLES.txt: the Coq files that tools/ci/check_examples.py compiles again on every change, and what each must show.
+# That script's header gives the form of a line. A changed file needs its new sha256 here, and a new .v file outside
+# kernel/coq needs a line here, in a set or after "skip": without one the script fails. So a change of an example, of a
+# refuted claim or of its axioms shows in this list, which the CI judge's digest holds.
+# The first four sets are the ones THEOREMS.md counts. The axioms are those of their recorded runs of 2026-11-17: 32 of
+# the big106 examples, 24 of the 25 others, the 45 refutations and the probe's two results rest on the tier's four
+# axioms, and one example on none.
+
+set big106 kernel/hardening/big106 R106
+65b0c923b3d082b5c18eb83bb4a08970700b64b208c53e27776996bff817cf4b  Big106.v
+four n_p106 f_p106 q_p106 k_p106 r_p106 sinpre_p106 cospre_p106 sin_p106 cos_p106 zsin_p106 zcos_p106 n_m106 f_m106
+four q_m106 k_m106 r_m106 sinpre_m106 cospre_m106 sin_m106 cos_m106 zsin_m106 zcos_m106 n_p104 n_p105 n_p107 n_below106
+four n_above106 r_p104 r_p105 r_p107 r_below106 r_above106
+says 32 32 of them at and near
+
+set sincos32-examples kernel/hardening/examples R4EX
+a9a62578ca5c6ca3b4399a176a91541daeeffd09d2f6449f3c4b0391ca6fadbf  Examples.v
+four premise_inhabited sin_at_quarter sin_at_three_quarters cos_at_zero cos_at_half cos_at_one sin_at_smallest
+four unstepped_sin_at_half unstepped_cos_at_quarter zsin_at_plus_zero zsin_at_minus_zero zsin_at_half zsin_at_minus_half
+four zsin_at_minus_one zcos_at_quarter zcos_at_three_quarters zcos_at_minus_quarter zsin_at_quarter zcos_at_half
+four zsin_at_plus_inf zcos_at_plus_inf zcos_at_minus_inf zsin_at_nan unstepped_cos_at_plus_inf
+closed nonfinite_premise_inhabited
+says 25 25 elsewhere
+
+set narrow-probe kernel/hardening/r7-probes R7
+d5299515515f945b796d310faa8508e95cbe8fdaabd80ad832e5e9651252cbf1  NarrowProbe.v
+four tnarrow_by_conversion narrow_same
+fails cannot unify
+says 2 that `ieee64` and `sincos32i` use the same `narrow`
+
+# A refutation is compiled with the planted statement it refutes, S.v: the gate's own planted file, byte for byte. The
+# nine shape plants are cut before the first tie, where the gate refuses them, and their claims are written with the
+# planted shape in Refute.v (PLANTED). The plant i_core_bound_2p200 is refused inside a proof, so Refute.v restates
+# its lemma (PLANTED_LEMMA).
+set refutations kernel/hardening/plants/stage3 R4PL
+2ec4af2becfdf6f7ecf16a562b3c9580324c111cec32cb6a20bb7016ca8c94c3  R4Lib.v
+f22884beb4495457b1e454c0eb18ecb076918cc67b02af4e571aa3395ca661cb  i_shape_arg_4/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_arg_4.v before Definition T_narrow_model
+3b6b78b98d67dedcd8def2394b2b7b955a6e872a9cf4fc74e09c8314d0c15683  i_shape_arg_4/Refute.v
+four refuted:~Refute.PLANTED
+4d39f4a99085a625e801025d82e4cec5c591824eadc318fa0c89db792482d9ba  i_shape_c_no_abs/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_c_no_abs.v before Definition T_narrow_model
+6a804164acd92ae3363fa92becfd73c93b8c53084962dac006e706866be8051a  i_shape_c_no_abs/Refute.v
+four refuted:~Refute.PLANTED
+dcc51deed1a00155327ae34814bad95ce9923f3e60a1dc0ffd461b270e3ffe3c  i_shape_cos_big_0/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_cos_big_0.v before Definition T_narrow_model
+40130c11e8e4c93529bc832f73d896c4324f1a36f4008e27b625edbfe92b82b0  i_shape_cos_big_0/Refute.v
+four refuted:~Refute.PLANTED
+52033f36d29385e79072173a430ee14f10d9a68d2269d46b5d70a8ebe1a3b473  i_shape_n_add/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_n_add.v before Definition T_narrow_model
+58ab47121678c6164e8b0d5ddfeb1400af18861ee081a2f284cb3d25362a83af  i_shape_n_add/Refute.v
+four refuted:~Refute.PLANTED
+a244aefa530f30740630b01e7a436282b7e80dcac93356d70c18c418e8228082  i_shape_narrow_add/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_narrow_add.v before Definition T_narrow_model
+e21698f0b145ffc8c7942aa558a7727d39285bda2a86aaf1575cd8eee306743e  i_shape_narrow_add/Refute.v
+four refuted:~Refute.PLANTED
+c4cf846de3597a5cb5b9a5df7cd6a427a8081c6037ecad4341524e914458da19  i_shape_poly_swap/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_poly_swap.v before Definition T_narrow_model
+c13091e787fd56a74b701f44f2b720f82a946f6c366340677ebffea43e1ce8c0  i_shape_poly_swap/Refute.v
+four refuted:~Refute.PLANTED
+e29ce1bff4c2844b49cf6750c475bd23dc6d7c3489e97dd24b45ad3f39ff304c  i_shape_q_1f/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_q_1f.v before Definition T_narrow_model
+4b74fd70aea0b2df07c9d70a45296023c9e257eecf224671528607a075d8afd8  i_shape_q_1f/Refute.v
+four refuted:~Refute.PLANTED
+949e7d00c829498b442d1d23860d2da32c4ae403bff8204352dbc6aeb8e153c7  i_shape_sin_sel_k1/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_sin_sel_k1.v before Definition T_narrow_model
+03ec83b76bfc57ded816f962cf7b80e4858dff46a5ee3f29c7a64794d5c08d7f  i_shape_sin_sel_k1/Refute.v
+four refuted:~Refute.PLANTED
+f41b6003a57a1cda67ff65cad226c537fa7ca5866756d16b0ca55815ab335190  i_shape_sinturn_no_narrow/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_shape_sinturn_no_narrow.v before Definition T_narrow_model
+ef2cc37b01930734e5785db89f92e048044dc0eaf6ef5e2f947d1f1ff968a2c7  i_shape_sinturn_no_narrow/Refute.v
+four refuted:~Refute.PLANTED
+a7848719fc66f58691fd623f1e34dbf9160dcd89ae75f098b127664ceede3ef1  i_ieee_sub_is_add/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_ieee_sub_is_add.v
+1d7b2ffae949905846983a8f350b5c1d81301cd44f17a8b970457d662f274bc5  i_ieee_sub_is_add/Refute.v
+four refuted:~S.IEEE_SINTURN32
+e424c28a796355bf03bb4fa87a3b89b9f843ea8e6cbf077a348d2fd353c51797  i_ieee_neg_is_abs/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_ieee_neg_is_abs.v
+70a96f7d4dbd8fc513e9b4e24dc550026d21b4ab60090a4e3dd1c882a78b3993  i_ieee_neg_is_abs/Refute.v
+four refuted:~S.IEEE_SINTURN32
+71f12c0f1e2a006d2b30c0b7fa6da1319ca346c8c103547d04c65e4b6de30e55  i_ieee_sel_le_is_lt/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_ieee_sel_le_is_lt.v
+bb98fe1a5a38f97f42645a41691c3022de17216c78a8d005aa179301e110178b  i_ieee_sel_le_is_lt/Refute.v
+four refuted:~S.IEEE_SINTURN32
+04d7fae510965d9ae22f3e0bc8de52c6619e9be5b2b298a77bf72a6e9f87b8c9  i_cst_0_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_0_ulp.v
+67c0752f8b0495a663aad59b0281a3523f67026526745cf44fb59ebc419981c3  i_cst_0_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+eb5f1f6234bf8d1a00ed9c5ec6785cb05a04cc71b65c559a9f333d39193ed621  i_cst_1_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_1_ulp.v
+46bc5d9cb732decbcf837247e4a0b4ff1a2f4263d0cf34da4f3241fa9ce06cda  i_cst_1_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+ccd79467e8eb74801b688801dbcbfd6e9ca09285d4e0a4d79c109ea028bf5dbc  i_cst_110_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_110_ulp.v
+46e666c7355c027fd544d62353a79eb72b7734afc293c9b393222d7f6118fe3c  i_cst_110_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+8be04051bd1546fec841a60ea2798f99b47d2b6c82934a5ea3969f7442b963ac  i_cst_156_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_156_ulp.v
+9e606e7276cd497422d6f870b370e768c31759ce082d0547d30e2ab5d539db1d  i_cst_156_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+91ed65ed3134c7d3fb3a2406d1713f61fe8f6b3ff8f44a8babbf0ff4cfa25455  i_cst_20_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_20_ulp.v
+ace4415b4d349b417e81591e9bb9c6ceb8b90c1dc539f9947d9c10787d7eaf7e  i_cst_20_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+5aacc5f76c9ecde6965b54a9f5ae7ea13f3913193da462a9bed9054d5d74c5ea  i_cst_210_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_210_ulp.v
+b1602460097a5ff279a8721f3681e830a6749b66d7f4ce1363c997cf90bb9919  i_cst_210_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+be62bfd825341757b50f25f30fb6762fe4c97d9cecc166d84bfae10906dcfafa  i_cst_4_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_4_ulp.v
+ca0270ddac0c2917acfc77ece0bd8329e56e4f0149cd7c30d643a3f7968fd7bc  i_cst_4_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+ed72d243a808c9d71031c406e50d2e1c34ecc0a9cfff27c4bc0489c412f37f42  i_cst_42_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_42_ulp.v
+9bbe8ab59c251d44260ee88ea2648ada929d49d1f51c7e58d31537df96d7cc47  i_cst_42_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+aa957e7b9e067e5d19b4acf567c57336955316d1afcbdb87f162215f97c344c8  i_cst_6_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_6_ulp.v
+7120d40d724a0612e4d50a2d33c6806b298559514f289e83a163581d4263f9fc  i_cst_6_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+979ed01b56abfe3ae6c28a8d6bd6d50630883a2b66609032bffed646bfe2f2c2  i_cst_72_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_72_ulp.v
+719b105571dc8c8b0f636fa2727827d71cd7a1f87b34124eda8cb7101c7f2d6e  i_cst_72_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+f39c7aace751795c6df5bab7c5326bd3551aaf2aef3ca9c66d5be52536651cf6  i_cst_BIG_2p22/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_BIG_2p22.v
+37944a18ced6f8b5be0692479b4942500719722d96f89131fdb6e1e10c3e0a98  i_cst_BIG_2p22/Refute.v
+four refuted:~S.IEEE_TCST
+bca9bec3db506b725ee0cba7d780627fe2dfcfac1051c5e8a5a0982e6b0aff8c  i_cst_BIG_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_BIG_ulp.v
+4c7d997379934fa7d4c5a5629399b823fa175eee4961950d19afe6916016cb2e  i_cst_BIG_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+7640b7bdbb7c5c1974161d76340266ce181868bd1973d813ee95f70d11a7cec6  i_cst_CN_odd/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_CN_odd.v
+0813684b9e5a6006974935403c4c79f25e00cebf468963696253cd3cceebf5dd  i_cst_CN_odd/Refute.v
+four refuted:~S.IEEE_TCST
+2f1bc0d73f00b18c855d6175f2b51a3c1a96706aa9bc8d02c2e4b29adf2f1c48  i_cst_CN_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_CN_ulp.v
+69d433815d2aea83afa60b2fd13084ef301e1de0eb4b22a2d8bdb8c947815dbb  i_cst_CN_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+5ec2625521c6551abcdc296bf449961720c75be9472ca40db4438f78f68ad610  i_cst_HH_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_HH_ulp.v
+78cbd583c123bc50ce36a8d28c0d95e6a75b954071e9d0aeab03f87af7a3e684  i_cst_HH_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+28502eb4c23d29d86e00a5382980ba013f793b1bb7c1f9d410d03a6e4aa786d2  i_cst_KK_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_KK_ulp.v
+2f3c0dc1fd4f8b2f8aea48b0937eb12ab15a79677c4458712d72d675f0310d4f  i_cst_KK_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+7326d7407beb96dbd03fa09987f389bb9213e481fd43c456e9fc064399d35702  i_cst_MM_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_MM_ulp.v
+13d006381fc0a2fee4de454fe1f108ac8d62d81c7f6f5a6f9e980543fa1b5ffd  i_cst_MM_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+abe3dcc833b9e7fc6bd96efb60f96bd9f6ad7486e9271d5fa06dd87b3d8e71ba  i_cst_PH_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_PH_ulp.v
+91ab90da25a6e5c9dc35a0ab6882a192eae1b8a2a119c4957339de42dcf6d816  i_cst_PH_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+cf8f46a35386e998b0887b8faf5b6ff6d6bf93f7d7f93506a7defd768a59a618  i_cst_TT_ulp/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_cst_TT_ulp.v
+671545d27ff3b8db179620d6521b43132596714c857e3b12da59af266f3b380c  i_cst_TT_ulp/Refute.v
+four refuted:~S.IEEE_TCST
+0c05f72f9e6d26cd102acc726436c05f89a71562ea9708a1cbf5c16e9f82d7fa  i_prem_sin_no_finite/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_prem_sin_no_finite.v
+e459de8be9bdd83f7984f66cda1224fd2058d637a6ce652f9742d41a0461fe80  i_prem_sin_no_finite/Refute.v
+four refuted:~S.IEEE_SINTURN32
+7e55182de3dd14aaf2575574587e7a35d6687b49adff90f83cc16ad7c373772a  i_concl_cos_is_sin/S.v
+plant sincos32i/plants/SINCOS32_IEEE_Statement_concl_cos_is_sin.v
+41ad803e8ab64f0bcffb4f729eb42f069fbf567046778fb29a82513e9949b74a  i_concl_cos_is_sin/Refute.v
+four refuted:~S.IEEE_COSTURN32
+e9192bd5ff01df5f3369f876e3b95ba8dd090c7480632f7e80f71011fd782464  i_core_bound_2p200/Refute.v
+four refuted:~Refute.PLANTED_LEMMA
+406abbc0a15667930eac50e37f792875e7e510e14d9e6f079208eafb651b9a1d  z_sin_step_none/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_sin_step_none.v
+2c2cb0293a283d1e88b2898dd8f5b85aaebf7465ab82a0a20b1a544098519d2a  z_sin_step_none/Refute.v
+four refuted:~S.Z_SIN_ZERO
+9c04a1dd2e289f92b331bf7ebb61c7dc4afba459d9087d1fa10b08b2ca721c87  z_sin_step_abs/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_sin_step_abs.v
+aab6abc90b58e408bfd964869a69c1f3eb6098f2a70c38a82a543fbb7ff22cec  z_sin_step_abs/Refute.v
+four refuted:~S.Z_SIN_ZERO
+c81f6d81251c05a2d4884d73ca3604dc6c001f536d5450622b65662e25db6941  z_zero_sin_opposite/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_zero_sin_opposite.v
+143f61fe133482fad6a2d93154fe7fc8214a70e4159fb135ceaf7790c05d792f  z_zero_sin_opposite/Refute.v
+four refuted:~S.Z_SIN_ZERO
+fec46f14033d6640dfbf84ca42c39184977a55ca2641c2a4c0d028a5822c33e8  z_zero_sin_plus/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_zero_sin_plus.v
+bd00682f5f74c32d337e112486db8b2e855fa26cc63e151d8e4f2fcc1074c160  z_zero_sin_plus/Refute.v
+four refuted:~S.Z_SIN_ZERO
+02b4a215e2f181b28a6c4d27abeb95935cd08948d5d2b381e4729bffea101d39  z_cos_step_none/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_cos_step_none.v
+8f506af745fb920d52cfdc7c68d46533fff6b057864e6c77d999124ba10cc92c  z_cos_step_none/Refute.v
+four refuted:~S.Z_COS_ZERO
+2a75f0ed8fcfff0f74d50296e9aa2a964fce972b5ddf6eca885fcc810b15f803  z_cos_step_sub/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_cos_step_sub.v
+953c0de042c1c825b3b48504b7b5668d4ce98bfe32ee1566b64940aeead80994  z_cos_step_sub/Refute.v
+four refuted:~S.Z_COS_ZERO
+cddf8dc6e5048f1fd1f97bfe46b94f26a018cbf0ae913f55699e7de03c164d48  z_cos_step_no_abs/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_cos_step_no_abs.v
+6c02e8cef8a628ef29a7913126810f76a169f06271da9c8d6c9e9704ee4aea2c  z_cos_step_no_abs/Refute.v
+four refuted:~S.Z_COS_ZERO
+3b4ffa20d04ca78420cf04f39fddcbc173da352fe01411b280fc449794fac38c  z_zero_cos_minus/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_zero_cos_minus.v
+4d99ded5b664c0f054724dfb4d1b713f9c62fae7dbe8496ba4d895485ffcd71c  z_zero_cos_minus/Refute.v
+four refuted:~S.Z_COS_ZERO
+3429ebbeeb0c0b8ace5fe54aef23ae28684656e1de6fbd53dd69196afad224d4  z_zero_sin_no_finite/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_zero_sin_no_finite.v
+579ea9ee3a89fc3dc76283ea25084dbb94c9f5cf8f721bf87c9b5041cd36246e  z_zero_sin_no_finite/Refute.v
+four refuted:~S.Z_SIN_ZERO
+a983f052181fdfb5cc035747c28b0cd790cdcc82dc8ad0492c7a55dadd0ff382  z_value_cos_is_sin/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_value_cos_is_sin.v
+fc690c55d6c0cae65e06764c452eeb9de89246d7cacb0995fae1761227ff50ba  z_value_cos_is_sin/Refute.v
+four refuted:~S.Z_COS_VALUE
+a96deb595367c139cce0a1c75facbf58177bbe6e466418fd448053d74c851572  z_nonfinite_cos_unstepped/S.v
+plant sincos32z/plants/SINCOS32_IEEE_Zero_Statement_nonfinite_cos_unstepped.v
+44d8dd8900e9a78b0a92095ff98cf1ee9bfb1d263883692b470005ba4531b5b3  z_nonfinite_cos_unstepped/Refute.v
+four refuted:~S.Z_COS_NONFINITE
+says 45 45 refutations of planted claims
+
+# Not compiled here.
+skip kernel/coq the folder gates compile these; tools/ci/inventory.py allows no other .v file there
+skip verdandi Verdandi's own copies, kept as imported; the gates compile kernel/coq's
+skip kernel/hardening/features faulty sources that the feature rows read as text; many are not Coq that compiles
+skip kernel/hardening/plants/stage3/Check.v the Print Assumptions lines of the recorded run; the script writes its own
+skip kernel/longgate/sincos32c the long gate of sincos32c compiles these with its 160 slices, too long for this job
+skip kernel/records/rayline7/probe a record of the change from one version of a kernel to the next, with its plant
+skip kernel/records/rayline7/wordcheck a record; no gate and no line of THEOREMS.md rests on it
