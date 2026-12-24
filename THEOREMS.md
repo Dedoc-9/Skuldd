@@ -19,6 +19,7 @@ checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2). It is not one of the sta
   and is as designed (2026-11-30). No human third party has read any; a secondary verification with acceptance by one
   would be useful further support, and none has been made (see `kernel/notes/LIMITATIONS.md`).
 - **Candidate** means proved, and not yet read by the owner as approved: `dxsqrt32`'s and `sqrt32cr`'s statements,
+  `HYPOT32C_CR` (`hypot32c`),
   the four of `sincos32c`, `SINCOS32_CR_JOINED_OF_CLEAR` (`sincos32j`), `RAYLINE7`, `RAYLINE7S` and `RL7_CODE`
   (`rayline7`, `rayline7s`, `rayline7w`), and
   `CUBICSIGN`, `CUBESUM7`, `CUBICCLASS` and `CUBICACF` (`cubicsign`, `cubesum7`, `cubicclass`, `cubicacf`).
@@ -107,6 +108,17 @@ result's sign is that of the input for the sine and positive for the cosine, and
 gives the NaN pattern 7FC00000. Its proof uses SINCOS32_CR_OF_CLEAR's conclusion and CRQ_VALUE_FLOCQ, so it rests
 on CRQ_CLEAR as that statement does (`BOUNDARIES.md` rows B119 and B138).
 
+The gate of `hypot32c` ran with `--recheck` on 2026-12-24 (UTC) on one host, given the owner's own sha256 of its
+folder's `FROZEN4.txt` as its anchor, on a clone holding that freeze list and every source it lists as this tree
+holds them; its console, sha256 2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a, is not in this
+tree. Its statement, HYPOT32C_CR, is about a new function, G_hypot32c:
+`p32`'s hypot32 followed by one correction step. With Flocq's IEEE binary64 operations, on every two binary32
+inputs, its result is the binary32 number nearest to sqrt(x^2 + y^2), ties to even; at or above the overflow
+threshold it is at least 2^128, which IEEE conversion makes an infinity; an infinite input gives +infinity, and
+otherwise a NaN input gives a NaN. The published hypot32 is not changed: `HYPOT32` says that it is faithful, and it
+is not always the nearest number (MEASURED, `docs/engineering/HYPOT32C.md`); where the nearest is wanted,
+`hypot32c` is the one to use. It is a function in Coq: this tree holds no program text of it.
+
 The gates of the seven `noaxiom` rows use the fifth form of the folder gate, `gate/gate5.py` (the fourth form with a
 tier whose identity row accepts only the closed line). Those of `rayline7`, `rayline7s` and `rayline7w` ran on
 2026-12-14 (UTC) on one host, each on a copy of the folder tree, each given its folder's `FROZEN5.txt` sha256 as its
@@ -143,6 +155,7 @@ the pull request that added `cubicclass` and `cubicacf` (#19, commit 16fd2b50, e
 | `sqrt32cr` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | `sqrt32cr/SQRT32CR_Statement.v` | `sqrt32cr.SQRT32CR.sqrt32_cr` | 50 of 50 |
 | `sincos32c` | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP`, `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ` | `sincos32c/SINCOS32_CR_Statement.v`, `sincos32c/CRQ_NoWrap_Statement.v`, `sincos32c/CRQL_Limb_Statement.v`, `sincos32c/CRQ_Value_Statement.v` | `sincos32c.Closed.sincos32_cr_of_clear_holds`, `sincos32c.Closed.crq_nowrap_holds`, `sincos32c.Closed.crql_limb_holds`, `sincos32c.Closed.crq_value_flocq_holds` | 88 of 88 |
 | `sincos32j` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | `sincos32j/SINCOS32_CR_Joined_Statement.v` | `sincos32j.Closed.sincos32_cr_joined_of_clear_holds` | 101 of 101 |
+| `hypot32c` | `hypot32c.HYPOT32C_Statement.HYPOT32C_CR` | `hypot32c/HYPOT32C_Statement.v` | `hypot32c.IEEE.HYPOT32C_CR_proved` | 139 of 139 |
 | `rayline7` | `rayline7.RAYLINE7_Statement.RAYLINE7` | `rayline7/RAYLINE7_Statement.v` | `rayline7.Closed.rayline7_holds` | 28 of 28 |
 | `rayline7s` | `rayline7s.RAYLINE7S_Statement.RAYLINE7S` | `rayline7s/RAYLINE7S_Statement.v` | `rayline7s.ClosedS.rayline7s_holds` | 34 of 34 |
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
@@ -193,6 +206,9 @@ runs a program (`docs/engineering/SINCOS32C.md`).
 For `sincos32j`, 74 of the 101 counted rows concern the folders it depends on (`f32` and `sincos32c`; 14
 of them check that a file is what `sincos32c`'s generators emit). None of its 9 plants is labelled, and the
 harness has not run on it. No row of its gate checks CRQ_CLEAR.
+For `hypot32c`, 100 of the 139 counted rows concern the folders it depends on (`f32`, `p32`, `p32r`, `exp32`,
+`exp32r` and `ieee64`), and 11 check that a file is what `hypot32c/plants/make_plants.py` emits (`gate.json` and the
+ten plants). None of its 10 plants is labelled, and the harness has not run on it.
 None of this shows that a statement is the right one, or anything on another host or Coq release.
 
 </details>
@@ -208,7 +224,8 @@ whose names are not statements of the proved table. The rows below are those of 
 `EXP32` and `EXP32_RANGE`, of `SQRT32_CR`, which adds to `SQRT32`, and of `SINCOS32_CR_JOINED_OF_CLEAR`, which
 adds to `SINCOS32_CR_OF_CLEAR`; `SINCOS32_IEEE_ZERO` landed as a proved row only, with no row here. The four
 statements of `sincos32c` have no row here as successors: they are about a new kernel, crq, beside the turns
-law's, and add to, narrow or replace no statement of the proved table.
+law's, and add to, narrow or replace no statement of the proved table. `HYPOT32C_CR` has none either: it is about a
+new function, beside `p32`'s hypot32.
 
 | Old statement | Successor | Relation | What the successor still does not say | Date |
 |---|---|---|---|---|

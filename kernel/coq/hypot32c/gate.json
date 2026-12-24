@@ -1,0 +1,29 @@
+{"name": "HYPOT32C", "tier": "flocq4", "deps": ["f32", "p32", "p32r", "exp32", "exp32r", "ieee64"],
+ "files": ["HYPOT32C_Statement.v", "Model.v", "IEEE.v", "Identity.v"],
+ "identity": "Identity",
+ "statement": {"file": "HYPOT32C_Statement.v", "sha256": "28e7008a5222cf0a2ff8e9a6c1b208bf335043156e73d1ce6898ca9ba07398aa"},
+ "generated": {
+  "hypot32c/gate.json": ["hypot32c/plants/make_plants.py", "json"],
+  "hypot32c/plants/HYPOT32C_Statement_no_correction.v": ["hypot32c/plants/make_plants.py", "plant", "no-correction"],
+  "hypot32c/plants/HYPOT32C_Statement_wrong_way.v": ["hypot32c/plants/make_plants.py", "plant", "wrong-way"],
+  "hypot32c/plants/HYPOT32C_Statement_overflow_late.v": ["hypot32c/plants/make_plants.py", "plant", "overflow-late"],
+  "hypot32c/plants/HYPOT32C_Statement_sign_minus.v": ["hypot32c/plants/make_plants.py", "plant", "sign-minus"],
+  "hypot32c/plants/HYPOT32C_Statement_nan_any.v": ["hypot32c/plants/make_plants.py", "plant", "nan-any"],
+  "hypot32c/plants/Model_no_step.v": ["hypot32c/plants/make_plants.py", "plant", "no-step"],
+  "hypot32c/plants/IEEE_admitted_top.v": ["hypot32c/plants/make_plants.py", "plant", "admitted-top"],
+  "hypot32c/plants/Model_axiom_model.v": ["hypot32c/plants/make_plants.py", "plant", "axiom-model"],
+  "hypot32c/plants/IEEE_other_statement.v": ["hypot32c/plants/make_plants.py", "plant", "other-statement"],
+  "hypot32c/plants/IEEE_guard.v": ["hypot32c/plants/make_plants.py", "plant", "guard"]
+ },
+ "plants": {
+  "no-correction": {"replace": {"HYPOT32C_Statement.v": "plants/HYPOT32C_Statement_no_correction.v"}, "fails": "Model", "text": "hypot32c/Model.v\", line 206, characters", "class": "a function", "what": "the function without its correction, which is the graph of p32's hypot32. Known false: at the binary32 patterns 4B000072 and 45350544 it gives 4B000072, and the number nearest to the root is 4B000073 (exact integers). Refused where the proof reads the graph"},
+  "wrong-way": {"replace": {"HYPOT32C_Statement.v": "plants/HYPOT32C_Statement_wrong_way.v"}, "fails": "Model", "text": "hypot32c/Model.v\", line 207, characters", "class": "a function", "what": "the function with the neighbour below taken for the one above. Refused where the proof reads the graph"},
+  "overflow-late": {"replace": {"HYPOT32C_Statement.v": "plants/HYPOT32C_Statement_overflow_late.v"}, "fails": "IEEE", "text": "hypot32c/IEEE.v\", line 237, characters", "class": "b conclusion", "what": "a result of at least 2^129 asked where the root reaches the overflow threshold. Known false at the largest binary32 number twice: that root is above the threshold and below 2^129 - 2^105, so its rounding is below 2^129 (exact integers). Refused where the clause is proved"},
+  "sign-minus": {"replace": {"HYPOT32C_Statement.v": "plants/HYPOT32C_Statement_sign_minus.v"}, "fails": "IEEE", "text": "hypot32c/IEEE.v\", line 229, characters", "class": "b conclusion", "what": "a negative sign asked of every finite result. Known false at (0, 0), where the result is +0 (computed by the proof). Refused there"},
+  "nan-any": {"replace": {"HYPOT32C_Statement.v": "plants/HYPOT32C_Statement_nan_any.v"}, "fails": "IEEE", "text": "hypot32c/IEEE.v\", line 268, characters", "class": "c premise", "what": "a NaN asked for a NaN and any other input. False at (NaN, infinity), where the infinity clause gives +infinity. Refused where the proof takes the premise"},
+  "no-step": {"replace": {"Model.v": "plants/Model_no_step.v"}, "fails": "Model", "text": "hypot32c/Model.v\", line 157, characters", "class": "d step", "what": "the proof without the fact that a number lies below its midpoint with the next one"},
+  "admitted-top": {"replace": {"IEEE.v": "plants/IEEE_admitted_top.v"}, "reader": "IEEE.HYPOT32C_CR_proved :", "words": ["Admitted"], "class": "e proof", "what": "the theorem ends with Admitted"},
+  "axiom-model": {"replace": {"Model.v": "plants/Model_axiom_model.v"}, "reader": "Model.graph_correct :", "words": ["Axiom"], "class": "f axiom", "what": "the theorem about the model is an Axiom of the same statement, used by the rest. True (the real file proves it): refused as an assumption, not as a falsehood"},
+  "other-statement": {"replace": {"IEEE.v": "plants/IEEE_other_statement.v"}, "fails": "Identity", "text": "has type \"IEEE.HYPOT32C_CR\"", "class": "g identity", "what": "IEEE.v states, under the name HYPOT32C_CR, the proposition True and proves that"},
+  "guard": {"replace": {"IEEE.v": "plants/IEEE_guard.v"}, "reader": "is assumed to be guarded", "words": ["bypass_check"], "class": "h guard", "what": "HYPOT32C_CR from False, by a recursion whose termination check is switched off"}
+ }}

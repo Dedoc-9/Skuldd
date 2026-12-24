@@ -2376,3 +2376,147 @@ changes. The table lists each changed file with its sha256 before (at main, `9e3
 | `docs/paper/SYSTEM-GUARANTEES.md` | 8007017371cb458c35e051ae98e9ec93a04bfeff9371975fb226dcf526de786b | 8d4f0e3c8f1810e5508f5e92992a98d6cd35b3364e9d84c010a535d07c29ba32 |
 | `kernel/notes/LIMITATIONS.md` | 099c216b0760a74b43f9e2ebe2cff4cdc276d38d273f1596be1f488329f53b93 | cc6c8a20abc7a40deea334b7bc2ec4dbfc2ff88f289f49dc99fa77470bb2803c |
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | d0ac4e489f5353a59096ac19b0f5178c6388e5b69bcd95b2f4172f4e5ebd3904 | 09bd79d8141deee349bc2afbec9c5b8be0d30a871d110664ee3c19d9b7f641db |
+
+## The DXIL gate of the turns kernel's shader: the folder demo/dxsincos32c (2026-12-19)
+
+Under the owner's rulings TG-1 (a) and TG-2 (a) of 2026-12-19. Adds `demo/dxsincos32c/`, a gate for
+`kernel/coq/sincos32c/crql.h` compiled as a compute shader, in the manner of `demo/dxsqrt32/`. No file of `kernel/`
+changes: `crql.h`, `crql_consts.inc` and every frozen or statement file keep their bytes.
+
+- `demo/dxsincos32c/gate_crql.py`: the rules of `demo/dxsqrt32/gate2.py` as the authors' workspace fitted them to
+  this kernel (it has no floating-point operation and no intrinsic of its own, so both are refused outright), and
+  two more: in the shader's one function an integer type other than i1, i8 and i32 is refused, and so is an undef
+  value, except in the three value operands that the store call's write mask leaves out. Its check has six rows and
+  its self-test 14, with one plant for each of the two new rules. Its header lists the refusals that have no plant
+  and says that it has no rule on compare predicates;
+- `demo/dxsincos32c/crql_k.hlsl`, `crql_one.hlsl`, `crql_c0.hlsl` and `crql_c1.hlsl`: the kernel's shader, a plant
+  with one result bit flipped, and two controls the gate must refuse (a division, a floating-point square root).
+  Each includes `crql.h` from its own folder;
+- `demo/dxsincos32c/pins/K-O0.txt` and `ONE-O0.txt`: the pinned operation lists of the first two, 7,662 and 7,670
+  operations, byte for byte as the authors' workspace pinned them with DXC 1.8.2502.11;
+- `docs/engineering/SINCOS32C.md`: a section, "The DXIL gate of the kernel's shader", with the run's results, what
+  the gate does not show and its nearest prior work;
+- `README.md`: a row for the folder in the table of programs and a row in the table of folders;
+- `BOUNDARIES.md`: row B141, the gate on one host, and `demo/dxsincos32c/` (its comments) in the list of what the
+  map covers.
+
+What ran, on one host on 2026-12-19 UTC: the gate's self-test held 14 of 14 rows and its check 6 of 6 rows, PASS,
+on the files this entry lists (MEASURED; console sha256
+2723499d3b55ad6d54b486b53f58d3d18900bfeeb0be708ebc2961ff2119404a, not in this tree). The run dispatched nothing: it
+adds no device run and no latency figure, and no CI run compiles a shader.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+before the push. No other file changes. The first table lists each new file with its sha256; the second lists each
+changed file with its sha256 before (at main, `961b730b`) and after.
+
+| New file | sha256 |
+|---|---|
+| `demo/dxsincos32c/gate_crql.py` | 4d4dae7cb82cf0d9f1e6d6a218a66819bc8cb9c3d9f7a164076d0fb0910afd07 |
+| `demo/dxsincos32c/crql_k.hlsl` | df239f2f552cea0f0b2b8f72c6adb2c3d753432443e9ac4a591b2bccae98f970 |
+| `demo/dxsincos32c/crql_one.hlsl` | c9f2794cfc0313b099a72fcfd4a3d2c3743010db9f189a830ec79369c02045ed |
+| `demo/dxsincos32c/crql_c0.hlsl` | d77202d5440a445d639812347041f11368310039e450fe803d6b2c37914de221 |
+| `demo/dxsincos32c/crql_c1.hlsl` | 3013869882b40d00312cea1156ad8d8f4d3b8fc8776186c248cbd7c35faf72c8 |
+| `demo/dxsincos32c/pins/K-O0.txt` | 8d4becdaeb0f23ef92a9ec4261b6e6d3aaf20f944442a0dcce76462adada7319 |
+| `demo/dxsincos32c/pins/ONE-O0.txt` | 3d216712961e48d5ec0a562447b99609442a93e8303e7c58519056b7436664b4 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 01949a973d534d98806896526441f0d33cfdd9fea63df8fb336a1878f26e501e | 1ef911240b209fb4f3b3d0acf94189d8ac3e77a4e84bba39e84e4820122237f4 |
+| `BOUNDARIES.md` | 4b1350a0056208fcf0804d8dd18c78a457888ea3cf6c39e4ab02084b322062ff | 196b02441c66d47615d7d6c0e8d143c0cf691b417781367490031e21e6723762 |
+| `docs/engineering/SINCOS32C.md` | 4a672064e501834fa4f1034d06a5056fe223bd64c7e00dd6fe79065386077cd9 | 3661bec787709fc88aec1baa1f2529d2703250c4a13b600b0d3128757c3d4c20 |
+
+## The correctly rounded hypotenuse: the folder `kernel/coq/hypot32c` (2026-12-24)
+
+Under the owner's rulings NX-1 (a), RL-1 (a), RL-2 (b) and RL-4 (a) of 2026-12-24. Adds the gated folder
+`kernel/coq/hypot32c/` (tier flocq4). No statement or frozen file changes: `p32`'s hypot32 and its statement keep their
+bytes.
+
+- `HYPOT32C_Statement.v`: HYPOT32C_CR, that on every two binary32 inputs the function `G_hypot32c`, computed with
+  Flocq's IEEE binary64 operations, gives the binary32 number nearest to sqrt(x^2 + y^2), ties to even, with a clause
+  for overflow, one for infinities and one for NaN. `FROZEN.txt` carries its sha256, computed by the owner;
+- `Model.v`, `IEEE.v`, `Identity.v`, `gate.json`, `FROZEN4.txt` and `plants/`: the proof in the model and on the IEEE
+  operations, the identity check, the gate's configuration, the freeze list, and ten plants with their generator;
+- `THEOREMS.md`: the folder's row, its gate's paragraph, a table note, the Candidate sentence, and why the Successors
+  table has no row for it; `kernel/coq/ANCHORS.md`: its row; `BOUNDARIES.md`: rows B142 to B144;
+- `tools/ci/tests/`: the predictions for the tree with this folder, and the two test files that list them.
+
+What ran, on one host: the folder's gate with `--recheck`, against the owner's sha256 of `FROZEN4.txt`, held 139 of 139
+(MEASURED). Eight of these files are judge files (the folder's `FROZEN.txt`, the three just named and the four of
+`tools/ci/tests/`), so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest before the push.
+The table lists each new or changed file with its sha256.
+
+| File | sha256 |
+|---|---|
+| `kernel/coq/hypot32c/FROZEN.txt` | 88f64e247ca7c790c926131a9bc856c06859a067ecfc2ec1dfaf0aac68dc1834 |
+| `kernel/coq/hypot32c/FROZEN4.txt` | 059e8b7c835bce062e43dbf00c4ae220e241bc3c5dc88a3ff8423f3566282af4 |
+| `kernel/coq/hypot32c/HYPOT32C_Statement.v` | 28e7008a5222cf0a2ff8e9a6c1b208bf335043156e73d1ce6898ca9ba07398aa |
+| `kernel/coq/hypot32c/IEEE.v` | 3c29905feb6c5d216930d6564d3cb52293ef64c72cd4411b72ad5cac7e4a3704 |
+| `kernel/coq/hypot32c/Identity.v` | c2cd2b51ed595309d5327345c6121a782160cc710f05a5019dc48fe73e9cdac1 |
+| `kernel/coq/hypot32c/Model.v` | 7215f7776c2cd1df8be5ff66652959d049438f9d9e7f4fcd8d14cbaf4bc95364 |
+| `kernel/coq/hypot32c/gate.json` | 11734668915481780e587fd00efbba0021a6c37dde4b2d838fb8d8e81a137d5f |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_nan_any.v` | 0f6e631dea6da8507e3bab087985188eaeddd24baf58c16ee36f118d5f331073 |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_no_correction.v` | c31c2016240f8283887c3ffca4520d4ef0dd85288a6985cc33905059a463ee95 |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_overflow_late.v` | dda587df714264df1b5b816f97e0a1abca4e7ddcc336f40f89ad6f9bf358b26b |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_sign_minus.v` | 459437a929cf6323aa8eb5698d39234bdef289241978a883a9be62082b5604e7 |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_wrong_way.v` | 70b521b46c64c0363dba3598cb53b878ad3678b5b97b3a6faf083c6d0b743ca3 |
+| `kernel/coq/hypot32c/plants/IEEE_admitted_top.v` | d8461864ceed019a0db0562363d60f080d7fd7a43c9526d69941dd25553812fb |
+| `kernel/coq/hypot32c/plants/IEEE_guard.v` | c735e7ab7d484eaefc3c4e07ddcad3b1785cd0e0acef811bff3150a031fb031b |
+| `kernel/coq/hypot32c/plants/IEEE_other_statement.v` | 28c08e6d0cf1c93d04b43ec0c06466972b7cf76e2b8514aefc6f325a83932657 |
+| `kernel/coq/hypot32c/plants/Model_axiom_model.v` | b301371e91d0cc9e89a8687980cefaf19e1a08befb78d8b5c1259f3022221cbc |
+| `kernel/coq/hypot32c/plants/Model_no_step.v` | f41d22005365c617e00661d98a222adc7b595528548116db5266f19a47809306 |
+| `kernel/coq/hypot32c/plants/make_plants.py` | 5967b94cb47a78ae3d670b86507750892bda542e6d32b2e590c54e5cac064874 |
+| `THEOREMS.md` | 8648c27a6ef9bc86c02dc9e472c148abc204dd8b41234c78ac060bc8397f34b4 |
+| `kernel/coq/ANCHORS.md` | f598390ee830cbda09a25cd13fdd1551a410fdec8877d4463b9bc2fc3687ada0 |
+| `BOUNDARIES.md` | f31a370d3c02756caf9a9c9801405c5882f93dece5d3928742d349b3b23e77d3 |
+| `tools/ci/tests/PREDICTIONS-inventory-24.txt` | d6002b684dc084ab276ba964743c822657fe8d0a75ec048d72f0ddee7c3ae357 |
+| `tools/ci/tests/test_inventory.py` | f853bda01d1f72f59f5f13ff3d9c34961d710169dda08b3f50e92ca21d1f4b68 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-15.txt` | 7d357e0be45a57532049f85741d869b99831af076c1c60c126904b9da654aa22 |
+| `tools/ci/tests/test_check_gate_log.py` | b1d8b3e0ddaeec7d755af216e43daa9b7ac06583193059410088522794c8888b |
+
+## The documents on hypot32c, and where hypot32 misses the nearest number (2026-12-24)
+
+Under the rulings RL-1 (a) and RL-4 (a) of 2026-12-24 by the owner. Adds `docs/engineering/HYPOT32C.md`: what is proved,
+how, what it does not show, where `p32`'s hypot32 misses the nearest number, a correction to the statement file's
+first comment, and the earlier work by others, machine-checked proofs among it. Brings eight documents up to date with
+the tree, after readings of the statement and the documents by agents of the authors' model family on 2026-12-24. The
+corrections of older sentences, those not about hypot32c, carry out no ruling of their own:
+
+- `README.md`: twenty-nine statement files in the flocq4 tier; the folder's rows in the table of statements, in the
+  reading aid (which names hypot32c as the one to use) and in the table of prior work, which now names machine-checked
+  proofs by others; the candidates and the outside readings count it; its gate; where it stops; that the Linux CI ran
+  the gates of the eight folders added later; which hashes the owner holds; what the index of records lists; that crq
+  was compared with CORE-MATH's own code;
+- `AGENTS.md`: twenty-six of the thirty-six statement files declare that they were written before their proofs;
+- `docs/GUARANTEES-LEDGER.md`: G1's counts, rows for HYPOT32C_CR, its gate and outside readings of its statement;
+  which statements speak of a zero's sign, of infinities and of NaN, and which of Flocq's IEEE type;
+- `docs/paper/SYSTEM-GUARANTEES.md`: thirty-six statement files, twenty-nine and seven, fifteen of them candidates; the
+  owner holds the statement hashes of twenty-two folders; which functions are proved nearest, and machine-checked proofs
+  by others; its last-revised date;
+- `kernel/notes/LIMITATIONS.md`: that hypot32 is faithful and not always the nearest number; the counts; how the
+  folder's gate ran and which `FROZEN.txt` it holds; which records the index lists;
+- `docs/engineering/SINCOS32C.md`: twelve refusals of the shader's gate have no plant, the eight that the entry on
+  `demo/dxsincos32c` above speaks of and four more; `sincos32j` proves the joined statement;
+- `THEOREMS.md`: the sha256 of the console of hypot32c's gate; the grade of its sentence on hypot32; that hypot32c is a
+  function in Coq;
+- `BOUNDARIES.md`: row B145, how often hypot32 misses the nearest number; `HYPOT32C.md` in the list of what the map
+  covers; row B004 names all the candidates, B020 names HYPOT32C_CR, and B141 to B144 are made exact; rows B066, B070,
+  B072, B074 and B076 say that the Linux CI runs those gates.
+
+`THEOREMS.md` and `BOUNDARIES.md` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to
+the new digest before the push. No other file changes. The first table lists the new file with its sha256; the second
+lists each changed file with its sha256 before (as the two entries above leave it, or at main) and after.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/HYPOT32C.md` | 80cddfb44073fc0bec82604ea4cdcb497decead62fbb403e4c0ad13769402998 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 1ef911240b209fb4f3b3d0acf94189d8ac3e77a4e84bba39e84e4820122237f4 | 604ca075693a7b4df4ba9754dd0befdac03cad42cc4e5b89a3ffce3a43bd6e9f |
+| `AGENTS.md` | 51b0e0f6c8b67461fe2d066d7c6a5f4717669d0d7f93a93adb7c4158bc80a70c | b0052828bafe45c72e8ab2fb242e526e80daec7f8b0d6e14f5f1dfbd992b351b |
+| `docs/GUARANTEES-LEDGER.md` | 77c913ba183e0f5345ae7d5e44f485eb5d3e132c1ee243c25ce413ecea2bddb6 | 9721d2a348bfd1d44bb59a685623a645e391b9de75bd30827787fd7400029cf8 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 8d4f0e3c8f1810e5508f5e92992a98d6cd35b3364e9d84c010a535d07c29ba32 | 34d174c6e0ea12f9e5f08bfe2cd8408a2a63b3294fb1679cfa994d5f75280260 |
+| `kernel/notes/LIMITATIONS.md` | cc6c8a20abc7a40deea334b7bc2ec4dbfc2ff88f289f49dc99fa77470bb2803c | d2fe121f7aa94ae43435a1e12f3efe5df9688964f0dead0dde2d3aaa27d2b5ec |
+| `docs/engineering/SINCOS32C.md` | 3661bec787709fc88aec1baa1f2529d2703250c4a13b600b0d3128757c3d4c20 | ecfa88e7a703659abe5be037a6df3f179bb0526b738bef4e0728ba676b32195b |
+| `THEOREMS.md` | 8648c27a6ef9bc86c02dc9e472c148abc204dd8b41234c78ac060bc8397f34b4 | 26663bfce5d057233fd8e0d4e5a4fec3815058329ab5dd609d0547bdcf1545c1 |
+| `BOUNDARIES.md` | f31a370d3c02756caf9a9c9801405c5882f93dece5d3928742d349b3b23e77d3 | 730e4f28ca399374097d3d054be8c6c21c21fd7915392a6a0d2c5e2c9e3dd7cb |

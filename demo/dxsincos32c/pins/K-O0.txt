@@ -1,0 +1,22 @@
+add 607
+alloca 22
+and 295
+br 985
+call dx.op.bufferStore.i32#69 2
+call dx.op.cbufferLoadLegacy.i32#59 1
+call dx.op.createHandle#57 2
+call dx.op.threadId.i32#93 1
+extractvalue 1
+getelementptr 1307
+icmp 165
+load 2822
+lshr 296
+mul 225
+or 19
+phi 147
+ret 1
+shl 30
+store 630
+sub 68
+xor 2
+zext 34
