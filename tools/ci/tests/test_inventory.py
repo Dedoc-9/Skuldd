@@ -110,7 +110,7 @@
 # matter most; anything about a change no plant makes; that a row turns red for every change of its kind; the
 # "internal" and "output" rows of the inventory, which no plant reaches (they guard against a crash and a failed
 # write).
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged). A
 # folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
 # list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
 # such a folder in that form, its freeze list and key from its gate.json's tier and its matrix entry with

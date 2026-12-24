@@ -3,8 +3,8 @@
 
 The conclusion of the work on `kernel/coq/sqrt32cr`, written by the assistant on 2026-12-05 (UTC) under the owner's
 rulings GD-2 (a) and GD2-D (a) (adopted by their representation). It is read with `THEOREMS.md`, which lists what is
-proved and the folder gate's verdict. Every claim below carries its grade: PROVEN (a theorem, checked), MEASURED (a
-run produced it), READ (read in a file), ARGUED (an inference), DECLARED (the authors' word), NOT_MEASURED.
+proved and the folder gate's verdict. The grades used below: PROVEN (a theorem, checked), MEASURED (a run produced it),
+READ (read in a file), ARGUED (an inference), DECLARED (the authors' word), NOT_MEASURED.
 
 ## What is proved
 
@@ -45,7 +45,7 @@ without `format32 x` (false: ARGUED, and evaluated outside Coq on 26 inputs by a
 `kernel/records/INDEX.md`), the statement with rounding down (false at x = 5), the double rounding lemma through 49 bits
 (2p + 1, one bit short of the theorem's condition; false at x = 4 - 2^-22), that lemma admitted, that lemma as an axiom,
 another statement under the name `SQRT32_CR`, and a proof from a recursion whose termination check is switched off. The
-two counterexamples were found with exact integers outside this tree (MEASURED; the runs are listed in
+two counterexamples were found with exact arithmetic outside this tree (MEASURED; the runs are listed in
 `kernel/records/INDEX.md`; each plant's entry in `gate.json` gives its numbers). A refusal shows that the gate rejects
 the planted file, not that the plant's claim is false.
 

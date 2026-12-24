@@ -64,7 +64,7 @@
 #
 # Prints one line per case, then TEST check_gate_log HELD: n of n cases (exit 0) or TEST check_gate_log FAILED: k of
 # n cases failed (exit 1). Exit 2 on a usage error. Writes only in a temporary folder it removes.
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged). A
 # folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
 # list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
 # such a folder in that form, kernel/coq/gate/gate5.py's console (its reader rows, the closed-line identity row)

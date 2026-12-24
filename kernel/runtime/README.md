@@ -1,17 +1,17 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # kernel/runtime: the floating-point state guard (a prototype for G4)
 
-The kernel's statements are about binary64 operations rounded to nearest, ties to even, with subnormals kept and no
-fused multiply-add. A program can run in another state (a library that switched on flush-to-zero, a thread whose
-rounding mode was changed) or be compiled into other operations (fast-math, contraction, x87's excess precision).
-`mk_fpenv` checks what can be checked of that, and says what it cannot.
+The statements about the kernel's binary64 functions are about operations rounded to nearest, ties to even, with
+subnormals kept and no fused multiply-add. A program can run in another state (a library that switched on flush-to-zero,
+a thread whose rounding mode was changed) or be compiled into other operations (fast-math, contraction, x87's excess
+precision). `mk_fpenv` checks what can be checked of that, and says what it cannot.
 
 | File | What it is |
 |---|---|
 | `mk_fpenv.h` | the compile-time layer: `#error` on fast-math and its announced parts, finite-math, `__GCC_IEC_559 == 0`, and `FLT_EVAL_METHOD` other than 0 (or 16, which promotes only `_Float16`); the interface |
-| `mk_fpenv.c` | the run-time layer: `mk_fpenv_check()` returns 0 or one bit per problem (rounding, flush-to-zero, denormals-are-zero, contraction, traps) from probes with volatile operands and, on x86-64 and AArch64, the MXCSR or FPCR register, which is read first; the probes then run with every exception masked (AArch64: every trap disabled) and the register is put back as it was |
-| `test_fpenv.c` | the self-test: the admitted state reads 0; each plant (three rounding modes; MXCSR FZ, DAZ, an unmasked divide-by-zero exception and, each alone, the three a probe raises: inexact, underflow and denormal; or FPCR FZ and the trap enables the processor keeps) is reported as exactly its own problem, with the register left as planted after each plant of an exception the probes raise, except FPCR FZ, which flushes inputs too and may also read as denormals-are-zero. Built with `-DMK_FPENV_EXPECT_CONTRACT`, every row also expects contraction, so the pairs are rows too |
-| `check_fpenv.py` | the gate: the self-test with each compiler at `-O0` and `-O2`, with the register reads and with the probes alone; compile-time plants; two contraction plants; the contraction build in which every row expects contraction, holding on x86-64 the row of an unmasked inexact exception reported as both; mutants that disable one check each, run the probes with the exceptions as found or leave MXCSR as the probes left it, and must make the self-test fail |
+| `mk_fpenv.c` | the run-time layer: `mk_fpenv_check()` returns 0 or one bit per problem (rounding, flush-to-zero, denormals-are-zero, contraction, traps) from probes with volatile operands, from `fegetround` and, on x86-64 and AArch64, from the MXCSR or FPCR register, which is read first; the probes then run with every exception masked (AArch64: every trap disabled) and the register is put back as it was |
+| `test_fpenv.c` | the self-test: the admitted state reads 0; each plant (three rounding modes; MXCSR FZ, DAZ, an unmasked divide-by-zero exception and, each alone, the three a probe raises: inexact, underflow and denormal; or FPCR FZ and, of the trap enables DZE, IXE, UFE and IDE, those that the processor keeps) is reported as exactly its own problem, with the register left as planted after each plant of an exception the probes raise, except FPCR FZ, which flushes inputs too and may also read as denormals-are-zero. Built with `-DMK_FPENV_EXPECT_CONTRACT`, every row but FPCR FZ's also expects contraction, so the pairs are rows too |
+| `check_fpenv.py` | the gate: the self-test with each compiler at `-O0` and `-O2`, with the register reads and with the probes alone; compile-time plants; two contraction plants; the contraction build in which every row but FPCR FZ's expects contraction, holding on x86-64 the row of an unmasked inexact exception reported as both; mutants that disable one check each, run the probes with the exceptions as found or leave MXCSR as the probes left it, and must make the self-test fail |
 
 Run it from the repository's root:
 
@@ -25,8 +25,8 @@ as a pass.
 Build the library's computing code and `mk_fpenv.c` with the same strict flags, for example
 `-std=c99 -ffp-contract=off -fno-fast-math`, linked with `-lm` on glibc systems, and without
 `#pragma STDC FENV_ACCESS ON` or `-frounding-math` in `mk_fpenv.c`: either can change whether that unit fuses (with
-clang 22.1.8, on x86-64 and `-ffp-contract=fast` it then does not; on AArch64, and under `-ffp-contract=on`, it does),
-so either could make the canary's unit differ from the library's.
+clang 22.1.8, on x86-64 and `-ffp-contract=fast` it then does not; on AArch64, and under `-ffp-contract=on`, it does;
+REPORTED: no record of that run is in this tree), so either could make the canary's unit differ from the library's.
 
 ## What it shows, and what it does not
 

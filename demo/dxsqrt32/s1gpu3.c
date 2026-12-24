@@ -1,5 +1,6 @@
-// s1gpu3.c: the S1 Direct3D 12 runner, third version (written by the assistant, DH-4). s1gpu2.c stays as Push B2's
-// runs ran it. One change: main calls mk_fpenv_check() first (kernel/runtime/mk_fpenv.c, built and linked beside this
+// s1gpu3.c: the S1 Direct3D 12 runner, third version (written by the assistant, DH-4). s1gpu2.c, the second version,
+// stays as it is; the device runs on record are the earlier study's, of 2026-11-18. The changes: the result lines say
+// S1GPU3, and main calls mk_fpenv_check() first (kernel/runtime/mk_fpenv.c, built and linked beside this
 // file with the same flags). Any problem prints "s1gpu3: FPENV-BROKEN" and the name of each failing bit (ROUNDING,
 // FTZ, DAZ, CONTRACT, TRAPS) on stderr and exits 4, before any file is read or any device opened, as Orlog's runtimes
 // do; ref_env_ok's MXCSR check (exit 3) stays after it. The check reads the CPU's state on this thread only: the
@@ -7,13 +8,14 @@
 //   clang -O2 -ffp-contract=off -fno-fast-math -fno-math-errno s1gpu3.c ../../kernel/runtime/mk_fpenv.c
 //       -o s1gpu3.exe -ld3d12 -ldxgi -ldxguid -lbcrypt
 // From s1gpu2.c: it prints the identity of the machine it runs on (adapter, driver version, OS build): the reader's
-// own machine; no line of the authors' runs ships with it. s1gpu2.c's changes from s1gpu.c:
+// own machine; no line of the authors' runs ships with it. s1gpu2.c's changes from s1gpu.c, which is not in this tree:
 //   - verify fills the output buffer with a sentinel before every dispatch (0xDEADBEEF and 0xCAFEBABE alternately,
 //     negative normal numbers no sqrt kernel can return), so an output no thread wrote is counted, not compared with a
-//     stale value (in the negative half every output is 0x7FC00000, where a stale value would pass); --plant-skip N
-//     skips the dispatch of chunk N and must turn the run red;
+//     stale value (in the negative half every output but that of -0 is 0x7FC00000, where a stale value would pass);
+//     --plant-skip N skips the dispatch of chunk N and must turn the run red;
 //   - adapter, driver version and OS build are read before and after every run; a change refuses the run;
-//   - paths: histogram of a kernel's outputs below 8 (for k2paths, which outputs K2's decision path);
+//   - paths: histogram of a kernel's outputs below 8 (for k2paths, which outputs K2's decision path; neither kernel
+//     is in this tree);
 //   - time: one command list per round, rounds interleaved in rotating order, the timestamp frequency read every
 //     round, median / quartiles / min / max, per-round ratio to a named baseline, AC power recorded; --groups G for
 //     small dispatches (latency regime), --nobarrier for back-to-back dispatches (throughput regime);
@@ -24,6 +26,8 @@
 //   s1gpu3.exe time <class> <reps> <registry> <baseline-label> [--warp] [--groups G] [--nobarrier] <label> <cso> <sha>
 //       ...
 //   s1gpu3.exe info [--warp] [<label> <cso> <sha> ...]
+// <registry> is a text file (a new name will do): verify appends a line with the blob's sha256 after a full run that
+// held, and time refuses a blob whose sha256 is not in it, unless its label starts with "floor:".
 // Named by sha256: the header of the kernels it runs (it does not include it), the reference hash list it checks the
 // reference against, and the blobs of K1b and K2b at the gate's options (DXC 1.8.2502.11; BLOB-AND-STREAM-SHA256.txt):
 //   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h
@@ -266,13 +270,13 @@ static int run_chunks(int argc, char **argv, int paths) {
     check_identity(warp);
     uint64_t inputs = (uint64_t)(c1 - c0 + 1) * CH;
     if (paths) {
-        printf("S1GPU2 paths %s: chunks %u-%u, inputs %llu, unwritten %llu; output value counts:", label, c0, c1,
+        printf("S1GPU3 paths %s: chunks %u-%u, inputs %llu, unwritten %llu; output value counts:", label, c0, c1,
             (unsigned long long)inputs, (unsigned long long)unwritten);
         for (int v = 0; v < 9; v++) printf(" %s%d=%llu", v == 8 ? ">=" : "", v, (unsigned long long)hist[v]);
         printf("; wall %.1f s\n", (double)(t1.QuadPart - t0.QuadPart) / (double)pf.QuadPart);
         return unwritten ? 1 : 0;
     }
-    printf("S1GPU2 verify %s: chunks %u-%u, inputs %llu, reference chunks equal to the frozen list %llu of %u, "
+    printf("S1GPU3 verify %s: chunks %u-%u, inputs %llu, reference chunks equal to the frozen list %llu of %u, "
         "mismatches %llu "
            "(core %llu, policy %llu), outputs not written %llu, output stream sha256 %s, wall %.1f s\n", label, c0, c1,
            (unsigned long long)inputs, (unsigned long long)ref_ok, c1 - c0 + 1, (unsigned long long)mis,

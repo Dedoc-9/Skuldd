@@ -2,7 +2,7 @@
 # Changes after the import
 
 The first commit is the import, exactly as `PROVENANCE.md` and the manifests describe it. Each later change is
-listed here, file by file, with its sha256 before and after, and the owner's ruling it carries out.
+listed here, file by file, with its sha256 before and after and, where it has one, the owner's ruling it carries out.
 
 ## Ruling C2 (b): account-name paths and host-named records
 
@@ -2748,3 +2748,83 @@ lists each changed file with its sha256 before and after.
 | `tools/ci/tests/test_safepath.py` | ad819363b453dfddb514553fd8b40841c06337e47757679b2a264ba29ad1a7c5 | f620892e886bd198b28bdff875d62f81ab90f1b64fad9d3ddeb321e044457a7a |
 | `tools/ci/tests/test_workflow_guards.py` | 67f96fe05690bed746934a1b1df11427325d6ca84ad6f6f18034bd7ba643b705 | 7c94d8a2d23ae005e207cb5b53c5178b3eefbb58cd80fe9692691caea474e76a |
 | `tools/ci/verify_records.py` | c2552d9cfe6cefb202b53f6fe724caf5ac79b2001f77ec1a5dcdd16aef6a79f8 | 34dda19331b0065ec515337bbf7ec4b7eba17c610971ec2f945d55c1eb7ac9a4 |
+
+## A second reading of the public pages: 273 faults found (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24. The pages that the entry "The documents say each changing fact in one
+place" above lists, as it left them, and the words of the scripts and workflows that they name, were read again in
+eleven parts, but for closed dated notes and for what the pages say of `hypot32c`. The entries of this file,
+`demo/nearest`, `docs/engineering/HYPOT32C.md` and the words that the entry before this one added were not read.
+Two readers took each part, apart from each other and without
+knowing the project, and compared each sentence with its source. Other agents then tried to refute every finding. Of 410
+findings 399 stand; they are 273 separate faults, 119 of them found by both readers, and at least one reader called 90
+of them wrong or wider than the evidence. Two of the 273 have no correction here. The corrected sentences are in the
+files listed below.
+
+What a reader of the project may notice:
+
+- `THEOREMS.md` gives for each of seven more folders (`sin32`, `cos32`, `log32`, `sincos32`, `compose`, `sincos32i`,
+  `sincos32z`) the day on which its gate ran on the authors' host and the sha256 of its console, which is not in this
+  tree; and its table of successors names CUBICCLASS after CUBICSIGN.
+- Many sentences now say what their evidence is: that a number is REPORTED since no record of its run is here, that a
+  statement about a gate's own rules was read and not proved, or on which host and day something was measured.
+- `docs/engineering/GPU-BIT-EXACTNESS.md` cites two outside texts at their source: LLVM 3.7's language reference, whose
+  integer rules DXIL takes over, and Vulkan's extension `VK_KHR_shader_fma`.
+- Eighteen of the scripts and workflows change in comments only. `demo/dxsqrt32/gate2.py`, `demo/dxsqrt32/s1gpu3.c` and
+  `kernel/runtime/test_fpenv.c` also print other words. No computation changes (compared without comments).
+- The second sentence of this file now says that an entry names its ruling where it has one.
+
+What this does not show: that no fault is left. The overlap of the two readers of each part suggests that about 48 were
+seen by neither, and that about 30 of them were not met later either (ESTIMATED, by Chapman's form of the capture and
+recapture count, which takes the readers as independent; they are one model, so the number is a floor). No person
+outside the authors has read these pages for this change.
+
+Seventeen of the files are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new
+digest after review. No statement, proof, plant or freeze list changes, and nothing in `kernel/coq/gate/`. Four other
+scripts that are called gates change in their words only: `gate2.py`, `gate3.py`, `gate_crql.py` and `check_fpenv.py`.
+The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/integrity.yml` | 3b0ff28666fe5c3ed917af2146c239d44d032cae75b072427df52139ffb7aa29 | 4d3d354e0eb36f314637e437e3d83752b8eec7a58945052e91bc4eab160fd7d0 |
+| `.github/workflows/mathkernel-linux.yml` | c199512f3863664cabcde68eb27129d2209bf4030209c224f4003e9d85f55a2e | d9d723a25f294d75d169012704abfd4ee9a3d2ea07484f89840e23a216c3ea29 |
+| `AGENTS.md` | bb4515138f8dd765491001db26b8031eafbc9d0ae100593d82fb0250d1a1db1c | 189161aa2b626b920ad8349cf6940c0b3d5873c917e88aa5c70e0378a12d0840 |
+| `BOUNDARIES.md` | d3186336b142891ffcff6a53483458a31018d0d0544fd2e46640995f153fe839 | bf872655b73af5e0b96448a364fb571c5756f89a22dd733ffbe17f98692cd84a |
+| `PROVENANCE.md` | 96e1ae62f03c223f497a803b9d48f6659efd1b8c4376b5077113419d89d05f08 | bb96ce8ad5d4510ea184df537267211c2e52751d7b7d993d02b3343dfd65436b |
+| `README.md` | 85ffa5d4e6caa76b6ce6979e861d9317be032e2fd82882278e8b91d4e970a97e | 1d25eaa4d087f171f6fd43a9d70cbfbfa01a5d84d780e45c9488fa5c30a5e407 |
+| `THEOREMS.md` | 09e06b457b7a8bb3573c11da59f67f80d9fc2c59e6ed4236808a63e607902989 | ddb79b40c8a1e426a953d9e07b73c6b580d7b666795bb733e0fcd439f4e13b13 |
+| `THIRD-PARTY.md` | 942377ad2d3996c9b617465ece0d93e91648ef8a598499ed2d9723271cc2ed7f | c5320ad1c0d93485ddbc56bdcd06d6b5e154c2fd1ef9eb376fda9edf57bb15c9 |
+| `demo/dxsincos32c/gate_crql.py` | 4d4dae7cb82cf0d9f1e6d6a218a66819bc8cb9c3d9f7a164076d0fb0910afd07 | 3dc85a0d5b587f0669cd6d27babb776926628ba699bb411e18187d17faed82f0 |
+| `demo/dxsqrt32/check_g1v3.py` | 0ac9f4c9cd0476b95688ca5f42ad4464c99a8ee9bdd756b67b5887b69b56166f | 190289902ee902b3826a2b72942742d3e32a9a691dbb49353402e85dfeb272a4 |
+| `demo/dxsqrt32/gate2.py` | 3e18854939fbce604e0b9673da14da877b34801c37d9e089240c8316b952c4fa | 91a52e8c6a2ce2c423721479caea3eddb97b9a0ddef8efaedf74048a0181dc43 |
+| `demo/dxsqrt32/gate3.py` | 6c974ae64a18b5634973961d6672a88a163343022b7593feb143162e0ff1721e | 3b8d79d7af7b6b1a994302ad77b0dddc09a7dec7a8e05e6352ce83e4a6bc2240 |
+| `demo/dxsqrt32/ref.h` | 96210526f571f6e4e939b59940314ee172c8bb5bd6712f7c5d3751bc281c16d1 | 0e4c3906e85f93cbde7d32de8342a6aacda355fdb47d011cf938f0b3199a5074 |
+| `demo/dxsqrt32/s1gpu3.c` | 1e8e7076dddadad5395c3f868a6a61749903092ee84b957ef6502857965d4d41 | 854611f8cd08d643c5d4a005c468fd535605e75bc70bcc8b2e334272a6244e14 |
+| `demo/dxsqrt32/twin3.c` | 0994632fd823f93d8cea8e8d1b6a699d5b94817a8540737164ec51cb425a880e | b31ec3b9ac48bda47c6bde539e04ee12a6a8a55c7393029c2cd00ddebae67716 |
+| `docs/GUARANTEES-LEDGER.md` | 056919875b34409784f32729d97d5233fc6c89cb9de2b69a80fab8bdaff40340 | f7d8a799dc84dba426acc1a550d211728b7ef23abb97888208683dd70f1f9990 |
+| `docs/engineering/BRANCH-PROTECTION.md` | 613e8b4b29257f88a9d7334c4692aa15d14e5030346213eeefe2e2f7f3a16bc0 | b2e2a148ea7f077a5b768ad737e92fbb094987469c25ea048ef804ba35cd1a99 |
+| `docs/engineering/DXSQRT32.md` | b3049d84c003481ada8790625ce327cd726bb6dd05fad17a719b44170655c08a | ad8f20cf912169f57d296315e3edd9166c1bdde79f965809a49c6e45abd92981 |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | b0c4b7b9698aa3905550265d5f1462a10d5653cad0602abd654119ec603035b4 | 95f329c70a358743d6c45709179ee65745f45b92d9a3f52e205a326324192c43 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 5e9d01a51245dd6fd2fd8ab1a15aa7fa8cec258c9fa62a55969331c2f3f1ffd8 | 6eb309658e36d0b12e20d5c1b68a037bc280361af0fd98c827222aa7a870b09e |
+| `docs/engineering/RAYLINE7.md` | 04fbbd4a29a6ee911ccc8a991425c069925ddc65decdec01cb619f98fc0c2bfd | 13982a0fab5d5ffe132c92a0b739833857b0feb3770dc8cc669e8bd9839958c0 |
+| `docs/engineering/SINCOS32C.md` | f32f49a65a58f9382dd0572981f8fd2c015e8fc5f26894c3f6a46284327c5b5f | c7f029d2e2b3873ffbf9a9bda3d1c9987f4b10f80cc28cd88ebb975ba014dac0 |
+| `docs/engineering/SQRT32CR.md` | 4aa296da4827ba4c5d62c0df858a49322c07b4d8a2d781089bf5092355fda7f5 | ab7a492c1c71ea2d2cc47457579ac242944e9006d5dbe030aa1c88fd2ffda2b1 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 65edb4456569a08973b423d937c8a5d2b68f681549c64b8b56e068cb341bddbb | 1ecab0f8691efa40fae81cef5cf8531a5b38d6c1819c550450670374bb9a1331 |
+| `kernel/longgate/sincos32c/README.md` | aaf9cb6fa17a0ecddc0c8766cea1c5a96ddeeeabe59c536923b1ee80a71f5089 | d647bd2d68ce2fb0db78b29252d52fb818090392fbf92e14620182f4747f3c25 |
+| `kernel/notes/FCLINK-TRUSTED-2026-11-22.md` | d401a590b6fceb99c52ffacc9961577b8b09855ee3eef99b549991a43002030d | 52d1bfb69e08696ceace22b5526b34903e7fb56f0f14f3ec5676b4b6437c2287 |
+| `kernel/notes/LIMITATIONS.md` | d13a8c444bf2ee5a6cbc2e904e16b9fa0f8a004ec4eee425e022e9ffd8e949bd | 714368eaadaa335376c1f8d9b256da210030ab13711ce40c4a59c6c151541796 |
+| `kernel/records/INDEX.md` | 9407bb35a3c89fc566d6f41563b57bb9f1c2b7d0cceea2ad7ab9dd79043a8835 | 2d3129246e6e8d1f333b2ae94168956b356487cf05248dfff767b89427c4aac9 |
+| `kernel/records/rayline7/README.md` | af49ccdd74eb236289e1000ad1f615ea1fb5e225c5dde6505b802a75cac259ee | 36dccc782c0d63c765be6e87130dbe0fef114a819fbcb6e35c45576a569cba2e |
+| `kernel/runtime/README.md` | d28d8a3024e3e8213a78b111ae9c1c6f2250478386a2ad361d27698ab46eed0a | 3aa18c776f7d6152ad3cb7dfda5e18afae9e9284a20a246089072255db1eb8f1 |
+| `kernel/runtime/check_fpenv.py` | 61dc8ffbe3f9540bfc98404917f8f0331c1c77eac7ca3731a2b3813f99c5b12e | ca366aba2771faaa56582a4506bcb222561c028015fc15a276ae52dafe4b2026 |
+| `kernel/runtime/test_fpenv.c` | 94a0eecef5ecc6b3415ccb5fcd2df34d720df821f41da45c59a1318146a70e01 | 2557587dc4c00b2b9b29cbe5aaef771d24bc4d1cc210f20337d0755f64663aec |
+| `tools/ci/check_gate_log.py` | 5fa509567db1efc7f3af933c653990fbe9e977bdeffcfe7d42c94de8452c9512 | 581d123ab1fa0fb04a4af52d3fb21a98537e311e0db1c7e61a8801d3d1373931 |
+| `tools/ci/drift.py` | 730eddcd21f011f888cf81489d57790611fb78eee70b847de9983d0dff506ce8 | 192f87332e139f58c9532e182995afdfa1540e49ad36f4a33721c9deb283f467 |
+| `tools/ci/inventory.py` | 81808bed52bb1b3ad201bf08f35d96b5a70140addffb47ba107e833e817d6667 | a96baf5b76e9bd3932f3382908556656a32363f23807edf5256b6b7b88078643 |
+| `tools/ci/read_audit.py` | ac1747cc03c28251f44dad31b5fc901617d128f82e9c7d46786359635951ff02 | 9d466032e74462f9708fa14f78b5fbde6cd5c66e967b588b9b1e0e84bce20269 |
+| `tools/ci/run_record.py` | e65a0844da1ad01cb96b037a63d4fe3fa173f21ab4ac9494c5daa47ea57a94c3 | 64994c79e6cb5a71c0cfcef6c6fdea6bb20d79431db80f30a6ae52bfde504ddc |
+| `tools/ci/tests/test_check_gate_log.py` | f87963d8a6d76e07ad8b0076e2554f8580c6cad3b81db363ce96c327318358c2 | 9c66dc3285fddf115dc14fab0e07f6038d5a993152f6d397fea92e77b3d9114e |
+| `tools/ci/tests/test_inventory.py` | f07473b246fcaad72621e6647064782eeb8ea8102e9dceb1aa98ad82891e2e30 | 6c252363a24a368860d8ac588e8b6f52afcb38ef19751150dcc00e4acfddebd7 |
+| `tools/ci/tests/test_records.py` | 4781f9834d1948707a1076c7223f0679c28844959d9c8531a32dc69f0984ffa0 | a7b4c25fa07b735873076ce7b94fcf7e13d9e9b41af28c227139c32ed163c209 |
+| `tools/ci/tests/test_workflow_guards.py` | 7c94d8a2d23ae005e207cb5b53c5178b3eefbb58cd80fe9692691caea474e76a | 15e054cce23ff7eeba511d8a9818baa9545b5f55ee3c58d83cb01e8590410f4f |
+| `tools/ci/verify_records.py` | 34dda19331b0065ec515337bbf7ec4b7eba17c610971ec2f945d55c1eb7ac9a4 | 783f533539f6117e594e22ff33e1b20e456b46bebf86c5a4ba8594d8d049f2cf |

@@ -7,8 +7,8 @@
 # Paths are relative to ROOT, written with "/". A gated folder is kernel/coq/<f> holding a gate.json; a mirror is
 # verdandi/mathkernel/F32/<f> holding one (Verdandi's copy of a gated folder); <f> is a plain lower-case name.
 #
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
-# owner sets MK_ANCHOR_CI). A gated folder whose gate.json names the tier "noaxiom" is gated in the fifth form
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged).
+# A gated folder whose gate.json names the tier "noaxiom" is gated in the fifth form
 # (kernel/coq/gate/gate5.py, which judges only that tier): its freeze list is FROZEN5.txt, read by the same grammar,
 # its gate requires gate/gate5.py and gate/strict_read5.py where gate4.py's rule names gate/gate4.py and
 # gate/strict_read.py, its digest entry holds frozen5_sha256 where a fourth-form entry holds frozen4_sha256, and its
@@ -243,13 +243,12 @@
 # to copy.
 # WHAT IT DOES NOT SHOW. That any proof holds: the gate shows that, in its container. That an anchor is the owner's:
 # ANCHORS.md is inside the tree, so a folder, its freeze list and its ANCHORS.md row changed together hold here and
-# fail only against the Actions variable the gate is given. That a statement, or THEOREMS.md's prose, is right. That a
-# known gate.json key is the one meant or its value the right one (a generated file with no entry under "generated" is
-# refused when one of four signs shows it: the row "generated files"), or that a plant tests what matters. That a
-# folder without a FROZEN.txt should have none, or that a
-# statement and its line there were not changed together, or another file's line taken out. That the count of a folder's
-# own gate or of the harness, or a count given in other words or by another document, is right, or that a gate ran: the
-# number is worked out from gate.json. Names
+# fail only against the Actions variable the gate is given and MK_ANCHOR_CI. That a statement, or THEOREMS.md's prose,
+# is right. That a known gate.json key is the one meant or its value the right one (a generated file with no entry under
+# "generated" is refused when one of four signs shows it: the row "generated files"), or that a plant tests what
+# matters. That a folder without a FROZEN.txt should have none, or that a statement and its line there were not changed
+# together, or another file's line taken out. That the count of a folder's own gate or of the harness, or a count given
+# in other words or by another document, is right, or that a gate ran: the number is worked out from gate.json. Names
 # as Coq resolves them: the row compares names as written, in a sentence's own words; it does not read a name Coq
 # makes itself other than those listed above (an automatic Instance name is refused instead), a notation is compared
 # by its string as written (Infix "+" and Notation "x + y" are not compared), and a module's or section's names are

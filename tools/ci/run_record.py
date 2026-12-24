@@ -10,8 +10,8 @@
 # GITHUB_REPOSITORY, GITHUB_REF and GITHUB_WORKFLOW_REF from the environment and asks git about ROOT. When every row
 # passes it writes FILE: one JSON object, schema "skuldd-mathkernel-run-record/1", keys sorted. When a row fails it
 # writes nothing. It never overwrites: an existing FILE is a usage error (exit 2).
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
-# owner sets MK_ANCHOR_CI). A folder whose kernel/coq/<folder>/gate.json names the tier "noaxiom" was gated in the
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged).
+# A folder whose kernel/coq/<folder>/gate.json names the tier "noaxiom" was gated in the
 # fifth form (kernel/coq/gate/gate5.py, its freeze list FROZEN5.txt, its verdict word GATE5); its record holds
 # frozen5_sha256 where a fourth-form record holds frozen4_sha256, and every row and label below that says gate4,
 # GATE4 or FROZEN4 says gate5, GATE5 or FROZEN5 for it. Every other folder is recorded exactly as before. A gate.json

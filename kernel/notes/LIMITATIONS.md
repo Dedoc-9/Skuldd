@@ -6,30 +6,38 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 
 ## The radian and logarithm functions (folders sin32, cos32, log32)
 
-- **Proved about Coq graphs only.** Their statements are about graphs over Flocq's real-number model (no overflow, one zero). No IEEE-level statement, native program, exhaustive sweep or backend exists for them. SIN32 covers binary32 x with |x| <= 13176795 / 2^23 and COS32 |x| <= 13176794 / 2^22, in radians (a little more than a quarter turn and a little less than a half turn each way); LOG32 covers 0 < x < 2^128. Like the five below, they state no rule for the sign of a zero, for infinite or NaN inputs, or for overflow. They do not say which of the two neighbouring binary32 numbers comes back.
+- **Proved about Coq graphs only.** Their statements are about graphs over Flocq's real-number model (no overflow, one
+  zero). No IEEE-level statement, native program, exhaustive sweep or backend exists for them. SIN32 covers binary32 x
+  with |x| <= 13176795 / 2^23 and COS32 |x| <= 13176794 / 2^22, in radians (a little more than a quarter turn and a
+  little less than a half turn each way); LOG32 covers 0 < x < 2^128. Like the five below, they state no rule for the
+  sign of a zero, for infinite or NaN inputs, or for overflow. They do not say which of the two neighbouring binary32
+  numbers comes back.
 
 ## The five older functions (folders f32, p32, p32r, exp32, exp32r, exp32a, ieee64, compose)
 
 - **No rule for the sign of a zero result, for infinite or NaN inputs, or for overflow.** Their statements speak of
-  finite inputs within stated domains (numbers of the binary32 format; for narrow, binary64 values); what the functions return outside those premises is not stated, so
-  nothing is claimed there.
+  finite inputs within stated domains (numbers of the binary32 format; for narrow, binary64 values); what the functions
+  return outside those premises is not stated, so nothing is claimed there. No statement says that the values in between
+  are finite, or that a conversion to binary32 returns the result (`BOUNDARIES.md` rows B016 and B021).
 - **hypot32 is faithful, not always the nearest number.** It misses the nearest binary32 number on 3,618,773,080
   ordered pairs of finite inputs, of about 1.83 x 10^19 (MEASURED outside this tree; that there are no others is argued
   outside it, not proved; `BOUNDARIES.md` row B145). `hypot32c` is the one to use where the nearest number is wanted
   ([docs/engineering/HYPOT32C.md](../../docs/engineering/HYPOT32C.md)); it is a function in Coq, and no statement is
   about a program text of it. For rsqrt32 and exp32 no statement says which of the two neighbouring numbers comes back.
 - **Only sqrt32, rsqrt32 and exp32 were swept on every finite input of their domains.** narrow was run at five binary64
-  values per finite binary32 number, leaving out values at or above the largest, and hypot32 on samples only
-  (`verdandi/mathkernel/F32/CLAIMS.md`, section 6). The sweeps skip infinite and NaN inputs.
+  values per finite binary32 number, leaving out values of magnitude at or above the largest, and hypot32 on samples
+  only (`verdandi/mathkernel/F32/CLAIMS.md`, section 6). The sweeps skip infinite and NaN inputs.
 
 ## The turns kernel (folders sincos32, sincos32i, sincos32z, sincos32n)
 
 - **Turns, not radians.** A caller with radians divides by 2 pi first, and that rounds; nothing here covers it. From
   |x| = 2^21 on every result is exactly 0, 1 or -1.
 - **Its law on 32-bit patterns is stated, not proven in this tree.** The law (patterns in and out, both conversions on integer
-  bits, the one NaN pattern 0x7FC00000, the sign of every zero, every intermediate finite and of moderate size) is
-  written and checked to compile, and it is measured on all 2^32 inputs through a C transcription (not in this tree), shown equal bit for bit to Coq's evaluation of the law at 2,096 patterns; this tree holds no proof of it, and its statement is
-  withheld from this tree until an independent reviewer has written a blind formalisation of the same convention.
+  bits, the one NaN pattern 0x7FC00000, the sign of every zero, on a finite input every intermediate finite and of
+  moderate size) is written and checked to compile, and it is measured on all 2^32 inputs through a C transcription (not
+  in this tree), shown equal bit for bit to Coq's evaluation of the law at 2,096 patterns; this tree holds no proof of
+  it, and its statement is withheld from this tree until an independent reviewer has written a blind formalisation of
+  the same convention.
 - **Faithful, not correctly rounded.** Every finite result is one of the two binary32 numbers around the real value, or
   the value itself where it is one. The exhaustive measurement found 762 sine and 14,556 cosine results, of
   4,278,190,080, that are faithful but not the nearest.
@@ -46,11 +54,11 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   widening of a binary32 input to binary64 or the store of the result to binary32, nor about a compiler, a processor
   or a program in any language. BITS32 models the widening (`widen32`) and the binary32 result over Flocq's Binary
   binary32 and its Bits encoding; that a processor's widening is `widen32`, or that its store returns that binary32,
-  is not stated. FCLINK proves that this tree's printer (`coq/fclink/CPrint.v`), applied to the two shapes, gives the C text that
-  `coq/fclink/KernelText.v` quotes from the sweep program `coq/fclink/sweep_fc2.c` (the gate checks that
-  `KernelText.v` is what `coq/fclink/gen_kernel_text.py` prints from that program; that its strings are the lines'
-  bytes is argued from the generator, `BOUNDARIES.md` row B067); what that C text means is declared, not proved, and
-  no statement speaks of a compiler or a processor.
+  is not stated. FCLINK proves that this tree's printer (`kernel/coq/fclink/CPrint.v`), applied to the two shapes, gives
+  the C text that `kernel/coq/fclink/KernelText.v` quotes from the sweep program `kernel/coq/fclink/sweep_fc2.c` (the
+  gate checks that `KernelText.v` is what `kernel/coq/fclink/gen_kernel_text.py` prints from that program; that its
+  strings are the lines' bytes is argued from the generator, `BOUNDARIES.md` row B067); what that C text means is
+  declared, not proved, and no statement speaks of a compiler or a processor.
 - **Inputs that are not binary32 numbers are not covered**: the branch for magnitudes of 2^23 or more returns its
   input unchanged, and for such an input that need not be a whole number. RTI32, ORDER32 and BITS32 say nothing of
   what floor32 and ceil32 return on a finite input whose value is not in the binary32 format either.
@@ -65,10 +73,10 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   bits did not (MEASURED on one host, `BOUNDARIES.md` rows B065 and B075).
 - **Order on values, not on NaN bits.** ORDER32 states how floor32's and ceil32's results are ordered on binary32
   inputs (as real numbers, under Flocq's `Bleb`, and under IEEE 754's totalOrder read on values that are not NaN) and
-  how the two functions relate; it says nothing a NaN carries. On bit patterns, totalOrder puts a positive signalling
-  NaN below its quieted result, so floor32(x) <= x fails there, and x <= ceil32(x) fails on a negative one (reported
-  by a research agent of the authors' family, measured on one host). That `fc_total_nn` reads clauses a) to c) of
-  IEEE 754-2008's 5.10 correctly is trusted.
+  how the two functions relate; it says nothing of what a NaN carries. On bit patterns, totalOrder puts a positive
+  signalling NaN below its quieted result, so floor32(x) <= x fails there, and x <= ceil32(x) fails on a negative one
+  (reported by a research agent of the authors' family, measured on one host). That `fc_total_nn` reads clauses a) to c)
+  of IEEE 754-2008's 5.10 correctly is trusted.
 - **Tied to IEEE 754's text only through a transcription.** `FL_IEEE` and `CL_IEEE` say the computation equals
   Flocq's `Bnearbyint` toward minus and plus infinity. RTI32 adds that the computation meets IEEE 754's
   roundToIntegralTowardNegative and roundToIntegralTowardPositive clauses as transcribed, and that `Bnearbyint` is
@@ -78,22 +86,23 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 
 ## The ray line over F_7 (folders rayline7, rayline7s, rayline7w)
 
-- **F_7, and points over F_4.** The tables are over F_7 with its cubes divided out and have no zero entry. The points lie
-  in a plane (rank 2), over F_7 or, in RAYLINE7 and RAYLINE7S, over the field of four elements. RL7_CODE speaks of eight
-  things and of numbers below 3^20. Over F_13 the same statement fails (reported, one script). Nothing is stated for any
-  other field.
+- **F_7, and points over F_4.** The tables are over F_7 with its cubes divided out and have no zero entry. The points
+  lie in a plane (rank 2), over F_7 or, in RAYLINE7 and RAYLINE7S, over the field of four elements. RL7_CODE speaks of
+  eight things and of numbers below 3^20. Over F_13 with its cubes divided out, the like of RAYLINE7's first part (every
+  passing table comes from points) is reported to fail (one script, not rerun). Nothing is stated for any other field.
 - **The law and the sweep are not Coq.** The record's Orlog law and C sweep agree with the proof's word list; that
   they compute the statement's definitions is argued.
 
 ## Cubic classes and sums of cubes (folders cubicsign, cubesum7)
 
-- **Primes up to 999 only.** CUBICSIGN states, for the primes p up to 999 with p mod 3 = 1, when the cubic classes
-  are thin and Gauss's count of consecutive cubes; for a larger prime neither part is stated or measured
-  (`BOUNDARIES.md` row B129).
+- **Primes up to 999 only.** CUBICSIGN states, for the primes p up to 999 with p mod 3 = 1, when the cubic classes are
+  thin, Gauss's count of consecutive cubes, and that the count's L and M exist; for a larger prime none of the three is
+  stated or measured (`BOUNDARIES.md` row B129).
 - **Divisibility, not Fermat.** CUBESUM7 is about Coq's unbounded integers, not a fixed-width type; of x^3 + y^3 =
   z^3 it states only that 7 divides x y z, not that there is no solution with x y z nonzero (row B131).
-- **Proofs by computation.** Each proof ends in a computation (every prime up to 999; the 343 triples of remainders
-  mod 7), run by Coq's virtual machine when the proof is compiled and again by coqchk without it (rows B128 and B130).
+- **Proofs by computation.** Each proof rests on a computation (a check of every prime p up to 999 with p mod 3 = 1; the
+  343 triples of remainders mod 7), run by Coq's virtual machine when the proof is compiled and checked again by coqchk,
+  by the authors' statement without that machine (rows B001, B128 and B130).
 
 ## Gauss's counts and an autocorrelation (folders cubicclass, cubicacf)
 
@@ -104,9 +113,9 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **Labels, not cubes.** The labels are fixed by tests on u^((p-1)/3) chosen by L and M; that label 0 falls
   exactly on the cubes is not stated, and CUBICACF counts over a formal cube root of unity, not over the complex
   numbers (rows B134 and B137).
-- **Proofs partly by computation.** COVER and SHIFT have elementary proofs for every such prime; Gauss's counts
-  and the autocorrelation for p up to 999 end in computations run by Coq's virtual machine when the proof is
-  compiled and again by coqchk without it (rows B132 and B135).
+- **Proofs partly by computation.** COVER and SHIFT have elementary proofs for every such prime; Gauss's counts for p up
+  to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
+  compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
 ## The newer functions (folders dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c)
 
@@ -123,12 +132,12 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   assistants working for the owner. `README.md`, under Proved, says which statements the owner has read and approved as
   stated; `docs/GUARANTEES-LEDGER.md`, under Outside reading, says which ones a model outside the authors' family has
   read. Of the noaxiom tier's statements only RL7_CODE had a reader besides its author, one of the same model family. No
-  human third party has read any statement. A secondary verification with acceptance by a human third party would be
-  useful further support; none has been made.
+  reading of a statement by a human third party is on record, nor a secondary verification with acceptance by one, which
+  would be useful further support.
 - **One host for most measurements, one Coq release.** The authors ran each measurement on one host, most of them with
   one compiler. The Linux CI repeats some of them on GitHub's machines, with a second build of the same releases of Coq
-  and Flocq: the folder gates, the floor32/ceil32 sweep, the floating-point guard and the C step of dxsqrt32's model check
-  (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held). Coq's known bugs, and what covers them: the
+  and Flocq: the folder gates, the floor32/ceil32 sweep, the floating-point guard and the C step of dxsqrt32's model
+  check (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held). Coq's known bugs, and what covers them: the
   paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
   (`kernel/coq/ANCHORS.md`). Of the first thirteen folders, only `sincos32i` and `sincos32z` ran on the authors' host
@@ -137,10 +146,11 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **No statement says what a program's text means in C or HLSL, or speaks of a compiler, a processor or an exception
   flag.** What that leaves to trust: [README.md](../../README.md), under What is trusted.
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are
-  designed, not built, but for one: `coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq. That this
-  text means the computation is declared, not proved, and the sweep program that holds it is a test, not a library.
-  `coq/sincos32c/crql.h` is a C and HLSL text of the integer turns kernel crq, written by hand: CRQL_LIMB is about
-  its Coq transcription, and that the transcription follows the text is read, not proved (BOUNDARIES.md row B121).
+  designed, not built, but for one: `kernel/coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq.
+  That this text means the computation is declared, not proved, and the sweep program that holds it is a test, not a
+  library. `kernel/coq/sincos32c/crql.h` is a C and HLSL text of the integer turns kernel crq, written by hand:
+  CRQL_LIMB is about its Coq transcription, and that the transcription follows the text is read, not proved
+  (BOUNDARIES.md row B121).
 - **No check compares the records in `kernel/records/` with their index.** `kernel/records/INDEX.md` lists each record
   by name and sha256 (those of `rayline7/` are in that folder's `README.md`). CI holds each record only to the sha256
   that `CHANGES-AFTER-IMPORT.md` gives it (`tools/check_manifests.py`), so a change to both passes.
@@ -150,12 +160,12 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **Comments in frozen files.** Frozen bytes never change, so some comments are out of date or cite files that are not
   in this tree: drafts, prototypes, measurements and hash records of the authors' workspace. fclink's `TRUSTED.md` and
   `PLANTS.md` are among them; what the first declared, brought to the proved state, is in
-  `notes/FCLINK-TRUSTED-2026-11-22.md`. Line 1 of most freeze lists says that an older `FROZEN.txt` is kept beside it:
-  some folders hold none here (those of f32, p32, p32r, exp32 and exp32r are beside Verðandi's copies in
-  `verdandi/mathkernel/F32/`), and where there is one, it says itself when it was written.
-  [README.md](../../README.md), under Proved, says where the corrections stand, and which statements are approved,
-  whatever their headers say. These corrections stand only here (READ; they concern comments, and no definition or
-  theorem changes):
+  `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`. Line 1 of most freeze lists says that an older `FROZEN.txt` is kept
+  beside it: some folders hold none here (those of f32, p32, p32r, exp32 and exp32r are beside Verðandi's copies in
+  `verdandi/mathkernel/F32/`), and where there is one, it says itself when it was written. [README.md](../../README.md),
+  under Proved, says where the corrections stand, and which statements are approved, whatever their headers say. These
+  corrections stand only here, but for the one on lemma L11, which `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` gives
+  too (READ; they concern comments, and no definition or theorem changes):
   - `P32R_Statement.v`, line 25: outside its premise a program of hypot32 also gave finite binary32 numbers
     (`BOUNDARIES.md` row B013).
   - `FLOOR32_Statement.v` and `CEIL32_Statement.v`, line 30, and `ORDER32_Statement.v`, lines 15-16: the implication is
@@ -166,8 +176,9 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
     (`cut 5 0` is 6).
   - `CRQL_Limb_Statement.v`, lines 30-31, and `CRQ_NoWrap_Statement.v`, line 28: not every step has a guard. A right
     shift by a fixed count has none, and cannot leave its word.
-  - `crql.h`, lines 1, 3 and 18: the file is no longer scratch, and lemma L11, for which line 18 waits, is proved for the
-    Coq transcription of the text (`CRQL_LIMB`). It is on no freeze list, but the runs on record are of these bytes.
+  - `crql.h`, lines 1, 3 and 18: the file is no longer scratch, and lemma L11, for which line 18 waits, is proved for
+    the Coq transcription of the text (`CRQL_LIMB`). It is on no freeze list; the runs that `BOUNDARIES.md` row B122
+    gives for its third version are of these bytes.
   - `Rayline7w.v`, lines 11-12: `Rayline7.v` holds no Fixpoint.
   - `CUBICACF_Statement.v`, line 1: the sequence takes three values. Its autocorrelation takes two, at the shifts from
     1 to p-1.

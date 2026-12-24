@@ -382,3 +382,8 @@ Sections 4 and 5 describe 2026-11-22, and the line numbers in this note are thos
   as written out in C, on all 2^32 patterns of both functions (MEASURED; `BOUNDARIES.md`, row B075).
 - The reading of Coq's bug list, for which section 3.4 cites `LIMITATIONS.md`, stands in
   `docs/paper/SYSTEM-GUARANTEES.md`, section 5.5.
+- Line 17 says that each run named is one run on the authors' one x86-64 host. The branch run of section 3.4 and the
+  CI runs above are not: they ran on GitHub's runners.
+- Section 4 says, of a premise of FC_FIELDS left out, that the plant `fields-no-mul` shows FC_PARAM to be unprovable.
+  That it is unprovable is ARGUED (`kernel/coq/fclink/gate.json`, at that plant); the refusal shows that the gate
+  rejects the planted file (MEASURED), not more.

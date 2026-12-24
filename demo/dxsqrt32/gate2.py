@@ -1,5 +1,6 @@
-"""gate2.py: the S1 DXIL gate, second version (written by the assistant, 2026-11-18). gate.py stays as the v1 verdict
-ran it. Standard library only. Changes from gate.py, from the research agent's report (REPORTED there, checked here):
+"""gate2.py: the S1 DXIL gate, second version (written by the assistant, 2026-11-18). gate.py, the first version, is
+not in this tree. Standard library only. Changes from gate.py, from the research agent's report (REPORTED there,
+checked here):
   - production blobs are compiled at -O0: the same code as -Od without -Od's DisableOptimizations bit (MEASURED: the
     entry-point flags are 17 at -Od and 16 at -O0, the instructions identical); a blob with that bit is refused;
   - every shl/lshr/ashr amount must be a constant in [0, 31] or the result of `and x, 31` (LLVM 3.7: 32 or more is
@@ -8,7 +9,8 @@ ran it. Standard library only. Changes from gate.py, from the research agent's r
   - dxsqrt32_core.h lint: every function it defines carries the s1_ prefix (DXC issue #7971: HLSL intrinsics
     silently win over user functions, -Wshadow has no effect; the normalize substitution was seen here);
   - the DXC and dxil.dll versions are printed with the verdict.
-    python -B gate2.py pin <run> | check <run> | selftest <run> | diag <run> <src> <name> <opt>"""
+    python -B gate2.py pin <run> | check <run> | selftest <run> | diag <run> <src> <name> <opt>
+Run gate3.py, which holds the rows: check here compiles no shader, and its PASS is the lint's only."""
 # Named by sha256: the header this gate lints (it does not include it) and the shader its self-test compiles. DXC is the
 # program that the environment variable DXC names; the pins in pins3/ were made with release 1.8.2502.11.
 #   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h
@@ -132,11 +134,11 @@ def row(src, name, opt, run, mode, srcdir=SRC, listing_override=None):
     pin = os.path.join(PINS, '%s-%s.txt' % (name, opt))
     if mode == 'check':
         if not os.path.exists(pin):
-            problems.append('no pinned list pins2/%s-%s.txt' % (name, opt))
+            problems.append('no pinned list pins3/%s-%s.txt' % (name, opt))
         elif open(pin, encoding='utf-8').read() != text:
             old = dict(l.rsplit(' ', 1) for l in open(pin, encoding='utf-8').read().splitlines())
             diff = sorted(set(old) ^ set(ops)) or sorted(k for k in ops if str(ops[k]) != old.get(k))
-            problems.append('operation list differs from pins2/%s-%s.txt: %s' % (name, opt, diff[:6]))
+            problems.append('operation list differs from pins3/%s-%s.txt: %s' % (name, opt, diff[:6]))
     return ('REFUSE' if problems else 'ACCEPT'), problems, cso, text, flags
 
 

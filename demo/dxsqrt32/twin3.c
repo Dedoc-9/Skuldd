@@ -4,7 +4,7 @@
 // for K2b how many core inputs the decision accepted and how many went to K1b.
 // Named by sha256: the header it compiles as C, and the reference it compares with.
 //   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h
-//   96210526f571f6e4e939b59940314ee172c8bb5bd6712f7c5d3751bc281c16d1  ref.h
+//   0e4c3906e85f93cbde7d32de8342a6aacda355fdb47d011cf938f0b3199a5074  ref.h
 #include "sha.h"
 #include "ref.h"
 #include <process.h>

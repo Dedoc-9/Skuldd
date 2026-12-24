@@ -4,9 +4,9 @@
 The conclusion of the work on `kernel/coq/rayline7`, `kernel/coq/rayline7s` and `kernel/coq/rayline7w`, written by the
 assistant on 2026-12-14 (UTC) under the owner's rulings RL-1 (b), RL-2 (c), RL-4 (a), RL-5 (a), RL-6 (b), RL-7 (a),
 LQ-5 (a) and LQ-6 (b) (adopted by the owner's representation). It is read with `THEOREMS.md`, which lists what is
-proved and each folder gate's verdict, and with `BOUNDARIES.md`, which says where each proof stops. Every claim below
-carries its grade: PROVEN (a theorem, checked), MEASURED (a run produced it), READ (read in a file), ARGUED (an
-inference), DECLARED (the authors' word), NOT_MEASURED.
+proved and each folder gate's verdict, and with `BOUNDARIES.md`, which says where each proof stops. The grades used
+below: PROVEN (a theorem, checked), MEASURED (a run produced it), READ (read in a file), ARGUED (an inference), DECLARED
+(the authors' word), REPORTED (another agent's result, not checked again here), NOT_MEASURED.
 
 ## What is proved
 
@@ -69,15 +69,16 @@ without that machine by the authors' statement (DECLARED, `BOUNDARIES.md`, row B
 
 ## The gate
 
-Each folder's gate is `gate/gate5.py`, the fifth form of the kernel's folder gate: the fourth form with a tier for
-statements that rest on no axiom. Its identity row accepts exactly one line, "Closed under the global context"; its
-reader is planted in every run (seven rows: the closed line accepted; an axiom listed, an axiom beside the closed
+Each folder's gate is `kernel/coq/gate/gate5.py`, the fifth form of the kernel's folder gate: the fourth form with a
+tier for statements that rest on no axiom. Its identity row accepts exactly one line, "Closed under the global context";
+its reader is planted in every run (seven rows: the closed line accepted; an axiom listed, an axiom beside the closed
 line, two answers, a tier that expects axioms, an unexpected line and a blank line refused). Its freeze list is
 `FROZEN5.txt`, its outputs `out5/`, its verdict line `<NAME> GATE5 HELD` or `FAILED`.
 
 The three gates held on one host on 2026-12-14 (UTC), each on a copy of the folder tree in the pinned image with no
 network, each given the sha256 of its `FROZEN5.txt` as its anchor (MEASURED,
-`kernel/records/rayline7/consoles/s12-g5-run1.txt`):
+`kernel/records/rayline7/consoles/s12-g5-run1.txt`; that the image was the pinned one, with no network, is DECLARED: the
+console names neither):
 
 - `rayline7`, anchor 8c5b67c6214647daf78234bad875c5a48445a1005522fa8d3344f780050d715c; plants `lift-no-f4`,
   `nine-is-eight`, `eight-is-nine` refused.
@@ -118,10 +119,11 @@ the same host with `--recheck` had coqchk check them all, and held (MEASURED,
 <details>
 <summary>REPORTED: the counts over F_13 with its cubes divided out</summary>
 
-On 5, 6 and 7 things, 15 of 132, 1,947 of 3,042 and 53,532 of 61,692 classes are uncovered. REPORTED: pioneer1's
-report, row 9, from one console of one script, with no second implementation; not rerun by the builder, not
-carried in `kernel/records/rayline7/`, and not stated in Coq. It shows that the statement is not one for every
-field; it does not show these counts are right.
+On 5, 6 and 7 things, 15 of 132, 1,947 of 3,042 and 53,532 of 61,692 classes of tables that pass the four-point test
+come from no points over F_13, F_7 or F_4 (one fixed naming of the rays). REPORTED: pioneer1's report, row 9, from one
+console of one script, with no second implementation; not rerun by the builder, not carried in
+`kernel/records/rayline7/`, and not stated in Coq. If the counts are right, the statement is not one for every field;
+nothing in this tree shows that they are right.
 
 </details>
 

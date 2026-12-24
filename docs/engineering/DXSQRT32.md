@@ -5,9 +5,9 @@ The conclusion of the DirectX work for its two kernels K1b and K2b, written by t
 (UTC) under the owner's rulings (adopted by their representation). It is read with `THEOREMS.md`, which lists what is
 proved, and with the boundary map, `BOUNDARIES.md`, which says where this proof stops.
 `docs/engineering/GPU-BIT-EXACTNESS.md` is the earlier engineering note on the same GPU work, and it says why a kernel
-whose output bits only integer operations decide is outside Direct3D's floating-point latitude. Every claim below
-carries its grade: PROVEN (a theorem, checked), MEASURED (a run produced it), READ (read in a file), ARGUED (an
-inference), DECLARED (a vendor's or an author's statement, not measured here), NOT_MEASURED.
+whose output bits only integer operations decide is outside Direct3D's floating-point latitude. The grades used below:
+PROVEN (a theorem, checked), MEASURED (a run produced it), READ (read in a file), ARGUED (an inference), DECLARED (a
+vendor's or an author's statement, not measured here), NOT_MEASURED.
 
 ## What is proved
 
@@ -45,21 +45,22 @@ DXIL that DXC compiles from it, and not about a driver or a device. Each stop ha
 - B110: DXC, the driver's compiler and the device, trusted; what was measured of them is below.
 - B111: IEEE 754's squareRoot outside the positive finite patterns is not stated; the kernels' own convention is.
 - B112: Flocq's reading of binary32 (`Bits.b32_of_bits`, `Binary.B2R`, its rounding), trusted as by every user of
-  Flocq; the format in the statement has no upper bound, and that each result is finite is stated.
+  Flocq; the format in the statement has no upper bound, and that the result is finite is stated for each positive
+  finite input that is not zero.
 - B113: the runs of its gate.
-- Shared by every statement: Coq's kernel and checker, the four axioms, the builds of Coq and Flocq in the pinned image
-  (the local runs' toolchain is recorded in `kernel/records/dxsqrt32/TOOLCHAIN.txt`, which no gate checks), and whether
-  the statement says what its owner meant.
+- Shared by every statement of the `flocq4` tier: Coq's kernel and checker, the four axioms, the builds of Coq and Flocq
+  in the pinned image (the local runs' toolchain is recorded in `kernel/records/dxsqrt32/TOOLCHAIN.txt`, which no gate
+  checks), and whether the statement says what its owner meant.
 
 No exception flag is modelled, and nothing is stated about the order in which a compiler emits or a processor
 executes the operations.
 
 ## What is measured, and on what
 
-- **The gate.** The folder's gate (`gate/gate4.py`) held (MEASURED; `THEOREMS.md` says when it ran on the authors' host
-  and where its console is). It compiles the folder and `f32`, checks the closing theorem's type and its axioms,
-  rechecks every library with coqchk, checks that the model and the header are what `g1.py` prints, and refuses its
-  plants.
+- **The gate.** The folder's gate (`kernel/coq/gate/gate4.py`) held (MEASURED; `THEOREMS.md` says when it ran on the
+  authors' host and where its console is). It compiles the folder and `f32`, checks the closing theorem's type and its
+  axioms, rechecks every library with coqchk, checks that the model and the header are what `g1.py` prints, and refuses
+  its plants.
 - **`DX_INDEPENDENT` uses no axiom.** In a proof run outside the gate, Print Assumptions of
   `dxsqrt32.DXSQRT32_Indep.dxi_independent` printed "Closed under the global context" (MEASURED, one run on one host;
   its console is in this tree and listed in `kernel/records/INDEX.md`). No gate row checks it.
@@ -74,8 +75,8 @@ executes the operations.
   expansion of the header and not of HLSL's.
 - **The DXIL of the recorded runs.** DXC 1.8.2502.11 at -O0 compiles the two kernel shaders over the header to the
   very DXIL blobs that the recorded device runs used; `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt` gives their sha256
-  (MEASURED on one host with one DXC release, on 2026-11-29 and, from a clean copy of exactly the files that ship, on
-  2026-12-01; consoles sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9 and
+  (MEASURED on one host with one DXC release, on 2026-11-29 and, from a clean copy of exactly the files that shipped
+  that day, on 2026-12-01; consoles sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9 and
   6c2aa77067874f6bf177ecf33f0a373f78a94f115282356ff16eba68de06aa0e, not in this tree). In the second run the pins made
   again equal the shipped pins, and the DXIL gate accepted K1b, K2b and a plant with pins of its own, and refused the
   control, a second plant and K2b at -Od. Any refusal meets a row that expects one; the gate's self-test tries four of
@@ -83,17 +84,20 @@ executes the operations.
 - **Every input on one GPU and on WARP.** On 2026-11-18 (UTC), the earlier study's sources of K1b and K2b, compiled
   by DXC 1.8.2502.11 at -O0 into those two blobs, returned the reference's output stream (by its sha256) on all
   4,294,967,296 input patterns, on one GPU (its model is not named in this repository), and on WARP, a software
-  rasterizer (MEASURED: exhaustive, one host, one driver, one DXC release). The reference is the output of a C program,
-  `demo/dxsqrt32/ref.h`'s: on every positive finite pattern that is not zero, the frozen sqrt32 graph's binary64
+  rasterizer (MEASURED: exhaustive, one host, one driver, one DXC release). The reference is the output of a C program
+  over `demo/dxsqrt32/ref.h` (`ref_freeze.c`, not in this tree; the runners compute each chunk again from `ref.h` and
+  compare it with the list): on every positive finite pattern that is not zero, the frozen sqrt32 graph's binary64
   operation sequence (`kernel/coq/p32/Graphs.v`) run as C; on every other pattern, what `DX_POLICY_SPEC` states. Its
   chunk list, `demo/dxsqrt32/REFERENCE-sqrt32-chunks.txt`, was fixed before any GPU run, and an integer check of the
   nearest value held on all 2,139,095,039 positive finite inputs. The records of these runs name the device's driver
   and are not in this tree; `kernel/records/INDEX.md` lists them by sha256.
-- **The demo.** `demo/dxsqrt32/` holds the kernel shaders over the header, the runner, the study gate with its pins,
-  the reference hash list and the blob and stream sha256; no binary and no run record. CI runs no step of it. A reader
-  runs it on Windows, in that folder, with the environment variable `DXC` set to `dxc.exe` 1.8.2502.11:
-  `python -B gate3.py check r1` checks the DXIL (`gate2.py` only holds its rules), `python -B blob_check4.py dx-blob1`
-  compares the blobs, and `s1gpu3.c`, built as its header says, runs a blob on the device. The runner prints the
+- **The demo.** `demo/dxsqrt32/` holds five shaders over the header (the two kernels, a control and two plants), two
+  runners, the DXIL gate with its pins, the checks of the blobs and of the generator, the CPU twin, the reference's C
+  text and hash list, and the blob and stream sha256; no binary and no run record. CI runs no step of it. A reader runs
+  it on Windows on an x86-64 processor, in that folder, with the environment variable `DXC` set to `dxc.exe`
+  1.8.2502.11: `python -B gate3.py check r1` checks the DXIL (`gate2.py` only holds its rules),
+  `python -B blob_check4.py dx-blob1` compares the blobs, and `s1gpu3.c`, built as its header says, runs a blob on the
+  device (no device run of this third version is recorded; the recorded runs used an earlier one). The runner prints the
   reader's own adapter, driver and OS build, and no line of the authors' runs ships.
 
 ## What it does not show
@@ -101,10 +105,10 @@ executes the operations.
 - No proof of a run. The device runs are a certificate of those runs on that device, driver and compiled shader:
   not a theorem, and not a guarantee for later runs. Other GPUs, drivers and DXC releases: NOT_MEASURED; the
   exhaustive check must run again for each.
-- That the header, compiled by DXC or by a C compiler, means what the model means: argued from the rendering table
-  and sampled by the model check, not proved (rows B107 and B108).
-- Anything about K1 and K2, about exception flags, or about a NaN's sign and payload (the kernels return 0x7FC00000
-  for every NaN).
+- That the header, compiled by DXC or by a C compiler, means what the model means: argued from the rendering table and,
+  for C only, sampled by the model check, not proved (rows B107 and B108).
+- Anything about K1 and K2, about exception flags, or about the sign and payload of a NaN input, which the kernels do
+  not keep (every NaN gives 0x7FC00000).
 - That the statement is the right one. Who outside the authors has read it: `docs/GUARANTEES-LEDGER.md`, Outside
   reading.
 - Faults and tampering: every result assumes hardware that executes its instructions as specified, in runs no one
@@ -156,6 +160,8 @@ outside this tree.
 <details>
 <summary>Index of the rows: 32 required rows, then 3 rows beyond them</summary>
 
+The Grade column gives each row's main grades; the row's own Grade line is complete.
+
 | ID | Primitive (file) | Nearest prior work found | Grade |
 |---|---|---|---|
 | S1 | Reading a pattern (`dx_val`, `dx_core`) | Flocq's Bits and Binary | READ (summary) |
@@ -201,9 +207,10 @@ Beyond the required rows:
 
 </details>
 
-Not a row: the files of the demo, `demo/dxsqrt32/` (the kernel shaders, the runner, the study gate and its pins,
-the hash lists, the blob comparison and the DXIL check), which are outside the folder; row E1 describes what
-the blob comparison measured.
+Not a row: the files of the demo, `demo/dxsqrt32/` (the shaders; the runners `s1gpu2.c` and `s1gpu3.c`; the gate
+`gate3.py` over `gate2.py`, with its pins; `blob_check4.py`; `check_g1v3.py`, which checks the generator and the header;
+the CPU twin `twin3.c`; `ref.h` and the hash lists), which are outside the folder; row E1 describes what the blob
+comparison measured.
 
 ### The statement
 
@@ -235,7 +242,7 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 #### S2. The answer
 
 - **What it is.** `dx_answer b r := 0 < r < 2139095040 /\ dx_val r = RN32 (sqrt (dx_val b))`, where `RN32` is the
-  notation of `f32/F32_Statement.v`, `round radix2 (FLT_exp (-149) 24) ZnearestE`. So r is a positive finite
+  notation of `kernel/coq/f32/F32_Statement.v`, `round radix2 (FLT_exp (-149) 24) ZnearestE`. So r is a positive finite
   pattern whose value equals Flocq's binary32 round-to-nearest-even of the exact square root of b's value, in the
   binary32 format with gradual underflow and no upper bound.
 - **Nearest prior work.** Flocq's `Core.FLT` (`FLT_exp e = Z.max (e - prec) emin`, the format with gradual
@@ -397,7 +404,7 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 ### The model and its kernels
 
 <details>
-<summary>K1 to K7: the definitions of DXSQRT32_Kernel.v (seven rows)</summary>
+<summary>K1 to K7 (row names, not the kernels K1 and K2): the definitions of DXSQRT32_Kernel.v (seven rows)</summary>
 
 #### K1. The word operations
 
@@ -419,9 +426,9 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 
 - **What it is.** `norm3 b`: the exponent field ex, the fraction fr, nz (ex not 0), m0 = fr | (nz << 23),
   z = 23 - fbh m0, M = m0 << z, Eb = ex + 151 - nz - z, par = Eb & 1. It returns
-  (P, E) = (M << (2 - par), (Eb >> 1) - 13 + par), with P in [2^24, 2^26), and
-  m0 2^(max(ex, 1) + 126) = P 2^(2E) (`dxn_core` in `DXSQRT32_Norm.v`, a statement about integers). The value of b
-  is P 2^22 4^(E - 149) by `dxm_val_core` in `DXSQRT32_Main.v`, through `dxv_core_val` in `DXSQRT32_Val.v`.
+  (P, E) = (M << (2 - par), (Eb >> 1) - 13 + par); on a core input P is in [2^24, 2^26) and m0 2^(max(ex, 1) + 126) = P
+  2^(2E) (`dxn_core` in `DXSQRT32_Norm.v`, a statement about integers). The value of b is P 2^22 4^(E - 149) by
+  `dxm_val_core` in `DXSQRT32_Main.v`, through `dxv_core_val` in `DXSQRT32_Val.v`.
 - **Nearest prior work.** fdlibm's `e_sqrt.c` scales the input by an even power of two into [1, 4) (Sun
   Microsystems, 1993, version 1.3 95/01/18). Its float version `e_sqrtf.c`, as shipped in musl v0.8.0, doubles the
   mantissa when the exponent is odd and then shifts once.
@@ -586,12 +593,12 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 
 - **What it is.** `g1.py`: the kernels described once as expression trees (its section 2), and two printers. The
   printers read a rendering table of 30 rows (23 node rows and 7 construct rows) and six printer rules, P1 to P6. Each
-  row gives its Coq form, its header form, why the two agree on 32-bit words, and the condition under which they do.
-  `g1.py table` prints all of it. The printers refuse a description that breaks a condition they can test. The gate
-  compares `DXSQRT32_Kernel.v` and `dxsqrt32_core.h` with what `g1.py` prints, byte for byte. Its header says what
-  the comparison shows: the two files come from one description through the table. It also says what it does not
-  show: that a row is right. That the table exists and says what it says is READ; that each row's Coq and header
-  texts mean the same under its condition is ARGUED (read, not proved).
+  row gives its Coq form, its header form, why the two agree on 32-bit words and, where there is one, the condition
+  under which they do. `g1.py table` prints all of it. The printers refuse a description that breaks a condition they
+  can test. The gate compares `DXSQRT32_Kernel.v` and `dxsqrt32_core.h` with what `g1.py` prints, byte for byte. Its
+  header says what the comparison shows: the two files come from one description through the table. It also says what it
+  does not show: that a row is right. That the table exists and says what it says is READ; that each row's Coq and
+  header texts mean the same under its condition is ARGUED (read, not proved).
 - **Nearest prior work.**
   - Sail: one ISA specification from which theorem-prover definitions (Coq, Isabelle, HOL4) and C or OCaml
     emulators are generated (A. Armstrong et al., "ISA Semantics for ARMv8-A, RISC-V, and CHERI-MIPS", PACMPL 3
@@ -605,10 +612,10 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
     (its README); Vellvm, a Coq semantics of LLVM IR (Y. Zakowski et al., PACMPL 5 (ICFP), 2021).
 - **What differs.** The shape of Sail and Lem: one description, unverified translations to a prover and to
   executable code. Neither README claims its translators are proved. Here the scope is two kernels, the
-  description is a Python program outside Coq, and every rendering choice is a printed table row with its
-  condition. The Coq proofs are about a printed file. The trusted gap is the table's rows on both sides, checked by
-  the sample and by the earlier device runs, not proved. Of the alternatives, the nearest with a proof of the link
-  is Cogent.
+  description is a Python program outside Coq, and every rendering choice is a printed table row, with its condition
+  where it has one. The Coq proofs are about a printed file. The trusted gap is the table's rows on both sides, checked
+  by the sample and by the earlier device runs, not proved. Of the alternatives, the nearest with a proof of the link is
+  Cogent.
 - **Grade.** READ (summary); ARGUED for the rows' agreement; READ (index) for the Cogent and Vellvm papers; READ
   (summary) from a search engine only for `clightgen`.
 
@@ -622,11 +629,11 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 #### D1. The decoding copy
 
 - **What it is.** `DXSQRT32_Dec.v`: a marked copy of the tier's `bits32` decoding (`dxd_` prefix). It holds four
-  definitions of `bits32/BITS32_Statement.v` (lines 87-90: `split32`, `join32`, `dec32`, `val32`, here `dxd_split32`,
-  `dxd_join32`, `dxd_dec32` and `dxd_val32`), three of `bits32/Bits32Dec.v` (`bfa`, `dec_body` and `mant`, here
-  `dxd_bfa`, `dxd_dec_body` and `dxd_mant`) and the lemmas of `bits32/Bits32Dec.v` that the proofs need, each
-  marked with the lemma it repeats, under a renaming and nothing else. It reads no library of the tier, so the
-  folder depends on `f32` only.
+  definitions of `kernel/coq/bits32/BITS32_Statement.v` (lines 87-90: `split32`, `join32`, `dec32`, `val32`, here
+  `dxd_split32`, `dxd_join32`, `dxd_dec32` and `dxd_val32`), three of `kernel/coq/bits32/Bits32Dec.v` (`bfa`, `dec_body`
+  and `mant`, here `dxd_bfa`, `dxd_dec_body` and `dxd_mant`) and nine lemmas of `kernel/coq/bits32/Bits32Dec.v`, seven
+  of which the proofs use, each marked with the lemma it repeats, under a renaming and nothing else. It reads no library
+  of the tier, so the folder depends on `f32` only.
 - **Nearest prior work.** Flocq's `Bits` (`split_bits`, `join_bits`, `binary_float_of_bits_aux`; S1). The tier's
   own `bits32`, which is the source of the copy and is in this tree.
 - **What differs.** Nothing new: a renamed copy. The folder's gate compiles it and rechecks it with coqchk
@@ -667,11 +674,12 @@ axiom is the Print Assumptions run of rows S3 and P5.
 #### P2. The root by induction
 
 - **What it is.** `DXSQRT32_Root.v` (integers only). `dxr_step`: one step keeps rem = N - Y^2 and
-  0 <= rem <= 2Y, with Y below 2^24. `dxr_fold`: the fold over any list of pairs in [0, 3], by induction on the list;
-  after it the remainder is `dxr_ext N l` - Y1^2, where `dxr_ext N l` is N followed by the pairs l as base-4 digits.
-  `dxr_pairs`: `pairs_of P` is the explicit list `dxr_L P`. `dxr_k1b`: for P in [2^24, 2^26 - 4], `k1b_q P` is the
-  integer nearest sqrt(P 2^22) and lies in [2^23, 2^24). The file's header records that the bound P < 2^26 is false
-  at 2^26 - 3, 2^26 - 2 and 2^26 - 1, where `k1b_q P` is 2^24; `norm3` never gives those values (read).
+  0 <= rem <= 2Y, with Y below 2^24. `dxr_fold`: the fold over any list of pairs in [0, 3] short enough that (Y + 1)
+  2^length is at most 2^25, by induction on the list; after it the remainder is `dxr_ext N l` - Y1^2, where
+  `dxr_ext N l` is N followed by the pairs l as base-4 digits. `dxr_pairs`: `pairs_of P` is the explicit list `dxr_L P`.
+  `dxr_k1b`: for P in [2^24, 2^26 - 4], `k1b_q P` is the integer nearest sqrt(P 2^22) and lies in [2^23, 2^24). The
+  file's header records that the bound P < 2^26 is false at 2^26 - 3, 2^26 - 2 and 2^26 - 1, where `k1b_q P` is 2^24;
+  `norm3` never gives those values (read).
 - **Nearest prior work.**
   - Coq's standard library `Pos.sqrtrem`: "We proceed by blocks of two digits". `sqrtrem_step` makes the same trial,
     `SqrtSpec` has `SqrtApprox` with r <= 2s, and `sqrtrem_spec` and `sqrt_spec` are proved (Coq 8.20.0,
@@ -829,7 +837,7 @@ axiom is the Print Assumptions run of rows S3 and P5.
 <details>
 <summary>X1 to X4: the four axioms Print Assumptions shows (four rows)</summary>
 
-The tier's expected list is these four and no other (`gate/expected-pa-flocq4.txt`). They are axioms of Coq's
+The tier's expected list is these four and no other (`kernel/coq/gate/expected-pa-flocq4.txt`). They are axioms of Coq's
 standard library; the folder adds none of its own. `DX_INDEPENDENT`'s proof uses none of them (S3). Where in the
 libraries each one enters was not traced for this section. The wording of each row was checked against the
 Coq 8.20.0 library pages.
@@ -892,9 +900,9 @@ These rows are not primitives of the folder.
   reader runs on Windows with DXC and which CI does not run; its run of 2026-11-29 is not in this tree (console
   sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9). DXC release 1.8.2502.11, at the
   options of the recorded runs (-O0), compiles the two kernel shaders over
-  the header to the two DXIL blobs whose sha256 the recorded exhaustive runs name. A canary recompiles the earlier
-  study's own sources to the same bytes. A plant that changes one line of the description changes K2b's blob and
-  not K1b's.
+  the header to the two DXIL blobs whose sha256 the recorded exhaustive runs name. In that run a canary also recompiled
+  the earlier study's own sources, which are not in this tree, to the same bytes; the script that ships has no such row.
+  A plant that changes one line of the description changes K2b's blob and not K1b's.
 - **Nearest prior work.** The DXIL validator's embedded digest: a modified-MD5 hash written after validation as weak
   tamper verification, not for security use (Microsoft hlsl-specs, INF-0004 "Validator Hashing"). The DirectX
   container's header digest and HASH part (LLVM, "DirectX Container"). Reproducible Builds' definition (C2).

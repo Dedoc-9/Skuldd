@@ -4,7 +4,7 @@ names, pins in pins3/, and the s1_ lint over dxsqrt32_core.h.
 # Named by sha256: the header (linted, not included), the rules it runs, the shaders its rows compile and the pins they
 # are checked against. DXC is the program that the environment variable DXC names (gate2.py).
 #   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h
-#   3e18854939fbce604e0b9673da14da877b34801c37d9e089240c8316b952c4fa  gate2.py
+#   91a52e8c6a2ce2c423721479caea3eddb97b9a0ddef8efaedf74048a0181dc43  gate2.py
 #   bf366dbae1eed44f005061894b116f6784c9638430f707194c5e20600ba380e7  k1b.hlsl
 #   928afc170b2d489c6c30adefab62e32087f90c4a36c841aa333c866c8db2805c  k2b.hlsl
 #   abf55230b4315367969a18d386bbb716f80d8f522a02c2f7515ea4b24b7fb4c2  p1b.hlsl

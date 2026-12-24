@@ -2,8 +2,8 @@
 # check_gate_log.py: holds the console of one folder gate run to the anchor, to the tree it ran on, to the libraries
 # CI expects, and to the closure the run wrote. It reads; it writes nothing but the --json record.
 #
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
-# owner sets MK_ANCHOR_CI). A folder whose gate.json names the tier "noaxiom" is judged in the fifth form: its log is
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged).
+# A folder whose gate.json names the tier "noaxiom" is judged in the fifth form: its log is
 # that of kernel/coq/gate/gate5.py, its freeze list FROZEN5.txt, its outputs out5/, its verdict word GATE5, and its
 # identity row "identity: Print Assumptions is exactly the closed line  ok  Closed under the global context" with
 # gate/expected-pa-noaxiom.txt listing no axiom. Every other folder is judged in the fourth form, exactly as before:

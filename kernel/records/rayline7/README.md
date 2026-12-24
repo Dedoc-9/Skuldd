@@ -4,8 +4,9 @@ Written by the assistant (Opus 5.5) on 2026-12-14 (UTC), under RL-6 (b). Version
 version 2 (sha256 fc1be35873cdaed4815590bdb28322dbdaae7e6280ff89131401a4a2f1d15f98): its gate and pilot consoles,
 and the probe; an earlier version, for version 1 of `Rayline7.v`, is kept outside this tree. Every file here was
 measured or copied, and none of
-it is checked by Coq, except the probe and what the word theorem RL7_CODE proves (below). Each line gives the file, its sha256
-and where it comes from.
+it is checked by Coq, except the probe and what the word theorem RL7_CODE proves (below); `wordcheck/WordCheck.v` holds
+proofs of its own, and no record here shows a run of Coq on it. Each line gives the file, its sha256 and where it comes
+from.
 
 ## What Coq checks and what it does not
 
@@ -17,8 +18,9 @@ sweep compute the statement's definitions is ARGUED, not proved.
 
 ## Files
 
-- `law/rayline7.orl`, sha256 edbcda4b80b5327275204e3093aa6237a30ce2fac8b7fd2c1854fc06badceabb: pioneer1
-  `law/rayline7.orl`, the law-writer's output (row 1 below: written again byte for byte).
+- `law/rayline7.orl`, sha256 edbcda4b80b5327275204e3093aa6237a30ce2fac8b7fd2c1854fc06badceabb: pioneer1 (the assistant,
+  in a side session; its folder and the `runs/` paths below are not in this tree) `law/rayline7.orl`, the law-writer's
+  output (row 1 below: written again byte for byte).
 - `law/gen_law.py`, sha256 2b5e01592a61c8eb7d1cc12255877074ee724354a9ab29ef06e18c8824b43d87: pioneer1 `law/gen_law.py`,
   the law-writer.
 - `law/model.py`, sha256 441d31f4ac29e36c12a420e8236b97786f5eea42719f5f5adcbedb7875a3c337: pioneer1 `law/model.py`, the
@@ -73,7 +75,7 @@ folder and their sha256. In these records they are:
 
 ## The law's run at the pinned commit
 
-The law ran again on a plain copy of the kernel copy's `orlog/` (the language pinned there at
+The law ran again on a plain copy of this repository's `orlog/` (the language pinned there at
 d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6; the law first ran at 0748ada), by `tools/s8_law.py run3` in scratch, one
 job on this host under a 5 GB memory cap (MEASURED, `consoles/s8-law-console-run3.txt`: `LAW8 HELD: 7 of 7`):
 
@@ -84,6 +86,7 @@ job on this host under a 5 GB memory cap (MEASURED, `consoles/s8-law-console-run
 - the planted law (one wrong table entry, six points) is REFUSED, its claim refuted (CLAIM-REFUTED).
 
 Its cost at this commit, which the first run's commit did not have: each backend's run writes a trace, about 1.59 GB
-here, and the arbiter verifies each; the run's job peaked at 3,891 MB of memory and took about 217 s. An earlier run
-under a 3 GB cap was stopped at that cap (its console is kept in the builder's scratch). It is one run, on one host.
-What it does not show: that the law's steps are the statement's definitions (ARGUED).
+here (REPORTED: no file here gives the size), and the arbiter verifies each; the run's job peaked at 3,891 MB of memory
+and took about 217 s. An earlier run under a 3 GB cap was stopped at that cap (its console is kept in the builder's
+scratch). It is one run, on one host. What it does not show: that the law's steps are the statement's definitions
+(ARGUED).

@@ -12,7 +12,7 @@
 #   - kernel/hardening/features/feature_row3.py and feature_row4.py, "<base> --list <base>/<f>/FROZEN4.txt", on every
 #     freeze list the inventory JSON (tools/ci/inventory.py's) names: kernel/coq for each gated folder,
 #     verdandi/mathkernel/F32 for each of Verdandi's copies; standard input empty. (The two gate forms, 2026-12-14,
-#     the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner sets MK_ANCHOR_CI: a
+#     the ray line's CJ-1 (a) work, on main since its pull request, #12, merged: a
 #     folder the inventory names with frozen5_sha256 and no frozen4_sha256, a fifth-form folder, is read and bound
 #     by its FROZEN5.txt; every other folder by its FROZEN4.txt, exactly as before.)
 # Every Python process of those runs that is started with the hook's variables (each run, and every process it starts
@@ -76,7 +76,7 @@
 #            sha256 of the file's bytes when the runs have ended and its path from ROOT in backticks, the path written
 #            with its exact case; the files are those that check_manifests.py's own walk finds (M3 judges those no
 #            manifest lists; a listed one is bound by its manifest already), which skips every folder named .git,
-#            out4, libcache, build or __pycache__, less its list of the import's own records, the four manifests,
+#            out4, out5, libcache, build or __pycache__, less its list of the import's own records, the four manifests,
 #            PROVENANCE.md and CHANGES-AFTER-IMPORT.md; an absent CHANGES-AFTER-IMPORT.md, or one that does not read as
 #            UTF-8, binds nothing), or a file inside a new temporary folder that a run made.
 #            A path is compared as written and as the reading

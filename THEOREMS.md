@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Theorems
 
-Every proved claim of the kernel, in one place. Whatever else Skuldd's own documents call proved is a step of a listed
-proof or the work of others. The imported documents of `orlog/` and `verdandi/`, and comments inside frozen files, keep
-their own words.
+Every proved claim of the kernel, in one place. Whatever else Skuldd's own documents call proved or refuted in Coq is
+listed under the table, is a step of a listed proof or the work of others, or was checked on a planted file outside this
+tree. The imported documents of `orlog/` and `verdandi/`, and comments inside frozen files, keep their own words.
 
 - A **statement file** is the claim: read it, not a summary of it, together with the files of definitions that it
   imports. Its sha256 is in its folder's freeze list (`FROZEN4.txt`, or `FROZEN5.txt` in the `noaxiom` tier).
@@ -27,14 +27,15 @@ their own words.
 
 | Statement | Status | Its theorem, once proved |
 |---|---|---|
-| `SINCOS32_LAW`: sine and cosine of 2πx on 32-bit patterns, the two conversions, the NaN pattern, the sign of every zero, every intermediate finite and moderate | **stated, not proven in this tree**; withheld from this tree until an independent reviewer has written a blind formalisation of the same convention | `MKF.sincos32law.Closed.sincos32_law_holds`, in `kernel/coq/sincos32law/Closed.v`, typed by `kernel/coq/sincos32law/Identity.v`; it will be the first row below |
+| `SINCOS32_LAW`: sine and cosine of 2πx on 32-bit patterns, the two conversions, the NaN pattern, the sign of every zero, on a finite input every intermediate finite and moderate | **stated, not proven in this tree**; withheld from this tree until an independent reviewer has written a blind formalisation of the same convention | `MKF.sincos32law.Closed.sincos32_law_holds`, in `kernel/coq/sincos32law/Closed.v`, typed by `kernel/coq/sincos32law/Identity.v`; it will be the first row below |
 
 ## Proved
 
 Each folder has a gate, a script that compiles and checks its proofs. The last column of the table is the gate's verdict
-on the authors' host, in a pinned container with no network. The Linux CI runs every folder's gate on every push and
-pull request; `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the folders for which none is cited.
-The table's paths are under `kernel/coq/`.
+on the authors' host, in a pinned container with no network, whose recipe is not in this tree. The Linux CI runs every
+folder's gate on every push and pull request, unless GitHub skips the run, an earlier job fails or a newer push stops
+it; `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the folders for which none is cited. The table's
+paths are under `kernel/coq/`.
 
 `SINCOS32_CR_OF_CLEAR` and `SINCOS32_CR_JOINED_OF_CLEAR` say what holds if the finite check CRQ_CLEAR holds. No
 folder's gate makes that check. The long gate does: `kernel/longgate/sincos32c/README.md` says where and how often
@@ -102,15 +103,22 @@ driver or a GPU. That its part `DX_INDEPENDENT` rests on no axiom was seen in on
 **The minimal harness** (`kernel/hardening/harness/harness.py`) trusts less of the tree than a gate does: it runs none
 of its scripts, only coqc and coqchk on its sources, and it reads the whole of one coqchk summary, axioms included. It
 tries no plant. It has run on `sincos32i` and `sincos32z` only, and it held there, with the owner's own sha256 of their
-freeze lists.
+freeze lists. The folder `ieee64` also has a gate of its own, `kernel/coq/ieee64/gate_ieee64.py`; its row below gives
+that gate's count first. CI does not run it.
 
-**When each gate ran on the authors' host, and where its console is.** Days from `sincos32n` on are UTC. A console that
+**When each gate ran on the authors' host, and where its console is.** Days from `sin32` on are UTC. A console that
 is not in this tree is named by its sha256 where one is recorded.
 
 | Folder | Ran on | Console |
 |---|---|---|
 | `f32`, `p32`, `p32r`, `exp32`, `exp32r`, `ieee64` | 2026-11-14 to 2026-11-16 | in Verðandi's copies of these folders, under `verdandi/mathkernel/F32/` |
-| `sin32`, `cos32`, `log32`, `sincos32`, `compose`, `sincos32i`, `sincos32z` | 2026-11-14 to 2026-11-16 | not in this tree |
+| `sin32` | 2026-11-16 | not in this tree: `d05404137b853e92c909e70edbf7841343ecb93ace16d54fb0bb6fe40f4cebda` |
+| `cos32` | 2026-11-16 | not in this tree: `00306a97cc9e5c8fcab0717dc1d20f24175845a69025c955b48ca3c27f6cd146` |
+| `log32` | 2026-11-16 | not in this tree: `cb8b3d64cb50c33dc2d08d0d85d9e39d29de787140e115c41d8853674574f273` |
+| `sincos32` | 2026-11-16 | not in this tree: `358948edf9d231bebc5aeefe9f5bdb06bf25b2dd546717d1f0fbd35f439a51e0` |
+| `compose` | 2026-11-16 | not in this tree: `b826f40a0f52166e63def2aa055ba06aeb06951c6be4f601dd7ead938c64959a` |
+| `sincos32i` | 2026-11-17 | not in this tree: `693194718a896567359a1aa0661370e36a934cc95ae6c6b9f90272a0441fc749` |
+| `sincos32z` | 2026-11-17 | not in this tree: `ce096a1f75a7364ac2ac73597689043357efdc9234edae18e5508f7e44df3c25` |
 | `sincos32n` | 2026-11-21 | not in this tree: `a8041676bed7fb4c2ab474be8b437d14a714a6bcfb9d0ee29d9cdca3b71dcf67` |
 | `exp32a` | 2026-11-21 to 2026-11-22 | not in this tree: `ac8d9c1e2370c4b96f583b6fbc40d9ec00efa82b92c32bcf79eaafd8b14bafe4` |
 | `floor32` | 2026-11-21 | not in this tree: `865df7114b46e709bf0d534cbfb05d23a146674115a73dd56597b50b886934a0` |
@@ -129,10 +137,11 @@ is not in this tree is named by its sha256 where one is recorded.
 | `cubesum7` | 2026-12-16 | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
 | `cubicclass`, `cubicacf` | 2026-12-16 to 2026-12-17 | not in this tree: `0001d18b5c5a310a56f08b38ed16acf04a0117ccea0df67418ccca8a975e046d` |
 
-Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`). The runs of
-`sincos32n` to `dxsqrt32` were on copies of `kernel/coq` that differed from this tree only in files those gates do not
-read. `kernel/records/INDEX.md` lists the consoles of `sincos32n` to `sincos32c`
-and other gate runs of these folders, the red ones named as red.
+Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for eleven of the
+first thirteen folders, all but `sincos32i` and `sincos32z`, the authors had computed it, not the owner. The runs of
+`sincos32n` and of every later folder were on copies of `kernel/coq` that differed from this tree only in files those
+gates do not judge. `kernel/records/INDEX.md` lists the consoles of `sincos32n` to `sincos32c` and other gate runs of
+these folders, the red ones named as red.
 
 </details>
 
@@ -184,15 +193,16 @@ Coq has also checked the following. None of it is a statement of the table above
 - `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds, on the same four axioms. Only a run of the long gate compiles
   this proof (`kernel/longgate/sincos32c/README.md`).
 - Five functions of `kernel/coq/rayline7/Rayline7.v` equal those of its first version, on no axiom
-  (`kernel/records/rayline7/probe/Probe7.v`, one run on one host).
+  (`kernel/records/rayline7/probe/Probe7.v`; on one host; the console kept here is that of the probe's third run).
 
 ## Successors
 
 A statement is never edited. A statement that adds to, narrows or replaces a proved one is a new statement, with a
 statement name no other statement file defines, and it lands with its row in this table. The old statement keeps its row
 above. `tools/ci/inventory.py` refuses a row here whose names are not statements of the proved table. A statement about
-a new function, such as `HYPOT32C_CR`, has no row here, nor has one that landed in the same change as the statement it
-builds on.
+a new function, such as `HYPOT32C_CR`, has no row here. Of the statements that landed in the same change as the one they
+build on, only `RTI32`, `ORDER32`, `BITS32` and `FCLINK` have rows. The date is the day of the commit that added the
+successor, in the authors' time zone.
 
 | Old statement | Successor | Relation | What the successor still does not say | Date |
 |---|---|---|---|---|
@@ -208,7 +218,8 @@ builds on.
 | `exp32.EXP32_Statement.EXP32` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `exp32r.RANGE_Statement.EXP32_RANGE` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `p32.P32_Statement.SQRT32` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | adds | negative inputs, where Coq's square root is 0 and a machine's is NaN; infinite and NaN inputs; the sign of a zero result; the IEEE binary64 layer as a theorem (BOUNDARIES.md row B116); a program, a compiler, a machine or the floating-point control state | 2026-12-05 |
-| `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | adds | that CRQ_CLEAR holds; the payload and sign of a NaN input, which both results replace by the pattern 7FC00000; a rounding mode other than ties to even, and exception flags; the faithful kernel of `sincos32`, which is not raised; a program, a compiler, a machine or the floating-point control state | 2026-12-18 |
+| `cubicsign.CUBICSIGN_Statement.CUBICSIGN` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | adds | for which primes the classes are thin, which only CUBICSIGN states; the nine counts, when 2 is a cube, and that such L and M exist, for primes above 999; a program or a machine | 2026-12-16 |
+| `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | adds | that CRQ_CLEAR holds; a rounding mode other than ties to even, and exception flags; the faithful kernel of `sincos32`, which is not raised; a program, a compiler, a machine or the floating-point control state | 2026-12-18 |
 
 ## Checking a row yourself
 

@@ -11,7 +11,7 @@ print lands with it.
 
 | File | What it is |
 |---|---|
-| `mk_slices.py` | the generator: reads `sincos32c/CRQ_Consts.v` of a tree and writes, into that tree, 160 slice files and the assembly `CRQ_Slices.v` (folder `sincos32c_clear/`, logical path `MKF.sincos32c_clear`) and three lists |
+| `mk_slices.py` | the generator, `mk_slices.py TREE OUT`: reads `sincos32c/CRQ_Consts.v` of TREE and writes, into OUT (`make_tree.py` gives the same folder for both), 160 slice files and the assembly `CRQ_Slices.v` (folder `sincos32c_clear/`, logical path `MKF.sincos32c_clear`) and three lists |
 | `SLICES-SHA256.txt` | the sha256 of the generator's 161 outputs (sha256 of the list: 951b6111807ef43d0fd6c3a3c0f19d31d619fd736c537ff930cfd70c2b0b9541) |
 | `CRQ_NDefs.v`, `CRQ_Check.v`, `CRQ_Narrow.v` | the three files of `sincos32c_clear/` written by hand: the checks a slice runs and the theorem that the slices' five families give CRQ_CLEAR |
 | `FILES.txt` | the 19 sources in compile order: 16 files of `kernel/coq/sincos32c` and the 3 above |
@@ -24,34 +24,36 @@ print lands with it.
 
 1. `python3 -B kernel/longgate/sincos32c/make_tree.py . TREE` (any folder TREE that does not exist). Its last line
    is `LONG GATE TREE MADE: ...` only when the 161 outputs equal the list.
-2. In the pinned image (Coq 8.20.1, Flocq 4.2.1), with TREE mounted at `/work`, `--network none`:
-   `sh /work/lg_in.sh /work 3`. The assembly's output ends with `Print Assumptions CRQ_CLEAR_proved`, which must
-   name the tier's four axioms (`kernel/coq/gate/expected-pa-flocq4.txt`) and nothing else. The probe checks that the
-   type of `CRQ_CLEAR_proved` is, as a term, the constant `CRQ_CLEAR` of `sincos32c/CRQ_Clear.v`, and that its twin
-   against `True` fails. The canary checks that a slice's check closed by the virtual machine is accepted when it
-   says `= true` and refused when it says `= false`.
+2. In an image with Coq 8.20.1 and Flocq 4.2.1 (`ci/mathkernel/Dockerfile` builds CI's; the authors' has no recipe in
+   this tree), with TREE mounted at `/work`, writable, `--network none`: `sh /work/lg_in.sh /work 3`. The assembly's
+   output ends with `Print Assumptions CRQ_CLEAR_proved`, which must name the tier's four axioms
+   (`kernel/coq/gate/expected-pa-flocq4.txt`) and nothing else. The probe checks that the type of `CRQ_CLEAR_proved` is,
+   as a term, the constant `CRQ_CLEAR` of `sincos32c/CRQ_Clear.v`, and that its twin against `True` fails. The canary
+   checks that a slice's check closed by the virtual machine is accepted when it says `= true` and refused when it says
+   `= false`.
 3. Read the console: `lg_in.sh` exits 0 whatever Coq says. The run held if the assembly named those four axioms and no
    other; the 19 files, the 160 slices, `CRQ_Slices.v`, `probe LG2_Probe` and `canary true` each say `exit 0`; and
    `probe LG2_ProbeNeg` and `canary false` do not.
 
 ## Where and how often CRQ_CLEAR was checked
 
-Three times, and it held each time: compiled on the authors' host; rechecked there by `coqchk`, which does not use
-Coq's virtual machine (DECLARED, `BOUNDARIES.md` row B001); and compiled on GitHub's runners. No run on a push or a
-pull request checks it.
+Three times, and it held each time: compiled on the authors' host; rechecked there by `coqchk`, run without Coq's
+virtual machine (DECLARED, `BOUNDARIES.md` row B001); and compiled on GitHub's runners. No run on a push or a pull
+request checks it.
 
 <details>
 <summary>The three checks (MEASURED)</summary>
 
-- lg2-long-1, on the authors' host, on 2026-11-29 from 14:28:56Z, in the pinned image, three slices at a time: every
-  one of the 19 files, the 160 slices and the assembly compiled once with exit 0; `Print Assumptions CRQ_CLEAR_proved`
-  gave the tier's four axioms and nothing else; probe and canary as above. Wall time about 3.1 hours. Console sha256
-  08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e (kept outside this repository: it holds the
-  host's record). Its checker's verdict: 14 of 14 rows. The 185 files of that run's tree have the sha256 of those that
-  `make_tree.py` builds from this repository (compared on 2026-12-07).
+- lg2-long-1, on the authors' host, on 2026-11-29 from 14:28:56Z, in the authors' own image, three slices at a time:
+  every one of the 19 files, the 160 slices and the assembly compiled once with exit 0;
+  `Print Assumptions CRQ_CLEAR_proved` gave the tier's four axioms and nothing else; probe and canary as above. Wall
+  time about 3.1 hours. Console sha256 08075a9408e4616f2c8efdf2fb03b2a2f6b67a53bfbe8c84d253302ba6dd6f0e (kept outside
+  this repository: it holds the host's record). The verdict of its checker, `check_lg.py` (not in this tree): 14 of 14
+  rows. 185 of the 186 files of that run's tree have the sha256 of those that `make_tree.py` builds from this repository
+  (compared on 2026-12-07); the other is `recheck_in.sh`, the later recheck's script (not in this tree).
 - a1-strict-1, on the same host, 2026-12-07 to 2026-12-09 (UTC): `coqchk` over all 180 modules compiled from that tree,
-  each with exit 0 and no timeout. Verdict: "STRICT-SERIES PASS 5 of 5"
-  (`kernel/records/sincos32c/a1-strict-1-VERDICT.txt`).
+  each with exit 0 and no timeout (REPORTED: the verdict's file gives neither the number nor the exits). Verdict:
+  "STRICT-SERIES PASS 5 of 5" (`kernel/records/sincos32c/a1-strict-1-VERDICT.txt`).
 - hosted-1, on GitHub's runners in CI's image, on 2026-12-15: run 49503315928 of
   `.github/workflows/longgate-sincos32c.yml`, started by hand on main at dabd37fa, in 20 parts and an assembly. Verdict:
   "LONG GATE SPLIT HELD: 13 of 13 rows" (`kernel/records/sincos32c/hosted-1/verdict.txt`).

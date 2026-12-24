@@ -3,7 +3,7 @@
 
 This file describes `.github/workflows/integrity.yml`, which checks the tree without Coq, and
 `.github/workflows/mathkernel-linux.yml`, which runs the gate of every folder. For `drift.yml` see
-`docs/engineering/BRANCH-PROTECTION.md`; for the long gate, `longgate-sincos32c.yml`, see
+`docs/engineering/BRANCH-PROTECTION.md`; for the long gate, `longgate-sincos32c.yml`, see that file's head and
 `kernel/longgate/sincos32c/README.md`. A run is cited by its id and commit, not by this file.
 
 <details>
@@ -153,8 +153,9 @@ through GitHub's API on 2026-12-17 UTC). The note of 2026-12-16 above stays as w
 
 ## What has run on GitHub
 
-The table names the runs that were read and cited, not every run (MEASURED: read in the jobs' logs or through GitHub's
-API). The last column names the folders that no row above names.
+The table names, for each folder, a cited run in which every gate held, where there is one; it does not name every run
+that was read (MEASURED: read in the jobs' logs or through GitHub's API). The last column names the folders that no row
+above names.
 
 | Run of `mathkernel-linux.yml` | Commit | Date (UTC) | Gates that held | Folders not in a row above |
 |---|---|---|---|---|
@@ -193,8 +194,8 @@ earlier one failed, so one run shows every failure:
 
 1. no compiled Python is tracked;
 2. `tools/check_manifests.py`: each file's sha256 is the one an import manifest (`MANIFEST*.txt`) gives, or
-   `CHANGES-AFTER-IMPORT.md` lists it. It reads every file outside folders named `build`, `out4`, `out5`, `libcache`
-   or `__pycache__`;
+   `CHANGES-AFTER-IMPORT.md` lists it (that file and `PROVENANCE.md` are not compared). It reads every file outside
+   folders named `build`, `out4`, `out5`, `libcache` or `__pycache__`;
 3. `tools/ci/inventory.py`, then the check of the boundary map, `tools/ci/check_boundaries.py`;
 4. `tools/ci/judge_digest.py`, given `MK_ANCHOR_CI`;
 5. `feature_row3.py` and `feature_row4.py` on every freeze list the inventory finds: each gated folder's and each of
@@ -206,10 +207,11 @@ earlier one failed, so one run shows every failure:
    predictions written before the first run of its plants. `test_safepath.py` shows `PYTHONSAFEPATH` stopping a module
    planted beside a checker or in a step's current folder, with a control in which the planted module takes effect.
    `test_workflow_guards.py` takes the guards that are written inline in these workflows and runs each under bash,
-   with stand-ins for `docker` and `git`, on honest inputs and on plants. It tests the guards' shell and Python, not
-   how GitHub reads the YAML; it leaves out the step of the dxmc job, and it runs the gate job's steps with `gate4.py`
-   only. Some of its cases plant a value that ends in a carriage return. Git Bash drops that character, so there
-   `run_all.py` fails on them, or prints NOT RUN when it is given saved CI logs; bash on Linux keeps it.
+   with stand-ins for `docker`, `git`, the compilers and some `python3` calls, on honest inputs and on plants. It tests
+   the guards' shell and Python, not how GitHub reads the YAML; it leaves out the step of the dxmc job, and it runs the
+   gate job's steps with `gate4.py` only. Some of its cases plant a value that ends in a carriage return. Git Bash drops
+   that character, so there `run_all.py` fails on them, or prints NOT RUN when it is given saved CI logs; bash on Linux
+   keeps it.
 7. `tools/ci/read_audit.py`: the tests of step 6 and the feature rows of step 5 again, every Python process under an
    audit hook. It fails when one of them reads a file of the checkout that nothing binds. A file is bound when it is a
    judge file (below), a freeze list the inventory found or a file on such a list, a file that an import manifest
@@ -241,10 +243,11 @@ earlier one failed, so one run shows every failure:
    again after an eviction. Then the base image the build used must be the digest that the Dockerfile pins in its one
    `FROM` line, and what `tools/ci/toolchain_probe.sh` prints inside the image must agree with
    `ci/mathkernel/EXPECTED-TOOLCHAIN.txt` (`tools/ci/check_toolchain.py`). An image whose toolchain differs fails the
-   job and is not kept in the cache. The job's outputs are the image id, the base image and the toolchain digest; its
-   record is the artifact `toolchain-attempt<N>`. A build needs outside hosts (opam's two repositories and the package
-   sources); when one cannot be reached, the image job fails and no gate runs. This is not the image behind
-   `THEOREMS.md`'s verdicts, a Debian image whose recipe is not in this tree.
+   job; one built in that job is then not kept in the cache. The job's outputs are the image id, the base image and the
+   toolchain digest; its record is the artifact `toolchain-attempt<N>`. A build needs outside hosts (the base image's
+   registry, Ubuntu's archive, opam's two repositories and the package sources); when one cannot be reached, the image
+   job fails and no gate runs. This is not the image behind `THEOREMS.md`'s verdicts, a Debian image whose recipe is not
+   in this tree.
 6. **gate**: one job per gated folder of the inventory, named `Gate <folder>`; one that fails does not stop the
    others. A folder's gate is `kernel/coq/gate/gate4.py` with the freeze list `FROZEN4.txt`; in the `noaxiom` tier it
    is `gate5.py` with `FROZEN5.txt` (`THEOREMS.md` names each folder's tier). Each job refuses a missing or malformed
@@ -294,15 +297,15 @@ Each script's header says in full what it checks and what a pass does not show.
   number of gate rows or of plants that `THEOREMS.md` gives for a folder, in the forms that the script names, is the
   one its `gate.json` gives.
   `THEOREMS.md` and `ANCHORS.md` are read in a named subset of Markdown, and anything outside it fails, so that
-  the script reads their tables as GitHub shows them. A new folder is gated without editing a list, and fails here
-  until its rows exist, and in the gate-log check until its planted copies stand in `kernel/coq/PLANT-REASONS.tsv`.
-  Does not show: a proof (the gate shows that); a file that a script writes and none of the four signs shows (the
-  script's header names more that gets past these five rows); that an anchor is the
-  owner's: a folder, its freeze list and its `ANCHORS.md` row changed together hold here, and fail only against the
-  folder's variable; that a copy is still there: a copy that no other copy's list names can be removed with every row
-  holding, and only the inventory's digest, hence `MK_ANCHOR_CI`, moves; names as Coq resolves them (it compares names
-  as written); that GitHub renders the subset as read here (ARGUED from the CommonMark and GitHub table specifications
-  as remembered, not run on GitHub).
+  the script reads their tables as GitHub shows them. A new folder is gated without editing a list of folders, and fails
+  here until its rows exist, and in the gate-log check until its planted copies stand in `kernel/coq/PLANT-REASONS.tsv`;
+  the tests of `tools/ci` fail until their predictions files name it. Does not show: a proof (the gate shows that); a
+  file that a script writes and none of the four signs shows (the script's header names more that gets past these five
+  rows); that an anchor is the owner's: a folder, its freeze list and its `ANCHORS.md` row changed together hold here,
+  and fail only against the folder's variable and `MK_ANCHOR_CI`; that a copy is still there: a copy that no other
+  copy's list names can be removed with every row holding, and only the inventory's digest, hence `MK_ANCHOR_CI`, moves;
+  names as Coq resolves them (it compares names as written); that GitHub renders the subset as read here (ARGUED from
+  the CommonMark and GitHub table specifications as remembered, not run on GitHub).
 - **Boundary map** (`tools/ci/check_boundaries.py`). Shows: `BOUNDARIES.md` has a row for every statement of
   `THEOREMS.md`'s proved table, and each row has its seven fields, an agreed grade, and the evidence that grade asks
   for: a proved statement for GATED; a file of the tree or a sha256 for MEASURED, ARGUED and DECLARED; none for
@@ -365,8 +368,8 @@ Each script's header says in full what it checks and what a pass does not show.
 - **Gate log** (`tools/ci/check_gate_log.py`), in each gate job, on the console `tee` wrote. Shows: one complete
   `--recheck` run of the anchored folder by the tree's own gate script, every gate row ok, and the verdict
   `<NAME> GATE4 HELD: n of n` (`GATE5` in the `noaxiom` tier). **CI confirms 0**: the closure row says
-  `0 from the log, N checked in this run` and exactly N library lines follow, each `exit 0 clean`, so no library is
-  believed from an earlier run's log. **Compatibility**: each library's sha256 equals its line in
+  `0 from the log, N checked in this run`, and the console holds exactly N library lines, each `exit 0 clean`, so no
+  library is believed from an earlier run's log. **Compatibility**: each library's sha256 equals its line in
   `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (316 libraries: 309 recorded from four CI image builds that agreed, each of
   the others from one build; the file's head names the runs), every difference listed. The identity row reports as
   many axioms as the folder's expected list (`kernel/coq/gate/expected-pa-<tier>.txt`) holds. **Completeness**: every
@@ -422,7 +425,8 @@ judges, so a change that also edits them can print any digest (the CI judge's "D
 folder anchors, a run appears to read the variables when it is created (ARGUED, see "The first runs"): after setting
 one, start a new run or re-run all its jobs. For a pull request the run judges GitHub's merge commit, so the digest
 the failing row prints is that commit's. One variable serves every branch: setting it for a branch that changes a
-judge file turns `main` and the other branches red until that branch is merged.
+judge file turns `main` red until that branch is merged, and the pushes of other branches red until they hold the merged
+`main`.
 
 ### The checks to require
 
@@ -665,8 +669,8 @@ weaken the check. A change to `.github/workflows/` or `kernel/coq/gate/` is read
 
 A green `gate` job shows that its folder's gate held on a GitHub-hosted Ubuntu 24.04 runner, with Coq and Flocq built
 from opam, against the owner's anchor, provided the workflow file and the gate script at that commit are the reviewed
-ones: a second machine, a second operating system on that machine, and a second build of the tools, beside the first
-host's records. It is MEASURED evidence of that run.
+ones: a second machine, a second operating system on that machine, and a second build of the tools, beside the records
+of the authors' host. It is MEASURED evidence of that run.
 
 A green run does not show:
 
@@ -676,7 +680,8 @@ A green run does not show:
   of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases; no other gated
   function's code is run;
 - that CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest, holds at this commit. Only the long gate checks it. It is
-  started by hand, and nothing says when its last run is older than a change in `kernel/longgate/`;
+  started by hand, and nothing says when its last run is older than a change in `kernel/longgate/` or in the 16 files of
+  `kernel/coq/sincos32c/` that it compiles;
 - that the Coq files of `kernel/hardening/` compile: no workflow compiles them;
 - that a change to a file outside the judge's list and the freeze lists was reviewed, or that such a file is its
   newest version: `tools/check_manifests.py` takes every version that `CHANGES-AFTER-IMPORT.md` lists with its sha256,

@@ -9,8 +9,8 @@
  * The exception plants unmask one exception that the probes raise (inexact, underflow, denormal): the check must
  * still return, report traps alone and leave the register as planted, its flags included.
  * Built with -DMK_FPENV_EXPECT_CONTRACT, with contraction switched on (check_fpenv.py does), mk_fpenv.c fuses, and
- * every row requires contraction beside its own problem: the pairs, an unmasked inexact exception and contraction
- * among them, are then rows too.
+ * every row but FPCR.FZ's requires contraction beside its own problem: the pairs, an unmasked inexact exception and
+ * contraction among them, are then rows too.
  * Last line: "FPENV SELFTEST n/n" (exit 0) or "FPENV SELFTEST k/n" (exit 1).
  */
 #include "mk_fpenv.h"
@@ -76,7 +76,7 @@ int main(void)
     char buf[96];
     unsigned got;
 #if defined(MK_FPENV_EXPECT_CONTRACT)
-    printf("this build fuses on purpose: every row requires contraction beside its own problem\n");
+    printf("this build fuses on purpose: every row but FPCR FZ's requires contraction beside its own problem\n");
 #endif
     got = mk_fpenv_check();
     row(got == WITH, "the admitted state reads as admitted", got);

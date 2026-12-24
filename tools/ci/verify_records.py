@@ -24,8 +24,8 @@
 #                every record's workflow_sha256, and its digest is every record's
 #   toolchain    the toolchain JSON (schema skuldd-toolchain/1) is HELD, and its digest is every record's
 #   folders      one record per gated folder of the inventory: none missing, none extra, none twice
-#   (THE TWO GATE FORMS, 2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
-#   owner sets MK_ANCHOR_CI: a record of a folder gated in the fifth form, for a gate.json naming the tier
+#   (THE TWO GATE FORMS, 2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged:
+#   a record of a folder gated in the fifth form, for a gate.json naming the tier
 #   "noaxiom", holds frozen5_sha256 in place of frozen4_sha256 and a GATE5 verdict line; the inventory names that
 #   folder with its frozen5_sha256. In the rows below, frozen4_sha256, FROZEN4.txt and GATE4 read as frozen5_sha256,
 #   FROZEN5.txt and GATE5 for such a record, and a record's form must be the inventory's form for its folder. Every

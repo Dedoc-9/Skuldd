@@ -32,10 +32,10 @@ that never reports blocks every merge; the verdict job already fails unless each
 is never left pending for want of a path.
 GitHub starts no run for a push or pull request whose head commit message holds `[skip ci]`, `[ci skip]`, `[no ci]`,
 `[skip actions]` or `[actions skip]`, or that ends with the trailer `skip-checks: true` (or `skip-checks:true`) after
-two blank lines, nor for a pull request with a merge conflict: a required check then stays
-pending and blocks the merge. A pushed tag starts these workflows on the tagged commit (a push of more than three tags
-at once starts none). The run is judged against the current `MK_ANCHOR_CI`, so a tag on a commit made before the last
-change to the CI judge runs red.
+two blank lines, and no pull-request run while the pull request has a merge conflict: a required check that no run
+reports stays pending and blocks the merge. A pushed tag starts these workflows on the tagged commit (a push of more
+than three tags at once starts none). The run is judged against the current `MK_ANCHOR_CI`, so a tag on a commit made
+before the last change to the CI judge runs red.
 
 A push to a branch with an open pull request starts two runs of each workflow, one on the head commit and one on
 GitHub's merge commit, and both report these names on the head commit; with the branch up to date with `main` they

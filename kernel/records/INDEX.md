@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# Records of the gated folders added in Push A and Push B2
+# Records of the gated folders added in Push A, Push B0, Push B2 and later
 
 The gate and sweep records of the eight gated folders that Push A adds (`sincos32n`, `exp32a`, `floor32`, `ceil32`,
 `rti32`, `order32`, `bits32` and `fclink`), kept under the owner's ruling S280-12 (a) of 2026-11-22 (adopted by their
@@ -18,17 +18,18 @@ record of the folder `sincos32c`, was added on 2026-12-07; its console ran the s
 verdict of its strict series, which holds no detail of the host, was added beside it on 2026-12-09. The section on
 `kernel/records/sincos32c/hosted-1/`, the record of the hosted long gate's first run, was added on 2026-12-15
 (ruling RH-1 (a), adopted by the owner's representation); that run is the one record below that did not run on the
-authors' host.
+authors' host. The ray line's records are not listed here: `kernel/records/rayline7/README.md` lists them. `THEOREMS.md`
+says where the other folders' consoles are.
 
-How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what
-it shows and what it does not show. Every run below but the hosted long gate's (its section says where it ran) ran
-once, on the authors' one x86-64 Windows host, by the authors and their agents (all of one model family): the gates
-in a container, the sweeps natively. Every gate console below
-names the pinned image (sha256:e5d68b0139b5...) but the six of `sincos32n` and `exp32a` made on 2026-11-18, which name
-no image, and the consoles of `dxsqrt32`, `sqrt32cr` and `sincos32c` kept in this tree, whose image line went with the
-guard's host lines to the separate file. A gate verdict shows what `THEOREMS.md` says a gate shows, about the Coq model its statement
-names; it shows nothing about a compiler, a processor or another host. A sweep shows the outputs of the programs it
-built on that host, with that compiler and those flags.
+How to read an entry: the file (a path of this tree, or the record's name and "not in this tree"), its sha256, what it
+shows and what it does not show. Every run below but the hosted long gate's (its section says where it ran) ran once, on
+the authors' one x86-64 Windows host, by the authors and their agents (all of one model family): the gates in a
+container, the sweeps natively. Every gate console below names the pinned image (sha256:e5d68b0139b5...) but the six of
+`sincos32n` and `exp32a` made on 2026-11-18, which name no image, and the consoles of `dxsqrt32`, `sqrt32cr` and
+`sincos32c` kept in this tree, whose image line went with the guard's host lines to the separate file. A gate verdict
+shows what `THEOREMS.md` says a gate shows, about the Coq model its statement names; it shows nothing about a compiler,
+a processor or another host. A sweep shows the outputs of the programs it built on that host, with that compiler and
+those flags.
 
 To check a file of this tree against its entry, compute its sha256. A record cited by sha256 alone cannot be checked
 from this tree. Not listed: the proof development compiles, the plant refutation runs and the drafting sweeps kept in
@@ -248,8 +249,9 @@ independent of the authors: all are of one model family.
   Shows: the record program: the two C lines that FCLINK states (the lines between the COQ TEXT markers of
   `kernel/coq/fclink/sweep_fc2.c`), copied byte for byte, called as (float)mk_floor32((double)f) and
   (float)mk_ceil32((double)f) with the bits of f and of the result copied by memcpy; each result's 32 bits are
-  compared with spec32, BITS32's SPEC32 transcribed by hand into C integers, on all 2^32 patterns; PLANT 1 to 6
-  build its plants. Its two copied C lines are longer than 120 characters, as in `sweep_fc2.c`.
+  compared with spec32, BITS32's SPEC32 transcribed by hand into C integers, on all 2^32 patterns; PLANT 1 to 6 build
+  its plants (5 from a copy that the runner changes). Its two copied C lines are longer than 120 characters, as in
+  `sweep_fc2.c`.
   Does not show: that spec32 is SPEC32 (row B103 of `BOUNDARIES.md`).
 - `kernel/records/bits32/run_bits32_sweep.sh` (in this tree)
   sha256 c7df2aa87bf9e0973886f30431396008214a575a8620a61c0ede8cfcab536311
@@ -306,9 +308,9 @@ independent of the authors: all are of one model family.
   `kernel/coq/fclink/sweep_fc2.c`; this file types none of them); its header states what it assumes of their result
   (A1, A2), the four narrowing cases that can occur and the four that cannot, each refused with a code; IB32_PLANT 1
   to 5 build its plants.
-  Does not show: that A1 and A2 hold on another processor; anything about a copy compiled into other code; its two
-  conversions tested alone (the sweep reaches them through floor32 and ceil32 only, so results strictly between 0
-  and 1 in magnitude are never narrowed).
+  Does not show: that A1 and A2 hold on another processor; anything about a copy compiled into other code; its narrowing
+  tested alone (the sweep reaches it through floor32 and ceil32 only, so results strictly between 0 and 1 in magnitude
+  are never narrowed).
 - `kernel/records/ib32/ib32_sweep.c` (in this tree)
   sha256 e374402ed982c53a4641b7a3a3db3ae3fc4d70fb9a928461373fe79db5c679a2
   Shows: the sweep: each result's 32 bits compared with spec32 (copied byte for byte from
@@ -327,7 +329,7 @@ independent of the authors: all are of one model family.
   READ).
 - `kernel/records/ib32/IB32-SWEEP-FROZEN.txt` (in this tree)
   sha256 b66a14e6f928ce2d4911ddd05dacc41714e8be6a584596c93ef58cc5a0355add
-  Shows: the freeze list written before run1: the four files above and the predictions, and, under the tree root,
+  Shows: the freeze list written before run1: the three files above and the predictions, and, under the tree root,
   `kernel/coq/bits32/BITS32_Statement.v`, `kernel/coq/fclink/sweep_fc2.c` and `kernel/records/bits32/bits32_sweep.c`.
   Does not show: who wrote it when, beyond its own text and the console's check of the files at run1.
 - `kernel/records/ib32/PREDICTIONS-ib32-sweep-run1.txt` (in this tree)
@@ -345,8 +347,8 @@ independent of the authors: all are of one model family.
   pattern; plants 1 to 5 at their fixed counts (refusal codes R1 to R4 each seen); with denormals-are-zero and
   flush-to-zero set (PLANT 6, MXCSR 0x9fc0), still 0 differing from spec32, while the A4 path differs on 8,388,607
   finite patterns of each function and (double)f on 16,777,214, as fixed. "IB32 SWEEP HELD" (MEASURED, one run on
-  one host). Its lines end with carriage return and line feed as the Windows C runtime wrote them, kept byte for
-  byte.
+  one host). The lines that the built programs wrote (504 of 583) end with carriage return and line feed, as the Windows
+  C runtime wrote them, and the runner's own with line feed alone; all are kept byte for byte.
   Does not show: another compiler, flag, processor or system; another integer-bit caller; exception flags; the
   directed roundings; that spec32 is SPEC32; the sha256 it prints of the linked programs, which a second run does not
   reproduce (those of the assembly and object files it prints do).
@@ -364,8 +366,9 @@ The program itself is frozen in `kernel/coq/fclink` (its `FROZEN.txt` and `FROZE
   Shows: the same check on this tree once `kernel/coq/fclink` was in it, 2026-11-22: "SWEEP CHECK HELD: 19 of 19
   rows (fclink; x86-64; clang)" (MEASURED, one run on one host).
 
-Neither shows GCC, Linux, arm64 or GitHub's runners (NOT_MEASURED), NaN payloads (the program compares a NaN as
-NaN-ness only), or the C library's floorf and ceilf, which are linked, not scanned.
+Neither shows GCC, Linux, arm64 or GitHub's runners (CI has run this sweep there since: `BOUNDARIES.md`, row B064), NaN
+payloads (the program compares a NaN as NaN-ness only), or the C library's floorf and ceilf, which are linked, not
+scanned.
 
 ## dxsqrt32: its gate run, its Print Assumptions run and its toolchain record (`kernel/records/dxsqrt32/`)
 
@@ -387,18 +390,19 @@ runs' consoles hold the host's memory figures and a local path, and are cited by
   925ef89a4388881bead50484d5c3896faeeff8734b3e76e510bea96df1ebb51e, not in this tree.
 - `kernel/records/dxsqrt32/TOOLCHAIN.txt` (in this tree), the toolchain record of the local runs (ruling NP-13 (b))
   sha256 2d9f56aaaf18d0f21c72771f0945ac04b0a3c3dba278f7e2271ebcbd7e3acc2c
-  Shows: the pinned image by its id, the Coq version and 304 library files, each by its sha256 as the image holds
-  them; its header names the check of 2026-11-29 that found it covers every outside library of the folder's
-  modules (dx-tc1cover2-run1, console sha256 56763fb94239acf25cd1bdcbbc4ddf1643cc0b7b679dfc49d95491e706a80448, not
-  in this tree).
+  Shows: the pinned image by its id, the Coq version and 304 libraries, each by the sha256 of its .vo and of its .v file
+  as the image holds them; its header names the check of 2026-11-29 that found it covers every outside library of the
+  folder's modules (dx-tc1cover2-run1, console sha256 56763fb94239acf25cd1bdcbbc4ddf1643cc0b7b679dfc49d95491e706a80448,
+  not in this tree).
   Does not show: that a gate run used that toolchain: no gate checks this record yet, which departs from ruling
   TC-1 (a)'s check on every run until one does. CI's runs are recorded by `ci/mathkernel/EXPECTED-TOOLCHAIN.txt` and
   `kernel/coq/EXPECTED-CI-LIBRARIES.txt`.
 
 Earlier runs, not in this tree, on a scratch copy of the tree that held the folder before this push's changes to its
 header comments; none was given the owner's anchor and none ran with --recheck. None of the runs listed here was red.
-The list holds the runs this push's texts cite, not every run made while the folder was built; red runs of earlier
-versions of its checks are recorded outside this tree.
+The list does not hold every run made while the folder was built: four more consoles are named only in
+`docs/engineering/DXSQRT32.md` and in `BOUNDARIES.md`, row B107; red runs of earlier versions of its checks are recorded
+outside this tree.
 
 - `dx-gate1-console.txt`, sha256 e909a6a195106f613f55b7517c71562a2dde2aba1984bb725dd60774ca7d606a
   monitor 85bf85dfb3b57288294221df0493fc357a5b2dc74b32d070a5e998c0e97e80ae
@@ -423,7 +427,8 @@ versions of its checks are recorded outside this tree.
   byte.
 
 The earlier GPU study of 2026-11-18, whose runs `docs/engineering/DXSQRT32.md` and `docs/GUARANTEES-LEDGER.md`
-section 4 cite, left these records. None is in this tree: those that name the device's driver or the OS are cited
+section 4 cite, left these records. One is in this tree, the reference's chunk list, as
+`demo/dxsqrt32/REFERENCE-sqrt32-chunks.txt`. The others are not: those that name the device's driver or the OS are cited
 by sha256 only, and the demo ships no run record (ruling S280-18 (a)).
 
 - `v3-v3a-K1B.txt` and `v3-v3a-K2B.txt`, the GPU runs of K1b and K2b
@@ -447,8 +452,8 @@ by sha256 only, and the demo ships no run record (ruling S280-18 (a)).
 - `dx-blob4-console.txt`, the blob check of the header's kernels against the registry's blobs, 2026-11-29
   sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9; its host output
   30e824379a79eb646b821916535fbc2375625c2f8dae4f5a7ea1a144b49e635d
-  Shows: "DX BLOB CHECK v3 HELD: 15 of 15 rows" (the script is version 4). Does not show: what a driver compiles
-  the blobs into.
+  Shows: "DX BLOB CHECK v3 HELD: 15 of 15 rows" (the script is version 4; the `blob_check4.py` in `demo/dxsqrt32/` is
+  another text, with 11 rows). Does not show: what a driver compiles the blobs into.
 
 ## sqrt32cr: its gate run (`kernel/records/sqrt32cr/`)
 
@@ -521,9 +526,10 @@ that placed the plants. All of them held, or printed what they were run to print
   ruling LG-1 (c), 2026-12-07 to 2026-12-09 UTC: coqchk without the virtual machine over every compiled file of the
   long gate (`BOUNDARIES.md` row B120)
   sha256 9a1db93d3c2f1030fce06a9b61962fe25ff68fa2ca287febf6d7c033f9950717
-  Shows: "STRICT-SERIES PASS 5 of 5": 180 modules rechecked, each exit 0 with no timeout; the checker's 11 plants
-  held; the checked files tied to the tree of the long gate run lg2-long-1 (1089 files); the fast and strict series
-  agree on every module; every slice's strict processor time at least its fast time.
+  Shows: "STRICT-SERIES PASS 5 of 5": the checker's 11 plants held; the tie of the checked files to their tree held
+  (1089 files); the fast and strict series agree (4 of 4 rows); every slice's strict processor time at least its fast
+  time (160 slices). REPORTED, since the file does not say it: that 180 modules were rechecked, each with exit 0 and no
+  timeout, and that the tree is that of the long gate run lg2-long-1.
   Does not show: the per-module consoles, or the manifest that lists them (sha256
   83eb545774d2b4cd7369ddced3d3e51c9b91b3257afc968a3fca5436b42f8458, not in this tree: it holds a local path);
   anything on another host or Coq build; that coqchk itself is sound (row B001).

@@ -11,9 +11,9 @@ For each C compiler (by default whichever of clang, gcc and cc are on the PATH; 
   contraction plants, built with -ffp-contract=fast (and -mfma on x86-64): in a GNU dialect the run-time canary must
   make the self-test's first row fail and name contraction; in ISO C99 the build must be refused at compile time (GCC
   announces contraction there by setting __GCC_IEC_559 to 0) or the canary must report it;
-  the pairs: the same GNU-dialect build with -DMK_FPENV_EXPECT_CONTRACT, where every row of the self-test requires
-  contraction beside its own problem, must hold; on x86-64 it must hold the row of an unmasked inexact exception,
-  which is then reported as both;
+  the pairs: the same GNU-dialect build with -DMK_FPENV_EXPECT_CONTRACT, where every row of the self-test but FPCR.FZ's
+  requires contraction beside its own problem, must hold; on x86-64 it must hold the row of an unmasked inexact
+  exception, which is then reported as both;
   mutants: mk_fpenv.c with one check disabled at a time must make the self-test fail; a mutant whose plant does not
   exist on this processor is equivalent here and is skipped, and said; when the self-test with the register reads did
   not hold, every mutant is a failed row, never a skip. The mutant that runs the probes with the exceptions as found

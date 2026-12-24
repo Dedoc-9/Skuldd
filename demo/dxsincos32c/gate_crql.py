@@ -17,14 +17,17 @@ the same name).
 The self-test (14 rows) has one plant for each of these refusals: an unmasked shift amount, the DisableOptimizations
 bit, a nuw flag, a variable index, a 64-bit integer, an undef operand, a division, a floating-point type, a zeroed
 digest, a bypass digest, an unprefixed function. It has no plant for these: a compile error or warning, nsw, exact,
-a fast-math flag, an intrinsic outside the four, a constant shift amount outside [0, 31], a second function, and an
-undef in the store call where the rule forbids it. The check's rows show a list other than the pinned one refused.
-What it has no rule on: compare predicates (the pinned lists count icmp without its predicate), and anything outside
-the listing of one compiled blob: a device, a driver, another release of the compiler, or speed.
+a fast-math flag, an intrinsic outside the four, a constant shift amount outside [0, 31], a second function, an undef
+in the store call where the rule forbids it, a file without the DXBC mark, a listing without a main body, one without
+entry-point flags, and a missing pinned list. The check's rows show a list other than the pinned one refused.
+What it has no rule on: the operations' order, their operands and constants (but for shift amounts, indices and undef),
+the values of the two constant tables, compare predicates (the pinned lists count icmp without its predicate), and
+anything outside the listing of one compiled blob: a device, a driver, another release of the compiler, or speed.
 Output: out-<run>/ beside this file, or under the folder the environment variable GATE_OUT names."""
 # Named by sha256: the kernel text this gate lints and the shaders include (the gate reads it in place and does not
-# compare this value), the shader its self-test compiles, and the two pinned lists. DXC is the program that the
-# environment variable DXC names; the pins in pins/ were made with release 1.8.2502.11.
+# compare this value), the kernel shader, one of the three its self-test compiles (the controls crql_c0.hlsl and
+# crql_c1.hlsl are not named), and the two pinned lists. DXC is the program that the environment variable DXC names;
+# the pins in pins/ were made with release 1.8.2502.11.
 #   dc805105590eb7103e87863161bbebbd1ce5b1a61853d7cfe40ae40c88971281  ../../kernel/coq/sincos32c/crql.h
 #   df239f2f552cea0f0b2b8f72c6adb2c3d753432443e9ac4a591b2bccae98f970  crql_k.hlsl
 #   8d4becdaeb0f23ef92a9ec4261b6e6d3aaf20f944442a0dcce76462adada7319  pins/K-O0.txt

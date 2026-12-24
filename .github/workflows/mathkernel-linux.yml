@@ -40,8 +40,9 @@
 #              succeeded, each fpenv leg's evidence of this attempt holds its HELD line, each sweep leg's its HELD
 #              line for GCC and clang on that leg's machine (both legs one source), and
 #              tools/ci/verify_records.py holds over the run records: one per gated folder, all of one commit,
-#              workflow, run, image, toolchain and judge. So no matrix leg rests on how GitHub combines the legs of a
-#              job into one result alone. It is the check to require (docs/engineering/BRANCH-PROTECTION.md).
+#              workflow, run, image, toolchain and judge. So no gate, fpenv or sweep leg rests on how GitHub combines
+#              the legs of a job into one result alone; the two dxmc legs do: they keep no evidence. It is the check
+#              to require (docs/engineering/BRANCH-PROTECTION.md).
 # Every value reaches a script through env, never written into it. Every action is pinned by a full commit sha, its
 # release tag beside it. Python runs with PYTHONSAFEPATH=1, here and in each container that runs it: neither a
 # script's own folder nor the current folder is put on its import path, so a file named like a standard module

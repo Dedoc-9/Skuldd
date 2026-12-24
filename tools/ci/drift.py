@@ -62,8 +62,7 @@
 #   - that the later branch is the original's main on GitHub: a local clone shows what it last fetched (the line
 #     "later" gives the branch's commit and date, and when the clone last fetched, if git recorded it);
 #   - files in folders named .git, out4, out5, libcache, build or __pycache__ (skipped, as tools/check_manifests.py
-#     skips them but for out5, the fifth gate form's outputs, which it does not yet skip), a file's mode, or a link's
-#     target as git would store it (a link here is read through);
+#     skips them), a file's mode, or a link's target as git would store it (a link here is read through);
 #   - line-ending conversion: it compares the bytes on disk with git's blobs; .gitattributes (eol=lf) and the
 #     manifests check are what keep a checkout's bytes the blob's bytes.
 import argparse

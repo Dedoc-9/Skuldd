@@ -1,9 +1,9 @@
-// ref.h: the S1 reference for sqrt32 (written by the assistant, 2026-11-18). Inside the frozen statement's domain
-// (finite x >= 0) it is the frozen graph's own operation sequence, kernel/coq/p32/Graphs.v (sha256 055b4602...936c):
+// ref.h: the S1 reference for sqrt32 (written by the assistant, 2026-11-18). For finite x > 0 it is the frozen graph's
+// own operation sequence, kernel/coq/p32/Graphs.v (sha256 055b4602...936c):
 //   g_sqrt32 x = narrow (RN64 (sqrt x)),
 //   narrow v = if |v| <= 2^-150 then RN64 (v * 0) else if |v| < 2^-126 then RN64 (RN64 (v + 1.5*2^-97) - 1.5*2^-97)
 //              else RN64 (RN64 (KK * v) - RN64 (RN64 (KK * v) - v)),  KK = 2^29 + 1,
-// each RN64 one IEEE binary64 operation under round-to-nearest-even. Outside that domain, the S1 policy (the
+// each RN64 one IEEE binary64 operation under round-to-nearest-even. On every other input, the S1 policy (the
 // policy dxsqrt32's statement also states): +0 and -0 return themselves, +inf returns +inf, every NaN, -inf and
 // negative non-zero input returns 0x7FC00000. Build with -O2 -ffp-contract=off -fno-math-errno, never fast-math.
 #ifndef S1_REF_H
@@ -30,7 +30,7 @@ static uint32_t ref_sqrt32(uint32_t b) {
     float f; memcpy(&f, &b, 4);
     double r = ref_narrow(sqrt((double)f));                       // the frozen graph
     float g = (float)r;
-        // exact when r is a binary32 value (checked by the freezer)
+        // exact when r is a binary32 value (checked by ref_freeze.c, which is not in this tree)
     uint32_t u; memcpy(&u, &g, 4);
     return u;
 }

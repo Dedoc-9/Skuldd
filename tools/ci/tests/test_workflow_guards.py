@@ -38,11 +38,11 @@
 # value written there, the base image it recorded, or the fpenv evidence it wrote.
 #   steps        every step these cases run is in the workflow text, once, with a run: block; steps-plant: the same
 #                check on a copy of mathkernel-linux.yml with one step renamed names that step as missing. The steps
-#                are twenty, every step of the two workflows with an inline check: the fpenv job's and the sweep
-#                job's (each one's compiler search, run with a PATH of one folder that holds only what the case puts
-#                there, and its check of the verdict line it keeps), the examples job's load of the image and its check
-#                of the verdict line, and the verdict job's reading of each fpenv leg's and each sweep leg's evidence
-#                among them
+#                are twenty, every step of the two workflows with an inline check but the dxmc job's: the fpenv job's
+#                and the sweep job's (each one's compiler search, run with a PATH of one folder that holds only what
+#                the case puts there, and its check of the verdict line it keeps), the examples job's load of the image
+#                and its check of the verdict line, and the verdict job's reading of each fpenv leg's and each sweep
+#                leg's evidence among them
 #   legs         the fpenv job's matrix runners are the legs the verdict reads; legs-plant: a third runner added
 #   sweep-legs   the sweep job's matrix runners are the fpenv job's, and the legs and machines the verdict's sweep
 #                step reads; sweep-legs-plant: a third runner added to the sweep job's matrix alone
@@ -61,7 +61,7 @@
 # expressions, the actions, docker, the image or the gate (stand-ins replace them); a step this test does not name.
 # Last line: "TEST workflow_guards HELD: n of n cases" (exit 0) or "TEST workflow_guards FAILED: k of n cases failed"
 # (exit 1); exit 2 on a usage error.
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged). A
 # folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
 # list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
 # such a folder in that form, its anchor the sha256 of its FROZEN5.txt (its matrix entry holds "form":"5"). Every
