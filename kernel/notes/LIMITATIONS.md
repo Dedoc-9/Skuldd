@@ -13,14 +13,21 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **No rule for the sign of a zero result, for infinite or NaN inputs, or for overflow.** Their statements speak of
   finite inputs within stated domains (numbers of the binary32 format; for narrow, binary64 values); what the functions return outside those premises is not stated, so
   nothing is claimed there.
+- **hypot32 is faithful, not always the nearest number.** It misses the nearest binary32 number on 3,618,773,080
+  ordered pairs of finite inputs, of about 1.83 x 10^19 (MEASURED outside this tree; that there are no others is argued
+  outside it, not proved; `BOUNDARIES.md` row B145). `hypot32c` is the one to use where the nearest number is wanted
+  ([docs/engineering/HYPOT32C.md](../../docs/engineering/HYPOT32C.md)); it is a function in Coq, and no program text
+  of it is in this tree.
 - **Their exhaustive sweeps skip non-finite inputs.** The program that ran them skips every input whose exponent
   field is all ones (the loop's own comment: "infinities and NaNs"), so no measurement covers those inputs either.
 - **Comments in the tier's frozen statements and freeze lists cite files that are not here.** Line 1 of every
-  folder's `FROZEN4.txt` but sqrt32cr's says an older `FROZEN.txt` is kept beside it; for the first thirteen folders
+  folder's `FROZEN4.txt` but sqrt32cr's and hypot32c's says an older `FROZEN.txt` is kept beside it; for the first
+  thirteen folders
   none is (the five in this tree, of f32, p32, p32r, exp32 and exp32r, are beside Verðandi's copies in
   `verdandi/mathkernel/F32/`), and the eight folders added later (sincos32n, exp32a, floor32, ceil32, rti32, order32,
   bits32, fclink) hold theirs. dxsqrt32, added in Push B2, holds one, written after its proofs, and so does sqrt32cr,
-  added in GD-2, whose `FROZEN4.txt` names it on line 1 without calling it older. sincos32c holds the older one its
+  added in GD-2, whose `FROZEN4.txt` names it on line 1 without calling it older, and hypot32c, whose
+  `FROZEN4.txt` does the same. sincos32c holds the older one its
   line 1 names: its `FROZEN.txt` lists the statement-set files, says they were written before the proofs (DECLARED;
   this tree does not show the order) and carries the owner's sha256 of each, given on 2026-12-07.
   `coq/compose/COMPOSE_Statement.v` cites the folder's `STATE.md` (line 5) and a probe, `RvCompose.v` (line 13);
@@ -145,17 +152,16 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 
 ## Everything
 
-- **Approved as stated, and fourteen candidates.** Every one of the thirty-five statements was written, and every
-  proof made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has
-  read the first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader
-  outside the authors' family has read the twenty-two added later (sincos32n, exp32a, floor32, ceil32, rti32,
-  order32, bits32, fclink, dxsqrt32, sqrt32cr, sincos32c's four, sincos32j's, and the noaxiom tier's seven:
-  RAYLINE7, RAYLINE7S, RL7_CODE, CUBICSIGN, CUBESUM7, CUBICCLASS and CUBICACF), and no human third party has read
-  any. The owner has read twenty-one of the statements and confirms that each says what they meant and is as
-  designed (2026-11-30): they are approved as stated. Fourteen, dxsqrt32's, sqrt32cr's, sincos32c's four,
-  sincos32j's and the noaxiom tier's seven, are candidates: proved, and not yet read by the owner as approved. A
-  secondary verification with acceptance by a human third party would be useful further support; none has been
-  made.
+- **Approved as stated, and fifteen candidates.** Every one of the thirty-six statements was written, and every proof
+  made and Coq's checks of it run, by AI assistants working for the owner. One model outside that family has read the
+  first thirteen statement files, as the owner reports (G6; its text is not in this tree); no reader outside the
+  authors' family has read the twenty-three added later (sincos32n, exp32a, floor32, ceil32, rti32, order32, bits32,
+  fclink, dxsqrt32, sqrt32cr, sincos32c's four, sincos32j's, hypot32c's, and the noaxiom tier's seven: RAYLINE7,
+  RAYLINE7S, RL7_CODE, CUBICSIGN, CUBESUM7, CUBICCLASS and CUBICACF), and no human third party has read any. The owner
+  has read twenty-one of the statements and confirms that each says what they meant and is as designed (2026-11-30):
+  they are approved as stated. Fifteen, dxsqrt32's, sqrt32cr's, sincos32c's four, sincos32j's, hypot32c's and the
+  noaxiom tier's seven, are candidates: proved, and not yet read by the owner as approved. A secondary verification
+  with acceptance by a human third party would be useful further support; none has been made.
 - **One host for the measurements, one compiler per program, one Coq release** (clang for the older functions' C
   programs and rustc for the Rust backend of their corpus step, GCC 14.2.0 for the turns kernel's exhaustive
   measurement; Coq 8.20.1, with Flocq 4.2.1 in the flocq4 tier; the gates of the first 13 folders ran on
@@ -185,6 +191,8 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   host only (BOUNDARIES.md rows B119 and B120).
   The gate of sincos32j ran likewise, against the owner's sha256 of its freeze list computed on 2026-12-18; the
   harness has not run on it, and its statement rests on the same finite check CRQ_CLEAR (row B138).
+  The gate of hypot32c ran likewise, against the owner's sha256 of its freeze list computed on 2026-12-24; the harness
+  has not run on it.
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are
   designed, not built, but for one: `coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq.
   `coq/sincos32c/crql.h` is a C and HLSL text of the integer turns kernel crq, written by hand: CRQL_LIMB is about
@@ -192,8 +200,9 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   this text means the computation is declared, not proved, and the sweep program that holds it is a test, not a
   library.
 - **The records in `kernel/records/` are bound by their index only.** `kernel/records/INDEX.md` lists each record by
-  name and sha256; no judge group holds them, and no check compares a record with its line there (a reader computes
-  the sha256). One record, the first sweep program `kernel/records/floor32/sweep_fc.c`, also has its sha256 in
+  name and sha256, except those of `rayline7/`, which that folder's `README.md` lists; no judge group holds them, and
+  no check compares a record with its line there (a reader computes the sha256).
+  One record, the first sweep program `kernel/records/floor32/sweep_fc.c`, also has its sha256 in
   `tools/ci/SWEEP-SOURCE.txt`, and the sweep job's check holds it to that value, and to its line in its freeze list
   `kernel/records/floor32/SWEEP-FROZEN.txt`, only when the `use` line of `SWEEP-SOURCE.txt` names it. A check of
   the records against the index is left to a later push (ruling S282-3 (b) of 2026-11-22, which put
@@ -202,4 +211,5 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   boundary map, [BOUNDARIES.md](../../BOUNDARIES.md). A check that CI runs (`tools/ci/check_boundaries.py`) holds
   every proved statement to a well-formed row there; it does not show that a row is true.
 - Wrong or stale comments inside frozen files are corrected, without touching them: those of `F32_Statement.v`, `P32_Statement.v` and `EXP32_Statement.v` in the notes of 2026-11-14 beside Verðandi's byte-identical copies (`verdandi/mathkernel/F32/<folder>/`), those of `sincos32i` and `sincos32z` in
-  [CORRECTIONS-2026-11-16.md](CORRECTIONS-2026-11-16.md).
+  [CORRECTIONS-2026-11-16.md](CORRECTIONS-2026-11-16.md), and one of `HYPOT32C_Statement.v` in
+  [HYPOT32C.md](../../docs/engineering/HYPOT32C.md).

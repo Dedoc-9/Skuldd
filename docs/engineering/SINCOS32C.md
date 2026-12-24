@@ -138,11 +138,13 @@ What the gate does not show:
 - Anything about another release of DXC, or about the driver's compiler that turns DXIL into machine code.
 - That its rules are complete, or that each refuses all it is meant to. They read the listing line by line with
   patterns; they are not a model of DXIL. A plant shows that a rule can refuse one form, not every form. Eight of
-  the gate's refusals have no plant in its self-test: a compile error or warning, the flags nsw and exact, a
+  the refusals above have no plant in its self-test: a compile error or warning, the flags nsw and exact, a
   fast-math flag, an intrinsic outside the four, a constant shift amount outside 0 to 31, a second function, and an
   undef in the store call where the rule forbids it. All but the first were probed on changed copies of the
   listing, outside this tree, in the same run, and each probe was refused (MEASURED, the same console); this tree
-  does not repeat those probes. It has no rule on compare predicates: the pinned lists count icmp without its
+  does not repeat those probes. Four more have no plant either: a file without the DXBC mark, a listing with no main
+  body, one with no entry-point flags, and a missing pinned list.
+  It has no rule on compare predicates: the pinned lists count icmp without its
   predicate.
 - That the kernel text is the file it names: the gate's header names crql.h by its sha256 and the gate does not
   compare it. The folder gate of `kernel/coq/sincos32c` pins crql.h.
@@ -163,8 +165,8 @@ on undefined values were reported to the authors from a summary and were not rea
   hosted long gate runs only when started by hand, and coqchk's strict check has run on one host (see above).
 - Anything about a compiler, a shader compiler, a driver or a device, beyond the comparisons measured on one host.
 - That crq.h, the 128-bit C prototype that CRQ_NOWRAP is about, is in this tree: it is not (ruling SC-1 (a)).
-- The statement joining SINCOS32_CR and Flocq's reading of binary32 into one: it does not land with this folder
-  (ruling SC-1 (a)); CRQ_VALUE_FLOCQ is its tie, and the joined form is ARGUED (row B123).
+- The statement joining SINCOS32_CR and Flocq's reading of binary32 into one: it did not land with this folder
+  (ruling SC-1 (a)). `kernel/coq/sincos32j` proves it, if CRQ_CLEAR holds (rows B123 and B138 to B140).
 - Floating-point exception flags, rounding modes other than to nearest, and speed.
 - Any relation to the turns law's kernel (`THEOREMS.md`, stated, not proven in this tree): crq is a new function
   beside it. Their C programs, crq.h and the law's kernel, differ on all 2^32 inputs at 762 sine and 14,556 cosine

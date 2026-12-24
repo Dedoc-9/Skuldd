@@ -12,7 +12,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 (`README.md`, `AGENTS.md`, `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`, `kernel/notes/LIMITATIONS.md`,
 `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, `kernel/notes/CORRECTIONS-2026-11-16.md`, the paper, the ledger,
 `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/SQRT32CR.md`,
-`docs/engineering/SINCOS32C.md`, `kernel/longgate/sincos32c/README.md`,
+`docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`, `kernel/longgate/sincos32c/README.md`,
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
@@ -108,15 +108,16 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 ### B004 That a statement says what its owner meant
 - Claim: the statements are the right ones (G1's and G6's question); the twenty-one statements are approved as stated:
   proved, and read by the owner, who confirms that each says what they meant and is as designed (2026-11-30); and
-  dxsqrt32's, sqrt32cr's and sincos32c's four are candidates: proved, and not yet read by the owner as approved
+  dxsqrt32's, sqrt32cr's, sincos32c's four, sincos32j's, hypot32c's and the noaxiom tier's seven are candidates:
+  proved, and not yet read by the owner as approved
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`,
   `kernel/notes/LIMITATIONS.md`
 - Stop: whether a statement's text says what its owner meant
 - Kind: trust
 - Covers beyond: one model outside the authors' family read the first thirteen statement files on 2026-11-17, as the
   owner reports (DECLARED, `docs/GUARANTEES-LEDGER.md`, section Outside reading); no reader outside the family has read
-  the eight added later, dxsqrt32's, sqrt32cr's or sincos32c's, and no human outside the authors has read any
-  (NOT_MEASURED)
+  the eight added later, dxsqrt32's, sqrt32cr's, sincos32c's, sincos32j's, hypot32c's or the noaxiom tier's seven,
+  and no human outside the authors has read any (NOT_MEASURED)
 - Grade: DECLARED, NOT_MEASURED
 - Proof again: never: whether a text means what its owner meant is a reading, not a theorem; the owner's adoption and
   outside reviews narrow it
@@ -264,7 +265,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Claim: `ieee64.IEEE64_Statement.IEEE64`, `compose.COMPOSE_Statement.COMPOSE`,
   `sincos32i.SINCOS32_IEEE_Statement.SINCOS32_IEEE`, `sincos32z.SINCOS32_IEEE_Zero_Statement.SINCOS32_IEEE_ZERO`,
   `floor32.FLOOR32_Statement.FLOOR32`, `ceil32.CEIL32_Statement.CEIL32`, `rti32.RTI32_Statement.RTI32`,
-  `order32.ORDER32_Statement.ORDER32`, `bits32.BITS32_Statement.BITS32`, `fclink.FCLINK_Statement.FCLINK`
+  `order32.ORDER32_Statement.ORDER32`, `bits32.BITS32_Statement.BITS32`, `fclink.FCLINK_Statement.FCLINK`,
+  `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
 - Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`
 - Stop: that Flocq's Bplus, Bminus, Bmult, Bdiv and Bsqrt at mode_NE, Babs, Bopp, Bleb, Bltb, Bcompare, Bsign and
   B754_zero are IEEE 754's operations, comparison, sign bit and signed zero
@@ -541,9 +543,12 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   `floor32.FLOOR32_Statement.FLOOR32`, `ceil32.CEIL32_Statement.CEIL32`: their gates held with --recheck
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `kernel/records/INDEX.md`
 - Stop: one host, on a copy of `kernel/coq`; their consoles hold details of that host and are not in this tree;
-  neither the Linux CI nor the harness has run on them
+  the harness has not run on them
 - Kind: trust
-- Covers beyond: the four consoles, each named by its sha256 in `THEOREMS.md` (MEASURED); each folder's earlier gate
+- Covers beyond: CI runs them with
+  `--recheck` on every push and pull request (on main at cc98e14c all 31 gate jobs held; MEASURED, run 49961931942,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`);
+  the four consoles, each named by its sha256 in `THEOREMS.md` (MEASURED); each folder's earlier gate
   runs on the same host, red ones named as red, by name and sha256 in `kernel/records/INDEX.md` (MEASURED)
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003); the branch run
@@ -770,9 +775,12 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   `kernel/records/INDEX.md`
 - Stop: its gate ran on one host only, three times (a rehearsal and a recheck under the value the authors computed,
   then the run under the owner's anchor, the same value), each on a copy of `kernel/coq`; its consoles hold details of
-  that host and are not in this tree; neither the Linux CI nor the harness has run on it
+  that host and are not in this tree; the harness has not run on it
 - Kind: trust
-- Covers beyond: the gate held 296 of 296 under the owner's anchor, its Print Assumptions exactly the four axioms
+- Covers beyond: CI runs it with
+  `--recheck` on every push and pull request (on main at cc98e14c all 31 gate jobs held; MEASURED, run 49961931942,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`);
+  the gate held 296 of 296 under the owner's anchor, its Print Assumptions exactly the four axioms
   (MEASURED, console sha256 162a298f2e3dcf13d38d95f8fae9ec2c1100ba0fc8a65b5a18697f8997cd130c); a rehearsal and a
   recheck from a fresh copy by a second agent of the same family held 296 of 296 on the same host under the same
   value as the authors computed it (MEASURED, console sha256
@@ -805,9 +813,12 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   `kernel/records/INDEX.md`
 - Stop: its gate ran on one host only, three times (a rehearsal and a recheck under the value the authors computed,
   then the run under the owner's anchor, the same value), each on a copy of `kernel/coq`; its consoles hold details of
-  that host and are not in this tree; neither the Linux CI nor the harness has run on it
+  that host and are not in this tree; the harness has not run on it
 - Kind: trust
-- Covers beyond: the gate held 296 of 296 under the owner's anchor, its Print Assumptions exactly the four axioms
+- Covers beyond: CI runs it with
+  `--recheck` on every push and pull request (on main at cc98e14c all 31 gate jobs held; MEASURED, run 49961931942,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`);
+  the gate held 296 of 296 under the owner's anchor, its Print Assumptions exactly the four axioms
   (MEASURED, console sha256 0188ae9d2ec58f187ec4e16c8f563fc55be338532b2a33d65fdc47caa436fc51); a rehearsal and a
   recheck from a fresh copy by a second agent of the same family held 296 of 296 on the same host under the same
   value as the authors computed it (MEASURED, console sha256
@@ -836,9 +847,12 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   `kernel/records/INDEX.md`
 - Stop: its gate ran on one host only, three times (a rehearsal and a recheck under the value the authors computed,
   then the run under the owner's anchor, the same value), each on a copy of `kernel/coq`; its consoles hold details of
-  that host and are not in this tree; neither the Linux CI nor the harness has run on it
+  that host and are not in this tree; the harness has not run on it
 - Kind: trust
-- Covers beyond: the gate held 296 of 296 under the owner's anchor, its Print Assumptions exactly the four axioms
+- Covers beyond: CI runs it with
+  `--recheck` on every push and pull request (on main at cc98e14c all 31 gate jobs held; MEASURED, run 49961931942,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`);
+  the gate held 296 of 296 under the owner's anchor, its Print Assumptions exactly the four axioms
   (MEASURED, console sha256 aaa537712ed9b44562fa0005dd8189cea8b520cd419f5eefcabd71e639bca71e); a rehearsal and a
   recheck from a fresh copy by a second agent of the same family held 296 of 296 on the same host under the same
   value as the authors computed it (MEASURED, console sha256
@@ -887,9 +901,12 @@ four stops in its turn. They share rows B001 to B006, B020 and B060 to B065 with
   `kernel/records/INDEX.md`, `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`
 - Stop: its gate ran on one host only, three times (a rehearsal and a recheck under the value the authors computed,
   then the run under the owner's anchor, the same value), each on a copy of `kernel/coq`; its consoles hold details of
-  that host and are not in this tree; neither the Linux CI nor the harness has run on it
+  that host and are not in this tree; the harness has not run on it
 - Kind: trust
-- Covers beyond: the gate held 294 of 294 under the owner's anchor, its Print Assumptions exactly the four axioms
+- Covers beyond: CI runs it with
+  `--recheck` on every push and pull request (on main at cc98e14c all 31 gate jobs held; MEASURED, run 49961931942,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`);
+  the gate held 294 of 294 under the owner's anchor, its Print Assumptions exactly the four axioms
   (MEASURED, console sha256 3ef62dbc315449497dd8b6d54037b28645e6af1af815b665489ab1eef1b9371e); a rehearsal and a
   recheck from a fresh copy by a second agent of the same family held 294 of 294 on the same host under the same
   value as the authors computed it (MEASURED, console sha256
@@ -1148,14 +1165,14 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 - Stop: the listing of one compiled blob, from one release of DXC (1.8.2502.11), on one host, in one run; the gate
   dispatches nothing, so no device, no driver and no time; its rules read the listing line by line with patterns
   and are not a model of DXIL; it has no rule on compare predicates; a plant shows that a rule can refuse one
-  form, not every form, and eight of the gate's refusals have no plant in its self-test; it names crql.h by its
-  sha256 and does not compare it; no CI run compiles a shader
+  form, not every form, and twelve of the gate's refusals have no plant in its self-test (SINCOS32C.md names them);
+  it names crql.h by its sha256 and does not compare it; no CI run compiles a shader
 - Kind: layer
 - Covers beyond: the gate's self-test held 14 of 14 rows and its check 6 of 6 rows, PASS, with the kernel shader's
   blob of sha256 ac3049fe2b9e7876e13a41566e0c77a2839592f78565c119d912a4f177b2a464 (MEASURED, one run of 2026-12-19
   UTC, console sha256 2723499d3b55ad6d54b486b53f58d3d18900bfeeb0be708ebc2961ff2119404a, not in this tree; the gate
   and its pinned lists are `demo/dxsincos32c/gate_crql.py` and `demo/dxsincos32c/pins/K-O0.txt`); seven of the
-  eight refusals without a plant were probed outside this tree in the same run, each probe refused (MEASURED,
+  twelve refusals without a plant were probed outside this tree in the same run, each probe refused (MEASURED,
   the same console); the device runs of crql.h are row B122's, and this gate adds none; another release of DXC,
   another host, the driver's compiler and latency on a device (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
@@ -1623,22 +1640,23 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 
 ### B142 HYPOT32C_CR: the input class (binary64 values that are binary32 numbers, infinities, NaN)
 - Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
-- Claimed in: `THEOREMS.md`
-- Stop: a finite binary64 input that is no binary32 number, or is above FMAX32 in size, is outside every clause; the
-  NaN is one class (Flocq's BinarySingleNaN), so a NaN's payload and sign are neither read nor stated
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`
+- Stop: a finite binary64 input that is no binary32 number, or is above FMAX32 in size, is outside the finite
+  clause (beside an infinity or a NaN the other two clauses take it); the NaN is one class (Flocq's
+  BinarySingleNaN), so a NaN's payload, sign and quiet bit are neither read nor stated
 - Kind: input class
 - Covers beyond: every binary32 datum, widened exactly, is in the class (ARGUED,
-  `kernel/coq/hypot32c/HYPOT32C_Statement.v`, its header); nothing covers other binary64 inputs
+  `kernel/coq/hypot32c/HYPOT32C_Statement.v`, its header); nothing covers other pairs of finite binary64 inputs
 - Grade: ARGUED
 - Proof again: never: the class is the function's domain
 
 ### B143 HYPOT32C_CR: the model (RN32 without overflow, the result as a binary64 value)
 - Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
-- Claimed in: `THEOREMS.md`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`
 - Stop: the function returns a binary64 value. Where the root is below the overflow threshold the statement says that
-  this value is a binary32 number, the nearest one; at or above it, only that the value is at least 2^128. That storing
-  it as binary32 then gives an infinity is IEEE 754's conversion, not stated; no exception flag and no other rounding
-  mode is stated
+  this value is a binary32 number, the nearest one; at or above it, that it is the nearest number of the format without
+  an upper exponent bound, which is at least 2^128. That storing it as binary32 then gives an infinity is IEEE 754's
+  conversion, not stated; no exception flag and no other rounding mode is stated
 - Kind: model
 - Covers beyond: the convention is `kernel/coq/p32r/P32R_Statement.v`'s (ARGUED); a +0 result and the positive sign of
   every finite result are stated, which row B014 leaves open for the older functions (GATED,
@@ -1648,10 +1666,26 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 
 ### B144 HYPOT32C_CR: from the IEEE operations to a program's text
 - Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
-- Claimed in: `THEOREMS.md`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`
 - Stop: no statement says that a program's text performs these operations, in this order, on these constants
 - Kind: layer
 - Covers beyond: nothing in this tree; the authors ran a law text of the function through C99 and Rust outside it
   (NOT_MEASURED here)
 - Grade: NOT_MEASURED
 - Proof again: later: the printers of row B015
+
+### B145 The published hypot32: faithful, not always the nearest number
+- Claim: hypot32 misses the nearest binary32 number on 3,618,773,080 ordered pairs of finite inputs, and on no others
+  (results read as binary32, where 2^128 and more is one infinity); tried on their 1,813,044 base pairs, hypot32c
+  misses on none, and without its term lo on 1,080,321
+- Claimed in: `THEOREMS.md`, `README.md`, `kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md`,
+  `docs/engineering/HYPOT32C.md`
+- Stop: no statement says it of hypot32; programs of the authors, which are not in this tree, counted the pairs as base
+  pairs and their images by sign, exchange and a power of two; that there are no others is argued on paper
+- Kind: trust
+- Covers beyond: the count, the pairs by cause and the trials (MEASURED on 2026-12-24, two consoles kept outside this
+  tree, sha256 b333059847c8e19b98b52dc18a748b9d1a51ad9980b762e8ff815ae7ef4ba468 and
+  12a2f91b513ee1305d467c0c28df6afa0f09354a45ecf22337120ebf4e0fd1fa); that there are no others (ARGUED outside this
+  tree, as `docs/engineering/HYPOT32C.md` says)
+- Grade: MEASURED, ARGUED
+- Proof again: never: correct rounding is not claimed of hypot32; hypot32c, a new function, has it (rows B142 to B144)

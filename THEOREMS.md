@@ -110,13 +110,14 @@ on CRQ_CLEAR as that statement does (`BOUNDARIES.md` rows B119 and B138).
 
 The gate of `hypot32c` ran with `--recheck` on 2026-12-24 (UTC) on one host, given the owner's own sha256 of its
 folder's `FROZEN4.txt` as its anchor, on a clone holding that freeze list and every source it lists as this tree
-holds them; its console is not in this tree. Its statement, HYPOT32C_CR, is about a new function, G_hypot32c:
+holds them; its console, sha256 2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a, is not in this
+tree. Its statement, HYPOT32C_CR, is about a new function, G_hypot32c:
 `p32`'s hypot32 followed by one correction step. With Flocq's IEEE binary64 operations, on every two binary32
 inputs, its result is the binary32 number nearest to sqrt(x^2 + y^2), ties to even; at or above the overflow
 threshold it is at least 2^128, which IEEE conversion makes an infinity; an infinite input gives +infinity, and
 otherwise a NaN input gives a NaN. The published hypot32 is not changed: `HYPOT32` says that it is faithful, and it
-is not always the nearest number; where the nearest is wanted, `hypot32c` is the one to use
-(`docs/engineering/HYPOT32C.md`).
+is not always the nearest number (MEASURED, `docs/engineering/HYPOT32C.md`); where the nearest is wanted,
+`hypot32c` is the one to use. It is a function in Coq: this tree holds no program text of it.
 
 The gates of the seven `noaxiom` rows use the fifth form of the folder gate, `gate/gate5.py` (the fourth form with a
 tier whose identity row accepts only the closed line). Those of `rayline7`, `rayline7s` and `rayline7w` ran on

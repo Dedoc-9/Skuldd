@@ -12,7 +12,7 @@ One repository holding three subsystems that were built apart and are meant to s
   structures and integers (the ray line over F_7, cubic classes modulo primes, sums of two cubes modulo 7). Their
   statements are checked in Coq 8.20.1 (`kernel/coq`) in two tiers: flocq4, with Flocq 4.2.1 and exactly four axioms
   of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), and noaxiom, seven folders with no axiom
-  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). Twenty-five of the thirty-five statement files declare that they were
+  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). Twenty-six of the thirty-six statement files declare that they were
   written before their proofs (`order32`'s: before any proof script, after a prose outline of its proof), which this
   tree does not show; `compose`'s says it makes no such claim; `sincos32i`'s, `sincos32z`'s, `dxsqrt32`'s, the four
   of `sincos32c`, `sincos32j`'s and `cubesum7`'s say nothing of it in their headers. With them are the gates,
