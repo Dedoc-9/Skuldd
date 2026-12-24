@@ -1620,3 +1620,38 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   compute from it, are rows B121 and B122
 - Grade: ARGUED
 - Proof again: never: a model is chosen, not proved
+
+### B142 HYPOT32C_CR: the input class (binary64 values that are binary32 numbers, infinities, NaN)
+- Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
+- Claimed in: `THEOREMS.md`
+- Stop: a finite binary64 input that is no binary32 number, or is above FMAX32 in size, is outside every clause; the
+  NaN is one class (Flocq's BinarySingleNaN), so a NaN's payload and sign are neither read nor stated
+- Kind: input class
+- Covers beyond: every binary32 datum, widened exactly, is in the class (ARGUED,
+  `kernel/coq/hypot32c/HYPOT32C_Statement.v`, its header); nothing covers other binary64 inputs
+- Grade: ARGUED
+- Proof again: never: the class is the function's domain
+
+### B143 HYPOT32C_CR: the model (RN32 without overflow, the result as a binary64 value)
+- Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
+- Claimed in: `THEOREMS.md`
+- Stop: the function returns a binary64 value. Where the root is below the overflow threshold the statement says that
+  this value is a binary32 number, the nearest one; at or above it, only that the value is at least 2^128. That storing
+  it as binary32 then gives an infinity is IEEE 754's conversion, not stated; no exception flag and no other rounding
+  mode is stated
+- Kind: model
+- Covers beyond: the convention is `kernel/coq/p32r/P32R_Statement.v`'s (ARGUED); a +0 result and the positive sign of
+  every finite result are stated, which row B014 leaves open for the older functions (GATED,
+  `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`)
+- Grade: ARGUED, GATED
+- Proof again: later: a statement on 32-bit patterns, as `bits32` is for floor32, is not in this tree
+
+### B144 HYPOT32C_CR: from the IEEE operations to a program's text
+- Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
+- Claimed in: `THEOREMS.md`
+- Stop: no statement says that a program's text performs these operations, in this order, on these constants
+- Kind: layer
+- Covers beyond: nothing in this tree; the authors ran a law text of the function through C99 and Rust outside it
+  (NOT_MEASURED here)
+- Grade: NOT_MEASURED
+- Proof again: later: the printers of row B015
