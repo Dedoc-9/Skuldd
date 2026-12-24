@@ -2520,3 +2520,36 @@ lists each changed file with its sha256 before (as the two entries above leave i
 | `docs/engineering/SINCOS32C.md` | 3661bec787709fc88aec1baa1f2529d2703250c4a13b600b0d3128757c3d4c20 | ecfa88e7a703659abe5be037a6df3f179bb0526b738bef4e0728ba676b32195b |
 | `THEOREMS.md` | 8648c27a6ef9bc86c02dc9e472c148abc204dd8b41234c78ac060bc8397f34b4 | 26663bfce5d057233fd8e0d4e5a4fec3815058329ab5dd609d0547bdcf1545c1 |
 | `BOUNDARIES.md` | f31a370d3c02756caf9a9c9801405c5882f93dece5d3928742d349b3b23e77d3 | 730e4f28ca399374097d3d054be8c6c21c21fd7915392a6a0d2c5e2c9e3dd7cb |
+
+## A program that a visitor can run: the folder `demo/nearest` (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24. Adds `demo/nearest/try_hypot.py` and its page,
+`demo/nearest/README.md`. The program repeats the steps of `G_hypot32c`
+in Python and asks, beside them, the plain binary64 formula and the `hypotf` of the computer's C library; whole numbers
+decide which binary32 number is nearest. It needs Python 3.8 or later and no package, uses no network and writes no
+file. No theorem is about its text.
+
+- `BOUNDARIES.md`: row B146, what the program showed and where that stops; rows B142 to B145 name its page, and B144 the
+  program; `demo/nearest/` in the list of what the map covers;
+- `docs/engineering/HYPOT32C.md`: the sentence on program texts of hypot32c names the program.
+
+What ran, on one host (MEASURED; one console, not in this tree, sha256
+3bf873214635b362bdb8b836ec9301f3c136a2dc6710a1f8fdabd99cffc1044e): the program, HELD on 222,075 of 222,075 pairs, and
+its self-test, 12 of 12 rows, with seven wrong functions and three wrong judges noticed; its three functions beside the
+Coq definitions, equal operation by operation, by a check that refused each of 27 changed texts; its judge beside
+another that takes no root, equal on 40,340 pairs; and the 1,813,044 base pairs of row B145, the nearest number on
+each. No CI run starts the program.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+before the push. No other file changes. The first table lists the new files with their sha256; the second lists each
+changed file with its sha256 before (as the entry above leaves it) and after.
+
+| New file | sha256 |
+|---|---|
+| `demo/nearest/README.md` | ed1dcad352a6e9dcfb68d6aaf948a528771c887675fb04c2d93c761e4f9b084b |
+| `demo/nearest/try_hypot.py` | 0927a6f676838a2af9de1bb496e7169700c3b27d149d4a61b9faa2c15c1f4ee5 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 730e4f28ca399374097d3d054be8c6c21c21fd7915392a6a0d2c5e2c9e3dd7cb | a5ac8fbad77fbf6ccf295b646ec233449a03863c6bfc13fc72b999dfcbac214f |
+| `docs/engineering/HYPOT32C.md` | 80cddfb44073fc0bec82604ea4cdcb497decead62fbb403e4c0ad13769402998 | 707b3652656e69fb78c16a152c353633acb72de8a44dea217725dc0362b230c8 |

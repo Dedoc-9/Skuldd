@@ -92,7 +92,9 @@ beside an infinity. A refusal shows that the gate rejects the planted file, not 
 ## What it does not show
 
 - That a compiler, a processor or a program in any language performs these operations in this order (`BOUNDARIES.md`,
-  row B144). No C, HLSL, Rust or Python text of `G_hypot32c` is in this tree.
+  row B144). No C, HLSL or Rust text of `G_hypot32c` is in this tree. One Python text repeats its steps, the
+  demonstration [demo/nearest](../../demo/nearest/README.md): on one host it gave the nearest number on every pair
+  it was tried on, the 1,813,044 base pairs of row B145 among them (MEASURED, row B146). No theorem is about it.
 - That storing the binary64 result as binary32 gives an infinity above the threshold: that is IEEE 754's conversion
   (row B143). Exception flags and other rounding modes.
 - Anything about a NaN's payload, sign or quiet bit, or about two finite binary64 inputs of which one is not a binary32

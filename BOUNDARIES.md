@@ -16,6 +16,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
+`demo/nearest/` (its page and its program's text),
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, and the comments of
 `.github/workflows/`). One row stands for one
@@ -1640,7 +1641,8 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 
 ### B142 HYPOT32C_CR: the input class (binary64 values that are binary32 numbers, infinities, NaN)
 - Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
-- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`,
+  `demo/nearest/README.md`
 - Stop: a finite binary64 input that is no binary32 number, or is above FMAX32 in size, is outside the finite
   clause (beside an infinity or a NaN the other two clauses take it); the NaN is one class (Flocq's
   BinarySingleNaN), so a NaN's payload, sign and quiet bit are neither read nor stated
@@ -1652,7 +1654,8 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 
 ### B143 HYPOT32C_CR: the model (RN32 without overflow, the result as a binary64 value)
 - Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
-- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`,
+  `demo/nearest/README.md`
 - Stop: the function returns a binary64 value. Where the root is below the overflow threshold the statement says that
   this value is a binary32 number, the nearest one; at or above it, that it is the nearest number of the format without
   an upper exponent bound, which is at least 2^128. That storing it as binary32 then gives an infinity is IEEE 754's
@@ -1666,12 +1669,14 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
 
 ### B144 HYPOT32C_CR: from the IEEE operations to a program's text
 - Claim: `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
-- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/HYPOT32C.md`,
+  `demo/nearest/README.md`
 - Stop: no statement says that a program's text performs these operations, in this order, on these constants
 - Kind: layer
-- Covers beyond: nothing in this tree; the authors ran a law text of the function through C99 and Rust outside it
-  (NOT_MEASURED here)
-- Grade: NOT_MEASURED
+- Covers beyond: no theorem, and no C, HLSL or Rust text in this tree; one Python text repeats the function's steps,
+  `demo/nearest/try_hypot.py` (MEASURED, row B146); the authors ran a law text of the function through C99 and Rust
+  outside this tree (NOT_MEASURED here)
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: later: the printers of row B015
 
 ### B145 The published hypot32: faithful, not always the nearest number
@@ -1679,7 +1684,7 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   (results read as binary32, where 2^128 and more is one infinity); tried on their 1,813,044 base pairs, hypot32c
   misses on none, and without its term lo on 1,080,321
 - Claimed in: `THEOREMS.md`, `README.md`, `kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md`,
-  `docs/engineering/HYPOT32C.md`
+  `docs/engineering/HYPOT32C.md`, `demo/nearest/README.md`
 - Stop: no statement says it of hypot32; programs of the authors, which are not in this tree, counted the pairs as base
   pairs and their images by sign, exchange and a power of two; that there are no others is argued on paper
 - Kind: trust
@@ -1689,3 +1694,27 @@ B2 on 2026-12-01, a candidate statement); rows B107 to B113 say where that proof
   tree, as `docs/engineering/HYPOT32C.md` says)
 - Grade: MEASURED, ARGUED
 - Proof again: never: correct rounding is not claimed of hypot32; hypot32c, a new function, has it (rows B142 to B144)
+
+### B146 The steps of hypot32c in Python: a demonstration, on one host
+- Claim: the program demo/nearest/try_hypot.py, which repeats the steps of hypot32c in Python, gave the nearest binary32
+  number (results read as binary32, where 2^128 and more is one infinity) on each of the 222,075 pairs of its run, where
+  the plain binary64 formula and the hypotf of one Windows computer's C library, ucrtbase, each missed it on 11,056: one
+  named pair, 11,055 of 22,074 pairs built next to a midpoint or on one, and none of 200,000 random pairs; asked by a
+  script outside this tree, its function gave it on each of the 1,813,044 base pairs of row B145 too, where both missed
+  it every time
+- Claimed in: `demo/nearest/README.md`, `docs/engineering/HYPOT32C.md`
+- Stop: one text, run on one host with one version of Python and one C library, on those pairs and not on every pair;
+  no statement is about the text, about Python's arithmetic or about a C library
+- Kind: layer
+- Covers beyond: the run, in about one second; that this hypotf gave the plain formula's answer on each pair, and that
+  on the built pairs the wrong neighbour is farther from the length by less than 2 billionths of the gap between the
+  two; its self-test, 12 of 12 rows, seven wrong functions and three wrong judges noticed; its three functions beside
+  the definitions read from `kernel/coq/hypot32c/HYPOT32C_Statement.v` and `kernel/coq/ieee64/IEEE64_Statement.v`, equal
+  operation by operation; its judge beside another that takes no root, equal on 40,340 pairs; the base pairs (MEASURED
+  on 2026-12-24, one console, sha256 3bf873214635b362bdb8b836ec9301f3c136a2dc6710a1f8fdabd99cffc1044e, and the scripts
+  it names, not in this tree); that the rows of the plain formula and of hypot32c read the same wherever Python computes
+  in IEEE 754's binary64 (ARGUED, `demo/nearest/README.md`); Linux, macOS, other C libraries and other versions of
+  Python (NOT_MEASURED)
+- Grade: MEASURED, ARGUED, NOT_MEASURED
+- Proof again: never: a run of a program is measured, not proved, inside the project (row B006); a text printed from the
+  Coq function is row B144's
