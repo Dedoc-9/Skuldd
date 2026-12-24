@@ -2424,3 +2424,51 @@ changed file with its sha256 before (at main, `961b730b`) and after.
 | `README.md` | 01949a973d534d98806896526441f0d33cfdd9fea63df8fb336a1878f26e501e | 1ef911240b209fb4f3b3d0acf94189d8ac3e77a4e84bba39e84e4820122237f4 |
 | `BOUNDARIES.md` | 4b1350a0056208fcf0804d8dd18c78a457888ea3cf6c39e4ab02084b322062ff | 196b02441c66d47615d7d6c0e8d143c0cf691b417781367490031e21e6723762 |
 | `docs/engineering/SINCOS32C.md` | 4a672064e501834fa4f1034d06a5056fe223bd64c7e00dd6fe79065386077cd9 | 3661bec787709fc88aec1baa1f2529d2703250c4a13b600b0d3128757c3d4c20 |
+
+## The correctly rounded hypotenuse: the folder `kernel/coq/hypot32c` (2026-12-24)
+
+Under the owner's rulings NX-1 (a), RL-1 (a), RL-2 (b) and RL-4 (a) of 2026-12-24. Adds the gated folder
+`kernel/coq/hypot32c/` (tier flocq4). No statement or frozen file changes: `p32`'s hypot32 and its statement keep their
+bytes.
+
+- `HYPOT32C_Statement.v`: HYPOT32C_CR, that on every two binary32 inputs the function `G_hypot32c`, computed with
+  Flocq's IEEE binary64 operations, gives the binary32 number nearest to sqrt(x^2 + y^2), ties to even, with a clause
+  for overflow, one for infinities and one for NaN. `FROZEN.txt` carries its sha256, computed by the owner;
+- `Model.v`, `IEEE.v`, `Identity.v`, `gate.json`, `FROZEN4.txt` and `plants/`: the proof in the model and on the IEEE
+  operations, the identity check, the gate's configuration, the freeze list, and ten plants with their generator;
+- `THEOREMS.md`: the folder's row, its gate's paragraph, a table note, the Candidate sentence, and why the Successors
+  table has no row for it; `kernel/coq/ANCHORS.md`: its row; `BOUNDARIES.md`: rows B142 to B144;
+- `tools/ci/tests/`: the predictions for the tree with this folder, and the two test files that list them.
+
+What ran, on one host: the folder's gate with `--recheck`, against the owner's sha256 of `FROZEN4.txt`, held 139 of 139
+(MEASURED). Eight of these files are judge files (the folder's `FROZEN.txt`, the three just named and the four of
+`tools/ci/tests/`), so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest before the push.
+The table lists each new or changed file with its sha256.
+
+| File | sha256 |
+|---|---|
+| `kernel/coq/hypot32c/FROZEN.txt` | 88f64e247ca7c790c926131a9bc856c06859a067ecfc2ec1dfaf0aac68dc1834 |
+| `kernel/coq/hypot32c/FROZEN4.txt` | 059e8b7c835bce062e43dbf00c4ae220e241bc3c5dc88a3ff8423f3566282af4 |
+| `kernel/coq/hypot32c/HYPOT32C_Statement.v` | 28e7008a5222cf0a2ff8e9a6c1b208bf335043156e73d1ce6898ca9ba07398aa |
+| `kernel/coq/hypot32c/IEEE.v` | 3c29905feb6c5d216930d6564d3cb52293ef64c72cd4411b72ad5cac7e4a3704 |
+| `kernel/coq/hypot32c/Identity.v` | c2cd2b51ed595309d5327345c6121a782160cc710f05a5019dc48fe73e9cdac1 |
+| `kernel/coq/hypot32c/Model.v` | 7215f7776c2cd1df8be5ff66652959d049438f9d9e7f4fcd8d14cbaf4bc95364 |
+| `kernel/coq/hypot32c/gate.json` | 11734668915481780e587fd00efbba0021a6c37dde4b2d838fb8d8e81a137d5f |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_nan_any.v` | 0f6e631dea6da8507e3bab087985188eaeddd24baf58c16ee36f118d5f331073 |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_no_correction.v` | c31c2016240f8283887c3ffca4520d4ef0dd85288a6985cc33905059a463ee95 |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_overflow_late.v` | dda587df714264df1b5b816f97e0a1abca4e7ddcc336f40f89ad6f9bf358b26b |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_sign_minus.v` | 459437a929cf6323aa8eb5698d39234bdef289241978a883a9be62082b5604e7 |
+| `kernel/coq/hypot32c/plants/HYPOT32C_Statement_wrong_way.v` | 70b521b46c64c0363dba3598cb53b878ad3678b5b97b3a6faf083c6d0b743ca3 |
+| `kernel/coq/hypot32c/plants/IEEE_admitted_top.v` | d8461864ceed019a0db0562363d60f080d7fd7a43c9526d69941dd25553812fb |
+| `kernel/coq/hypot32c/plants/IEEE_guard.v` | c735e7ab7d484eaefc3c4e07ddcad3b1785cd0e0acef811bff3150a031fb031b |
+| `kernel/coq/hypot32c/plants/IEEE_other_statement.v` | 28c08e6d0cf1c93d04b43ec0c06466972b7cf76e2b8514aefc6f325a83932657 |
+| `kernel/coq/hypot32c/plants/Model_axiom_model.v` | b301371e91d0cc9e89a8687980cefaf19e1a08befb78d8b5c1259f3022221cbc |
+| `kernel/coq/hypot32c/plants/Model_no_step.v` | f41d22005365c617e00661d98a222adc7b595528548116db5266f19a47809306 |
+| `kernel/coq/hypot32c/plants/make_plants.py` | 5967b94cb47a78ae3d670b86507750892bda542e6d32b2e590c54e5cac064874 |
+| `THEOREMS.md` | 8648c27a6ef9bc86c02dc9e472c148abc204dd8b41234c78ac060bc8397f34b4 |
+| `kernel/coq/ANCHORS.md` | f598390ee830cbda09a25cd13fdd1551a410fdec8877d4463b9bc2fc3687ada0 |
+| `BOUNDARIES.md` | f31a370d3c02756caf9a9c9801405c5882f93dece5d3928742d349b3b23e77d3 |
+| `tools/ci/tests/PREDICTIONS-inventory-24.txt` | d6002b684dc084ab276ba964743c822657fe8d0a75ec048d72f0ddee7c3ae357 |
+| `tools/ci/tests/test_inventory.py` | f853bda01d1f72f59f5f13ff3d9c34961d710169dda08b3f50e92ca21d1f4b68 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-15.txt` | 7d357e0be45a57532049f85741d869b99831af076c1c60c126904b9da654aa22 |
+| `tools/ci/tests/test_check_gate_log.py` | b1d8b3e0ddaeec7d755af216e43daa9b7ac06583193059410088522794c8888b |
