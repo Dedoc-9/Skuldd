@@ -2962,3 +2962,51 @@ The first table lists the new file with its sha256; the second each changed file
 | `docs/engineering/DXSQRT32.md` | 9085e0d92529b3dc7169281dc8601de9cea80f068dd7b693009ec0123534176c | 9ec641b1b9f2cb0f80c19c713e729db28cef127e5a70367093531d579d0577dd |
 | `docs/engineering/GPU-BIT-EXACTNESS.md` | ab50046d66f2b0801185d38d5fa0b20c1c1b842b88fc63633dc444e289e3b636 | df8c4a72ccfc9ac4b1de0574e5f0134860499f37db686d618e26be70ba517dfe |
 | `docs/engineering/SINCOS32C.md` | 1d5d4f590c432d86416b47c2dc218e5832bf670c5ec95b62d6ff394f773b462c | 809ea987c1b877c7b704defda831d47ae8b58f85f506ffbc21503165e8e4a7aa |
+
+## The long gate's split check reads the whole output, and notes stand beside files that stay (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the third of five entries. The kernel's own scripts:
+
+- `kernel/longgate/sincos32c/check_split.py`: the row on axioms reads the whole output with the gate's own reader;
+  before, it read as far as the first line that is no axiom, and Coq's "logic is inconsistent" after it passed. A
+  console that names no Coq version, a negative test ended by a time limit, and a missing folder no longer pass or end
+  with a traceback;
+- `kernel/hardening/features/`: `feature_row4.py` without `--list` refuses a file that is no `.v` file; before, a freeze
+  list given there was scanned as if it were a source, and held. `identity_check.py` and `identity_check2.py` end with
+  exit 1 when a file differs; before, with 0.
+
+Notes beside files that keep their bytes:
+
+- `kernel/coq/orl/README.md` (new): how to run the modes of `emit.py` and `emit2.py` that no gate runs, in a copy
+  outside the tree; that the hash in the sweeps' last line is the C text's, not the program's; the numbers of inputs to
+  compare; what a log that was cut makes of later runs; the names that `sweep.exe` knows;
+- `kernel/longgate/sincos32c/README.md`: the long gate's tree goes outside this repository, and how to tell a good run
+  of `lg_in.sh`, which ends with exit 0 whatever failed: its two controls must end with exit 1, which a time limit does
+  not give;
+- `kernel/records/rayline7/README.md` and `kernel/records/INDEX.md`: running the sealed files again; what rayline7's
+  sweep notices of its output file; the flags with which `ib32_caller.c` must not be built; which runners are for
+  Windows; the build line of `sweep_fc2.c`.
+
+The changed `check_split.py` was tried on made-up consoles only, by its new test, `tools/ci/tests/test_check_split.py`;
+its first real one is the next long gate's. `check_split.py`, the README beside it, `feature_row4.py` and the four files
+of `tools/ci/tests/` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new
+digest after review. Nothing in `kernel/coq/gate/` changes. The first table lists the new files with their sha256; the
+second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/coq/orl/README.md` | 017fa07ac0b6f575806ee615204f61916d3598c6a697c21cee229cad46de0e5c |
+| `tools/ci/tests/PREDICTIONS-check_split.txt` | 39017f388d8dcbf0531e4f1a11587d4a642c53257d1ed20026f8cec58858d893 |
+| `tools/ci/tests/PREDICTIONS-row4-addendum5.md` | 8ceb0aa59f84db205f8a99aa26fea6f967adcea0b104f242a039c9a09f08bd6e |
+| `tools/ci/tests/test_check_split.py` | cec5c3675842b7cd5046a6e5026929394c304eb65d1421b9cafa99d0272d6651 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `kernel/hardening/features/feature_row4.py` | 8bc817c866f8912c30c2ca357e5f4c3ecbe535ce380f89dc1859081ecf4e5262 | ee93eb7b6337e76f4d46614115407a557bd8abb5d433dd32c40a17bd9f8eb379 |
+| `kernel/hardening/features/identity_check.py` | dce524a0c69e5127392d22d047329da2a955d0e7243e19644967853fc3f62298 | e97d22faff3d99c71484e851bb100cd48c9fb4b87ee11f0080f8ae87d0db4641 |
+| `kernel/hardening/features/identity_check2.py` | f8897ff7b734784eb5632e64c498a1ceb1e23446908e5725f41bdd2bf536dbf0 | 1f51e29c4134dbb352567da6d78f7e26466900eb00bd01681395a93568258d20 |
+| `kernel/longgate/sincos32c/README.md` | d647bd2d68ce2fb0db78b29252d52fb818090392fbf92e14620182f4747f3c25 | 67c63e117be1db1d97719887e713a3a9a62bf2b759fe2d131693ce9e73d78d77 |
+| `kernel/longgate/sincos32c/check_split.py` | 853f8439d29cb25c36f5a1b182060c0995de89311baa0699966544ce9a051a69 | 07ff97d67633118cb7915738190b1a8dca1fe3705d37bd0e099b25157ad5ec12 |
+| `kernel/records/INDEX.md` | 2d3129246e6e8d1f333b2ae94168956b356487cf05248dfff767b89427c4aac9 | 57870ffcb2e86f9150dc6b0ce4b5c0a8c20acce456a8c58aa49a86a73bbfc3fd |
+| `kernel/records/rayline7/README.md` | 36dccc782c0d63c765be6e87130dbe0fef114a819fbcb6e35c45576a569cba2e | 8b7659ccd5ea28870570a8a143faf0d26daa3aed6f42dc6e6d68df6f62f15cbd |
+| `tools/ci/tests/test_feature_row4.py` | fb64dc94562bafc44d3db57028d6550a92fca97a9fb68a315229dfc86207b45f | 4f8d3842236fb3c8251fd8319ce899f6f5baf82b343d2d4e9c60136611090d0f |

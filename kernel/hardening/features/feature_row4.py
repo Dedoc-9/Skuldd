@@ -55,7 +55,8 @@
 # separator joins a comment and an entry into one line that version 3 reads as two), and every line is empty, a comment
 # ("#") or "<sha256>  <path>" with a plain relative path (no empty, "." or ".." part, no backslash, colon or leading
 # "/"), no path is listed twice, and at least one .v file is left to scan once the plants are left out (a path holding
-# "/plants/", as version 3 decides); without --list, no file is given twice. Then one row per .v file, sorted by path:
+# "/plants/", as version 3 decides); without --list, each file's name ends in ".v" (so a list given without --list is
+# refused, and not scanned as if it were a source) and no file is given twice. Then one row per .v file, sorted by path:
 # the file is read and is UTF-8, with --list its sha256 equals the listed one, and no refused construct occurs. Each
 # occurrence is printed on its own REFUSED line under its file's row; the allowed constructs version 3 reports, and
 # Class declarations, are counted on one line before the verdict.
@@ -272,6 +273,8 @@ def main(argv):
             print(USAGE); return 2
         problems, entries, nplants, seen = [], [], 0, set()
         for rel in rest:
+            if not rel.endswith('.v'):
+                problems.append('%s is no .v file (a freeze list goes after --list)' % show(rel)); continue
             if rel in seen:
                 problems.append('%s is given twice' % show(rel)); continue
             seen.add(rel); entries.append((rel, None))

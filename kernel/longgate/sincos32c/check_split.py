@@ -26,9 +26,10 @@ Rows (each "ok" or "FAIL" with its detail), then one verdict line, the last:
   IMAGE     every console names one and the same image id, and one coqc version
   KEPT      the assembly printed "kept" for each of the 160 slices and compiled none
   ASM       the assembly's CRQ_Slices.v compiled with exit 0
-  PA        its output holds one Axioms block naming exactly the axioms of kernel/coq/gate/expected-pa-flocq4.txt
-  PROBE     LG2_Probe exit 0 and LG2_ProbeNeg exit not 0
-  CANARY    canary true exit 0 and canary false exit not 0
+  PA        its output is one Axioms block naming exactly the axioms of kernel/coq/gate/expected-pa-flocq4.txt, and
+            nothing else, as the folder gate's own reader (kernel/coq/gate/strict_read.py) reads it
+  PROBE     LG2_Probe exit 0 and LG2_ProbeNeg exit 1, coqc's own refusal (not a time limit's 124 or a kill)
+  CANARY    canary true exit 0 and canary false exit 1, likewise
   END       every part printed part-end and the assembly lg-end
 Last line: "LONG GATE SPLIT HELD: n of n rows" (exit 0) or "LONG GATE SPLIT RED: k of n rows failed" (exit 1);
 "LONG GATE SPLIT REFUSED: ..." (exit 2) on a missing input.
@@ -45,7 +46,6 @@ import sys
 
 sys.dont_write_bytecode = True
 COMPILED = ('.vo', '.vos', '.vok', '.glob', '.aux')
-NAME_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_.']*) :(.*)$")
 LG = 'kernel/longgate/sincos32c'
 
 
@@ -76,10 +76,6 @@ def block(con, name):
     return d
 
 
-def norm(s):
-    return ' '.join(s.split())
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', required=True)
@@ -101,7 +97,12 @@ def main():
         for f in ('FILES.txt', 'lg_in.sh', 'SLICES-SHA256.txt'):
             expect[f] = sha(read(os.path.join(a.root, LG, f)))
         asm = lines(a.assembly)
-    except (OSError, ValueError) as e:
+        folders = sorted(os.listdir(a.parts))
+        gate = os.path.join(a.root, 'kernel/coq/gate')
+        sys.path.insert(0, gate)
+        import strict_read
+        axioms = strict_read.expected_pa(os.path.join(gate, 'expected-pa-flocq4.txt'))
+    except (OSError, ValueError, ImportError) as e:
         print('LONG GATE SPLIT REFUSED: %s' % e)
         sys.exit(2)
     slices = sorted(p[len('sincos32c_clear/'):-2] for p in listed if not p.endswith('/CRQ_Slices.v'))
@@ -115,7 +116,7 @@ def main():
 
     # PARTS
     parts, bad = {}, []
-    for d in sorted(os.listdir(a.parts)):
+    for d in folders:
         if not d.startswith('part-'):
             continue
         fam = d[len('part-'):]
@@ -218,14 +219,16 @@ def main():
             len(ndefs), len(parts), len(vals), (afin or 'absent')[:16]))
 
     # IMAGE
-    ids, vers = set(), set()
+    ids, vers, n_ver = set(), set(), 0
     for name, con in consoles:
         ids.update(l.split(' ', 1)[1] for l in con if l.startswith('host-image-id '))
-        vers.update(l for l in con if l.startswith('coqc-version '))
+        v = [l for l in con if l.startswith('coqc-version ')]
+        vers.update(v)
+        n_ver += len(v) == 1
     n_id = sum(1 for _, con in consoles if sum(1 for l in con if l.startswith('host-image-id ')) == 1)
-    row('IMAGE', n_id == len(consoles) and len(ids) == 1 and len(vers) == 1,
-        '%d of %d consoles name one image; distinct ids %d, coqc versions %d' % (
-            n_id, len(consoles), len(ids), len(vers)))
+    row('IMAGE', n_id == n_ver == len(consoles) and len(ids) == 1 and len(vers) == 1,
+        '%d of %d consoles name one image, %d one coqc version; distinct ids %d, versions %d' % (
+            n_id, len(consoles), n_ver, len(ids), len(vers)))
 
     # KEPT
     kept = [l.split()[1] for l in asm if re.match(r'^slice \S+ kept$', l)]
@@ -238,47 +241,22 @@ def main():
     row('ASM', len(asm_ok) == 1, asm_ok[0] if asm_ok else 'no "exit 0" line for CRQ_Slices.v')
 
     # PA
-    want = sorted(norm(l) for l in lines(os.path.join(a.root, 'kernel/coq/gate/expected-pa-flocq4.txt')) if l.strip())
     b = [i for i, l in enumerate(asm) if l == '==== CRQ_Slices.v output begins']
     e = [i for i, l in enumerate(asm) if l == '==== CRQ_Slices.v output ends']
-    got, nblk = [], 0
+    pa_ok, got, viol = False, [], ['the output was not found between its two marker lines']
     if len(b) == 1 and len(e) == 1 and b[0] < e[0]:
-        part = asm[b[0] + 1:e[0]]
-        nblk = part.count('Axioms:')
-        cur = None
-        on = False
-        for l in part:
-            if l == 'Axioms:':
-                on = True
-                continue
-            if not on:
-                continue
-            m = NAME_RE.match(l)
-            if m:
-                if cur:
-                    got.append(norm(cur))
-                cur = l
-            elif l.startswith('  ') and cur:
-                cur += ' ' + l
-            else:
-                if cur:
-                    got.append(norm(cur))
-                cur = None
-                on = False
-        if cur:
-            got.append(norm(cur))
-    row('PA', nblk == 1 and sorted(got) == want,
-        '%d Axioms blocks; %d axioms named, %d expected; %s' % (
-            nblk, len(got), len(want), 'equal' if sorted(got) == want else 'not equal'))
+        pa_ok, got, viol = strict_read.read_pa_only('\n'.join(asm[b[0] + 1:e[0]]), axioms)
+    row('PA', pa_ok, '%d axioms named, %d expected; %s' % (
+        len(got), len(axioms), 'equal' if pa_ok else '; '.join(viol)))
 
     # PROBE and CANARY
     def code(pat):
         v = [l.rsplit(' ', 1)[1] for l in asm if re.match(pat, l)]
         return v[0] if len(v) == 1 else None
     p1, p2 = code(r'^probe LG2_Probe exit \d+$'), code(r'^probe LG2_ProbeNeg exit \d+$')
-    row('PROBE', p1 == '0' and p2 not in (None, '0'), 'probe exit %s, its negative twin exit %s' % (p1, p2))
+    row('PROBE', p1 == '0' and p2 == '1', 'probe exit %s, its negative twin exit %s' % (p1, p2))
     c1, c2 = code(r'^canary true exit \d+$'), code(r'^canary false exit \d+$')
-    row('CANARY', c1 == '0' and c2 not in (None, '0'), 'canary true exit %s, false exit %s' % (c1, c2))
+    row('CANARY', c1 == '0' and c2 == '1', 'canary true exit %s, false exit %s' % (c1, c2))
 
     # END
     nend = sum(1 for f in parts if any(l.startswith('part-end at ') for l in parts[f]))

@@ -22,8 +22,9 @@ print lands with it.
 
 ## How it is run
 
-1. `python3 -B kernel/longgate/sincos32c/make_tree.py . TREE` (any folder TREE that does not exist). Its last line
-   is `LONG GATE TREE MADE: ...` only when the 161 outputs equal the list.
+1. `python3 -B kernel/longgate/sincos32c/make_tree.py . TREE` (any folder TREE that does not exist, outside this
+   repository: `tools/check_manifests.py` fails on files left in it). Its last line is `LONG GATE TREE MADE: ...` only
+   when the 161 outputs equal the list.
 2. In an image with Coq 8.20.1 and Flocq 4.2.1 (`ci/mathkernel/Dockerfile` builds CI's; the authors' has no recipe in
    this tree), with TREE mounted at `/work`, writable, `--network none`: `sh /work/lg_in.sh /work 3`. The assembly's
    output ends with `Print Assumptions CRQ_CLEAR_proved`, which must name the tier's four axioms
@@ -31,9 +32,17 @@ print lands with it.
    as a term, the constant `CRQ_CLEAR` of `sincos32c/CRQ_Clear.v`, and that its twin against `True` fails. The canary
    checks that a slice's check closed by the virtual machine is accepted when it says `= true` and refused when it says
    `= false`.
-3. Read the console: `lg_in.sh` exits 0 whatever Coq says. The run held if the assembly named those four axioms and no
-   other; the 19 files, the 160 slices, `CRQ_Slices.v`, `probe LG2_Probe` and `canary true` each say `exit 0`; and
-   `probe LG2_ProbeNeg` and `canary false` do not.
+3. `lg_in.sh` gives no verdict: it ends with exit 0 whatever failed (2 only when the folder is missing), and the
+   checker its header names, `check_lg.py`, is not in this tree. Start it by its full path, as above (by a relative
+   one it may find no slice), keep what it prints in a file, here `console.txt`, and ask:
+
+       grep -c "^coqc .* exit 0 " console.txt      # must print 20: the 19 files and the assembly
+       grep -c "^slice .* exit 0 " console.txt     # must print 160
+       grep -E " exit [1-9]|^(coqc|slice) .* (timeout|absent|kept)|^lg-skip" console.txt
+
+   The last must print two lines and no more, `probe LG2_ProbeNeg exit 1` and `canary false exit 1`: Coq has to
+   refuse those two, and another number shows nothing about them (124: the time limit; 137: a kill). The axioms are
+   read as step 2 says.
 
 ## Where and how often CRQ_CLEAR was checked
 
@@ -59,7 +68,7 @@ request checks it.
   "LONG GATE SPLIT HELD: 13 of 13 rows" (`kernel/records/sincos32c/hosted-1/verdict.txt`).
 
 What this does not show: that CRQ_CLEAR is what SINCOS32_CR needs (that is the proved implication, in CI); that the
-recheck by `coqchk` holds on a second host; that `make_tree.py` and `check_split.py` catch a fault (no test plants
-one); anything on another host or image.
+recheck by `coqchk` holds on a second host; that `make_tree.py` catches a fault (no test plants one; for
+`check_split.py`, `tools/ci/tests/test_check_split.py` does); anything on another host or image.
 
 </details>

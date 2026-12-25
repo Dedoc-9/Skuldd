@@ -61,6 +61,30 @@ sweep compute the statement's definitions is ARGUED, not proved.
 - `consoles/sweep-full-run1.txt`, sha256 a35c61190c9a4e7db85af039df7ea53a3e3a0401264472c6258764bbaa0527ef: from
   `../pioneer1/runs/sweep-full-run1.txt`.
 
+## If you run these files again
+
+Added on 2026-12-24. The files keep their bytes; these are the things that their own texts leave out or get wrong.
+
+- `sweep/sweep.c`. From the repository's top folder, with nothing written into the tree:
+
+      clang -std=c99 -O2 kernel/records/rayline7/sweep/sweep.c -o ../sweep.exe
+      ../sweep.exe ../list.txt
+      ../sweep.exe ../planted.txt 4294967296 plant
+
+  The first says `passing 120`, its list is `words/sweep-full-words-run1.txt`, byte for byte; the second says 141.
+  With `plant`, LIMIT must be given, and in plain digits. `sweep.exe OUT plant` reads the word as LIMIT 0: it plants
+  nothing, tests nothing and ends with exit 0; `0x100000000` or `4,294,967,296` as LIMIT tests 0 or 4 words. A whole
+  run says `SWEEP words 4294967296`.
+  The program does not notice a write that failed (a full disk): look at the list, not at the exit code. When it
+  cannot open OUT, it ends with exit 4 and prints nothing.
+  Its check of the odometer reads the digits, not the table beside them that the test uses, so it does not see an
+  error there: what tells a good run is that its list equals the recorded one.
+- `law/model.py` with `PLANT=nof4`: the law's lines differ (the row of 5 points), but `audit` does not, though the
+  file says that it must. It leaves its comparison with the F_4 coordinates out when the plant is on, and says HELD.
+- `law/gen_law.py` plants only for `--plant z3`, two words, in lower case; that law has 129 clauses. For any other
+  name it prints that name after PLANT and writes the law without a plant (128 clauses), and it drops options that
+  it does not know, `--plant=z3` among them, without a word.
+
 ## Where the statement's two pioneer1 sources are found here
 
 The header of `kernel/coq/rayline7w/RL7_CODE_Statement.v` names two files by their scratch paths in pioneer1's

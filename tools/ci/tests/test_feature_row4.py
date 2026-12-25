@@ -4,7 +4,8 @@
 # kernel/hardening/features/PREDICTIONS-row4-2026-11-18.md, which were written before any run of feature row 4, and to
 # the P1 tables of tools/ci/tests/PREDICTIONS-row4-addendum1.md, PREDICTIONS-row4-addendum2.md,
 # PREDICTIONS-row4-addendum3.md and PREDICTIONS-row4-addendum4.md (the plants added after the third, the fourth, the
-# fifth and the sixth review, each written before their first run); a case is named in one table only.
+# fifth and the sixth review) and PREDICTIONS-row4-addendum5.md (a list given without --list), each written before
+# their first run; a case is named in one table only.
 # Standard library only (Python 3.12 or later). It writes only in a temporary folder, which it removes.
 #
 #   python3 -B tools/ci/tests/test_feature_row4.py
@@ -45,7 +46,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 FEATURES = os.path.join(ROOT, 'kernel', 'hardening', 'features')
 PREDICTIONS = (os.path.join(FEATURES, 'PREDICTIONS-row4-2026-11-18.md'),
                os.path.join(HERE, 'PREDICTIONS-row4-addendum1.md'), os.path.join(HERE, 'PREDICTIONS-row4-addendum2.md'),
-               os.path.join(HERE, 'PREDICTIONS-row4-addendum3.md'), os.path.join(HERE, 'PREDICTIONS-row4-addendum4.md'))
+               os.path.join(HERE, 'PREDICTIONS-row4-addendum3.md'), os.path.join(HERE, 'PREDICTIONS-row4-addendum4.md'),
+               os.path.join(HERE, 'PREDICTIONS-row4-addendum5.md'))
 REPORTED = '    reported, not refused (occurrences): '
 ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 ROW = re.compile(r'  (\S.*?) +(ok|FAIL)  (.*)')

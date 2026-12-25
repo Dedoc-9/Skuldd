@@ -259,6 +259,10 @@ independent of the authors: all are of one model family.
   -O2 -ffp-contract=off -DPLANT=k), the assembly of the first build scanned for x87 and FMA instructions, then each
   build run in order.
   Does not show: a run with another compiler or on another host.
+  To run it (added 2026-12-24): on Windows; it links without the `-lm` that Linux needs, and stops there at a
+  build. Give CONSOLE_DIR as an absolute path: with a relative one the verdict is not shown at the end (the exit
+  code and the console file are right). Delete `bin-RUN` beside the script afterwards: `tools/check_manifests.py`
+  fails on files left in the tree.
 - `kernel/records/bits32/BITS32-SWEEP-FROZEN.txt` (in this tree)
   sha256 11b2713b4a0ce6b7d7e0e48aa4c3f1b07ee4b32fd22525024396a5e05abca897
   Shows: the freeze list written before run1: the two files above and, under the tier root `kernel/coq`,
@@ -311,6 +315,11 @@ independent of the authors: all are of one model family.
   Does not show: that A1 and A2 hold on another processor; anything about a copy compiled into other code; its narrowing
   tested alone (the sweep reaches it through floor32 and ceil32 only, so results strictly between 0 and 1 in magnitude
   are never narrowed).
+  To use it (added 2026-12-24): never with `-ffast-math`, `-ffinite-math-only`, `-funsafe-math-optimizations`,
+  `-fno-honor-nans`, or `-fassociative-math` beside `-fno-signed-zeros`. The file refuses excess precision only: with
+  those flags it compiles without a word and returns wrong values with IB32_OK (clang 22.1.8). With
+  `-include kernel/runtime/mk_fpenv.h` on its compile line the compiler refuses the first two; clang for x86-64 Linux
+  does not announce the others, as that header says.
 - `kernel/records/ib32/ib32_sweep.c` (in this tree)
   sha256 e374402ed982c53a4641b7a3a3db3ae3fc4d70fb9a928461373fe79db5c679a2
   Shows: the sweep: each result's 32 bits compared with spec32 (copied byte for byte from
@@ -327,6 +336,9 @@ independent of the authors: all are of one model family.
   Does not show: a run with another compiler or on another host; that its verdict's counts, written in
   `ib32_sweep.c`, are the predictions file's (the runner checks that file by its sha256 only; that they agree is
   READ).
+  To run it (added 2026-12-24): on Windows. On Linux it stops at a build, for want of `-lm`, or ends with
+  `IB32 SWEEP FAILED: the caller's assembly rows` on the unchanged caller, since it finds the end of a function by
+  the `.def` lines of Windows assembly. Neither says anything about the caller.
 - `kernel/records/ib32/IB32-SWEEP-FROZEN.txt` (in this tree)
   sha256 b66a14e6f928ce2d4911ddd05dacc41714e8be6a584596c93ef58cc5a0355add
   Shows: the freeze list written before run1: the three files above and the predictions, and, under the tree root,
@@ -355,7 +367,11 @@ independent of the authors: all are of one model family.
 
 ## fclink: the sweep job's check on `kernel/coq/fclink/sweep_fc2.c` (`kernel/records/fclink/`)
 
-The program itself is frozen in `kernel/coq/fclink` (its `FROZEN.txt` and `FROZEN4.txt` record it).
+The program itself is frozen in `kernel/coq/fclink` (its `FROZEN.txt` and `FROZEN4.txt` record it). The build line in
+its header lacks the four counts, and without them the compiler stops. The whole line, with the counts that the check
+below gives (added 2026-12-24):
+`clang -O2 -ffp-contract=off -DWANT_F=0 -DWANT_C=0 -DNEGZ_F=1 -DNEGZ_C=1065353216 sweep_fc2.c`, and on Linux `-lm`
+after it.
 
 - `kernel/records/fclink/local-fclink-run1.txt` (in this tree)
   sha256 39a997d8a41b46799d14de820a5072e2307a3792ce534d21a222f7d32f8968fc
