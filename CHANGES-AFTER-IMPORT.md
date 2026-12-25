@@ -3599,3 +3599,31 @@ first table lists the new files with their sha256; the second each changed file 
 | `kernel/records/examples/SHA256.txt` | c8fd180ee28c96d1fca22cd915784437201ce642b5818c5c6e06d65fb954434c | 3ff419e29a07089d1fd0252423ae523db48a402882c8d7cbd48588fbfb7a982e |
 | `kernel/records/examples/plants.json` | 10c2601e93e71fb8d1e6a43720bb76cd4edefaab5f50f4ce5a8d3fd222e79e77 | c2bcedcfe9f16ab1128d125753253d35e8ebfdf96891f4673c88974373d2a910 |
 | `tools/ci/EXAMPLES.txt` | 7e944ca1d7629d62063d5e487dbc38ce2f365f8e348b01821d164a9a2354826a | cf0a9950cd45bb459f3dafb7fe186fbc8730c1dc6f532afb666c83b9a8f7e940 |
+
+## What ran on GitHub for the first time with the last landing (2026-12-25)
+
+No statement, proof, freeze list, gate or program changes. The commit 6733816c, the head of pull request #23, ran on
+GitHub in run 51771190366 of `mathkernel-linux.yml` (push) and 51771195292 (pull request), and every gate, 33 of 33,
+held in both. The job `examples`, the check of the page on `crql.h`, the present version of the floating-point guard
+and the drift check at Verðandi's commit 5dead7f had not run there before; all of them held.
+
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: a row for that run, and what ran for the first time, with its counts;
+- `BOUNDARIES.md`: rows B091, B092, B095, B101, B152 and B153 said that a check had not run on GitHub, or named an
+  older version of it; they name this run now. Row B152 still says what has not run there: the two newest files of
+  examples;
+- `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md` and `kernel/notes/LIMITATIONS.md`: the
+  lists of what GitHub's runners repeat.
+
+READ in the jobs' logs and through GitHub's API on 2026-12-25. A run speaks only for its own commit.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes. The table lists each changed file with its sha256
+before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 03221c65b36fb7a0a67315ba2664a43b5d6875fa0a47f02023ea85d0a9c1492c | e09ea7805f00097b9ff681cb1a5db8395a94dbcc3c31c696dc45c0dabe0f6846 |
+| `README.md` | b7b62142cb48dc1e9bbc7adcd72b33799da4f40b40b45b14db1189039ec41ce4 | 840f7c5332720ac17db87eb0e82919180645d40c77ab6180f21b89db793f9ce3 |
+| `docs/GUARANTEES-LEDGER.md` | a36fe1380056e27f4c81faa8ff1f72fd4be1ab79de9fa076522d060b3b94501a | f611e8d341cd25b14a786a9d8191be1b8fe307c7bf21bc28388aaae6cbeb85e9 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | e4d3cc3aeb324ed2da1fe7e82ff8d220f5109f36259c543163aface2d6b18353 | 52612d0d6056fbd9f3eb3c1fe2ee7178ba4edcb6faf4aa412e0b4725c749bb3c |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 1be9b585ea9fb319552cc96c325fdc5b9b524ea8c73646865e526e30945d76bd | f836cd8f7934c35a1627f1b3ae11fc5f76dac31f892c8c04c80f4e1aeea4551f |
+| `kernel/notes/LIMITATIONS.md` | 0fe69174ed52b9e98fb1380a8a243a10a3f99d83b54416599a073d0d3b0c805d | 0e139152b85c4de19c3ede063087fcf808f18403b863d101739a87fc09ca9f7b |

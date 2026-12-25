@@ -1158,7 +1158,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   measured ranges
 - Kind: layer
 - Covers beyond: the prototype check, which reads the register first, held its rows on one Windows host, the exception
-  plants among them, and, in its version of 2026-12-04, on GitHub's x86-64 and arm64 runners (MEASURED,
+  plants among them, and, in its version of 2026-12-25, on GitHub's x86-64 and arm64 runners (MEASURED,
   `kernel/runtime/README.md` and `docs/engineering/MATHKERNEL-LINUX-CI.md`; arm64's exception plants: row B092); the
   DirectX host runner `demo/dxsqrt32/s1gpu3.c` calls it first and, as first written, refused with exit 4 each of the
   five conditions and one pair planted on its CPU side on one Windows host (MEASURED once, sixteen rows with
@@ -1179,8 +1179,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: input class
 - Covers beyond: what clang announces for each target (MEASURED, `docs/GUARANTEES-LEDGER.md` section 3); an unmasked
   inexact, underflow or denormal exception reported as traps alone, the register left as planted, since the check
-  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`, and, in
-  the version of 2026-12-04, on GitHub's x86-64 runners, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`, and on
+  GitHub's x86-64 runners, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
 - Grade: MEASURED
 - Proof again: never: a check of a running program's state cannot see code compiled elsewhere
 
@@ -1223,11 +1223,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Covers beyond: their consoles (MEASURED, `kernel/hardening/big106/runs/big1-console.txt`,
   `kernel/hardening/examples/runs/ex2-console.txt`, `kernel/hardening/plants/runs/refute4-console.txt`,
   `kernel/hardening/r7-probes/narrow1-console.txt`); all of them compiled again, each held to its claim and its axioms
-  (MEASURED on one host, 35 of 35 rows, `kernel/hardening/runs/check_examples-run2-console.txt`); the CI job that does
-  this on every push, which has not run on GitHub yet (NOT_MEASURED); that +2^106 is the only input of size 2^23 or
+  (MEASURED on one host, 35 of 35 rows, `kernel/hardening/runs/check_examples-run2-console.txt`), and by the CI job that
+  does this on every push, on GitHub at 6733816c (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`); that +2^106 is the only input of size 2^23 or
   more that the kernel's rounding to a whole number changes (MEASURED by the exhaustive run,
   `docs/paper/SYSTEM-GUARANTEES.md` section 5.4)
-- Grade: MEASURED, NOT_MEASURED
+- Grade: MEASURED
 - Proof again: Push B or later: the general lemma comes with the law's proof (row B050)
 
 ### B096 Plant labels
@@ -1384,11 +1385,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, each with its classification row, none ahead on the original's (MEASURED, `tools/ci/drift.py`,
   console sha256 9f6e166cacbd165caa08cc30f0cb45ab9518cc0b400d35bf6617d097b57eee01); that measurement is of that
   pin, and the re-pins since are the dated notes in `PROVENANCE.md`; on the pin 1e25935 the drift check held on GitHub
-  at adb87cec and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 5dead7f, it
-  held on the computer on which this change was made (MEASURED, console sha256
-  02481704a1dcdb87e9fece8b5f18743b3292d163d0fdbdf0111660f1d20abb3d, not in this tree) and has not run on GitHub yet
-  (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  at adb87cec and at cc98e14c, and on the present pin, 5dead7f, at 6733816c (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -1803,8 +1802,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   `kernel/records/examples/plants.json`;
   `kernel/records/examples/console-1.txt` is an earlier run, without the two newest files); the files compiled
   again with those of row B095, each held to its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
-  `kernel/hardening/runs/check_examples-run4-console.txt`); the CI job that does this second check on every push, which
-  has not run on GitHub with these files yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
+  `kernel/hardening/runs/check_examples-run4-console.txt`); the CI job that does this second check on every push held on
+  GitHub at 6733816c with 36 of the 38 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`) and has not run
+  there with the two newest yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's
 
@@ -1820,14 +1820,14 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Covers beyond: clang 22.1.8 on one Windows host and GCC 14.2.0 under Linux on the same one (MEASURED on 2026-12-25,
   consoles sha256 af90eabdf3d3c97e10b8588e752aa46d9b6ad54da245d09d2057fc575acd7517 and
   713e0aabcb062506ca79963b83a2704d4bf8a4058e5c0a2a9c33078b894f0da7, not in this tree); the job dxmc, which repeats it
-  with GCC and clang on x86-64 and arm64 at every change (`demo/sincos32c/check_page.py`) and has not run on GitHub with
-  these files yet (NOT_MEASURED); of thirteen faults planted in the constants and the text the check sum saw twelve, the
-  three blocks saw four, and the thirteenth changed no answer that was tried (MEASURED on that host, console sha256
-  2d8d206c410970b620d5ea971ec9e730c777b4a3c058965711ba7994ed108417, not in this tree); what the page says of a C
-  library's sine and cosine (console sha256 a0ed9dd50a52f7f9ae48b5f39712c198beee09069334727c2feb5fb54503790d), of its
-  floor and ceiling where tiny numbers are read as zero (console sha256
-  6305e79c77fdd41d388e4775bc59d6b96358ff6262afa38c539ef5fe05e088b5), of the compiler's options and the time of a call
-  (consoles sha256 59039703d6f7621531f181f781e0a80124cc928481527d6c71aef56485b77ec6 and
+  with GCC and clang on x86-64 and arm64 at every change (`demo/sincos32c/check_page.py`) and held on GitHub at 6733816c
+  (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); of thirteen faults planted in the constants and the text the
+  check sum saw twelve, the three blocks saw four, and the thirteenth changed no answer that was tried (MEASURED on that
+  host, console sha256 2d8d206c410970b620d5ea971ec9e730c777b4a3c058965711ba7994ed108417, not in this tree); what the
+  page says of a C library's sine and cosine (console sha256
+  a0ed9dd50a52f7f9ae48b5f39712c198beee09069334727c2feb5fb54503790d), of its floor and ceiling where tiny numbers are
+  read as zero (console sha256 6305e79c77fdd41d388e4775bc59d6b96358ff6262afa38c539ef5fe05e088b5), of the compiler's
+  options and the time of a call (consoles sha256 59039703d6f7621531f181f781e0a80124cc928481527d6c71aef56485b77ec6 and
   6b448b4ae34c4c9b507284e0719681b55ddaff59f5a78cab6cd6902478add85b) and of an `int` of 16 bits (no console is named) is
   MEASURED on that computer only, outside this tree; the other 509 blocks with GCC or on arm64, and any other compiler
   or processor (NOT_MEASURED)

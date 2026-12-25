@@ -453,17 +453,18 @@ plants it is mutation testing (`docs/engineering/DXSQRT32.md`, rows C3 and C4).
 
 ## 9 Limitations and threats to validity
 
-One host ran everything that section 5 reports. On every push and pull request GitHub-hosted runners also run the
-folder gates against the owner's anchors, the source rows, the manifest check and, on x86-64 and arm64, the
-floating-point guard, the floor32/ceil32 sweep and the C step of `dxsqrt32`'s model check; the long gate of `sincos32c`
-runs there when it is started by hand. `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held (MEASURED). They
-add other machines and a second build of the same releases, not a second Coq release. One model family wrote and checked
-the statements, the proofs and the checks, and agreement within one family is corroboration, not proof. Coq's kernel and
-checker share one code base. MPFR, the compilers, the meaning in C of the text FCLINK's printer prints, and the printers
-to come are trusted. No reading of the statements by a human third party is on record, nor a secondary verification with
-acceptance by one, which would be useful further support. This tree holds no proof of the law of section 3. The benefits
-of section 6 are not measured. No GPU result is part of this guarantee; `docs/engineering/GPU-BIT-EXACTNESS.md` says how
-a GPU kernel can stay outside Direct3D's 32-bit floating-point latitude, and what one device measured.
+One host ran everything that section 5 reports. On every push and pull request GitHub-hosted runners also run the folder
+gates against the owner's anchors, the source rows, the manifest check, the examples and, on x86-64 and arm64, the
+floating-point guard, the floor32/ceil32 sweep, the C step of `dxsqrt32`'s model check and the check of the page on
+`crql.h`; the long gate of `sincos32c` runs there when it is started by hand. `docs/engineering/MATHKERNEL-LINUX-CI.md`
+lists runs that held (MEASURED). They add other machines and a second build of the same releases, not a second Coq
+release. One model family wrote and checked the statements, the proofs and the checks, and agreement within one family
+is corroboration, not proof. Coq's kernel and checker share one code base. MPFR, the compilers, the meaning in C of the
+text FCLINK's printer prints, and the printers to come are trusted. No reading of the statements by a human third party
+is on record, nor a secondary verification with acceptance by one, which would be useful further support. This tree
+holds no proof of the law of section 3. The benefits of section 6 are not measured. No GPU result is part of this
+guarantee; `docs/engineering/GPU-BIT-EXACTNESS.md` says how a GPU kernel can stay outside Direct3D's 32-bit
+floating-point latitude, and what one device measured.
 
 ## 10 Conclusion
 
