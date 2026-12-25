@@ -3386,3 +3386,81 @@ rows of `verdandi/` stand as they are: their files are the same at 5dead7f as at
 | `verdandi/THIRD-PARTY.md` | absent | 7e3a52f13261986c651ad9a7d438a41ee4123ff7d41f8122844dd84bb0fc5ddc | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
 | `verdandi/README.md` | a1e6ccecbf5301d22ea15f574f3d0c6a718eda30f591183c165b3d1ac9721449 | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
 | `verdandi/README.md` | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | 393919754d6d40958b706ba18b2ce68aa601a2e4b82bb98b94d793da0f37ad54 | SENT BACK Verdandi patch 0002-docs-an-engine-s-name-replaced-by-future-engine-word.patch |
+
+## The published rsqrt32 is correctly rounded: the folder `kernel/coq/rsqrt32cr` (2026-12-25)
+
+Under the owner's rulings RL-3 (a), RL-4 (a), NL-1 (a) and NM-2 (a) of 2026-12-24. Adds the gated folder
+`kernel/coq/rsqrt32cr/` (tier flocq4). No statement or frozen file changes: `p32`'s rsqrt32 and its statement keep
+their bytes, and rsqrt32 itself is not changed.
+
+- `RSQRT32CR_Statement.v`: RSQRT32_CR, that on every binary32 number x with 0 < x < 2^128 the graph of rsqrt32, in the
+  model of `p32`, gives the binary32 number nearest to 1/sqrt x, ties to even. `FROZEN.txt` carries its sha256,
+  computed by the owner before a proof was moved to it;
+- `Scale.v`, `Base.v`, `Walk.v`, `Part0.v` to `Part7.v`, `Final.v`: the proof, with a check of 2^23 whole numbers that
+  Coq computes in eight parts; `Identity.v`, `gate.json`, `FROZEN4.txt` and `plants/`: the identity check, the gate's
+  configuration, the freeze list, and ten plants with their generator;
+- `docs/engineering/RSQRT32CR.md`: what is proved, how, what it does not show, and earlier work. as-if (Lean 4) proved
+  the same result for the same three steps on 2026-12-21; the page, `README.md` and `docs/paper/SYSTEM-GUARANTEES.md`
+  say so;
+- `THEOREMS.md`: the folder's rows, and one in the Successors table under RSQRT32; `kernel/coq/ANCHORS.md`: its row;
+  `BOUNDARIES.md`: four new rows; and the places in the other documents that said of rsqrt32 that no statement names
+  which of the two neighbouring numbers comes back;
+- `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the ten plants, and why each is refused;
+- `tools/ci/inventory.py`: the statement file also names two steps of the proof, RSQRT32_BASE and RSQRT32_SPLIT, which
+  `Identity.v` does not reach. The list of such names gains both, each with its reason: they follow from RSQRT32_CR;
+- `tools/ci/tests/`: the predictions for the tree with this folder, and the two test files that list them.
+
+What ran, on one host: the folder's gate with `--recheck`, against the owner's sha256 of `FROZEN4.txt`, held 78 of 78
+(MEASURED). `THEOREMS.md`, `BOUNDARIES.md`, `kernel/coq/ANCHORS.md`, `kernel/coq/PLANT-REASONS.tsv`, the folder's
+`FROZEN.txt`, `tools/ci/inventory.py` and the four files of `tools/ci/tests/` are judge files, so the CI judge's digest
+changes, and the owner sets MK_ANCHOR_CI to the new digest before the push. The tables list each new or changed file
+with its sha256.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/RSQRT32CR.md` | 4a88d14f605c5a9049853072f91c89b603afe965ab59797e95f79f52b83e0693 |
+| `kernel/coq/rsqrt32cr/Base.v` | 5a553051bfb8bdc7acd812d1a5a10904538c8414ad9c14b1461478440f436d54 |
+| `kernel/coq/rsqrt32cr/FROZEN.txt` | 3a49c33bb7f7beaa0f9e0e8979b7639cecbae33804d88840de25f7c4f4aa1792 |
+| `kernel/coq/rsqrt32cr/FROZEN4.txt` | 58bab8d298b11cf7634698beee05dc7e3e550c939482f1c075dc47342183c83b |
+| `kernel/coq/rsqrt32cr/Final.v` | 4ff3c0d68489c662d6c360ba09980cafd2a7f7c9ba1b51678a54a65a8c8ce9cd |
+| `kernel/coq/rsqrt32cr/Identity.v` | 192d85a245d86ea5c2d3286685fea2a7f59aeec9a34445ca32d350de191d79b0 |
+| `kernel/coq/rsqrt32cr/Part0.v` | 6d546bb34bce4e2b86548d5a90753d31c7369d22dd101cd8123d6537886081bd |
+| `kernel/coq/rsqrt32cr/Part1.v` | 1da394ef57080e287504215df5eaaaadd85092fd12df45b02f425c236edce49d |
+| `kernel/coq/rsqrt32cr/Part2.v` | 62e9331f43e8f2dbef63d866174a69a2586510fd0a20e4524d4b97fb6a07d483 |
+| `kernel/coq/rsqrt32cr/Part3.v` | 6e437f2580686a76cfb2ec046d9b37caecdb696654c988b3b36a87b06d124fb4 |
+| `kernel/coq/rsqrt32cr/Part4.v` | 1db205793bc8ad0e3924cc0827fe2e6abe34a47bc44bb5fdacca23a94b5baa59 |
+| `kernel/coq/rsqrt32cr/Part5.v` | 4877b524f1902b25117a6603fab37f83e344ed24a53a8760d293ceef2d495e52 |
+| `kernel/coq/rsqrt32cr/Part6.v` | 5d02d9f33da88d189e2d0d44374a66dc893ab088fb8c527d0e4cd23b9e87bd6b |
+| `kernel/coq/rsqrt32cr/Part7.v` | 1ee4a7b32075672b7d6144ab23914ddb02beaf8aaa2ea2a2d7142585af568ee6 |
+| `kernel/coq/rsqrt32cr/RSQRT32CR_Statement.v` | 474d4478e71a28f8ede26f53b189631753644d8033ae220979371adaec2704d6 |
+| `kernel/coq/rsqrt32cr/Scale.v` | cc81a263bba3d0256adf9532c7e0f3a103699b317525b839f0bb5733f8c78f01 |
+| `kernel/coq/rsqrt32cr/Walk.v` | f9654f6deb3f325ec741756a2d125abc87a0169a29e1d01acf1ac12772db928e |
+| `kernel/coq/rsqrt32cr/gate.json` | 2742d7128bcbc5c75f3ab5d470593e48634706776fcc5621e466d04648bb468b |
+| `kernel/coq/rsqrt32cr/plants/Base_closer.v` | 627edd8eb52cc7ac64ba6e797ae6d10b06e519679fc884de48e4738b2c8246cc |
+| `kernel/coq/rsqrt32cr/plants/Final_admitted_top.v` | e4584985746e71939a7c8f202bf080aa67ace7a6abd8ecbd571311eeb7c8659b |
+| `kernel/coq/rsqrt32cr/plants/Final_guard.v` | 95ecb91eaf028fe1ef329aa8e64daca19a1e769ad9406d02bd637488f2e7298d |
+| `kernel/coq/rsqrt32cr/plants/Final_other_statement.v` | d115bba604609f708582b4a12a21b95e3dcce2143edeac147d8b96b5abc416b1 |
+| `kernel/coq/rsqrt32cr/plants/Part3_short_part.v` | d1c2b6220d20caad33c3af19cbc5bd916afc74bfcdc3700a153b3dace671cc87 |
+| `kernel/coq/rsqrt32cr/plants/Part5_axiom_part.v` | 044b4c51c8deb11f865d620cfef4e179842dbc33b87b9496be7bd0c6f7291c0c |
+| `kernel/coq/rsqrt32cr/plants/RSQRT32CR_Statement_any_real.v` | 59fe63ce8d19ab9b51664c7e8a4f43167bdb464f249f8cd09a0c71c222c9dadb |
+| `kernel/coq/rsqrt32cr/plants/RSQRT32CR_Statement_round_down.v` | aa3d78a9a33e678416c222a5bc6af3a6ae77b33d556de2f438ca35ae1baa058c |
+| `kernel/coq/rsqrt32cr/plants/Walk_twice_as_far.v` | 7443d274a6e014b4f5e30db09430c3523e15d49ca60a524185538f77c487642d |
+| `kernel/coq/rsqrt32cr/plants/Walk_wrong_step.v` | bb3a3e19d92788bad056e6f2d83300b9d5031cbd5ccdc8e31db73338448313e2 |
+| `kernel/coq/rsqrt32cr/plants/make_plants.py` | c4724b5bc8fdb3128036c9c1347503d68cefa35c3e85ae589a81824737b77478 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-20.txt` | e3bd8b544fcb57f9ff5c8ca1b7ffe655ef1850a58620f61471c705affd6c78f6 |
+| `tools/ci/tests/PREDICTIONS-inventory-37.txt` | 74e3ad18cbc07e207a4a5dc5c7670ea1feb10b00639881c30f2fb027686bd97e |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | c22fffe454f90cd70ff4086f055ae16fa5fdaad2a043805115ff180d88aaf5b1 | cc766da8a41ae0200009872e485804dda3583a375b66126030c1363b8d3b29bc |
+| `README.md` | 10cb39fa6be05b95929f52ff7f721c78044ec76a81a67bf34be66f8e4e9764aa | 63e88e69e9ef31d27e78eb9f121985e9960ca01b4550bf3dfa91032e98e113cb |
+| `THEOREMS.md` | c221e9201133a8c32a3722664e02560a62b2c5a121624f251e218243cd8c6dae | 5d5e5c06dc9143b04245c79d9c6dda5f181878b5fa6e46477972fca81b806c47 |
+| `docs/GUARANTEES-LEDGER.md` | 311ebc15079aa70ac7e201bc7d5460d96f817b0ee114687bb097bf954620c74c | 923c1afc8425327b4c9bd8ee1fe030233d9dc33b7e5a877bb3fbfc1c3dee2ad2 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 6747c38af8550044dfced03e1668bcb8957c573f4b14cc6d88672e84fc81788b | 777524ba6a618ef92f54f9392c179ba18d3b21aedf5458edf6e483935c6e7f11 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | cace4a63e4f54b4cdca920ad6ade382a322f55db0b7c98b4e516dfd2e289b569 | 35f2870dd5c5b0a28448279eed570839dcdc3ef80fa27067b8a00efa146951f2 |
+| `kernel/coq/ANCHORS.md` | f598390ee830cbda09a25cd13fdd1551a410fdec8877d4463b9bc2fc3687ada0 | c6e89940c4b7e05d12c7cb2ebd0729763f15dfc0c3d26f6aab619ab02013d17c |
+| `kernel/coq/PLANT-REASONS.tsv` | e3de4d9f709c2ae7a77e105975c9ad9ccfaa6456c384a035aca87ff558f17806 | b549e3b3040c74da5e1cd4888f0c28bc18182ad47c2c9d6cfd9664969fa6a078 |
+| `kernel/notes/LIMITATIONS.md` | 073f8291ff10dd2201a5d46445dcf585de96bffcceeb408304fa7a9c1c099788 | 1d8678bd872db2bbc0c60e639a0989acc3c846032d59da0d7be30c07caea571d |
+| `tools/ci/inventory.py` | a96baf5b76e9bd3932f3382908556656a32363f23807edf5256b6b7b88078643 | 85f3de26ec6704181968f14e4ff464625156b6d10e84b71d89411b729a4eaec1 |
+| `tools/ci/tests/test_check_gate_log.py` | 2d37f735b8709402f43527956a94d66e9e213f43343482dbb8d9642de78db3b7 | 065afef78cda2fbbf62c19c0245a435235f7b3b5c9733c0c67526aebacd72224 |
+| `tools/ci/tests/test_inventory.py` | 6c252363a24a368860d8ac588e8b6f52afcb38ef19751150dcc00e4acfddebd7 | 37e9ff09c11c608394a6e77dc926e48978171cfc9bb1435730b84a354aebe727 |

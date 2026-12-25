@@ -362,20 +362,21 @@ copied.
   by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc aims at
   correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision function, in
   four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the functions here that
-  are proved faithful only; `sqrt32` (`sqrt32cr`), `dxsqrt32`, `hypot32c` and, given the finite check CRQ_CLEAR,
-  `sincos32c` are proved nearest, ties to even. This kernel's bit-level rules for NaN, zero signs and intermediates,
-  for the turns kernel, are a law that is stated and measured, withheld from this tree and not proved in it.
+  are proved faithful only; `sqrt32` (`sqrt32cr`), `rsqrt32` (`rsqrt32cr`), `dxsqrt32`, `hypot32c` and, given the finite
+  check CRQ_CLEAR, `sincos32c` are proved nearest, ties to even. This kernel's bit-level rules for NaN, zero signs and
+  intermediates, for the turns kernel, are a law that is stated and measured, withheld from this tree and not proved in
+  it.
 - **Rounding proved by machine.** Others go further than this kernel. Every function that is proved faithful only here
-  (`exp32`, `log32`, `sin32`, `cos32`, `rsqrt32`) is proved correctly rounded in Lean 4 by Mathri
-  (github.com/lifthrasiir/mathri: four rounding modes; C is printed from the proved programs; lists of hard cases are
-  assumed, and an optional build proves those of the binary32 exp, log, sin and cos), as-if (github.com/phongndo/as-if:
-  to nearest, on definitions made from C and, by 25 December 2026, on the machine code of two builds, over models of the
-  instructions written by hand), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and Azurite
-  (github.com/mhogrefe/azurite: any precision, no limit on the exponent). as-if also proves that the three steps of
-  `rsqrt32` give the nearest result, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2 + 2^-15 ulp for an
-  exponential and a logarithm built like `exp32` and `log32`. rattle (github.com/anthropics/rattle), with a proof
-  assistant of its own, has all of them but 1/sqrt, sine and cosine up to 6.5 in size, and carries its theorems to
-  machine code.
+  (`exp32`, `log32`, `sin32`, `cos32`) is proved correctly rounded in Lean 4 by Mathri (github.com/lifthrasiir/mathri:
+  four rounding modes; C is printed from the proved programs; lists of hard cases are assumed, and an optional build
+  proves those of the binary32 exp, log, sin and cos), as-if (github.com/phongndo/as-if: to nearest, on definitions
+  made from C and, by 25 December 2026, on the machine code of two builds, over models of the instructions written by
+  hand), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and Azurite (github.com/mhogrefe/azurite:
+  any precision, no limit on the exponent). as-if also proves that the three steps of `rsqrt32` give the nearest
+  result (2026-12-21), as `rsqrt32cr` does here since, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2
+  + 2^-15 ulp for an exponential and a logarithm built like `exp32` and `log32`. rattle
+  (github.com/anthropics/rattle), with a proof assistant of its own, has these four, sine and cosine up to 6.5 in
+  size, and carries its theorems to machine code.
 - **In Coq, and earlier.** OpenSeCura (github.com/OpenSeCura/Library) proves the conversions, square root and rounding
   to whole numbers of a RISC-V unit equal to Flocq's, for every word, mode and flag. For binary64: MorphIQ Numerics
   (github.com/MorphIQ-Labs/morphiq-numerics) proves models of its exp and log correctly rounded, given published hard

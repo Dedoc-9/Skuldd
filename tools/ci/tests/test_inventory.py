@@ -1347,6 +1347,12 @@ CASES.update(CASES33)
 # file, whose bytes stay as recorded: it counts forty-seven planted changes and sixteen honest ones; they were
 # forty-four and twenty-two.
 PREDICTIONS += ('PREDICTIONS-inventory-35.txt',)
+# PREDICTIONS-inventory-37.txt, in SUPERSEDING, adds no case: written for the tree that adds the folder rsqrt32cr (the
+# fourth gate form), it predicts again the 12 cases of PREDICTIONS-inventory-24.txt, which name every gated folder,
+# with rsqrt32cr's row of the same kind, in folder order, before any of those cases had run on that tree, as its header
+# says.
+PREDICTIONS += ('PREDICTIONS-inventory-37.txt',)
+SUPERSEDING += ('PREDICTIONS-inventory-37.txt',)
 
 
 def files_added(*names):

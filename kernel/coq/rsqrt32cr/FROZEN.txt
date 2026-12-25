@@ -1,0 +1,2 @@
+# FROZEN of rsqrt32cr: the statement file, written before any proof was moved to it (2026-12-24). The sha256 below is the owner's, given on 2026-12-24 at 05:50:23 UTC and computed with Get-FileHash; each line is sha256, two spaces, path from the tree's root. A correction is a new file or a dated note beside this one.
+474d4478e71a28f8ede26f53b189631753644d8033ae220979371adaec2704d6  rsqrt32cr/RSQRT32CR_Statement.v

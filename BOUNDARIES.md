@@ -1829,3 +1829,48 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   or processor (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a compiler and a device are measured, not proved, inside the project (row B006)
+
+### B154 RSQRT32_CR: the model without overflow
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md`,
+  `docs/engineering/RSQRT32CR.md`
+- Stop: p32's rsqrt32 graph over Flocq's FLT model of binary64, in which nothing overflows
+- Kind: model
+- Covers beyond: the graph and its inputs are RSQRT32's, so what row B011 cites holds of it as it stands: on every input
+  of the statement the result is a finite binary32 number (`p32r.P32R_Statement.P32R`, its part RSQRT32_FINITE)
+- Grade: GATED
+- Proof again: now: that statement is gated in this tree
+
+### B155 RSQRT32_CR: the IEEE binary64 layer
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RSQRT32CR.md`
+- Stop: the statement speaks of the graph, not of IEEE binary64 arithmetic or of a program's text
+- Kind: layer
+- Covers beyond: Flocq's IEEE binary64 operations, in the graph's order, return a finite value that denotes the
+  graph's on every input of RSQRT32_CR (`ieee64.IEEE64_Statement.IEEE64`, its part IEEE_RSQRT32), so that value is the
+  nearest number, by an argument that no theorem of this tree states (ARGUED, `docs/engineering/RSQRT32CR.md`); from the
+  IEEE operations to a program's text: row B015
+- Grade: GATED, ARGUED
+- Proof again: later: a statement that joins IEEE64's rsqrt32 part and RSQRT32_CR is not drafted
+
+### B156 RSQRT32_CR: inputs outside the premises
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RSQRT32CR.md`
+- Stop: nothing is stated for 0, negative, infinite and NaN inputs
+- Kind: input class
+- Covers beyond: as for RSQRT32, nothing is recorded (row B013)
+- Grade: NOT_MEASURED
+- Proof again: later: no statement of the results outside the premises is drafted
+
+### B157 RSQRT32_CR: trust in a computation
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RSQRT32CR.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001); that no point halfway between two binary32 numbers lies too close to
+  1/sqrt x is proved by a computation over the 2^23 odd numbers between 2^24 and 2^25, in eight parts, run by
+  vm_compute when the proof is compiled and checked again by coqchk
+- Kind: trust
+- Covers beyond: the folder's gate rechecks every module with coqchk and refuses three plants on the walk: one that
+  asks for twice the distance, one part that stops a number early, and a wrong step (MEASURED on 2026-12-25, one console
+  kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)

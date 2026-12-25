@@ -1,0 +1,29 @@
+{"name": "RSQRT32CR", "tier": "flocq4", "deps": ["f32", "p32"],
+ "files": ["RSQRT32CR_Statement.v", "Walk.v", "Scale.v", "Base.v", "Part0.v", "Part1.v", "Part2.v", "Part3.v", "Part4.v", "Part5.v", "Part6.v", "Part7.v", "Final.v", "Identity.v"],
+ "identity": "Identity",
+ "statement": {"file": "RSQRT32CR_Statement.v", "sha256": "474d4478e71a28f8ede26f53b189631753644d8033ae220979371adaec2704d6"},
+ "generated": {
+  "rsqrt32cr/gate.json": ["rsqrt32cr/plants/make_plants.py", "json"],
+  "rsqrt32cr/plants/Walk_twice_as_far.v": ["rsqrt32cr/plants/make_plants.py", "plant", "twice-as-far"],
+  "rsqrt32cr/plants/Part3_short_part.v": ["rsqrt32cr/plants/make_plants.py", "plant", "short-part"],
+  "rsqrt32cr/plants/RSQRT32CR_Statement_round_down.v": ["rsqrt32cr/plants/make_plants.py", "plant", "round-down"],
+  "rsqrt32cr/plants/RSQRT32CR_Statement_any_real.v": ["rsqrt32cr/plants/make_plants.py", "plant", "any-real"],
+  "rsqrt32cr/plants/Base_closer.v": ["rsqrt32cr/plants/make_plants.py", "plant", "closer"],
+  "rsqrt32cr/plants/Walk_wrong_step.v": ["rsqrt32cr/plants/make_plants.py", "plant", "wrong-step"],
+  "rsqrt32cr/plants/Final_admitted_top.v": ["rsqrt32cr/plants/make_plants.py", "plant", "admitted-top"],
+  "rsqrt32cr/plants/Part5_axiom_part.v": ["rsqrt32cr/plants/make_plants.py", "plant", "axiom-part"],
+  "rsqrt32cr/plants/Final_other_statement.v": ["rsqrt32cr/plants/make_plants.py", "plant", "other-statement"],
+  "rsqrt32cr/plants/Final_guard.v": ["rsqrt32cr/plants/make_plants.py", "plant", "guard"]
+ },
+ "plants": {
+  "twice-as-far": {"replace": {"Walk.v": "plants/Walk_twice_as_far.v"}, "fails": "Part1", "text": "rsqrt32cr/Part1.v\", line 5, characters", "class": "a check", "what": "the walk asked for a distance of 2^23 in place of 2^22. Known false at m = 19677501, whose square has a multiple 5034742 away from 2^73; that is the least distance of all. Refused where the kernel computes the part that holds this m"},
+  "short-part": {"replace": {"Part3.v": "plants/Part3_short_part.v"}, "fails": "Final", "text": "rsqrt32cr/Final.v\", line 20, characters", "class": "a check", "what": "one part of the walk that stops one number early. True as it stands, but one odd number is left unchecked; refused where the parts are put together"},
+  "round-down": {"replace": {"RSQRT32CR_Statement.v": "plants/RSQRT32CR_Statement_round_down.v"}, "fails": "Scale", "text": "rsqrt32cr/Scale.v\", line 120, characters", "class": "b conclusion", "what": "the number below asked in place of the nearest. Known false: at x = 6 the nearest binary32 number to 1 / sqrt x lies above it. Refused where the scaling is put together"},
+  "any-real": {"replace": {"RSQRT32CR_Statement.v": "plants/RSQRT32CR_Statement_any_real.v"}, "fails": "Scale", "text": "rsqrt32cr/Scale.v\", line 119, characters", "class": "c premise", "what": "every real number asked, not the binary32 ones alone. Known false: where 1 / sqrt x crosses a halfway point, two real numbers that the first rounding cannot tell apart have different nearest answers. Refused where the premise is taken"},
+  "closer": {"replace": {"Base.v": "plants/Base_closer.v"}, "fails": "Base", "text": "rsqrt32cr/Base.v\", line 125, characters", "class": "d step", "what": "the error before the last rounding claimed below 1.4 units; the proof gives 1.5 and a little. Not said to be false"},
+  "wrong-step": {"replace": {"Walk.v": "plants/Walk_wrong_step.v"}, "fails": "Walk", "text": "rsqrt32cr/Walk.v\", line 52, characters", "class": "d step", "what": "the walk with a wrong step for p = q w. Refused where the step is proved"},
+  "admitted-top": {"replace": {"Final.v": "plants/Final_admitted_top.v"}, "reader": "Final.RSQRT32_CR_proved :", "words": ["Admitted"], "class": "e proof", "what": "the theorem ends with Admitted"},
+  "axiom-part": {"replace": {"Part5.v": "plants/Part5_axiom_part.v"}, "reader": "Part5.part :", "words": ["Axiom"], "class": "f axiom", "what": "one part of the walk is an Axiom of the same statement. True (the real file computes it): refused as an assumption, not as a falsehood"},
+  "other-statement": {"replace": {"Final.v": "plants/Final_other_statement.v"}, "fails": "Identity", "text": "has type \"Final.RSQRT32_CR\"", "class": "g identity", "what": "Final.v states, under the name RSQRT32_CR, the proposition True and proves that"},
+  "guard": {"replace": {"Final.v": "plants/Final_guard.v"}, "reader": "is assumed to be guarded", "words": ["bypass_check"], "class": "h guard", "what": "RSQRT32_CR from False, by a recursion whose termination check is switched off"}
+ }}

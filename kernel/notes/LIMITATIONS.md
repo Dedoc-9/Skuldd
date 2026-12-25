@@ -19,11 +19,12 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   finite inputs within stated domains (numbers of the binary32 format; for narrow, binary64 values); what the functions
   return outside those premises is not stated, so nothing is claimed there. No statement says that the values in between
   are finite, or that a conversion to binary32 returns the result (`BOUNDARIES.md` rows B016 and B021).
-- **hypot32 is faithful, not always the nearest number.** It misses the nearest binary32 number on 3,618,773,080
-  ordered pairs of finite inputs, of about 1.83 x 10^19 (MEASURED outside this tree; that there are no others is argued
-  outside it, not proved; `BOUNDARIES.md` row B145). `hypot32c` is the one to use where the nearest number is wanted
+- **hypot32 is faithful, not always the nearest number.** It misses the nearest binary32 number on 3,618,773,080 ordered
+  pairs of finite inputs, of about 1.83 x 10^19 (MEASURED outside this tree; that there are no others is argued outside
+  it, not proved; `BOUNDARIES.md` row B145). `hypot32c` is the one to use where the nearest number is wanted
   ([docs/engineering/HYPOT32C.md](../../docs/engineering/HYPOT32C.md)); it is a function in Coq, and no statement is
-  about a program text of it. For rsqrt32 and exp32 no statement says which of the two neighbouring numbers comes back.
+  about a program text of it. For exp32 no statement says which of the two neighbouring numbers comes back; for rsqrt32
+  `rsqrt32cr` does.
 - **Only sqrt32, rsqrt32 and exp32 were swept on every finite input of their domains.** narrow was run at five binary64
   values per finite binary32 number, leaving out values of magnitude at or above the largest, and hypot32 on samples
   only (`verdandi/mathkernel/F32/CLAIMS.md`, section 6). The sweeps skip infinite and NaN inputs.
@@ -118,12 +119,13 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
   compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
-## The newer functions (folders dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c)
+## The newer functions (folders dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c, rsqrt32cr)
 
 - **sincos32c and sincos32j rest on CRQ_CLEAR.** Their rounding is proved only if this finite check holds. A long gate,
   started by hand, checks it; no CI run on a push does (`kernel/longgate/sincos32c/README.md`).
 - **dxsqrt32 is about a Coq model**, not about a shader, a driver or a device.
 - **sqrt32cr is about the graph**, for finite x >= 0, not about IEEE operations or a program.
+- **rsqrt32cr is about the graph**, for finite x > 0, not about IEEE operations or a program.
 - **hypot32c returns a binary64 value.** Its store to binary32 is not stated.
 - More: their notes in `docs/engineering/`, and `BOUNDARIES.md`.
 
