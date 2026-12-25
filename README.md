@@ -227,7 +227,7 @@ not a theorem about the C, HLSL or Python text.
 | [`demo/dxsqrt32/`](demo/dxsqrt32) | Direct3D 12 host runners, the shaders of K1b and K2b, which compile to the DXIL of those device runs, a control and two plants, and their checks; `s1gpu3.c` calls `mk_fpenv_check()` first | MEASURED on one host, as `DXSQRT32.md` says; no device run of `s1gpu3.c` is recorded here |
 | [`demo/dxsincos32c/`](demo/dxsincos32c) | the DXIL gate of `crql.h` compiled as a compute shader: the gate, four shaders and two pinned operation lists | MEASURED on one host with one release of DXC: the gate's self-test and its check held ([SINCOS32C.md](docs/engineering/SINCOS32C.md)); it runs nothing on a device (`BOUNDARIES.md` row B141) |
 | [`demo/nearest/`](demo/nearest) | `try_hypot.py`, a demonstration, not a library: the steps of `hypot32c` in Python beside the plain formula and your computer's own `hypotf`, with whole numbers as the judge | MEASURED on one host: the nearest number on every pair of its run (`BOUNDARIES.md` row B146); the theorem is about the function in Coq, not about this text |
-| [`kernel/runtime/`](kernel/runtime) | `mk_fpenv`, a prototype check of the floating-point state a program runs in: refusals at compile time (fast-math, finite-math, excess precision); at run time probes (rounding mode, flush-to-zero, denormals-are-zero, contraction) and, on x86-64 and AArch64, a read of the control register, which alone shows traps | its gate `check_fpenv.py` MEASURED by CI with GCC and clang on x86-64 and arm64; what it cannot see is listed in [kernel/runtime/README.md](kernel/runtime/README.md) |
+| [`kernel/runtime/`](kernel/runtime) | `mk_fpenv`, a prototype check of the floating-point state a program runs in: refusals at compile time (fast-math, finite-math, excess precision); at run time probes (rounding mode, flush-to-zero, denormals-are-zero, contraction) and, on x86 and AArch64, a read of the control register, which alone shows traps | its gate `check_fpenv.py` MEASURED by CI with GCC and clang on x86-64 and arm64; what it cannot see is listed in [kernel/runtime/README.md](kernel/runtime/README.md) |
 | [`kernel/coq/fclink/`](kernel/coq/fclink) | `CPrint.v`, a printer from Coq to C, and the C text of `floor32` and `ceil32` that it prints | PROVEN that the printer gives that text (`FCLINK`); what the C text means in C is trusted ([kernel/notes/FCLINK-TRUSTED-2026-11-22.md](kernel/notes/FCLINK-TRUSTED-2026-11-22.md)); the sweep program `sweep_fc2.c` is a test, run by CI over all 2^32 inputs on x86-64 and arm64 |
 | [`kernel/records/ib32/`](kernel/records/ib32) | an integer-bit caller of `floor32` and `ceil32`: the binary32 widened and the result narrowed on the bits, with no conversion instruction | all 32 bits equal to those of a C transcription of `BITS32`'s specification SPEC32 on all 2^32 patterns, NaN patterns included, also with flush-to-zero and denormals-are-zero set: MEASURED once on one host |
 
@@ -333,7 +333,7 @@ row; [PROVENANCE.md](PROVENANCE.md) gives the import's manifests and how to chec
 The kernel's proofs need Coq 8.20.1, and the flocq4 tier Flocq 4.2.1; the toolchain CI holds its image to, package
 by package, is [ci/mathkernel/EXPECTED-TOOLCHAIN.txt](ci/mathkernel/EXPECTED-TOOLCHAIN.txt). The checks of `tools/`
 need Python 3.12 or later and its standard library; the last one below also needs git 2.28 or later and bash with the
-usual Unix tools, and can take more than twenty minutes. From a clone's root, with no Coq:
+usual Unix tools, and can take an hour or more. From a clone's root, with no Coq:
 
 ```sh
 python3 -B tools/check_manifests.py .
@@ -342,6 +342,8 @@ python3 -B tools/ci/check_boundaries.py --root .
 python3 -B tools/ci/tests/run_all.py
 ```
 
+They read the tree as it stands, so run them in a clean clone: a file that was added to it, such as the output of a
+check in `demo/`, is listed nowhere and fails `check_manifests.py`.
 Under Git Bash on Windows the last command ends `CI TESTS FAILED`: some of its cases need a bash that keeps a carriage
 return ([MATHKERNEL-LINUX-CI.md](docs/engineering/MATHKERNEL-LINUX-CI.md)).
 
@@ -356,11 +358,14 @@ docker run --rm --network none -e ANCHOR=<that sha256> -v "$PWD/kernel/coq:/work
 ```
 
 The gate has held only if its verdict line reads `GATE5 HELD` (`GATE4 HELD` in the flocq4 tier) with every row
-counted, and names the first 16 hex digits of your value as its anchor. That value shows which list the gate judged. To
-see that it is the list the owner fixed, compare it with the anchor in the log of CI's gate job. That the folder's
-`Identity.v` names the right statement is checked by `tools/ci/inventory.py`, above, not by the gate. In the flocq4 tier
-the gate compares axioms by their printed text only; the feature rows ([AGENTS.md](AGENTS.md)) refuse a file that states
-one.
+counted, and names the first 16 hex digits of your value as its anchor. That binds the run to the list you hashed; a
+tree whose sources and list were both changed passes against its own list. To know that it is the list the owner fixed,
+compare your value with the anchor in the log of CI's gate job, or with the folder's row in
+[kernel/coq/ANCHORS.md](kernel/coq/ANCHORS.md) at a commit you trust. That the folder's `Identity.v` names the right
+statement is checked by `tools/ci/inventory.py`, above, not by the gate. In the flocq4 tier the gate compares axioms by
+their printed text only; the feature rows ([AGENTS.md](AGENTS.md)) refuse a file that states one. On Windows, in Git
+Bash, write `MSYS_NO_PATHCONV=1` before `docker run`, or it rewrites both `/work` paths; PowerShell's `Get-FileHash`
+prints capitals, which the gate refuses as an anchor.
 
 ## Where things are
 

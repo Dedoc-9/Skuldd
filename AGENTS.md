@@ -72,13 +72,12 @@ the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`or
   a statement an `Identity.v` names, so a statement file is named so or named by its folder's `Identity.v`.
 - **The CI judge is anchored.** `tools/ci/judge_digest.py` hashes the files that decide what CI says, the boundary map
   `BOUNDARIES.md` and each `kernel/coq/<folder>/FROZEN.txt` (its header lists them; ruling S282-3 (b) added the last
-  two) with the inventory's digest; the workflows `integrity.yml`, `mathkernel-linux.yml` and, when started by hand,
-  `longgate-sincos32c.yml` fail unless that digest equals the repository Actions variable `MK_ANCHOR_CI`
-  (`drift.yml` is a report and does not read it). A change to a judge file is proposed with the digest the judge
-  prints; only the owner,
-  after review, sets the variable. Nothing in the tree sets it. Each run takes the judge's code and the workflows
-  from the commit it judges, so a change that also edits them could print any digest; and the long gate's own scripts
-  (`kernel/longgate/`) are in no judge group. In both cases the review of the diff is the barrier.
+  two) with the inventory's digest; three workflows (`integrity.yml`, `mathkernel-linux.yml` and, started by hand,
+  `longgate-sincos32c.yml`; the fourth, `drift.yml`, is a report and does not read it) fail unless that digest equals
+  the repository Actions variable `MK_ANCHOR_CI`. A change to a judge file is proposed with the digest the judge
+  prints; only the owner, after review, sets the variable. Nothing in the tree sets it. Each run takes the judge's
+  code and the workflows from the commit it judges, so a change that also edits them could print any digest: the
+  review of the diff is the barrier there.
 - **Determinism is specified, not assumed.** Floating point is allowed where its behaviour is specified: binary64,
   round to nearest even, no contraction (`-ffp-contract=off`), no fast-math, never x87; in the kernel's library to come,
   conversions to and from binary32 on integer bits (the sweep programs on record use C's casts).
@@ -108,20 +107,33 @@ The harness and the folder gates run in a container image with Coq 8.20.1 and Fl
 tree; `kernel/records/dxsqrt32/TOOLCHAIN.txt` gives the name and the id of the image of `dxsqrt32`'s runs, and the
 harness consoles print the sha256 of the coqc and coqchk they ran), with `kernel/coq` mounted read-only, except for the
 folder gate, which writes `<folder>/out4/` (or `out5/`) and `libcache/` inside the tree it judges and so needs it
-mounted writable; the feature rows need Python alone:
+mounted writable; the feature rows need Python alone. `coqc` is called without `-q`, so run them where the user has no
+Coq start file (`coqrc`): an axiom, a notation or a flag in such a file takes part in every compile. The commands:
 - the feature row: `python3 -B kernel/hardening/features/feature_row3.py <coq-root> --list <coq-root>/<folder>/FROZEN4.txt`
   or, for a folder of the noaxiom tier, `FROZEN5.txt`
   (refuses recursive definitions, checking-flag changes and most of the Coq features behind the upstream critical-bugs
-  list that the tier does not use; earlier versions are kept beside it with their runs);
-- the minimal harness, for a flocq4 folder that has a `Closed.v` (it requires the tier's four axioms, so it cannot hold
-  on a noaxiom folder; version 1, `harness.py`, held on `sincos32i` and `sincos32z`, version 2, below, on `sincos32z`):
+  list that the tier does not use; earlier versions are kept beside it with their runs). Read its count: `HELD: 0
+  file(s)` is no pass; version 3 says it for an empty list and for one whose lines it cannot read, and with `--list`
+  forgotten it scans the list itself. `feature_row4.py` takes the same arguments and fails on all three;
+- the minimal harness, for a flocq4 folder that has a `Closed.v` (`ieee64`, `sincos32i`, `sincos32z`, `floor32`,
+  `ceil32`, `rti32`, `order32`, `bits32`, `fclink`, `sincos32c` and `sincos32j` have one; version 1, `harness.py`, held
+  on `sincos32i` and `sincos32z`, version 2, below, on `sincos32z`; the tree records no run on the others). A flocq4
+  folder without a `Closed.v` fails its row 4, and every folder of the noaxiom tier its row 3, which takes that tier's
+  empty axioms file for a missing one. For both use the folder's gate, the next point. The harness's command:
   `python3 -B kernel/hardening/harness/harness2.py --src <coq-root> --list <folder>/FROZEN4.txt --anchor <the owner's
   sha256 of that list> --statement <folder>.<Module>.<NAME> --theorem <folder>.<Module>.<name> --axioms
   gate/expected-pa-flocq4.txt`: eight rows, among them a fresh root, compilation in import order, the harness's own
-  check file and one recursive coqchk with its summary read strictly;
+  check file and one recursive coqchk with its summary read strictly. With `--build DIR`, give the absolute path of an
+  empty folder: `DIR/root` is deleted at the start, without a word, and a relative path fails honest sources. A listed
+  source that is missing ends the run with a traceback and no verdict line;
 - the folder gate: `kernel/coq/gate/gate4.py` (it writes only `<folder>/out4/` and `libcache/`); in the noaxiom tier,
   `kernel/coq/gate/gate5.py`, whose Print Assumptions row accepts only "Closed under the global context" (it writes
-  only `<folder>/out5/` and `libcache/`).
+  only `<folder>/out5/` and `libcache/`). `gate4.py` starts on a folder of the noaxiom tier too and reads an empty
+  Print Assumptions output as "no axiom": its HELD there means nothing. Both keep the outcome of each library check in
+  `libcache/`: one that was cut off stays there as failed and fails every later run, until a run with `--recheck`.
+  Give `gate/freeze4.py` and `gate/freeze5.py`, which write the freeze lists, the folder's bare name: with
+  `./<folder>` they stop at a list that is there; with `--replace`, or where there is none, they write a list of other
+  paths, which the gate refuses, and still print an anchor and end with exit 0.
 The owner computes every freeze list's sha256 on their own, and the list holds its statement's; CI gives a check the
 owner's value, never one read from the tree.
 
@@ -147,7 +159,7 @@ In `orlog/`:
 | Command | Here | Instead |
 |---|---|---|
 | `tests/corpus_seals.py REV` | stops: with an Ørlǫg revision at once, since this history does not hold it; with a Skuldd revision after printing "13 of 13", at its `git show HEAD:src/orlog/canon.py` | Ørlǫg's own checkout |
-| `tests/compat.py history` | with an Ørlǫg revision, stops before computing anything; with a Skuldd revision it would run, over this history's versions only (read, not run) | Ørlǫg's own checkout |
+| `tests/compat.py history REV` | with an Ørlǫg revision it stops before computing anything, since this history does not hold it; with a Skuldd revision it computes, over this history's copies only (run on 2026-12-24) | Ørlǫg's own checkout |
 | `tests/compat.py freeze` (the owner's act) | read, not run: it would stop at its first corpus file, and could see only the imported versions | Ørlǫg's own checkout |
 | the reproducers pinned to commit 2e9805a: `research/law-sufficiency/run_all.py`, `run_all_1.py`, and six generators and `run_format.py` in `research/rust-core/` | refuse unless HEAD is that commit, which this history does not hold (one run, eight read) | Ørlǫg's own checkout at 2e9805a |
 | `research/reporting-pass/reproducers/run_all.py` | names a Skuldd commit as Ørlǫg's tree, and its dirty flag reads the whole tree | Ørlǫg's own checkout |
@@ -176,6 +188,7 @@ In `kernel/` and this folder:
 | `kernel/hardening/plants/gen_refute.py` and `gen_refute2.py` | stop: they read the workspace's `mkf-ext/` | none in this tree |
 | `kernel/hardening/examples/build_examples.sh` | read, not run: it copies `Examples2.v`, which the import names `Examples.v` | none in this tree |
 | `kernel/hardening/plants/build_refute.sh` and `kernel/hardening/big106/build_big106.sh` | read, not run: each needs a prebuilt closure (`/pre`) that nothing in the tree builds | none in this tree |
+| `kernel/coq/orl/emit.py` and `emit2.py`, mode `corpus` (run on 2026-12-24) | stops with a traceback: it looks for Ørlǫg's `orl.py` in a folder `O` beside the script, and for two programs that have to be built first | in a copy outside the tree, as `kernel/coq/orl/README.md` says |
 | `tools/assemble.py` | read, not run: it built the import from the workspace and the two repositories, and needs them to run again | to check the import, the manifests and `PROVENANCE.md` are enough |
 
 ## Working here

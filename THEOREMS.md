@@ -224,9 +224,12 @@ successor, in the authors' time zone.
 
 ## Checking a row yourself
 
-From `kernel/coq`, in an image with Coq 8.20.1 and, for the `flocq4` tier, Flocq 4.2.1 (`ci/mathkernel/Dockerfile`
-builds CI's): with `coqc -R . MKF`, compile the files of the folders that the folder's `gate.json` names under `deps`,
-then the folder's own, each in the order of its `files`. The last one, `<folder>/Identity.v`, prints the axioms that
-the closing theorem rests on. Then `coqchk -silent -o -R . MKF MKF.<folder>.Identity` rechecks it from the compiled
-files (coqchk shares Coq's kernel code, so this is a second check, not an independent one). The folder's gate makes
-these checks in one command, rechecking file by file: `README.md`, under Checking it yourself.
+In a copy of `kernel/coq` outside the repository (the compiled files are in no manifest, so `tools/check_manifests.py`
+fails on a clone that holds them, and `git status` does not show them), in an image with Coq 8.20.1 and, for the
+`flocq4` tier, Flocq 4.2.1 (`ci/mathkernel/Dockerfile` builds CI's): with `coqc -R . MKF`, compile the files of the
+folders that the folder's `gate.json` names under `deps`, in that order, then the folder's own, each folder's in the
+order of its `files`. The last one, `<folder>/Identity.v`, prints the axioms that the closing theorem rests on. Then
+`coqchk -silent -o -R . MKF MKF.<folder>.Identity` rechecks it from the compiled files (coqchk shares Coq's kernel
+code, so this is a second check, not an independent one). As one command, the folder's gate compiles the same sources,
+reads the same assumptions and rechecks module by module (`coqchk -norec`): `README.md`, under Checking it yourself.
+For a flocq4 folder that has a `Closed.v` the harness does so too, but with one recursive coqchk (`AGENTS.md`).

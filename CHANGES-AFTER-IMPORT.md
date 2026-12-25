@@ -3118,3 +3118,25 @@ sha256; the second each changed file with its sha256 before and after.
 | `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md` | ffc917b666342f54e806fa9a45c49b19a1c2d5554daa1195edd412e737522dc1 |
 | `kernel/hardening/plants/PLANT-LABELS.md` | 7389613de51a1c08fd382013e60585272820487c1626d9429a0e3b9d6563c09f |
 | `kernel/notes/CORRECTIONS-2026-11-16.md` | 2964abafc068394abf7d0b24ff4682a95f41363175b4ffdd19042e27d8db209a |
+
+## What the documents' commands need, and how they end (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the last of five entries.
+
+- `README.md`: the checks want a clean clone; their tests take an hour or more and end in FAILED on Windows;
+  `MSYS_NO_PATHCONV=1` for the docker command in Git Bash; what the gate's anchor binds;
+- `THEOREMS.md`: "Checking a row yourself" compiles the folders that `gate.json` names first, and in a copy outside the
+  repository, where the compiled files do not fail `check_manifests.py`; the harness runs one recursive coqchk;
+- `AGENTS.md`: what to know before running the kernel's checks (a Coq start file, a count of 0 files, `--list`
+  forgotten, `--build`, `gate4.py` on a folder of the noaxiom tier, a library check that was cut off, the freeze scripts
+  given `./<folder>`), the folders that the harness can hold on, and the commands that stop here; the harness's command
+  no longer reads as the folder's gate's.
+
+`THEOREMS.md` is a judge file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest after
+review. The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 189161aa2b626b920ad8349cf6940c0b3d5873c917e88aa5c70e0378a12d0840 | dca4b67124bb4c3f1f8debd686eae3ade737480294a41f9dadd4179416522133 |
+| `README.md` | 6f5cc862b7705104fda10d63c4dac9a1cbf25bf3ff744031fd533545c60b2049 | 8445550b210e0d9958e609083cfd32984d0d4ed93acc77f47428b07da7abff1c |
+| `THEOREMS.md` | 8be5d7d8003ab0cd6355a37f1d3b297a4ef86057bf1b6001c1cbec57231b099c | a076ee3da7e1151686e12dd7a297094852cfeaa15364c92ac550d47261475d72 |
