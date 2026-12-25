@@ -70,6 +70,10 @@ only the other is hidden.
   answer is at least 2^128, too large for 32 bits. For 3 and -4 it is 5; for 1 and 1 it is 1.41421353816986083984375.
   For 8388722 and 2896.3291015625 the exact length lies just above the middle between two 32-bit numbers, and the answer
   is the upper one, 8388723. An infinity of either sign gives +infinity, even beside a NaN.
+- **RSQRT32CR** (`rsqrt32cr`): the computed 1 / square root, for every 32-bit number above 0, is the 32-bit number
+  nearest to the exact value. For 4 it is 0.5. For 6 the exact value, 0.40824829046386..., lies just above the middle
+  between two 32-bit numbers, and the answer is the upper one, 0.40824830532073974609375. For 2^-149, the smallest
+  32-bit number above 0, it is 26713738449095369949184; for the largest it is 2^-64.
 - **P32** (`p32`; its parts are T32, SQRT32, RSQRT32, HYPOT32): the step from a 64-bit to a 32-bit number goes to the
   nearest one. 16777217 lies halfway between 16777216 and 16777218; it goes to the one whose half is even, 16777216. The
   computed square root, 1 / square root and length are one of the two around the exact one. The square root is the
@@ -98,6 +102,12 @@ only the other is hidden.
   neither e^x nor the computed answer is above the largest 32-bit number. At the next one, 88.72283935546875, e^x is.
 - **LOG32** (`log32`): for every 32-bit number above 0, the computed natural logarithm is one of the two around the
   exact one. For 1 it is 0. For 2 it is 0.693147122859954833984375 or 0.693147182464599609375 (ln 2 is 0.6931471805...).
+- **RAISE32** (`raise32`): e^x, the logarithm, the sine and the cosine (in radians) once more, with a few more 64-bit
+  operations. Every answer is one of the two around the exact value, and the nearest one unless the exact value lies
+  very close to the middle between two 32-bit numbers. For 1 they are 2.71828174591064453125, 0,
+  0.8414709568023681640625 and 0.540302276611328125; ln 2 is 0.693147182464599609375. Each of these is the nearest one.
+  One fact here has an "if": that no exact value lies that close to a middle. A program has tried this at every input;
+  it is not proved. If it is so, every answer is the nearest one, for example 7.38905620574951171875 for e^2.
 
 ## Sine and cosine
 
@@ -159,7 +169,8 @@ docker build -f ci/mathkernel/Dockerfile -t skuldd-coq ci/mathkernel
 python3 -B check_examples.py --docker skuldd-coq --jobs 6
 ```
 
-Whole runs took 9 to 20 minutes on one host (REPORTED: no file here gives the time). A run prints one row for each
-check and a last line, `EXAMPLES HELD` or `EXAMPLES FAILED`; the head of the script explains the rows and the files
-beside it. `console-1.txt` is a whole run with `--jobs 6 --why`: 582 facts, 685 rows (a 38, b 37, c 395, d 112, e 73,
-f 30), made in another image with the same versions. In the image built above the check has not been run yet.
+Whole runs took 9 to 20 minutes on one host (REPORTED: no file here gives the time). A run prints one row for each check
+and a last line, `EXAMPLES HELD` or `EXAMPLES FAILED`; the head of the script explains the rows and the files beside it.
+`console-2.txt` is a whole run with `--jobs 6 --why`: 610 facts, 764 rows (a 42, b 41, c 433, d 135, e 81, f 32), made
+in another image with the same versions; `console-1.txt` is one from before RSQRT32CR and RAISE32 came in. In the image
+built above the check has not been run yet.

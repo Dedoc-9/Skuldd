@@ -1788,19 +1788,22 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 
 ### B152 The plain examples of the statements
 - Claim: from each statement file of the proved table, with the definitions that it imports, and not from its proof,
-  Coq derives the facts of its example file, 582 facts in 36 files; where a part of the statement is made to say nothing
+  Coq derives the facts of its example file, 610 facts in 38 files; where a part of the statement is made to say nothing
   (a part that is only a condition: impossible), or is changed in one of the ways that the record's list of plants
   names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
 - Stop: a few numbers for each statement; no program compares the words of `EXAMPLES.md` with the facts; a refusal is
-  about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR (row B119); in four files
+  about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR
+  (row B119), and four facts of RAISE32 only given RAISE32_CLEAR; in four files
   (IEEE64, SINCOS32_IEEE, CRQ_NOWRAP, CRQL_LIMB) Coq also works out one of the two functions that the statement
   compares, and six files have no run that hides a function from Coq
 - Kind: input class
-- Covers beyond: the record's own check, with its planted faults, in one run on one host, 685 rows (MEASURED,
-  `kernel/records/examples/console-1.txt`, its plants in `kernel/records/examples/plants.json`); the files compiled
+- Covers beyond: the record's own check, with its planted faults, in one run on one host, 764 rows (MEASURED,
+  `kernel/records/examples/console-2.txt`, its plants in
+  `kernel/records/examples/plants.json`;
+  `kernel/records/examples/console-1.txt` is an earlier run, without the two newest files); the files compiled
   again with those of row B095, each held to its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
-  `kernel/hardening/runs/check_examples-run3-console.txt`); the CI job that does this second check on every push, which
+  `kernel/hardening/runs/check_examples-run4-console.txt`); the CI job that does this second check on every push, which
   has not run on GitHub with these files yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's

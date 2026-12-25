@@ -630,3 +630,7 @@ Added on 2026-12-25 with the plain examples of the statements; `EXAMPLES.md` the
   sha256 5d10fd9d4945605064bc25ac5832cd8658921cac19491b973fc54622fe366c45
   Shows: the folder's own check, one whole run on the authors' host: every row held, the planted faults refused.
   Does not show: that the page's words say what the facts say, or anything about a compiler or a processor.
+- `kernel/records/examples/console-2.txt` (in this tree)
+  sha256 eb941ecf766c95d0d960b209efd37d421ed5df74771dacdcccc6c7fa31ec17a3
+  Shows: the same check after the example files of `rsqrt32cr` and `raise32` came in, one whole run.
+  Does not show: the same.

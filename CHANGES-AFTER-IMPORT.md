@@ -3561,3 +3561,41 @@ before the push. The tables list each new or changed file with its sha256.
 | `kernel/notes/LIMITATIONS.md` | 1d8678bd872db2bbc0c60e639a0989acc3c846032d59da0d7be30c07caea571d | 0fe69174ed52b9e98fb1380a8a243a10a3f99d83b54416599a073d0d3b0c805d |
 | `tools/ci/tests/test_check_gate_log.py` | 065afef78cda2fbbf62c19c0245a435235f7b3b5c9733c0c67526aebacd72224 | 6c0baec07aa9acac7639c3c97b7c4a90f6da1c690804f3a177ae4b99bff62db0 |
 | `tools/ci/tests/test_inventory.py` | 37e9ff09c11c608394a6e77dc926e48978171cfc9bb1435730b84a354aebe727 | b4be4e77da0362b0d1c16b459c4a1661f36592fec1a82baa2f8f788e20f86d6c |
+
+## Two more files of plain examples, for `rsqrt32cr` and `raise32` (2026-12-25)
+
+Under ruling NM-2 (a) of 2026-12-24. No statement, proof, freeze list or gate changes.
+
+- `kernel/records/examples/Ex_RSQRT32CR.v` and `Ex_RAISE32.v` (new): plain facts that Coq derives from the statements
+  of the two folders and from nothing else about the functions: the computed 1 / square root of 6, e^1, ln 2, and so
+  on. Four facts of the second file hold only given `RAISE32_CLEAR`, which is measured and not proved. `EXAMPLES.md`
+  there has a line for each, `plants.json` its planted faults, `SHA256.txt` the new files;
+- `kernel/records/examples/console-2.txt` (new) is one whole run of the record's own check,
+  `kernel/hardening/runs/check_examples-run4-console.txt` (new) the run of `tools/ci/check_examples.py` over the
+  longer list;
+- `tools/ci/EXAMPLES.txt`: the four results of the two files, so that the CI job `examples` compiles them too;
+- `THEOREMS.md`, `BOUNDARIES.md` (the row on the examples) and `kernel/records/INDEX.md`: the new numbers.
+
+MEASURED on 2026-12-25 UTC on one Windows host, in the gate's image: the record's own check, 764 rows, and
+`tools/ci/check_examples.py`, 39 rows, every row held. Not run yet: the CI job with these files. No program compares
+the words of the page with the facts.
+
+`tools/ci/EXAMPLES.txt`, `BOUNDARIES.md` and `THEOREMS.md` are judge files, so the CI judge's digest changes. The
+first table lists the new files with their sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/hardening/runs/check_examples-run4-console.txt` | d0679a48eb15df4f369901415041e9c62bdbbf9d69654f82a8fd7f3fd81d7ecf |
+| `kernel/records/examples/Ex_RAISE32.v` | 4057244233d09b55bcb83592b4f619329c23d6db0d015866ee2ad28c434759f8 |
+| `kernel/records/examples/Ex_RSQRT32CR.v` | f1fba156eea5ea511503fb5654434ac95b1f2b83f8a31b86fcf8464e552447bb |
+| `kernel/records/examples/console-2.txt` | eb941ecf766c95d0d960b209efd37d421ed5df74771dacdcccc6c7fa31ec17a3 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | b4fb0b00308e3a2db2d3776b8720b6a94d16d2d04ae1ccc9c2e3d42438807766 | 03221c65b36fb7a0a67315ba2664a43b5d6875fa0a47f02023ea85d0a9c1492c |
+| `THEOREMS.md` | 70036cfc133ba2dbecc708500488a32e17bd1e5283391414b18a8726c876e86b | fafddd7f12f8b0d516d1db1e2159c2524b0832f11c19d811f7443718cc07ae9e |
+| `kernel/records/INDEX.md` | 47876ce37a700a711e49476d31db606243328149be27feee9ba3df54b5b9e404 | 744375599a2be91014e0554785a855a31a569c971bf10e2a30aa1039142d3194 |
+| `kernel/records/examples/EXAMPLES.md` | f64d65b9ee9bdd074fd9baa4e9c3aade17f76be5790fd81e69a5eb33013908f6 | 56fbc4274d91f3b24c6ea2d4aa97f0cb7e1a26f158797999136331fbef9978e5 |
+| `kernel/records/examples/SHA256.txt` | c8fd180ee28c96d1fca22cd915784437201ce642b5818c5c6e06d65fb954434c | 3ff419e29a07089d1fd0252423ae523db48a402882c8d7cbd48588fbfb7a982e |
+| `kernel/records/examples/plants.json` | 10c2601e93e71fb8d1e6a43720bb76cd4edefaab5f50f4ce5a8d3fd222e79e77 | c2bcedcfe9f16ab1128d125753253d35e8ebfdf96891f4673c88974373d2a910 |
+| `tools/ci/EXAMPLES.txt` | 7e944ca1d7629d62063d5e487dbc38ce2f365f8e348b01821d164a9a2354826a | cf0a9950cd45bb459f3dafb7fe186fbc8730c1dc6f532afb666c83b9a8f7e940 |
