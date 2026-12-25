@@ -76,3 +76,11 @@ reads each claim's backward slice; a premise may name a definition) into its mai
 previous pin e72060e. Since e72060e it changes 8 files and adds 5, none removed. Each is now its blob at
 d1cf4aa, byte for byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of
 `orlog/` changes with this re-pin.
+
+Re-pin 2026-12-25: `verdandi/` pinned at commit 5dead7f3d489c6e6c0231bf123bef465bcc48987, tree bebd5e35d2c29e4553f8dcdc32c2e934fc8a6cc7.
+Verðandi's commit 5dead7f comes two commits after the previous pin 1e25935 in Verðandi's history, with 6e0dd12 between
+them. The two add `THIRD-PARTY.md`, which names the other authors whose code stands in Verðandi, and change one line
+of `README.md`, which now points to it. `verdandi/THIRD-PARTY.md` is its blob at 5dead7f, byte for byte;
+`verdandi/README.md` takes the changed line and keeps the words that this tree had replaced in it before. Both are
+listed with their sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of `verdandi/` changes with this
+re-pin.

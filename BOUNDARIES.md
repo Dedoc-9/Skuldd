@@ -1382,9 +1382,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   clone last fetched it at 2026-11-17T18:52:22Z (GitHub itself not read): 733 files the same, 48 differing on
   Skuldd's side, each with its classification row, none ahead on the original's (MEASURED, `tools/ci/drift.py`,
   console sha256 9f6e166cacbd165caa08cc30f0cb45ab9518cc0b400d35bf6617d097b57eee01); that measurement is of that
-  pin, and the re-pin since is the dated note in `PROVENANCE.md`; on the present pin the drift check held on GitHub at
-  adb87cec and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
-- Grade: MEASURED
+  pin, and the re-pins since are the dated notes in `PROVENANCE.md`; on the pin 1e25935 the drift check held on GitHub
+  at adb87cec and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 5dead7f, it
+  held on the computer on which this change was made (MEASURED, console sha256
+  02481704a1dcdb87e9fece8b5f18743b3292d163d0fdbdf0111660f1d20abb3d, not in this tree) and has not run on GitHub yet
+  (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 

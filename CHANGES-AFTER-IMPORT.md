@@ -3358,3 +3358,31 @@ its sha256 before and after.
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | 21520c7b889201c4cb56e27e94ddb59c9c8d5cc0a1066bbffbdd16eabf56bc01 | 6747c38af8550044dfced03e1668bcb8957c573f4b14cc6d88672e84fc81788b |
 | `docs/engineering/SINCOS32C.md` | 678bf9452cc26eb8c0fccc345dcb68377531841a9bf44f37253b059036d48e14 | 73c9bfb26bead3c227e8aa5c3ebb084ce32708629775ffb6231001b76266f602 |
 | `kernel/records/INDEX.md` | 92dca6e8842d38f8990ca347b235e9189a14853dbc279e912c4d06d83d033028 | 47876ce37a700a711e49476d31db606243328149be27feee9ba3df54b5b9e404 |
+
+## Re-pin: `verdandi/` follows Verðandi's commit 5dead7f, which names the other authors whose code it holds (2026-12-25)
+
+`verdandi/` is now pinned at Verðandi's commit 5dead7f3d489c6e6c0231bf123bef465bcc48987 (tree
+bebd5e35d2c29e4553f8dcdc32c2e934fc8a6cc7), as the dated note in `PROVENANCE.md` says. It and the commit before it,
+6e0dd12, come directly after 1e25935 on Verðandi's main; they add `THIRD-PARTY.md` and change one line of `README.md`;
+no program, map or gate row of Verðandi changes with them. Before this re-pin, `tools/ci/drift.py --part verdandi`
+against Verðandi's main reported the original ahead of the pin by these two files. Row B101 of `BOUNDARIES.md` now
+says on which pin the check held on GitHub, and that on this one it has not run there yet. `BOUNDARIES.md` is a judge
+file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest after review.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | df6e425a6f2425fb1a62fb9d27faf0c0223176f72714c4ebd63e916fb506ce16 | c22fffe454f90cd70ff4086f055ae16fa5fdaad2a043805115ff180d88aaf5b1 |
+| `PROVENANCE.md` | 1225145be912116c43b7c0b0cb09f741764a877dee415aa899cac3a791c7e3d9 | b18f3b3a492efd5d0656659dc13a4f14c34dbaa70928bf73592a29f2bb90b1fa |
+
+## Drift classification (the re-pin of `verdandi/` to 5dead7f) (2026-12-25)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each of the two files is a RE-PIN row: before is
+the file here before the re-pin (`absent` for the added file), after its blob at 5dead7f. `README.md` has a second row,
+which counts: this tree's copy still differs from the original by the words that patch 0002 sends back. The other
+rows of `verdandi/` stand as they are: their files are the same at 5dead7f as at 1e25935.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `verdandi/THIRD-PARTY.md` | absent | 7e3a52f13261986c651ad9a7d438a41ee4123ff7d41f8122844dd84bb0fc5ddc | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
+| `verdandi/README.md` | a1e6ccecbf5301d22ea15f574f3d0c6a718eda30f591183c165b3d1ac9721449 | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
+| `verdandi/README.md` | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | 393919754d6d40958b706ba18b2ce68aa601a2e4b82bb98b94d793da0f37ad54 | SENT BACK Verdandi patch 0002-docs-an-engine-s-name-replaced-by-future-engine-word.patch |
