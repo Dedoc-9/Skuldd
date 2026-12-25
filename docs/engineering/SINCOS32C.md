@@ -89,6 +89,9 @@ table at all 2^32 inputs on one host, as C and on one hardware adapter and the s
 every input (MEASURED, row B122, which names each console by sha256).
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` says what crql.h's header and its constants file's record no longer
 say right, without changing their bytes.
+`kernel/coq/sincos32c/NOTE-crql-2026-12-24.md` says what a program that includes crql.h has to know: `unsigned int`
+must have 32 bits, four macros stay behind, the argument is the bits and not the number, and an older shader compiler
+needs one option.
 
 ## The DXIL gate of the kernel's shader
 
@@ -104,6 +107,14 @@ out; the DisableOptimizations bit; and a container whose validator digest is zer
 function of crql.h without the `crql_` prefix. The gate reads `kernel/coq/sincos32c/crql.h` in place and changes no file
 of `kernel/`.
 
+Dated line, 2026-12-25: the counts do not see a changed constant, a changed word of the tables or swapped results. So
+the check also compares the kernel shader's blob with the sha256 below when DXC is release 1.8.2502.11, and says in its
+verdict line when it did not. A `crql.h` or `crql_consts.inc` beside the shaders that is not the kernel's is refused,
+because DXC would take such a `crql.h`, and a `crql_consts.inc` along with it. The lint also finds a function that is
+defined without FN, and fails when it finds none; each row that expects a refusal names the rule it is for. The
+self-test has a plant for each new refusal but one, a control refused by another rule than its own: it held 18 of 18
+rows and the check 6 of 6, PASS, with the same blob (MEASURED on one host with that release).
+
 On one host, with DXC 1.8.2502.11, in one run of 2026-12-19 UTC (MEASURED; console sha256
 2723499d3b55ad6d54b486b53f58d3d18900bfeeb0be708ebc2961ff2119404a, kept outside this tree; `BOUNDARIES.md` row
 B141):
@@ -115,8 +126,8 @@ B141):
   digest, and a function without the prefix added to a copy of the kernel text;
 - the check held 6 of 6 rows, PASS: the kernel shader is accepted against its pinned list of 7,662 operations, and
   a copy with one result bit flipped against its own list of 7,670; that copy against the kernel's list, the two
-  control shaders and the kernel shader compiled at -Od are refused (any refusal meets these four rows: the self-test,
-  not they, tests the rules);
+  control shaders and the kernel shader compiled at -Od are refused (in that run any refusal met these four rows: the
+  self-test, not they, tested the rules);
 - the kernel shader's blob has the sha256 ac3049fe2b9e7876e13a41566e0c77a2839592f78565c119d912a4f177b2a464.
 
 <details>

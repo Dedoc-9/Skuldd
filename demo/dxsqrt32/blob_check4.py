@@ -67,16 +67,16 @@ def pin_diff(files):
 
 def clean(s):
     for r in (R, R.replace('\\', '/')): s = s.replace(r, '<root>')
-    return ' '.join(s.split())[:200]
+    return ' '.join(s.split())[:200].encode('ascii', 'replace').decode()     # the console file is ASCII
 
 
 def dxc(src, cso, cwd, inc=None):
     args = [DXC] + OPTS + (['-I', inc] if inc else []) + ['-Fo', cso, src]
-    p = subprocess.run(args, capture_output=True, text=True, timeout=120, cwd=cwd)
+    p = subprocess.run(args, capture_output=True, text=True, errors='replace', timeout=120, cwd=cwd)
     if p.returncode != 0 or p.stderr.strip() or not os.path.exists(cso):
         return None, 'exit %d %s' % (p.returncode, clean(p.stderr or p.stdout))
-    lst = subprocess.run([DXC, '-nologo', '-dumpbin', cso], capture_output=True, text=True, timeout=120,
-                         cwd=cwd).stdout
+    lst = subprocess.run([DXC, '-nologo', '-dumpbin', cso], capture_output=True, text=True, errors='replace',
+                         timeout=120, cwd=cwd).stdout
     with open(cso[:-4] + '.dis', 'x', encoding='utf-8', newline='\n') as f: f.write(lst)
     return rd(cso), lst
 
@@ -157,7 +157,7 @@ def main(a):
     d = os.path.join(out_dir, 'C2')
     cso = os.path.join(d, 'k1b-noI.cso')
     p = subprocess.run([DXC] + OPTS + ['-Fo', cso, os.path.join(d, 'k1b.hlsl')], capture_output=True, text=True,
-                       timeout=120, cwd=out_dir)
+                       errors='replace', timeout=120, cwd=out_dir)
     m = re.search(r"(fatal error: [^\n]*)", p.stderr or '')
     msg = m.group(1) if m else clean(p.stderr or p.stdout)
     row('C2n control: without -I, C2\'s k1b does not compile', p.returncode != 0 and not os.path.exists(cso)

@@ -73,14 +73,22 @@ executes the operations.
   e981fb648c1651ad2091c8136be221da3286803727bd77d9b607e118de97a6bd, not in this tree), and with GCC and clang on
   GitHub's x86-64 and arm64 runners (MEASURED; `docs/engineering/MATHKERNEL-LINUX-CI.md`). It is a sample, of C's
   expansion of the header and not of HLSL's.
+- **Using these files yourself** (added on 2026-12-24; the files are frozen, so their comments stay as they are;
+  MEASURED with gcc 14.2.0 under dash and with clang 22.1.8). `mc_ci.sh` runs `CC` inside a work folder of its own:
+  give a name on PATH or a full path, since `CC=./mycc` is refused by the compile row. A relative folder whose name
+  holds `=` needs `./` before it: awk takes `v=1/FROZEN4.txt` for an assignment and waits for its input. `modelcheck.c`
+  compiles with any 64 characters for the two sha256 and refuses them when it runs (exit 2), not at the compile as its
+  comment says. The header also leaves its macros FN, UNROLL, SEL, BRANCH, U32 and S1_STEP defined, which its comment
+  does not name: a file with macros of these names gets the header's after the include, with a compiler warning.
 - **The DXIL of the recorded runs.** DXC 1.8.2502.11 at -O0 compiles the two kernel shaders over the header to the
   very DXIL blobs that the recorded device runs used; `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt` gives their sha256
   (MEASURED on one host with one DXC release, on 2026-11-29 and, from a clean copy of exactly the files that shipped
   that day, on 2026-12-01; consoles sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9 and
   6c2aa77067874f6bf177ecf33f0a373f78a94f115282356ff16eba68de06aa0e, not in this tree). In the second run the pins made
   again equal the shipped pins, and the DXIL gate accepted K1b, K2b and a plant with pins of its own, and refused the
-  control, a second plant and K2b at -Od. Any refusal meets a row that expects one; the gate's self-test tries four of
-  its rules one by one. What a GPU driver compiles the DXIL into is covered by no hash (ARGUED).
+  control, a second plant and K2b at -Od. In those runs any refusal met a row that expects one; since 2026-12-24 such a
+  row names the rule that must refuse. The gate's self-test tries four of its rules one by one. What a GPU driver
+  compiles the DXIL into is covered by no hash (ARGUED).
 - **Every input on one GPU and on WARP.** On 2026-11-18 (UTC), the earlier study's sources of K1b and K2b, compiled
   by DXC 1.8.2502.11 at -O0 into those two blobs, returned the reference's output stream (by its sha256) on all
   4,294,967,296 input patterns, on one GPU (its model is not named in this repository), and on WARP, a software

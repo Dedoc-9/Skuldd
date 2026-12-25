@@ -26,8 +26,12 @@
 //   s1gpu3.exe time <class> <reps> <registry> <baseline-label> [--warp] [--groups G] [--nobarrier] <label> <cso> <sha>
 //       ...
 //   s1gpu3.exe info [--warp] [<label> <cso> <sha> ...]
-// <registry> is a text file (a new name will do): verify appends a line with the blob's sha256 after a full run that
-// held, and time refuses a blob whose sha256 is not in it, unless its label starts with "floor:".
+// <registry> is a text file (a new name will do): verify appends a line with the blob's sha256, the label and the
+// adapter, driver and OS after a full run that held.
+// Changed after s1gpu2.c, 2026-12-24: a word it does not know, or in the wrong place, refuses the run (exit 3), as
+// does a --plant-skip outside the chunks run; before, such words were dropped, --warp among them. time runs a kernel
+// only when the registry holds verify's line for its blob on this adapter, driver and OS; a label that begins with
+// floor: is timed without one (for a shader that is no kernel, the floor of the table).
 // Named by sha256: the header of the kernels it runs (it does not include it), the reference hash list it checks the
 // reference against, and the blobs of K1b and K2b at the gate's options (DXC 1.8.2502.11; BLOB-AND-STREAM-SHA256.txt):
 //   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h
@@ -54,7 +58,7 @@ static void die(const char *what, HRESULT hr) { printf("REFUSED: %s failed (hr 0
 
 static ID3D12Device *dev; static ID3D12CommandQueue *q; static ID3D12CommandAllocator *alloc;
 static ID3D12GraphicsCommandList *cl; static ID3D12Fence *fence; static HANDLE fev; static UINT64 fval;
-static ID3D12Resource *uav, *rb, *qrb, *sentA, *sentB; static ID3D12QueryHeap *qh; static char ident[384];
+static ID3D12Resource *uav, *rb, *qrb, *sentA, *sentB; static ID3D12QueryHeap *qh; static char ident[512];
 
 static void *read_file(const char *p, size_t *n) {
     FILE *f = fopen(p, "rb"); if (!f) { printf("REFUSED: cannot read %s\n", p); exit(3); }
@@ -88,7 +92,7 @@ static void identity(int warp, char *out, size_t n, IDXGIAdapter1 **keep) {
     }
     DXGI_ADAPTER_DESC1 d; IDXGIAdapter1_GetDesc1(ad, &d);
     LARGE_INTEGER umd = { 0 }; IDXGIAdapter1_CheckInterfaceSupport(ad, &IID_IDXGIDevice, &umd);
-    char name[128]; WideCharToMultiByte(CP_UTF8, 0, d.Description, -1, name, sizeof name, NULL, NULL);
+    char name[3 * 128 + 1]; WideCharToMultiByte(CP_UTF8, 0, d.Description, -1, name, sizeof name, NULL, NULL);
     typedef LONG(WINAPI * rgv_t)(OSVERSIONINFOW *); OSVERSIONINFOW ov; memset(&ov, 0, sizeof ov);
         ov.dwOSVersionInfoSize = sizeof ov;
     rgv_t rgv = (rgv_t)(void *)GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "RtlGetVersion"); if (rgv) rgv(&ov);
@@ -99,7 +103,7 @@ static void identity(int warp, char *out, size_t n, IDXGIAdapter1 **keep) {
     IDXGIFactory4_Release(fac);
 }
 static void check_identity(int warp) {
-    char now[384]; identity(warp, now, sizeof now, NULL);
+    char now[512]; identity(warp, now, sizeof now, NULL);
     if (strcmp(now, ident)) { printf("REFUSED: the identity changed during the run: before %s, after %s\n", ident, now);
         exit(3); }
     printf("identity unchanged after the run\n");
@@ -197,8 +201,19 @@ static void dispatch(uint32_t base, uint32_t groups) {
     ID3D12GraphicsCommandList_Dispatch(cl, groups, 1, 1);
 }
 
+// A word that is misspelt or out of its place refuses the run: with a --warp dropped it would go to the hardware.
+static void names(char **argv, int from, int to) {
+    for (int i = from; i < to; i++)
+        if (argv[i][0] == '-' || (strlen(argv[i]) > 6 && !strcmp(argv[i] + strlen(argv[i]) - 6, "--warp"))) {
+            printf("REFUSED: %s stands where a name belongs\n", argv[i]); exit(3); }     // k1b--warp too
+}
+static void unknown(const char *o) { printf("REFUSED: %s is no option here, or lacks its value\n", o); exit(3); }
+static int number(const char *s) {     // a whole number and nothing behind it
+    char *e; long v = strtol(s, &e, 10); if (e == s || *e) unknown(s); return (int)v; }
 static void parse_chunks(const char *s, uint32_t *c0, uint32_t *c1) {
-    if (sscanf(s, "%u-%u", c0, c1) != 2 || *c1 > 511 || *c0 > *c1) { printf("REFUSED: chunks %s\n", s); exit(3); }
+    char junk;
+    if (sscanf(s, "%u-%u%c", c0, c1, &junk) != 2 || *c1 > 511 || *c0 > *c1) {
+        printf("REFUSED: chunks %s\n", s); exit(3); }
 }
 static uint32_t refbuf[CH];
 static int cmp_dbl(const void *a, const void *b) { double x = *(const double *)a, y = *(const double *)b;
@@ -209,11 +224,16 @@ static int run_chunks(int argc, char **argv, int paths) {
     const char *label = argv[2], *cso = argv[3], *sha = argv[4], *refp = paths ? NULL : argv[5],
         *reg = paths ? NULL : argv[6];
     int warp = 0, debug = 0, a0 = paths ? 5 : 7; uint32_t c0 = 0, c1 = 511; long skip = -1;
+    const char *plant = NULL; char junk;
+    names(argv, 2, a0);
     for (int i = a0; i < argc; i++) {
         if (!strcmp(argv[i], "--warp")) warp = 1; else if (!strcmp(argv[i], "--debug")) debug = 1;
         else if (!strcmp(argv[i], "--chunks") && i + 1 < argc) parse_chunks(argv[++i], &c0, &c1);
-        else if (!strcmp(argv[i], "--plant-skip") && i + 1 < argc) skip = atol(argv[++i]);
+        else if (!strcmp(argv[i], "--plant-skip") && i + 1 < argc) plant = argv[++i];
+        else unknown(argv[i]);
     }
+    if (plant && (sscanf(plant, "%ld%c", &skip, &junk) != 1 || skip < (long)c0 || skip > (long)c1)) {
+        printf("REFUSED: --plant-skip %s names no chunk of this run\n", plant); return 3; }
     char frozen[512][65]; memset(frozen, 0, sizeof frozen);
     if (!paths) {
         int nfz = 0; FILE *f = fopen(refp, "rb"); char line[256];
@@ -225,7 +245,7 @@ static int run_chunks(int argc, char **argv, int paths) {
     }
     setup(warp, debug); make_sentinels();
     kern_t k; load_kernel(&k, label, cso, sha);
-    printf("identity: %s%s\n", warp ? "WARP " : "", ident);
+    printf("identity: %s%s\nkernel %s: blob sha256 %s\n", warp ? "WARP " : "", ident, label, sha);
     uint64_t mis = 0, mis_core = 0, mis_pol = 0, unwritten = 0, ref_ok = 0, hist[9] = { 0 }; int shown = 0;
     sha_t gs; sha_init(&gs);
     LARGE_INTEGER pf, t0, t1; QueryPerformanceFrequency(&pf); QueryPerformanceCounter(&t0);
@@ -293,28 +313,42 @@ static int run_chunks(int argc, char **argv, int paths) {
     return exact ? 0 : 1;
 }
 
+// Whether the registry holds a line that verify wrote for this blob on this machine: sha256, label, identity.
+static int verified(const char *reg, const char *sha) {
+    size_t ns = strlen(sha), ni = strlen(ident);
+    for (const char *l = reg, *e; *l; l = e + (*e != 0)) {
+        e = l + strcspn(l, "\r\n");
+        if ((size_t)(e - l) > ns + ni && !memcmp(l, sha, ns) && l[ns] == ' ' && !memcmp(e - ni, ident, ni)) return 1;
+    }
+    return 0;
+}
+
 static int do_time(int argc, char **argv) {
-    const char *cls = argv[2]; int reps = atoi(argv[3]); const char *reg = argv[4], *basel = argv[5];
+    const char *cls = argv[2]; int reps = number(argv[3]); const char *reg = argv[4], *basel = argv[5];
     uint32_t c0, c1, groups = GROUPS; int warp = 0, nobar = 0, a = 6;
     if (!strcmp(cls, "all")) { c0 = 0; c1 = 511; } else if (!strcmp(cls, "normal")) { c0 = 1; c1 = 254; }
     else if (!strcmp(cls, "subnormal")) { c0 = 0; c1 = 0; } else if (!strcmp(cls, "policy")) { c0 = 255; c1 = 511; }
     else parse_chunks(cls, &c0, &c1);
     for (; a < argc && argv[a][0] == '-' && argv[a][1] == '-'; a++) {
         if (!strcmp(argv[a], "--warp")) warp = 1; else if (!strcmp(argv[a], "--nobarrier")) nobar = 1;
-        else if (!strcmp(argv[a], "--groups") && a + 1 < argc) groups = (uint32_t)atoi(argv[++a]);
+        else if (!strcmp(argv[a], "--groups") && a + 1 < argc) groups = (uint32_t)number(argv[++a]);
+        else unknown(argv[a]);
     }
+    names(argv, 2, 6); names(argv, a, argc);
     int nk = (argc - a) / 3;
-    if (nk < 1 || nk > MAXK || reps < 1 || groups < 1 || groups > GROUPS) {
+    if ((argc - a) % 3 || nk < 1 || nk > MAXK || reps < 1 || groups < 1 || groups > GROUPS) {
         printf("REFUSED: kernels, reps or groups\n"); return 3; }
-    uint32_t nd = c1 - c0 + 1; if (nd + 1 > 4096) { printf("REFUSED: too many dispatches\n"); return 3; }
+    uint32_t nd = c1 - c0 + 1, last = nobar ? 1 : nd;     // the last query: only those that were ended are resolved
+    if (nd + 1 > 4096) { printf("REFUSED: too many dispatches\n"); return 3; }
     size_t rn; char *regtxt = read_file(reg, &rn); regtxt = realloc(regtxt, rn + 1); regtxt[rn] = 0;
     setup(warp, 0);
     SYSTEM_POWER_STATUS ps; GetSystemPowerStatus(&ps);
     kern_t ks[MAXK]; int bi = -1;
     for (int i = 0; i < nk; i++) {
         const char *lab = argv[a + 3 * i], *sha = argv[a + 3 * i + 2];
-        if (strncmp(lab, "floor:", 6) && !strstr(regtxt, sha)) {
-            printf("REFUSED: %s (%s) is not EXACT in the registry\n", lab, sha); return 3; }
+        if (strncmp(lab, "floor:", 6) && !verified(regtxt, sha)) {
+            printf("REFUSED: %s (%s) is not EXACT in the registry for this adapter, driver and OS; run verify first\n",
+                lab, sha); return 3; }
         load_kernel(&ks[i], lab, argv[a + 3 * i + 1], sha);
         if (!strcmp(lab, basel)) bi = i;
     }
@@ -342,12 +376,12 @@ static int do_time(int argc, char **argv) {
                 if (!nobar) { uav_barrier();
                     ID3D12GraphicsCommandList_EndQuery(cl, qh, D3D12_QUERY_TYPE_TIMESTAMP, c - c0 + 1); }
             }
-            if (nobar) ID3D12GraphicsCommandList_EndQuery(cl, qh, D3D12_QUERY_TYPE_TIMESTAMP, nd);
-            ID3D12GraphicsCommandList_ResolveQueryData(cl, qh, D3D12_QUERY_TYPE_TIMESTAMP, 0, nd + 1, qrb, 0);
+            if (nobar) ID3D12GraphicsCommandList_EndQuery(cl, qh, D3D12_QUERY_TYPE_TIMESTAMP, last);
+            ID3D12GraphicsCommandList_ResolveQueryData(cl, qh, D3D12_QUERY_TYPE_TIMESTAMP, 0, last + 1, qrb, 0);
             submit_wait();
             if (r < 0) continue;
-            const UINT64 *ts = map(qrb, (size_t)(nd + 1) * 8u);
-            tot[i * reps + r] = (double)(ts[nd] - ts[0]) * 1e3 / (double)freq;
+            const UINT64 *ts = map(qrb, (size_t)(last + 1) * 8u);
+            tot[i * reps + r] = (double)(ts[last] - ts[0]) * 1e3 / (double)freq;
             if (!nobar) for (uint32_t d = 0; d < nd; d++)
                 per[(size_t)i * reps * nd + nper[i]++] = (double)(ts[d + 1] - ts[d]) * 1e6 / (double)freq;
             unmap(qrb);
@@ -373,9 +407,11 @@ static int do_time(int argc, char **argv) {
 
 static int do_info(int argc, char **argv) {
     int warp = 0, a = 2; if (a < argc && !strcmp(argv[a], "--warp")) { warp = 1; a++; }
+    names(argv, a, argc);
+    if ((argc - a) % 3) { printf("REFUSED: each kernel needs a label, a cso and a sha\n"); return 3; }
     setup(warp, 0);
     printf("identity: %s%s\n", warp ? "WARP " : "", ident);
-    D3D12_FEATURE_DATA_SHADER_MODEL sm = { D3D_SHADER_MODEL_6_7 };
+    D3D12_FEATURE_DATA_SHADER_MODEL sm = { (D3D_SHADER_MODEL)0x6F };     // asked downward from 6.15
     while (FAILED(ID3D12Device_CheckFeatureSupport(dev, D3D12_FEATURE_SHADER_MODEL, &sm, sizeof sm))
         && sm.HighestShaderModel > D3D_SHADER_MODEL_5_1)
         sm.HighestShaderModel = (D3D_SHADER_MODEL)(sm.HighestShaderModel - 1);
@@ -404,7 +440,7 @@ static void fpenv_enter(void) {
 
 int main(int argc, char **argv) {
     fpenv_enter();
-    if (!ref_env_ok()) { printf("REFUSED: MXCSR 0x%08x\n", _mm_getcsr()); return 3; }
+    if (!ref_env_ok()) { printf("REFUSED: MXCSR 0x%08x or the x87's precision\n", _mm_getcsr()); return 3; }
     if (argc >= 7 && !strcmp(argv[1], "verify")) return run_chunks(argc, argv, 0);
     if (argc >= 5 && !strcmp(argv[1], "paths")) return run_chunks(argc, argv, 1);
     if (argc >= 9 && !strcmp(argv[1], "time")) return do_time(argc, argv);

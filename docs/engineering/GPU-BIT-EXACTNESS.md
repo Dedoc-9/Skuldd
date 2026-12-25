@@ -46,7 +46,8 @@ Three things a compiled shader must also be held to, each found in this work (ME
   permits this: float operations may be refactored unless they are `precise` or compiled with `/Gis` (READ: DXC's
   DXIL.rst, "Precise qualifier"). So a gate
   compares the count of each kind of DXIL operation in every compiled shader with a pinned list, and refuses any
-  difference in the counts.
+  difference in the counts. A count does not see a changed constant or another order. For these the gates in `demo/`
+  compare the kernels' blobs with the recorded ones when DXC is the release that made those (since 2026-12-24).
 - **LLVM's undefined behaviour.** DXIL's integer code is LLVM IR, in which division by zero is undefined and `nsw`
   overflow is poison (READ in the language reference of LLVM 3.7, whose IR DXIL uses). The gate refuses the `nsw`,
   `nuw` and `exact` flags and every integer division; the kernels use unsigned integers only. DXC releases before late

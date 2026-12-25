@@ -13,16 +13,21 @@ buffer store call and each undef is one of its last three value operands with th
 mask clear (the wrapper stores one word a call); the DisableOptimizations bit; a container whose validator digest is
 zeroed or a bypass; more than one function in the listing; an operation list other than the name's pinned list. The
 lint refuses a function of crql.h without the crql_ prefix (an HLSL intrinsic silently wins over a user function of
-the same name).
-The self-test (14 rows) has one plant for each of these refusals: an unmasked shift amount, the DisableOptimizations
+the same name), and a crql.h in which it finds no function; it does not expand macros.
+The pinned lists count operations and nothing else. So neither they nor the rules see a compare predicate, a changed
+constant that is no shift amount and no index, a changed word of the two tables, swapped operands, or a read of memory
+that nothing wrote. For these the check compares crql_k's blob with the recorded one (BLOBS below) when DXC is the
+release that made it; with another release the verdict line says that it did not. A crql.h or crql_consts.inc beside the
+shaders is refused unless it is the kernel's: DXC would take such a crql.h, and a crql_consts.inc along with it.
+The self-test (18 rows) has one plant for each of these refusals: an unmasked shift amount, the DisableOptimizations
 bit, a nuw flag, a variable index, a 64-bit integer, an undef operand, a division, a floating-point type, a zeroed
-digest, a bypass digest, an unprefixed function. It has no plant for these: a compile error or warning, nsw, exact,
-a fast-math flag, an intrinsic outside the four, a constant shift amount outside [0, 31], a second function, an undef
-in the store call where the rule forbids it, a file without the DXBC mark, a listing without a main body, one without
-entry-point flags, and a missing pinned list. The check's rows show a list other than the pinned one refused.
-What it has no rule on: the operations' order, their operands and constants (but for shift amounts, indices and undef),
-the values of the two constant tables, compare predicates (the pinned lists count icmp without its predicate), and
-anything outside the listing of one compiled blob: a device, a driver, another release of the compiler, or speed.
+digest, a bypass digest, an unprefixed function with FN and one without, a text without functions, another blob, another
+crql.h beside the shaders. It has no plant for these: a compile error or warning, nsw, exact, a fast-math flag, an
+intrinsic outside the four, a constant shift amount outside [0, 31], a second function, an undef in the store call
+where the rule forbids it, a file without the DXBC mark, a listing without a main body, one without entry-point flags,
+and a missing pinned list. The check's rows show a list other than the pinned one refused.
+What it says nothing on: anything outside the listing and the blob: a device, a driver, another release of the compiler,
+or speed.
 Output: out-<run>/ beside this file, or under the folder the environment variable GATE_OUT names."""
 # Named by sha256: the kernel text this gate lints and the shaders include (the gate reads it in place and does not
 # compare this value), the kernel shader, one of the three its self-test compiles (the controls crql_c0.hlsl and
@@ -38,6 +43,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
@@ -48,10 +54,15 @@ DXC = os.environ.get('DXC') or sys.exit('gate_crql: set the environment variable
 PINS = os.path.join(HERE, 'pins')
 ALLOWED_DXOP = {'dx.op.threadId.i32#93', 'dx.op.cbufferLoadLegacy.i32#59', 'dx.op.createHandle#57',
                 'dx.op.bufferStore.i32#69'}
+KERNEL = ('crql.h', 'crql_consts.inc')
+BLOBS = {'crql_k-O0': 'ac3049fe2b9e7876e13a41566e0c77a2839592f78565c119d912a4f177b2a464'}  # SINCOS32C.md records it
+RELEASE = ('dxcompiler.dll: 1.8 - 1.8.2502.11', 'dxil.dll: 1.8(1.8.2502.11)')     # the release of DXC that made it
 TABLES = ('@CRQL_A.1dim', '@CRQL_B.1dim')
 ROWS = [('crql_k', 'K', 'O0', 'ACCEPT'), ('crql_one', 'ONE', 'O0', 'ACCEPT'),
-        ('crql_c0', 'K', 'O0', 'REFUSE'), ('crql_c1', 'K', 'O0', 'REFUSE'),
-        ('crql_one', 'K', 'O0', 'REFUSE'), ('crql_k', 'K', 'Od', 'REFUSE')]
+        ('crql_c0', 'K', 'O0', 'REFUSE: forbidden operation'), ('crql_c1', 'K', 'O0', 'REFUSE: floating-point type'),
+        ('crql_one', 'K', 'O0', 'REFUSE: operation list differs'),
+        ('crql_k', 'K', 'Od', 'REFUSE: DisableOptimizations bit')]
+MODES = {'pin': 3, 'check': 3, 'selftest': 3, 'diag': 6}     # the number of words on the command line
 FORBIDDEN_OPS = {'udiv', 'urem', 'sdiv', 'srem', 'fptrunc', 'fpext', 'sitofp', 'uitofp', 'fptosi', 'fptoui', 'fdiv',
                  'frem', 'fadd', 'fsub', 'fmul', 'fcmp'}
 INT_WIDTHS = {'1', '8', '32'}
@@ -59,17 +70,36 @@ STORE = re.compile(r'call void @dx\.op\.bufferStore\.i32\(i32 69, %dx\.types\.Ha
                    r'i32 ([^\s,]+), i32 ([^\s,]+), i32 ([^\s,]+), i32 ([^\s,]+), i32 ([^\s,]+), i8 (\d+)\)')
 
 
+def lines(folder, name):
+    return open(os.path.join(folder, name), 'rb').read().splitlines()
+
+
+def other_copy(folder):      # DXC takes a file beside the shader before the one that -I names
+    return ['compile: the %s beside the shaders is not the one this gate lints' % f for f in KERNEL
+            if os.path.exists(os.path.join(folder, f)) and lines(folder, f) != lines(KDIR, f)]
+
+
+def blob_problem(src, opt, blob):
+    want, got = BLOBS.get('%s-%s' % (src, opt)), sha(blob)
+    return ['the blob is not the recorded one of %s-%s' % (src, opt)] if want not in (None, got) else []
+
+
 def compile_one(src, opt, outdir):
     os.makedirs(outdir, exist_ok=True)
-    cso = os.path.join(outdir, '%s-%s.cso' % (src, opt))
-    args = [DXC, '-nologo', '-T', 'cs_6_0', '-E', 'main', '-HV', '2021', '-WX', '-Gis', '-' + opt, '-Fo', cso,
-            '-I', KDIR, os.path.join(SRC, src + '.hlsl')]
-    c = subprocess.run(args, capture_output=True, text=True)
-    if c.returncode != 0 or c.stderr.strip() or not os.path.exists(cso):
-        return None, None, 'compile: exit %d %s' % (c.returncode, (c.stderr or c.stdout).strip()[:200])
-    listing = subprocess.run([DXC, '-nologo', '-dumpbin', cso], capture_output=True, text=True).stdout
-    open(cso[:-4] + '.dis', 'w', encoding='utf-8', newline='\n').write(listing)
-    return cso, listing, None
+    if other_copy(SRC):
+        return None, None, other_copy(SRC)[0]
+    with tempfile.TemporaryDirectory() as tmp:     # this row's own, so another run of this name cannot swap the blob
+        cso = os.path.join(tmp, '%s-%s.cso' % (src, opt))
+        args = [DXC, '-nologo', '-T', 'cs_6_0', '-E', 'main', '-HV', '2021', '-WX', '-Gis', '-' + opt, '-Fo', cso,
+                '-I', KDIR, os.path.join(SRC, src + '.hlsl')]
+        c = subprocess.run(args, capture_output=True, text=True)
+        if c.returncode != 0 or c.stderr.strip() or not os.path.exists(cso):
+            return None, None, 'compile: exit %d %s' % (c.returncode, (c.stderr or c.stdout).strip()[:200])
+        listing = subprocess.run([DXC, '-nologo', '-dumpbin', cso], capture_output=True, text=True).stdout
+        blob = open(cso, 'rb').read()
+    open(os.path.join(outdir, '%s-%s.cso' % (src, opt)), 'wb').write(blob)
+    open(os.path.join(outdir, '%s-%s.dis' % (src, opt)), 'w', encoding='utf-8', newline='\n').write(listing)
+    return blob, listing, None
 
 
 def container_problems(blob):
@@ -147,41 +177,50 @@ def analyse(listing):
     return ops, problems, flags
 
 
-def lint(paths):
-    names, bad = [], []
-    for path in paths:
-        text = open(path, encoding='utf-8').read()
-        found = re.findall(r'(?m)^FN\s+\w+\s+(\w+)\s*\(', text)
-        names += found
-        bad += ['%s defines %s without the crql_ prefix' % (os.path.basename(path), n) for n in found
-                if not n.startswith('crql_')]
-    return names, bad
+def functions(text):     # the functions a header defines, with or without FN; macros are not expanded
+    text = re.sub(r'(?s)/\*.*?\*/|//[^\n]*', ' ', text)
+    text = re.sub(r'(?m)^[ \t]*#(?:[^\n\\]|\\.|\\\n)*', ' ', text)     # directives with their continued lines
+    n = 1
+    while n:                                                          # a body, the innermost first, becomes a mark
+        text, n = re.subn(r'\{[^{}]*\}', '\0', text)
+    n = 1
+    while n:                                                          # and so does a pair of brackets
+        text, n = re.subn(r'\([^()]*\)', '\x01', text)
+    return re.findall(r'(\w+)\s*\x01\s*(?::\s*\w+\s*)?\0', text)
+
+
+def lint(text):
+    names = functions(text)
+    bad = ['crql.h defines %s without the crql_ prefix' % n for n in names if not n.startswith('crql_')]
+    return names, bad if names else ['no function found in crql.h']
 
 
 def row(src, name, opt, run, mode, listing_override=None):
-    cso, listing, err = compile_one(src, opt, os.path.join(OUT, 'out-' + run))
+    blob, listing, err = compile_one(src, opt, os.path.join(OUT, 'out-' + run))
     if err:
         return 'REFUSE', [err], None, None, None
     if listing_override:
         listing = listing_override(listing)
     ops, problems, flags = analyse(listing)
-    problems = container_problems(open(cso, 'rb').read()) + problems
+    problems = container_problems(blob) + problems
     if ops is None:
-        return 'REFUSE', problems, cso, None, flags
+        return 'REFUSE', problems, blob, None, flags
     text = ''.join('%s %d\n' % (k, v) for k, v in sorted(ops.items()))
     pin = os.path.join(PINS, '%s-%s.txt' % (name, opt))
     if mode == 'check':
         if not os.path.exists(pin):
             problems.append('no pinned list for %s at -%s' % (name, opt))
         elif open(pin, encoding='utf-8').read() != text:
-            old = dict(l.rsplit(' ', 1) for l in open(pin, encoding='utf-8').read().splitlines())
+            old = dict(l.rsplit(' ', 1) for l in open(pin, encoding='utf-8').read().splitlines() if ' ' in l)
             diff = sorted(set(old) ^ set(ops)) or sorted(k for k in ops if str(ops[k]) != old.get(k))
-            problems.append('operation list differs from the pinned %s-%s.txt: %s' % (name, opt, diff[:6]))
-    return ('REFUSE' if problems else 'ACCEPT'), problems, cso, text, flags
+            problems.append('operation list differs from the pinned %s-%s.txt: %s'
+                            % (name, opt, diff[:6] or 'in its lines only'))
+        problems += blob_problem(src, opt, blob) if recorded_release() else []
+    return ('REFUSE' if problems else 'ACCEPT'), problems, blob, text, flags
 
 
-def sha(p):
-    return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
 
 
 def versions():
@@ -189,7 +228,12 @@ def versions():
     return ' '.join((v.stdout or v.stderr).split())
 
 
+def recorded_release():
+    return all(r in versions() for r in RELEASE)
+
+
 def selftest(run):   # each rule must refuse its plant, and the clean kernel must pass the same rules
+    global SRC
     rows = []
 
     def drop_mask(l):    # replace the first `and x, 31` with a plain copy of x
@@ -225,18 +269,33 @@ def selftest(run):   # each rule must refuse its plant, and the clean kernel mus
     for src, word in (('crql_c0', 'forbidden operation'), ('crql_c1', 'floating-point type')):
         r = row(src, 'K', 'O0', run, 'selftest')
         rows.append(('%s is refused (%s)' % (src, word), any(word in w for w in r[1]), r[1][:2]))
-    blob = bytearray(open(clean[2], 'rb').read())
+    blob = bytearray(clean[2])
     rows.append(('a zeroed digest is refused', bool(container_problems(bytes(blob[:4]) + bytes(16) + bytes(blob[20:]))),
                  None))
     rows.append(('a bypass digest is refused',
                  bool(container_problems(bytes(blob[:4]) + b'\x01' * 16 + bytes(blob[20:]))), None))
     rows.append(('the clean digest passes', not container_problems(bytes(blob)), blob[4:20].hex()))
-    names, bad = lint([HDR])
+    keep, BLOBS['crql_k-O0'] = BLOBS['crql_k-O0'], '0' * 64     # the check's own row, with another blob on record
+    why = row('crql_k', 'K', 'O0', run, 'check')[1] if recorded_release() else blob_problem('crql_k', 'O0', blob)
+    BLOBS['crql_k-O0'] = keep
+    rows.append(('a blob other than the recorded one is refused', any('not the recorded' in w for w in why), why[:2]))
+    text = open(HDR, encoding='utf-8').read()
+    names, bad = lint(text)
     rows.append(('the lint is clean (%d functions)' % len(names), not bad and len(names) >= 12, bad))
-    tmp = os.path.join(OUT, 'out-' + run, 'crql-plant.h')
-    open(tmp, 'w', encoding='utf-8', newline='\n').write(open(HDR, encoding='utf-8').read() +
-                                                        '\nFN uint normalize(uint b) { return b; }\n')
-    rows.append(('an unprefixed function is refused by the lint', bool(lint([tmp])[1]), lint([tmp])[1]))
+    fn = 'uint normalize(uint b) { return b; }\n'
+    for label, new in (('an unprefixed function is refused by the lint', text + '\nFN ' + fn),
+                       ('one without FN is refused by the lint', text + '\nstatic ' + fn),
+                       ('a text without functions is refused by the lint', '#define FN static inline\n')):
+        bad = lint(new)[1]
+        rows.append((label, bool(bad), bad))
+    got = []
+    for f in ('crql.h', 'crql_consts.inc'):     # a folder of shaders that holds another copy of f
+        with tempfile.TemporaryDirectory() as SRC:
+            open(os.path.join(SRC, f), 'wb').write(b'\n' + open(os.path.join(KDIR, f), 'rb').read())
+            got.append(compile_one('crql_k', 'O0', os.path.join(OUT, 'out-' + run))[2])
+    SRC = HERE
+    rows.append(('another crql.h or crql_consts.inc beside the shaders is refused',
+                 all('beside' in str(w) for w in got), got))
     bad = 0
     for n, ok, info in rows:
         print('%-4s %s%s' % ('ok' if ok else 'FAIL', n, '' if ok else '  ' + repr(info)))
@@ -246,16 +305,19 @@ def selftest(run):   # each rule must refuse its plant, and the clean kernel mus
 
 
 def main(argv):
+    if len(argv) < 2 or MODES.get(argv[1]) != len(argv):
+        print('usage: gate_crql.py pin <run> | check <run> | selftest <run> | diag <run> <src> <name> <opt>')
+        return 2
     mode, run = argv[1], argv[2]
     if mode == 'diag':
-        res, why, cso, _, flags = row(argv[3], argv[4], argv[5], run, 'diag')
+        res, why, blob, _, flags = row(argv[3], argv[4], argv[5], run, 'diag')
         print('GATE-CRQL DIAG %s as %s [-%s]: %s flags %s%s%s' % (argv[3], argv[4], argv[5], res, flags,
-              ' sha256 ' + sha(cso) if cso else '', ''.join('\n    ' + w for w in why[:12])))
+              ' sha256 ' + sha(blob) if blob else '', ''.join('\n    ' + w for w in why[:12])))
         return 0
     if mode == 'selftest':
         return selftest(run)
     print('GATE-CRQL tools: %s' % versions())
-    names, problems = lint([HDR])
+    names, problems = lint(open(HDR, encoding='utf-8').read())
     print('GATE-CRQL LINT: %s (%d functions)%s' % ('ACCEPT' if not problems else 'REFUSE', len(names),
                                                   ''.join('\n    ' + w for w in problems)))
     bad = len(problems) > 0
@@ -263,27 +325,30 @@ def main(argv):
         if mode == 'pin':
             if expect != 'ACCEPT':
                 continue
-            res, why, cso, text, flags = row(src, name, opt, run, 'pin')
+            res, why, blob, text, flags = row(src, name, opt, run, 'pin')
             pin = os.path.join(PINS, '%s-%s.txt' % (name, opt))
             os.makedirs(PINS, exist_ok=True)
-            if os.path.exists(pin):      # a pinned list is never rewritten
-                print('KEPT %s as %s [-%s]: pins sha256 %s' % (src, name, opt, sha(pin)))
-                continue
             if res != 'ACCEPT':
                 print('REFUSED: %s is refused: %s' % (src, why[:3]))
                 return 3
+            if os.path.exists(pin):      # a pinned list is never rewritten
+                print('KEPT %s as %s [-%s]: pins sha256 %s' % (src, name, opt, sha(open(pin, 'rb').read())))
+                continue
             open(pin, 'w', encoding='utf-8', newline='\n').write(text)
             print('PINNED %s as %s [-%s]: %d operations, pins sha256 %s, blob sha256 %s' % (
-                src, name, opt, sum(int(l.rsplit(' ', 1)[1]) for l in text.splitlines()), sha(pin), sha(cso)))
+                src, name, opt, sum(int(l.rsplit(' ', 1)[1]) for l in text.splitlines()),
+                sha(open(pin, 'rb').read()), sha(blob)))
             continue
-        res, why, cso, text, flags = row(src, name, opt, run, 'check')
-        ok = res == expect
+        res, why, blob, text, flags = row(src, name, opt, run, 'check')
+        verdict, _, rule = expect.partition(': ')     # a refusal counts only when it is the rule's that the row is for
+        ok = res == verdict and any(rule in w for w in why or [''])
         bad += not ok
         print('GATE-CRQL ROW %-8s as %-3s [-%s]: %s (expected %s) flags %s%s%s' % (
-            src, name, opt, res, expect, flags, ' sha256 ' + sha(cso) if cso else '',
+            src, name, opt, res, expect, flags, ' sha256 ' + sha(blob) if blob else '',
             ''.join('\n    ' + w for w in why[:4])))
     if mode == 'check':
-        print('GATE-CRQL VERDICT: %s' % ('PASS' if not bad else 'FAIL'))
+        print('GATE-CRQL VERDICT: %s%s' % ('PASS' if not bad else 'FAIL', '' if recorded_release() else
+              ' (operation counts only: the blob is recorded for DXC 1.8.2502.11 and was not compared)'))
     return 1 if bad else 0
 
 

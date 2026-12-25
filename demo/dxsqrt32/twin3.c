@@ -4,7 +4,7 @@
 // for K2b how many core inputs the decision accepted and how many went to K1b.
 // Named by sha256: the header it compiles as C, and the reference it compares with.
 //   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h
-//   0e4c3906e85f93cbde7d32de8342a6aacda355fdb47d011cf938f0b3199a5074  ref.h
+//   6e0e6712839378ac79b0ece4808bfd93277ea3c821d5f0a7b6b7d455f39b8c94  ref.h
 #include "sha.h"
 #include "ref.h"
 #include <process.h>
@@ -46,7 +46,7 @@ static unsigned __stdcall work(void *v) {
 }
 
 int main(void) {
-    if (!ref_env_ok()) { printf("REFUSED: MXCSR 0x%08x\n", _mm_getcsr()); return 3; }
+    if (!ref_env_ok()) { printf("REFUSED: MXCSR 0x%08x or the x87's precision\n", _mm_getcsr()); return 3; }
     SYSTEM_INFO si; GetSystemInfo(&si);
     int nt = (int)si.dwNumberOfProcessors - 2; if (nt < 1) nt = 1; if (nt > 64) nt = 64;
     int bad = 0;
@@ -56,8 +56,10 @@ int main(void) {
             memset(&jobs[i], 0, sizeof jobs[i]); jobs[i].mode = mode; jobs[i].lo = (uint64_t)i * step;
             jobs[i].hi = (uint64_t)(i + 1) * step; if (jobs[i].hi > (1ull << 32)) jobs[i].hi = 1ull << 32;
             th[i] = (HANDLE)_beginthreadex(NULL, 0, work, &jobs[i], 0, NULL);
+            if (!th[i]) { printf("REFUSED: thread %d of %d did not start\n", i + 1, nt); return 3; }
         }
-        WaitForMultipleObjects(nt, th, TRUE, INFINITE);
+        if (WaitForMultipleObjects(nt, th, TRUE, INFINITE) == WAIT_FAILED) {
+            printf("REFUSED: waiting for the threads failed\n"); return 3; }
         uint64_t mis = 0, acc = 0, fb = 0; uint32_t fm = 0; int seen = 0;
         for (int i = 0; i < nt; i++) { CloseHandle(th[i]); mis += jobs[i].mis; acc += jobs[i].accepted;
             fb += jobs[i].fallback;

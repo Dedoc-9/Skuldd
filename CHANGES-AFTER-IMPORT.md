@@ -2910,3 +2910,55 @@ to the new digest after review. The table lists each changed file with its sha25
 | `kernel/runtime/mk_fpenv.c` | 3e4648d8e6ff21f1ed0edf96d8bb4fe960add0a006bdcabf5379797e4c339ab8 | 37722fafdbbb7a3917eed02882034f208ace71d56f256c0e203819ef5ccafb2f |
 | `kernel/runtime/mk_fpenv.h` | 557b11e177c684c863baeddb3c9768e003d3e176ee88b92ef2ccab42c884d836 | c8e5c9e5f6042fab43c921001967f87fd4183a76a0caa9f9eaf9a7d888fc503f |
 | `kernel/runtime/test_fpenv.c` | 2557587dc4c00b2b9b29cbe5aaef771d24bc4d1cc210f20337d0755f64663aec | de6aa5938a327e0a2bf93e1efe263b239a1c810665066c40407b11ecbae4d945 |
+
+## The shader gates compare the kernels' blobs, and their programs refuse a command they do not know (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the second of five entries, see the one before. The shaders, the pinned lists, the
+recorded blobs and `s1gpu2.c`, the second version of the device runner, keep their bytes.
+
+- `demo/dxsqrt32/ref.h`: refuses x87 arithmetic, at the compile or, for clang without SSE2, at the start. With the x87
+  at 64 bits 2,049 of 8,323,327 patterns tried gave a neighbour of the right value;
+- `twin3.c`: a thread that does not start refuses the run; before, its inputs were left out and the line said PASS;
+- `gate2.py` and `demo/dxsincos32c/gate_crql.py`: the pinned lists count operations, so a changed constant passed. The
+  check now also compares the kernels' blobs with the recorded ones when DXC is release 1.8.2502.11, and says so when it
+  is another. A header beside the shaders that is not the kernel's, which DXC would take, is refused. A row that expects
+  a refusal names the rule it is for. The lints find a function without FN, one with brackets two deep between its own,
+  and in `gate2.py` a second function of a name that the header defines for C alone. Two rows of `gate_crql.py`'s
+  self-test run the check's own steps, so a check without them fails its self-test. Each row compiles in a folder of its
+  own, so two runs with one run name do not read each other's blobs. A misspelt command line ends with exit 2 and no
+  verdict;
+- `gate3.py` and `twin3.c` name the new sha256 of `gate2.py` and of `ref.h`; `blob_check4.py` runs in a folder whose
+  name holds letters outside ASCII;
+- `s1gpu3.c`: a word it does not know, or in the wrong place, refuses the run, also `--warp` joined to the word before
+  it and a number with something behind it; before, such words were dropped, `--warp` among them (of a number, only what
+  stood behind it), and the run went to the hardware. `time` wants verify's own line for the blob on this machine.
+  verify and paths print the sha256 of the blob they ran. info asks for the shader model from 6.15 downward. The
+  adapter's name fits its buffer. Its refusal to start, like `twin3.c`'s, names the x87's precision beside MXCSR.
+  `--nobarrier` resolves only the two timestamps it wrote;
+- `kernel/coq/sincos32c/NOTE-crql-2026-12-24.md` (new) and a sentence in `docs/engineering/SINCOS32C.md`: `crql.h` with
+  a 16-bit `int`, the names it leaves defined, a float handed over, the older shader compiler;
+- `docs/engineering/DXSQRT32.md`: four things to know when using the frozen header, model check and script.
+  `GPU-BIT-EXACTNESS.md` and `SINCOS32C.md`: what the counts do not see, and the comparison of the blobs.
+
+What ran (MEASURED, 2026-12-25 UTC, one Windows host, DXC 1.8.2502.11, this tree): `gate3.py check` and `gate_crql.py
+check` pass, their self-tests hold with 8 of 8 and 18 of 18 rows, and `blob_check4.py` holds with 11 of 11. Nothing ran
+on a graphics card for this entry, and no other release of DXC.
+
+The first table lists the new file with its sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/coq/sincos32c/NOTE-crql-2026-12-24.md` | 8f7345dfc6c57b38a0ff7a8eb7b0d7527a303b5549237cffa28561410fc42064 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `demo/dxsincos32c/gate_crql.py` | 3dc85a0d5b587f0669cd6d27babb776926628ba699bb411e18187d17faed82f0 | 733b1313e5fdc02b2dc4496f850bfccdfa4647c7699a416c72597f293cbda6cd |
+| `demo/dxsqrt32/blob_check4.py` | 164197df97e12457bc4cca3d1a290a4fdeb3b79e94542c96dc12be853e40f435 | 4d654417d7afb6e452f0f066863ca2759c88080310ba791db5069b01377c9b72 |
+| `demo/dxsqrt32/gate2.py` | 91a52e8c6a2ce2c423721479caea3eddb97b9a0ddef8efaedf74048a0181dc43 | 493f07b2ace48b93e72451c934f043720ac8e9a69d1ca143170d993fd00671c1 |
+| `demo/dxsqrt32/gate3.py` | 3b8d79d7af7b6b1a994302ad77b0dddc09a7dec7a8e05e6352ce83e4a6bc2240 | 27d7f43a3f55bd0163f32236d3b1cc768b4e1ce7a72836bf42f07e2ed4575543 |
+| `demo/dxsqrt32/ref.h` | 0e4c3906e85f93cbde7d32de8342a6aacda355fdb47d011cf938f0b3199a5074 | 6e0e6712839378ac79b0ece4808bfd93277ea3c821d5f0a7b6b7d455f39b8c94 |
+| `demo/dxsqrt32/s1gpu3.c` | 854611f8cd08d643c5d4a005c468fd535605e75bc70bcc8b2e334272a6244e14 | 77736f213c64858481d61a9ebbea05257a906ea0ef8497c07619363961ad7c91 |
+| `demo/dxsqrt32/twin3.c` | b31ec3b9ac48bda47c6bde539e04ee12a6a8a55c7393029c2cd00ddebae67716 | 7661095bada121d339c1cf9c56531c7f40b408a93a75e025f0c17b9a98f4d478 |
+| `docs/engineering/DXSQRT32.md` | 9085e0d92529b3dc7169281dc8601de9cea80f068dd7b693009ec0123534176c | 9ec641b1b9f2cb0f80c19c713e729db28cef127e5a70367093531d579d0577dd |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | ab50046d66f2b0801185d38d5fa0b20c1c1b842b88fc63633dc444e289e3b636 | df8c4a72ccfc9ac4b1de0574e5f0134860499f37db686d618e26be70ba517dfe |
+| `docs/engineering/SINCOS32C.md` | 1d5d4f590c432d86416b47c2dc218e5832bf670c5ec95b62d6ff394f773b462c | 809ea987c1b877c7b704defda831d47ae8b58f85f506ffbc21503165e8e4a7aa |
