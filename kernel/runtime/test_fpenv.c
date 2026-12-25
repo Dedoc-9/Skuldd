@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#if defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64) || defined(__SSE2_MATH__) /* the last: 32-bit x86 where SSE2 computes */
 #include <xmmintrin.h>
 #define MK_MXCSR 1
 #endif
@@ -147,9 +147,20 @@ int main(void)
 #endif
     }
 #endif
+#if !defined(MK_FPENV_PROBES_ONLY) && \
+    (defined(MK_MXCSR) || (defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))))
+    feclearexcept(FE_ALL_EXCEPT);
+    got = mk_fpenv_check();
+    row(got == WITH && fetestexcept(FE_ALL_EXCEPT) == 0, "the check leaves the exception flags as it found them", got);
+#endif
     got = mk_fpenv_check();
     row(got == WITH, "the admitted state reads as admitted again after the plants", got);
-    printf("problems this build can report: %s\n", mk_fpenv_describe(MK_FPENV_ALL, buf, sizeof buf));
+#if defined(MK_FPENV_PROBES_ONLY) || !(defined(MK_MXCSR) || defined(__aarch64__))
+    got = MK_FPENV_ALL & ~MK_FPENV_TRAPS; /* no register is read, and the probes cannot see a trap that is enabled */
+#else
+    got = MK_FPENV_ALL;
+#endif
+    printf("problems this build can report: %s\n", mk_fpenv_describe(got, buf, sizeof buf));
     printf("FPENV SELFTEST %d/%d\n", passed, rows);
     return passed == rows ? 0 : 1;
 }

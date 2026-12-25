@@ -2868,3 +2868,45 @@ lists each changed file with its sha256 before and after.
 | `docs/engineering/SINCOS32C.md` | c7f029d2e2b3873ffbf9a9bda3d1c9987f4b10f80cc28cd88ebb975ba014dac0 | 1d5d4f590c432d86416b47c2dc218e5832bf670c5ec95b62d6ff394f773b462c |
 | `docs/engineering/SQRT32CR.md` | ab7a492c1c71ea2d2cc47457579ac242944e9006d5dbe030aa1c88fd2ffda2b1 | 926186330d6d8879bad3f13073bc6aa3a09c5267f1d30097c4891dbc78436f5a |
 | `docs/paper/SYSTEM-GUARANTEES.md` | 1ecab0f8691efa40fae81cef5cf8531a5b38d6c1819c550450670374bb9a1331 | 6bff5601ed933076c6fa05940b7d901a9f3a526785f964785a43b1e02ed73aeb |
+
+## The runtime guard refuses x86 where x87 may compute, and its gate knows its command line (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24. This entry and the four after it correct faults in public programs, scripts and the
+commands that the documents give. Ten agents of the authors' model family used five parts of the tree as a hostile user
+would and ran what they suspected; five others repeated the findings, refuted what did not hold and repaired the rest;
+one more joined the repairs. Five readers then tried to break the joined repairs and found 37 faults, most of them
+small; another repeated all 37 and repaired nearly all of them, and the lead of the work read each repair. No file on a
+freeze list, no sealed file and no registered record changes: most of what such a file's own text leaves out or gets
+wrong stands in a note now.
+
+The runtime guard, `kernel/runtime/`:
+
+- `mk_fpenv.h`: refuses x86 where x87 may compute, so every 32-bit build by Microsoft's compiler, every 32-bit build
+  with SSE and without SSE2, and clang's `-mno-sse2` on x86-64; before, Microsoft's default 32-bit build and clang's
+  builds of the other two kinds passed, and the check said 0 beside results computed in x87. On ARM targets it refuses
+  `-funsafe-math-optimizations`, which clang announces there. It links from C++. Its sentences on contraction with GCC,
+  on `FLT_EVAL_METHOD` 16 and on ARM64 are now so;
+- `mk_fpenv.c`: the probes are a function of their own, so the canary sees `/fp:contract` of Microsoft's compiler; MXCSR
+  is read in 32-bit x86 builds too, where an unmasked exception ended the program inside the check or went unreported;
+  on AArch64 the exception flags are put back as well; it compiles after `windows.h`;
+- `check_fpenv.py` and `test_fpenv.c`: a command line that the gate does not know is refused; before, `--cc=NAME` was
+  dropped and the gate held for a compiler that it never ran. A header that accepts x87, or a part of fast-math that the
+  compiler announces, fails the gate. On a processor that cannot fuse, the plants that need it are skipped by name;
+- `kernel/runtime/README.md` and `docs/GUARANTEES-LEDGER.md`: what this version was measured to do.
+
+What ran (MEASURED, 2026-12-25 UTC, one x86-64 Windows host, clang 22.1.8, this tree): `check_fpenv.py --cc clang` held
+with 23 of 23 rows, and in a Linux container on that host `--cc gcc` (GCC 14.2.0) with 23 of 23; two planted faults that
+change nothing on this processor are skipped by name. Not run: this version on AArch64, on GitHub's runners, with
+Microsoft's ARM64 compiler, or on processors without fused multiply-add.
+
+`check_fpenv.py` and `test_fpenv.c` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI
+to the new digest after review. The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/GUARANTEES-LEDGER.md` | f7d8a799dc84dba426acc1a550d211728b7ef23abb97888208683dd70f1f9990 | 15dab79b782eab7e7f6b60021f65c2cf9a2eda6d977cb94b04bf0dbe706b974f |
+| `kernel/runtime/README.md` | 3aa18c776f7d6152ad3cb7dfda5e18afae9e9284a20a246089072255db1eb8f1 | 44ce7460489f6de9685ff84ab5733914fec6a845d547436e188d2468c99ebc2e |
+| `kernel/runtime/check_fpenv.py` | ca366aba2771faaa56582a4506bcb222561c028015fc15a276ae52dafe4b2026 | 74723d830114bcf0a002369695fceda67d9c1bb7b1e1c5f299b9069555192446 |
+| `kernel/runtime/mk_fpenv.c` | 3e4648d8e6ff21f1ed0edf96d8bb4fe960add0a006bdcabf5379797e4c339ab8 | 37722fafdbbb7a3917eed02882034f208ace71d56f256c0e203819ef5ccafb2f |
+| `kernel/runtime/mk_fpenv.h` | 557b11e177c684c863baeddb3c9768e003d3e176ee88b92ef2ccab42c884d836 | c8e5c9e5f6042fab43c921001967f87fd4183a76a0caa9f9eaf9a7d888fc503f |
+| `kernel/runtime/test_fpenv.c` | 2557587dc4c00b2b9b29cbe5aaef771d24bc4d1cc210f20337d0755f64663aec | de6aa5938a327e0a2bf93e1efe263b239a1c810665066c40407b11ecbae4d945 |

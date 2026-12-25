@@ -6,8 +6,9 @@
  * pragma: the contraction canary has to see what the library's flags do, and either can change whether this unit
  * fuses (clang 22.1.8, measured: on x86-64 with -ffp-contract=fast it does not fuse under either; on AArch64, and
  * under -ffp-contract=on, it does), so either could make this unit differ from the library's own units.
- * The register is read first; the probes then run with every exception masked (x86-64) or every trap disabled
- * (AArch64), and the register is put back as it was, its flags included. Read the other way round, an unmasked
+ * The register is read first; the probes then run with every exception masked (x86) or every trap disabled
+ * (AArch64), and the register is put back as it was, its flags included (AArch64's are in FPSR, which is put back
+ * too; on another processor the probes leave their flags raised). Read the other way round, an unmasked
  * inexact, underflow or denormal exception traps inside a probe instead of being reported. Each probe's result is
  * stored in a volatile object, so that it is computed between those two writes of the register.
  * On glibc systems, link with -lm (fegetround and fesetround are in libm).
@@ -18,7 +19,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#if defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64) || defined(__SSE2_MATH__) /* the last: 32-bit x86 where SSE2 computes */
 #include <xmmintrin.h>
 #define MK_MXCSR 1
 #endif
@@ -38,12 +39,19 @@ static volatile float min_normal_f = 0x1p-126f, min_sub_f = 0x1p-149f, half_f = 
 static uint64_t bits64(double x) { uint64_t u; memcpy(&u, &x, sizeof u); return u; }
 static uint32_t bits32(float x) { uint32_t u; memcpy(&u, &x, sizeof u); return u; }
 
+/* Not inlined: Microsoft's compiler (19.44, x64, /O2 /arch:AVX2 /fp:contract) forms no fused multiply-add in a function
+ * that calls _mm_setcsr, so a canary inlined into mk_fpenv_check would not show what the library's units do. */
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((noinline))
+#elif defined(_MSC_VER)
+__declspec(noinline)
+#endif
 static unsigned probes(void)
 {
     unsigned p = 0;
     volatile double up = one + tiny_up;          /* to nearest and toward zero or down: 1; upward: 1 + 2^-52 */
     volatile double down = -one - tiny_up;       /* to nearest and toward zero or up: -1; downward: -(1 + 2^-52) */
-    volatile double near = one + above_half;     /* to nearest and upward: 1 + 2^-52; toward zero and down: 1 */
+    volatile double next = one + above_half;     /* to nearest and upward: 1 + 2^-52; toward zero and down: 1 */
     volatile double tie_even = one + half_ulp;   /* a tie: to even gives 1; away from zero gives 1 + 2^-52 */
     volatile double tie_odd = one_odd + half_ulp; /* a tie: to even gives 1 + 2^-51; toward zero gives 1 + 2^-52 */
     volatile double fused = fx * fy - one;       /* separate: +0 (to nearest: 1 - 2^-54 is a tie, to 1) or -2^-53
@@ -52,7 +60,7 @@ static unsigned probes(void)
     volatile float ftz_f = min_normal_f * half_f; /* 2^-127 */
     volatile double daz = min_sub * big;         /* a subnormal input, a normal result 2^-1014 */
     volatile float daz_f = min_sub_f * big_f;    /* 2^-119 */
-    if (up != 1.0 || down != -1.0 || near != 1.0 + 0x1p-52 || tie_even != 1.0 || tie_odd != 1.0 + 0x1p-51)
+    if (up != 1.0 || down != -1.0 || next != 1.0 + 0x1p-52 || tie_even != 1.0 || tie_odd != 1.0 + 0x1p-51)
         p |= MK_FPENV_ROUNDING;
     /* flush-to-zero: normal inputs, a subnormal result (2^-1023, 2^-127) that must be kept */
     if (bits64(ftz) != UINT64_C(0x0008000000000000) || bits32(ftz_f) != UINT32_C(0x00400000))
@@ -83,8 +91,9 @@ unsigned mk_fpenv_check(void)
     }
 #elif defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))
     {
-        uint64_t fpcr;                                           /* FPCR is 64 bits wide; long is 32 on Windows */
+        uint64_t fpcr, fpsr;                                     /* 64 bits wide; long is 32 on Windows */
         __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr) : : "memory");
+        __asm__ volatile("mrs %0, fpsr" : "=r"(fpsr) : : "memory");
         if (fpcr & (3ul << 22)) p |= MK_FPENV_ROUNDING;          /* RMode, bits 22-23: 00 is to nearest */
         if (fpcr & (1ul << 24)) p |= MK_FPENV_FTZ;               /* FZ, bit 24 */
         if (fpcr & 1ul) p |= MK_FPENV_DAZ;                       /* FIZ, bit 0 (FEAT_AFP): inputs flushed */
@@ -92,6 +101,7 @@ unsigned mk_fpenv_check(void)
         __asm__ volatile("msr fpcr, %0" : : "r"(fpcr & ~UINT64_C(0x9F00)) : "memory"); /* every trap disabled */
         p |= probes();
         __asm__ volatile("msr fpcr, %0" : : "r"(fpcr) : "memory"); /* the register as it was */
+        __asm__ volatile("msr fpsr, %0" : : "r"(fpsr) : "memory"); /* and the exception flags */
     }
 #else
     p |= probes();
