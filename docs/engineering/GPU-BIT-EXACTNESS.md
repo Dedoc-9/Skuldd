@@ -73,7 +73,9 @@ Three things a compiled shader must also be held to, each found in this work (ME
   kernel with its integer decision removed returns the proposal and differed on the same 330,391,011. The gate accepted
   the four kernels and refused the native-sqrt kernel and the kernel without its decision. MEASURED.
 - The CPU twins of the proposal kernels, given proposals that are wrong on purpose, gave 0 mismatches over the 2^32
-  inputs in every mode (`demo/dxsqrt32/twin3.c` lists those of K2b's twin). MEASURED.
+  inputs in every mode (`demo/dxsqrt32/twin3.c` lists those of K2b's twin). MEASURED. The first run, on an earlier
+  form of K2's exact test, had found 127 wrong results in each of two modes, the first at 0x017FFFFF; the test was
+  corrected before the runs that held (REPORTED: the consoles are not in this tree).
 
 ## Nearest work by others
 
@@ -105,15 +107,16 @@ Letters with a number are rows of `docs/engineering/DXSQRT32.md`.
   compute it otherwise. The theorem holds for every input, and its proof uses nothing about the proposal (S3).
   FloatLib's binary32 square root stands on it.
 - **All inputs on a device.** The OpenCL conformance suite, public since 2017, can run a one-argument function on all
-  inputs; its entry `sqrt_cr`, for devices that claim a correctly rounded root, allows no error (E2). N. Juffa tested
-  his CUDA sequence on all inputs in 2021 (K6). B. Gladman and others (August 2026) found the `sqrt` of CUDA and of
-  ROCm correctly rounded on all inputs, each on one GPU (E2). SFU-Sim (arXiv:2611.13879, November 2026) matches
+  inputs; its entry `sqrt_cr`, for devices that claim a correctly rounded root, allows no error (E2). N. Juffa tested a
+  CUDA sequence of their own on all inputs in 2021 (K6). B. Gladman and others (August 2026) found the `sqrt` of CUDA
+  and of ROCm correctly rounded on all inputs, each on one GPU (E2). SFU-Sim (arXiv:2611.13879, November 2026) matches
   NVIDIA's special functions bit for bit on all inputs, and plants a single-bit fault to show that its comparison sees
   one.
 - **Proofs and models of GPU programs.** A. Browne and others (arXiv:2610.24548, October 2026) prove in Lean that a
   sequential version of each of 30 CUDA kernels equals its specification over Float32, bit for bit; functions such as
-  `expf` are left as symbols, and the translation from CUDA and an SMT solver are trusted. TxVerify proves statements
-  in Lean about compiled PTX, with rounded arithmetic read as exact reals, and lean-spv what compiled integer shaders
+  `expf` are left as symbols, and the translation from CUDA and an SMT solver are trusted. TxVerify proves statements in
+  Lean about compiled PTX, with rounded arithmetic read as exact reals; as-if, that the PTX text of 38 functions gives
+  the correctly rounded result unless the thread stops (READ on 2026-12-25); and lean-spv, what compiled integer shaders
   for Vulkan return (E1). TensorLean (W. Qiang and others, arXiv:2612.05654, December 2026; its abstract was read)
   checks compiled PTX against specifications over the reals, with Lean and SMT solvers, and then bounds the rounding
   error. ptxlean (Lean 4, since November 2026) models PTX's instructions, the rounded square root among them, and
@@ -146,5 +149,6 @@ square root that was found is as-if's (N8 gives the searches).
   and a fused fma needs the extension `VK_KHR_shader_fma` (2025). CUDA's `_rn` intrinsics give one for fp32 add, sub,
   mul, fma and the square root. READ, 2026-12-24; NOT_MEASURED.
 - The run records name the device and are kept outside this tree; `kernel/records/INDEX.md` gives the sha256 of K1b's
-  and K2b's, and no file here those of the other two kernels, of the device's own square root or of the CPU twins.
+  and K2b's and of the study's verdict, which holds the output of K2b's twin; no file here gives those of the other two
+  kernels, of the device's own square root or of the other proposal kernel's twin.
   `demo/dxsqrt32/` holds the reference's chunk hashes and sources of K1b and K2b that compile to the shaders that ran.

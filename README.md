@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Skuldd: MathKernel, Ørlǫg and Verðandi in one tree
 
-**Licence:** [AGPL-3.0-only](LICENSE), and a commercial licence on request; nine fdlibm files keep their author's notice
-([LICENSING.txt](LICENSING.txt)).
+**Licence:** [AGPL-3.0-only](LICENSE), and a commercial licence on request ([LICENSING.txt](LICENSING.txt)); nine
+fdlibm files and some short functions are other authors' work and keep their terms ([THIRD-PARTY.md](THIRD-PARTY.md)).
 **Status:** in work. No release has been made; the branch `main` is what there is. Nothing here is adopted as final by
 its owner (this repository's account) unless a file says so.
 **Theorems:** every proved claim of the kernel is listed in [THEOREMS.md](THEOREMS.md).
@@ -171,10 +171,10 @@ Where each proof stops, what covers the part beyond and where proof picks up aga
   refuse every plant (a deliberately changed file). A refusal shows that the gate rejects the file, not that the
   plant's claim is false: [PLANT-LABELS.md](kernel/hardening/plants/PLANT-LABELS.md) says which claims of the plants of
   `sincos32i` and `sincos32z` Coq has refuted. Of the 359 planted files of all 33 folders, read one by one by agents,
-  246 change what is claimed (the changed claim is false for 226, as programs found, and still true for 20), 6 change a
-  step of a proof, and 107 rest on something unproved or on a smaller claim; what the gate prints names or shows the
-  change for 276, only follows from it for 82, and has another cause for 1
-  ([PLANT-REASONS.tsv](kernel/coq/PLANT-REASONS.tsv) gives each reason).
+  246 change what is claimed (the changed claim is false for 226, as programs found, and still true for 20, of which 8
+  change only a blank or a comment), 6 change a step of a proof, and 107 rest on something unproved or on a smaller
+  claim; what the gate prints names or shows the change for 276, only follows from it for 82, and has another cause
+  for 1 ([PLANT-REASONS.tsv](kernel/coq/PLANT-REASONS.tsv) gives each reason).
 - **On the authors' host** every folder's gate held. [THEOREMS.md](THEOREMS.md) says when, how many rows it counted and
   what they count, which consoles are in this tree, and on which folders the minimal harness
   (`kernel/hardening/harness/harness.py`) held too.
@@ -208,7 +208,8 @@ is wanted, `sincos32c` gives it if CRQ_CLEAR holds.
 Result digests: sine 93a4a68e97524b7d7a235f135260ede57f23ab510f00fc10ca85245876d7e694, cosine
 8eaa582fa2c0b97566447b9cf0b06f1e189e83825f02d0b990fec9c466adeaf7. The transcription, its consoles and the law
 statement itself are withheld from this tree until an independent reviewer has written a blind formalisation of the
-same convention, so that the reviewer's version cannot be shaped by this one.
+same convention, so that the reviewer's version cannot be shaped by this one, and, for the law, until a gated proof
+shows that it implies the reviewer's version (`BOUNDARIES.md` row B050).
 Does not show: a proof; that the transcription equals the law at patterns other than the 2,096 compared (Coq's own evaluation of the law has not been run on every input); another host or compiler; MPFR's own correctness, which is trusted.
 
 </details>
@@ -227,7 +228,7 @@ not a theorem about the C, HLSL or Python text.
 | [`demo/dxsqrt32/`](demo/dxsqrt32) | Direct3D 12 host runners, the shaders of K1b and K2b, which compile to the DXIL of those device runs, a control and two plants, and their checks; `s1gpu3.c` calls `mk_fpenv_check()` first | MEASURED on one host, as `DXSQRT32.md` says; no device run of `s1gpu3.c` is recorded here |
 | [`demo/dxsincos32c/`](demo/dxsincos32c) | the DXIL gate of `crql.h` compiled as a compute shader: the gate, four shaders and two pinned operation lists | MEASURED on one host with one release of DXC: the gate's self-test and its check held ([SINCOS32C.md](docs/engineering/SINCOS32C.md)); it runs nothing on a device (`BOUNDARIES.md` row B141) |
 | [`demo/nearest/`](demo/nearest) | `try_hypot.py`, a demonstration, not a library: the steps of `hypot32c` in Python beside the plain formula and your computer's own `hypotf`, with whole numbers as the judge | MEASURED on one host: the nearest number on every pair of its run (`BOUNDARIES.md` row B146); the theorem is about the function in Coq, not about this text |
-| [`kernel/runtime/`](kernel/runtime) | `mk_fpenv`, a prototype check of the floating-point state a program runs in: refusals at compile time (fast-math, finite-math, excess precision); at run time probes (rounding mode, flush-to-zero, denormals-are-zero, contraction) and, on x86 and AArch64, a read of the control register, which alone shows traps | its gate `check_fpenv.py` MEASURED by CI with GCC and clang on x86-64 and arm64; what it cannot see is listed in [kernel/runtime/README.md](kernel/runtime/README.md) |
+| [`kernel/runtime/`](kernel/runtime) | `mk_fpenv`, a prototype check of the floating-point state a program runs in: refusals at compile time (fast-math, finite-math, excess precision); at run time probes (rounding mode, flush-to-zero, denormals-are-zero, contraction) and, on x86 and AArch64, a read of the control register, which alone shows traps | its gate `check_fpenv.py` MEASURED on one Windows host with clang, and, in its version of 2026-12-04, by CI with GCC and clang on x86-64 and arm64; what it cannot see is listed in [kernel/runtime/README.md](kernel/runtime/README.md) |
 | [`kernel/coq/fclink/`](kernel/coq/fclink) | `CPrint.v`, a printer from Coq to C, and the C text of `floor32` and `ceil32` that it prints | PROVEN that the printer gives that text (`FCLINK`); what the C text means in C is trusted ([kernel/notes/FCLINK-TRUSTED-2026-11-22.md](kernel/notes/FCLINK-TRUSTED-2026-11-22.md)); the sweep program `sweep_fc2.c` is a test, run by CI over all 2^32 inputs on x86-64 and arm64 |
 | [`kernel/records/ib32/`](kernel/records/ib32) | an integer-bit caller of `floor32` and `ceil32`: the binary32 widened and the result narrowed on the bits, with no conversion instruction | all 32 bits equal to those of a C transcription of `BITS32`'s specification SPEC32 on all 2^32 patterns, NaN patterns included, also with flush-to-zero and denormals-are-zero set: MEASURED once on one host |
 
@@ -266,10 +267,9 @@ stated at all: [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) section 1 
   listed in [kernel/coq/ANCHORS.md](kernel/coq/ANCHORS.md)). CI gives each gate the owner's value, never one read from
   the tree. The CI judge hashes the files that decide what CI says, with the inventory, and fails unless the digest
   equals the owner's `MK_ANCHOR_CI` (`tools/ci/judge_digest.py`), so a change to a check stays red until the owner has
-  reviewed it and set a new value. A change that also edits the judge or a workflow, or one to the long gate's scripts,
-  which the judge does not hash, need not turn a run red: there the owner's reading of the diff is the barrier. Which
-  checks to require before a merge, and what each setting closes, is in
-  [docs/engineering/BRANCH-PROTECTION.md](docs/engineering/BRANCH-PROTECTION.md); those settings are the owner's.
+  reviewed it and set a new value. A change that also edits the judge or a workflow need not turn a run red: there the
+  owner's reading of the diff is the barrier. Which checks to require before a merge, and what each setting closes, is
+  in [docs/engineering/BRANCH-PROTECTION.md](docs/engineering/BRANCH-PROTECTION.md); those settings are the owner's.
 - **Plants.** Every gate must refuse each deliberately changed file of its folder (`plants/` beside the proofs), and
   every checker of `tools/ci` is tested on its own plants, so one that stopped refusing them would be seen. Which plants
   of `sincos32i` and `sincos32z` are refuted by a Coq theorem:
@@ -307,8 +307,9 @@ What this tree claims rests on these. None of them is proved in this tree.
 
 ## Not done yet
 
-- The law on 32-bit patterns for the turns kernel: stated, not frozen, not proved in this tree, and withheld from this tree until
-  the reviewer's blind formalisation exists.
+- The law on 32-bit patterns for the turns kernel: stated, not frozen, not proved in this tree, and withheld from this
+  tree until an independent reviewer has formalised the same convention without seeing this version, and a gated proof
+  shows that the law implies the reviewer's.
 - No C, Rust or Python library of the kernel exists yet. The printers that would generate them from the proved shapes
   are designed, not built, but for a first one, written in Coq: `kernel/coq/fclink/CPrint.v`. `FCLINK` proves that,
   applied to the shapes of `floor32` and `ceil32`, it gives the text that `kernel/coq/fclink/KernelText.v` quotes from
@@ -413,7 +414,7 @@ and not here.
 | Flocq's model of IEEE 754 | Flocq (S. Boldo, G. Melquiond, ARITH 2011; its IEEE 754 part with J.-H. Jourdan and X. Leroy, J. Automated Reasoning, 2015), on which the flocq4 tier is built. The paper of 2011 lists earlier models, from G. Barrett's (Z, 1989) on | [DXSQRT32.md](docs/engineering/DXSQRT32.md), S1 and S2: READ, both papers and the files of version 4.2.1; the earlier models REPORTED |
 | Faithful and correct rounding of binary32 functions | By testing and analysis: CORE-MATH, RLIBM and LLVM's libc. By machine-checked proof: Mathri, as-if and FloatLib (Lean 4), Azurite (Lean 4, any precision) and rattle (its own proof assistant) have exp, log, sine and cosine correctly rounded (rattle the last two up to 6.5 in size), and all but rattle 1/sqrt; here these are proved faithful only. as-if proves that the very steps of `rsqrt32` give the nearest result | the paper, section 7 (REPORTED), with the works in Coq and the earlier ones; [SINCOS32C.md](docs/engineering/SINCOS32C.md) |
 | Correctly rounded sine and cosine of pi times x in binary32 (`sincos32j`) | CORE-MATH's binary32 `sinpif` and `cospif` (A. Sibidanov), in the GNU C Library since release 2.42 (2025); the messages of both patches say that the code is correctly rounded in every rounding mode, and the review of `sinpif` (P. Zimmermann) confirms it for every binary32 input on x86-64. Machine-checked proofs exist in Lean 4: as-if (to nearest), Mathri and FloatLib (every rounding mode) and Azurite (any precision). `sincos32j`'s values are sin(2 pi v) and cos(2 pi v), sinpi and cospi at 2v | READ: the library's commits de2fca9f and be85208b and the four proofs' statements, 2026-12-24; the review on the library's patch tracker, 2026-12-18. `SINCOS32_CR_JOINED_OF_CLEAR` is about crq, for rounding to nearest with ties to even only, and rests on CRQ_CLEAR; the proofs, and how crq's C prototype compares with CORE-MATH's own code (the GNU copy was not compared): [SINCOS32C.md](docs/engineering/SINCOS32C.md) |
-| Rounding binary64 to binary32 with binary64 operations only (`narrow` of `p32`; where it stays finite, `p32r`) | The splitting of G. W. Veltkamp and T. J. Dekker (Dekker, 1971), proved in Coq by S. Boldo (2006); the proof of `narrow` uses her theorem in Flocq. S. M. Rump (2016) proves by hand a method that also covers overflow, NaN, infinity and signed zeros. es6-shim and core-js (2015) compute JavaScript's `Math.fround` with the same splitting. Done with integers, the conversion is proved in Coq on Flocq, for every word, rounding mode and flag, for OpenSeCura's RISC-V unit (November 2026). The limit 2^128 - 2^103 is in J. Harrison's HOL Light work (2000) and in the Isabelle entry IEEE_Floating_Point, which prove results below it finite; Flocq's `binary_normalize_correct` has the same rule, with the limit on the rounded value | READ at the sources, 2026-12-24; Boldo's paper in its abstract only |
+| Rounding binary64 to binary32 with binary64 operations only (`narrow` of `p32`; where it stays finite, `p32r`) | The splitting of G. W. Veltkamp and T. J. Dekker (Dekker, 1971), proved in Coq by S. Boldo (2006); the proof of `narrow` uses that theorem, from Flocq. S. M. Rump (2016) proves by hand a method that also covers overflow, NaN, infinity and signed zeros. es6-shim and core-js (2015) compute JavaScript's `Math.fround` with the same splitting. Done with integers, the conversion is proved in Coq on Flocq, for every word, rounding mode and flag, for OpenSeCura's RISC-V unit (November 2026). The limit 2^128 - 2^103 is in J. Harrison's HOL Light work (2000) and in the Isabelle entry IEEE_Floating_Point, which prove results below it finite; Flocq's `binary_normalize_correct` has the same rule, with the limit on the rounded value | READ at the sources, 2026-12-24; Boldo's paper in its abstract only |
 | A binary32 square root through binary64 (`sqrt32cr`) | W. Kahan and D. Goldberg (course notes, 1988); S. A. Figueroa (1995, 2000); P. Roux (2014), whose proofs are part of Flocq; S. M. Rump (2016), who also treats the narrowing; proved by machine for binary32 through binary64, and earlier than here, in proof2weights (Coq, August 2026) and LeanExe (Lean 4, October 2026) | [SQRT32CR.md](docs/engineering/SQRT32CR.md) (READ, but for Figueroa's note of 1995) |
 | The largest binary32 input whose exponential is finite (`exp32r`, `exp32a`) | J. Harrison, "Floating Point Verification in HOL Light: The Exponential Function" (report 1997, paper 2000), names the same two neighbours, 11629079/131072 and 11629080/131072, and proves more: a binary32 exponential after P. T. P. Tang gives +infinity exactly where exp x reaches 2^128 - 2^103, and elsewhere an error below 0.54 ulp, or 0.77 ulp where the result is subnormal or zero. Intel's IA-64 `expf` (2000) holds both numbers too. In Lean 4: Mathri (December 2026) proves correct rounding at every binary32 input, from one axiom, which an optional part of it proves; Acorn (November 2026) proves the same two ends for its own exponential | READ at the sources, 2026-12-24; none run here |
 | A correctly rounded binary32 hypotenuse (`hypot32c`) | The method is known: LLVM's C library (T. Ly, 2022) and CORE-MATH (A. Sibidanov, 2022) compute their `hypotf` in the same way, a binary64 root and a correction at a rounding boundary. Machine-checked proofs exist: Mathri, as-if and FloatLib (Lean 4) and rattle (its own proof assistant). Earlier papers: N. Brisebarre and others (2011), C. F. Borges (2019, 2020) | [HYPOT32C.md](docs/engineering/HYPOT32C.md) (READ; none run here) |

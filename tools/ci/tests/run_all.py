@@ -24,10 +24,9 @@
 #
 # On Windows, start it from Git Bash: the bash that PowerShell finds may be another system's launcher, and then every
 # case of test_workflow_guards.py fails. From Git Bash the CI form ends in FAILED on an honest tree, for that test's
-# row alone: that bash drops the carriage return that four of its 167 cases plant (MEASURED on 2026-12-24, before
-# test_check_manifests.py and test_check_split.py were here: the 14 other rows held; the whole run took 84 minutes
-# beside other work). "python3 -B tools/ci/tests/test_workflow_guards.py --local" says NOT RUN for those four and HELD
-# for the rest.
+# row alone: that bash drops the carriage return that five of its 182 cases plant (MEASURED on 2026-12-25, each test
+# run for itself, three at a time: the 16 others held; about 35 minutes in all). "python3 -B
+# tools/ci/tests/test_workflow_guards.py --local" says NOT RUN for those five and HELD for the rest.
 #
 # Each test has TIMEOUT (3600 seconds); one still running then fails its row. The slowest, test_inventory.py, took
 # about 17 minutes alone on one Windows host on the tree of thirteen gated folders, about 20 under the read audit's

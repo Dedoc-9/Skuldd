@@ -545,8 +545,8 @@ jobs:
     name: Examples and refutations compiled again
     needs: [inventory, image]
     runs-on: ubuntu-24.04
-    # in the first image, on one host with other work, the script took 364 s, 4 files at once (MEASURED there; runner
-    # times NOT_MEASURED)
+    # in the authors' own image, on one host with other work, the script took 364 s, 4 files at once (MEASURED there;
+    # runner times NOT_MEASURED)
     timeout-minutes: 60
     env:
       BUILT_IMAGE_ID: ${{ needs.image.outputs.image_id }}

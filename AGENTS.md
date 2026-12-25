@@ -53,14 +53,14 @@ the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`or
   A new or changed planted copy in a proof folder, or another version of Coq, changes what the folder's gate prints:
   read the new printed end against the copy, then write it and the reason, in plain words, into the copy's line of
   `kernel/coq/PLANT-REASONS.tsv`, since row 16 of `tools/ci/check_gate_log.py` fails the folder's gate job until they
-  agree; a refusal alone shows little (of the 359 copies, 20 make a claim that is still true, and for 83 the printed
-  end does not show the change).
+  agree; a refusal alone shows little (of the 246 copies that change what is claimed, 20 make a claim that is still
+  true, and for 83 of all 359 the printed end does not show the change).
 - **A successor is a new statement.** A statement that adds to, narrows or replaces a proved one takes a statement
-  name no other statement file defines, and lands with its row in `THEOREMS.md`'s Successors table, unless it lands in
-  the same change as the statement it builds on. `THEOREMS.md`, its rows and its prose alike, holds no character outside
-  printable ASCII but the four the inventory allows there (U+00B1, U+00F0, U+03C0 and U+2026: `OUTSIDE_ASCII_ALLOWED` in
-  `tools/ci/inventory.py`); a new one needs that judge file changed first, with the review that change asks for. Text
-  that credits the old name with more than its definition gets a dated note naming the successor. The inventory's row
+  name no other statement file defines, and lands with its row in `THEOREMS.md`'s Successors table. `THEOREMS.md`, its
+  rows and its prose alike, holds no character outside printable ASCII but the four the inventory allows there (U+00B1,
+  U+00F0, U+03C0 and U+2026: `OUTSIDE_ASCII_ALLOWED` in `tools/ci/inventory.py`); a new one needs that judge file
+  changed first, with the review that change asks for. Text that credits the old name with more than its definition gets
+  a dated note naming the successor. The inventory's row
   "statement files: each name defined in one of them" (`tools/ci/inventory.py`) enforces the name rule: no name is
   defined in two statement files, apart from `FMAX32`'s one shared, identical definition; the row reads every sentence
   of a statement file: a command on its list of commands that define no name, or a defining command on its lists,
@@ -79,8 +79,8 @@ the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`or
   code and the workflows from the commit it judges, so a change that also edits them could print any digest: the
   review of the diff is the barrier there.
 - **Determinism is specified, not assumed.** Floating point is allowed where its behaviour is specified: binary64,
-  round to nearest even, no contraction (`-ffp-contract=off`), no fast-math, never x87; in the kernel's library to come,
-  conversions to and from binary32 on integer bits (the sweep programs on record use C's casts).
+  round to nearest even, no contraction (`-ffp-contract=off`), no fast-math, never x87; conversions to and from binary32
+  on integer bits (the sweep programs on record use C's casts).
 - **Standard library only**, but for the characterization tools that `THIRD-PARTY.md` names. Python is run as
   `python -B` with `PYTHONHASHSEED=0` and `PYTHONUTF8=1`; C is C99; Rust is std-only. Adding a dependency, downloading
   or installing anything needs the owner's word.
@@ -134,8 +134,8 @@ Coq start file (`coqrc`): an axiom, a notation or a flag in such a file takes pa
   Give `gate/freeze4.py` and `gate/freeze5.py`, which write the freeze lists, the folder's bare name: with
   `./<folder>` they stop at a list that is there; with `--replace`, or where there is none, they write a list of other
   paths, which the gate refuses, and still print an anchor and end with exit 0.
-The owner computes every freeze list's sha256 on their own, and the list holds its statement's; CI gives a check the
-owner's value, never one read from the tree.
+The owner computes every statement file's sha256, a new one's before its proof begins, and every freeze list's, each
+from the file; a check is given the owner's value, never one read from the tree.
 
 ## Inside Skuldd: commands written for a repository of their own
 
@@ -186,8 +186,8 @@ In `kernel/` and this folder:
 |---|---|---|
 | `kernel/hardening/features/run_row2.sh` and `run_row3.sh` | written for the workspace in which their records, `runs2/row2-console.txt` and `runs3/row3-console.txt`, were made; here every input is missing and they do not refuse (`run_row2.sh` prints "same verdict: 0; different: 0") | do not run them here; the feature row is run as "The kernel's checks" says |
 | `kernel/hardening/plants/gen_refute.py` and `gen_refute2.py` | stop: they read the workspace's `mkf-ext/` | none in this tree |
-| `kernel/hardening/examples/build_examples.sh` | read, not run: it copies `Examples2.v`, which the import names `Examples.v` | none in this tree |
-| `kernel/hardening/plants/build_refute.sh` and `kernel/hardening/big106/build_big106.sh` | read, not run: each needs a prebuilt closure (`/pre`) that nothing in the tree builds | none in this tree |
+| `kernel/hardening/examples/build_examples.sh` | read, not run: it copies `Examples2.v`, which the import names `Examples.v` | `tools/ci/check_examples.py`, which compiles `Examples.v` again |
+| `kernel/hardening/plants/build_refute.sh` and `kernel/hardening/big106/build_big106.sh` | read, not run: each needs a prebuilt closure (`/pre`) that nothing in the tree builds | `tools/ci/check_examples.py`, which compiles the same refutations and examples again, and first the files of `kernel/coq` that they need |
 | `kernel/coq/orl/emit.py` and `emit2.py`, mode `corpus` (run on 2026-12-24) | stops with a traceback: it looks for Ørlǫg's `orl.py` in a folder `O` beside the script, and for two programs that have to be built first | in a copy outside the tree, as `kernel/coq/orl/README.md` says |
 | `tools/assemble.py` | read, not run: it built the import from the workspace and the two repositories, and needs them to run again | to check the import, the manifests and `PROVENANCE.md` are enough |
 

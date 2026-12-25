@@ -205,9 +205,11 @@ project's `DXIL.rst`), so the gate's rule is narrower than the format's.
   input of size below 2^127; the cosine likewise. READ on 2026-12-24, statements and code, at commits f03c0914,
   0e84c72b, fdbbf094 and 6dd14f64; none was run here.
   - as-if (github.com/phongndo/as-if, `sinpif_correct` and `cospif_correct`, 2026-12-22) proves every finite binary32
-    input, to nearest, with no separate finite check. Its theorems are about definitions that a tool makes from its C
-    header, which uses binary32 and integer arithmetic only. The project also ran that code and its ports at all 2^32
-    inputs on two processors and two GPUs, with one digest for each function (a test).
+    input, to nearest, with no separate finite check. These two theorems are about definitions that a tool makes from
+    its C header, which uses binary32 and integer arithmetic only. The project also ran that code and its ports at all
+    2^32 inputs on two processors and two GPUs, with one digest for each function (a test). By 2026-12-25 it proves both
+    functions for the machine code of one build for x86-64 and of one for AArch64 as well, over models of the two
+    processors' instructions that are written by hand (READ on 2026-12-25, commit ce011d48).
   - Mathri (github.com/lifthrasiir/mathri, `sinpif_spec` and `cospif_spec`; to nearest since 2026-12-07) proves every
     rounding mode and prints its C, in binary64 arithmetic, from the proved programs. Its lists of hard cases are
     assumed in the default build and proved in an optional one.

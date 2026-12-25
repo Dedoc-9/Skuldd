@@ -235,7 +235,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 
 ### B016 The values in between and the value a selection does not return
 - Claim: `ieee64.IEEE64_Statement.IEEE64`, `compose.COMPOSE_Statement.COMPOSE`, `floor32.FLOOR32_Statement.FLOOR32`,
-  `ceil32.CEIL32_Statement.CEIL32`
+  `ceil32.CEIL32_Statement.CEIL32`, `hypot32c.HYPOT32C_Statement.HYPOT32C_CR`
 - Claimed in: `docs/GUARANTEES-LEDGER.md`, `THEOREMS.md`
 - Stop: only the returned value is said to be finite; the intermediate operations and an unreturned branch are not
 - Kind: layer
@@ -549,8 +549,9 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Stop: denormals-are-zero (DAZ) off is a precondition of any program of them that widens its input with the processor's
   conversion: the statements assume IEEE operations
 - Kind: trust
-- Covers beyond: on all 2^32 inputs in seven MXCSR states, which this tree does not name, only DAZ changed the results,
-  on 8,388,607 subnormal inputs per function (MEASURED by a research agent; report sha256
+- Covers beyond: on all 2^32 inputs in seven MXCSR states (the default; DAZ; flush-to-zero; both; the three directed
+  roundings) only DAZ changed the results, on 8,388,607 subnormal inputs per function (MEASURED by a research agent;
+  report sha256
   28bf224de7759350f751ef7a1047ec50241ae793a56b05416fff2beb8365dc1c); the all-bits sweep gave the same count with DAZ
   set, and its environment row refused that state (MEASURED, one run on one host,
   `kernel/records/bits32/bits32-sweep-run1-console.txt`); the integer-bit caller gave the right bits with DAZ set (row
@@ -654,9 +655,9 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Covers beyond: the long gate's canary: a check closed by the virtual machine is accepted when it says true and refused
   when it says false (MEASURED, `kernel/longgate/sincos32c/README.md`); coqchk, which by the authors' statement does not
   use that machine (row B001), rechecked every slice and every other file of the long gate on one host: all 180 modules
-  held (MEASURED, `kernel/records/sincos32c/a1-strict-1-VERDICT.txt`; that file does not give the number 180,
-  `kernel/records/INDEX.md` does)
-- Grade: MEASURED
+  held (MEASURED, `kernel/records/sincos32c/a1-strict-1-VERDICT.txt`; the number 180 is the authors' statement,
+  DECLARED, `kernel/records/INDEX.md`)
+- Grade: MEASURED, DECLARED
 - Proof again: never: as for row B001, a checker cannot prove its own soundness inside the project
 
 ### B121 SINCOS32_CR: the kernel crq and its two transcriptions
@@ -855,10 +856,12 @@ them.
   `kernel/records/ib32/ib32_caller.c`, which converts with integer operations only; that caller gave the same bits with
   denormals-are-zero and flush-to-zero set; in each sweep five plants gave the counts fixed before the run (MEASURED,
   one run each on one host, `kernel/records/bits32/bits32-sweep-run1-console.txt` and
-  `kernel/records/ib32/ib32-sweep-run1-console.txt`); any other integer-bit caller, compiler, flag set, processor or
-  host, flush-to-zero without denormals-are-zero on the path through C's conversions, the directed roundings, and that
-  caller's narrowing of results strictly between 0 and 1 in magnitude, which floor32 and ceil32 cannot return
-  (NOT_MEASURED)
+  `kernel/records/ib32/ib32-sweep-run1-console.txt`); built by clang 22.1.8 with any flag set that
+  `kernel/records/INDEX.md` warns of, that caller returned wrong values with its code for a right one (MEASURED on one
+  host, console sha256 f8fb3c0b4d3f5b902523112aa87662aa2e60a98b1bb262435fc4268838a9fd18, not in this tree); any other
+  integer-bit caller, compiler, flag set, processor or host, flush-to-zero without denormals-are-zero on the path
+  through C's conversions, the directed roundings, and that caller's narrowing of results strictly between 0 and 1 in
+  magnitude, which floor32 and ceil32 cannot return (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: the programs' model has one NaN, and a processor's NaN rule is measured, not proved (ruling
   A4 (a) writes no NaN model of a processor)
@@ -1112,21 +1115,23 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 
 ### B141 The DXIL gate of crql.h's shader, on one host
 - Claim: crql.h compiled as a compute shader passes the rules of the DXIL gate of demo/dxsincos32c, the count of
-  each of its operations equals its pinned list, and eleven plants are each refused by the rule they were made for
+  each of its operations equals its pinned list, its blob is the recorded one, and fifteen plants are each refused by
+  the rule they were made for
 - Claimed in: `docs/engineering/SINCOS32C.md`, `README.md`, `CHANGES-AFTER-IMPORT.md`, `demo/dxsincos32c/gate_crql.py`
-- Stop: the listing of one compiled blob, from one release of DXC (1.8.2502.11), on one host, in one run; the gate
+- Stop: the listing of one compiled blob, from one release of DXC (1.8.2502.11), on one host; the gate
   dispatches nothing, so no device, no driver and no time; its rules read the listing line by line with patterns
   and are not a model of DXIL; it has no rule on compare predicates; a plant shows that a rule can refuse one
   form, not every form, and twelve of the gate's refusals have no plant in its self-test (SINCOS32C.md names them), nor
-  has a thirteenth, a list other than the pinned one, which the check's rows alone show refused; it names crql.h by its
-  sha256 and does not compare it; no CI run compiles a shader
+  have two more: a list other than the pinned one, which the check's rows alone show refused, and a control refused by
+  another rule than its own; the gate names crql.h by its sha256 and does not compare it; no CI run compiles a shader
 - Kind: layer
-- Covers beyond: the gate's self-test held 14 of 14 rows and its check 6 of 6 rows (MEASURED, one run of 2026-12-19 UTC;
-  `docs/engineering/SINCOS32C.md` names the console and the shader's blob; the gate
-  and its two pinned lists are `demo/dxsincos32c/gate_crql.py`, `demo/dxsincos32c/pins/K-O0.txt` and
+- Covers beyond: the gate as first written, with eleven plants and no look at the blob, held 14 of 14 rows of its
+  self-test and 6 of 6 of its check (MEASURED, one run of 2026-12-19 UTC; `docs/engineering/SINCOS32C.md` names the
+  console and the shader's blob); the present one 18 of 18 and 6 of 6 (MEASURED, as that page says; the gate and its two
+  pinned lists are `demo/dxsincos32c/gate_crql.py`, `demo/dxsincos32c/pins/K-O0.txt` and
   `demo/dxsincos32c/pins/ONE-O0.txt`); seven of the twelve refusals without a plant were probed outside this tree in the
-  same run, each probe refused (MEASURED, the same console); the device runs of crql.h are row B122's, and this gate
-  adds none; another release of DXC, another host, the driver's compiler and latency on a device (NOT_MEASURED)
+  run of 2026-12-19, each probe refused (MEASURED, the same console); the device runs of crql.h are row B122's, and this
+  gate adds none; another release of DXC, another host, the driver's compiler and latency on a device (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a compiler's output is measured, not proved, inside the project (row B006)
 
@@ -1151,10 +1156,11 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   measured ranges
 - Kind: layer
 - Covers beyond: the prototype check, which reads the register first, held its rows on one Windows host, the exception
-  plants among them, and on GitHub's x86-64 and arm64 runners (MEASURED, `kernel/runtime/README.md` and
-  `docs/engineering/MATHKERNEL-LINUX-CI.md`; arm64's exception plants: row B092); the DirectX host runner
-  `demo/dxsqrt32/s1gpu3.c` calls it first and refused with exit 4 each of the five conditions and one pair planted on
-  its CPU side on one Windows host (MEASURED once, sixteen rows with `demo/dxsqrt32/s1gpu2.c` beside it, console sha256
+  plants among them, and, in its version of 2026-12-04, on GitHub's x86-64 and arm64 runners (MEASURED,
+  `kernel/runtime/README.md` and `docs/engineering/MATHKERNEL-LINUX-CI.md`; arm64's exception plants: row B092); the
+  DirectX host runner `demo/dxsqrt32/s1gpu3.c` calls it first and, as first written, refused with exit 4 each of the
+  five conditions and one pair planted on its CPU side on one Windows host (MEASURED once, sixteen rows with
+  `demo/dxsqrt32/s1gpu2.c` beside it, console sha256
   2daf0400d9d5f6113789bc9f9bd948bd20183f3d7a1eefec17f4562225c9d63f, not in this tree); the immunity (ARGUED,
   `docs/paper/SYSTEM-GUARANTEES.md`)
 - Grade: MEASURED, ARGUED
@@ -1165,23 +1171,23 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Claimed in: `docs/GUARANTEES-LEDGER.md`, `kernel/runtime/README.md`
 - Stop: a part of fast-math the compiler does not announce, contraction or any other optimisation in another translation
   unit, a state changed after the check, the state of another thread (the registers are per thread), any processor other
-  than x86-64 and AArch64 beyond what the probes show, AArch64's FPCR.AH and FPCR.DN, a GPU's floating-point behaviour
+  than x86 and AArch64 beyond what the probes show, AArch64's FPCR.AH and FPCR.DN, a GPU's floating-point behaviour
   (a separate control); read by the check, but shown by no record here: on AArch64, an enabled trap on a core that keeps
   FPCR's trap-enable bits
 - Kind: input class
 - Covers beyond: what clang announces for each target (MEASURED, `docs/GUARANTEES-LEDGER.md` section 3); an unmasked
   inexact, underflow or denormal exception reported as traps alone, the register left as planted, since the check
-  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`, and on
-  GitHub's x86-64 runners, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`, and, in
+  the version of 2026-12-04, on GitHub's x86-64 runners, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
 - Grade: MEASURED
 - Proof again: never: a check of a running program's state cannot see code compiled elsewhere
 
 ### B093 G5: every file accounted for
 - Claim: every file of the tree is accounted for against the import's manifests (G5)
 - Claimed in: `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`, `PROVENANCE.md`
-- Stop: who wrote each file's content; outside orlog/ and verdandi/, that a file is its newest listed version and that
-  one added or changed since the import has not been removed; files in folders named build, out4, out5, libcache or
-  __pycache__, which the check skips
+- Stop: who wrote each file's content; that a listed change was ruled or is right, since the check reads the list of
+  changes and does not judge it; files in the folders that the check leaves out: .git, __pycache__, libcache, out4 and
+  out5 under kernel/coq, and build, libcache, out4 and out5 in orlog/ and verdandi/
 - Kind: trust
 - Covers beyond: the manifests check with its plants (MEASURED, `tools/check_manifests.py`); authorship as the files
   say it (DECLARED, `PROVENANCE.md`)
@@ -1227,7 +1233,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Claimed in: `kernel/hardening/plants/PLANT-LABELS.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `THEOREMS.md`
 - Stop: a gate's refusal shows that it rejects a file, not that the plant's claim is false; the plants of the other
   folders have no such labels, only the field `what` of their entry in the folder's `gate.json`, where a claim was
-  judged; row B148 says what a reading found of the claims of all of them
+  judged (the entries of f32, p32, p32r, exp32 and exp32r have no such field); row B148 says what a reading found of
+  the claims of all of them
 - Kind: input class
 - Covers beyond: the labels and refutations (MEASURED, `kernel/hardening/plants/PLANT-LABELS.md`)
 - Grade: MEASURED
@@ -1246,16 +1253,17 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   50431905892 for the other 349; 340 of these are in the run 50015149627 too, and are equal there once the random name
   of the gate's folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of
   its plants (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family
-  from the change that each copy makes and from its printed end, and read again by others, but for hypot32c's ten
-  (ARGUED, `kernel/coq/PLANT-REASONS.tsv`)
+  from the change that each copy makes and from its printed end, and read again by others (ARGUED,
+  `kernel/coq/PLANT-REASONS.tsv`; the second reading: `CHANGES-AFTER-IMPORT.md`)
 - Grade: MEASURED, ARGUED
 - Proof again: never: a reason explains a refusal and is no statement
 
 ### B148 What the planted copies change, and which of their claims are false
 - Claim: of the 359 planted copies, 246 change what is claimed (227 a statement or a definition that it speaks of, 19 a
   table, a generated text or a generated file), 6 a step of a proof, and 107 rest on something unproved, or on a smaller
-  claim under the old name; the changed claim is false for 226 of the 246 and still true for 20; the printed end of the
-  refusal names or shows the change for 276 copies, only follows from it for 82, and has another cause for 1
+  claim under the old name; the changed claim is false for 226 of the 246 and still true for 20, of which 8 change only
+  a blank or a comment; the printed end of the refusal names or shows the change for 276 copies, only follows from it
+  for 82, and has another cause for 1
 - Claimed in: `README.md`, `THEOREMS.md`, `AGENTS.md`, `CHANGES-AFTER-IMPORT.md`
 - Stop: agents of one model family read the copies, and their tables are not in this tree; false means that a program
   found an input, a number or a line of text at which the claim fails, on the definitions written again outside Coq; Coq
@@ -1279,7 +1287,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   only, a library's name by two lists that are not complete; the planted changes that still pass are named in the
   script, among them a plant that a script writes and no gate.json names; the known exceptions stand there with a reason
   each, among them five plants of exp32r, which no gate compares with their script, and one optional statement of
-  hypot32c, which is proved beside the closing theorem
+  hypot32c, which a step of the closing theorem's proof gives at once
 - Kind: trust
 - Covers beyond: the rows, each seen to fail on its plants (MEASURED, `tools/ci/tests/test_inventory.py`); what a file
   says to Coq is checked by the gate that compiles it (row B001)
@@ -1290,9 +1298,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Claim: the fifth form of the gate refused each of 25 planted faults of a copy of cubesum7, 23 by exactly the rows
   predicted and two before any row; it held the honest copy, and did not believe a forged line of its library log
 - Claimed in: `CHANGES-AFTER-IMPORT.md`, `kernel/hardening/gate5/gate5_selftest.py`
-- Stop: one folder without dependencies, one run on one host, in the first image; no CI job runs it; it does not show
-  that the gate refuses every fault of these kinds, or that its rows are the right ones; the fourth form has its own
-  test, `verdandi/mathkernel/F32/gate/gate4_selftest.py`
+- Stop: one folder without dependencies, one run on one host, in the authors' own image; no CI job runs it; it does not
+  show that the gate refuses every fault of these kinds, or that its rows are the right ones; the fourth form has its
+  own test, `verdandi/mathkernel/F32/gate/gate4_selftest.py`
 - Kind: trust
 - Covers beyond: the console of the run (MEASURED, `kernel/hardening/gate5/runs/gate5_selftest-run1-console.txt`); the
   planted copies that each gate refuses in every CI run (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
@@ -1317,7 +1325,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 ### B097 The minimal harness
 - Claim: the harness held 8 of 8 on sincos32i and sincos32z with the owner's anchors
 - Claimed in: `THEOREMS.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `docs/GUARANTEES-LEDGER.md`
-- Stop: it has run on those two folders only; but for the changed comment's run with version 2
+- Stop: it has run on those two folders only; but for the added comment line's run with version 2
   (`kernel/hardening/harness/PREDICTIONS-harness2.md`), its canaries' expected rows were not written down before their
   runs
 - Kind: input class
@@ -1505,7 +1513,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   numbers below 3^20 only
 - Kind: input class
 - Covers beyond: nothing in this tree; over F_13 with its cubes divided out the lift statement is reported false (the
-  evidence block of `docs/engineering/RAYLINE7.md`, one script, not rerun, not stated in Coq); no other field's
+  evidence block of `docs/engineering/RAYLINE7.md`, two scripts outside this tree, not stated in Coq); no other field's
   quotient is stated or measured
 - Grade: NOT_MEASURED
 - Proof again: never: over F_13 the statement is reported false; any other field needs a new statement
@@ -1657,7 +1665,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: trust
 - Covers beyond: what covers CRQ_CLEAR is row B119's (MEASURED, `kernel/longgate/sincos32c/README.md`); the folder's
   gate (`kernel/coq/sincos32j/gate.json`) requires Print Assumptions to be exactly the tier's four axioms, so CRQ_CLEAR
-  stays a hypothesis and is assumed nowhere (ARGUED: read in that file)
+  stays a hypothesis and is assumed nowhere (ARGUED: read in that file, which names the tier, and in
+  `kernel/coq/gate/gate4.py`)
 - Grade: MEASURED, ARGUED
 - Proof again: later: as for row B119, no CI run on a push or a pull request gates the slices
 

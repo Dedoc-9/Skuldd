@@ -27,7 +27,7 @@ tree. The imported documents of `orlog/` and `verdandi/`, and comments inside fr
 
 | Statement | Status | Its theorem, once proved |
 |---|---|---|
-| `SINCOS32_LAW`: sine and cosine of 2πx on 32-bit patterns, the two conversions, the NaN pattern, the sign of every zero, on a finite input every intermediate finite and moderate | **stated, not proven in this tree**; withheld from this tree until an independent reviewer has written a blind formalisation of the same convention | `MKF.sincos32law.Closed.sincos32_law_holds`, in `kernel/coq/sincos32law/Closed.v`, typed by `kernel/coq/sincos32law/Identity.v`; it will be the first row below |
+| `SINCOS32_LAW`: sine and cosine of 2πx on 32-bit patterns, the two conversions, the NaN pattern, the sign of every zero, on a finite input every intermediate finite and moderate | **stated, not proven in this tree**; withheld from this tree until an independent reviewer has written a blind formalisation of the same convention and a gated proof shows that the law implies it (`BOUNDARIES.md` row B050) | `MKF.sincos32law.Closed.sincos32_law_holds`, in `kernel/coq/sincos32law/Closed.v`, typed by `kernel/coq/sincos32law/Identity.v`; it will be the first row below |
 
 ## Proved
 
@@ -93,8 +93,8 @@ folder's file that the closing theorem does not load says nothing about that the
 refusal shows that the gate rejects a planted file, not that the plant's claim is false. Coq has refuted 45 of the 59
 plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 359 plants of all
 folders `kernel/coq/PLANT-REASONS.tsv` says why its gate refuses it: 246 change what is claimed, and a program found
-that claim false for 226 of these, while it is still true for 20; 6 change a step of a proof; and 107 rest on
-something unproved, or on a smaller claim under the old name. The
+that claim false for 226 of these, while it is still true for 20, of which 8 change only a blank or a comment; 6
+change a step of a proof; and 107 rest on something unproved, or on a smaller claim under the old name. The
 statement of `dxsqrt32` is about a Coq model of the kernels: no row of its gate compiles the header or runs DXC, a
 driver or a GPU. That its part `DX_INDEPENDENT` rests on no axiom was seen in one run outside the gate (MEASURED,
 `kernel/records/dxsqrt32/dx8-pa1-console.txt`). The work of the proof of `sqrt32cr` is Flocq's theorem
@@ -110,39 +110,39 @@ that gate's count first. CI does not run it.
 **When each gate ran on the authors' host, and where its console is.** Days from `sin32` on are UTC. A console that
 is not in this tree is named by its sha256 where one is recorded.
 
-| Folder | Ran on | Console |
+| Ran on | Folder | Console |
 |---|---|---|
-| `f32`, `p32`, `p32r`, `exp32`, `exp32r`, `ieee64` | 2026-11-14 to 2026-11-16 | in Verðandi's copies of these folders, under `verdandi/mathkernel/F32/` |
-| `sin32` | 2026-11-16 | not in this tree: `d05404137b853e92c909e70edbf7841343ecb93ace16d54fb0bb6fe40f4cebda` |
-| `cos32` | 2026-11-16 | not in this tree: `00306a97cc9e5c8fcab0717dc1d20f24175845a69025c955b48ca3c27f6cd146` |
-| `log32` | 2026-11-16 | not in this tree: `cb8b3d64cb50c33dc2d08d0d85d9e39d29de787140e115c41d8853674574f273` |
-| `sincos32` | 2026-11-16 | not in this tree: `358948edf9d231bebc5aeefe9f5bdb06bf25b2dd546717d1f0fbd35f439a51e0` |
-| `compose` | 2026-11-16 | not in this tree: `b826f40a0f52166e63def2aa055ba06aeb06951c6be4f601dd7ead938c64959a` |
-| `sincos32i` | 2026-11-17 | not in this tree: `693194718a896567359a1aa0661370e36a934cc95ae6c6b9f90272a0441fc749` |
-| `sincos32z` | 2026-11-17 | not in this tree: `ce096a1f75a7364ac2ac73597689043357efdc9234edae18e5508f7e44df3c25` |
-| `sincos32n` | 2026-11-21 | not in this tree: `a8041676bed7fb4c2ab474be8b437d14a714a6bcfb9d0ee29d9cdca3b71dcf67` |
-| `exp32a` | 2026-11-21 to 2026-11-22 | not in this tree: `ac8d9c1e2370c4b96f583b6fbc40d9ec00efa82b92c32bcf79eaafd8b14bafe4` |
-| `floor32` | 2026-11-21 | not in this tree: `865df7114b46e709bf0d534cbfb05d23a146674115a73dd56597b50b886934a0` |
-| `ceil32` | 2026-11-21 | not in this tree: `bc58977215f134dd6d58cdee69346f25170888d3ff0a7a2a5bcec710ea213b30` |
-| `rti32` | 2026-11-22 | not in this tree: `162a298f2e3dcf13d38d95f8fae9ec2c1100ba0fc8a65b5a18697f8997cd130c` |
-| `order32` | 2026-11-22 | not in this tree: `0188ae9d2ec58f187ec4e16c8f563fc55be338532b2a33d65fdc47caa436fc51` |
-| `bits32` | 2026-11-22 | not in this tree: `aaa537712ed9b44562fa0005dd8189cea8b520cd419f5eefcabd71e639bca71e` |
-| `fclink` | 2026-11-22 | not in this tree: `3ef62dbc315449497dd8b6d54037b28645e6af1af815b665489ab1eef1b9371e` |
-| `dxsqrt32` | 2026-12-01 | `kernel/records/dxsqrt32/f-gate1-console.txt` |
-| `sqrt32cr` | 2026-12-05 | `kernel/records/sqrt32cr/gate1-console.txt` |
-| `sincos32c` | 2026-12-07 | `kernel/records/sincos32c/gate1-console.txt` |
-| `sincos32j` | 2026-12-18 | not in this tree: `43f40b309ae792ad8611e790f3faa5e7a9b832a9895a7c8eab57ed3a10989b44` |
-| `hypot32c` | 2026-12-24 | not in this tree: `2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a` |
-| `rayline7`, `rayline7s`, `rayline7w` | 2026-12-14 | `kernel/records/rayline7/consoles/s12-g5-run1.txt` |
-| `cubicsign` | 2026-12-15 | not in this tree: `c9ab8db47969fab1fb838e706dbf34dec7da71561a6d4d6f09515faeb865fa66` |
-| `cubesum7` | 2026-12-16 | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
-| `cubicclass`, `cubicacf` | 2026-12-16 to 2026-12-17 | not in this tree: `0001d18b5c5a310a56f08b38ed16acf04a0117ccea0df67418ccca8a975e046d` |
+| 2026-11-14 to 2026-11-16 | `f32`, `p32`, `p32r`, `exp32`, `exp32r`, `ieee64` | in Verðandi's copies of these folders, under `verdandi/mathkernel/F32/` |
+| 2026-11-16 | `sin32` | not in this tree: `d05404137b853e92c909e70edbf7841343ecb93ace16d54fb0bb6fe40f4cebda` |
+| 2026-11-16 | `cos32` | not in this tree: `00306a97cc9e5c8fcab0717dc1d20f24175845a69025c955b48ca3c27f6cd146` |
+| 2026-11-16 | `log32` | not in this tree: `cb8b3d64cb50c33dc2d08d0d85d9e39d29de787140e115c41d8853674574f273` |
+| 2026-11-16 | `sincos32` | not in this tree: `358948edf9d231bebc5aeefe9f5bdb06bf25b2dd546717d1f0fbd35f439a51e0` |
+| 2026-11-16 | `compose` | not in this tree: `b826f40a0f52166e63def2aa055ba06aeb06951c6be4f601dd7ead938c64959a` |
+| 2026-11-17 | `sincos32i` | not in this tree: `693194718a896567359a1aa0661370e36a934cc95ae6c6b9f90272a0441fc749` |
+| 2026-11-17 | `sincos32z` | not in this tree: `ce096a1f75a7364ac2ac73597689043357efdc9234edae18e5508f7e44df3c25` |
+| 2026-11-21 | `sincos32n` | not in this tree: `a8041676bed7fb4c2ab474be8b437d14a714a6bcfb9d0ee29d9cdca3b71dcf67` |
+| 2026-11-21 to 2026-11-22 | `exp32a` | not in this tree: `ac8d9c1e2370c4b96f583b6fbc40d9ec00efa82b92c32bcf79eaafd8b14bafe4` |
+| 2026-11-21 | `floor32` | not in this tree: `865df7114b46e709bf0d534cbfb05d23a146674115a73dd56597b50b886934a0` |
+| 2026-11-21 | `ceil32` | not in this tree: `bc58977215f134dd6d58cdee69346f25170888d3ff0a7a2a5bcec710ea213b30` |
+| 2026-11-22 | `rti32` | not in this tree: `162a298f2e3dcf13d38d95f8fae9ec2c1100ba0fc8a65b5a18697f8997cd130c` |
+| 2026-11-22 | `order32` | not in this tree: `0188ae9d2ec58f187ec4e16c8f563fc55be338532b2a33d65fdc47caa436fc51` |
+| 2026-11-22 | `bits32` | not in this tree: `aaa537712ed9b44562fa0005dd8189cea8b520cd419f5eefcabd71e639bca71e` |
+| 2026-11-22 | `fclink` | not in this tree: `3ef62dbc315449497dd8b6d54037b28645e6af1af815b665489ab1eef1b9371e` |
+| 2026-12-01 | `dxsqrt32` | `kernel/records/dxsqrt32/f-gate1-console.txt` |
+| 2026-12-05 | `sqrt32cr` | `kernel/records/sqrt32cr/gate1-console.txt` |
+| 2026-12-07 | `sincos32c` | `kernel/records/sincos32c/gate1-console.txt` |
+| 2026-12-18 | `sincos32j` | not in this tree: `43f40b309ae792ad8611e790f3faa5e7a9b832a9895a7c8eab57ed3a10989b44` |
+| 2026-12-24 | `hypot32c` | not in this tree: `2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a` |
+| 2026-12-14 | `rayline7`, `rayline7s`, `rayline7w` | `kernel/records/rayline7/consoles/s12-g5-run1.txt` |
+| 2026-12-15 | `cubicsign` | not in this tree: `c9ab8db47969fab1fb838e706dbf34dec7da71561a6d4d6f09515faeb865fa66` |
+| 2026-12-16 | `cubesum7` | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
+| 2026-12-16 to 2026-12-17 | `cubicclass`, `cubicacf` | not in this tree: `0001d18b5c5a310a56f08b38ed16acf04a0117ccea0df67418ccca8a975e046d` |
 
-Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for eleven of the
-first thirteen folders, all but `sincos32i` and `sincos32z`, the authors had computed it, not the owner. The runs of
-`sincos32n` and of every later folder were on copies of `kernel/coq` that differed from this tree only in files those
-gates do not judge. `kernel/records/INDEX.md` lists the consoles of `sincos32n` to `sincos32c` and other gate runs of
-these folders, the red ones named as red.
+Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for the first
+thirteen folders the authors had computed it, not the owner, who computed those of `sincos32i` and `sincos32z` after
+these runs and got the same values. The runs of `sincos32n` and of every later folder were on copies of `kernel/coq`
+that differed from this tree only in files those gates do not judge. `kernel/records/INDEX.md` lists the consoles of
+`sincos32n` to `sincos32c` and other gate runs of these folders, the red ones named as red.
 
 </details>
 
@@ -219,7 +219,7 @@ successor, in the authors' time zone.
 | `exp32.EXP32_Statement.EXP32` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `exp32r.RANGE_Statement.EXP32_RANGE` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `p32.P32_Statement.SQRT32` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | adds | negative inputs, where Coq's square root is 0 and a machine's is NaN; infinite and NaN inputs; the sign of a zero result; the IEEE binary64 layer as a theorem (BOUNDARIES.md row B116); a program, a compiler, a machine or the floating-point control state | 2026-12-05 |
-| `cubicsign.CUBICSIGN_Statement.CUBICSIGN` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | adds | for which primes the classes are thin, which only CUBICSIGN states; the nine counts, when 2 is a cube, and that such L and M exist, for primes above 999; a program or a machine | 2026-12-16 |
+| `cubicsign.CUBICSIGN_Statement.CUBICSIGN` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | adds | for which primes the classes are thin, which only CUBICSIGN states; that label 0 falls exactly on the cubes; the nine counts, when 2 is labelled 0, and that such L and M exist, for primes above 999; a program or a machine | 2026-12-16 |
 | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | adds | that CRQ_CLEAR holds; a rounding mode other than ties to even, and exception flags; the faithful kernel of `sincos32`, which is not raised; a program, a compiler, a machine or the floating-point control state | 2026-12-18 |
 
 ## Checking a row yourself

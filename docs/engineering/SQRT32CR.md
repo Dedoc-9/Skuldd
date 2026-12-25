@@ -71,13 +71,13 @@ the planted file, not that the plant's claim is false.
 
 - IEEE 754 requires a correctly rounded square root (READ in a paper by J. Harrison, 2000; the standard's own text was
   not read). Computing a binary32 square root with a binary64 square root and one conversion is a known technique: the
-  WebAssembly reference interpreter does it, and GCC and Go replace such a pair by one binary32 square root (READ:
-  their sources, 2026-12-24). It is correct because double rounding is innocuous for the square root when the wider
-  precision p' is at least 2p + 2. The course notes of W. Kahan with D. Goldberg (lecture 9, May 31, 1988, section 2,
-  Theorem 1) prove this for radix 2 and show that 2p + 1 is not enough (READ). S. A. Figueroa, "When is double rounding
+  WebAssembly reference interpreter does it, and GCC and Go replace such a pair by one binary32 square root (READ: their
+  sources, 2026-12-24). It is correct because double rounding is innocuous for the square root when the wider precision
+  p' is at least 2p + 2. The course notes of W. Kahan with D. Goldberg (lecture 9, May 31, 1988, section 2, Theorem 1)
+  prove this for radix 2 and show that 2p + 1 is not enough (READ). S. A. Figueroa, "When is double rounding
   innocuous?", ACM SIGNUM Newsletter 30(3):21-26, July 1995, gives the same condition (as the paper below reports; the
-  original is behind a wall), and his thesis, New York University, 2000, proves it (section 6.2.5, Theorem 5; READ).
-  These proofs leave out underflow.
+  original is behind a wall), and the same author's thesis, New York University, 2000, proves it (section 6.2.5, Theorem
+  5; READ). These proofs leave out underflow.
 - P. Roux, "Innocuous Double Rounding of Basic Arithmetic Operations", Journal of Formalized Reasoning 7(1):131-142,
   2014: the conditions proved in Coq, for any radix and with underflow, for the four basic operations and the square
   root; its conclusion names the case used here, binary32 through binary64. The proofs are part of Flocq, and

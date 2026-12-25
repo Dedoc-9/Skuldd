@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# kernel/runtime: the floating-point state guard (a prototype for G4)
+# kernel/runtime: the floating-point state guard (a prototype for G4 of `docs/paper/SYSTEM-GUARANTEES.md`)
 
 The statements about the kernel's binary64 functions are about operations rounded to nearest, ties to even, with
 subnormals kept and no fused multiply-add. A program can run in another state (a library that switched on flush-to-zero,
@@ -37,12 +37,12 @@ workflow's `fpenv` jobs on GitHub-hosted Ubuntu 24.04 (run 44211905832), with GC
 target x87 there; AArch64 has no MXCSR and no denormals-are-zero-only plant; the core did not keep FPCR's
 trap-enable bit, ARGUED from the self-test's count; the MXCSR rounding-read mutant is equivalent everywhere).
 
-Both were of the version before DH-4, which ran the probes before it read the register: with the inexact exception
-unmasked, its check trapped inside a probe and returned nothing (measured on 2026-12-01 on one x86-64 Windows host,
-exit 0xC000008F). Measured on 2026-12-04 UTC, on the version that reads the register first, on one x86-64 Windows
-host, clang 22.1.8: `FPENV CHECK HELD: 16 of 16 rows` (the same two equivalent mutants skipped and named); the
-self-test 11 of 11 with the register reads, among them the three exception plants, and 11 of 11 in the contraction
-build. That version has held on GitHub's runners since
+Both were of the version before 2026-12-04 (`CHANGES-AFTER-IMPORT.md`, the entries headed DH-4), which ran the probes
+before it read the register: with the inexact exception unmasked, its check trapped inside a probe and returned nothing
+(measured on 2026-12-01 on one x86-64 Windows host, exit 0xC000008F). Measured on 2026-12-04 UTC, on the version that
+reads the register first, on one x86-64 Windows host, clang 22.1.8: `FPENV CHECK HELD: 16 of 16 rows` (the same two
+equivalent mutants skipped and named); the self-test 11 of 11 with the register reads, among them the three exception
+plants, and 11 of 11 in the contraction build. That version has held on GitHub's runners since
 ([MATHKERNEL-LINUX-CI.md](../../docs/engineering/MATHKERNEL-LINUX-CI.md)). No record here shows its exception plants
 run on an AArch64 core that keeps FPCR's trap-enable bits.
 

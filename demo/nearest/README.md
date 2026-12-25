@@ -7,7 +7,7 @@ the best answer is the 32-bit number nearest to it (exactly in the middle of two
 32 bits it gives 2^128 or more, which is infinity once stored in 32 bits. This is PROVEN: the theorem is `HYPOT32C_CR`
 in [its statement file](../../kernel/coq/hypot32c/HYPOT32C_Statement.v), and Coq, a program that checks proofs, has
 accepted the proof. The proof is finished. What is open is the owner's approval of the statement, that is, that it says
-what it should; until then [THEOREMS.md](../../THEOREMS.md) calls it a candidate.
+what it should; until then [README.md](../../README.md), under Proved, lists it as a candidate.
 
 `try_hypot.py` is a test of the same steps, written out in Python. It sets them beside the plain formula and beside
 `hypotf`, the function for this length in your own computer's C library. Whole numbers, which Python never rounds,
@@ -62,7 +62,7 @@ steps of `hypot32c` alone.
   so that y^2 is almost x + 1/4. Then x^2 + y^2 is almost (x + 1/2)^2, and the length lies next to the middle between x
   and x + 1, or on it. In 64 bits it becomes the middle itself; the plain formula then takes the even neighbour, right
   or not. Pairs drawn at random hardly ever come so near: of all pairs of finite 32-bit numbers the plain formula misses
-  about one in five billion (MEASURED, row B145).
+  about one in five billion (row B145: the misses were counted, MEASURED; that there are no others is ARGUED).
 - **The self-test.** It changes one piece of the program at a time, seven times in the function and three times in the
   judge, and fails unless every change is noticed.
 

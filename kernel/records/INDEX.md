@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# Records of the gated folders added in Push A, Push B0, Push B2 and later
+# Records of the gated folders, added in Push A, Push B0, Push B2 and later
 
 The gate and sweep records of the eight gated folders that Push A adds (`sincos32n`, `exp32a`, `floor32`, `ceil32`,
 `rti32`, `order32`, `bits32` and `fclink`), kept under the owner's ruling S280-12 (a) of 2026-11-22 (adopted by their

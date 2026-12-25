@@ -37,7 +37,7 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   moderate size) is written and checked to compile, and it is measured on all 2^32 inputs through a C transcription (not
   in this tree), shown equal bit for bit to Coq's evaluation of the law at 2,096 patterns; this tree holds no proof of
   it, and its statement is withheld from this tree until an independent reviewer has written a blind formalisation of
-  the same convention.
+  the same convention and a gated proof shows that the law implies it (`BOUNDARIES.md` row B050).
 - **Faithful, not correctly rounded.** Every finite result is one of the two binary32 numbers around the real value, or
   the value itself where it is one. The exhaustive measurement found 762 sine and 14,556 cosine results, of
   4,278,190,080, that are faithful but not the nearest.
@@ -89,7 +89,8 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **F_7, and points over F_4.** The tables are over F_7 with its cubes divided out and have no zero entry. The points
   lie in a plane (rank 2), over F_7 or, in RAYLINE7 and RAYLINE7S, over the field of four elements. RL7_CODE speaks of
   eight things and of numbers below 3^20. Over F_13 with its cubes divided out, the like of RAYLINE7's first part (every
-  passing table comes from points) is reported to fail (one script, not rerun). Nothing is stated for any other field.
+  passing table comes from points) is reported to fail (two scripts that agree, neither in this tree). Nothing is
+  stated for any other field.
 - **The law and the sweep are not Coq.** The record's Orlog law and C sweep agree with the proof's word list; that
   they compute the statement's definitions is argued.
 
@@ -140,9 +141,10 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   check (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held). Coq's known bugs, and what covers them: the
   paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
-  (`kernel/coq/ANCHORS.md`). Of the first thirteen folders, only `sincos32i` and `sincos32z` ran on the authors' host
-  with the owner's hash; the other eleven ran with hashes that the authors computed. Only these two folders have passed
-  the minimal harness, which reads coqchk's whole summary.
+  (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen
+  folders had hashes that the authors computed; the owner set the same values later. Of all folders, only `sincos32i`
+  and `sincos32z` have passed the minimal harness, which reads coqchk's whole summary; it was given the owner's own
+  hashes.
 - **No statement says what a program's text means in C or HLSL, or speaks of a compiler, a processor or an exception
   flag.** What that leaves to trust: [README.md](../../README.md), under What is trusted.
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are

@@ -82,8 +82,8 @@ executes the operations.
   does not name: a file with macros of these names gets the header's after the include, with a compiler warning.
 - **The DXIL of the recorded runs.** DXC 1.8.2502.11 at -O0 compiles the two kernel shaders over the header to the
   very DXIL blobs that the recorded device runs used; `demo/dxsqrt32/BLOB-AND-STREAM-SHA256.txt` gives their sha256
-  (MEASURED on one host with one DXC release, on 2026-11-29 and, from a clean copy of exactly the files that shipped
-  that day, on 2026-12-01; consoles sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9 and
+  (MEASURED on one host with one DXC release, on 2026-11-29 and, on 2026-12-01, from a clean copy of exactly the files
+  that shipped that day; consoles sha256 3eb99fdaed36613bffc1bc83684d7a90643fa9957eb59102aa2c9a37c3b373b9 and
   6c2aa77067874f6bf177ecf33f0a373f78a94f115282356ff16eba68de06aa0e, not in this tree). In the second run the pins made
   again equal the shipped pins, and the DXIL gate accepted K1b, K2b and a plant with pins of its own, and refused the
   control, a second plant and K2b at -Od. In those runs any refusal met a row that expects one; since 2026-12-24 such a
@@ -169,7 +169,7 @@ list of the sources, with what each supports, is kept outside this tree.
 <details>
 <summary>Index of the rows: 32 required rows, then 3 rows beyond them</summary>
 
-The Grade column gives each row's main grades; the row's own Grade line is complete.
+The Grade column gives each row's main grades; the row's own Grade line and text give the rest.
 
 | ID | Primitive (file) | Nearest prior work found | Grade |
 |---|---|---|---|
@@ -211,7 +211,7 @@ Beyond the required rows:
 | ID | Subject | Nearest prior work found | Grade |
 |---|---|---|---|
 | T1 | The virtual machine (`vm_compute` in two files; `lia`, `lra`) | Gregoire and Leroy 2002; Candle's `compute` | READ (source), MEASURED |
-| E1 | The tie of the compiled DXIL to the recorded runs | lean-spv; TxVerify; DXIL validator hashing; DXC's hash stability tests; Reproducible Builds | READ (source) |
+| E1 | The tie of the compiled DXIL to the recorded runs | as-if; lean-spv; TxVerify; DXIL validator hashing; DXC's hash stability tests; Reproducible Builds | READ (source) |
 | E2 | Other GPU platforms' square roots | OpenCL and its conformance test; CUDA; Vulkan; WGSL; an exhaustive survey | READ (source), READ (summary) |
 
 </details>
@@ -327,10 +327,10 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
     Point Multiplication, Division and Square Root Algorithms of the AMD-K7 Processor", LMS J. Comput. Math. 1 (1998)
     148-200, and "A Mechanically Checked Proof of Correctness of the AMD K5 Floating Point Square Root Microcode",
     Formal Methods in System Design 14(1) (1999) 75-125: both in rational numbers, with the last step to the root by
-    hand; and his proof of an Arm processor's root (ACL2's books, `projects/arm/fsqrt`, 2018), for half, single and
-    double precision, every operand, four modes and the flags. By model checking and a theorem prover: the Pentium
-    Pro's root at gate level, all precisions, modes and flags (J. O'Leary, X. Zhao, R. Gerth, C.-J. H. Seger, "Formally
-    Verifying IEEE Compliance of Floating-Point Hardware", Intel Technology Journal, Q1 1999).
+    hand; and, by the same author, a proof of an Arm processor's root (ACL2's books, `projects/arm/fsqrt`, 2018), for
+    half, single and double precision, every operand, four modes and the flags. By model checking and a theorem prover:
+    the Pentium Pro's root at gate level, all precisions, modes and flags (J. O'Leary, X. Zhao, R. Gerth, C.-J. H.
+    Seger, "Formally Verifying IEEE Compliance of Floating-Point Hardware", Intel Technology Journal, Q1 1999).
   - Software: J. Harrison, "Formal verification of square root algorithms", Formal Methods in System Design 22 (2003)
     143-153 (HOL Light; an Itanium algorithm that starts from a table seed, four modes and the flags); A. W. Appel, Y.
     Bertot, "C floating-point proofs layered with VST and Flocq", J. Formalized Reasoning 13(1) (2020) 1-16 (a binary32
@@ -400,14 +400,14 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   0x4B7FFFFF, where the clamp changes nothing. `DX_K2B_CLAMP_DISCLOSED` gives two computed acceptances: h = 0 at
   b = 0x007FFFFF, and h = 0x4A800000 at b = 0x3F800000. Both proposals are far from the answer and are accepted
   because of the clamp (arithmetic on these numbers; not stated, as the statement's header says).
-- **Nearest prior work.** Tuckerman's rounding test: a guess g to sqrt(x) is rounded to nearest if and only if
-  g(g - mu) < x <= g(g + mu), mu one ulp. It is Bryant Tuckerman's, of IBM: E. E. McDonnell, "A Perfect Square Root
-  Routine", APL Quote Quad 16(4) (APL86), 1986, credits him, states it without a proof, and names the IBM manual that
-  has it (SH20-2230, 1984). P. Markstein and A. H. Karp's US Patent 5,671,170 (1997) states it too and cites
-  P. W. Markstein, "Computation of elementary functions on the IBM RISC System/6000 processor", IBM J. Res. Develop.
-  34(1) (1990) 111-119. W. Kahan and K. C. Ng's draft of May 1986, printed in fdlibm's `e_sqrt.c`, uses the two
-  comparisons to choose among a guess and its two neighbours, as the decision here does. GNU MPFR's `mpfr_sqrt1` takes
-  a window from its own approximation ("the exact square root is in [r0, r0 + 7]") and corrects upwards.
+- **Nearest prior work.** Tuckerman's rounding test: a guess g to sqrt(x) is rounded to nearest if and only if g(g - mu)
+  < x <= g(g + mu), mu one ulp. It is Bryant Tuckerman's, of IBM: E. E. McDonnell, "A Perfect Square Root Routine", APL
+  Quote Quad 16(4) (APL86), 1986, credits Tuckerman, states it without a proof, and names the IBM manual that has it
+  (SH20-2230, 1984). P. Markstein and A. H. Karp's US Patent 5,671,170 (1997) states it too and cites P. W. Markstein,
+  "Computation of elementary functions on the IBM RISC System/6000 processor", IBM J. Res. Develop. 34(1) (1990)
+  111-119. W. Kahan and K. C. Ng's draft of May 1986, printed in fdlibm's `e_sqrt.c`, uses the two comparisons to choose
+  among a guess and its two neighbours, as the decision here does. GNU MPFR's `mpfr_sqrt1` takes a window from its own
+  approximation ("the exact square root is in [r0, r0 + 7]") and corrects upwards.
 - **What differs.** Here the accepted set is a theorem for every 32-bit word h. At mu = 1 Tuckerman's inequality is
   the window -Q < R <= Q (R = X - Q^2) in which the decision returns Q (ARGUED: a one-line rearrangement). The
   decision also accepts the two neighbouring windows, so it accepts when -3Q + 3 <= R <= 3Q + 2 and then returns
@@ -1028,7 +1028,13 @@ These rows are not primitives of the folder.
   the header to the two DXIL blobs whose sha256 the recorded exhaustive runs name. In that run a canary also recompiled
   the earlier study's own sources, which are not in this tree, to the same bytes; the script that ships has no such row.
   A plant that changes one line of the description changes K2b's blob and not K1b's.
-- **Nearest prior work.** Two projects prove statements in Lean about the compiled program itself. In lean-spv
+- **Nearest prior work.** Three projects prove statements in Lean about the compiled program itself. as-if
+  (github.com/phongndo/as-if, read again on 2026-12-25 at commit ce011d48) proves that the words of a Vulkan shader's
+  SPIR-V file and the 132 bytes that one version of Mesa's AMD driver made of it do the same rounding of binary32 to
+  bfloat16, with integer operations only (since 2026-12-18); that such AMD code of a guarded test hypot(x, y) < 1 gives
+  no wrong answer, rounding included (since 2026-12-19); and that the PTX text of 38 functions, no square root among
+  them, gives the correctly rounded result unless the thread stops, for 30 of them if `malloc` and `free` work as
+  assumed (by 2026-12-25). All this is over models of the instructions written by hand. In lean-spv
   (github.com/emberian/lean-spv, December 2026) the words of a Vulkan shader's SPIR-V file stand in the Lean text,
   Lean's kernel checks that they are the program of the theorem, and the theorem says what a dispatch returns. In
   TxVerify (B. Hou, T. Chen, github.com/mlc-ai/tx-verify, November 2026) the Lean text of a CUDA kernel is printed from
@@ -1037,12 +1043,13 @@ These rows are not primitives of the folder.
   hlsl-specs, INF-0004 "Validator Hashing"). The DirectX container's header digest and HASH part (LLVM, "DirectX
   Container"). DXC's hash stability tests: a test shader is compiled with and without debug information, and the two
   hashes must be equal (`CompilerTest.cpp`, `FileCheckerTest.cpp`). Reproducible Builds' definition (C2).
-- **What differs.** Both projects go further here. But lean-spv has no floats (K1b would need none), and TxVerify's
-  kernel theorems read rounded arithmetic as exact reals. Here the theorem is about a Coq model, rounding included, and
-  the compiled shader is tied to recorded runs, not to a proof. The identity is a full sha256 of the whole blob file,
-  used to show that one DXC release at fixed options gives the bytes the earlier runs used. No DXC document or issue
-  stating byte determinism was found; its maintainers do fix output that changes between runs as a defect (N12). What
-  runs on the device is the driver's further compilation of the DXIL, which no hash here covers (ARGUED).
+- **What differs.** All three go further here. But as-if has no theorem about its Vulkan square root (row K3) as
+  compiled, lean-spv has no floats (K1b would need none), and TxVerify's kernel theorems read rounded arithmetic as
+  exact reals. Here the theorem is about a Coq model, rounding included, and the compiled shader is tied to recorded
+  runs, not to a proof. The identity is a full sha256 of the whole blob file, used to show that one DXC release at fixed
+  options gives the bytes the earlier runs used. No DXC document or issue stating byte determinism was found; its
+  maintainers do fix output that changes between runs as a defect (N12). What runs on the device is the driver's further
+  compilation of the DXIL, which no hash here covers (ARGUED).
 - **Grade.** READ (source); ARGUED for the driver point.
 
 #### E2. Other GPU platforms' square roots
@@ -1132,15 +1139,16 @@ N5, N7, N8, N10, N13 and N14, and each of these says so. Finding nothing does no
   root (one floor correction). None states a bound-free theorem. Read since (2026-12-24): FloatLib does (row S3). So
   this point is not NOT_FOUND.
 - **N8. A software square root on HLSL or Direct3D 12 whose result equals the round-to-nearest-even root, or a formally
-  verified floating-point operation on HLSL, DXIL or GPU compute shaders.** Queries: "HLSL correctly rounded square
-  root compute shader integer emulation IEEE exact sqrt Direct3D"; "formally verified HLSL compute shader
-  floating-point square root proof assistant DXIL". Found: Microsoft's rule pages, arXiv:2404.00387 and CPU-side work
-  only. Read since (2026-12-24), in code and pull requests, so this point is not NOT_FOUND. First half, tested and not
-  proved: in HLSL, NVIDIA's `OmmSoftwareSqrt` (row K3); on Direct3D 12, for positive normal inputs, wronggpu's
-  `in_sqrt_pos` (row K6) and Principia's corrected root (its pull request 374, 2026-12-15). Second half, on other
-  platforms: as-if's square root for Vulkan (row K3), and a Lean proof that 30 CUDA kernels, each in a sequential
-  version, equal their Float32 specification (A. Browne and others, arXiv:2610.24548). No proof about HLSL or DXIL was
-  found. More is in `docs/engineering/GPU-BIT-EXACTNESS.md`, "Nearest work by others".
+  verified floating-point operation on HLSL, DXIL or GPU compute shaders.** Queries: "HLSL correctly rounded square root
+  compute shader integer emulation IEEE exact sqrt Direct3D"; "formally verified HLSL compute shader floating-point
+  square root proof assistant DXIL". Found: Microsoft's rule pages, arXiv:2404.00387 and CPU-side work only. Read since
+  (2026-12-24), in code and pull requests, so this point is not NOT_FOUND. First half, tested and not proved: in HLSL,
+  NVIDIA's `OmmSoftwareSqrt` (row K3); on Direct3D 12, for positive normal inputs, wronggpu's `in_sqrt_pos` (row K6) and
+  Principia's corrected root (its pull request 374, 2026-12-15). Second half, on other platforms: as-if's square root
+  for Vulkan (row K3) and, read on 2026-12-25, its 38 functions in PTX, a fused multiply-add among them (row E1), and a
+  Lean proof that 30 CUDA kernels, each in a sequential version, equal their Float32 specification (A. Browne and
+  others, arXiv:2610.24548). No proof about HLSL or DXIL was found. More is in `docs/engineering/GPU-BIT-EXACTNESS.md`,
+  "Nearest work by others".
 - **N9. DXIL's own precision text for its Sqrt operation (opcode 24), and an HLSL or DXIL option for an exact square
   root.** Query: "HLSL sqrt intrinsic DXIL Sqrt operation precision documentation". Found: the HLSL `sqrt` page (no
   precision note), a Clang pull request lowering to the DXIL operation, and the shader-assembly page (1 ulp). Read
@@ -1164,9 +1172,10 @@ N5, N7, N8, N10, N13 and N14, and each of these says so. Finding nothing does no
 - **N13. A compiled GPU shader's hash tied to a proof's model or to recorded verification runs.** Query: "reproducible
   deterministic shader compilation hash of compiled GPU kernel binary tied to verification results". Found: RESOLVE
   (arXiv:2610.05683: GPU kernels validated by testing, reduction and proofs over the reals in F*/Pulse), the validator
-  hashes and build-cache keys. Read since (2026-12-24; row E1): for PTX, TxVerify, whose Lean text of a kernel carries
-  the sha256 of the compiled file it is printed from; for SPIR-V, lean-spv, whose Lean text holds the shader's words
-  themselves. So this point is not NOT_FOUND; for HLSL and DXIL nothing was found.
+  hashes and build-cache keys. Read since (2026-12-24 and 25; row E1): for PTX, as-if, whose Lean files hold the text
+  itself, and TxVerify, whose Lean text of a kernel carries the sha256 of the compiled file it is printed from; for
+  SPIR-V, lean-spv and as-if, whose Lean texts hold the shader's words themselves. So this point is not NOT_FOUND; for
+  HLSL and DXIL nothing was found.
 - **N14. A project that prints a compiled C program's outputs into a Coq file and checks a Coq model against them by
   `vm_compute`.** Query: "test vectors checked in Coq by vm_compute against C implementation outputs reference model
   differential testing". Nearest: Coq's own primitive-float test suite, where the operations run inside Coq (C1). Read

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Skuldd: Proved Arithmetic, Prose Laws and a Deterministic Studio in One Repository
 
-*Working draft of 2026-11-17, last revised on 2026-12-24 (UTC), written in the form of a systems paper. It reports
+*Working draft of 2026-11-17, last revised on 2026-12-25 (UTC), written in the form of a systems paper. It reports
 what is proved and what is measured, and grades everything else. Every graded claim carries READ (read in a file),
 REPORTED (found by others or by agents, not rechecked here), NOT PROVEN, NOT MET or one of five grades: PROVEN (a
 theorem Coq has checked), MEASURED (a run on record), DESIGNED (specified, not built), ARGUED (reasoning, not checked by
@@ -104,7 +104,7 @@ browsers).
 | G2 | The turns kernel on 32-bit patterns: every finite input gives a faithful rounding; zero signs as specified; every infinite or NaN input gives 0x7FC00000; on a finite input, every intermediate finite and moderate | stated, MEASURED on all 2^32 inputs | the exhaustive sweep (section 5.3), whose transcription and consoles are withheld from this tree with the law | a proof; that the transcription equals the law outside 2,096 sampled patterns; other hosts, compilers or MPFR builds; MPFR's correctness, which is trusted |
 | G3 | Every backend (C99, Rust, Python; one for Ørlǫg planned, not yet designed) gives the same bytes as the proved program on every input | DESIGNED | none yet | — |
 | G4 | The admitted floating-point state is checked at entry; conversions on integer bits make the turns kernel immune to flush-to-zero and denormals-are-zero | DESIGNED; immunity ARGUED from G2's measured ranges | that sweep's measured intermediate ranges | a check called at entry: a prototype exists (`kernel/runtime`; its README says where it was measured), and no library calls it |
-| G5 | Every file of the tree is accounted for: two parts were blob-exact copies of pinned commits at the import, with every later change listed in `CHANGES-AFTER-IMPORT.md`, and the kernel's freeze lists match | MEASURED | the assembler's manifests; 665 of 665 freeze entries at the import | who wrote each file's content; that a file added or changed since the import, outside `orlog/` and `verdandi/`, has not been removed; a file in a folder named build, out4, out5, libcache or __pycache__, which the check skips (none is tracked today) |
+| G5 | Every file of the tree is accounted for: two parts were blob-exact copies of pinned commits at the import, with every later change listed in `CHANGES-AFTER-IMPORT.md`, and the kernel's freeze lists match | MEASURED | the assembler's manifests; 665 of 665 freeze entries at the import | who wrote each file's content; that a listed change was ruled or is right; a file in a folder that the check leaves out (`__pycache__`, what the gates write under `kernel/coq`, the build folders of `orlog/` and `verdandi/`; none is tracked today) |
 | G6 | A statement is read by someone outside the authors' model family before its owner adopts it | MET at statement level for the files that one model outside the authors' family has read (REPORTED: the owner's account; the review's text is not in this tree), NOT MET for the others; `docs/GUARANTEES-LEDGER.md`, under Outside reading, names them | the review's findings, verified against the files (docs/GUARANTEES-LEDGER.md §1) | that a human outside the authors has read them; that the statements say what their owner meant; the law (G2), which was not in the review |
 
 **G1 in plain words.** A statement is approved as stated when it is proved and the owner has read it and confirms that
@@ -112,7 +112,7 @@ it says what they meant and is as designed. It is a candidate when it is proved 
 approved. `README.md`, under Proved, gives each one's status. A proof shows that a statement follows from the axioms it
 uses; it does not show that the statement says what its owner meant. That second question is why G6 exists, and why
 the law (G2) is withheld from the published tree until an independent reviewer has written a blind formalisation of
-the same convention.
+the same convention and a gated proof shows that the law implies it.
 
 **G2's scope.** Faithful rounding means the result is one of the two binary32 numbers around the real value, or the
 real value itself if it is a binary32 number; it is not
@@ -127,7 +127,8 @@ proof (`docs/engineering/SINCOS32C.md`;
 
 **One tree, one direction.** Verðandi and Ørlǫg may use the kernel; the kernel's proofs and gates use neither (the
 `corpus` steps of two of its emitters, `kernel/coq/orl/emit.py` and `emit2.py`, run Ørlǫg's four executions against each
-other as a cross-check), and Ørlǫg is optional. Each part keeps its own brief and its own checks; the root holds what
+other and against the C program that the emitter writes, as a cross-check), and Ørlǫg is optional. Each part keeps its
+own brief and its own checks; the root holds what
 spans them (licence, provenance, the tree gate to come). Logical names in Coq are permanent once a frozen file imports
 them: the kernel's prefixes, one per folder, stay, unmoved, and shared code is planned under a new sibling prefix
 (DESIGNED).
@@ -167,11 +168,11 @@ reads Print Assumptions and coqchk, and refuses every plant. A minimal
 harness runs none of the judged tree's scripts, only coqc and coqchk on its sources, and reads one recursive coqchk
 summary strictly. A source row refuses recursive definitions, checking-flag changes and most of the Coq features named
 by the upstream critical-bugs list that the tier does not use. Under the owner's custody ruling the owner computes the
-sha256 of each freeze list, which holds the statement's, and sets it as the anchor that CI gives the folder's gate
-(`kernel/coq/ANCHORS.md`). For some folders they have also computed the statement's own sha256: a folder's `FROZEN.txt`,
-where it has one, says whose it is. For `sincos32i` and `sincos32z` the harness is given the owner's values, never
-values read from the tree. Planned: one tree verdict, one append-only anchors file whose head the owner computes
-(DESIGNED).
+sha256 of every statement file, for a new one before its proof begins, and of every freeze list, which holds the
+statement's, and sets the list's as the anchor that CI gives the folder's gate (`kernel/coq/ANCHORS.md`). This tree does
+not show the owner's own hash of every statement: a folder's `FROZEN.txt`, where it has one, says whose it is. For
+`sincos32i` and `sincos32z` the harness is given the owner's values, never values read from the tree. Planned: one tree
+verdict, one append-only anchors file whose head the owner computes (DESIGNED).
 
 **Language surfaces** (DESIGNED). The same proved program, printed in three programming languages: a C99 header and source taking and
 returning 32-bit patterns; a std-only Rust module; a standard-library Python module (Ørlǫg's use of the kernel is planned, not yet designed). Each is usable alone,
@@ -198,7 +199,7 @@ Rows: (1) the freeze list's sha256 is the owner's anchor; (2) the list is well f
 listed sha256; (4) the list covers the import closure; (5) a fresh root holds exactly the listed sources; (6) they
 compile in import order; (7) the harness's own check file types the theorem by the statement and Print Assumptions
 lists exactly the four axioms; (8) one recursive coqchk, its whole summary read strictly. Canaries, each run once with
-the harness's first version: a wrong anchor failed row 1 only; one changed comment failed rows 3 and 5 only (the
+the harness's first version: a wrong anchor failed row 1 only; one added comment line failed rows 3 and 5 only (the
 compiled objects were byte-identical to the clean tree's, so only the byte rows see a comment change); an admitted top
 theorem with the list rewritten to match failed rows 7 and 8; an unlisted import failed row 4 and, as a consequence,
 rows 6 to 8. The expected rows were not written down before those runs, so the match is ARGUED. The comment canary ran
@@ -215,7 +216,9 @@ switched guard checking off, and a quoted `*)` inside a comment really hid a com
 then, the effect of a hidden unguarded fixpoint reached coqchk's summary, and the harness's summary reader refused it:
 the gap was in the source row only. Version 2 fixed both. Version 3 added refusals for most of the critical-bugs
 triggers that the tier does not use, and version 4, which CI runs beside it, refuses further spellings of five of them.
-Each version had its predictions written before its run; those of versions 2 and 3 held.
+The predictions of versions 2, 3 and 4 were written before their runs. Those of versions 2 and 3 held. Of version 4's,
+CI checks on every run those about its planted files and the tree's freeze lists
+(`tools/ci/tests/test_feature_row4.py`), not those that compare it with version 3.
 
 <details>
 <summary>The plants and their labels</summary>
@@ -225,7 +228,8 @@ Most are refuted by a Coq theorem: the planted claim is shown false at a named i
 true, none is function-equivalent, and the rest change no statement and are refused by the assumption reading or by
 compilation. A refusal by a gate shows that the gate rejects the file, not that the planted claim is false; a refutation
 shows the latter. For the plants of the other folders, what is known of the claim, where it was judged, stands in the
-field `what` of the plant's entry in the folder's `gate.json`. `kernel/coq/PLANT-REASONS.tsv` gives a reason for each of
+field `what` of the plant's entry in the folder's `gate.json`; the entries of `f32`, `p32`, `p32r`, `exp32` and `exp32r`
+have no such field. `kernel/coq/PLANT-REASONS.tsv` gives a reason for each of
 the 359 planted copies of all folders, and what the gate prints when it refuses it; `BOUNDARIES.md`, row B148, says what
 a reading of them found.
 
@@ -347,7 +351,7 @@ lists each change after the import, file by file, with the ruling it carries out
 
 ## 7 Prior art
 
-Agents of the authors' family read nearly all the works below at their sources on 2026-12-24 (REPORTED); none is
+Agents of the authors' family read nearly all the works below at their sources on 2026-12-24 and 25 (REPORTED); none is
 copied.
 
 - **Correct rounding and exhaustive testing.** CORE-MATH provides correctly rounded functions, checks its univariate
@@ -365,12 +369,13 @@ copied.
   (`exp32`, `log32`, `sin32`, `cos32`, `rsqrt32`) is proved correctly rounded in Lean 4 by Mathri
   (github.com/lifthrasiir/mathri: four rounding modes; C is printed from the proved programs; lists of hard cases are
   assumed, and an optional build proves those of the binary32 exp, log, sin and cos), as-if (github.com/phongndo/as-if:
-  to nearest, on definitions made from C), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and
-  Azurite (github.com/mhogrefe/azurite: any precision, no limit on the exponent). as-if also proves that the three
-  steps of `rsqrt32` give the nearest result, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2 + 2^-15
-  ulp for an exponential and a logarithm built like `exp32` and `log32`. rattle (github.com/anthropics/rattle), with a
-  proof assistant of its own, has all of them but 1/sqrt, sine and cosine up to 6.5 in size, and carries its theorems
-  to machine code.
+  to nearest, on definitions made from C and, by 25 December 2026, on the machine code of two builds, over models of the
+  instructions written by hand), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and Azurite
+  (github.com/mhogrefe/azurite: any precision, no limit on the exponent). as-if also proves that the three steps of
+  `rsqrt32` give the nearest result, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2 + 2^-15 ulp for an
+  exponential and a logarithm built like `exp32` and `log32`. rattle (github.com/anthropics/rattle), with a proof
+  assistant of its own, has all of them but 1/sqrt, sine and cosine up to 6.5 in size, and carries its theorems to
+  machine code.
 - **In Coq, and earlier.** OpenSeCura (github.com/OpenSeCura/Library) proves the conversions, square root and rounding
   to whole numbers of a RISC-V unit equal to Flocq's, for every word, mode and flag. For binary64: MorphIQ Numerics
   (github.com/MorphIQ-Labs/morphiq-numerics) proves models of its exp and log correctly rounded, given published hard
@@ -422,19 +427,21 @@ plants it is mutation testing (`docs/engineering/DXSQRT32.md`, rows C3 and C4).
 ## 8 Intellectual property
 
 - **Ownership and authorship.** The repository's owner holds it. Apart from the licence text in its three `LICENSE`
-  files (the Free Software Foundation's) and nine fdlibm 5.3 source files (Third parties, below), its text, code and
-  proofs were written by the owner and by AI assistants working for the owner, as its records state. How copyright
-  applies to machine-written parts is a legal question this paper does not answer.
-- **Licences.** The repository, apart from those nine files, is offered under the GNU Affero General Public License
-  version 3 only, whose exact text is in `LICENSE` (the same bytes as in the Ørlǫg and Verðandi repositories), and under
-  a separate commercial licence from the copyright holder; `LICENSING.txt` gives the contact, in plain text.
-- **Third parties.** Coq (LGPL-2.1), Flocq (LGPL-3), GNU MPFR (LGPL-3.0 or later) and the compilers are tools the
-  build runs; none is copied into the tree. CoqInterval (CeCILL-C) was studied for its pattern; none of its code was
-  copied. Verðandi's art
-  layer names engine content by path for an optional integration, under that engine's licence; no such content is in
-  the tree. Nine fdlibm 5.3 source files (Sun Microsystems, under a permissive notice that must be kept) are copied into
-  `verdandi/mathkernel/ORACLE/src` as the oracle of `verdandi/mathkernel`. Verðandi's graybox re-implements fdlibm's
-  sine, cosine and atan2 with its constants. `THIRD-PARTY.md` lists what was checked.
+  files (the Free Software Foundation's), nine fdlibm 5.3 source files and the short functions by other authors that
+  `THIRD-PARTY.md` names (Third parties, below), its text, code and proofs were written by the owner and by AI
+  assistants working for the owner, as its records state. How copyright applies to machine-written parts is a legal
+  question this paper does not answer.
+- **Licences.** The repository, apart from those files and functions, is offered under the GNU Affero General Public
+  License version 3 only, whose exact text is in `LICENSE` (the same bytes as in the Ørlǫg and Verðandi repositories),
+  and under a separate commercial licence from the copyright holder; `LICENSING.txt` gives the contact, in plain text.
+- **Third parties.** Coq (LGPL-2.1), Flocq (LGPL-3.0 or later), GNU MPFR (LGPL-3.0 or later) and the compilers are tools
+  the build runs; none is copied into the tree. CoqInterval (CeCILL-C) was studied for its pattern; none of its code was
+  copied. Verðandi's art layer names engine content by path for an optional integration, under that engine's licence; no
+  such content is in the tree. Nine fdlibm 5.3 source files (Sun Microsystems, under a permissive notice that must be
+  kept) are copied into `verdandi/mathkernel/ORACLE/src` as the oracle of `verdandi/mathkernel`. Verðandi's graybox
+  holds fdlibm's sine, cosine and atan2 written again in JavaScript and Python, nearly statement by statement. Some
+  short functions in Verðandi's web pages and in Ørlǫg's C runtime are other authors' text; `THIRD-PARTY.md` names them,
+  holds their notices and lists what was checked.
 - **Patents and trademarks.** The AGPL-3.0's section 11 grants a patent licence from each contributor for the contents
   of its contributor version, that is, the work as that contributor licenses it; this paper makes no patent claim. Names
   of other products belong to their owners.

@@ -163,7 +163,9 @@ above names.
 | 49680266584 | a9916e63, on main | 2026-12-16 | 28 of 28 | `sincos32n`, `exp32a`, `floor32`, `ceil32`, `rti32`, `order32`, `bits32`, `fclink`, `dxsqrt32`, `sqrt32cr`, `sincos32c`, `rayline7`, `rayline7s`, `rayline7w`, `cubicsign` |
 | 49726435529 | adb87cec, on main | 2026-12-16 | 29 of 29 | `cubesum7` |
 | 49961931942 | cc98e14c, on main | 2026-12-17 | 31 of 31 | `cubicclass`, `cubicacf` |
-| none cited | | | | `sincos32j`, `hypot32c` |
+| 50431905892 | 961b730b, on main | 2026-12-19 | 32 of 32 | `sincos32j` |
+| 51656678172 | 1cc0f831, on main | 2026-12-24 | 33 of 33 | `hypot32c` |
+| none cited | | | | no folder |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
@@ -194,8 +196,9 @@ earlier one failed, so one run shows every failure:
 
 1. no compiled Python is tracked;
 2. `tools/check_manifests.py`: each file's sha256 is the one an import manifest (`MANIFEST*.txt`) gives, or
-   `CHANGES-AFTER-IMPORT.md` lists it (that file and `PROVENANCE.md` are not compared). It reads every file outside
-   folders named `build`, `out4`, `out5`, `libcache` or `__pycache__`;
+   `CHANGES-AFTER-IMPORT.md` lists it (that file and `PROVENANCE.md` are not compared); and the last table row there
+   that names a path gives the file's present sha256, or says that it was removed. It reads every file outside `.git`,
+   `__pycache__`, what the gates write under `kernel/coq` and the build folders of `orlog/` and `verdandi/`;
 3. `tools/ci/inventory.py`, then the check of the boundary map, `tools/ci/check_boundaries.py`;
 4. `tools/ci/judge_digest.py`, given `MK_ANCHOR_CI`;
 5. `feature_row3.py` and `feature_row4.py` on every freeze list the inventory finds: each gated folder's and each of
@@ -381,9 +384,10 @@ Each script's header says in full what it checks and what a pass does not show.
   the reason in plain words. The gate accepts a refusal when a named text stands somewhere in coqc's output, or in the
   answer of the reader of its assumptions; the check compares the 170 characters that the gate prints of it with the
   list. A copy without a line, a line without a copy, another printed end, or a reason that is missing, shorter than
-  five words or still open fails the check, which names the copy or the line. Each job reads the whole list, so one bad
-  line fails the job of every folder. Does not show: that a reason is right (no program compares it with the printed
-  end); what the gate leaves out of a refusal; that a folder has
+  five words or still open fails the check, which names the copy or the line. Each job reads the whole list, so a
+  line that is malformed or out of order, or a reason that is missing, too short or still open, fails the job of every
+  folder; a folder's copies and printed ends are held in its own job only. Does not show: that a reason is right (no
+  program compares it with the printed end); what the gate leaves out of a refusal; that a folder has
   plants, or that the gate's row count is the one `THEOREMS.md` gives (a person compares them, see "What to keep from
   each run"); that the console is a real run's (in CI it reads the file `tee` wrote in the same job); that the
   expected libraries are right: agreement between builds is not soundness.
@@ -437,7 +441,7 @@ what that does not close.
 
 Every artifact's name ends with its run attempt: `inventory-attempt<N>`, `toolchain-attempt<N>`,
 `fpenv-<runner>-attempt<N>`, `sweep-<runner>-attempt<N>`, `sweep-console-<runner>-attempt<N>`,
-`run-record-<folder>-attempt<N>`, `gate-evidence-<folder>-attempt<N>`,
+`run-record-<folder>-attempt<N>`, `gate-evidence-<folder>-attempt<N>`, `examples-console-attempt<N>`,
 `run-summary-attempt<N>`. The verdict job
 reads its own attempt's only. Re-run all jobs: after a re-run of only the failed jobs, the other jobs' artifacts keep
 the earlier attempt's name, and the verdict fails (ARGUED from the artifact names and GitHub's documentation of
@@ -682,10 +686,9 @@ A green run does not show:
 - that CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest, holds at this commit. Only the long gate checks it. It is
   started by hand, and nothing says when its last run is older than a change in `kernel/longgate/` or in the 16 files of
   `kernel/coq/sincos32c/` that it compiles;
-- that the Coq files of `kernel/hardening/` compile: no workflow compiles them;
-- that a change to a file outside the judge's list and the freeze lists was reviewed, or that such a file is its
-  newest version: `tools/check_manifests.py` takes every version that `CHANGES-AFTER-IMPORT.md` lists with its sha256,
-  an older one too, and it can miss that a file is gone;
+- that the Coq files of `kernel/hardening/features/` and `kernel/records/` compile: no workflow compiles them;
+- that a change to a file outside the judge's list and the freeze lists was reviewed: `tools/check_manifests.py` holds
+  such a file to the last table row of `CHANGES-AFTER-IMPORT.md` that names it, so a change to both passes;
 - that Ørlǫg's or Verðandi's own checks hold: no workflow here runs them.
 
 ## Rehearsed locally

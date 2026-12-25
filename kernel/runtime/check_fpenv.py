@@ -204,7 +204,8 @@ def main(argv):
                 skip(name, why)
             else:
                 row(ok, name, how)
-            name = 'plant %s -std=gnu99 %s, every row expecting contraction: the pairs hold' % (cc, ' '.join(fma))
+            name = ('plant %s -std=gnu99 %s, every row but FPCR FZ expecting contraction: the pairs hold'
+                    % (cc, ' '.join(fma)))
             if why:
                 skip(name, why)
             else:

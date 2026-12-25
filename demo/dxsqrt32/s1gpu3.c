@@ -26,12 +26,12 @@
 //   s1gpu3.exe time <class> <reps> <registry> <baseline-label> [--warp] [--groups G] [--nobarrier] <label> <cso> <sha>
 //       ...
 //   s1gpu3.exe info [--warp] [<label> <cso> <sha> ...]
-// <registry> is a text file (a new name will do): verify appends a line with the blob's sha256, the label and the
-// adapter, driver and OS after a full run that held.
-// Changed after s1gpu2.c, 2026-12-24: a word it does not know, or in the wrong place, refuses the run (exit 3), as
-// does a --plant-skip outside the chunks run; before, such words were dropped, --warp among them. time runs a kernel
-// only when the registry holds verify's line for its blob on this adapter, driver and OS; a label that begins with
-// floor: is timed without one (for a shader that is no kernel, the floor of the table).
+// <registry> is a text file: verify (a new name will do) appends a line with the blob's sha256, the label and the
+// adapter, driver and OS after a full run that held; time needs the file.
+// Changed after s1gpu2.c, 2026-12-24: a word it does not know, or in the wrong place, refuses the run (exit 3; an
+// unknown first word: exit 2), as does a --plant-skip outside the chunks run; before, such words were dropped, --warp
+// among them. time runs a kernel only when the registry holds verify's line for its blob on this adapter, driver and
+// OS; a label that begins with floor: is timed without one (for a shader that is no kernel, the floor of the table).
 // Named by sha256: the header of the kernels it runs (it does not include it), the reference hash list it checks the
 // reference against, and the blobs of K1b and K2b at the gate's options (DXC 1.8.2502.11; BLOB-AND-STREAM-SHA256.txt):
 //   3496bbdec6488a5d75dc1883d13d38a5125636b70dab702db3061a4e707afad8  ../../kernel/coq/dxsqrt32/dxsqrt32_core.h

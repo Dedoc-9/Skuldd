@@ -3140,3 +3140,97 @@ review. The table lists each changed file with its sha256 before and after.
 | `AGENTS.md` | 189161aa2b626b920ad8349cf6940c0b3d5873c917e88aa5c70e0378a12d0840 | dca4b67124bb4c3f1f8debd686eae3ade737480294a41f9dadd4179416522133 |
 | `README.md` | 6f5cc862b7705104fda10d63c4dac9a1cbf25bf3ff744031fd533545c60b2049 | 8445550b210e0d9958e609083cfd32984d0d4ed93acc77f47428b07da7abff1c |
 | `THEOREMS.md` | 8be5d7d8003ab0cd6355a37f1d3b297a4ef86057bf1b6001c1cbec57231b099c | a076ee3da7e1151686e12dd7a297094852cfeaa15364c92ac550d47261475d72 |
+
+## The day's corrections read again by second readers, and the source of two shader functions (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24, which lets a piece land only as far as a second reader has confirmed it. Five
+agents, none of whom had written the words, compared 880 places (a sentence, a table cell or a field each) with their
+sources: what the entries "Checks beside the gate" and "A second reading of the public pages" above changed, and the
+first screen of `README.md`. 841 were right. The other 39, and four beside them that no longer agreed with them, got 41
+repairs, one of which mends three sentences. A sixth agent opened the evidence of each fault again; it refused none and
+worded one repair anew.
+
+- 11 were wrong, 12 said more than their evidence, 5 said less than the tree holds, 5 were unclear, and 8 contradicted
+  another sentence. Six of the 41 still spoke of a tree without the checks of "Checks beside the gate".
+- Seven more sentences changed so that every page says the same, and six more on the offer of the readers: the seven
+  states of row B065 by name, a second script outside this tree that agrees with the counts over the field of 13
+  elements, that the first run of a check in `docs/engineering/GPU-BIT-EXACTNESS.md` had found 127 wrong results, and
+  how `hypot32c`'s closing theorem gives its optional statement (row B149).
+- Two entries above, whose words were repaired too, are corrected in place, since neither had been published.
+- What a reader may notice: `docs/engineering/MATHKERNEL-LINUX-CI.md` names a run on GitHub for `sincos32j` and one for
+  `hypot32c`; every page that says why the turns law is withheld gives both conditions; of the 20 planted copies whose
+  changed claim is still true, 8 change only a blank or a comment; `kernel/runtime/check_fpenv.py` prints another label
+  in one row.
+- Five sentences gave a gender to authors whose pronouns this project does not know; they no longer do.
+- `THIRD-PARTY.md` names the source of two short shader functions in two WebGL files of Verðandi: one of the two faults
+  that the entry "A second reading of the public pages" leaves open.
+
+Six more agents then read, each a share, what no second reader had seen: this entry's own changes, the examples and the
+usage page of the two entries below, the whole tree as a newcomer, other people's code in it, and the ruling as a limit.
+They made 106 finds in 2,658 places, 34 of them more than small; the lead opened the evidence, joined their repairs,
+and laid them here and, where a page is new with an entry below, there:
+
+- other people's code: a search of the whole tree found three more pieces whose authors no file named: the inverse of a
+  4 x 4 matrix (SGI), the test whether a point lies in a polygon (W. Randolph Franklin) and a noise function (Inigo
+  Quilez). And Ørlǫg's runtime holds the text of musl's `scalbn`, not only its method, and the graybox follows
+  fdlibm's text nearly statement by statement. `THIRD-PARTY.md` says so now, with the notices, and the paper's
+  section 8 and `README.md` agree;
+- the table of gate runs in `THEOREMS.md` names the day first: its rows began like those of the proved table, so that
+  five of the faults that `tools/ci/tests/test_inventory.py` plants could not be laid;
+- `LICENSING.txt`: two places say now that the functions by other authors stay under their own terms (the owner's ruling
+  LN-1 (a) of 2026-12-25);
+- three pages still gave the limits that `tools/check_manifests.py` had before the entry "The check scripts of tools/
+  see what a reader sees"; rows B091, B092 and B141 of `BOUNDARIES.md` say which version of a program a run was of;
+- `docs/GUARANTEES-LEDGER.md`, `kernel/runtime/README.md` and `README.md` say in plain words what the S1 policy, G4,
+  DH-4 and the blind formalisation are.
+
+On 2026-12-25 the lead opened again the pages of sixteen of the projects on GitHub that these documents name, and read
+what five of them had added in the last day. One addition changes sentences here: as-if now proves the machine code of
+two builds of its functions, and the PTX text of 38 of them. It also had proofs about compiled Vulkan shaders since
+2026-12-18, which are nearer to row E1 of `docs/engineering/DXSQRT32.md` than the works that row named. Five pages say
+so now (READ in its Lean files at commit ce011d48; nothing of it was run). One more agent tried to refute the new
+sentences at the source: the facts stood, and six wordings, a missing proof and one more place were repaired.
+
+Last, three more agents read every line newer than these readings, the entries and messages of this change, and the page
+that asks the owner to confirm it. A fourth repeated each of their 50 finds: it refused none and called nine smaller
+than told. The largest here: two rules in `AGENTS.md` and a sentence of `docs/paper/SYSTEM-GUARANTEES.md` had become
+narrower than they were before this change. They say again what they said: the owner computes the sha256 of every
+statement file and of every freeze list, a successor lands with its row in `THEOREMS.md`'s table, and conversions to and
+from binary32 go on integer bits. The other repairs correct dates, grades that were missing in `BOUNDARIES.md` and small
+words, here and in the entries above and below.
+
+Not checked: 267 of the 359 reasons in `kernel/coq/PLANT-REASONS.tsv`, `docs/engineering/HYPOT32C.md`, most of the
+outside pages, copies of other people's code in which every name and number was changed, and whether each correction
+answers its finding (they were read as sentences). No proof was compiled and no device run repeated. All these agents
+are of one model family; no person outside the authors read this.
+
+Five of the files are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+after review. No statement, proof, plant or freeze list changes, and nothing in `kernel/coq/gate/`. The table lists each
+changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | d9d723a25f294d75d169012704abfd4ee9a3d2ea07484f89840e23a216c3ea29 | bc38db77dae1920d93a87c4ff418272a546fff455f900c1b622f9b4f0ef917a0 |
+| `AGENTS.md` | dca4b67124bb4c3f1f8debd686eae3ade737480294a41f9dadd4179416522133 | db39e2bb930b7246df77585d8e482bd6c9e409a741a3f7e4d6bc22789d0cd0ce |
+| `BOUNDARIES.md` | 3109c1b23a9cea2b832f64833b33570dfb9f9bf9791e3436b5d3c0a466ce797e | bd76f32871a1cc563477d8dd0a992bad2b9a5be51985790fe02faa275734ea29 |
+| `LICENSING.txt` | 4abc58d6db5c687e09971a09ba102a50afb86134402cb5bd44214967c69b7928 | 90b2b7958acdbf380328275c0969e737356c744a3ce1811e3de1f4ee0a5959d2 |
+| `PROVENANCE.md` | bb96ce8ad5d4510ea184df537267211c2e52751d7b7d993d02b3343dfd65436b | 1225145be912116c43b7c0b0cb09f741764a877dee415aa899cac3a791c7e3d9 |
+| `README.md` | 8445550b210e0d9958e609083cfd32984d0d4ed93acc77f47428b07da7abff1c | 0eebdadceb8b27432c96a44e22f9b42ff7c95494878bdd313b2539bc055b2804 |
+| `THEOREMS.md` | a076ee3da7e1151686e12dd7a297094852cfeaa15364c92ac550d47261475d72 | 0cf6b3be7e1cff81f0977095fa6f6419532a084e577078418ab70921066fe517 |
+| `THIRD-PARTY.md` | c5320ad1c0d93485ddbc56bdcd06d6b5e154c2fd1ef9eb376fda9edf57bb15c9 | 584b99e54040aafc84a43da01bf0ca100332fe56a6cb72139f2f24bb283b67a5 |
+| `demo/dxsqrt32/s1gpu3.c` | 77736f213c64858481d61a9ebbea05257a906ea0ef8497c07619363961ad7c91 | 4e4ec0e02f1a4b6fcd433efcfb06cafa549a2de943ecff1f1bf9d60ff10af376 |
+| `demo/nearest/README.md` | ed1dcad352a6e9dcfb68d6aaf948a528771c887675fb04c2d93c761e4f9b084b | f7b121b79f18ead6b9b0fd24986f97a6652b422fafec1624700f9ffef3e4d369 |
+| `docs/GUARANTEES-LEDGER.md` | 15dab79b782eab7e7f6b60021f65c2cf9a2eda6d977cb94b04bf0dbe706b974f | 716187810c43af9041b534e31735a4c03dfcfdfb32ed30dc3b3921822608f059 |
+| `docs/engineering/DXSQRT32.md` | 9ec641b1b9f2cb0f80c19c713e729db28cef127e5a70367093531d579d0577dd | 974a0ff4461546a9d42c530d2c05387c4f4790277a694115d91553f1c8dca87e |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | df8c4a72ccfc9ac4b1de0574e5f0134860499f37db686d618e26be70ba517dfe | 2998f0ba95c587de19139494ca99b1befea0df4d035dd62a805f312f8fa5f078 |
+| `docs/engineering/HYPOT32C.md` | 707b3652656e69fb78c16a152c353633acb72de8a44dea217725dc0362b230c8 | ee0eb19ef53016f5cbf94e89a6b2e02506a1456b1f448fc4b3b81c7c425225a1 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 6eb309658e36d0b12e20d5c1b68a037bc280361af0fd98c827222aa7a870b09e | a4d656f948236050485d47eadea74aa3dc2b88450796afc931693c8442b3ebb6 |
+| `docs/engineering/RAYLINE7.md` | 01d3613d7aecb1304575680076d041ad052531e33a47738869d8ea940ffda8d7 | 16bcb52125807cde7fc61a2e00f8ced4ff68e4929fcf918eb5f8b3c91c5a39e3 |
+| `docs/engineering/SINCOS32C.md` | 809ea987c1b877c7b704defda831d47ae8b58f85f506ffbc21503165e8e4a7aa | 678bf9452cc26eb8c0fccc345dcb68377531841a9bf44f37253b059036d48e14 |
+| `docs/engineering/SQRT32CR.md` | 926186330d6d8879bad3f13073bc6aa3a09c5267f1d30097c4891dbc78436f5a | e3a52b82f03828b5305b338ae9ec3c717a63765d8695071281b0efe43ae0006a |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 6bff5601ed933076c6fa05940b7d901a9f3a526785f964785a43b1e02ed73aeb | cace4a63e4f54b4cdca920ad6ade382a322f55db0b7c98b4e516dfd2e289b569 |
+| `kernel/notes/LIMITATIONS.md` | 714368eaadaa335376c1f8d9b256da210030ab13711ce40c4a59c6c151541796 | 073f8291ff10dd2201a5d46445dcf585de96bffcceeb408304fa7a9c1c099788 |
+| `kernel/records/INDEX.md` | 57870ffcb2e86f9150dc6b0ce4b5c0a8c20acce456a8c58aa49a86a73bbfc3fd | 0f02d4d6a27698034b4abc6ca13dcc8a5d5132fda17ffe08b2fd753d0cdf5406 |
+| `kernel/runtime/README.md` | 44ce7460489f6de9685ff84ab5733914fec6a845d547436e188d2468c99ebc2e | 5b8a4953c4ee2c06cd3d6f2d2c29826321d936be518902d77062bf9ccf4d480e |
+| `kernel/runtime/check_fpenv.py` | 74723d830114bcf0a002369695fceda67d9c1bb7b1e1c5f299b9069555192446 | ccca0e0bfc1960596836e0c14b290ac23afe0e0352b1a2376c51fbc213885861 |
+| `tools/ci/tests/run_all.py` | 9f37e04b7d1aece32cf8baf2c7ee70ebc7c9afb5f1ecac00d2538237573e0b6a | d4d22f1dc2768d734e4b9a3ea7f2edc87f3dc0d42300a6f417f2a1c58f4e35f2 |

@@ -120,10 +120,12 @@ the same host with `--recheck` had coqchk check them all, and held (MEASURED,
 <summary>REPORTED: the counts over F_13 with its cubes divided out</summary>
 
 On 5, 6 and 7 things, 15 of 132, 1,947 of 3,042 and 53,532 of 61,692 classes of tables that pass the four-point test
-come from no points over F_13, F_7 or F_4 (one fixed naming of the rays). REPORTED: pioneer1's report, row 9, from one
-console of one script, with no second implementation; not rerun by the builder, not carried in
-`kernel/records/rayline7/`, and not stated in Coq. If the counts are right, the statement is not one for every field;
-nothing in this tree shows that they are right.
+with F_13 in place of F_7 come from no points over F_13, F_7 or F_4 (F_13's two rays other than + named in one fixed
+way, those of F_7 and F_4 in either). REPORTED: pioneer1's report, row 9, from one console of one script; a second
+script with code of its own, by another agent, gave the same three numbers on 2026-12-24, and 0, 972 and 45,612 with
+the rays of F_13 too in either naming. Neither script and no console of them is in this tree, and nothing of this is
+stated in Coq. If the counts are right, the statement is not one for every field; nothing in this tree shows that they
+are right.
 
 </details>
 
