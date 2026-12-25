@@ -16,6 +16,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`, `kernel/longgate/sincos32c/README.md`,
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
+`docs/USING-CRQL.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
 `demo/nearest/` (its page and its program's text), `kernel/records/examples/EXAMPLES.md`,
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
@@ -1799,3 +1800,29 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   has not run on GitHub with these files yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's
+
+### B153 crql.h in a program of your own: an example, its check sum and a list of 512 blocks
+- Claim: the program demo/sincos32c/turn.c, built with crql.h, prints the five lines and the check sum that
+  docs/USING-CRQL.md shows, and the program demo/sincos32c/blocks.c finds the sha256 of its blocks equal to those of
+  kernel/records/sincos32c/blocks-512.txt
+- Claimed in: `docs/USING-CRQL.md`, `README.md`
+- Stop: the check sum is taken over 8,388,608 of the 2^32 patterns, spread evenly, and CI compares three of the 512
+  blocks, where every answer is 0, 1, -1 or the NaN pattern; that the stored sums belong to right answers rests on rows
+  B119 to B122; no statement is about a compiler or a device
+- Kind: layer
+- Covers beyond: clang 22.1.8 on one Windows host and GCC 14.2.0 under Linux on the same one (MEASURED on 2026-12-25,
+  consoles sha256 af90eabdf3d3c97e10b8588e752aa46d9b6ad54da245d09d2057fc575acd7517 and
+  713e0aabcb062506ca79963b83a2704d4bf8a4058e5c0a2a9c33078b894f0da7, not in this tree); the job dxmc, which repeats it
+  with GCC and clang on x86-64 and arm64 at every change (`demo/sincos32c/check_page.py`) and has not run on GitHub with
+  these files yet (NOT_MEASURED); of thirteen faults planted in the constants and the text the check sum saw twelve, the
+  three blocks saw four, and the thirteenth changed no answer that was tried (MEASURED on that host, console sha256
+  2d8d206c410970b620d5ea971ec9e730c777b4a3c058965711ba7994ed108417, not in this tree); what the page says of a C
+  library's sine and cosine (console sha256 a0ed9dd50a52f7f9ae48b5f39712c198beee09069334727c2feb5fb54503790d), of its
+  floor and ceiling where tiny numbers are read as zero (console sha256
+  6305e79c77fdd41d388e4775bc59d6b96358ff6262afa38c539ef5fe05e088b5), of the compiler's options and the time of a call
+  (consoles sha256 59039703d6f7621531f181f781e0a80124cc928481527d6c71aef56485b77ec6 and
+  6b448b4ae34c4c9b507284e0719681b55ddaff59f5a78cab6cd6902478add85b) and of an `int` of 16 bits (no console is named) is
+  MEASURED on that computer only, outside this tree; the other 509 blocks with GCC or on arm64, and any other compiler
+  or processor (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a compiler and a device are measured, not proved, inside the project (row B006)

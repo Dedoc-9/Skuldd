@@ -211,7 +211,7 @@ earlier one failed, so one run shows every failure:
    planted beside a checker or in a step's current folder, with a control in which the planted module takes effect.
    `test_workflow_guards.py` takes the guards that are written inline in these workflows and runs each under bash,
    with stand-ins for `docker`, `git`, the compilers and some `python3` calls, on honest inputs and on plants. It tests
-   the guards' shell and Python, not how GitHub reads the YAML; it leaves out the step of the dxmc job, and it runs the
+   the guards' shell and Python, not how GitHub reads the YAML; it leaves out the dxmc job's two steps, and it runs the
    gate job's steps with `gate4.py` only. Some of its cases plant a value that ends in a carriage return. Git Bash drops
    that character, so there `run_all.py` fails on them, or prints NOT RUN when it is given saved CI logs; bash on Linux
    keeps it.
@@ -236,9 +236,12 @@ earlier one failed, so one run shows every failure:
    each build on all 2^32 inputs of each function, against the C library's `floorf` and `ceilf` and an integer
    reference. A leg that held keeps its verdict as `sweep-<runner>-attempt<N>`; every leg keeps its console as
    `sweep-console-<runner>-attempt<N>`.
-4. **dxmc** ("dxsqrt32 model check, C step"), on the same two runners: `kernel/coq/dxsqrt32/mc_ci.sh`, with GCC and
-   then with clang, compiles the header `dxsqrt32_core.h` as C, prints the case file `DXSQRT32_ModelCheck.v` from it
-   and compares that with the tree's, byte for byte. It keeps no artifact.
+4. **dxmc** ("C steps of dxsqrt32 and of crql.h's page"), on the same two runners: `kernel/coq/dxsqrt32/mc_ci.sh`, with
+   GCC and then with clang, compiles the header `dxsqrt32_core.h` as C, prints the case file `DXSQRT32_ModelCheck.v`
+   from it and compares that with the tree's, byte for byte. Then `demo/sincos32c/check_page.py`, which is no judge
+   file and whose sha256 the step holds, builds the example of `docs/USING-CRQL.md` with both compilers and compares
+   what it prints with the page, and three blocks of inputs, in which every answer is 0, 1, -1 or a NaN, with the stored
+   list (12 rows). It keeps no artifact.
 5. **image**: builds `ci/mathkernel/Dockerfile` (Ubuntu 24.04; OCaml 4.14.2 and Coq 8.20.1 from opam's default
    repository, Flocq 4.2.1 from the Rocq/Coq released repository). The image must load Flocq and Coq's reals before it
    is kept, in GitHub's Actions cache, under the Dockerfile's hash. A cache entry belongs to its branch or pull
@@ -682,8 +685,8 @@ A green run does not show:
 - anything beyond what the statements say (`BOUNDARIES.md` says where each stops);
 - that the runner, GitHub Actions, opam, OCaml, Coq, Flocq or the processor are correct;
 - that compiled code computes what a statement says, or gives the same bits on two machines. The sweep job runs the C
-  of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases; no other gated
-  function's code is run;
+  of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases and that
+  of `crql.h` on a sample; no other gated function's code is run;
 - that CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest, holds at this commit. Only the long gate checks it. It is
   started by hand, and nothing says when its last run is older than a change in `kernel/longgate/` or in the 16 files of
   `kernel/coq/sincos32c/` that it compiles;

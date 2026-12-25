@@ -549,6 +549,11 @@ that placed the plants. All of them held, or printed what they were run to print
   Does not show: the per-module consoles, or the manifest that lists them (sha256
   83eb545774d2b4cd7369ddced3d3e51c9b91b3257afc968a3fca5436b42f8458, not in this tree: it holds a local path);
   anything on another host or Coq build; that coqchk itself is sound (row B001).
+- `kernel/records/sincos32c/blocks-512.txt` (in this tree), one sha256 for each of 512 blocks of 2^23 patterns, all 2^32
+  inputs: of the answers of a clang build of crql.h's third version, the one in this tree
+  sha256 18fc81aa4432fc59f218450eab0ff09866d91990c96153f4f5dc429e90e7b8b9
+  Shows: with `demo/sincos32c/blocks.c`, whether another build gives the same bits (`BOUNDARIES.md` row B153).
+  Does not show: that the bits are right (rows B119 to B122).
 - `stage2-1-console` (not in this tree: it holds host details)
   sha256 039ab5a838e191e785af7df8d4024ae5c8a00fceb0797126a34290e5c36fa70d
   Shows: the first rehearsal, without the owner's anchor and without plants: 63 of 63.

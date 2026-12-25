@@ -87,6 +87,7 @@ transcription crqlc (CRQL_LIMB); that crqlc follows its text line by line is rea
 `BOUNDARIES.md` row B121). Its builds, of its second version and again of this third one, were compared with crq.h's
 table at all 2^32 inputs on one host, as C and on one hardware adapter and the software rasterizer as HLSL, equal at
 every input (MEASURED, row B122, which names each console by sha256).
+[USING-CRQL.md](../USING-CRQL.md) says how to use the file in a program of your own.
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` says what crql.h's header and its constants file's record no longer
 say right, without changing their bytes.
 `kernel/coq/sincos32c/NOTE-crql-2026-12-24.md` says what a program that includes crql.h has to know: `unsigned int`

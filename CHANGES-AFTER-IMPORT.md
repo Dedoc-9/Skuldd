@@ -3314,3 +3314,47 @@ sha256; the second each changed file with its sha256 before and after.
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | a4d656f948236050485d47eadea74aa3dc2b88450796afc931693c8442b3ebb6 | 21520c7b889201c4cb56e27e94ddb59c9c8d5cc0a1066bbffbdd16eabf56bc01 |
 | `kernel/records/INDEX.md` | 0f02d4d6a27698034b4abc6ca13dcc8a5d5132fda17ffe08b2fd753d0cdf5406 | 92dca6e8842d38f8990ca347b235e9189a14853dbc279e912c4d06d83d033028 |
 | `tools/ci/EXAMPLES.txt` | df385f29145180330547676be48dad03246f091ff2fe58d5acd7259294ed8967 | 7e944ca1d7629d62063d5e487dbc38ce2f365f8e348b01821d164a9a2354826a |
+
+## How to use `crql.h` in a program of your own: a page, its example and a check (2026-12-25)
+
+Under rulings NM-1 (a) and NM-4 (a) of 2026-12-24. The header itself does not change.
+
+- `docs/USING-CRQL.md` (new): what the function `crql_sincos` returns, how to call it from C and C++, which shader
+  compilers take it, what the caller must look after, what is proved about it and what is not, how to compare one's own
+  build with stored sums, and in plain words what the licence asks of somebody who copies the file;
+- `demo/sincos32c/turn.c` (new) is the page's example, `blocks.c` (new) compares a build with a list of sums, and
+  `check_page.py` (new) checks both: the page shows the example as it is, the example prints the page's lines and check
+  sum, three of 512 blocks have their stored sha256, and a planted change of one constant is seen;
+- `kernel/records/sincos32c/blocks-512.txt` (new): the sha256 of the answers for each of 512 blocks of 2^23 patterns,
+  all 2^32 inputs, of one clang build of this header;
+- `.github/workflows/mathkernel-linux.yml`: the job dxmc runs that check with GCC and clang on x86-64 and arm64; the CI
+  page says so. `README.md`, `docs/engineering/SINCOS32C.md` and `kernel/records/INDEX.md` point to the page and the
+  list, and `BOUNDARIES.md` has row B153.
+
+MEASURED on 2026-12-25 UTC on one Windows host: `PAGE CHECK HELD: 8 of 8 rows` with clang 22.1.8, and the same with GCC
+14.2.0 under Linux in the authors' own image, not CI's. Not run yet: the CI step, which expects 12 of 12 rows with both
+compilers. The sums say that two builds agree, not that their answers are right; for that the page points to rows B119
+to B122.
+
+`check_page.py` decides a step of CI and is no judge file, so the workflow, which is one, holds its sha256. The workflow
+and `BOUNDARIES.md` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to
+the new digest after review. The first table lists the new files with their sha256; the second each changed file with
+its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `demo/sincos32c/blocks.c` | b70ec86a66c9a6dc959813c2f2ffb2362d4b5a33c5c2ffbdc38a96e4a44600f8 |
+| `demo/sincos32c/check_page.py` | 711b123f47e06d18109c20205e681bc0994c2fc5f4050109cc5fa62b2c111d2e |
+| `demo/sincos32c/turn.c` | f92cffdb35506290f600fc92588e9977142df102bc56e09f506e7f0322a45ae6 |
+| `docs/USING-CRQL.md` | 8bd17712941cdb238f4ae3964b00cd9d9418a22c0575cdce40bfea3a5232d1d4 |
+| `kernel/records/sincos32c/blocks-512.txt` | 18fc81aa4432fc59f218450eab0ff09866d91990c96153f4f5dc429e90e7b8b9 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | c27e1f8f1bff55c3f94292307fe28c5a7c1d65ae29cb0f50aaf37b66e3bee9c2 | 23921f7a67781c191068ab32dfbcac4a3289492ee64b1bce4b8a8421db816739 |
+| `BOUNDARIES.md` | 3cfc3f24eb02b88e8d56b6eaabdb003a6b1ea510375dfa9280cf320d94df6b5b | df6e425a6f2425fb1a62fb9d27faf0c0223176f72714c4ebd63e916fb506ce16 |
+| `README.md` | 94c591f09aed90e8272f93253fde027da054cc1cbc54190024a0b1adc41e4b36 | 10cb39fa6be05b95929f52ff7f721c78044ec76a81a67bf34be66f8e4e9764aa |
+| `docs/GUARANTEES-LEDGER.md` | 716187810c43af9041b534e31735a4c03dfcfdfb32ed30dc3b3921822608f059 | 311ebc15079aa70ac7e201bc7d5460d96f817b0ee114687bb097bf954620c74c |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 21520c7b889201c4cb56e27e94ddb59c9c8d5cc0a1066bbffbdd16eabf56bc01 | 6747c38af8550044dfced03e1668bcb8957c573f4b14cc6d88672e84fc81788b |
+| `docs/engineering/SINCOS32C.md` | 678bf9452cc26eb8c0fccc345dcb68377531841a9bf44f37253b059036d48e14 | 73c9bfb26bead3c227e8aa5c3ebb084ce32708629775ffb6231001b76266f602 |
+| `kernel/records/INDEX.md` | 92dca6e8842d38f8990ca347b235e9189a14853dbc279e912c4d06d83d033028 | 47876ce37a700a711e49476d31db606243328149be27feee9ba3df54b5b9e404 |
