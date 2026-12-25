@@ -33,9 +33,10 @@
 #              form, 4 when the entry names none; the log check and the run record choose the form from the tree's
 #              gate.json themselves; the inventory step's matrix check admits that key, with the value 5 only.)
 #   examples   the Coq files that show something and that no folder gate compiles: the examples, the refutations of
-#              planted claims and the probe of kernel/hardening/, which THEOREMS.md counts. In the image the image job
-#              checked (the same id), tools/ci/check_examples.py compiles each file that tools/ci/EXAMPLES.txt names and
-#              holds it to what that list says it shows, planted faults of its own included. Its console is kept.
+#              planted claims and the probe of kernel/hardening/, which THEOREMS.md counts, and the plain examples of
+#              kernel/records/examples/. In the image the image job checked (the same id), tools/ci/check_examples.py
+#              compiles each file that tools/ci/EXAMPLES.txt names and holds it to what that list says it shows,
+#              planted faults of its own included. Its console is kept.
 #   verdict    "MathKernel verdict" runs after every other job, also when one failed. It fails unless every one
 #              succeeded, each fpenv leg's evidence of this attempt holds its HELD line, each sweep leg's its HELD
 #              line for GCC and clang on that leg's machine (both legs one source), and
@@ -545,7 +546,7 @@ jobs:
     name: Examples and refutations compiled again
     needs: [inventory, image]
     runs-on: ubuntu-24.04
-    # in the authors' own image, on one host with other work, the script took 364 s, 4 files at once (MEASURED there;
+    # in the authors' own image, on one host with other work, the script took 289 s, 4 files at once (MEASURED there;
     # runner times NOT_MEASURED)
     timeout-minutes: 60
     env:

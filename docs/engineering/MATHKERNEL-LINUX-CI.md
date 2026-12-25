@@ -266,8 +266,9 @@ earlier one failed, so one run shows every failure:
    its dependencies what `coqc` printed and what `coqchk` printed (for `Identity`, its printed assumptions). The
    outputs of the plants' runs, in subfolders, are not kept.
 7. **examples**: in the image the image job checked, `tools/ci/check_examples.py` compiles again the examples, the
-   refutations of planted claims and the probe of `kernel/hardening/` that `THEOREMS.md` counts, and holds each to its
-   line of `tools/ci/EXAMPLES.txt`. It keeps its console as `examples-console-attempt<N>`.
+   refutations of planted claims and the probe of `kernel/hardening/` that `THEOREMS.md` counts, and the plain examples
+   of `kernel/records/examples/`, and holds each to its line of `tools/ci/EXAMPLES.txt`. It keeps its console as
+   `examples-console-attempt<N>`.
 8. **MathKernel verdict**: runs after every other job, also when one failed or was skipped. It fails unless every
    other job succeeded, the evidence that each fpenv and each sweep leg kept on this attempt names that leg and holds
    a HELD n of n line, and `tools/ci/verify_records.py` holds over the run records of its attempt; it keeps
@@ -686,7 +687,7 @@ A green run does not show:
 - that CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest, holds at this commit. Only the long gate checks it. It is
   started by hand, and nothing says when its last run is older than a change in `kernel/longgate/` or in the 16 files of
   `kernel/coq/sincos32c/` that it compiles;
-- that the Coq files of `kernel/hardening/features/` and `kernel/records/` compile: no workflow compiles them;
+- that the Coq files of `kernel/hardening/features/` and `kernel/records/rayline7/` compile: no workflow compiles them;
 - that a change to a file outside the judge's list and the freeze lists was reviewed: `tools/check_manifests.py` holds
   such a file to the last table row of `CHANGES-AFTER-IMPORT.md` that names it, so a change to both passes;
 - that Ørlǫg's or Verðandi's own checks hold: no workflow here runs them.

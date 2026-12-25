@@ -44,8 +44,9 @@ since. Why the three belong together: [the paper](docs/paper/SYSTEM-GUARANTEES.m
 
 The table lists the statements whose proofs Coq accepts; what is only read or measured is folded below it and says so.
 Each statement file below, with the files of definitions it imports, is the claim: read it, not a summary of it. A
-reading aid in words is folded below the table. A folder's gate is the script that compiles and checks its proofs. The
-proofs are in two tiers, and each folder's `gate.json` names its tier:
+reading aid in words is folded below the table, and [plain examples](kernel/records/examples/EXAMPLES.md), such as the
+computed square root of 2, are derived from the statements by Coq. A folder's gate is the script that compiles and
+checks its proofs. The proofs are in two tiers, and each folder's `gate.json` names its tier:
 
 - **flocq4**: the closing theorems of a folder, taken together, rest on exactly four axioms of Coq's standard library,
   as its gate's Print Assumptions row reads: `ClassicalDedekindReals.sig_not_dec`,
@@ -255,7 +256,7 @@ stated at all: [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) section 1 
 | Workflow | When it runs | What it checks |
 |---|---|---|
 | [Integrity](.github/workflows/integrity.yml) | every push and pull request, and by hand; no Coq | no compiled Python is tracked; the import's manifests reconciled with the tree and `CHANGES-AFTER-IMPORT.md` (`tools/check_manifests.py`); the inventory and the CI judge against the owner's anchor; the boundary map well formed (`tools/ci/check_boundaries.py`); feature rows 3 and 4 on every freeze list; the tests of `tools/ci`, each checker held on honest inputs and seen to fail on its plants; the same again under an audit hook, which requires that every file their Python processes read in the checkout is a judge file, on a freeze list, in a manifest or listed with its sha256 in `CHANGES-AFTER-IMPORT.md` (`tools/ci/read_audit.py`) |
-| [MathKernel on Linux](.github/workflows/mathkernel-linux.yml) | every push and pull request, and by hand | the inventory and the CI judge; the floating-point state guard with GCC and clang on x86-64 and arm64; the floor32/ceil32 sweep over all 2^32 inputs on both, with no x87 or fused multiply-add instruction in its objects; the C step of `dxsqrt32`'s model check on both; the Coq image built from [`ci/mathkernel/Dockerfile`](ci/mathkernel/Dockerfile) and its toolchain compared with [`EXPECTED-TOOLCHAIN.txt`](ci/mathkernel/EXPECTED-TOOLCHAIN.txt); one gate job for each gated folder, with its feature rows and the owner's anchor; the examples and refutations of `kernel/hardening/` compiled again; one verdict over all of them |
+| [MathKernel on Linux](.github/workflows/mathkernel-linux.yml) | every push and pull request, and by hand | the inventory and the CI judge; the floating-point state guard with GCC and clang on x86-64 and arm64; the floor32/ceil32 sweep over all 2^32 inputs on both, with no x87 or fused multiply-add instruction in its objects; the C step of `dxsqrt32`'s model check on both; the Coq image built from [`ci/mathkernel/Dockerfile`](ci/mathkernel/Dockerfile) and its toolchain compared with [`EXPECTED-TOOLCHAIN.txt`](ci/mathkernel/EXPECTED-TOOLCHAIN.txt); one gate job for each gated folder, with its feature rows and the owner's anchor; the examples and refutations of `kernel/hardening/` and the plain examples of `kernel/records/examples/` compiled again; one verdict over all of them |
 | [Drift from the originals](.github/workflows/drift.yml) | every push and pull request, weekly, and by hand | how `orlog/` and `verdandi/` differ from the repositories they were copied from; a report on the copies, not a verdict on the MathKernel; a difference with no recorded reason, or an original that has moved on, turns it red |
 | [Long gate of sincos32c](.github/workflows/longgate-sincos32c.yml) | by hand, on main only | CRQ_CLEAR, the finite check behind `sincos32c`, in parts on hosted runners in CI's image, then assembled |
 
@@ -393,6 +394,7 @@ prints capitals, which the gate refuses as an anchor.
 | `kernel/runtime/` | `mk_fpenv` |
 | `kernel/hardening/` | the feature rows, the minimal harness, the plants' labels and kernel-checked examples |
 | `kernel/records/`, `kernel/notes/` | run records; dated notes and limits |
+| `kernel/records/examples/` | plain examples of what each proved statement says, and their check |
 | `demo/dxsqrt32/` | the Direct3D host runners |
 | `demo/dxsincos32c/` | the DXIL gate of the shader made from `crql.h` |
 | `demo/nearest/` | the steps of `hypot32c` in Python, to run beside your computer's `hypotf` |

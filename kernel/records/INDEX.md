@@ -615,3 +615,13 @@ slices, the inventory and the judge) and its logs are not in this tree; GitHub k
   Flocq 4.2.1, the sha256 of coqc, coqchk, the opam switch's export and the image's Python.
   Does not show: the 20 part jobs' own toolchain checks (in their job logs only, not in this tree); anything about
   another image.
+
+## `kernel/records/examples/`
+
+Added on 2026-12-25 with the plain examples of the statements; `EXAMPLES.md` there is the page for readers, and
+`SHA256.txt` names each file there but itself and the console.
+
+- `kernel/records/examples/console-1.txt` (in this tree)
+  sha256 5d10fd9d4945605064bc25ac5832cd8658921cac19491b973fc54622fe366c45
+  Shows: the folder's own check, one whole run on the authors' host: every row held, the planted faults refused.
+  Does not show: that the page's words say what the facts say, or anything about a compiler or a processor.

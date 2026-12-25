@@ -3234,3 +3234,83 @@ changed file with its sha256 before and after.
 | `kernel/runtime/README.md` | 44ce7460489f6de9685ff84ab5733914fec6a845d547436e188d2468c99ebc2e | 5b8a4953c4ee2c06cd3d6f2d2c29826321d936be518902d77062bf9ccf4d480e |
 | `kernel/runtime/check_fpenv.py` | 74723d830114bcf0a002369695fceda67d9c1bb7b1e1c5f299b9069555192446 | ccca0e0bfc1960596836e0c14b290ac23afe0e0352b1a2376c51fbc213885861 |
 | `tools/ci/tests/run_all.py` | 9f37e04b7d1aece32cf8baf2c7ee70ebc7c9afb5f1ecac00d2538237573e0b6a | d4d22f1dc2768d734e4b9a3ea7f2edc87f3dc0d42300a6f417f2a1c58f4e35f2 |
+
+## Plain examples of what the statements say, derived by Coq from the statements, with a check (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24. No statement, proof or freeze list changes, and nothing in `kernel/coq/gate/`.
+
+- `kernel/records/examples/` (new): 36 Coq files, one for each statement file of `THEOREMS.md`, that derive plain facts,
+  582 in all, from the statement and not from its proof: what the computed square root of 2 is, that e^x is too large
+  for 32 bits one step above the last input that `exp32`'s statement covers, and so on. `EXAMPLES.md` there tells some
+  of them in words; `check_examples.py` compiles them and refuses each changed statement and each wrong number of
+  `plants.json`; the console is of one whole run, and `SHA256.txt` names each file there but itself and the console;
+- `tools/ci/EXAMPLES.txt`: the 38 results of these files, so that the CI job `examples` compiles them too;
+  `kernel/hardening/runs/check_examples-run3-console.txt` (new) is that script's run over the longer list;
+- `README.md`, `THEOREMS.md`, `AGENTS.md`, `kernel/records/INDEX.md` and the CI page point to the folder, and
+  `BOUNDARIES.md` has row B152.
+
+MEASURED on 2026-12-25 UTC on one Windows host, in the authors' own image, not CI's: the record's check, 685 rows, and
+`tools/ci/check_examples.py`, 39 rows, every row held. Not run yet: the CI job with these files, and the record's own
+check in the image that `ci/mathkernel/Dockerfile` builds. No program compares the words of the page with the facts;
+agents of the authors' model family read them against each other.
+
+`tools/ci/EXAMPLES.txt`, `BOUNDARIES.md`, `THEOREMS.md` and the workflow are judge files, so the CI judge's digest
+changes, and the owner sets MK_ANCHOR_CI to the new digest after review. The first table lists the new files with their
+sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/hardening/runs/check_examples-run3-console.txt` | a2eb3572a8511bc99cdcba7385bdcd529c7af6b5fc65782f03caf5cf68614580 |
+| `kernel/records/examples/EXAMPLES.md` | f64d65b9ee9bdd074fd9baa4e9c3aade17f76be5790fd81e69a5eb33013908f6 |
+| `kernel/records/examples/Ex_BITS32.v` | 0197fb3ade56948dceb53ca50be9df00b4492439c9c4ea2093e38319c1ed15ae |
+| `kernel/records/examples/Ex_CEIL32.v` | 33e475e5e776365094c3c230bc5f355d13e3569736c7bad9bcba7c0f01a5b76d |
+| `kernel/records/examples/Ex_COMPOSE.v` | 87c4d3393d3523268273ea7e909dcaa43d15d88bccc47dfddc2594958bf39f11 |
+| `kernel/records/examples/Ex_COS32.v` | 4d69afa3b11e730038a63d0648fe04f689a9a2479b1550b51a30dcc700da2270 |
+| `kernel/records/examples/Ex_CRQL_LIMB.v` | ed0c77cc4231647ff394e63e5922028101a59780833aeac09ce3f00b8a4db50e |
+| `kernel/records/examples/Ex_CRQ_NOWRAP.v` | 39d7a78bfde56a3bec52e0439e7efd72e304dca7d1e0abafb9028e4b3f443cda |
+| `kernel/records/examples/Ex_CRQ_VALUE_FLOCQ.v` | f635d17ea1cb79b0f69974f32e8c9e7bc256850babf358195e288c99d0e0b584 |
+| `kernel/records/examples/Ex_CUBESUM7.v` | 2e92e988a5f860d54905d2272089d3d01ad95df9a7f4c3ba0a23184b00ab7a96 |
+| `kernel/records/examples/Ex_CUBICACF.v` | 185f4a4299d91cf56d161b6eff3680aa42b6e3f294717bad8831bfc51746694f |
+| `kernel/records/examples/Ex_CUBICCLASS.v` | 539d66c0455a95b03865153e98e91905540e8167e954d83b20896dbc5fed55e2 |
+| `kernel/records/examples/Ex_CUBICSIGN.v` | a3f639687fcf6b8289e4f6c5666f033fdef7777e4569c28b4ec69d6fdb271e40 |
+| `kernel/records/examples/Ex_DXSQRT32.v` | 7d0073840773da1b29cad1acc4c650f1b7053f0b99986a07d173bfd74cb706a9 |
+| `kernel/records/examples/Ex_EXP32.v` | cf4e0fdc04637017eecd9ae540d7e44929c429188e9569b9422185b58183561f |
+| `kernel/records/examples/Ex_EXP32_ADJ.v` | aa8df50eb00acd9c43529bd83228d520307a5ce2855037c97317779f19c0f0db |
+| `kernel/records/examples/Ex_EXP32_RANGE.v` | be6ca0ff7797fa8e52af5e9b531b481d3f5fa83c7e7c52bbe1dff762cef7dcfe |
+| `kernel/records/examples/Ex_F32.v` | ab5a31dd29ac5ec7deb97eedc275f7dea4d7c175fee1ee2774a13736da52dd47 |
+| `kernel/records/examples/Ex_FCLINK.v` | 5a4bffb6633026f945eb582b82493e831d705d7a12762a8276ca2b1f38445387 |
+| `kernel/records/examples/Ex_FLOOR32.v` | 2e2a9cce847a4ddaf662ce9cb47c50f4f0aa53f3ca760e1e2c6cd9d422cd9f31 |
+| `kernel/records/examples/Ex_HYPOT32C.v` | c59eec67863e8cead983daa7c5eb922345d2e3832aa57a6e44a77c8dea304f56 |
+| `kernel/records/examples/Ex_IEEE64.v` | 88de6ae53ecba91e39682b87c3bb870fef2a6ed2e22c9532048b2a59f0acb11b |
+| `kernel/records/examples/Ex_LOG32.v` | 073ccc26cf7eef8d1b718ac4a9fb7ded3c3c95332bd29f9fbdb0ed03e9d9f99c |
+| `kernel/records/examples/Ex_ORDER32.v` | 32b0a1aff156861557bf75454c9285cfb6a4d48031200fe25c5efa119e5d1083 |
+| `kernel/records/examples/Ex_P32.v` | dcf4ff1898e25363709d219b0c794c60b600e25ef24c591eb824dd1f071e7eb7 |
+| `kernel/records/examples/Ex_P32R.v` | d06ffdfe6c7153dd5fc40318f3043b7744477bf24954270dd1c6c7245e289bb7 |
+| `kernel/records/examples/Ex_RAYLINE7.v` | b809d6dc317fc7d75644cc314c61e02fb38c94a82148f351c17134040840a0d0 |
+| `kernel/records/examples/Ex_RAYLINE7S.v` | 946dee4837c3a7545f2035fa91418fdd974ec64d763fa2d4dbcd85ce97e4a1c8 |
+| `kernel/records/examples/Ex_RL7_CODE.v` | 473fdebf3fad69db10f58008d005bca169a3927e175145f5e93fe903c9ce510c |
+| `kernel/records/examples/Ex_RTI32.v` | c93fbe39e007b7caf44a3f1bef568f590562e285991c7be55990800ca98852e7 |
+| `kernel/records/examples/Ex_SIN32.v` | 18847942cc9e012a258ce9508216b3df1cdc45dbfe8ff1aa92545f018d1bcbd1 |
+| `kernel/records/examples/Ex_SINCOS32.v` | b7ef17af05783e88203134932ea5ba9a7a3e8ff614ac2d2e8ff9263394adf2b4 |
+| `kernel/records/examples/Ex_SINCOS32_CR_JOINED_OF_CLEAR.v` | 505551f24b4c17ac66503648e3113356fd722932f4e9a7126a1ac838988867d8 |
+| `kernel/records/examples/Ex_SINCOS32_CR_OF_CLEAR.v` | bae3b34c9bc0b7dda1a54f97fe52e687bb396b3d86342cba2caf09b145b42b38 |
+| `kernel/records/examples/Ex_SINCOS32_IEEE.v` | 48f22d4901ea7cea8c7cfe1cadbf7c6b1c6da520a056b147e695fefe540dcc55 |
+| `kernel/records/examples/Ex_SINCOS32_IEEE_ZERO.v` | 404196a350c257a89636fd3f53fcf5b524194e0b927bb1eb0a0a4124e516b09e |
+| `kernel/records/examples/Ex_SINCOS32_NONZERO.v` | 1da78015da6837f56b0add297aad360caee25d24b94a485bc82af992d1baf1c0 |
+| `kernel/records/examples/Ex_SQRT32CR.v` | 154a127ccb9a017828c0d194659f3726175c494fe4f10a18776442707613f296 |
+| `kernel/records/examples/Numbers.v` | 184b1885a9ee66da8323620e116f9804b90fe06d22f3ab0a1e364c31c74dfedf |
+| `kernel/records/examples/SHA256.txt` | c8fd180ee28c96d1fca22cd915784437201ce642b5818c5c6e06d65fb954434c |
+| `kernel/records/examples/check_examples.py` | 8206fb387610807b8818d519cbed86089622e34614418fb53e7ecba71072cfde |
+| `kernel/records/examples/console-1.txt` | 5d10fd9d4945605064bc25ac5832cd8658921cac19491b973fc54622fe366c45 |
+| `kernel/records/examples/plants.json` | 10c2601e93e71fb8d1e6a43720bb76cd4edefaab5f50f4ce5a8d3fd222e79e77 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | bc38db77dae1920d93a87c4ff418272a546fff455f900c1b622f9b4f0ef917a0 | c27e1f8f1bff55c3f94292307fe28c5a7c1d65ae29cb0f50aaf37b66e3bee9c2 |
+| `AGENTS.md` | db39e2bb930b7246df77585d8e482bd6c9e409a741a3f7e4d6bc22789d0cd0ce | 1f4811139a6e785799fa6d88f6da38cd5d181a01f1a12b759c7815ef583e396e |
+| `BOUNDARIES.md` | bd76f32871a1cc563477d8dd0a992bad2b9a5be51985790fe02faa275734ea29 | 3cfc3f24eb02b88e8d56b6eaabdb003a6b1ea510375dfa9280cf320d94df6b5b |
+| `README.md` | 0eebdadceb8b27432c96a44e22f9b42ff7c95494878bdd313b2539bc055b2804 | 94c591f09aed90e8272f93253fde027da054cc1cbc54190024a0b1adc41e4b36 |
+| `THEOREMS.md` | 0cf6b3be7e1cff81f0977095fa6f6419532a084e577078418ab70921066fe517 | c221e9201133a8c32a3722664e02560a62b2c5a121624f251e218243cd8c6dae |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | a4d656f948236050485d47eadea74aa3dc2b88450796afc931693c8442b3ebb6 | 21520c7b889201c4cb56e27e94ddb59c9c8d5cc0a1066bbffbdd16eabf56bc01 |
+| `kernel/records/INDEX.md` | 0f02d4d6a27698034b4abc6ca13dcc8a5d5132fda17ffe08b2fd753d0cdf5406 | 92dca6e8842d38f8990ca347b235e9189a14853dbc279e912c4d06d83d033028 |
+| `tools/ci/EXAMPLES.txt` | df385f29145180330547676be48dad03246f091ff2fe58d5acd7259294ed8967 | 7e944ca1d7629d62063d5e487dbc38ce2f365f8e348b01821d164a9a2354826a |

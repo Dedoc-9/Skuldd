@@ -17,7 +17,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
-`demo/nearest/` (its page and its program's text),
+`demo/nearest/` (its page and its program's text), `kernel/records/examples/EXAMPLES.md`,
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`,
 `kernel/coq/PLANT-REASONS.tsv`, and the comments of `.github/workflows/`). One row stands for one
@@ -1780,3 +1780,22 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Grade: MEASURED, ARGUED, NOT_MEASURED
 - Proof again: never: a run of a program is measured, not proved, inside the project (row B006); a text printed from the
   Coq function is row B144's
+
+### B152 The plain examples of the statements
+- Claim: from each statement file of the proved table, with the definitions that it imports, and not from its proof,
+  Coq derives the facts of its example file, 582 facts in 36 files; where a part of the statement is made to say nothing
+  (a part that is only a condition: impossible), or is changed in one of the ways that the record's list of plants
+  names, the derivation fails
+- Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
+- Stop: a few numbers for each statement; no program compares the words of `EXAMPLES.md` with the facts; a refusal is
+  about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR (row B119); in four files
+  (IEEE64, SINCOS32_IEEE, CRQ_NOWRAP, CRQL_LIMB) Coq also works out one of the two functions that the statement
+  compares, and six files have no run that hides a function from Coq
+- Kind: input class
+- Covers beyond: the record's own check, with its planted faults, in one run on one host, 685 rows (MEASURED,
+  `kernel/records/examples/console-1.txt`, its plants in `kernel/records/examples/plants.json`); the files compiled
+  again with those of row B095, each held to its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
+  `kernel/hardening/runs/check_examples-run3-console.txt`); the CI job that does this second check on every push, which
+  has not run on GitHub with these files yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: examples show what a statement says; the statement's own proof is its folder's
