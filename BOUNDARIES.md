@@ -70,7 +70,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   Coq's list of critical bugs (MEASURED, `kernel/hardening/features/runs3/row3-console.txt`, its predictions in
   `kernel/hardening/features/PREDICTIONS-row3-2026-11-17.md`); the reading of that list, entry by entry, by agents of
   the authors' family (ARGUED, reported in `docs/paper/SYSTEM-GUARANTEES.md` section 5.5); the entries reachable only
-  through library code stay open, and so do three guard-checker bugs that need a recursive definition, which no Coq
+  through library code stay open, and so do two guard-checker bugs that need a recursive definition, which no Coq
   source file of the tier outside its plants holds (MEASURED, a text search of 2026-12-07, the same section, which names
   them; for the folders added since, the source rows that CI runs on every freeze list,
   `docs/engineering/MATHKERNEL-LINUX-CI.md`)
@@ -972,10 +972,10 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 ### B081 Direct3D's integer semantics
 - Claim: Direct3D specifies 32-bit integer operations exactly, with no error allowance
 - Claimed in: `docs/engineering/GPU-BIT-EXACTNESS.md`
-- Stop: the specification itself; its integer chapter was not read
+- Stop: the specification itself
 - Kind: trust
-- Covers beyond: Microsoft's assembly reference pages and DXC's DXIL.rst, read by research agents (DECLARED,
-  `docs/engineering/GPU-BIT-EXACTNESS.md`)
+- Covers beyond: the integer sections of the Direct3D 11.3 specification (22.11 and 22.12), Microsoft's assembly
+  reference pages and DXC's DXIL.rst, read by research agents (DECLARED, `docs/engineering/GPU-BIT-EXACTNESS.md`)
 - Grade: DECLARED
 - Proof again: never: a vendor's specification is declared, not proved
 

@@ -2828,3 +2828,43 @@ The table lists each changed file with its sha256 before and after.
 | `tools/ci/tests/test_records.py` | 4781f9834d1948707a1076c7223f0679c28844959d9c8531a32dc69f0984ffa0 | a7b4c25fa07b735873076ce7b94fcf7e13d9e9b41af28c227139c32ed163c209 |
 | `tools/ci/tests/test_workflow_guards.py` | 7c94d8a2d23ae005e207cb5b53c5178b3eefbb58cd80fe9692691caea474e76a | 15e054cce23ff7eeba511d8a9818baa9545b5f55ee3c58d83cb01e8590410f4f |
 | `tools/ci/verify_records.py` | 34dda19331b0065ec515337bbf7ec4b7eba17c610971ec2f945d55c1eb7ac9a4 | 783f533539f6117e594e22ff33e1b20e456b46bebf86c5a4ba8594d8d049f2cf |
+
+## What others did before: the texts on earlier work, read again at the sources (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24. Most of what these pages said about earlier work had been written from search
+results and summaries. Ten readers opened the sources: papers, manuals, and the files of programs and proofs at named
+versions. Three others tried to refute what they wrote, and one joined the texts. All are agents of one model family.
+156 passages in the nine files below are new.
+
+What a reader of the project may notice:
+
+- Thirteen sentences were wrong. Seven gave a false fact: of Coq's own list, two guard-checker bugs reach version 8.20.1
+  and not three (section 5.5 of the paper and row B001 of `BOUNDARIES.md`); five are in rows S2, S6, S8, P2 and P5 of
+  `docs/engineering/DXSQRT32.md`, and one is in `docs/engineering/RAYLINE7.md`. Six said that nothing had been found, or
+  called a work the nearest, where there is more: rows S3, S4, K6, P1 and C1 of `DXSQRT32.md`, with the records of the
+  searches behind them, and one sentence of `RAYLINE7.md`.
+- 117 works and programs are named that no page named before (counted by a list of names; two parts of one library count
+  as two). For most functions here they include a machine-checked proof by others that says as much or more; the table
+  in `README.md`, "Prior art", says which.
+- `DXSQRT32.md` has one more grade, READ (source), for a text that was opened itself. Its records of searches that found
+  nothing stay, and seven of the fourteen say what was found since.
+
+What this does not show: that no earlier work is missing. None of the proofs and programs named was run for this change.
+Some papers were read in their abstract only or at second hand, as their grades say. Several of the projects are of 2026
+and change often; they were read on 24 December 2026.
+
+Two of the files, `BOUNDARIES.md` and `THEOREMS.md`, are judge files, so the CI judge's digest changes, and the owner
+sets MK_ANCHOR_CI to the new digest after review. No statement, proof, plant, gate or freeze list changes. The table
+lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | bf872655b73af5e0b96448a364fb571c5756f89a22dd733ffbe17f98692cd84a | 3109c1b23a9cea2b832f64833b33570dfb9f9bf9791e3436b5d3c0a466ce797e |
+| `README.md` | 1d25eaa4d087f171f6fd43a9d70cbfbfa01a5d84d780e45c9488fa5c30a5e407 | 6f5cc862b7705104fda10d63c4dac9a1cbf25bf3ff744031fd533545c60b2049 |
+| `THEOREMS.md` | ddb79b40c8a1e426a953d9e07b73c6b580d7b666795bb733e0fcd439f4e13b13 | 8be5d7d8003ab0cd6355a37f1d3b297a4ef86057bf1b6001c1cbec57231b099c |
+| `docs/engineering/DXSQRT32.md` | ad8f20cf912169f57d296315e3edd9166c1bdde79f965809a49c6e45abd92981 | 9085e0d92529b3dc7169281dc8601de9cea80f068dd7b693009ec0123534176c |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | 95f329c70a358743d6c45709179ee65745f45b92d9a3f52e205a326324192c43 | ab50046d66f2b0801185d38d5fa0b20c1c1b842b88fc63633dc444e289e3b636 |
+| `docs/engineering/RAYLINE7.md` | 13982a0fab5d5ffe132c92a0b739833857b0feb3770dc8cc669e8bd9839958c0 | 01d3613d7aecb1304575680076d041ad052531e33a47738869d8ea940ffda8d7 |
+| `docs/engineering/SINCOS32C.md` | c7f029d2e2b3873ffbf9a9bda3d1c9987f4b10f80cc28cd88ebb975ba014dac0 | 1d5d4f590c432d86416b47c2dc218e5832bf670c5ec95b62d6ff394f773b462c |
+| `docs/engineering/SQRT32CR.md` | ab7a492c1c71ea2d2cc47457579ac242944e9006d5dbe030aa1c88fd2ffda2b1 | 926186330d6d8879bad3f13073bc6aa3a09c5267f1d30097c4891dbc78436f5a |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 1ecab0f8691efa40fae81cef5cf8531a5b38d6c1819c550450670374bb9a1331 | 6bff5601ed933076c6fa05940b7d901a9f3a526785f964785a43b1e02ed73aeb |

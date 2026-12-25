@@ -69,17 +69,35 @@ the planted file, not that the plant's claim is false.
 
 ## Prior art
 
-- IEEE 754 requires a correctly rounded square root (not read here in the standard's text). Computing a binary32 square
-  root with a binary64 square root and one conversion is a known technique (DECLARED); it is correct because double
-  rounding is innocuous for the square root when the wider precision p' is at least 2p + 2. S. A. Figueroa, "When is
-  double rounding innocuous?", ACM SIGNUM Newsletter 30(3):21-26, July 1995, gives that condition for radix 2, without
-  underflow (as the paper below reports; the original was not read).
-- P. Roux, "Innocuous Double Rounding of Basic Arithmetic Operations", Journal of Formalized Reasoning 7(1), 2014:
-  the conditions proved in Coq, with underflow, for the four basic operations and the square root; the proofs are
-  part of Flocq, and `round_round_sqrt_FLT` is the theorem this proof uses (READ: the paper's text, by a reviewing
-  agent of the authors' model family, 2026-12-05; the theorem's use, PROVEN by the gate).
+- IEEE 754 requires a correctly rounded square root (READ in a paper by J. Harrison, 2000; the standard's own text was
+  not read). Computing a binary32 square root with a binary64 square root and one conversion is a known technique: the
+  WebAssembly reference interpreter does it, and GCC and Go replace such a pair by one binary32 square root (READ:
+  their sources, 2026-12-24). It is correct because double rounding is innocuous for the square root when the wider
+  precision p' is at least 2p + 2. The course notes of W. Kahan with D. Goldberg (lecture 9, May 31, 1988, section 2,
+  Theorem 1) prove this for radix 2 and show that 2p + 1 is not enough (READ). S. A. Figueroa, "When is double rounding
+  innocuous?", ACM SIGNUM Newsletter 30(3):21-26, July 1995, gives the same condition (as the paper below reports; the
+  original is behind a wall), and his thesis, New York University, 2000, proves it (section 6.2.5, Theorem 5; READ).
+  These proofs leave out underflow.
+- P. Roux, "Innocuous Double Rounding of Basic Arithmetic Operations", Journal of Formalized Reasoning 7(1):131-142,
+  2014: the conditions proved in Coq, for any radix and with underflow, for the four basic operations and the square
+  root; its conclusion names the case used here, binary32 through binary64. The proofs are part of Flocq, and
+  `round_round_sqrt_FLT` (in the paper `double_round_sqrt_FLT`) is the theorem this proof uses (READ: the paper's text
+  and the theorem in Flocq 4.2.1, by agents of the authors' model family, 2026-12-05 and 2026-12-24; the theorem's use,
+  PROVEN by the gate).
+- S. M. Rump, "IEEE754 Precision-k Base-beta Arithmetic Inherited by Precision-m Base-beta Arithmetic for k < m", ACM
+  Transactions on Mathematical Software 43(3), 2016, treats both steps of this graph with proofs by hand: a narrowing
+  that uses only the wider format's operations, with overflow, NaN, infinity and signed zeros (Theorem 3.5), and the
+  square root (Lemma 4.7), where 4 - 2^-22 is, up to even powers of two, the one input on which 2p + 1 bits fail
+  (READ: the author's version, 2026-12-24).
+- Two projects proved this step by machine for binary32 through binary64 before this folder's statement of 2026-12-05:
+  proof2weights (C. C. Norton, Coq), from the same Flocq theorem on 2026-08-18, and on 2026-09-17 for Flocq's IEEE 754
+  values too, with infinities, NaN and signed zeros; and LeanExe (Lean 4), on 2026-10-28, for every 32-bit word, against
+  a definition of the root in integers. Both narrow by a conversion, not by arithmetic. Also in Lean 4, mpfx-lean
+  (2026-07-16, radix 2) and FloatSpec, a port of Flocq, prove Roux's theorem (READ: their sources, 2026-12-24).
 - S. Boldo and G. Melquiond, "Emulation of a FMA and correctly rounded sums: proved algorithms using rounding to
-  odd", IEEE Transactions on Computers 57(4), 2008: a first rounding to odd makes a second rounding correct with
-  a smaller margin. Not used here, and not read here: cited for orientation (its existence and title were checked).
+  odd", IEEE Transactions on Computers 57(4):462-471, 2008: after a first rounding to odd, two extra bits are enough
+  for a second rounding, to nearest even, to be correct (Theorem 3, proved in Coq). Not used here (READ: the authors'
+  version, 2026-12-24).
 - What this adds to them: the statement for this kernel's own graph, through its own narrowing (T32), checked by the
-  kernel's gate. The theorem that does the work is Flocq's.
+  kernel's gate. The theorems that do the work are Flocq's: `round_round_sqrt_FLT` and, inside T32 from 2^-126 up,
+  `Veltkamp_Even`, S. Boldo's Coq proof of the splitting of G. W. Veltkamp and T. J. Dekker (1971).

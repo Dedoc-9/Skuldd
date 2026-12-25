@@ -98,7 +98,8 @@ something unproved, or on a smaller claim under the old name. The
 statement of `dxsqrt32` is about a Coq model of the kernels: no row of its gate compiles the header or runs DXC, a
 driver or a GPU. That its part `DX_INDEPENDENT` rests on no axiom was seen in one run outside the gate (MEASURED,
 `kernel/records/dxsqrt32/dx8-pa1-console.txt`). The work of the proof of `sqrt32cr` is Flocq's theorem
-`round_round_sqrt_FLT` (`docs/engineering/SQRT32CR.md`).
+`round_round_sqrt_FLT` (`docs/engineering/SQRT32CR.md`), and that of `narrow` in `p32`, from 2^-126 up, Flocq's
+`Veltkamp_Even`.
 
 **The minimal harness** (`kernel/hardening/harness/harness.py`) trusts less of the tree than a gate does: it runs none
 of its scripts, only coqc and coqchk on its sources, and it reads the whole of one coqchk summary, axioms included. It

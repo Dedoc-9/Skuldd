@@ -129,33 +129,55 @@ nothing in this tree shows that they are right.
 
 ## Prior art
 
-From one round of eight web searches by pioneer1 (2026-12-13), each paper then checked against its arXiv abstract
-page by the leading agent (2026-12-14); no paper's full text was opened.
+From one round of eight web searches by pioneer1 (2026-12-13) and a second round by another agent (2026-12-24), who
+opened the works below at their own text. REPORTED marks what was read only in another author's words.
 
-- M. Baker and N. Bowler, "Matroids over hyperfields" (arXiv:1601.01204) and "Matroids over partial
-  hyperstructures" (arXiv:1709.09707): matroids over hyperfields and, in the second, over tracts, each with
-  cryptomorphic axiom systems that include Grassmann-Plücker functions (READ, abstract pages). Every operation these
-  statements use (the product of rays, the three-term test, the bracket) is of that kind; in rank 2 every
-  Grassmann-Plücker relation is a three-term one (ARGUED).
-- M. Baker and O. Lorscheid, "The moduli space of matroids" (arXiv:1809.03542): pastures, and moduli spaces of
-  matroids over them (READ, abstract page). "Foundations of matroids I: Matroids without large uniform minors"
-  (arXiv:2008.00014): a matroid's foundation classifies its representations up to rescaling equivalence (READ,
-  abstract page). With T. Zhang, "Foundations of matroids -- Part 2: Further theory, examples, and computational
-  methods" (arXiv:2310.19952): its abstract names U(2,4) and U(2,5), uniform matroids of rank 2, in a minimal list
-  of building blocks of foundations (READ, abstract page). The counts in the proof (5, 22, 60, 120, 120, 0 classes
-  on 4 to 9 things) are of that kind (ARGUED); no count for F_7 with its cubes divided out is in these abstracts.
-- M. Baker and O. Lorscheid, "Lift theorems for representations of matroids over pastures" (arXiv:2107.00981):
-  lift theorems for representations over pastures, among them a generalization of Pendavingh and van Zwam's lift
-  theorem for partial fields (READ, abstract page). RL7_LIFT is a statement of that form (ARGUED); nothing on
-  quotients of finite fields by cubes is in the abstract.
-- T. Zhang and J. Chen, "Representing matroids via pasture morphisms" (arXiv:2307.14275): algorithms that compute
-  a matroid's foundation and all morphisms between two pastures, used among other things to compute all
-  representations of a matroid over a finite field (READ, abstract page). That they would give the same counts is
-  ARGUED; nothing was run here.
-- No machine-checked statement of this kind (matroids over hyperfields, in Coq, Lean or Isabelle) was found by one
-  search, which returned only papers.
+- A. Dress, "Duality theory for finite and infinite matroids with coefficients" (Adv. Math. 59 (1986) 97-123:
+  REPORTED), and A. Dress and W. Wenzel, "Matroids with coefficients" (Séminaire Lotharingien de Combinatoire 18
+  (1987), pages 137 and 138: READ): matroids over fuzzy rings, among them the quotient of a ring by a group of its
+  units, through Grassmann-Plücker relations. Hyperfields are among the fuzzy rings, with the same matroids (J.
+  Giansiracusa, J. Jun and O. Lorscheid, arXiv:1607.01973v2, Theorems A and B: READ).
+- M. Baker and N. Bowler, "Matroids over hyperfields" (arXiv:1601.01204v5) and "Matroids over partial hyperstructures"
+  (arXiv:1709.09707v2): matroids over hyperfields and, in the second, over tracts, each with cryptomorphic axiom
+  systems that include Grassmann-Plücker functions (READ: Theorems 3.13 and 3.17 of the first, 3.17 and 3.21 of the
+  second). The quotient of a ring by a group of its units is their Remark 2.7 (READ). Every operation these statements
+  use (the product of rays, the three-term test, the bracket) is of that kind; in rank 2 every Grassmann-Plücker
+  relation is a three-term one (ARGUED). RL7_SOUND7 and RL7_SOUND4 are cases of their push-forward along a map of
+  hyperfields (section 4.2: READ; that F_7 and F_4 have such maps to F_7 by its cubes: ARGUED).
+- M. Baker and O. Lorscheid, "The moduli space of matroids" (arXiv:1809.03542v2): pastures, and moduli spaces of
+  matroids over them (READ: Definition 6.19, section 7). "Foundations of matroids, Part 1: Matroids without large
+  uniform minors" (arXiv:2008.00014v1; Memoirs of the AMS 305, no. 1536, 2025): a matroid's foundation classifies its
+  representations up to rescaling equivalence (READ: page 6). With T. Zhang, "Foundations of matroids, Part 2: Further
+  theory, examples, and computational methods" (arXiv:2310.19952v2): the foundation of U(2,n), the uniform matroid of
+  rank 2 on n things, is C. Semple's (n-3)-regular partial field (READ: Proposition 3.4, n at least 3). So the counts
+  in the proof (5, 22, 60, 120, 120, 0 classes on 4 to 9 things) are counts of maps from these partial fields to F_7
+  by its cubes (ARGUED); no count for F_7 with its cubes divided out was found in these papers.
+- M. Baker and T. Jin, "On the structure of hyperfields obtained as quotients of fields" (arXiv:1912.11496v2; Proc.
+  AMS 149 (2021) 63-70): F_7 with its cubes divided out is the second of their hyperfields with four elements (READ:
+  section 4, case 3). Nothing on matroids is there.
+- The table on eight things from F_7 is the data of a known graph: the 24 nonzero vectors of the plane over F_7 up to
+  sign, joined where the determinant is a cube. It is one of the graphs sometimes called Mathon graphs (READ:
+  S. Goryainov and others, arXiv:2512.16653v1, Theorem 2.1), and is called the Klein graph (REPORTED); that its data
+  are this table is ARGUED.
+- M. Baker and O. Lorscheid, "Lift theorems for representations of matroids over pastures" (arXiv:2107.00981v1): lift
+  theorems for representations over pastures, among them a generalization of Pendavingh and van Zwam's lift theorem
+  for partial fields (READ: Theorem C; Pendavingh and van Zwam's own paper, arXiv:0804.3263: REPORTED). RL7_LIFT is
+  near that form (ARGUED): theirs lift along one map, and uniquely; ours gives points over one of two fields, in rank
+  2 only, and states no uniqueness. Nothing on quotients of finite fields by cubes was found in the paper.
+- J. Chen and T. Zhang, "Representing matroids via pasture morphisms" (arXiv:2307.14275v1): algorithms, with a
+  Macaulay2 implementation, that compute a matroid's foundation and all morphisms between two pastures, used among
+  other things to compute all representations of a matroid over a finite field (READ: Algorithms 1 to 5). That they
+  would give the same counts is ARGUED; nothing was run here.
+- Machine-checked, in Lean 4 (files of December 2026: READ, not run): google-deepmind/formal-papers makes the quotient
+  of a field by a group of its units a hyperfield, and defines a matroid over any hyperfield by the three-term
+  Grassmann-Plücker relations (`WeakGrassmannPlucker`), for rank 2 the four-point test of these statements (ARGUED).
+  Its theorems there are about U(2,n) over triangular hyperfields (after E. Ercan, arXiv:2608.20606).
+  google-deepmind/formal-papers-2026 has representations of polymatroids over the tracts where 1 = -1 and 1 + 1 + x is
+  null for some unit x, with foundations and the push-forward along a map (after A. Pomeranz, arXiv:2608.17130). F_7
+  by its cubes is such a tract (ARGUED); no field is (READ: a theorem there), so RL7_SOUND7 and RL7_SOUND4 are not
+  cases of it. No lift theorem, and no count for F_7 by its cubes, was found in Coq, Lean or Isabelle.
 
-What this adds, and only this: the three statements above, PROVEN in Coq 8.20.1 on no axiom, with the 120 words
-named and checked in Coq. Whether any of the three is new is NOT_MEASURED: one short round of searches, summaries
-only, finds absence in that round and nothing more. The kind of mathematics is known (2016 on); this work does not
-found a new kind.
+What this adds, and only this: the three statements above, PROVEN in Coq 8.20.1 on no axiom, with the 120 words named
+and checked in Coq. Two short rounds of searches found neither RL7_LIFT, RL7_NINE nor the list of 120 in earlier work;
+that shows nothing about works not found. The kind of mathematics is known (matroids with coefficients, 1986; over
+hyperfields, 2016), and so are RL7_SOUND7, RL7_SOUND4 and the table of RL7_EIGHT, as said above.

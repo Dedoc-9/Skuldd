@@ -143,17 +143,18 @@ not zero, for K2b with any 32-bit proposal word.
 - **READ (index)**: only a bibliographic record (a DOI registry, an open archive's record, a library index) was
   read. It supports the citation (authors, venue, year, pages), not what the work says.
 - **READ (secondary)**: the claim about a source rests on another document that states what the source says.
-- **READ (full text)**: the comparison rests on the source's full text. No row of this section has this grade.
+- **READ (source)**: the passage itself was read in the work: a paper's own text, a program, proof or specification
+  file, or its maker's page. Rows have it since 2026-12-24.
 - **NOT_FOUND**: the queries listed found no prior work for the point named.
 - **ARGUED**: the authors' inference, with no source behind it.
 - **MEASURED**: a count or a text search made by the authors on the folder's own files, or a reading of a run's
   console, named by its sha256.
 
-Every reading of a source is that of agents of the authors' model family, made on 2026-11-29 through the summaries of
-fetched pages and search engines; no paper's full text was read and no PDF was fetched. The "what it is" line of each
-row was read from the file it describes. "Nearest" means the nearest work the search found, not the nearest work that
-exists. Each row names its sources; the authors' list of the sources, with what each supports, is kept
-outside this tree.
+Every reading of a source is that of agents of the authors' model family: on 2026-11-29 through summaries of fetched
+pages and search engines, and again on 2026-12-24, then mostly at the source itself. What a row says of proofs and
+programs of others was read, not run. The "what it is" line of each row was read from the file it describes. "Nearest"
+means the nearest work the search found, not the nearest work that exists. Each row names its sources; the authors'
+list of the sources, with what each supports, is kept outside this tree.
 
 ### Index
 
@@ -164,46 +165,46 @@ The Grade column gives each row's main grades; the row's own Grade line is compl
 
 | ID | Primitive (file) | Nearest prior work found | Grade |
 |---|---|---|---|
-| S1 | Reading a pattern (`dx_val`, `dx_core`) | Flocq's Bits and Binary | READ (summary) |
-| S2 | The answer (`dx_answer`, `RN32`) | Flocq's FLT, Round_NE, `Bsqrt_correct` | READ (summary) |
-| S3 | Independence of the proposal (`DX_INDEPENDENT`) | CompCert's validated oracles; bounded corrections | READ (index), READ (summary) |
-| S4 | The claims about the kernels (`DX_A`) | ACL2 proofs of two processors' square roots; HOL Light proofs of a processor library's | READ (summary) |
-| S5 | One answer pattern (`DX_ANSWER_UNIQUE`) | Flocq's Bits round trip | READ (summary) |
-| S6 | Named steps and the defined subset (`DX_NORM3_PARTS`, `DX_CORE_IN_DEFINED_SUBSET`) | C and Direct3D shift rules | READ (summary) |
-| S7 | The proposal's operand (`DX_CANON_EXACT`) | Direct3D's flush rule; an LLVM GPU backend's scaling | READ (summary) |
-| S8 | Which proposals are accepted (`dx_clampQ` and three statements) | Tuckerman's test; MPFR's window | READ (summary) |
-| S9 | Inputs outside the core (`DX_POLICY_SPEC`) | C's `sqrt` under IEC 60559; WebAssembly | READ (summary) |
-| K1 | The word operations (`DXSQRT32_Kernel.v`) | CompCert's `Integers`; C and Direct3D rules | READ (summary) |
-| K2 | Normalisation (`norm3`) | fdlibm's even scaling; `e_sqrtf.c` | READ (summary) |
-| K3 | K1b's restoring root (`step`, `pairs_of`, `k1b_q`) | fdlibm; digit-by-digit roots; Ercegovac and Lang | READ (summary) |
-| K4 | Rounding by one extra bit (`(Y + 1) >> 1`) | `e_sqrtf.c`'s nearest branch; OEIS A000194; Flocq's location | READ (summary), ARGUED |
-| K5 | The proposal's pattern (`canon`) | Flocq's `join_bits` | READ (summary) |
-| K6 | K2b's exact decision (`k2b_decide`) | Tuckerman; musl `sqrtf`; an LLVM GPU backend; Juffa; Monniaux and Pain | READ (summary) |
-| K7 | The two kernels (`is_core`, `policy`, `k2b_core`, `sqrt32_k1b`, `sqrt32_k2b`) | Ziv's strategy; GPU precision rules | READ (summary), READ (index) |
-| G1 | The core header (`dxsqrt32_core.h`) | Fiat Cryptography's printers; KaRaMeL | READ (summary) |
-| G2 | One description, two printers (`g1.py`) | Sail; Lem; Cogent; Jasmin | READ (summary) |
-| D1 | The decoding copy (`DXSQRT32_Dec.v`) | Flocq's Bits; the tier's `bits32` | READ (summary), MEASURED |
-| P1 | Words and normalisation (`DXSQRT32_Words.v`, `DXSQRT32_Norm.v`) | Midpoint results for sqrt; Flocq's parity test | READ (summary), MEASURED |
-| P2 | The root by induction (`DXSQRT32_Root.v`) | Coq's `Pos.sqrtrem`; Nuprl; Isabelle; GMP proofs | READ (summary), MEASURED |
-| P3 | The decision as integers (`DXSQRT32_Decide.v`) | Monniaux and Pain; a Why3 GMP proof | READ (summary) |
-| P4 | Values and rounding (`DXSQRT32_Val.v`, `DXSQRT32_Round.v`) | Flocq's `Bsqrt_correct`, `Fsqrt_core_correct` | READ (summary), MEASURED |
-| P5 | Assembly (`DXSQRT32_Indep.v`, `DXSQRT32_Main.v`, `DXSQRT32_Closed.v`) | CompCert's validators; Newton-Raphson square-root proofs | READ (index), READ (summary), MEASURED |
-| C1 | The sampled model check (`modelcheck.c`, `DXSQRT32_ModelCheck.v`) | Coq's primitive-float test suite; differential testing | READ (summary), MEASURED |
-| C2 | The CI step (`mc_ci.sh`) | Reproducible Builds | READ (summary) |
-| C3 | The identity check (`Identity.v`) | Lean's Comparator | READ (summary) |
-| C4 | The plants (`gate.json`, `plants/`) | Mutation testing | READ (summary), READ (secondary) |
-| X1 | Axiom `Classical_Prop.classic` | Coq standard library | READ (summary) |
-| X2 | Axiom `FunctionalExtensionality.functional_extensionality_dep` | Coq standard library | READ (summary) |
-| X3 | Axiom `ClassicalDedekindReals.sig_forall_dec` | Coq standard library reals | READ (summary) |
-| X4 | Axiom `ClassicalDedekindReals.sig_not_dec` | Coq standard library reals | READ (summary) |
+| S1 | Reading a pattern (`dx_val`, `dx_core`) | Flocq's Bits and Binary | READ (source) |
+| S2 | The answer (`dx_answer`, `RN32`) | Flocq's FLT, Round_NE, `Bsqrt_correct`, `b32_sqrt` | READ (source) |
+| S3 | Independence of the proposal (`DX_INDEPENDENT`) | FloatLib's binary64 root and `sqrtChecked`; CompCert's validated oracles | READ (source) |
+| S4 | The claims about the kernels (`DX_A`) | Flocq's `Bsqrt`; whole square roots proved in ACL2, Coq and Lean 4, binary32 among them; HOL Light proofs of a processor library's | READ (source) |
+| S5 | One answer pattern (`DX_ANSWER_UNIQUE`) | Flocq's `B2R_inj` and Bits round trip | READ (source) |
+| S6 | Named steps and the defined subset (`DX_NORM3_PARTS`, `DX_CORE_IN_DEFINED_SUBSET`) | C and Direct3D shift rules; Frama-C's range assertions | READ (source) |
+| S7 | The proposal's operand (`DX_CANON_EXACT`) | Direct3D's flush rule; an LLVM GPU backend's scaling | READ (source) |
+| S8 | Which proposals are accepted (`dx_clampQ` and three statements) | Tuckerman's test; Kahan and Ng's draft; MPFR's window | READ (source), READ (summary) |
+| S9 | Inputs outside the core (`DX_POLICY_SPEC`) | C's `sqrt` under IEC 60559; WebAssembly; RISC-V | READ (source) |
+| K1 | The word operations (`DXSQRT32_Kernel.v`) | CompCert's `Integers`; WasmCert-Coq; C and Direct3D rules | READ (source) |
+| K2 | Normalisation (`norm3`) | fdlibm's even scaling; `e_sqrtf.c`; as-if's `rn_normalize` | READ (source) |
+| K3 | K1b's restoring root (`step`, `pairs_of`, `k1b_q`) | NVIDIA's `OmmSoftwareSqrt`; as-if's `rn_sqrt`; fdlibm; Hacker's Delight | READ (source), READ (summary) |
+| K4 | Rounding by one extra bit (`(Y + 1) >> 1`) | `e_sqrtf.c`'s nearest branch; MPFR; morphiq-numerics; OEIS A000194; Flocq's location | READ (source), READ (summary), ARGUED |
+| K5 | The proposal's pattern (`canon`) | Flocq's `join_bits`; SoftFloat's `packFloat32` | READ (source) |
+| K6 | K2b's exact decision (`k2b_decide`) | FloatLib's `sqrtChecked`; Ink's `ink_f32_sqrt`; Kahan and Ng; an LLVM GPU backend; Monniaux and Pain | READ (source), READ (summary) |
+| K7 | The two kernels (`is_core`, `policy`, `k2b_core`, `sqrt32_k1b`, `sqrt32_k2b`) | FloatLib; Ink; Ziv's strategy; GPU precision rules | READ (source), READ (index) |
+| G1 | The core header (`dxsqrt32_core.h`) | AMD's `ffx_a.h`; Fiat Cryptography's printers; KaRaMeL | READ (source) |
+| G2 | One description, two printers (`g1.py`) | Kairn's generator; Sollya's `implementpoly`; Sail; Lem; Cogent; Jasmin | READ (source), READ (summary) |
+| D1 | The decoding copy (`DXSQRT32_Dec.v`) | Flocq's Bits; the tier's `bits32` | READ (source), MEASURED |
+| P1 | Words and normalisation (`DXSQRT32_Words.v`, `DXSQRT32_Norm.v`) | The no-midpoint fact for sqrt, on paper (Markstein; Jeannerod et al.) and by machine (Harrison; Flocq) | READ (source), MEASURED |
+| P2 | The root by induction (`DXSQRT32_Root.v`) | The same step and invariant in HOL (Harrison, 1996), Coq's `Pos.sqrtrem`, Why3 and Lean 4; GMP proofs | READ (source), READ (summary), READ (index), MEASURED |
+| P3 | The decision as integers (`DXSQRT32_Decide.v`) | Ink's check in a shader, not proved; FloatLib's exact check of any guess; Monniaux and Pain; a Why3 GMP proof | READ (source) |
+| P4 | Values and rounding (`DXSQRT32_Val.v`, `DXSQRT32_Round.v`) | Flocq's `Fsqrt_core_correct`, `inbetween_float_NE`, `Bsqrt_correct` | READ (source), MEASURED |
+| P5 | Assembly (`DXSQRT32_Indep.v`, `DXSQRT32_Main.v`, `DXSQRT32_Closed.v`) | FloatLib's equality with and without the proposal; CompCert's validators; Newton-Raphson square-root proofs | READ (source), READ (index), MEASURED |
+| C1 | The sampled model check (`modelcheck.c`, `DXSQRT32_ModelCheck.v`) | Real runs checked as theorems in Isabelle, HOL4, HOL Light and Coq (fvzlib); Coq's primitive-float test suite | READ (source), READ (index), MEASURED |
+| C2 | The CI step (`mc_ci.sh`) | CompCert's tests; Reproducible Builds | READ (source), READ (summary) |
+| C3 | The identity check (`Identity.v`) | Software Foundations' test files; Kairn's `Audit.v`; Proving for Fun; Lean's Comparator | READ (source) |
+| C4 | The plants (`gate.json`, `plants/`) | Mutation testing; mCoq; the tests of Lean's checkers | READ (source), READ (index) |
+| X1 | Axiom `Classical_Prop.classic` | Coq standard library | READ (source) |
+| X2 | Axiom `FunctionalExtensionality.functional_extensionality_dep` | Coq standard library | READ (source) |
+| X3 | Axiom `ClassicalDedekindReals.sig_forall_dec` | Coq standard library reals | READ (source) |
+| X4 | Axiom `ClassicalDedekindReals.sig_not_dec` | Coq standard library reals | READ (source) |
 
 Beyond the required rows:
 
 | ID | Subject | Nearest prior work found | Grade |
 |---|---|---|---|
-| T1 | The virtual machine (`vm_compute` in two files) | Gregoire and Leroy 2002 | READ (index), MEASURED |
-| E1 | The tie of the compiled DXIL to the recorded runs | DXIL validator hashing; Reproducible Builds | READ (summary) |
-| E2 | Other GPU platforms' square roots | OpenCL; CUDA; Vulkan | READ (summary) |
+| T1 | The virtual machine (`vm_compute` in two files; `lia`, `lra`) | Gregoire and Leroy 2002; Candle's `compute` | READ (source), MEASURED |
+| E1 | The tie of the compiled DXIL to the recorded runs | lean-spv; TxVerify; DXIL validator hashing; DXC's hash stability tests; Reproducible Builds | READ (source) |
+| E2 | Other GPU platforms' square roots | OpenCL and its conformance test; CUDA; Vulkan; WGSL; an exhaustive survey | READ (source), READ (summary) |
 
 </details>
 
@@ -230,14 +231,15 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   round-trip theorems `binary_float_of_bits_of_binary_float` and `bits_of_binary_float_of_bits` relate the two.
   Flocq's `IEEE754.Binary`: `B2R` maps a finite datum to `F2R` of its significand and exponent and every other datum
   to 0. The library: S. Boldo, G. Melquiond, "Flocq: A Unified Library for Proving Floating-Point Algorithms in
-  Coq", ARITH 2011, pp. 243-252. CompCert's floating-point work (S. Boldo, J.-H. Jourdan, X. Leroy, G. Melquiond,
-  "Verified Compilation of Floating-Point Computations", J. Automated Reasoning 54(2):135-163, 2015) concerns the
-  compilation of floating-point code; only its record was read, so whether it uses Flocq's `Bits` was not read.
+  Coq", ARITH 2011, pp. 243-252. The bit level is described by S. Boldo, J.-H. Jourdan, X. Leroy, G. Melquiond,
+  "Verified Compilation of Floating-Point Computations", J. Automated Reasoning 54(2):135-163, 2015: section 5.3
+  gives the two conversions and says they are proved inverse. CompCert 3.15 reads a 32-bit word in the same way:
+  its `Float32.of_bits` is `b32_of_bits` of the word (`lib/Floats.v`, line 1106).
 - **What differs.** Nothing: Flocq's functions are used as they are. The trust that `b32_of_bits` is IEEE 754's
   binary32 decoding is the trust every user of Flocq carries; the statement's header names it (WHAT IT TRUSTS). The
-  `Bits` page states no theorem against the standard's text. The pages read are Flocq's current online
-  documentation, not Flocq 4.2.1's; whether 4.2.1's definitions read the same was not checked (NOT_MEASURED).
-- **Grade.** READ (summary) for the two Flocq pages; READ (index) for both papers.
+  `Bits` file states no theorem against the standard's text. The names above were read in the files of Flocq
+  4.2.1, which this tree uses.
+- **Grade.** READ (source): Flocq 4.2.1, CompCert 3.15 and both papers.
 
 #### S2. The answer
 
@@ -250,18 +252,20 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   `Exists_NE`, with `Valid_exp`). `Core.FLT` declares the instance `exists_NE_FLT : (Z.even beta = false \/
   (1 < prec)%Z) -> Exists_NE beta FLT_exp`. Flocq's `Binary.Bsqrt` and `Bsqrt_correct`: `B2R (Bsqrt sqrt_nan m x) =
   round radix2 fexp (round_mode m) (sqrt (B2R x))`, with conjuncts on `is_finite` and the sign. `Binary.Bsqrt` goes
-  through `BinarySingleNaN.Bsqrt`, whose positive finite case calls `Bsqrt_valid`, which binds the result of
-  `SFsqrt_core_binary` (a function of Coq's `Floats.SpecFloat`); whether that core is `Calc.Sqrt.Fsqrt_core` was not
-  read. `Calc.Sqrt.Fsqrt_core` is Flocq's generic-radix core: it shifts the significand to an even exponent, takes
-  `Z.sqrtrem` and returns a location.
+  through `BinarySingleNaN.Bsqrt`, whose positive finite case computes with `SFsqrt_core_binary` of Coq's
+  `Floats.SpecFloat`; at 4.2.1 `Bsqrt_correct_aux` proves that case through `Calc.Sqrt.Fsqrt_core_correct`.
+  `Calc.Sqrt.Fsqrt_core` is Flocq's generic-radix core: it shifts the significand to an even exponent, takes
+  `Z.sqrtrem` and returns a location. So `Bits.b32_sqrt`, between `b32_of_bits` and `bits_of_b32`, is already a
+  proved binary32 root from pattern to pattern: at ties to even it gives the kernels' answer for every input but a
+  NaN, which it returns as it came (ARGUED).
 - **What differs.** The right side is `Bsqrt_correct`'s right side at binary32 and ties to even (ARGUED from the
   two texts). The statement is not written through `Bsqrt`: what it is about is a model on 32-bit words. No file of
   the folder names `Bsqrt`, `Fsqrt`, `Z.sqrt`, `Z.sqrtrem` or `Pos.sqrtrem` (MEASURED: a text search of the folder's
   14 top-level `.v` files, the header, `g1.py`, `modelcheck.c` and `mc_ci.sh`; 0 matches). With no upper bound,
   overflow is not modelled. That the result is finite is the first conjunct, r below 0x7F800000. `Exists_NE` holds
   for binary32's `FLT_exp` by `exists_NE_FLT`, since prec = 24 > 1 (ARGUED).
-- **Grade.** READ (summary); ARGUED for the equality of the right sides and for the instance's hypothesis at
-  binary32; MEASURED for the text search.
+- **Grade.** READ (source); ARGUED for the equality of the right sides, for `b32_sqrt` beside the kernels and for
+  the instance's hypothesis at binary32; MEASURED for the text search.
 
 #### S3. Independence of the proposal
 
@@ -274,22 +278,26 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   f90af540889089c0ace21b4ce2915bc67e39133205c0c98b001614903906b2f0, not in this tree) read in the order of that
   run's Print Assumptions file (sha256 ccae360c83da0ab9fde9f89a5b49c4004b15bdcfceaa15a06d21961c28c87063), where
   `dxi_independent` is the 16th of 24. No gate row checks this theorem's axioms.
-- **Nearest prior work.** Translation validation with an untrusted oracle and a verified checker, correct whatever
-  the oracle outputs: J.-B. Tristan, X. Leroy, "Formal verification of translation validators: a case study on
-  instruction scheduling optimizations", POPL 2008, pp. 17-27; S. Rideau, X. Leroy, "Validating register allocation
-  and spilling", CC 2010, pp. 224-243. CompCert's `Allocation` module is "Register allocation by external oracle and
-  a posteriori validation", and its checks return `None` on failure. Corrections of an approximation that assume a
-  bound on it: L. M. Dutton, C. K. Anand, R. Enenkel, S. M. Mueller, "Inexactness and Correction of Floating-Point
-  Reciprocal, Division and Square Root", arXiv:2404.00387, 2024: it corrects approximations "even ones with slightly
-  lower than target precision".
-- **What differs.** The shape of the theorem is the same: correct for any oracle output. In CompCert a failed check
-  aborts compilation, so the guarantee is soundness when the check passes. Here the failure branch computes the
-  answer exactly, so the function is total and the theorem is an equality of outputs for every proposal. The
-  oracle here is one floating-point hardware operation inside a GPU kernel. Every correction the search found
-  assumes a precision for the approximation; this one assumes none (row K6). A bound-free correction theorem was
-  searched for and not found (N7).
-- **Grade.** READ (index) for the two papers; READ (summary) for the `Allocation` page and the Dutton et al.
-  abstract; ARGUED for the comparison; MEASURED for the assumptions (the console with the run's file).
+- **Nearest prior work.** FloatLib (Lean 4; R. J. George, W. Adkisson, A. Anandkumar, arXiv:2609.19352, 2026) has
+  theorems of this shape, since 2026-10-23. Its binary64 square root takes a guess, keeps it only after an exact
+  check, and otherwise runs a restoring loop of 53 steps on 64-bit words; `rootAndRemainderChecked_eq` says that the
+  result equals the loop's on every input. Its `sqrtChecked` takes the processor's binary64 root as the guess for the
+  root of a 64-bit integer, keeps it or a neighbour after an exact check, and otherwise runs an integer root;
+  `sqrt_eq_sqrtChecked` says the same there. StarkWare's `sound_u64_sqrt` (Lean 4, 2024) proves a root from an
+  untrusted hint right when its range checks hold. More widely, an untrusted oracle with a verified checker:
+  J.-B. Tristan, X. Leroy, "Formal verification of translation validators: a case study on instruction scheduling
+  optimizations", POPL 2008, pp. 17-27; S. Rideau, X. Leroy, "Validating register allocation and spilling", CC 2010,
+  pp. 224-243; CompCert's `Allocation`, where a failed check is a compile-time error. A correction that assumes an
+  error bound: L. M. Dutton, C. K. Anand, R. Enenkel, S. M. Mueller, "Inexactness and Correction of Floating-Point
+  Reciprocal, Division and Square Root", arXiv:2404.00387, 2024.
+- **What differs.** The setting, not the shape of the theorem: with the proposal or without it, the output is the
+  same. FloatLib's equalities are for the guess that its program computes; its theorems on the check alone hold for
+  any guess. Here the proposal is any 32-bit word, a variable of the theorem; the root is a binary32 one on 32-bit
+  words; one decision gives the rounded result; and the text is a GPU kernel's. In CompCert the guarantee is
+  soundness when the check passes. Here the failure branch computes the answer, so the function is total. The
+  correction of Dutton et al. assumes a precision for the approximation; this one assumes none (row K6).
+- **Grade.** READ (source) for the statements, definitions and checks named; ARGUED for the comparison; MEASURED for
+  the assumptions (the console with the run's file).
 
 #### S4. The claims about the kernels
 
@@ -297,35 +305,49 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   (when the decision accepts a word h, the pattern built from its result is an answer), `DX_K2B_ANY_PROPOSAL` (for
   every core b and every word h, K2b's output is an answer) and `DX_DECIDE_OK_BIT` (the decision's second component
   is 0 or 1 for all integers).
-- **Nearest prior work.** Machine-checked IEEE compliance of square root on every input, for hardware and
-  microcode: D. M. Russinoff, "A Mechanically Checked Proof of IEEE Compliance of the Floating Point Multiplication,
-  Division and Square Root Algorithms of the AMD-K7 Processor", LMS J. Comput. Math. 1 (1998) 148-200 (ACL2, RTL
-  models); D. M. Russinoff, "A Mechanically Checked Proof of Correctness of the AMD K5 Floating Point Square Root
-  Microcode", Formal Methods in System Design 14(1) (1999) 75-125 (the title as the DOI registry gives it; the
-  author's page gives a variant title), where the IEEE statement is turned into "an equivalent formulation,
-  expressed in terms of rational arithmetic" (the author's page). For software: J. Harrison, "Formal verification of
-  square root algorithms", Formal Methods in System Design 22 (2003) 143-153 (HOL Light; square-root algorithms of a
-  processor vendor's mathematical software); A. W. Appel, Y. Bertot, "C floating-point proofs layered with VST and
-  Flocq", J. Formalized Reasoning 13(1) (2020) 1-16 (a Newton square root in C, verified through VST).
-- **What differs.** Those are hardware or microcode proofs, CPU library code that starts from a seed with a known
-  error bound, or a Newton iteration with an accuracy bound (about 3 * 2^-23 by a search summary of the paper, which
-  was not read). Here the subject is a software kernel for GPU compute shaders, modelled on 32-bit words, and the
-  claim is equality of values with Flocq's binary32 round-to-nearest-even of the exact square root on every positive
-  finite pattern, for K2b with every proposal word. A machine-checked binary32 square root built from an integer
-  bit-by-bit root was searched for and not found (N5).
-- **Grade.** READ (index) for the 1999 paper's citation; READ (summary) for the abstracts of Russinoff's two papers
-  and of the Harrison and Appel-Bertot papers.
+- **Nearest prior work.** Machine-checked proofs of square roots exist, by several routes.
+  - Flocq's own `Bsqrt`, for every format and mode, rounds the root and remainder of Coq's `Z.sqrtrem`, an integer root
+    by two binary digits a step (Flocq 4.2.1, `BinarySingleNaN.v` 2355, 2466 and 2477; Coq 8.20.1, `SpecFloat.v`
+    344-358).
+  - Integer roots on words: OpenSeCura's RISC-V unit (Coq on Flocq, github.com/OpenSeCura/Library, `fsqrt_flocq_ok`,
+    2026-11-15), a restoring root on bit vectors equal to `Bsqrt` for every format it admits, binary32 included, every
+    mode and the flags; FloatLib (Lean 4, arXiv:2609.19352, first release 2026-09-15), a restoring root on 64-bit words
+    for binary64 and Newton's iteration on integers for binary32, each rounded by its exact remainder; as-if (Lean 4,
+    github.com/phongndo/as-if, `sqrt_correct`, 2026-12-21), a hand-written model of a Vulkan shader's restoring root on
+    32-bit words, for all 2^32 patterns.
+  - Hardware and microcode. In ACL2: D. M. Russinoff, "A Mechanically Checked Proof of IEEE Compliance of the Floating
+    Point Multiplication, Division and Square Root Algorithms of the AMD-K7 Processor", LMS J. Comput. Math. 1 (1998)
+    148-200, and "A Mechanically Checked Proof of Correctness of the AMD K5 Floating Point Square Root Microcode",
+    Formal Methods in System Design 14(1) (1999) 75-125: both in rational numbers, with the last step to the root by
+    hand; and his proof of an Arm processor's root (ACL2's books, `projects/arm/fsqrt`, 2018), for half, single and
+    double precision, every operand, four modes and the flags. By model checking and a theorem prover: the Pentium
+    Pro's root at gate level, all precisions, modes and flags (J. O'Leary, X. Zhao, R. Gerth, C.-J. H. Seger, "Formally
+    Verifying IEEE Compliance of Floating-Point Hardware", Intel Technology Journal, Q1 1999).
+  - Software: J. Harrison, "Formal verification of square root algorithms", Formal Methods in System Design 22 (2003)
+    143-153 (HOL Light; an Itanium algorithm that starts from a table seed, four modes and the flags); A. W. Appel, Y.
+    Bertot, "C floating-point proofs layered with VST and Flocq", J. Formalized Reasoning 13(1) (2020) 1-16 (a binary32
+    Newton root in C that starts from x or 1: relative error at most 3 * 2^-23 for 2^-122 <= x < 2^125).
+  - Shader code of the same shapes, with no machine-checked proof: NVIDIA's `OmmSoftwareSqrt` for K1b (HLSL; row K3),
+    and Ink's `ink_f32_sqrt` for K2b (WebGPU; row K6).
+- **What differs.** The setting, not the method or the result. The subject is two kernels for Direct3D compute shaders,
+  modelled in Coq on 32-bit words only. The claim is equality of values with Flocq's binary32 round-to-nearest-even of
+  the exact square root on every positive finite pattern, for K2b with every proposal word. Harrison's proof needs its
+  seed's error bound; K2b needs none, and neither does FloatLib's check of a processor's root (S3, P3).
+- **Grade.** READ (source): statements, definitions and shader texts, at commits 4830d52d (OpenSeCura), ec009395 and
+  fdbbf094 (FloatLib), ef2c504e (as-if), 9a31d62d (ACL2), caede6c0 (NVIDIA) and a3588978 (Ink). The K5 paper was read
+  in its author's manuscript of 1997.
 
 #### S5. One answer pattern
 
 - **What it is.** `DX_ANSWER_UNIQUE`: on a core b, at most one pattern is an answer. With `DX_K1B_CORRECT` there is
   exactly one, so "is an answer" becomes an equality of patterns.
-- **Nearest prior work.** Flocq's `Bits` round-trip theorems (S1), from which the encoding of a finite datum is
-  one-to-one; Flocq's `round` is a function, so the rounded value is unique.
+- **Nearest prior work.** Flocq's `Binary.B2R_inj`: two finite data that are not zero and have one value are equal;
+  with `bits_of_binary_float_of_bits` (S1) such a value has one pattern. HOL4 proves the like (`float_to_real_eq`).
+  Flocq's `round` is a function, so the rounded value is unique.
 - **What differs.** Little: the uniqueness of the pattern is proved directly on the positive finite patterns
   (`dxv_inj` and `dxv_unique` in `DXSQRT32_Val.v`), so that the answer can be compared bit for bit with a measured
   output stream.
-- **Grade.** READ (summary).
+- **Grade.** READ (source).
 
 #### S6. Named steps and the defined subset
 
@@ -338,27 +360,29 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   the number of bits in the promoted lhs" (cppreference, "Arithmetic operators"). Direct3D's shader-assembly `ishl`
   shifts "by an unsigned integer bit count provided by the LSB 5 bits (0-31 range)" (Microsoft, "ishl (sm4 -
   asm)"). CompCert's `Integers` library defines `shl` without reducing the amount, so an amount at or above the word
-  size gives 0 (row K1).
-- **What differs.** The statement names the words that stand for the shift amounts and the `fbh` argument that depend on
-  the input, and proves their ranges on the core, where C and HLSL agree (ARGUED for the correspondence). Off that
-  subset the model makes its own choice: the
-  amount is taken modulo 32, which matches Direct3D's masking, not C, and `fbh 0` is 2^32 - 1. The other amounts
-  are not stated: eighteen are numbers written in the text, and the loop's 2 i - 24 runs over [0, 22].
-- **Grade.** READ (summary); ARGUED for the comparison.
+  size gives 0 (row K1); its C semantics gives such a shift no result (`cfrontend/Cop.v`, `sem_shift`). Frama-C's RTE
+  plug-in writes, for the shifts in a C program, the assertion that the amount is in range.
+- **What differs.** The statement names the words that stand for the shift amounts and the `fbh` argument that depend
+  on the input, and proves their ranges on the core, where C and HLSL agree (ARGUED for the correspondence). Off that
+  subset the model follows Direct3D, not C: the amount is taken modulo 32, and `fbh 0` is 2^32 - 1, the value
+  Microsoft's page on `firstbithigh` gives when no bit is found. The other amounts are not stated: eighteen are numbers
+  written in the text, and the loop's 2 i - 24 runs over [0, 22].
+- **Grade.** READ (source); ARGUED for the comparison.
 
 #### S7. The proposal's operand
 
 - **What it is.** `DX_CANON_EXACT`: on a core input, the value of the pattern `canon P` is exactly P * 2^22. That
   pattern is the one whose square root the device is asked for.
 - **Nearest prior work.** Direct3D 11's floating-point rules flush denormals to sign-preserved zero on input and
-  output of floating-point operations (Microsoft, "Floating-point rules (Direct3D 11)"). Vulkan lets denormal inputs
-  of a shader be flushed by default (Vulkan specification, "Vulkan Environment for SPIR-V"). An LLVM GPU backend
-  scales inputs below 2^-96 by 2^32 before the hardware square root and the result by 2^-16 (M. Arsenault, LLVM
-  review D158129, "AMDGPU: Correctly lower llvm.sqrt.f32", 2023).
+  output of floating-point operations (Microsoft, "Floating-point rules (Direct3D 11)"). DXIL lets a shader ask for
+  `any`, `preserve` or `ftz` (DXC, `docs/DXIL.rst`, attribute `fp32-denorm-mode`). Vulkan lets denormal inputs of a
+  shader be flushed by default (Vulkan specification 1.4.372, "Vulkan Environment for SPIR-V"). An LLVM GPU backend
+  scales inputs below 2^-96 by 2^32 before the square root and the result by 2^-16 (M. Arsenault, LLVM review D158129,
+  "AMDGPU: Correctly lower llvm.sqrt.f32", 2023; the same in LLVM 23.1.8).
 - **What differs.** The operand handed to the device is a normal number in [2^46, 2^48), and its value is
   proved. So a device's flush of subnormal inputs cannot reach the proposal (ARGUED: the statement says nothing of
   the device). Correctness does not depend on that, since K2b's output is K1b's for every proposal word (S3).
-- **Grade.** READ (summary); ARGUED.
+- **Grade.** READ (source); ARGUED.
 
 #### S8. Which proposals are accepted
 
@@ -369,18 +393,21 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   b = 0x007FFFFF, and h = 0x4A800000 at b = 0x3F800000. Both proposals are far from the answer and are accepted
   because of the clamp (arithmetic on these numbers; not stated, as the statement's header says).
 - **Nearest prior work.** Tuckerman's rounding test: a guess g to sqrt(x) is rounded to nearest if and only if
-  g(g - mu) < x <= g(g + mu), mu one ulp, as P. Markstein and A. H. Karp's US Patent 5,671,170 (1997) states it.
-  The patent attributes the test to P. W. Markstein, "Computation of elementary functions on the IBM RISC
-  System/6000 processor", IBM J. Res. Develop. 34(1) (1990) 111-119. GNU MPFR's `mpfr_sqrt1` takes a window from its
-  own approximation ("the exact square root is in [r0, r0 + 7]") and corrects upwards.
+  g(g - mu) < x <= g(g + mu), mu one ulp. It is Bryant Tuckerman's, of IBM: E. E. McDonnell, "A Perfect Square Root
+  Routine", APL Quote Quad 16(4) (APL86), 1986, credits him, states it without a proof, and names the IBM manual that
+  has it (SH20-2230, 1984). P. Markstein and A. H. Karp's US Patent 5,671,170 (1997) states it too and cites
+  P. W. Markstein, "Computation of elementary functions on the IBM RISC System/6000 processor", IBM J. Res. Develop.
+  34(1) (1990) 111-119. W. Kahan and K. C. Ng's draft of May 1986, printed in fdlibm's `e_sqrt.c`, uses the two
+  comparisons to choose among a guess and its two neighbours, as the decision here does. GNU MPFR's `mpfr_sqrt1` takes
+  a window from its own approximation ("the exact square root is in [r0, r0 + 7]") and corrects upwards.
 - **What differs.** Here the accepted set is a theorem for every 32-bit word h. At mu = 1 Tuckerman's inequality is
   the window -Q < R <= Q (R = X - Q^2) in which the decision returns Q (ARGUED: a one-line rearrangement). The
   decision also accepts the two neighbouring windows, so it accepts when -3Q + 3 <= R <= 3Q + 2 and then returns
   Q - 1, Q or Q + 1 (row K6). The clamp's effect on far proposals is disclosed by two computed cases instead of being
   hidden in the proof.
-- **Grade.** READ (summary) for the patent page, whose text the summarizer called garbled by OCR; READ (secondary)
-  for Markstein 1990, through the patent; READ (summary) for MPFR; ARGUED for the rearrangement and for the
-  distance of the two disclosed proposals.
+- **Grade.** READ (source) for fdlibm and for MPFR 4.2.2; READ (summary), through a fetch tool, for McDonnell's page
+  and the patent's; READ (index) for Markstein 1990, whose text was not reached; ARGUED for the rearrangement and for
+  the distance of the two disclosed proposals.
 
 #### S9. Inputs outside the core
 
@@ -389,15 +416,18 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   negative pattern that is not zero.
 - **Nearest prior work.** C's `sqrt` when the implementation supports IEC 60559: "If the argument is +inf or +-0,
   it is returned, unmodified" (cppreference, `sqrt`; its infinity and plus-minus signs transliterated here); below
-  -0 it raises `FE_INVALID` and returns NaN; a NaN gives NaN. WebAssembly's `fsqrt` returns a zero as it is and
-  +infinity as +infinity, and a nondeterministic NaN for negative inputs. In its deterministic profile "only
-  positive canonical NaN outputs are produced", and the canonical payload has its most significant bit set and
-  every other bit clear (WebAssembly core specification, "Numerics" and "Values").
+  -0 it raises `FE_INVALID` and returns NaN; a NaN gives NaN (C23, F.10 and F.10.4.10). WebAssembly's `fsqrt` returns
+  a zero as it is and +infinity as +infinity, and for a negative input the canonical NaN with either sign. In its
+  deterministic profile "only positive canonical NaN outputs are produced", and the canonical payload has its most
+  significant bit set and every other bit clear (WebAssembly core specification, "Numerics" and "Values"). There its
+  `f32.sqrt` is the kernels' function on every pattern; so is RISC-V's `fsqrt.s` at ties to even, where a NaN result
+  is always 0x7fc00000 (both ARGUED). WasmCert-Coq (`fsqrt`), HOL4 (`float_sqrt`) and ACL2 (`arm-sqrt-spec`) state
+  such rules inside a prover.
 - **What differs.** The zero and infinity cases are the same. For a NaN input the kernels keep neither its sign nor
   its payload, and no exception flag is modelled. 0x7FC00000 is the positive binary32 NaN with that canonical payload
-  (ARGUED from the encoding; the WebAssembly page does not print the pattern). IEEE 754's own text was not read: it
+  (RISC-V's manual prints the pattern; the WebAssembly page does not). IEEE 754's own text was not read: it
   is sold.
-- **Grade.** READ (summary); ARGUED for the pattern.
+- **Grade.** READ (source); ARGUED for the comparison on every pattern.
 
 </details>
 
@@ -412,15 +442,16 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   and `fbh` on Coq's integers `Z`. The results of `u32`, `add`, `sub`, `mul` and `shl` are reduced modulo 2^32, a
   shift amount is taken modulo 32, `fbh v` is `Z.log2 v` and 2^32 - 1 at 0, and the comparisons give the word 1 or
   0. They are defined on every integer.
-- **Nearest prior work.** CompCert's `lib/Integers.v`: machine integers modulo 2^N, a record of a `Z` value and a
-  proof that it lies in range. `add`, `sub` and `mul` are wrapped by `repr`, and `shl` is
-  `repr (Z.shiftl (unsigned x) (unsigned y))` with the amount not reduced (the first 100,000 characters of the page).
-  The C and Direct3D shift rules of row S6.
-- **What differs.** Plain functions on `Z` with no record type and no proof field. They compute with `vm_compute`
-  and are opened by `lia`. The shift amount is taken modulo 32 (Direct3D's choice, not CompCert's or C's), and
-  `fbh 0` is 2^32 - 1. That this is HLSL's `firstbithigh` at 0 is read in `g1.py`'s row 16; no Microsoft page for
-  it was read. The C shim is undefined there.
-- **Grade.** READ (summary); ARGUED.
+- **Nearest prior work.** CompCert's `lib/Integers.v` (version 3.18): machine integers modulo 2^N, a record of a `Z`
+  value and a proof that it lies in range. `add`, `sub` and `mul` are wrapped by `repr`, and `shl` is `repr (Z.shiftl
+  (unsigned x) (unsigned y))` with the amount not reduced. WasmCert-Coq (`theories/numerics.v`) puts WebAssembly's
+  32-bit operations on these integers; its `ishl` and `ishr_u` take the amount modulo 32, as here, and so do the shifts
+  of Lean 4's `UInt32`. The C and Direct3D shift rules of row S6.
+- **What differs.** Plain functions on `Z` with no record type and no proof field. They compute with `vm_compute` and
+  are opened by `lia`. The shift amount is taken modulo 32 (the choice of Direct3D and of WebAssembly, not CompCert's
+  or C's). `fbh 0` is 2^32 - 1, which HLSL's `firstbithigh` returns when no bit is set (Microsoft's page for it; DXC's
+  `DXIL.rst`, "FirstbitHi"). The C shim is undefined there.
+- **Grade.** READ (source); ARGUED.
 
 #### K2. Normalisation
 
@@ -432,10 +463,11 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 - **Nearest prior work.** fdlibm's `e_sqrt.c` scales the input by an even power of two into [1, 4) (Sun
   Microsystems, 1993, version 1.3 95/01/18). Its float version `e_sqrtf.c`, as shipped in musl v0.8.0, doubles the
   mantissa when the exponent is odd and then shifts once.
-- **What differs.** The same parity move, on 32-bit words with no floating-point operation. Subnormal inputs take
-  the same path, through `firstbithigh`. The integer identity between the input's fields and (P, E) is proved
-  (`dxn_core`), and the identity between the input's value and (P, E) is proved from it (`dxm_val_core`).
-- **Grade.** READ (summary); ARGUED.
+- **What differs.** The parity move is the same, on 32-bit integers in both. `e_sqrtf.c` shifts a subnormal one bit at
+  a time in a loop; here `firstbithigh` gives the whole shift, as `FindUMsb` does in as-if's `rn_normalize` (SPIR-V,
+  2026-12-21, with a proof of its Lean model; row K3). The integer identity between the input's fields and (P, E) is
+  proved (`dxn_core`), and the identity between the input's value and (P, E) is proved from it (`dxm_val_core`).
+- **Grade.** READ (source); ARGUED.
 
 #### K3. K1b's restoring root
 
@@ -444,56 +476,70 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   no branch. `pairs_of P`: the 12 bit pairs of P's low 24 bits, then 12 zero pairs. `k1b_q P` folds `step` over
   them from (1, (P >> 24) - 1), the top pair already taken, and returns (Y + 1) >> 1. `k1b_core` adds E << 23.
 - **Nearest prior work.**
-  - fdlibm's `e_sqrt.c`: bit by bit with integer arithmetic, slow but portable (the comment's words, not quoted),
-    one result bit per step with a moving bit, then one more bit and a decision from that bit and the remainder.
-  - Its float version `e_sqrtf.c` (float conversion by Ian Lance Taylor, Cygnus Support; musl v0.8.0): a moving bit
-    from 0x01000000, about 25 passes, one extra rounding bit.
-  - The textbook digit-by-digit root in base 2 (Wikipedia, "Integer square root" and "Square root algorithms",
-    which cite M. Guy, "Fast integer square root by Mr. Woo's abacus algorithm", 1985).
-  - H. S. Warren, Jr., Hacker's Delight, section 11-1 "Integer Square Root". Only a search summary of the section
-    was seen; the routine's text was not read (HTTP 403, N6).
-  - M. D. Ercegovac, T. Lang, Digital Arithmetic, chapter 6 "Square Root by Digit Recurrence", and their 1994
-    monograph Division and Square Root: Digit-Recurrence Algorithms and Implementations (Kluwer). They treat
-    hardware: redundant digit sets, digit selection from estimates, higher radix.
-  - J.-M. Muller et al., Handbook of Floating-Point Arithmetic, 2nd ed., 2018. Its page shows no table of contents,
-    and no square-root text was read.
-- **What differs.** Radix 2, non-redundant and restoring, as a fixed fold of 24 steps over an explicit list, with
-  no data-dependent branch, on 32-bit words throughout. K1b has no floating-point operation. fdlibm's routines
-  test the rounding mode with floating-point operations and raise inexact; K1b does neither.
-- **Grade.** READ (summary) for fdlibm, musl and Wikipedia; READ (secondary) for Guy 1985; READ (summary) from a
-  search engine only for Hacker's Delight, Ercegovac and Lang, and Muller's books. The Hacker's Delight routine's
-  text was not read (N6).
+  - NVIDIA's Opacity Micro-Map SDK (NVIDIA-RTX/OMM, 1.12.0, 2026-10-20), `OmmSoftwareSqrt`: one text for HLSL and C++,
+    the same restoring step, 24 times, on 32-bit integers, for every input, with 0x7FC00000 for NaN and for negative
+    inputs as here. It rounds up when the remainder exceeds the root. The argument is in its comments; a unit test has
+    19 inputs. It follows Y. Li, W. Chu, "Parallel-Array Implementations of a Non-Restoring Square Root Algorithm",
+    ICCD 1997, pp. 690-695, section 2.1.
+  - as-if (phongndo/as-if), `rn_sqrt` in `kernels/vulkan/rn32.spvinc` (2026-12-21): the same in SPIR-V, with no branch
+    in the step. Its Lean 4 model is proved right on every 32-bit pattern, and the shader gave a CPU's results on all
+    of them on one AMD GPU. Older machine-checked roots of this kind are in rows S4 and P2.
+  - fdlibm's `e_sqrt.c` and its float version `e_sqrtf.c` (float conversion by Ian Lance Taylor, Cygnus Support; musl
+    v0.8.0): bit by bit with integer arithmetic and a moving bit, 25 passes in the float version, one extra rounding
+    bit and the remainder.
+  - H. S. Warren, Jr., Hacker's Delight, section 11-1 "Integer Square Root": the floor root of a 32-bit integer. The
+    book's program `isqrt.c` has the loop with a branch (`isqrt4`) and with the comparison turned into a mask
+    (`isqrt5`).
+  - The textbook digit-by-digit root in base 2 (Wikipedia, "Integer square root" and "Square root algorithms", which
+    cite M. Guy, "Fast integer square root by Mr. Woo's abacus algorithm", 1985). For hardware, with redundant digits
+    and higher radix: M. D. Ercegovac, T. Lang, Digital Arithmetic, chapter 6 "Square Root by Digit Recurrence".
+  - By another integer method on a GPU: `__fsqrt_rn` of NVIDIA's CUDA toolkit 2.2 (2009), a table, two Newton steps and
+    an exact remainder.
+- **What differs.** Not the method. K1b keeps one more root bit, so it needs no remainder test (row K4). Its step has
+  no branch, as in `isqrt5` and `rn_sqrt`. It is a fixed fold of 24 steps over an explicit list, on 32-bit words
+  throughout, and is proved in Coq. fdlibm's routines test the rounding mode with floating-point operations and raise
+  inexact; K1b does neither.
+- **Grade.** READ (source) for the programs, the Lean statements, and Li and Chu; Hacker's Delight's program and the
+  CUDA header in public copies. READ (summary) for Wikipedia, and for Ercegovac and Lang a table of contents only; READ
+  (secondary) for Guy 1985.
 
 #### K4. Rounding by one extra bit
 
 - **What it is.** The last line of `k1b_q`: `shr (add Y 1) 1`, with Y = floor(sqrt(4X)) carrying one bit beyond the
   24-bit significand.
 - **Nearest prior work.**
-  - `e_sqrtf.c`'s nearest branch: if the remainder is not 0 and the mode is to nearest, q += (q & 1), then the
-    result is q >> 1.
+  - `e_sqrtf.c`'s nearest branch: if the remainder is not 0 and the mode is to nearest, q += (q & 1), then the result
+    is q >> 1.
+  - GNU MPFR's `mpfr_sqrt1` rounds an inexact root to nearest from the one bit below the result, since a tie cannot
+    occur.
+  - morphiq-numerics (MorphIQ-Labs, 2026-10-06), a binary64 root in Rust with one extra root bit; a comment gives the
+    parity reason why there is no tie. A Coq transcription of it is proved equal to Flocq's `b64_sqrt`.
   - OEIS A000194, "n appears 2n times, for n >= 1; also nearest integer to square root of n": its program lines
     give a(n) = (sqrtint(4*n) + 1)\2 (PARI; C. R. Greathouse IV, Jun 08 2020) and a(n) = ceil(sqrtint(4*n) / 2)
     (PARI; M. Somos, Feb 11 2004). That is round(sqrt n) = (floor(sqrt(4n)) + 1) >> 1, stated as a program, with no
     proof on the page.
   - Flocq's `Fsqrt_core` takes the location from the remainder r (exact when r = 0, otherwise below or above as
     r <= q or not).
-- **What differs.** In round to nearest, `e_sqrtf.c`'s float path computes the same function as (q + 1) >> 1. With
-  a remainder that is not 0, q += q & 1 followed by >> 1 equals (q + 1) >> 1; with a zero remainder q is even, so
-  q >> 1 = (q + 1) >> 1 (ARGUED, not checked by a run). So K1b's rounding is that branch with the remainder test
-  and the mode test removed. Removing the remainder test is possible because there is no tie (row P1). The identity
-  itself is OEIS A000194's program line; here the rounding is proved, for the radicands K1b meets, as part of
-  `dxr_k1b` (row P2; ARGUED that the lemma covers the identity on that range).
-- **Grade.** READ (summary) for the code and for OEIS A000194; ARGUED for the equivalence and for the lemma's reach.
+- **What differs.** In round to nearest, `e_sqrtf.c`'s float path computes the same function as (q + 1) >> 1. With a
+  remainder that is not 0, q += q & 1 followed by >> 1 equals (q + 1) >> 1; with a zero remainder q is even, so q >> 1
+  = (q + 1) >> 1 (ARGUED, not checked by a run). So K1b's rounding is that branch with the remainder test and the mode
+  test removed. The remainder test can go because there is no tie (row P1), as in MPFR. The identity itself is OEIS
+  A000194's program line; here the rounding is proved, for the radicands K1b meets, as part of `dxr_k1b` (row P2;
+  ARGUED that the lemma covers the identity on that range).
+- **Grade.** READ (source) for the programs and Flocq's `Fsqrt_core`; READ (summary), through a fetch tool, for OEIS
+  A000194; ARGUED for the equivalence and for the lemma's reach.
 
 #### K5. The proposal's pattern
 
 - **What it is.** `canon P = (P >> (1 + hi)) + ((172 + hi) << 23)` with hi = P >> 25: the binary32 pattern of
   P * 2^22, for the P that `norm3` gives (even, and a multiple of 4 from 2^25 on). Its value is the theorem
   `DX_CANON_EXACT` (S7).
-- **Nearest prior work.** Flocq's `join_bits`, which packs sign, fraction and exponent (S1).
+- **Nearest prior work.** Flocq's `join_bits`, which packs sign, fraction and exponent (S1). J. Hauser's Berkeley
+  SoftFloat adds the fields in the same way; the comment of release 2's `packFloat32` says that a significand which
+  keeps its leading bit needs an exponent one less, as in `canon`.
 - **What differs.** A two-term integer formula valid on this range only, whose value is proved, so the device is
   asked about an exact normal number.
-- **Grade.** READ (summary); ARGUED.
+- **Grade.** READ (source); ARGUED.
 
 #### K6. K2b's exact decision
 
@@ -503,41 +549,50 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   exactly when the high word of U is 0 and its low word is below 6Q, that is when -3Q + 3 <= R <= 3Q + 2. The result
   is Q - [U < 2Q - 2] + [U >= 4Q - 2]: Q - 1 when R <= -Q, Q when -Q < R <= Q, and Q + 1 when R > Q, each time the
   integer nearest sqrt X (`DXSQRT32_Decide.v`, its header and `dxc_near_m1`, `dxc_near_0`, `dxc_near_p1`).
-- **Nearest prior work.**
-  - Tuckerman's test as the Markstein and Karp patent states it (row S8). Markstein 1990 (title in row S8): on the
-    processor it treats, the square root is done in software by Newton-Raphson with fused multiply-add, and
-    Tuckerman rounding decides the last bit (a search summary; no page of the paper could be read).
-  - musl's current `sqrtf`: a table seed, two Goldschmidt iterations in 32-bit fixed point, then an exact integer
+- **Nearest prior work.** The first two assume nothing of the guess and have an exact way out. The others need a guess
+  that is close. FloatLib's work, and Monniaux and Pain's on division, come with a machine-checked proof.
+  - FloatLib's `sqrtChecked` (row S3): on a processor, for the floor root of a 64-bit integer, in Lean 4.
+  - Ink's `ink_f32_sqrt` (siliconjungle/ink-lowering-gpu, `src/f32.wgsl`, in this form since 2026-11-27): in WGSL, the
+    device's binary32 root or a neighbour is taken when an exact comparison with the two midpoints, in 64-bit integers
+    made of 32-bit words, allows it. Otherwise an integer bisection runs.
+  - gpu-bitexact's `softSqrtFast` (Slang, 2026-11-30): the device's root, one correction by an exact 32-bit integer
+    remainder, else an integer root. It sees a wrong estimate up to about 256 ulp. It equals a CPU's root on all 2^32
+    inputs on four GPUs.
+  - Kahan and Ng (1986, row S8): Tuckerman's comparisons as a correction by one step; they say that it can be done in
+    fixed point.
+  - `__fsqrt_rn` in the headers of NVIDIA's CUDA toolkits 3.2, 4.0 and 6.5, for the first devices (compute capability
+    1.x): from the device's reciprocal root, one Newton step in integers, then the exact remainder picks s or s + 1.
+  - Monero's `variant2_int_sqrt.h` (2018): a binary64 root moved by -1, 0 or 1 by exact 64-bit integer comparisons,
+    worked out in its comments.
+  - musl's `sqrtf` (1.2.5): a table seed, two Goldschmidt iterations in 32-bit fixed point, then an exact integer
     residual d0 = (m << 16) - s*s that picks s or s + 1.
-  - GNU MPFR's `mpfr_sqrt1`: an approximate integer root r0, then a loop on the remainder until
-    0 <= remainder <= 2 r0.
-  - An LLVM GPU backend (M. Arsenault, review D158129, "AMDGPU: Correctly lower llvm.sqrt.f32", 2023) lowers
-    `llvm.sqrt.f32` to an expansion, not to the raw instruction alone. When f32 denormals must be handled, the
-    expansion takes the hardware square root, its neighbours by -1 and +1 on the integer bit pattern, and two FMA
-    residuals that choose among them; otherwise it refines a hardware reciprocal-square-root estimate with FMAs; with
-    approximate functions allowed it emits the raw instruction, whose code comment reads "Instruction is 1ulp but
-    ignores denormals." Which branch is taken by default was not read, and two summaries of the page differ on it
-    (the first 100,000 of 245,199 characters; the code was not read line by line).
+  - GNU MPFR's `mpfr_sqrt1`: an approximate integer root r0 and, when its low bits leave the rounding open, a loop on
+    the exact remainder until 0 <= remainder <= 2 r0.
+  - An LLVM GPU backend (row S7; `lowerFSQRTF32`, LLVM 23.1.8): the hardware square root, its neighbours by -1 and +1
+    on the integer bit pattern, and two FMA residuals that choose among them. This is the default. Where denormal
+    inputs are flushed or cannot occur it refines a hardware reciprocal root with FMAs; with approximate functions
+    allowed it emits the raw instruction, whose code comment reads "Instruction is 1ulp but ignores denormals."
+  - Two shader programs that correct the device's estimate by one step with an FMA residual: `in_sqrt_pos`
+    (phantoslayer21/wronggpu, HLSL on Direct3D 12, 2026-11-13), checked on a GPU on all positive normal inputs, and
+    `sqrt_exact` (V-Sekai-fire/contract-ggml-rd-guest, Slang, 2026-10-31), checked on all inputs in a C copy on a CPU.
   - N. Juffa, "Performance tweak for single-precision square root" (a vendor's developer forum, 25 Mar 2021): a
     hardware reciprocal-square-root estimate, one FMA residual and one FMA correction, a fast path for arguments in
-    [2^-102, 2^128) and a slow path for the rest. The post calls the result correctly rounded for non-exceptional
-    cases and reports "an exhaustive test with both `ftz=true` and `ftz=false`": a measurement, not a proof.
+    [2^-102, 2^128) and a slow path for the rest. The post calls the result correctly rounded for non-exceptional cases
+    and reports "an exhaustive test with both `ftz=true` and `ftz=false`": a measurement, not a proof.
   - D. Monniaux, A. Pain, "Formally verified 32- and 64-bit integer division using double-precision floating-point
-    arithmetic", arXiv:2207.08420, 2022. A floating-point reciprocal gives a quotient, an integer remainder corrects
-    it, and the proof is in Coq on Flocq, "without introducing any new axiom". It assumes a correctly rounded
-    single-precision reciprocal.
-- **What differs.** The residual here is exact in 64-bit integer arithmetic built from 32-bit operations: no
-  floating-point product and no FMA. There is no refinement step; one device operation gives the proposal. Any
-  32-bit word is clamped, a NaN, a negative value and an out-of-range word included. A proposal more than one step
-  away runs K1b's steps, and the outcome is proved equal to K1b's for every word. The LLVM expansion is the nearest
-  found. Its residuals are floating-point FMA products, its neighbour branch rests on the hardware result being
-  within one step (ARGUED from the summary), and the summaries read show no integer fallback. Juffa's evidence is an
-  exhaustive measurement of one sequence on one vendor's devices, as the earlier study's device evidence for K1b and
-  K2b is a measurement (row E1); what is proved here is the Coq model's output for every proposal word, and nothing
-  about a device. Monniaux and Pain's correction is proved under the approximation's error bound and corrects in one
-  direction.
-- **Grade.** READ (summary), the LLVM review with the disagreement stated; READ (secondary) for Markstein 1990;
-  ARGUED for the comparison with Tuckerman's test and for the LLVM branch's assumption.
+    arithmetic", ARITH 2022, pp. 128-132 (arXiv:2207.08420). A floating-point reciprocal gives a quotient, an integer
+    remainder corrects it, and the proof is in Coq on Flocq, "without introducing any new axiom". It assumes a
+    correctly rounded single-precision reciprocal.
+- **What differs.** From Ink: a proof, in Coq, that the output is K1b's for every proposal word. From FloatLib: a GPU
+  kernel on 32-bit words, and a decision that rounds to nearest at once. From the others: here nothing is assumed of
+  the proposal. Any 32-bit word is clamped, a NaN, a negative value and an out-of-range word included, and a proposal
+  more than one step away runs K1b's steps. There is no refinement step and no FMA: the residual is a 64-bit integer
+  built from 32-bit operations, as in Ink. Juffa's evidence is an exhaustive measurement of one sequence on one
+  vendor's devices, as the earlier study's device evidence for K1b and K2b is a measurement (row E1); what is proved
+  here is the Coq model's output for every proposal word, and nothing about a device. Monniaux and Pain's correction is
+  proved under the approximation's error bound and corrects in one direction.
+- **Grade.** READ (source) for the programs and for Monniaux and Pain, the CUDA headers in public copies; READ
+  (summary), through a fetch tool, for Juffa's post; ARGUED for the comparisons.
 
 #### K7. The two kernels
 
@@ -546,21 +601,22 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   between the core and the policy. In the header, the proposal is `S1_HINT(s1_canon(P))`, the device's square root
   of the pattern `canon P` in HLSL.
 - **Nearest prior work.**
-  - Ziv's strategy: a simple test decides whether an approximation suffices, and otherwise the value is
-    recomputed more accurately (A. Ziv, "Fast evaluation of elementary mathematical functions with correctly rounded
-    last bit", ACM TOMS 17(3):410-423, September 1991, as F. de Dinechin, C. Lauter, J.-M. Muller and S. Torres
-    describe it in "On Ziv's rounding test", ACM TOMS 39(4), 2013).
-  - Why the device's own square root can only be a proposal. In Microsoft's "Floating-point rules (Direct3D 11)" the
-    0.5 ULP requirement "applies only to addition, subtraction, and multiplication", and "sqrt and rcp have 1 ULP
-    tolerance". The shader-assembly `sqrt` says "Precision is 1 ulp", and the Direct3D 11.3 functional
-    specification, section 3.1.3.2, says the same.
-- **What differs.** Ziv's test is a floating-point inequality that needs an error bound, and its fallback
-  recomputes at higher precision. K2b's test is an exact integer comparison that needs no bound, and its fallback is
-  an exact integer root, so both paths give the same pattern (S3). On a device that keeps the 1 ULP tolerance the
-  fast path would always accept (ARGUED from the rule; that is a rule, not a measurement). DXIL's own text for its
-  `Sqrt` operation was not read, and no page read says that the Direct3D 11 rules bind Direct3D 12 (N9).
-- **Grade.** READ (index) for Ziv 1991 and for de Dinechin et al. 2013; READ (secondary) for what Ziv's test does
-  (a search summary of the 2013 paper); READ (summary) for the Direct3D pages; ARGUED.
+  - The same two paths for a square root: FloatLib's `sqrtChecked` and Ink's `ink_f32_sqrt` (row K6).
+  - Ziv's strategy: a simple test decides whether an approximation suffices, and otherwise the value is recomputed
+    more accurately (A. Ziv, "Fast evaluation of elementary mathematical functions with correctly rounded last bit",
+    ACM TOMS 17(3):410-423, September 1991; F. de Dinechin, C. Lauter, J.-M. Muller, S. Torres, "On Ziv's rounding
+    test", ACM TOMS 39(4), 2013). R. P. Brent, P. Zimmermann, Modern Computer Arithmetic, version 0.5.1, section
+    3.1.10, names computing the exact value as one way to go on. K2b does that.
+  - Why the device's own square root can only be a proposal. Microsoft's "Floating-point rules (Direct3D 11)" gives
+    sqrt a tolerance of 1 ULP; its 0.5 ULP requirement "applies only to addition, subtraction, and multiplication".
+    The shader-assembly `sqrt`, the Direct3D 11.3 functional specification (sections 3.1.3.2 and 22.10.21) and DXIL's
+    own entry for `Sqrt` (DXC, `docs/DXIL.rst`) say 1 ulp too.
+- **What differs.** Ziv's test is a floating-point inequality that needs an error bound, and its usual fallback
+  recomputes at higher precision. K2b's test is an exact integer comparison that needs no bound, and its fallback is an
+  exact integer root, so both paths give the same pattern (S3). On a device that keeps the 1 ULP tolerance the fast
+  path would always accept (ARGUED from the rule; that is a rule, not a measurement).
+- **Grade.** READ (source) for the Direct3D and DXIL texts, Brent and Zimmermann, and the programs; READ (index) for
+  Ziv 1991; READ (summary) for de Dinechin et al. 2013 (its abstract); ARGUED.
 
 </details>
 
@@ -574,20 +630,23 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
 - **What it is.** `dxsqrt32_core.h`: one text compiled as HLSL 2021 by DXC (`-HV 2021`) and as C99 or later by GCC
   or Clang (the C branch uses `__builtin_clz`). All arithmetic is on unsigned 32-bit integers, truth values aside:
   no signed arithmetic, no division, no remainder. The including file defines `S1_HINT(p)`. In HLSL it is
-  `asuint(sqrt(asfloat(p)))`, K2b's one floating-point operation; K1b has none. Its macro blocks give `SEL` as
-  HLSL's `select` and as C's `?:`. Its comment says what is stated, and of what: the statement is about the Coq
-  model, not this text.
-- **Nearest prior work.** Fiat Cryptography (A. Erbsen, J. Philipoom, J. Gross, R. Sloan, A. Chlipala, "Simple
-  High-Level Code For Cryptographic Arithmetic - With Proofs, Without Compromises", IEEE S&P 2019). Its README says
-  only the Bedrock2 backend has proofs about its internal syntax, that even its conversion to strings is not proved,
-  and that the C, Rust, Go, Java and Zig backends have none. KaRaMeL, which compiles Low* to readable C; its README
-  says the compilation is formalised on paper (arXiv:1703.00053). On GPUs, the round-to-nearest square root found
-  was a compiler lowering or a hand sequence (row K6).
-- **What differs.** One text serves a shading language and C. Its tie to the Coq model is a byte comparison of one
-  generator's two prints, a rendering table whose agreement conditions are argued, and a sample of 4,105 cases
-  compiled as C (G2, C1), not a proof. HLSL's expansion of the macros is not run by the sample. The compiled DXIL is
-  tied to the recorded device runs by a blob comparison (E1).
-- **Grade.** READ (summary).
+  `asuint(sqrt(asfloat(p)))`, K2b's one floating-point operation; K1b has none. Its macro blocks give `SEL` as HLSL's
+  `select` and as C's `?:`. In HLSL 2021 a scalar `?:` short-circuits and `select` does not (Microsoft, "HLSL 2021
+  Migration Guide", 2023). Its comment says what is stated, and of what: the statement is about the Coq model, not this
+  text.
+- **Nearest prior work.** One header for shaders and C: AMD's `ffx_a.h` (FidelityFX, 2021) has C, GLSL and HLSL
+  branches. It has no proof. Code printed by a proof assistant: Fiat Cryptography (A. Erbsen, J. Philipoom, J. Gross,
+  R. Sloan, A. Chlipala, "Simple High-Level Code For Cryptographic Arithmetic - With Proofs, Without Compromises", IEEE
+  S&P 2019). Its README says only the Bedrock2 backend has proofs about its internal syntax, that even its conversion
+  to strings is not proved, and that the C, Rust, Go, Java and Zig backends have none. KaRaMeL, which compiles Low* to
+  readable C; its README says the compilation is formalised on paper (arXiv:1703.00053). A shader printed by one:
+  contract-ggml-rd-guest (October 2026) prints Slang from Lean, a round-to-nearest fp32 square root among it; it proves
+  nothing about the values. Other such roots on GPUs are in rows K6 and N8.
+- **What differs.** As in `ffx_a.h`, one text serves a shading language and C. Here it is also tied to a Coq model, by
+  a byte comparison of one generator's two prints, a rendering table whose agreement conditions are argued, and a
+  sample of 4,105 cases compiled as C (G2, C1), not by a proof. HLSL's expansion of the macros is not run by the
+  sample. The compiled DXIL is tied to the recorded device runs by a blob comparison (E1).
+- **Grade.** READ (source) for the header and the two READMEs; the papers were not opened.
 
 #### G2. One description, two printers
 
@@ -600,24 +659,38 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   does not show: that a row is right. That the table exists and says what it says is READ; that each row's Coq and
   header texts mean the same under its condition is ARGUED (read, not proved).
 - **Nearest prior work.**
+  - Kairn (D. Panozzo, github.com/danielepanozzo/kairn, since 2026-11-19): a Python program that uses only the standard
+    library prints, from one description of each kernel, the Coq model that the proofs are about and the C++ that
+    ships. It refuses a description that breaks a rule, and its `check` catches a stored file that was edited by hand.
+    Its README sets both forms of each operation side by side in a table, and says that nothing proves the two
+    printers agree.
+  - Sollya's `implementpoly`: from one polynomial it writes C code and a Gappa proof script about the code's rounding
+    error. Its manual says to trust the code only when Gappa has accepted that proof.
+  - FPBench's `export`: one FPCore program printed as C, as CUDA and as input to Gappa.
   - Sail: one ISA specification from which theorem-prover definitions (Coq, Isabelle, HOL4) and C or OCaml
     emulators are generated (A. Armstrong et al., "ISA Semantics for ARMv8-A, RISC-V, and CHERI-MIPS", PACMPL 3
     (POPL), 2019).
   - Lem: one source to OCaml, Coq, HOL4, Isabelle/HOL and LaTeX (D. P. Mulligan, S. Owens, K. E. Gray, T. Ridge,
     P. Sewell, ICFP 2014).
+  - The byte comparison: a CI job of Fiat Cryptography prints its stored C, Rust, Go, Java and Zig files again and
+    fails on any difference. TxVerify (row E1) does the same with the Lean text it prints from a PTX file, and
+    contract-ggml-rd-guest (G1) with its Slang shaders.
+  - GPU kernels printed from a prover: VerifiedGPU (Lean 4 to WGSL; theorems on races and barriers, none on values) and
+    Kuiper (F* to CUDA, PLDI 2026; floats related to reals, not to IEEE 754 rounding).
   - Alternatives to an unverified printer: Jasmin, whose compiler is verified in Coq; Cogent ("Code and Proof
     Co-Generation", its README's title; its directory lists Isabelle/HOL theories for Cogent-C refinement; the paper,
     L. O'Connor et al., ICFP 2016, was read at index level only); CompCert's `clightgen` with VST, which imports C
     into Coq; SAW, which "provides the ability to reason about formal models describing the denotation of programs"
     (its README); Vellvm, a Coq semantics of LLVM IR (Y. Zakowski et al., PACMPL 5 (ICFP), 2021).
-- **What differs.** The shape of Sail and Lem: one description, unverified translations to a prover and to
-  executable code. Neither README claims its translators are proved. Here the scope is two kernels, the
-  description is a Python program outside Coq, and every rendering choice is a printed table row, with its condition
+- **What differs.** Not the shape, which is Kairn's; `implementpoly`, Sail and Lem share its first part:
+  one description, unverified translations to a prover and to executable code. No page read claims that its
+  translators are proved. Here the scope is two kernels on 32-bit integers, the text is for HLSL and C, and
+  every rendering choice is a printed table row, with its condition
   where it has one. The Coq proofs are about a printed file. The trusted gap is the table's rows on both sides, checked
   by the sample and by the earlier device runs, not proved. Of the alternatives, the nearest with a proof of the link is
   Cogent.
-- **Grade.** READ (summary); ARGUED for the rows' agreement; READ (index) for the Cogent and Vellvm papers; READ
-  (summary) from a search engine only for `clightgen`.
+- **Grade.** READ (source) for the repositories' files and for Kuiper; READ (summary) for Sollya's manual; ARGUED for
+  the rows' agreement; READ (index) for the Sail, Lem, Cogent and Vellvm papers.
 
 </details>
 
@@ -638,7 +711,7 @@ parts, and `DX_EXTRA`, which joins the parts of rows S5 to S9 in their order.
   own `bits32`, which is the source of the copy and is in this tree.
 - **What differs.** Nothing new: a renamed copy. The folder's gate compiles it and rechecks it with coqchk
   (MEASURED: the gate's console, listed in `kernel/records/INDEX.md`).
-- **Grade.** READ (summary) for Flocq; MEASURED for the file's contents.
+- **Grade.** READ (source) for Flocq 4.2.1's `Bits.v`; MEASURED for the file's contents.
 
 </details>
 
@@ -658,18 +731,24 @@ axiom is the Print Assumptions run of rows S3 and P5.
   `dxw_nearest X q := (2q - 1)^2 < 4X < (2q + 1)^2` (line 102) with `dxw_nearest_unique` (line 104; MEASURED). The
   inequalities are strict because 4X is even and (2q +- 1)^2 is odd: the nearest integer to sqrt X is never a tie.
   `DXSQRT32_Norm.v` (integer statements): `dxn_parts`, `dxn_subset` and `dxn_core`.
-- **Nearest prior work.** Dutton, Anand, Enenkel and Mueller (arXiv:2404.00387), Theorem 9 with Lemmas 7 and 8: the
-  square root of a floating-point number that is not a power of two is never the midpoint between two
-  representable numbers, by an even-equals-odd argument; the paper claims no formal verification.
-  C.-P. Jeannerod, N. Louvet, J.-M. Muller, A. Panhaleux, "Midpoints and exact points of some algebraic functions in
-  floating-point arithmetic", IEEE Transactions on Computers (volume and year not read). fdlibm's comment that the
-  result is never exactly half an ulp. Flocq's `Fsqrt_core` never returns a midpoint location: its proof compares
-  4(q q + r) with 4 q^2 + 4 q + 1.
-- **What differs.** Those arguments are made at the floating-point level, in prose, or inside Flocq's location
-  machinery. Here the no-tie fact is a small integer parity statement in Coq. It lets K1b skip the remainder test
-  (K4).
-- **Grade.** READ (summary) for Dutton et al. and Flocq; READ (summary) from a search engine only for Jeannerod et
-  al.; MEASURED for the lines.
+- **Nearest prior work.** That the root of a floating-point number is never a midpoint is known, and was checked by
+  machine.
+  - On paper: M. Cornea-Hasegan, Intel Technology Journal, Q2 1998, Lemma 1 (stated); P. Markstein's book of 2000 (its
+    Theorem 9.4), as credited by C.-P. Jeannerod, N. Louvet, J.-M. Muller, A. Panhaleux, "Midpoints and exact points of
+    some algebraic functions in floating-point arithmetic", IEEE Transactions on Computers 60(2) (2011) 228-241, whose
+    Theorem 1 covers any radix and subnormal inputs; Dutton, Anand, Enenkel and Mueller (arXiv:2404.00387), Theorem 8
+    with Lemmas 6 and 7 in the PDF (9, 7 and 8 in the HTML page). The last two papers prove it by an even-equals-odd
+    argument.
+  - By machine: Harrison (2003, S4), section 3.3, in HOL Light; P. Roux, "Innocuous Double Rounding of Basic Arithmetic
+    Operations", J. Formalized Reasoning 7(1) (2014) 131-142, whose `round_round_sqrt_aux` in Flocq says more: how far
+    from a midpoint the root stays. Flocq's `Fsqrt_core` never returns a midpoint location: its proof compares 4(q q +
+    r) with 4 q^2 + 4 q + 1.
+  - In programs: fdlibm's `e_sqrt.c` says that the part cut off is never exactly half an ulp; morphiq-numerics (a Rust
+    library; a Coq transcription of its binary64 root is proved, 2026) rounds by one extra bit and gives the same
+    parity reason.
+- **What differs.** The form only. Those theorems speak of real numbers and formats; here the fact is a small integer
+  parity statement in Coq. It lets K1b skip the remainder test (K4).
+- **Grade.** READ (source), but READ (secondary) for Markstein's book; MEASURED for the lines.
 
 #### P2. The root by induction
 
@@ -680,38 +759,47 @@ axiom is the Print Assumptions run of rows S3 and P5.
   `dxr_k1b`: for P in [2^24, 2^26 - 4], `k1b_q P` is the integer nearest sqrt(P 2^22) and lies in [2^23, 2^24). The
   file's header records that the bound P < 2^26 is false at 2^26 - 3, 2^26 - 2 and 2^26 - 1, where `k1b_q P` is 2^24;
   `norm3` never gives those values (read).
-- **Nearest prior work.**
-  - Coq's standard library `Pos.sqrtrem`: "We proceed by blocks of two digits". `sqrtrem_step` makes the same trial,
-    `SqrtSpec` has `SqrtApprox` with r <= 2s, and `sqrtrem_spec` and `sqrt_spec` are proved (Coq 8.20.0,
-    `BinPosDef` and `BinPos`). `Z.sqrtrem` and `Z.sqrt` are built on it: `Z.sqrtrem` matches on `Pos.sqrtrem` for a
-    positive input, and `Z.sqrt` is `pos (Pos.sqrt p)` (Coq 8.20.0, `BinIntDef`).
-  - Nuprl: A. Trostle and M. Bickford (2014), a constructive proof of the floor root by recursion on x / 4,
-    choosing 2r or 2r + 1.
-  - Isabelle: M. Eberl, "The Karatsuba Square Root Algorithm", Archive of Formal Proofs, 2024 (divide and conquer).
-  - GMP's square root: Y. Bertot, N. Magaud, P. Zimmermann, "A Proof of GMP Square Root", J. Automated Reasoning 29
-    (2002) 225-252 (Coq); G. Melquiond, R. Rieu-Helft, "Formal Verification of a State-of-the-Art Integer Square
-    Root", 2019 IEEE 26th Symposium on Computer Arithmetic (ARITH), pp. 183-186 (Why3).
-  - S. Pareth, arXiv:2601.02703, 2026: digit-by-digit roots in integer arithmetic; the abstract, as read, calls the
-    proofs constructive and names no proof assistant (ARGUED: proofs in prose).
-- **What differs.** Coq's `Pos.sqrtrem` has the same restoring step and the same remainder bound, proved in Coq. It
-  runs on unbounded binary positives by recursion over the input's digits and has no rounding. Here the step and
-  the fold are proved again on integers that model 32-bit words, over a fixed list, with the extra rounding bit;
-  `Pos.sqrtrem` is not used (MEASURED, the text search of row S2). The others compute floor roots of unbounded or
-  multi-precision integers.
-- **Grade.** READ (summary) for Coq's library, Nuprl, Eberl and Pareth; READ (index) for the citation of the two GMP
-  proofs and READ (summary) from a search engine only for their content; MEASURED for the text search and the header.
+- **Nearest prior work.** The same step (try 4s + 1 on two more digits) and the same invariant (N = s^2 + r with r <=
+  2s) were proved by machine before:
+  - HOL: J. Harrison, "Theorem Proving with the Real Numbers", University of Cambridge, UCAM-CL-TR-408, 1996, section
+    7.5, for a restoring root on n-bit words.
+  - Coq's standard library, `Pos.sqrtrem`: "We proceed by blocks of two digits" (Coq 8.20.1, `BinPosDef.v` 310-344;
+    `sqrtrem_spec` and `sqrt_spec`, `BinPos.v` 1675-1720). `Z.sqrtrem` and `Z.sqrt` call it (`BinIntDef.v` 544-557).
+  - On words, in 2026 (S4): OpenSeCura's `isqrt_step` and `iter_inv` (Coq), FloatLib's `RestoringSqrt` on pairs of
+    64-bit words and as-if's 24 steps on 32-bit words (Lean 4).
+  - Why3's example `isqrt_von_neumann` (C. Marche, 2017): Hacker's Delight's shift-and-subtract root on 16-, 32- and
+    64-bit words. HOL4's `logroot` (2005) and Lean 3's `nat.sqrt` (2017): the same step on naturals.
+  - Nuprl: J. O'Leary, M. Leeser, J. Hickey, M. Aagaard (TPCD 1994), a non-restoring root refined towards hardware; A.
+    Trostle and M. Bickford (2014), after C. Kreitz (2003), recursion on x / 4, choosing 2r or 2r + 1.
+  - Other methods: M. Eberl, "The Karatsuba Square Root Algorithm", Archive of Formal Proofs, 2024 (Isabelle); GMP's
+    root, by Y. Bertot, N. Magaud, P. Zimmermann, "A Proof of GMP Square Root", J. Automated Reasoning 29 (2002)
+    225-252 (Coq), and G. Melquiond, R. Rieu-Helft, "Formal Verification of a State-of-the-Art Integer Square Root",
+    2019 IEEE 26th Symposium on Computer Arithmetic (ARITH), pp. 183-186 (Why3; one 64-bit word).
+  - On paper: S. Pareth, arXiv:2601.02703, 2026, in decimal digits; it names no proof assistant.
+- **What differs.** Nothing in the step or the invariant. They are proved again in Coq on integers that model 32-bit
+  words, over a fixed list, with the extra rounding bit; `Pos.sqrtrem` is not used (MEASURED, the text search of row
+  S2).
+- **Grade.** READ (source), but READ (summary) for Nuprl's page of 2014 and Kreitz's note, and READ (index) for the
+  papers of 2002 and 2019 (the 2019 one's proof file was read); MEASURED for the text search and the header.
 
 #### P3. The decision as integers
 
 - **What it is.** `DXSQRT32_Decide.v` (integer statements). Carry and borrow lemmas (`dxc_carry`, `dxc_borrow`), the
   64-bit difference in two halves (`dxc_main`), the three windows (`dxc_near_m1`, `dxc_near_0`, `dxc_near_p1`), and
   the exports `dxc_ok_bit`, `dxc_disclosed` (by `vm_compute` on closed terms), `dxc_accepts` and `dxc_result`.
-- **Nearest prior work.** Monniaux and Pain (K6): a Coq proof on Flocq, with the `gappa` tactic, of an integer
-  correction after a floating-point approximation. The Why3 proof of GMP's 64-bit integer square root (Melquiond and
-  Rieu-Helft, P2).
-- **What differs.** Integers only: no real number, no Flocq and no `gappa` in its theorems, for every proposal word.
-  The two-word arithmetic on 32-bit halves is proved directly by `lia`.
-- **Grade.** READ (summary); READ (summary) from a search engine only for the Why3 proof.
+- **Nearest prior work.** Ink's WebGPU root (K6), with no machine-checked proof, has this row's shape: the device's
+  binary32 root proposes, the input as an exact integer is compared with the squares of the proposal's two midpoints, a
+  neighbour may be tried once, and an integer root is the way out. FloatLib (Lean 4, since 2026-10-23): a processor's
+  binary64 root proposes, exact squares on 64-bit words accept the guess or a neighbour, and the theorems hold for
+  every guess (`isFloorRoot_spec`, `checkRoot?_spec`). Monniaux and Pain (K6): a Coq proof on Flocq, with the `gappa`
+  tactic, of integer division by a floating-point approximation and an integer correction. The Why3 proof of GMP's
+  64-bit integer square root (Melquiond and Rieu-Helft, P2): real numbers in the specification, one correction at the
+  end. For arithmetic on two 32-bit halves: CompCert's `decompose_add`, `decompose_sub` and `decompose_mul`
+  (`lib/Integers.v`, version 3.18).
+- **What differs.** From Ink: a proof, in Coq, for every proposal word. From FloatLib: the guess is a GPU's binary32
+  root, the words have 32 bits, and the nearest root is decided, not the floor. As there, no real number, no Flocq and
+  no `gappa` is in the theorems. The two-word arithmetic on 32-bit halves is proved directly by `lia`.
+- **Grade.** READ (source); for the Why3 proof the proof file was read, not the paper.
 
 #### P4. Values and rounding
 
@@ -719,13 +807,15 @@ axiom is the Print Assumptions run of rows S3 and P5.
   `dxv_result_val` (the value of E 2^23 + q), `dxv_canon`, `dxv_inj` and `dxv_unique`. `DXSQRT32_Round.v`
   (reals): `dxo_round`. For X in [2^46, 2^48), q the integer nearest sqrt X in [2^23, 2^24) and k >= -149,
   `RN32 (sqrt (X 2^(2k))) = q 2^k`.
-- **Nearest prior work.** Flocq's `Bsqrt_correct` and `Fsqrt_core_correct`, which give `inbetween_float` for the
-  exact root and then a rounding for any mode (S2). Appel and Bertot's VST and Flocq proof of a Newton square root
-  (S4).
+- **Nearest prior work.** Flocq's `Fsqrt_core_correct`, which gives `inbetween_float` for the exact root, and
+  `Calc.Round.inbetween_float_NE`, which turns that place into the value rounded to nearest, ties to even;
+  `Bsqrt_correct` joins the two steps for any mode (S2). By hand: R. P. Brent, P. Zimmermann, "Modern Computer
+  Arithmetic" (arXiv:1004.4710), Theorem 3.5.1, an integer root with its remainder, for directed modes. Appel and
+  Bertot's VST and Flocq proof of a Newton square root (S4) gives an error bound, not a rounding.
 - **What differs.** `dxo_round` states directly that rounding the root of a scaled integer gives the nearest
-  integer, scaled. It is proved from the integer no-tie fact, not through Flocq's square-root algorithm, which the
-  folder does not call (MEASURED, S2).
-- **Grade.** READ (summary); MEASURED.
+  integer, scaled. It is proved from the integer no-tie fact and Flocq's `Znearest_imp`, not through Flocq's
+  square-root algorithm, which the folder does not call (MEASURED, S2).
+- **Grade.** READ (source); MEASURED.
 
 #### P5. Assembly
 
@@ -739,15 +829,18 @@ axiom is the Print Assumptions run of rows S3 and P5.
   (both named by sha256 in row S3); the run staged the twelve proof and statement files byte for byte as they
   stood before this push's changes to the proofs' header comments (ruling NP-2 (a)): the statement and the kernel
   are this tree's; the ten proof files differ from this tree's in those comments only.
-- **Nearest prior work.** CompCert's validators (S3). Proofs of Newton-Raphson square roots for a 64-bit
-  processor's library: M. A. Cornea-Hasegan, R. A. Golliver, P. Markstein, "Correctness proofs outline for
-  Newton-Raphson based floating-point divide and square root algorithms", ARITH-14, 1999, pp. 96-105, and
-  Harrison's HOL Light proofs (S4). Search summaries of Harrison's slides say these treat the seed as a black box
-  with a documented error bound.
-- **What differs.** The proof that the proposal does not matter uses no real number and no axiom. Those proofs
-  depend on the seed's bound.
-- **Grade.** READ (index) for Cornea-Hasegan et al.; READ (summary) for Harrison, and from a search engine only for
-  the seed's bound; MEASURED for the assumptions.
+- **Nearest prior work.** Two theorems of FloatLib (Lean 4, 2026-10-23) have this row's shape, each for every input.
+  `sqrt_eq_sqrtChecked`: the root of a 64-bit integer with the processor's proposal equals the root without it.
+  `rootAndRemainderChecked_eq`: the binary64 root with a computed guess equals its restoring loop. CompCert's
+  validators (S3). Proofs of Newton-Raphson square roots for a 64-bit processor's library: M. A. Cornea-Hasegan, R. A.
+  Golliver, P. Markstein, "Correctness proofs outline for Newton-Raphson based floating-point divide and square root
+  algorithms", ARITH-14, 1999, pp. 96-105, and Harrison's HOL Light proofs (S4). These start from a table seed with a
+  bounded error; Harrison proves the bound from the architecture's table.
+- **What differs.** From FloatLib: the setting (a GPU's proposal, 32-bit words, Coq). The proof that the proposal does
+  not matter uses no real number and no axiom; FloatLib admits Lean's three standard axioms and no other (its
+  `TRUST.md`). The Newton-Raphson proofs depend on the seed's bound.
+- **Grade.** READ (source) for FloatLib, CompCert's `Allocation.v` and Harrison; READ (index) for Cornea-Hasegan et
+  al., whose text was not reached; MEASURED for the assumptions.
 
 </details>
 
@@ -769,15 +862,20 @@ axiom is the Print Assumptions run of rows S3 and P5.
   operation.
 - **Nearest prior work.** Coq's own test suite, `test-suite/primitive/float/specs.v`: it checks the specifications
   of primitive float operations, `sqrt` among them, on fixed lists of values by `vm_compute`. The primitives are
-  G. Bertholon, E. Martin-Dorel, P. Roux, "Primitive Floats in Coq", ITP 2019. Differential testing of a prover's
-  model against the real code: M. Utting, B. J. Webb, I. J. Hayes, arXiv:2212.01748, 2022 (Isabelle/HOL models
-  against Java). QuickChick, randomised property-based testing in Coq. Csmith (X. Yang, Y. Chen, E. Eide,
-  J. Regehr, PLDI 2011). Translation validation (A. Pnueli, M. Siegel, E. Singerman, TACAS 1998).
+  G. Bertholon, E. Martin-Dorel, P. Roux, "Primitive Floats in Coq", ITP 2019. Outputs of real runs checked inside
+  a prover: M. Utting, B. J. Webb, I. J. Hayes, FormaliSE 2023 (arXiv:2212.01748), where each output of a Java run at
+  fixed boundary values becomes an Isabelle lemma proved by `eval`; x86sem (S. Sarkar and others, POPL 2009, section
+  4.3), where each run on a processor becomes a conjecture proved in HOL4; A. Fox, M. O. Myreen, ITP 2010 (HOL4, three
+  Arm boards); s2n-bignum's `simulator.ml` (HOL Light, since 2023). QuickChick, randomised property-based testing in
+  Coq. Csmith (X. Yang, Y. Chen, E. Eide, J. Regehr, PLDI 2011). Translation validation (A. Pnueli, M. Siegel,
+  E. Singerman, TACAS 1998).
 - **What differs.** In Coq's test suite the machine operations run inside Coq's reduction. Here the compiled C runs
-  outside Coq, its outputs become a Coq data file, and Coq checks the model against them. The cases are fixed, not
-  random, and no proof is produced per compilation. It is a sample, not every input, and no device is involved. A
-  project doing the same was searched for and not found (N14).
-- **Grade.** READ (summary); READ (index) for Csmith and Pnueli et al.; MEASURED for the line and the count.
+  outside Coq, its outputs become a Coq data file, and Coq checks the model against them. That pattern is known: the
+  works above do it in other provers, for Java and for machine instructions. fvzlib (github.com/peterallenwebb/fvzlib,
+  2026-12-03) does it in Coq: a C program built with zlib prints a Coq file of compressed streams, and the model of the
+  decoder is run on each by `vm_compute`. The cases here are fixed, not random, and no proof is produced per
+  compilation. It is a sample, not every input, and no device is involved.
+- **Grade.** READ (source); READ (index) for Pnueli et al.; MEASURED for the line and the count.
 
 #### C2. The CI step
 
@@ -786,12 +884,14 @@ axiom is the Print Assumptions run of rows S3 and P5.
   `-std=c99 -pedantic-errors -O2 -Wall -Wextra -Werror` and the two sha256. Print runs the program. Compare checks
   the printed case file against the stored one, byte for byte. The script ends in one verdict line. The workflow
   `.github/workflows/mathkernel-linux.yml` runs it with GCC and clang on GitHub-hosted runners (its job `dxmc`).
-- **Nearest prior work.** Reproducible Builds' definition: a build is reproducible if, given the same source code,
-  build environment and build instructions, anyone can recreate bit-by-bit identical copies of the specified
-  artifacts.
+- **Nearest prior work.** CompCert's tests (AbsInt/CompCert-small-tests, `c/Makefile`): each program is built by
+  CompCert or by GCC and run, and its output is compared byte for byte with a stored result. fvzlib (row C1): `make
+  differential` lets the C program print the stored Coq file again, with three builds of zlib, and asks for the same
+  bytes. Reproducible Builds' definition: the same source, build environment and instructions let anyone make
+  bit-identical artifacts.
 - **What differs.** A narrow check: the stored case file, not a binary, is what must come out identical, from any C
-  compiler compatible with GCC or Clang.
-- **Grade.** READ (summary).
+  compiler compatible with GCC or Clang. Coq checks the model against that same file (C1), as in fvzlib.
+- **Grade.** READ (source) for the two tests; READ (summary) for the definition.
 
 #### C3. The identity check
 
@@ -802,14 +902,19 @@ axiom is the Print Assumptions run of rows S3 and P5.
   statement's type, up to conversion, against the one statement module that both `Identity.v` and
   `DXSQRT32_Closed.v` load (the imports read; the conversion is Coq's typing, ARGUED), and coqchk rechecks it from
   the compiled file.
-- **Nearest prior work.** Lean's Comparator, "a trustworthy judge for Lean proofs". It checks that the listed
-  theorems prove the same statement as a trusted challenge file, use no more axioms than permitted, and are accepted
-  by the Lean kernel. It builds in a sandbox. Its README says it was merged into Lean core as of v4.35.0, and the
-  repository was archived on 20 October 2026.
-- **What differs.** The same idea at a small scale in Coq: the definition is typed by the frozen statement's own
-  name, and the gate compares the axioms with the tier's expected list. Neither shows that the statement means what
-  was intended.
-- **Grade.** READ (summary).
+- **Nearest prior work.** In Coq: the test files of Software Foundations (B. C. Pierce and others; in public copies
+  since 2018) hold the expected type of each exercise, compare the reader's theorem with it, and print its axioms.
+  Kairn's generated `Audit.v` (row G2; since 2026-11-19) gives each theorem its statement's name as type, as
+  `Identity.v` does, and a script compares the printed axioms with a list. In proving contests: Proving for Fun (M.
+  Haslbeck, S. Wimmer, "Competitive Proving for Fun", 2019) has a check file that states the theorem and takes the
+  competitor's proof by name; it began in Isabelle and has backends for Coq, Lean and HOL4. Lean's Comparator checks
+  that the listed theorems prove the same statement as a trusted challenge file, use no more axioms than permitted, and
+  are accepted by the Lean kernel. It builds in a sandbox. Its README says it was merged into Lean core as of v4.35.0,
+  and the repository was archived on 20 October 2026. SafeVerify (2024) compares two compiled Lean files.
+- **What differs.** The same idea at a small scale: the definition is typed by the frozen statement's own name, and the
+  gate compares the axioms with the tier's expected list. None of them shows that the statement means what was
+  intended.
+- **Grade.** READ (source).
 
 #### C4. The plants
 
@@ -824,11 +929,14 @@ axiom is the Print Assumptions run of rows S3 and P5.
 - **Nearest prior work.** Mutation testing: small deliberate changes (mutants) that a good test suite must detect
   ("kill"). An equivalent mutant changes no behaviour. The idea is R. Lipton's (1971), first published by
   R. A. DeMillo, R. J. Lipton, F. G. Sayward, "Hints on test data selection: Help for the practicing programmer",
-  IEEE Computer 11(4), 1978, pp. 34-41 (as Wikipedia gives it).
+  IEEE Computer 11(4), 1978, pp. 34-41. For Coq: mCoq (A. Celik, K. Palmskog, M. Parovic, E. J. Gallego Arias, M.
+  Gligoric, "Mutation Analysis for Coq", ASE 2019) changes definitions and checks the proofs again; a change that no
+  proof rejects can point to an incomplete specification. For checkers: Lean's Comparator, SafeVerify and the Lean
+  Kernel Arena each keep bad files that must be refused.
 - **What differs.** The mutants are aimed at the gate's rows, one per kind of fault, and each records what makes it
   wrong. As THEOREMS.md says of other folders, a refusal shows that the gate rejects a planted file, not that the
   plant's claim is false.
-- **Grade.** READ (summary); READ (secondary) for the 1978 paper.
+- **Grade.** READ (source) for mCoq and the checkers' files; READ (index) for the 1978 paper.
 
 </details>
 
@@ -838,40 +946,46 @@ axiom is the Print Assumptions run of rows S3 and P5.
 <summary>X1 to X4: the four axioms Print Assumptions shows (four rows)</summary>
 
 The tier's expected list is these four and no other (`kernel/coq/gate/expected-pa-flocq4.txt`). They are axioms of Coq's
-standard library; the folder adds none of its own. `DX_INDEPENDENT`'s proof uses none of them (S3). Where in the
-libraries each one enters was not traced for this section. The wording of each row was checked against the
-Coq 8.20.0 library pages.
+standard library; the folder adds none of its own. `DX_INDEPENDENT`'s proof uses none of them (S3). The wording of
+each row, and where each axiom enters, were read in the files of Coq 8.20.1 and Flocq 4.2.1. Coq's real numbers are
+built with X2, X3 and X4. X1 is not part of that: Coq uses it for the theorem that a continuous function on a segment
+has a maximum (`continuity_ab_maj`, `Rtopology.v`), and it reaches Flocq's `round` through the mean value theorem,
+`exp_increasing` and `mag` (ARGUED from the links read; no run traced it).
 
 #### X1. `Classical_Prop.classic`
 
 - **What it is.** The excluded middle: `forall P : Prop, P \/ ~ P`.
-- **Nearest prior work.** Declared as an axiom in Coq's standard library (`Coq.Logic.Classical_Prop`).
+- **Nearest prior work.** Declared as an axiom in Coq's standard library (`Logic/Classical_Prop.v`, line 22).
 - **What differs.** Nothing: the standard library's axiom, used as it is.
-- **Grade.** READ (summary).
+- **Grade.** READ (source).
 
 #### X2. `FunctionalExtensionality.functional_extensionality_dep`
 
 - **What it is.** Two dependent functions equal at every argument are equal.
-- **Nearest prior work.** Declared in Coq's standard library (`Coq.Logic.FunctionalExtensionality`). The library's
-  classical reals name it (as funext) as one of their three logical axioms.
+- **Nearest prior work.** Declared in Coq's standard library (`Logic/FunctionalExtensionality.v`, line 26). The
+  library's classical reals name it (as funext) as one of their three logical axioms; it makes two cuts with the same
+  members equal (`Reals/ClassicalDedekindReals.v`, line 485).
 - **What differs.** Nothing: the standard library's axiom.
-- **Grade.** READ (summary).
+- **Grade.** READ (source).
 
 #### X3. `ClassicalDedekindReals.sig_forall_dec`
 
 - **What it is.** For a decidable predicate on the natural numbers, either a counterexample is given or it holds
   everywhere.
-- **Nearest prior work.** Declared in Coq's standard library (`Coq.Reals.ClassicalDedekindReals`). Its comment names
-  funext, `sig_forall_dec` and `sig_not_dec` as what makes the lower cuts classical.
+- **Nearest prior work.** Declared in Coq's standard library (`Reals/ClassicalDedekindReals.v`, line 108; V. Semeria,
+  2019). Its comment names funext, `sig_forall_dec` and `sig_not_dec` as what makes the lower cuts classical. Before
+  that file the reals were axioms themselves, and this was a theorem from them (C. Kaliszyk, R. O'Connor, "Computing
+  with Classical Real Numbers", J. Formalized Reasoning 2(1), 2009, section 2.2; `Reals/Rlogic.v`).
 - **What differs.** Nothing: it comes with Coq's real numbers, which Flocq and the statement use.
-- **Grade.** READ (summary).
+- **Grade.** READ (source).
 
 #### X4. `ClassicalDedekindReals.sig_not_dec`
 
 - **What it is.** For every proposition P, a choice between not not P and not P.
-- **Nearest prior work.** The same module as X3.
+- **Nearest prior work.** The same file as X3, line 113; it serves the least upper bound (`Reals/Raxioms.v`, line
+  473). From the older axioms of the reals it too was a theorem (`Reals/Rlogic.v`, G. Melquiond, 2014).
 - **What differs.** Nothing: it comes with Coq's real numbers.
-- **Grade.** READ (summary).
+- **Grade.** READ (source).
 
 </details>
 
@@ -886,13 +1000,16 @@ These rows are not primitives of the folder.
 
 - **What it is.** Coq's bytecode reduction machine. `vm_compute` is called in two files: `DXSQRT32_ModelCheck.v`
   (`dx_mc_agree`) and `DXSQRT32_Decide.v` (`dxc_disclosed`) (MEASURED). Nine proof files call `lia` and two call
-  `lra`. Whether those tactics' certificates are checked by the virtual machine was not read for this section.
+  `lra`; both tactics check their certificates with it (Coq 8.20.1, `Lia.v`, line 29; `Lra.v`, lines 35 and 38).
+  coqchk does not run it unless told to (`checker/checker.ml`, lines 138 and 199).
 - **Nearest prior work.** B. Gregoire, X. Leroy, "A compiled implementation of strong reduction", ICFP 2002,
-  pp. 235-246 (the record).
+  pp. 235-246. It proves the abstract machine, the compilation and the readback in Coq, not the interpreter in C that
+  runs. Six entries on the machine in Coq's list of critical bugs reach 8.20.1 (read 24 December 2026). Stronger:
+  Candle's `compute` (O. Abrahamsson, M. O. Myreen, ITP 2023), a kernel function whose implementation is proved sound.
 - **What differs.** Nothing in the engine. A text search of the folder's `.v` files found no use of
   `native_compute`, primitive integers, primitive floats or primitive arrays (MEASURED; it does not cover the
   libraries they import).
-- **Grade.** READ (index); MEASURED.
+- **Grade.** READ (source); MEASURED.
 
 #### E1. The tie of the compiled DXIL to the recorded runs
 
@@ -903,69 +1020,76 @@ These rows are not primitives of the folder.
   the header to the two DXIL blobs whose sha256 the recorded exhaustive runs name. In that run a canary also recompiled
   the earlier study's own sources, which are not in this tree, to the same bytes; the script that ships has no such row.
   A plant that changes one line of the description changes K2b's blob and not K1b's.
-- **Nearest prior work.** The DXIL validator's embedded digest: a modified-MD5 hash written after validation as weak
-  tamper verification, not for security use (Microsoft hlsl-specs, INF-0004 "Validator Hashing"). The DirectX
-  container's header digest and HASH part (LLVM, "DirectX Container"). Reproducible Builds' definition (C2).
-- **What differs.** Here the identity is a full sha256 of the whole blob file, used to show that one DXC release at
-  fixed options gives the bytes the earlier runs used. No DXC document or issue stating byte determinism was found
-  (N12). What runs on the device is the driver's further compilation of the DXIL, which no hash here covers
-  (ARGUED).
-- **Grade.** READ (summary); ARGUED for the driver point.
+- **Nearest prior work.** Two projects prove statements in Lean about the compiled program itself. In lean-spv
+  (github.com/emberian/lean-spv, December 2026) the words of a Vulkan shader's SPIR-V file stand in the Lean text,
+  Lean's kernel checks that they are the program of the theorem, and the theorem says what a dispatch returns. In
+  TxVerify (B. Hou, T. Chen, github.com/mlc-ai/tx-verify, November 2026) the Lean text of a CUDA kernel is printed from
+  its PTX file and carries that file's sha256, and a test prints it again and compares. The DXIL validator's embedded
+  digest: a modified-MD5 hash written after validation as weak tamper verification, not for security use (Microsoft
+  hlsl-specs, INF-0004 "Validator Hashing"). The DirectX container's header digest and HASH part (LLVM, "DirectX
+  Container"). DXC's hash stability tests: a test shader is compiled with and without debug information, and the two
+  hashes must be equal (`CompilerTest.cpp`, `FileCheckerTest.cpp`). Reproducible Builds' definition (C2).
+- **What differs.** Both projects go further here. But lean-spv has no floats (K1b would need none), and TxVerify's
+  kernel theorems read rounded arithmetic as exact reals. Here the theorem is about a Coq model, rounding included, and
+  the compiled shader is tied to recorded runs, not to a proof. The identity is a full sha256 of the whole blob file,
+  used to show that one DXC release at fixed options gives the bytes the earlier runs used. No DXC document or issue
+  stating byte determinism was found; its maintainers do fix output that changes between runs as a defect (N12). What
+  runs on the device is the driver's further compilation of the DXIL, which no hash here covers (ARGUED).
+- **Grade.** READ (source); ARGUED for the driver point.
 
 #### E2. Other GPU platforms' square roots
 
 - **What it is.** Context for K2b's design, not a primitive: what other GPU interfaces require of a 32-bit square
   root.
 - **Nearest prior work.**
-  - Vulkan: GLSL.std.450 `Sqrt` is "Inherited from 1.0 / inversesqrt()", and `InverseSqrt` is 2 ULP (Vulkan
-    specification, "Vulkan Environment for SPIR-V").
-  - OpenCL 1.2: `-cl-fp32-correctly-rounded-divide-sqrt` is an option, and the build fails on a device that does
-    not support it (`clBuildProgram`). Without it the minimum is given as 3 ulp on Intel's comparison page; a Clang
-    pull request's test (#66651) sets `!fpmath` 3.0 on the call in the default configuration (neither is the
-    specification's own table).
-  - CUDA: the guide's section 5.6, "Floating-Point Computation", lists `sqrtf` at 0 ULP, or 1 ULP with
-    `--use_fast_math` (table 55, section 5.6.7.3); section 5.6.3 gives `-prec-sqrt=true` among the compiler's
-    default floating-point options; and the bounds "are derived from extensive, though not exhaustive, testing.
-    Therefore, they are not guaranteed" (section 5.6.7). `__fsqrt_rn` computes the square root in
-    round-to-nearest-even mode (CUDA Math API), and section 5.6.1.7 defines `rn` as round to nearest, ties to even.
-- **What differs.** Of the interfaces read, Vulkan and OpenCL do not require the device's 32-bit square root to
-  equal the round-to-nearest-even root (OpenCL only under its option, on devices that support it). CUDA's guide
-  lists `sqrtf` at 0 ULP under its default options and 1 ULP under `--use_fast_math`, with bounds derived from
-  testing and not guaranteed, and its math API defines `__fsqrt_rn` as round-to-nearest-even. No HLSL or DXIL option
-  of that kind was found (N9). K2b's statement uses no tolerance at all.
-- **Grade.** READ (summary); READ (secondary) for the 3 ulp figure.
+  - Vulkan: GLSL.std.450 `Sqrt` has the accuracy of 1.0 / `InverseSqrt`, and `InverseSqrt` is 2 ULP (Vulkan
+    specification, "Vulkan Environment for SPIR-V"). WebGPU's WGSL has the same two rules. SPIR-V has an Intel
+    extension by which a square root is correctly rounded in a named mode (`SPV_INTEL_rounded_divide_sqrt`, April
+    2026); a request to admit it in Vulkan is open (Vulkan-Docs, issue 2814).
+  - OpenCL C: at most 3 ulp for a single-precision `sqrt`, 4 ulp in the embedded profile (its tables of relative
+    error). With `-cl-fp32-correctly-rounded-divide-sqrt` it must be correctly rounded, and the build fails on a device
+    that does not support this (`clBuildProgram`). The conformance suite tests that option: `sqrt_cr` in
+    `math_brute_force` allows 0 ulp, and the version published in 2017 runs all 2^32 inputs on the device.
+  - CUDA (guide 13.5): section 5.6, "Floating-Point Computation", lists `sqrtf` at 0 ULP, or 1 ULP with
+    `--use_fast_math` (table 55, section 5.6.7.3); section 5.6.3 gives `-prec-sqrt=true` among the compiler's default
+    floating-point options; and the bounds come from extensive, not exhaustive, tests and are not guaranteed (section
+    5.6.7). `__fsqrt_rn` rounds to nearest, ties to even (section 5.6.1.7; CUDA Math API), with a maximum error of 0
+    ULP (table 64).
+  - B. Gladman and others, "Accuracy of Mathematical Functions in Single, Double, Double Extended, and Quadruple
+    Precision" (August 2026, section 2.1), tested every binary32 input and found `sqrt` correctly rounded in every
+    library that has it, CUDA 13.3.1 and ROCm 7.2.4 among them, each on one GPU.
+- **What differs.** Of the interfaces read, Vulkan, WebGPU and OpenCL do not require the device's 32-bit square root to
+  equal the round-to-nearest-even root (OpenCL only under its option, on devices that support it). CUDA has it as
+  `__fsqrt_rn`. Direct3D asks 1 ulp (K7), and no HLSL or DXIL option for an exact root was found (N9). K2b's statement
+  uses no tolerance at all.
+- **Grade.** READ (source) for Vulkan, WGSL, OpenCL and the survey; READ (summary) for CUDA.
 
 </details>
 
 ### Points not searched
 
 <details>
-<summary>What the time box left out (seven points)</summary>
+<summary>What the time box left out (four points)</summary>
 
 Each point below has no source in this section. None was searched, so none is NOT_FOUND.
 
-- HLSL's `select` (both arms evaluated) and the scalar `?:` of HLSL 2021 (one arm), as the header's preprocessor
-  check and `g1.py`'s row 15 say. No Microsoft page was read.
-- HLSL's `firstbithigh` at 0 (0xFFFFFFFF, as `g1.py`'s row 16 says). No Microsoft page was read.
 - C's integer promotions: the condition "int is no wider than 32 bits" in `g1.py`'s rows 3 to 5. The cppreference
   page read points to its "Implicit conversions" page, which was not read.
 - IEEE 754-2019's squareRoot clause and its NaN rules. The standard is sold; its text was not read.
-- netlib's original fdlibm, glibc, Berkeley SoftFloat's `f32_sqrt`, CompCert's square root, and Coq's primitive
-  floats, which trust the hardware's square root.
-- Markstein's book IA-64 and Elementary Functions (2000) and Cornea, Harrison and Tang, Scientific Computing on
-  Itanium-based Systems (2002) (book titles).
-- Where each of the four axioms enters through Flocq and the reals.
+- CompCert's square root and Coq's primitive floats, which trust the hardware's square root.
+- Markstein's book IA-64 and Elementary Functions (2000; named at second hand in row P1) and Cornea, Harrison and Tang,
+  Scientific Computing on Itanium-based Systems (2002) (book titles).
 
 </details>
 
 ### Searches that found nothing
 
 <details>
-<summary>N1 to N14: what was searched for and not found, with the queries (fourteen rows)</summary>
+<summary>N1 to N14: what was searched for and not found, with the queries (fourteen rows; seven found since)</summary>
 
 Each line gives the point searched, the queries (as typed, generic) and the nearest results. Nothing here claims
-priority for the landing. It says only that these searches found no such work. Finding nothing does not show that
-nothing exists.
+priority for the landing. It says only that these searches found no such work. Later reading found such work for N1,
+N5, N7, N8, N10, N13 and N14, and each of these says so. Finding nothing does not show that nothing exists.
 
 - **N1. The identity round(sqrt n) = (floor(sqrt(4n)) + 1) >> 1, stated in a source (superseded; kept as a record
   that one query missed a source).** Query: "rounded integer square root nearest integer "isqrt(4*n)" +1 >> 1
@@ -973,55 +1097,72 @@ nothing exists.
   nearest integer to square root "isqrt(4*n)" rounded integer square root formula, found OEIS A000194, which states
   the identity in program lines (row K4). So this point is not NOT_FOUND.
 - **N2. A digit-by-digit integer square root proved in ACL2's community books.** Query: "ACL2 community books integer
-  square root isqrt proof digit-by-digit". Found: real square-root books by bisection, and the Nuprl page.
-- **N3. A digit-by-digit integer square root theorem in HOL Light's library.** Queries: "HOL Light integer square
-  root ISQRT theorem library digit-by-digit verified"; "Harrison "formal verification of square root algorithms" HOL
-  Light IA-64" (as typed). Found: Harrison 2003 and Ferguson et al. 2017 (arXiv:1708.00140, digit-serial methods
-  with HOL Light bounds) only.
+  square root isqrt proof digit-by-digit". Found: real square-root books by bisection, and the Nuprl page. Read since
+  (2026-12-24), near it: `rtz-sqrt`, one bit a step on rational numbers, with its bounds proved
+  (`rtl/rel11/lib/sqrt.lisp`), and the digit-recurrence roots in `projects/arm` and `projects/srt`.
+- **N3. A digit-by-digit integer square root theorem in HOL Light's library.** Queries: "HOL Light integer square root
+  ISQRT theorem library digit-by-digit verified"; "Harrison "formal verification of square root algorithms" HOL Light
+  IA-64" (as typed). Found: Harrison 2003 and Ferguson et al. 2017 (arXiv:1708.00140, digit-serial methods with HOL
+  Light bounds) only. In other HOL systems there are Harrison's of 1996 and HOL4's `logroot` (row P2).
 - **N4. A digit-by-digit integer square root in Isabelle or its Archive of Formal Proofs.** Query: "Isabelle AFP
   "integer square root" verified algorithm Discrete_Functions floor_sqrt". Found: `floor_sqrt` (a definition as a
   maximum), `Efficient_Discrete_Sqrt` (Heron) and `Karatsuba_Sqrt` only.
-- **N5. A machine-checked binary32 square root built from an integer bit-by-bit root and rounded to nearest, or a
-  Coq and Flocq proof of a bit-level binary32 square root from an integer root on machine words.** Queries:
-  "formally verified single-precision square root software integer arithmetic bit-by-bit Coq proof round to
-  nearest"; "Coq Flocq proof single precision square root integer algorithm bit-level implementation verified".
-  Nearest: Appel and Bertot's Newton square root with an accuracy bound; the GMP proofs; Harrison; Flocq's own
-  square root.
-- **N6. The text of Hacker's Delight's shift-and-subtract integer square root.** Query: "Hacker's Delight integer
-  square root hardware algorithm m = 0x40000000 m >> 2 isqrt". The publisher's pages for both editions refused the
-  fetch (HTTP 403). This is a source not read, not a search that found nothing about the method.
+- **N5. A machine-checked binary32 square root built from an integer bit-by-bit root and rounded to nearest, or a Coq
+  and Flocq proof of a bit-level binary32 square root from an integer root on machine words.** Queries: "formally
+  verified single-precision square root software integer arithmetic bit-by-bit Coq proof round to nearest"; "Coq Flocq
+  proof single precision square root integer algorithm bit-level implementation verified". Nearest: Appel and Bertot's
+  Newton square root with an accuracy bound; the GMP proofs; Harrison; Flocq's own square root. Read since
+  (2026-12-24): Flocq's root itself, OpenSeCura's unit (Coq) and as-if's shader root (Lean 4) are such proofs (row S4).
+  So this point is not NOT_FOUND.
+- **N6. The text of Hacker's Delight's shift-and-subtract integer square root (read since).** Query: "Hacker's Delight
+  integer square root hardware algorithm m = 0x40000000 m >> 2 isqrt". The publisher's pages for both editions refused
+  the fetch (HTTP 403). The book's program `isqrt.c` was read in a public copy on 2026-12-24 (row K3).
 - **N7. A square-root correction proved for every initial approximation, with no bound and an exact fallback, in any
   proof assistant.** Query: "square root correction step proof result independent of initial approximation "any"
-  approximation exact remainder fallback formally verified". Found: Harrison's material on a processor library (a
-  seed with a bound), Shilov et al. arXiv:1801.00969 (Newton with a table) and a smart-contract library's 256-bit
-  square root (one floor correction). None states a bound-free theorem.
-- **N8. A software square root on HLSL or Direct3D 12 whose result equals the round-to-nearest-even root, or a
-  formally verified floating-point operation on HLSL, DXIL or GPU compute shaders.** Queries: "HLSL correctly rounded
-  square root compute shader integer emulation IEEE exact sqrt Direct3D"; "formally verified HLSL compute shader
+  approximation exact remainder fallback formally verified". Found: Harrison's material on a processor library (a seed
+  with a bound), Shilov et al. arXiv:1801.00969 (Newton with a table) and a smart-contract library's 256-bit square
+  root (one floor correction). None states a bound-free theorem. Read since (2026-12-24): FloatLib does (row S3). So
+  this point is not NOT_FOUND.
+- **N8. A software square root on HLSL or Direct3D 12 whose result equals the round-to-nearest-even root, or a formally
+  verified floating-point operation on HLSL, DXIL or GPU compute shaders.** Queries: "HLSL correctly rounded square
+  root compute shader integer emulation IEEE exact sqrt Direct3D"; "formally verified HLSL compute shader
   floating-point square root proof assistant DXIL". Found: Microsoft's rule pages, arXiv:2404.00387 and CPU-side work
-  only.
+  only. Read since (2026-12-24), in code and pull requests, so this point is not NOT_FOUND. First half, tested and not
+  proved: in HLSL, NVIDIA's `OmmSoftwareSqrt` (row K3); on Direct3D 12, for positive normal inputs, wronggpu's
+  `in_sqrt_pos` (row K6) and Principia's corrected root (its pull request 374, 2026-12-15). Second half, on other
+  platforms: as-if's square root for Vulkan (row K3), and a Lean proof that 30 CUDA kernels, each in a sequential
+  version, equal their Float32 specification (A. Browne and others, arXiv:2610.24548). No proof about HLSL or DXIL was
+  found. More is in `docs/engineering/GPU-BIT-EXACTNESS.md`, "Nearest work by others".
 - **N9. DXIL's own precision text for its Sqrt operation (opcode 24), and an HLSL or DXIL option for an exact square
   root.** Query: "HLSL sqrt intrinsic DXIL Sqrt operation precision documentation". Found: the HLSL `sqrt` page (no
-  precision note), a Clang pull request lowering to the DXIL operation, and the shader-assembly page (1 ulp). DXC's
-  `DXIL.rst` gave HTTP 503.
-- **N10. An integer square root that takes a floating-point square root as its estimate and corrects it exactly for
-  all 64-bit inputs, with no bound on the estimate.** Query: "integer square root floating point sqrt estimate then
-  correct while r*r > n decrement exact for all 64-bit". Found: library square-root sources and MPFR's bounded
-  window only.
+  precision note), a Clang pull request lowering to the DXIL operation, and the shader-assembly page (1 ulp). Read
+  since (2026-12-24): DXC's `DXIL.rst` gives 1 ulp for its Sqrt too. No option for an exact square root was found in
+  HLSL or DXIL. A request for one is open since 3 September 2026 (microsoft/hlsl-specs, issue 926). SPIR-V has one in
+  an Intel extension (row E2).
+- **N10. An integer square root that takes a floating-point square root as its estimate and corrects it exactly for all
+  64-bit inputs, with no bound on the estimate.** Query: "integer square root floating point sqrt estimate then correct
+  while r*r > n decrement exact for all 64-bit". Found: library square-root sources and MPFR's bounded window only.
+  Read since (2026-12-24): FloatLib's `sqrtChecked` does this, with a proof (row S3). So this point is not NOT_FOUND.
 - **N11. A lowering of fsqrt in Mesa's NIR whose result equals the round-to-nearest-even root (for OpenCL).** Query:
   "Mesa NIR correctly rounded fsqrt lowering rusticl cl-fp32-correctly-rounded-divide-sqrt". Found: lowering flags
   from fsqrt to reciprocal square root, and NIR's definition of fsqrt only.
-- **N12. A DXC statement, document or issue on byte-identical compilation output.** Queries: "DXC
-  DirectXShaderCompiler deterministic output same input byte-identical DXIL container hash nondeterminism issue";
-  "github microsoft DirectXShaderCompiler issue nondeterministic compilation output differs between runs"; "dxc
-  "-Zsb" "-Zss" shader hash binary source DXC options". Found: the validator-hash and container-hash documents only.
-  A pull request on worklist ordering (number 6233) was seen only in a search summary and not read.
-- **N13. A compiled GPU shader's hash tied to a proof's model or to recorded verification runs.** Query:
-  "reproducible deterministic shader compilation hash of compiled GPU kernel binary tied to verification results".
-  Found: RESOLVE (arXiv:2610.05683: GPU kernels validated by testing, reduction and proofs over the reals in
-  F*/Pulse), the validator hashes and build-cache keys. None binds a blob hash to a formal model.
+- **N12. A DXC statement, document or issue on byte-identical compilation output.** Queries: "DXC DirectXShaderCompiler
+  deterministic output same input byte-identical DXIL container hash nondeterminism issue"; "github microsoft
+  DirectXShaderCompiler issue nondeterministic compilation output differs between runs"; "dxc "-Zsb" "-Zss" shader hash
+  binary source DXC options". Found: the validator-hash and container-hash documents only. Read since (2026-12-24) in
+  DXC's issue tracker: output that changes between runs is reported and fixed as a defect (issue 6659, fixed in June
+  2024; issue 8171, on arrays of resources, fixed in February 2026). Issue 9191, on the debug file (PDB), and pull
+  request 6233, on worklist order, are open. No promise of identical output was found.
+- **N13. A compiled GPU shader's hash tied to a proof's model or to recorded verification runs.** Query: "reproducible
+  deterministic shader compilation hash of compiled GPU kernel binary tied to verification results". Found: RESOLVE
+  (arXiv:2610.05683: GPU kernels validated by testing, reduction and proofs over the reals in F*/Pulse), the validator
+  hashes and build-cache keys. Read since (2026-12-24; row E1): for PTX, TxVerify, whose Lean text of a kernel carries
+  the sha256 of the compiled file it is printed from; for SPIR-V, lean-spv, whose Lean text holds the shader's words
+  themselves. So this point is not NOT_FOUND; for HLSL and DXIL nothing was found.
 - **N14. A project that prints a compiled C program's outputs into a Coq file and checks a Coq model against them by
   `vm_compute`.** Query: "test vectors checked in Coq by vm_compute against C implementation outputs reference model
-  differential testing". Nearest: Coq's own primitive-float test suite, where the operations run inside Coq (C1).
+  differential testing". Nearest: Coq's own primitive-float test suite, where the operations run inside Coq (C1). Read
+  since (2026-12-24): fvzlib does this for zlib, in Coq, and other works do it in Isabelle, HOL4 and HOL Light (row
+  C1). So this point is not NOT_FOUND.
 
 </details>

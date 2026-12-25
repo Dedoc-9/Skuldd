@@ -178,17 +178,39 @@ project's `DXIL.rst`), so the gate's rule is narrower than the format's.
 
 ## Prior art
 
-- CORE-MATH (Inria) gives correctly rounded binary32 functions in every rounding mode, among them sinpif and
-  cospif, checked exhaustively (DECLARED: the project's description). crq.h, the 128-bit prototype, was compared with
+- CORE-MATH (Inria) gives correctly rounded binary32 functions in every rounding mode, among them sinpif and cospif
+  (A. Sibidanov, 2022, in binary64 arithmetic), checked exhaustively in all four modes (DECLARED by the project; READ on
+  2026-12-24: README and both files, in a mirror at commit bc80b31c). crq.h, the 128-bit prototype, was compared with
   CORE-MATH's cr_sinpif and cr_cospif at 2x, since sin(2 pi x) is sinpi(2x): equal at every input of size below 2^127
   (from there on 2x is no finite binary32 number), and 7FC00000 at every non-finite one
   (MEASURED in the authors' workspace on 2026-11-27, console sha256
   6f750b20efbd09a352a387aa5b8ce27223fea18b0930be90f47c6d522c36970c; it does not show that either is right).
-- RLIBM-32 (Rutgers, PLDI 2021) generates polynomials that give the correctly rounded binary32 result on every
-  input, for round to nearest, and lists sinpi and cospi; LLVM's libc marks the functions it rounds correctly in all
-  four modes and tests them exhaustively (READ by reviewing agents of the authors' model family from the projects'
-  pages; not read here).
-- What this adds to them: a kernel in integer arithmetic only, with one text for C and HLSL. Two things are proved in
-  Coq: the kernel, as a function on whole numbers, rounds correctly at every finite input if a finite check holds; and a
-  transcription of the text returns the same results without leaving its 32-bit words. That the transcription follows
-  the text is read, not proved. The finite check is not a numerical test: Coq accepted it as a theorem in the long gate.
+- RLIBM-32 (J. P. Lim and S. Nagarakatte, Rutgers, PLDI 2021) generates polynomials that give the correctly rounded
+  binary32 result on every input, for round to nearest, sinpi and cospi among them; RLIBM-ALL (the same authors, POPL
+  2022) has both in all five rounding modes. LLVM's libc marks its sinpif and cospif (2024) as correctly rounded in all
+  four modes and has an exhaustive test for each (READ on 2026-12-24: arXiv:2104.04043 and arXiv:2108.06756;
+  llvm-project at commit 2ebd4011).
+- **Machine-checked proofs exist**, in Lean 4. A proved binary32 sinpi, taken at 2x, gives this page's sine at every
+  input of size below 2^127; the cosine likewise. READ on 2026-12-24, statements and code, at commits f03c0914,
+  0e84c72b, fdbbf094 and 6dd14f64; none was run here.
+  - as-if (github.com/phongndo/as-if, `sinpif_correct` and `cospif_correct`, 2026-12-22) proves every finite binary32
+    input, to nearest, with no separate finite check. Its theorems are about definitions that a tool makes from its C
+    header, which uses binary32 and integer arithmetic only. The project also ran that code and its ports at all 2^32
+    inputs on two processors and two GPUs, with one digest for each function (a test).
+  - Mathri (github.com/lifthrasiir/mathri, `sinpif_spec` and `cospif_spec`; to nearest since 2026-12-07) proves every
+    rounding mode and prints its C, in binary64 arithmetic, from the proved programs. Its lists of hard cases are
+    assumed in the default build and proved in an optional one.
+  - FloatLib (arXiv:2609.19352, `Function.apply_roundsTo`; to nearest since 2026-11-18) proves every IEEE binary format
+    and every rounding direction, for a search with growing precision.
+  - Azurite (github.com/mhogrefe/azurite, `sinWithPeriodPrecRound_eq` and `cosWithPeriodPrecRound_eq`, 2026-11-10)
+    proves the sine and cosine of 2 pi x / u, so of turns at u = 1, at any precision, for floats without a bound on the
+    exponent.
+- Older: CRlibm (F. de Dinechin, S. Chevillard and C. Lauter, ENS Lyon, 2006) has sinpi and cospi in binary64,
+  correctly rounded in four modes, with a proof on paper and parts of it in Gappa. GNU MPFR 4.2 has `mpfr_sinu` and
+  `mpfr_cosu`, the sine and cosine of 2 pi x / u, correctly rounded at any precision (READ on 2026-12-24: CRlibm's
+  `trigpi.c` and its chapter, in a mirror at commit eb306379; MPFR's manual, 4.2.2).
+- What differs here: a fixed kernel in integer arithmetic only, with one text for C and HLSL. Two things are proved in
+  Coq: the kernel, as a function on whole numbers, rounds correctly at every finite input if a finite check holds; and
+  a transcription of the text returns the same results without leaving its 32-bit words. That the transcription follows
+  the text is read, not proved. The finite check is not a numerical test: Coq accepted it as a theorem in the long
+  gate. Nothing here is claimed to be new.

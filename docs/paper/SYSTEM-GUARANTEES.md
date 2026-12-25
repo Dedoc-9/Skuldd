@@ -264,11 +264,12 @@ ARGUED by a short derivation; this tree holds no proof of the general lemma the 
 
 ### 5.5 Trusting Coq
 
-Coq's own project keeps a list of critical bugs. Read entry by entry, by 2026-11-17 (REPORTED; agents of the authors'
-family, with an adversarial check that upheld 45 of 46 labels and found no entry missing), 45 entries affect Coq 8.20.1
-and one is unclear. The check refuted one label: the tier's `field` calls reach the `vm_cast_no_check` of entry #16891,
-which coqchk's re-check covers as it covers the VM entries below. For the others, the reading found no trigger in the
-tier's own sources but Coq's virtual machine:
+Coq's own project keeps a list of critical bugs (`dev/doc/critical-bugs.md` in its repository). Read entry by entry, by
+2026-11-17 (REPORTED; agents of the authors' family, with an adversarial check that upheld 45 of 46 labels and found no
+entry missing), 45 entries affect Coq 8.20.1 and one is unclear; a count of the version ranges in that day's list (103
+entries, commit bd52a243) gives the same (REPORTED, 2026-12-24). The check refuted one label: the tier's `field` calls
+reach the `vm_cast_no_check` of entry #16891, which coqchk's re-check covers as it covers the VM entries below. For the
+others, the reading found no trigger in the tier's own sources but Coq's virtual machine:
 - the triggers of most are constructs the tier does not use, which versions 3 and 4 of the source row now refuse on
   every run (MEASURED: both hold on the tier and refuse each of their plants);
 - the tier does use Coq's virtual machine (vm_compute, and the lia, lra, ring and field tactics build VM casts), so
@@ -278,16 +279,31 @@ tier's own sources but Coq's virtual machine:
 - fifteen entries could be reached only through library code, chiefly guard-checker and module-system bugs; closing
   them needs a second, later Coq release to re-check the libraries, which needs a download and the owner's word.
 
+The list grows: on 2026-12-24 (commit 3e800caf) it holds eleven more entries, and eight of them name 8.20.1 in their
+range. The source rows refuse what seven of the eight need (native compilation, primitive arrays, `SProp`, rewrite
+rules or a plugin); the eighth is a VM bug, covered like the VM entries above (REPORTED). Whether library code can
+reach any of the eight was not read.
+
 Three guard-checker bugs have CVE records that name Coq 8.20.1 in their range: CVE-2026-72703, CVE-2026-72704 and
-CVE-2026-72705. Each lets the checker accept a recursive definition that does not terminate, and so a proof of False;
-by those records the first and the third are fixed in Rocq 9.2.0, and no release fixes the second (REPORTED: the NVD
-entries and the oss-security posts). Each needs a recursive definition in the
-source being checked, and the tier's own files hold none: outside the plants, no `.v` file under `kernel/` or
-`verdandi/mathkernel/` declares a `Fixpoint`, `CoFixpoint`, `Function` or `Equations` definition or uses a `fix` or
-`cofix` term (MEASURED on 2026-12-07 by a text search, which does not read what a notation or a tactic could build),
-and the source rows refuse recursive definitions on every run (MEASURED, as above). So the three could be reached only
-through library code, like the fifteen entries above. coqchk shares the kernel's code, so its re-check does not cover
-them (ARGUED); a later release would close the first and the third.
+CVE-2026-72705. Each lets the checker accept a recursive definition that does not terminate. The first gives a proof of
+False on no axiom; Rocq 9.2.0 fixes it. The published proof for the second also uses two axioms that follow from
+univalence; its issue (22024) is open, and no release fixes it. The third came with Rocq 9.0.1 and 9.1.0 and is not in
+8.20.1, although its record names every version before 9.2.0: so say Coq's own list and the kernel's texts of 8.20.1
+and 9.0.1 (REPORTED, 2026-12-24: the records, the oss-security posts, Coq's list and its issues, the two texts). Each
+needs a recursive definition in the source being checked, and the tier's own files hold none: outside the plants, no
+`.v` file under `kernel/` or `verdandi/mathkernel/` declares a `Fixpoint`, `CoFixpoint`, `Function` or `Equations`
+definition or uses a `fix` or `cofix` term (MEASURED on 2026-12-07 by a text search, which does not read what a
+notation or a tactic could build), and the source rows refuse recursive definitions on every run (MEASURED, as above).
+So the first two could be reached only through library code, like the fifteen entries above. coqchk's re-check does not
+cover them: Coq's list says so of the first, and coqchk shares the kernel's code (ARGUED for the second). A release
+from 9.2.0 on would close the first. Two more CVE records name 8.20.1, CVE-2026-72714 and CVE-2020-37268; both bugs
+need universe checking switched off in a source, which the source rows refuse (REPORTED, 2026-12-24: the records and
+Coq's list).
+
+Checkers by others, not run here: MetaRocq (formerly MetaCoq) has a type checker for Coq's calculus, proved correct in
+Coq, with a release for Coq 8.20. It assumes normalization and the guard condition, so it would not close these entries
+(ARGUED). rocq-comparator, a judge for Rocq 9.2, sorts every built-in command on Rocq's own syntax tree, where the
+source rows read text (REPORTED, 2026-12-24).
 
 ### 5.6 Assembly and provenance
 
@@ -331,41 +347,77 @@ lists each change after the import, file by file, with the ruling it carries out
 
 ## 7 Prior art
 
-Pages below were opened by research agents for this work (REPORTED); none is copied.
+Agents of the authors' family read nearly all the works below at their sources on 2026-12-24 (REPORTED); none is
+copied.
 
-- **Correct rounding and exhaustive testing.** CORE-MATH provides correctly rounded functions, checks its univariate binary32
-  functions exhaustively (bivariate ones on known hard cases), and has functions in GNU libc (core-math.gitlabpages.inria.fr). RLIBM approximates the
-  correctly rounded result with one polynomial for several formats; LLVM's logf and log2f use RLIBM's polynomials, and LLVM's expf and exp2f RLIBM's range reduction
-  (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc aims at correct rounding in all rounding modes and tests every
-  input of its univariate single-precision functions (libc.llvm.org/math). These give stronger rounding, by
-  testing and analysis, than the functions here that are proved faithful only; `sqrt32` (`sqrt32cr`), `dxsqrt32`,
-  `hypot32c` and, given the finite check CRQ_CLEAR, `sincos32c` are proved nearest, ties to even. Others prove correct
-  rounding by machine too: Mathri, as-if and FloatLib in Lean 4, and rattle in its own proof assistant
-  (`docs/engineering/HYPOT32C.md`). This kernel's bit-level rules for NaN,
-  zero signs and intermediates, for the turns kernel, are a law that is stated and measured, withheld from this tree
-  and not proved in it.
+- **Correct rounding and exhaustive testing.** CORE-MATH provides correctly rounded functions, checks its univariate
+  binary32 functions exhaustively (bivariate ones on known hard cases), and has functions in GNU libc
+  (core-math.gitlabpages.inria.fr). Its page lists proofs on paper for ten of its binary64 functions, and parts of two
+  are being proved in Coq (P. Zimmermann and W. Lee, talk of August 2026). RLIBM approximates the correctly rounded
+  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials and,
+  by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc aims at
+  correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision function, in
+  four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the functions here that
+  are proved faithful only; `sqrt32` (`sqrt32cr`), `dxsqrt32`, `hypot32c` and, given the finite check CRQ_CLEAR,
+  `sincos32c` are proved nearest, ties to even. This kernel's bit-level rules for NaN, zero signs and intermediates,
+  for the turns kernel, are a law that is stated and measured, withheld from this tree and not proved in it.
+- **Rounding proved by machine.** Others go further than this kernel. Every function that is proved faithful only here
+  (`exp32`, `log32`, `sin32`, `cos32`, `rsqrt32`) is proved correctly rounded in Lean 4 by Mathri
+  (github.com/lifthrasiir/mathri: four rounding modes; C is printed from the proved programs; lists of hard cases are
+  assumed, and an optional build proves those of the binary32 exp, log, sin and cos), as-if (github.com/phongndo/as-if:
+  to nearest, on definitions made from C), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and
+  Azurite (github.com/mhogrefe/azurite: any precision, no limit on the exponent). as-if also proves that the three
+  steps of `rsqrt32` give the nearest result, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2 + 2^-15
+  ulp for an exponential and a logarithm built like `exp32` and `log32`. rattle (github.com/anthropics/rattle), with a
+  proof assistant of its own, has all of them but 1/sqrt, sine and cosine up to 6.5 in size, and carries its theorems
+  to machine code.
+- **In Coq, and earlier.** OpenSeCura (github.com/OpenSeCura/Library) proves the conversions, square root and rounding
+  to whole numbers of a RISC-V unit equal to Flocq's, for every word, mode and flag. For binary64: MorphIQ Numerics
+  (github.com/MorphIQ-Labs/morphiq-numerics) proves models of its exp and log correctly rounded, given published hard
+  cases, and of its sine and cosine within 1/2 + 2^-145 ulp; L. Théry and L. Rideau prove that a model of the first
+  phase of CORE-MATH's power function, with wider error constants than the program's, rounds correctly whenever it
+  answers (github.com/thery/ExpFloat); F. Faissole, P. Geneau de Lamarlière and G. Melquiond prove a program that
+  encloses exp x between two numbers (ITP 2024). Earlier, in HOL Light, J. Harrison proved P. T. P. Tang's binary32
+  exponential (1997, 2000: below 0.54 ulp for normal results, with the overflow rule) and, for Itanium, sine and cosine
+  (2000) and a correctly rounded square root (2003); in ACL2, D. Russinoff proved the square roots of AMD's K7 and K5
+  (1998, 1999), the last step to the root on paper.
 - **Verified floating point in proof assistants.** Flocq formalises IEEE 754 in Coq and underlies this work.
   VCFloat proves round-off error bounds of floating-point expressions against exact reals
   (github.com/VeriNum/vcfloat); its expressions hold no selection and no shared stage, and its claim is a bound, where
   this kernel's is exact equality with a graph that rounds explicitly. CoqInterval and Gappa prove interval and
-  rounding facts; CoqInterval's own program representation, with integer constants, sharing and one simulation
-  theorem, is the nearest precedent for the planned design (sources.debian.org, coq-interval 4.11.1).
-- **Code generated from proofs.** fiat-crypto prints C, Rust, Go and more from one Coq development and states that it
-  gives no quality guarantee for the code it generates (github.com/mit-plv/fiat-crypto); bedrock2
-  prints C from Coq without extraction (github.com/mit-plv/bedrock2); HACL* ships verified C (github.com/hacl-star/hacl-star).
-  The planned printers follow their discipline: committed output pinned to the printer, printers trusted. What the
-  printed C means is trusted here; A. W. Appel and Y. Bertot verified a square root written in C through VST
-  (`docs/engineering/DXSQRT32.md`, row S4).
-- **Language-level floating point.** Rust specifies its basic operations as IEEE 754 and leaves NaN payloads open
-  (rust-lang.github.io/rfcs/3514-float-semantics.html); GCC and Clang contract into fused operations by default
-  outside strict settings (gcc.gnu.org, clang.llvm.org); Python packs binary32 and binary64 as IEEE everywhere
-  (docs.python.org). These facts set the build flags and the integer-bit conversions of the design.
+  rounding facts. The nearest precedent for the planned design is CoqInterval's `Language` folder (4.11.1; there since
+  4.8.0, its tables and `equivPrim` since 4.10.0; P. Geneau de Lamarlière, G. Melquiond and F. Faissole, ARITH 2023,
+  and the ITP 2024 paper named above): programs with shared stages and tables, and one proved theorem for all of them,
+  that a program whose side conditions hold gives in binary64 what it gives over the reals with explicit rounding
+  (`equivPrim`, in `Lang_expr.v`). So the planned theorem exists there, without a selection; no printer was found in
+  the release. Mathri's programs have selection, sharing and a printer to C.
+- **Code generated from proofs.** fiat-crypto proves field arithmetic in Coq and prints it as C, Rust, Go and more; it
+  gives no quality guarantee for the code it generates, and its last step, to text, is not proved
+  (github.com/mit-plv/fiat-crypto). bedrock2 prints C from Coq without extraction (github.com/mit-plv/bedrock2). HACL*
+  proves code in a subset of F* and ships the C that a compiler, KaRaMeL, makes of it (github.com/hacl-star/hacl-star).
+  Mathri prints proved numeric functions as C. The planned printers follow their discipline: committed output pinned to
+  the printer, printers trusted. FCLINK prints in the way called tagless final (J. Carette, O. Kiselyov, C. Shan, 2009):
+  one term, read once as text and once as a computation. What the printed C means is trusted here. Others prove more of
+  it: CertiRocq (formerly CertiCoq) compiles Coq functions to Clight, a subset of C, with a theorem on what the result
+  does and a trusted printer (github.com/CertiRocq/certirocq), and A. W. Appel and Y. Bertot verified a square root
+  written in C through VST (`docs/engineering/DXSQRT32.md`, row S4).
+- **Language-level floating point.** Rust specifies its basic operations as IEEE 754 and leaves a NaN's sign and payload
+  open (rust-lang.github.io/rfcs/3514-float-semantics.html). GCC contracts into fused operations by default except in a
+  standard C mode such as `-std=c99`, and Clang does so within one statement even there (gcc.gnu.org, clang.llvm.org).
+  Python packs binary32 and binary64 as IEEE everywhere (docs.python.org). These facts set the build flags and the
+  integer-bit conversions of the design. Stricter rules exist: an extension of C has a pragma for reproducible results
+  (ISO/IEC TS 18661-5, 2016, not read; described in WG14's N2122), Java has required strict IEEE evaluation since
+  version 17, and WebAssembly's deterministic profile and RISC-V fix the NaN that an operation returns to the pattern
+  used here, 0x7FC00000 (`docs/engineering/DXSQRT32.md`, row S9).
 
 What else differs from the works above, with no claim to be first: a law on bit patterns that covers NaN bytes, zero
-signs and discarded branches (stated and measured; withheld from this tree and not proved in it); and a custody
-discipline in which the owner, not the author, computes the hashes (section 4). For the gates' identity check and
-plants the nearest prior work is Lean's Comparator and mutation testing (`docs/engineering/DXSQRT32.md`, rows C3 and
-C4).
+signs and discarded branches (stated and measured; withheld from this tree and not proved in it). as-if proves two parts
+of such a law for its own `sinpif`, as a Lean definition on 32-bit words: the same NaN pattern and the sign of every
+zero. A custody discipline in which the owner, not the author, computes the hashes (section 4) has older relatives
+outside proof work, Go's checksum database among them (`README.md`, the custody row). For the gates' identity check the
+nearest prior work is the Coq test files of Software Foundations (public since 2018), the check files of proving
+contests (2019), Lean's Comparator and, for Rocq 9.2, rocq-comparator (github.com/LLM4Rocq/rocq-comparator); for the
+plants it is mutation testing (`docs/engineering/DXSQRT32.md`, rows C3 and C4).
 
 ## 8 Intellectual property
 
