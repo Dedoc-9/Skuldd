@@ -3627,3 +3627,38 @@ before and after.
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | e4d3cc3aeb324ed2da1fe7e82ff8d220f5109f36259c543163aface2d6b18353 | 52612d0d6056fbd9f3eb3c1fe2ee7178ba4edcb6faf4aa412e0b4725c749bb3c |
 | `docs/paper/SYSTEM-GUARANTEES.md` | 1be9b585ea9fb319552cc96c325fdc5b9b524ea8c73646865e526e30945d76bd | f836cd8f7934c35a1627f1b3ae11fc5f76dac31f892c8c04c80f4e1aeea4551f |
 | `kernel/notes/LIMITATIONS.md` | 0fe69174ed52b9e98fb1380a8a243a10a3f99d83b54416599a073d0d3b0c805d | 0e139152b85c4de19c3ede063087fcf808f18403b863d101739a87fc09ca9f7b |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit 13790fc, the merge of its pull request #18 (2026-12-25)
+
+`orlog/` is now pinned at Ørlǫg's commit 13790fc7858395495431e64308388c6f7b1764b2 (tree
+9923878ff9b283e2ececa93e48e459a63317b020), as the dated note in `PROVENANCE.md` says. The commit's first parent is the
+previous pin d1cf4aa, and `orlog/` is now its tree, byte for byte: 4 files changed, 3 added, none removed, every file
+with mode 100644. In Ørlǫg the arbiter now keeps the execute bit of a program it has built on POSIX, tries a busy
+start again and names libm when it links C; the rest is tests and their evidence. No law, no part of the specification
+and no other source file of the language changes. No test of Ørlǫg ran in this tree for this commit; the pull
+request's own evidence is `orlog/evidence/posix-selftest-linux.txt` and `orlog/evidence/posix-selftest-windows.txt`.
+
+Row B100 of `BOUNDARIES.md` now says on which pin the drift check held on GitHub, and that on this one it has not run
+there yet. Row B125 and `kernel/records/rayline7/README.md` called d1cf4aa the pinned commit; they name it now.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | e09ea7805f00097b9ff681cb1a5db8395a94dbcc3c31c696dc45c0dabe0f6846 | e1344259ab5f2508bcbb6e3325f600e08f33a71b62dfe946fd79fcfd648f32b1 |
+| `PROVENANCE.md` | b18f3b3a492efd5d0656659dc13a4f14c34dbaa70928bf73592a29f2bb90b1fa | 0d18220b6c3aa83feeaa0c2dc85d7fced16f6b7667bd36015a7cb07f18354e61 |
+| `kernel/records/rayline7/README.md` | 8b7659ccd5ea28870570a8a143faf0d26daa3aed6f42dc6e6d68df6f62f15cbd | 5d34d5cd90f490f77f9a5975f49acf2f37591e5f4495a9049fcbc916534b38f6 |
+
+## Drift classification (the re-pin of `orlog/` to 13790fc) (2026-12-25)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to 13790fc
+changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file), after its
+blob at 13790fc. No other file of `orlog/` differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/evidence/posix-run-path.txt` | absent | ad3106df04988824e5ff765bde75c13cc9fab63112a01f8f1fe2f627cf1a3568 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/evidence/posix-selftest-linux.txt` | absent | 16e517a4d559dc9f7d1b9133460d6bd60984c39451769ca4186804ef6053c6d9 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/evidence/posix-selftest-windows.txt` | absent | 5226fb4f71130cb19394554c377a8efda6fff2e2ff78fccd0ead40c6a30ebac3 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/src/orlog/arbiter.py` | fbf942c049410174f80a7bf37131aa4a6066ad2e21fdebd05559a4c3b50f89f3 | a13479df2582e5bcc373696b1d692dfe37a052d1c92652ff5acca581aaea84ce | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/tests/e21_list_leak.py` | 98a90d634ce5c295c4a1ad017086ebfc74aa066db17fc2ed2f8020b53029ca7c | 6a70469556a297f57f2045cd4d4207429b424e802f12ab78c3fb3c5ebb267013 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/tests/race_arbiter.py` | 5bfc3ce4eda6dea8a4a23b83221475b2df5e1463d6183d2b49ad8152391476b1 | 70bc7d3e8aa3a08cdea31e66bbe71838ceca0988e32f5ee93ff9e2dcc40bf8f0 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/tests/selftest.py` | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d | f5596683ab2fdd32c2eede6e6abc692e3dfac6ae8f0c76cc2dfee966e29830f1 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |

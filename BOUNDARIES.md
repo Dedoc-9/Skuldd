@@ -1368,9 +1368,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   (2026-11-10), as that clone last fetched it at 2026-11-22T00:00:50Z: 1,288 files the same, none changed on
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
-  re-pins since are the dated notes in `PROVENANCE.md`; on the present pin the drift check held on GitHub at adb87cec
-  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
-- Grade: MEASURED
+  re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
+  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 13790fc, it held on the
+  computer on which this change was made (MEASURED, console sha256
+  7aa0942023c77d413aac22125c0208dc622e354dc629d32b4477165c988c8183, not in this tree) and has not run on GitHub yet
+  (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -1501,7 +1504,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: RL7_CODE proves the 120 words in Coq (GATED, `rayline7w.RL7_CODE_Statement.RL7_CODE`); the
   law's 120 words equal the sweep's list and the model's, and its 128 lines equal the model's, on Python,
-  C99 and Rust at the pinned commit (MEASURED,
+  C99 and Rust at Ørlǫg's commit d1cf4aa, the pin of `orlog/` until 2026-12-25 (MEASURED,
   `kernel/records/rayline7/`); of the counts per number of things, RL7_CODE states the 120 on eight things and RAYLINE7
   the 0 on nine; those on four to seven things are computed inside the proof of RAYLINE7 but not stated in Coq
 - Grade: GATED, MEASURED, ARGUED

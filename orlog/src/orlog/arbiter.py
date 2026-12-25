@@ -21,15 +21,18 @@ A compiled backend that refuses the floating-point state it finds at its entry (
 FPENV-BROKEN line naming the failing bits, nothing written; DH-4) is reported for that backend as
 FPENV-BROKEN: it computed nothing, so it is neither an agreement nor a dissent.
 """
+import errno
 import hashlib
 import json
 import os
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 
 from .front import compile_bytes
 from .interp import HostStop, Interp
@@ -45,6 +48,13 @@ BACKENDS = ("python", "c99", "rust")
 C_FLAGS = ["-std=c99", "-O2", "-ffp-contract=off", "-fno-fast-math", "-Wall", "-Wno-unused-variable",
            "-Wno-unused-but-set-variable", "-Wno-unused-function"]
 RS_FLAGS = ["--edition", "2021", "-O"]
+# The C library's mathematics, named after the source in a POSIX link (POSIX's c99 utility: -l m makes the
+# interfaces of <math.h> and <fenv.h> available). glibc keeps in libm both fegetround, which the runtime calls at
+# every program's entry (DH-4), and sqrt, which clang keeps as a call under -fmath-errno (its default for a glibc
+# target), so with glibc no generated C program linked without it (measured: Debian 13, clang 19.1.7). A C library
+# that holds its mathematics itself (Windows'; argued for macOS and musl, where -lm names an empty or merged
+# library) needs no name; on Windows C_LIBS is empty. Part of the build key where it is named.
+C_LIBS = [] if os.name == "nt" else ["-lm"]
 FPENV_EXIT = 4
 FPENV_LINE = re.compile(r"orlog: FPENV-BROKEN((?: (?:ROUNDING|FTZ|DAZ|CONTRACT|TRAPS))+)\r?\n")
 
@@ -130,13 +140,20 @@ def receipt_core(b):
     return core
 
 
-def publish(path, data):
+def publish(path, data, mode=None):
     """Write a cache file whole or not at all: to a name of its own, then renamed into place. Two processes that
     build the same source write the same bytes, so whichever rename lands, the file is complete; a rename refused
-    because the file is in use leaves the copy already there."""
+    because the file is in use leaves the copy already there. With a mode, the file gets it before the rename, so a
+    copy this call places is never in place without it; a copy kept because the rename was refused stays as it was
+    (on Windows os.chmod sets only the read-only flag)."""
     tmp = "%s.tmp-%d-%s" % (path, os.getpid(), os.urandom(4).hex())
     with open(tmp, "wb") as fh:
         fh.write(data)
+    if mode is not None:
+        try:
+            os.chmod(tmp, mode)
+        except OSError:     # a file system that keeps no modes: the caller checks what it can run
+            pass
     try:
         os.replace(tmp, path)
     except OSError:
@@ -157,6 +174,7 @@ def generate(backend, low):
 
 OPS_BUDGET = 10 ** 8        # counted operations the reference may run before the host stops it (about 1-2 minutes)
 RUN_TIMEOUT = 600           # seconds a backend program may run: a wall-clock backstop, host-dependent
+START_TRIES = 20            # starts of a program the system finds busy (ETXTBSY) before that error stands: see run
 
 
 class Arbiter:
@@ -169,6 +187,7 @@ class Arbiter:
         self.c_flags = c_flags or C_FLAGS
         self.reference_patch = reference_patch
         self.runs = 0               # this arbiter's run counter, part of each run's id (DHF-2)
+        self.busy_starts = 0        # starts tried again because the program was busy (ETXTBSY): see run
         os.makedirs(workdir, exist_ok=True)
 
     def run_id(self, law_seal):
@@ -198,6 +217,8 @@ class Arbiter:
     # ------------------------------------------------ building and running
     # Every path a compiler or a compiled program sees is relative and ASCII, with the working directory set: with a
     # work folder named ØRLǪG, the C runtime's fopen on the narrow argv and the GNU linker both failed (red team E11).
+    # The one exception is the program's own path, given to the system to start it: absolute, because POSIX resolves a
+    # relative program path against the child's folder and Windows against ours.
     def build(self, backend, src, home=None, cache=None, tmp=None):
         """(command, how, key). A compiled program is keyed by its source, its flags and the compiler's
         version line, and kept with a record of the toolchain that built it and its own sha256; a cache entry whose
@@ -207,7 +228,8 @@ class Arbiter:
         cache = cache or os.path.join(home, "cache")
         os.makedirs(cache, exist_ok=True)
         ext = {"python": ".py", "c99": ".c", "rust": ".rs"}[backend]
-        flags = {"python": [], "c99": self.c_flags, "rust": RS_FLAGS}[backend]
+        # the key holds the C library the link names (after the source: see C_LIBS); on Windows there is none
+        flags = {"python": [], "c99": self.c_flags + C_LIBS, "rust": RS_FLAGS}[backend]
         tool = toolchain(backend)
         key = sha((src + "\0" + " ".join(flags) + ("\0" + tool if tool else "")).encode("utf-8"))[:24]
         name = "%s-%s" % (backend, key)
@@ -236,14 +258,18 @@ class Arbiter:
                 with open(rec_abs, "rb") as fh:
                     rec = json.loads(fh.read().decode("utf-8"))
                 if rec.get("toolchain") == tool and rec.get("exe_sha256") == file_sha(exe_abs):
-                    return [exe_rel], "cached", key
+                    if os.access(exe_abs, os.X_OK):
+                        return [exe_rel], "cached", key
+                    # POSIX: published by a build before its execute bit was kept (X_OK on Windows asks only that the
+                    # file exist); built again, and published with its bit
+                    how = "built again (the cached program had no execute bit)"
             except (OSError, ValueError, AttributeError):
                 pass
-            how = "built again (the cached program's record was missing or did not match)"
+            how = how or "built again (the cached program's record was missing or did not match)"
         if tool == "unavailable":
             raise OSError("%s: no compiler answers --version on PATH" % backend)
         if backend == "c99":
-            cmd = ["clang"] + flags + [name + ext, "-o", name + ".exe"]
+            cmd = ["clang"] + self.c_flags + [name + ext, "-o", name + ".exe"] + C_LIBS
         else:
             cmd = ["rustc"] + flags + [name + ext, "-o", name + ".exe"]
         # Build in a fresh directory inside this backend's temp folder for this run (under the system temp folder)
@@ -261,7 +287,17 @@ class Arbiter:
                 raise RuntimeError("%s build failed:\n%s" % (backend, (r.stdout + r.stderr)[-4000:]))
             with open(built, "rb") as fh:
                 program = fh.read()
-            publish(exe_abs, program)
+            mode = stat.S_IMODE(os.stat(built).st_mode)
+            # the mode alone: the program runs from the cache, never from this temp folder, which may run nothing
+            if not mode & stat.S_IXUSR:             # POSIX: a umask without the owner's execute bit
+                raise RuntimeError("%s: the compiler made %s with no execute bit for its owner (mode %o: the umask)"
+                                   % (backend, name + ".exe", mode))
+            # with the mode the compiler gave it, which follows the umask
+            publish(exe_abs, program, mode)
+            if not os.access(exe_abs, os.X_OK):     # POSIX: a rename refused kept a copy without the bit
+                raise RuntimeError("%s: the program in place, %s, cannot be executed (a rename refused kept a copy "
+                                   "without its bit, or the cache folder runs nothing)"
+                                   % (backend, os.path.basename(exe_abs)))
             record = {"toolchain": tool, "exe_sha256": sha(program)}
             publish(rec_abs, json.dumps(record, sort_keys=True).encode("ascii"))
         finally:
@@ -282,12 +318,27 @@ class Arbiter:
         if cmd[0] == sys.executable:        # the script path is relative to cwd
             args = cmd + list(names[:2]) + ([names[2]] if trace else [])
         else:
-            args = [os.path.join(cwd, cmd[0])] + cmd[1:] + list(names[:2]) + ([names[2]] if trace else [])
-        try:
-            r = subprocess.run(args, capture_output=True, env=env, cwd=cwd, timeout=self.timeout)
-        except subprocess.TimeoutExpired:   # a wall-clock backstop, reported as the host's stop, never a dissent
-            return {"exit": None, "stopped": "timeout after %d s (a wall clock: host-dependent)" % self.timeout,
-                    "stderr": "", "out": None, "receipt": None, "trace": None}
+            # absolute: POSIX resolves a relative program path against the child's folder, Windows against ours
+            prog = os.path.abspath(os.path.join(cwd, cmd[0]))
+            args = [prog] + cmd[1:] + list(names[:2]) + ([names[2]] if trace else [])
+        # POSIX: a start can be refused because the program is open for writing somewhere (ETXTBSY). One start in a
+        # race of 48 on Linux was refused so. The likely cause, argued: a child that another thread forked while
+        # publish held the file open for writing keeps that descriptor until it closes it or execs (Go's issue
+        # 22315). The file in place is whole, since publish renames it there after closing it, so the start is tried
+        # again, START_TRIES times at most (about 1.9 s of pauses in all), and then the error stands. busy_starts
+        # counts the starts tried again.
+        for attempt in range(1, START_TRIES + 1):
+            try:
+                r = subprocess.run(args, capture_output=True, env=env, cwd=cwd, timeout=self.timeout)
+                break
+            except subprocess.TimeoutExpired:   # a wall-clock backstop, reported as the host's stop, never a dissent
+                return {"exit": None, "stopped": "timeout after %d s (a wall clock: host-dependent)" % self.timeout,
+                        "stderr": "", "out": None, "receipt": None, "trace": None}
+            except OSError as e:
+                if e.errno != getattr(errno, "ETXTBSY", None) or attempt == START_TRIES:
+                    raise
+                self.busy_starts += 1
+                time.sleep(0.01 * attempt)
         res = {"exit": r.returncode, "stderr": r.stderr.decode("utf-8", "replace")[-2000:]}
         res["out"] = open(out, "rb").read() if os.path.exists(out) else None
         res["receipt"] = open(rec, "rb").read() if os.path.exists(rec) else None

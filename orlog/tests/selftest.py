@@ -28,7 +28,7 @@ from orlog import seal as SEAL  # noqa: E402
 from orlog import sema as SEMA  # noqa: E402
 from orlog import slice as SLICE  # noqa: E402
 from orlog import arbiter as ARB  # noqa: E402
-from orlog.arbiter import Arbiter, C_FLAGS, witness_artifact, parse_receipt, receipt_core  # noqa: E402
+from orlog.arbiter import Arbiter, C_FLAGS, C_LIBS, witness_artifact, parse_receipt, receipt_core  # noqa: E402
 from orlog.front import compile_bytes  # noqa: E402
 from orlog.interp import Interp  # noqa: E402
 from plants import planted  # noqa: E402  (tests/plants.py: a module copied with exact edits, in memory)
@@ -468,6 +468,24 @@ C_PLANT_REM = ("static int64_t orlp_rem(int64_t a, int64_t b, uint32_t c) {"
                " if (b == 0) orl_refuse(\"DIVISION-BY-ZERO\", c); if (b == -1) return 0; return a % b; }\n")
 
 
+LIBM_PROBE_C = (b"#include <fenv.h>\n#include <math.h>\nint main(void) {\n    volatile double x = 2.0;\n"
+                b"    return fegetround() == FE_TONEAREST && sqrt(x) > 1.0 ? 0 : 1;\n}\n")
+
+
+def libm_whole():
+    """Whether this host's C library holds fegetround and sqrt itself: a probe that calls both, linked by clang with
+    the arbiter's flags and no library named, builds."""
+    import shutil
+    import subprocess
+    d = tempfile.mkdtemp(prefix="orlog-libm-")
+    try:
+        with open(os.path.join(d, "m.c"), "wb") as fh:
+            fh.write(LIBM_PROBE_C)
+        return subprocess.run(["clang"] + C_FLAGS + ["m.c", "-o", "m.exe"], cwd=d, capture_output=True).returncode == 0
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def backend_plants(workdir, backends):
     fixture = prog("§1 Let a be -7.", "§2 Let b be 3.", "§3 Say the remainder of a by b.",
                    "§4 Say the quotient of a by -2.")
@@ -512,6 +530,30 @@ def backend_plants(workdir, backends):
         plant("c99-explicit-fma (x*x-2 fused by fma())", caught,
               "first divergent event %s, an assignment at %s: the fused and the twice-rounded x part there" % (
                   n.get("first_divergent_event"), n.get("clause")))
+
+        # The square root of a run-time Float: the generated C calls sqrt (clang keeps the call under -fmath-errno,
+        # its default for a glibc target) as well as the runtime's fegetround, and glibc keeps both in libm, which a
+        # POSIX link names after the source (C_LIBS). The plant takes the name out of the arbiter's link. Whether it
+        # can be caught is a fact of this host's C library, measured here by a probe linked with no library: where
+        # the probe links (Windows; argued for macOS and musl), the plant is an equivalent mutant, declared as such.
+        sqrt_law = prog("§1 Decimals are floats.", "§2 Let x be 0.1234567.",
+                        "§3 For each n from 1 to 3000, do the following.", "§3.1 Set x to x times x minus 2.0.",
+                        "§4 Let y be x plus 2.0.", "§5 Say the square root of y.")
+        comp, w, ref = Arbiter(workdir, backends=("c99",)).arbitrate(sqrt_law, "c-runtime-sqrt")
+        row(comp.ok and w["agreeing"] == ["c99"] and not w["build_failed"] and not w["dissenting"],
+            "c99: the square root of a run-time Float builds and agrees with the reference (the link names %s)"
+            % (" ".join(C_LIBS) or "no library"),
+            "%s agreeing %s build_failed %s" % (w["dissent_kind"], w["agreeing"], w["build_failed"]))
+        whole = libm_whole()
+        no_libm = planted(ARBITER_PY, [('C_LIBS = [] if os.name == "nt" else ["-lm"]', 'C_LIBS = []')]).Arbiter
+        comp, w, ref = no_libm(workdir, backends=("c99",)).arbitrate(sqrt_law, "plant-c-no-libm")
+        detail = " ".join(n.get("detail", "") for n in w["mismatch_notes"] or [] if n.get("kind") == "BUILD-FAILED")
+        plant("c99-link-without-libm", w["build_failed"] == ["c99"] and "fegetround" in detail,
+              "linked without libm, the run reads %s with build_failed %s%s; a probe calling fegetround and sqrt "
+              "linked with no library named %s" % (w["dissent_kind"], w["build_failed"],
+                                                  ", the link naming fegetround" if "fegetround" in detail else "",
+                                                  "here" if whole else "fails here"),
+              equivalent=whole)
 
     if "python" in backends:
         def py_quot(src):
@@ -1305,7 +1347,7 @@ def fpenv_rows(workdir, backends):
                     fh.write(src(key).encode("utf-8"))
                 exe = path[:-2 if lang == "c" else -3] + ".exe"
                 cmd = (["clang"] + C_FLAGS + flags[key] if lang == "c" else ["rustc", "--edition", "2021", "-O"]
-                       + flags[key]) + [path, "-o", exe]
+                       + flags[key]) + [path, "-o", exe] + (C_LIBS if lang == "c" else [])
                 r = subprocess.run(cmd, capture_output=True, cwd=home)
                 made[key] = exe if r.returncode == 0 and os.path.exists(exe) else None
             return made[key]
@@ -1570,10 +1612,36 @@ E21_LISTS = ["§1 Let xs be a list of 1000000 copies of 1.", "§2 Let ys be a li
 E21_UNRELEASED = "while (orl__tmp_n > mark) free(orl__tmp[--orl__tmp_n]);"
 
 
+PEAK_STARTER = ("import os, sys\n"
+                "pid = os.fork()\n"
+                "if pid == 0:\n"
+                "    try:\n"
+                "        os.chdir(sys.argv[1])\n"
+                "        fd = os.open(os.devnull, os.O_RDWR)\n"
+                "        os.dup2(fd, 1)\n"
+                "        os.dup2(fd, 2)\n"
+                "        os.execv(sys.argv[2], sys.argv[2:])\n"
+                "    finally:\n"
+                "        os._exit(127)\n"
+                "_, status, ru = os.wait4(pid, 0)\n"
+                "print(os.waitstatus_to_exitcode(status), ru.ru_maxrss)\n")
+
+
 def child_peak(cmd, cwd):
-    """(exit status, peak memory in bytes) of one child process: peak commit on Windows; elsewhere the children's
-    peak resident size, which is a maximum over every child so far (so the larger run is measured last)."""
+    """(exit status, peak memory in bytes) of one child process: peak commit on Windows; elsewhere the child's peak
+    resident size, read by os.wait4 in a small fresh interpreter (PEAK_STARTER) that starts it: at least the starter's
+    own size at its fork (about 6 MiB on Linux), never this process's. Linux counts a process's peak from the resident
+    size of the process it was forked from, so a child started by this large process would read at least this
+    process's size; and RUSAGE_CHILDREN, read before, is a maximum over every child so far. The row "the peak
+    instrument reads collatz under 32 MiB" and its plant hold this (program_rows). A program that is not there raises
+    FileNotFoundError, and one that cannot be executed here PermissionError, before anything is started."""
+    import errno
     import subprocess
+    path = cmd[0] if os.path.isabs(cmd[0]) else os.path.join(cwd, cmd[0])
+    if not os.path.exists(path):
+        raise FileNotFoundError(errno.ENOENT, "no program to start here", path)
+    if not os.access(path, os.X_OK):
+        raise PermissionError(errno.EACCES, "the program cannot be executed here", path)
     if os.name == "nt":
         import ctypes
         import ctypes.wintypes as wt
@@ -1590,10 +1658,13 @@ def child_peak(cmd, cwd):
         pmc.cb = ctypes.sizeof(PMC)
         ok = ctypes.windll.psapi.GetProcessMemoryInfo(wt.HANDLE(int(p._handle)), ctypes.byref(pmc), pmc.cb)
         return p.returncode, (pmc.PeakPagefileUsage if ok else -1)
-    import resource
-    r = subprocess.run(cmd, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    kb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-    return r.returncode, kb if sys.platform == "darwin" else kb * 1024
+    r = subprocess.run([sys.executable, "-I", "-S", "-c", PEAK_STARTER, cwd] + list(cmd), capture_output=True,
+                       text=True)
+    parts = r.stdout.split()
+    if r.returncode != 0 or len(parts) != 2:
+        raise RuntimeError("the peak starter failed (exit %d): %s" % (r.returncode, r.stderr[-500:]))
+    rc, kb = (int(x) for x in parts)
+    return rc, kb if sys.platform == "darwin" else kb * 1024
 
 
 def e21_peaks(plant, template):
@@ -1613,7 +1684,10 @@ def e21_peaks(plant, template):
         try:
             with open(os.path.join(tmp, "p.c"), "wb") as fh:
                 fh.write(src.encode("utf-8"))
-            subprocess.run(["clang"] + C_FLAGS + ["p.c", "-o", "p.exe"], cwd=tmp, capture_output=True)
+            b = subprocess.run(["clang"] + C_FLAGS + ["p.c", "-o", "p.exe"] + C_LIBS, cwd=tmp, capture_output=True,
+                               text=True)
+            if b.returncode != 0:
+                raise RuntimeError("E21: the build failed, nothing measured:\n" + (b.stdout + b.stderr)[-2000:])
             rc, pk = child_peak([os.path.join(tmp, "p.exe"), "out.bin", "receipt.txt"], tmp)
             peaks.append((rc, pk))
         finally:
@@ -1644,6 +1718,242 @@ def e21_rows(arb, backends):
     plant("c99-temporaries-never-released", caught, "with the temporaries never released, as before the repair, "
           "the text run's peak grows from %d to %d MiB and the list run's from %d to %d MiB"
           % (a // MB, b // MB, c // MB, e // MB))
+
+
+def program_rows(workdir, backends):
+    """A built program on POSIX (its execute bit, the path it is started by, a start refused as busy) and the peak
+    instrument. Each row is meant to hold on every host (run: Debian 13 and Windows); each plant is caught where its
+    defect can happen and declared equivalent where it cannot, by a fact measured or read on this host: a mode with
+    no execute bit that os.access still finds executable, or a mode that keeps its execute bit whatever chmod does
+    (Windows: a file's mode follows its name; measured by the rows); a relative program path resolved against the
+    caller's folder (Windows; Python's subprocess documentation, READ); a program held open for writing that starts
+    at once (measured by the row); and a peak read from the program's own commit (Windows). Each plant is caught
+    when its row's own test fails on the planted code."""
+    if "c99" not in backends:
+        return
+    import shutil
+    import stat
+    from orlog.lower import Lowered
+    src = ARB.generate("c99", Lowered(compile_bytes(read("examples/collatz.orl"))))
+    nt = os.name == "nt"
+
+    def fresh(tag):
+        home = os.path.join(workdir, tag + "-home")
+        shutil.rmtree(home, ignore_errors=True)
+        return home
+
+    def start(a, home, tag):
+        """Build into home, then start the program: (how, 'exit N'), or (how, 'raised ErrorName')."""
+        try:
+            cmd, how, _ = a.build("c99", src, home)
+        except RuntimeError as e:
+            return "build raised RuntimeError: %s" % str(e)[:160], "not started"
+        try:
+            r = a.run(cmd, tag, cwd=home)
+            return how, "exit %s" % r["exit"]
+        except OSError as e:
+            return how, "raised %s" % type(e).__name__
+
+    def bit_off(home):
+        """A first build, then the program's execute bits taken off, as a build before this change left it; whether
+        this host still finds it executable."""
+        cmd = Arbiter(workdir, backends=("c99",)).build("c99", src, home)[0]
+        exe = os.path.join(home, cmd[0])
+        os.chmod(exe, 0o644)
+        return os.access(exe, os.X_OK)
+
+    # (1) a cached program found without its execute bit is built again
+    home = fresh("prog-bit")
+    kept = bit_off(home)
+    how, res = start(Arbiter(workdir, backends=("c99",)), home, "prog-bit")
+
+    def rebuilt_ok(how, res, kept):
+        want = "cached" if kept else "built again (the cached program had no execute bit)"
+        return how == want and res == "exit 0"
+    row(rebuilt_ok(how, res, kept), "arbiter: a cached program whose execute bits were taken off starts: built "
+        "again with its bit where the mode holds one, cached where it holds none (Windows)", "%s; %s" % (how, res))
+    served = planted(ARBITER_PY, [
+        ('                    if os.access(exe_abs, os.X_OK):\n'
+         '                        return [exe_rel], "cached", key\n',
+         '                    return [exe_rel], "cached", key\n')]).Arbiter
+    home = fresh("plant-prog-bit")
+    kept = bit_off(home)
+    how, res = start(served(workdir, backends=("c99",)), home, "plant-prog-bit")
+    plant("cached-program-served-without-bit", not rebuilt_ok(how, res, kept), "with a matching record served as "
+          "cached whatever its bits, the build reads %s and the start %s" % (how, res), equivalent=kept)
+    modeless = planted(ARBITER_PY, [("            os.chmod(tmp, mode)\n", "            pass\n")]).Arbiter
+    home = fresh("plant-prog-mode")
+    kept = bit_off(home)
+    how, res = start(modeless(workdir, backends=("c99",)), home, "plant-prog-mode")
+    plant("publish-without-mode", not rebuilt_ok(how, res, kept), "with no mode set by publish, the build reads %s "
+          "and the start %s" % (how, res), equivalent=kept)
+
+    # (2) the compiler's output without its owner's execute bit (a umask such as 0177; made here in memory, by a
+    # chmod before the check) fails the build, and says so
+    nobit = [("            mode = stat.S_IMODE(os.stat(built).st_mode)\n",
+              "            os.chmod(built, 0o600)      # the row's condition, made in memory\n"
+              "            mode = stat.S_IMODE(os.stat(built).st_mode)\n")]
+    fd, probe = tempfile.mkstemp(suffix=".exe")     # where build() makes its temporary folder (tmp=None)
+    os.close(fd)
+    os.chmod(probe, 0o600)
+    bitless = not stat.S_IMODE(os.stat(probe).st_mode) & stat.S_IXUSR
+    os.remove(probe)
+    how, res = start(planted(ARBITER_PY, nobit).Arbiter(workdir, backends=("c99",)), fresh("prog-nobit"), "prog-nobit")
+
+    def nobit_ok(how, res):
+        return ("no execute bit for its owner" in how and res == "not started") if bitless else (
+            how == "built" and res == "exit 0")
+    row(nobit_ok(how, res), "arbiter: a compiler's output with no execute bit for its owner (mode 600) fails the "
+        "build, which names "
+        "the umask; where a mode keeps the bit whatever chmod does (Windows) the program builds and starts",
+        "%s; %s" % (how, res))
+    pre = planted(ARBITER_PY, nobit + [("            if not mode & stat.S_IXUSR:", "            if False:")]).Arbiter
+    how, res = start(pre(workdir, backends=("c99",)), fresh("plant-prog-nobit"), "plant-prog-nobit")
+    plant("compiler-output-bit-unchecked", not nobit_ok(how, res), "with no check of the compiler's output, the "
+          "build reads %s; the start %s" % (how, res), equivalent=not bitless)
+
+    # (3) a copy kept without its bit when the rename is refused fails the build, never the start
+    refusing = [('def publish(path, data, mode=None):',
+                 'def _refused_replace(tmp, path):\n    if path.endswith(".exe"):\n'
+                 '        raise PermissionError(13, "the rename is refused (a row\'s condition, made in memory)",\n'
+                 '                              path)\n'
+                 '    os.replace(tmp, path)\n\n\ndef publish(path, data, mode=None):'),
+                ('        os.replace(tmp, path)\n', '        _refused_replace(tmp, path)\n')]
+    home = fresh("prog-kept")
+    kept = bit_off(home)
+    how, res = start(planted(ARBITER_PY, refusing).Arbiter(workdir, backends=("c99",)), home, "prog-kept")
+
+    def kept_ok(how, res, kept):
+        return (how == "cached" and res == "exit 0") if kept else (
+            "cannot be executed (a rename refused" in how and res == "not started")
+    row(kept_ok(how, res, kept), "arbiter: when the rename is refused and a copy without its execute bit stays in "
+        "place, the build fails (the arbitration reads a failed build as BUILD-FAILED), and nothing is started; "
+        "where the mode holds no execute bit (Windows) the copy is cached and starts", "%s; %s" % (how, res))
+    unchecked = planted(ARBITER_PY, refusing + [('            if not os.access(exe_abs, os.X_OK):     # POSIX: a '
+                                                 'rename refused', '            if False:     # POSIX: a rename '
+                                                 'refused')]).Arbiter
+    home = fresh("plant-prog-kept")
+    kept = bit_off(home)
+    how, res = start(unchecked(workdir, backends=("c99",)), home, "plant-prog-kept")
+    plant("kept-copy-without-bit-unchecked", not kept_ok(how, res, kept), "with no check after the copy is put in "
+          "place, the build reads %s and the start %s" % (how, res), equivalent=kept)
+
+    # (4) a relative work folder: the program is started by its absolute path
+    def from_relative(a, tag):
+        """Build into a fresh folder named relative to this process's folder, and run there: (folder, outcome)."""
+        home = fresh(tag)
+        try:
+            rel = os.path.relpath(home)
+        except ValueError:          # Windows: another drive has no relative path; the plant is equivalent there
+            rel = home
+        cmd = a.build("c99", src, rel)[0]
+        try:
+            return rel, "exit %s" % a.run(cmd, tag, cwd=rel)["exit"]
+        except OSError as e:
+            return rel, "raised %s" % type(e).__name__
+    rel, res = from_relative(Arbiter(workdir, backends=("c99",)), "prog-rel")
+
+    def rel_ok(rel, res):
+        return res == "exit 0" and (nt or not os.path.isabs(rel))
+    row(rel_ok(rel, res), "arbiter: a program built into a relative folder and "
+        "run there starts (its path is given absolute)", "work folder %s; %s" % (rel, res))
+    joined = planted(ARBITER_PY, [("prog = os.path.abspath(os.path.join(cwd, cmd[0]))",
+                                   "prog = os.path.join(cwd, cmd[0])")]).Arbiter
+    rel, res = from_relative(joined(workdir, backends=("c99",)), "plant-prog-rel")
+    plant("program-path-relative", not rel_ok(rel, res), "with the program's path joined to the relative folder, "
+          "as on main, the start %s" % res, equivalent=nt)
+
+    # (5) a start the system refuses because the program is open for writing somewhere (ETXTBSY) is tried again.
+    # Whether this host refuses such a start that way is measured first, by starting the program once while this
+    # process holds it open.
+    import errno
+    import subprocess
+    import threading
+    import time
+    home = fresh("prog-busy")
+    cmd = Arbiter(workdir, backends=("c99",)).build("c99", src, home)[0]
+    exe = os.path.abspath(os.path.join(home, cmd[0]))
+    with open(exe, "ab"):
+        try:
+            subprocess.run([exe, "busy.out", "busy.receipt"], cwd=home, capture_output=True)
+            seen = "started"
+        except OSError as e:
+            seen = errno.errorcode.get(e.errno, str(e.errno))
+    busy = seen == "ETXTBSY"
+
+    def outcome(a, tag, out):
+        try:
+            out["res"] = "exit %s" % a.run(cmd, tag, cwd=home)["exit"]
+        except OSError as e:
+            out["res"] = "raised %s (%s)" % (type(e).__name__, errno.errorcode.get(e.errno, e.errno))
+
+    def held_start(arbiter_cls, tag):
+        """Where the host refuses a start as busy, start the program while this process holds it open for writing,
+        until the arbiter has tried a start again or given up (10 s at most), then close it; else start it at once.
+        (outcome, the starts tried again)."""
+        a, out = arbiter_cls(workdir, backends=("c99",)), {}
+        if not busy:
+            outcome(a, tag, out)
+            return out["res"], a.busy_starts
+        with open(exe, "ab") as fh:
+            t = threading.Thread(target=outcome, args=(a, tag, out))
+            t.start()
+            limit = time.time() + 10
+            while a.busy_starts == 0 and t.is_alive() and time.time() < limit:
+                time.sleep(0.002)
+            fh.close()
+            t.join()
+        return out.get("res", "no outcome"), a.busy_starts
+
+    def busy_ok(res, again):
+        return res == "exit 0" and (again >= 1 or not busy)
+    res, again = held_start(Arbiter, "prog-busy")
+    if busy:
+        row(busy_ok(res, again), "arbiter: a program the system finds busy at its start (ETXTBSY: this "
+            "process holds it open for writing until a start has been refused and tried again) starts once it is "
+            "free", "%s; starts tried again: %d" % (res, again))
+    else:
+        row(busy_ok(res, again), "arbiter: the busy-start row holds nothing here: this host reports %s, not "
+            "ETXTBSY, for a program open for writing; the program starts" % seen, res)
+    once = planted(ARBITER_PY, [("START_TRIES = 20 ", "START_TRIES = 1 ")]).Arbiter
+    res, again = held_start(once, "plant-prog-busy")
+    plant("busy-start-not-tried-again", not busy_ok(res, again), "with one try, under the row's hold, the start %s "
+          "(starts tried again: %d)" % (res, again), equivalent=not busy)
+
+    # (6) the peak instrument does not read this process's peak: a program that allocates little, started while this
+    # process holds 128 MiB it has written, reads under 32 MiB. The plant is main's reading on POSIX, planted in a
+    # copy of this module (d1cf4aa, tests/selftest.py: the children's peak, read after a start from this process).
+    MB = 1 << 20
+    home = fresh("prog-peak")
+    cmd = Arbiter(workdir, backends=("c99",)).build("c99", src, home)[0]
+    exe = os.path.abspath(os.path.join(home, cmd[0]))
+    mains = planted("tests/selftest.py", [(
+        "    r = subprocess.run([sys.executable, \"-I\", \"-S\", \"-c\", PEAK_STARTER, cwd] + list(cmd), "
+        "capture_output=True,\n"
+        "                       text=True)\n"
+        "    parts = r.stdout.split()\n"
+        "    if r.returncode != 0 or len(parts) != 2:\n"
+        "        raise RuntimeError(\"the peak starter failed (exit %d): %s\" % (r.returncode, r.stderr[-500:]))\n"
+        "    rc, kb = (int(x) for x in parts)\n"
+        "    return rc, kb if sys.platform == \"darwin\" else kb * 1024\n",
+        "    import resource\n"
+        "    r = subprocess.run(cmd, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+        "    kb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss\n"
+        "    return r.returncode, kb if sys.platform == \"darwin\" else kb * 1024\n")]).child_peak
+    ballast = b"\x01" * (128 * MB)
+    try:
+        rc, pk = child_peak([exe, "p.out", "p.receipt"], home)
+        prc, ppk = mains([exe, "p.out", "p.receipt"], home)
+    finally:
+        del ballast
+    def peak_ok(rc, pk):
+        return rc == 0 and 0 < pk < 32 * MB
+    row(peak_ok(rc, pk), "memory: the peak instrument reads collatz under 32 MiB, started while this "
+        "process held 128 MiB more (%.1f MiB: the program's peak, or on POSIX the starter's own size if larger)"
+        % (pk / MB), "exit %d" % rc)
+    plant("peak-read-from-the-parent", not peak_ok(prc, ppk), "with main's reading planted (the children's peak "
+          "after a start from this process, which also holds every earlier child's peak) the same program reads "
+          "%.1f MiB" % (ppk / MB), equivalent=nt)
 
 
 SPEC_CODE_RE = re.compile(r"`([A-Z][A-Z0-9-]+)`")
@@ -2985,6 +3295,7 @@ def main():
     e21_rows(arb, backends)
     law_plants(arb)
     backend_plants(workdir, backends)
+    program_rows(workdir, backends)
     reference_dissent_plant(workdir, backends)
     ledger_rows(workdir, backends)
     dh5_rows(arb, workdir, backends)
