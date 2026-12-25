@@ -18,7 +18,7 @@
 # check_sweep.py as a process: usage errors, and two runs that end before a program is started or at its start. R01
 # reads the tree's own tools/ci/SWEEP-SOURCE.txt.
 #
-# Cases, one line each, held to tools/ci/tests/PREDICTIONS-check_sweep.txt (frozen before the first run): "<case> |
+# Cases, one line each, held to PREDICTIONS-check_sweep.txt, -2 and -3 beside it (each frozen before its run): "<case> |
 # <outcome> | <detail> | <what>". HELD: the check exits 0 and its last line is HELD with the detail as its closing
 # parenthesis ("-": any); FAILED: it exits 1, its last line is FAILED and the rows that fail are exactly those the
 # detail names (comma-separated); USAGE: exit 2 and no verdict line; ok (R01): the declared input reads with no
@@ -50,6 +50,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CHECK = os.path.join(ROOT, 'tools', 'ci', 'check_sweep.py')
 DECLARED = os.path.join(ROOT, 'tools', 'ci', 'SWEEP-SOURCE.txt')
 PRED = os.path.join(HERE, 'PREDICTIONS-check_sweep.txt')
+PRED2 = os.path.join(HERE, 'PREDICTIONS-check_sweep-2.txt')   # round 2
+PRED3 = os.path.join(HERE, 'PREDICTIONS-check_sweep-3.txt')
 ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 ROW = re.compile(r'  (\S.*?) +(ok|FAIL)  (.*)')
 N = 4294967296
@@ -388,6 +390,29 @@ def cases():
     chk('P59', host={'out_edit': {'cc2-O2-frozen': outs('| as expected', '| NOT AS EXPECTED')}})
     chk('P60', host={'out_edit': {'cc1-O0-frozen': outs(' | from hand transcription: 0', '')}})
     chk('P62', cc=['gcc'], host={'inert': True})
+    # round 2 (PREDICTIONS-check_sweep-2.txt): faults that some one-place changes of the script let pass
+    chk('P63', host={'add': {'cc1-O2-frozen.o': ['{evex} vfmadd231sd %xmm2,%xmm1,%xmm0']}})
+    chk('P64', host={'add': {'cc2-O2-frozen.o': ['data16 vfmadd231sd %xmm2,%xmm1,%xmm0']}})
+    chk('P65', host={'add': {'cc2-O0-never-step.o': ['rex.W fldt 0x10(%rsp)']}})
+    chk('P66', host={'add': {'cc1-O0-frozen.o': ['cs vfmsub213sd 0x0(%rip),%xmm1,%xmm0']}})
+    chk('P67', host={'add': {'cc1-O2-never-step.o': ['unknown %st(1),%rax']}})
+    chk('P68', host={'out_edit': {'cc1-O2-frozen': outs('floor32 inputs', 'ceil32  inputs')}})
+    chk('P69', host={'out_edit': {'cc2-O0-frozen': outs('inputs 4294967296 |', 'inputs 4294967296 or so |')}})
+    chk('P70', host={'out_edit': {'cc1-O0-frozen': outs('from host floorf: 0 |', 'from host floorf: 0 of 5 |')}})
+    chk('P71', host={'out_edit': {'cc2-O2-never-step': outs('host at 0x80000000\n', 'host at 0x80000000 more\n')}})
+    twice = {'P72': 'alpha path src/alpha.c\n', 'P73': 'alpha frozen sha256 %s\n' % SHA_A,
+             'P74': 'alpha frozen verdict SWEEP2 HELD\n', 'P75': 'alpha frozen expect floor32 0 1\n',
+             'P76': 'alpha frozen define WANT_F=0\n', 'P77': 'alpha frozen source frozen\n',
+             'P81': 'alpha run frozen\n'}
+    for cid, line in twice.items():
+        chk(cid, edits=[sub(line, line + line)])
+    chk('P78', edits=[sub('alpha path src/alpha.c\n', 'alpha path src/alpha.c more\n')])
+    chk('P79', edits=[sub("'s declared input\n", "'s declared input\x01\n")])
+    chk('P80', edits=[sub('alpha fields 4', 'alpha fields 0')])
+    chk('P82', edits=[sub('alpha never-step sha256 %s' % SHA_A2, 'alpha never-step sha256 %s' % SHA_A2[:-1])])
+    # after a second reading (PREDICTIONS-check_sweep-3.txt)
+    chk('P83', host={'out_edit': {'cc1-O0-frozen': outs('inputs 4294967296', 'inputs ' + '9' * 5000)}})
+    chk('P84', host={'out_edit': {'cc1-O0-frozen': outs('host floorf: 0', 'host floorf: ' + '9' * 5000)}})
     # decoys: changes the check must not see
     chk('D01', edits=[sub('use alpha\n', '\n# a comment\n\nuse alpha\n'), beta_first])
     chk('D02', files={'src/beta.c': None})
@@ -406,6 +431,14 @@ def cases():
     c['U06'] = dict(kind='cli', args=['--root', '{root}', '--input', '../input.txt', '--cc', 'gcc', '--work',
                                       '{work}'])
     c['U07'] = dict(kind='cli', args=['--root', '{root}', '--input', 'input.txt', '--work', '{work}'])
+    c['U08'] = dict(kind='cli', args=['--root', '{root}/input.txt', '--input', 'input.txt', '--cc', 'gcc', '--work',
+                                      '{work}'])
+    c['U09'] = dict(kind='cli', args=['--root', '{root}', '--input', 'input.txt', '--cc', 'gcc', '--work',
+                                      '{full}/stale.o/work'])
+    c['U10'] = dict(kind='cli', args=['--root', '{root}', '--input', 'input.txt', '--cc', 'gcc', '--work', '{work}',
+                                      '--jobs', '01'])
+    c['U11'] = dict(kind='cli', args=['--root', '{root}', '--input', 'input.txt', '--cc', 'gcc', '--work', '{work}',
+                                      '--timeout', '1' * 5000])
     c['C01'] = dict(kind='cli', args=['--root', '{root}', '--input', 'input.txt', '--cc', '{nocc}', '--work',
                                       '{work}'], files={'src/alpha.c': SRC_A + b'\n'})
     c['C02'] = dict(kind='cli', args=['--root', '{root}', '--input', 'input.txt', '--cc', '{nocc}', '--work',
@@ -416,8 +449,10 @@ def cases():
 
 def read_predictions():
     preds, problems = {}, []
-    with open(PRED, 'rb') as fh:
-        lines = fh.read().decode('utf-8').split('\n')
+    lines = []
+    for path in (PRED, PRED2, PRED3):
+        with open(path, 'rb') as fh:
+            lines += fh.read().decode('utf-8').split('\n')
     for n, line in enumerate(lines, 1):
         if not line or line.startswith('#') or line.startswith('mutant | '):
             continue

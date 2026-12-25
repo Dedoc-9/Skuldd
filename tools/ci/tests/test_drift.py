@@ -7,30 +7,38 @@
 #   python3 -B tools/ci/tests/test_drift.py
 #
 # The fixture, built in the temporary folder with git's own configuration files switched off (no user, system or
-# global setting can sign, convert or hook a commit): an origin repository whose main is c0, four branches one commit
-# past it and a tag; then, per case, a Skuldd tree of its own. Cases, one line each, held to
-# tools/ci/tests/PREDICTIONS-drift.txt (frozen before the first run): the exit code, the exact set of rows that fail,
-# the verdict, a text the output must hold and a text it must not hold. The plants the drift guard is for: a changed
+# global setting can sign, convert or hook a commit): an origin repository whose main is c0, five branches one commit
+# past it, main as a remote branch too, and a tag; a copy with refs/replace, one with info/grafts; per case, a Skuldd
+# tree of its own. Cases, one line each, held to tools/ci/tests/PREDICTIONS-drift.txt, -2, -3 and -4 (each frozen before
+# the first run of its cases; no case id is in two of them): the exit code, the exact set of rows that fail, the
+# verdict, a text the output must hold and a text it must not hold. The plants the drift guard is for: a changed
 # origin file (H02), an added origin file (H03), a changed, an added and a removed Skuldd file (P01 to P03), a pin on
-# a side branch (P11), a re-pin without its rows (P12). C05 and O02 write the two names with their diacritics.
-# Two rows besides the cases:
+# a side branch (P11), a re-pin without its rows (P12). C05 and O02 write the two names with their diacritics. The
+# later files' cases: a row or a note that a reader sees and the script does not, or the other way round (E); git
+# missing (F); faults, and honest forms, that the first file has no case for (N).
+# Four rows besides the cases:
 #   predictions  every case defined here is predicted, and every prediction line parses
 #   grammar      the classification grammar of tools/ci/drift.py and tools/check_manifests.py (row M4) is the same:
-#                each of SECTION, HEADING, ROW, HEADER, SEPARATOR, RULING_ID and CLASSES, compared as pattern text
-#                (each file is loaded as a module from its path; neither runs its main)
+#                each of HIDING, SECTION, HEADING, ROW, HEADER, SEPARATOR, RULING_ID and CLASSES, compared as pattern
+#                text (each file is loaded as a module from its path; neither runs its main)
+#   paths        an error that names a file under the tree or under the clone is printed without either's path
+#   closed       a folder of the copy that cannot be listed is an error, not a gap (a stand-in for such a folder)
 # What a pass shows: on this git and this Python, the script tells each planted drift from the honest twin, as
 # predicted, and the two scripts read one grammar. What it does not show: GitHub's clone of the real originals, the
 # real tree's rows (the drift workflow runs the script on them), or a fixture larger than a handful of files.
 # Last line: "TEST drift HELD: n of n cases" (exit 0) or "TEST drift FAILED: k of n cases failed" (exit 1); exit 2
 # on a usage error (this test takes no option).
+import contextlib
 import hashlib
 import importlib.util
+import io
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 
 sys.dont_write_bytecode = True
 try:
@@ -42,7 +50,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 TOOL = os.path.join(ROOT, 'tools', 'ci', 'drift.py')
 MANIFESTS_CHECK = os.path.join(ROOT, 'tools', 'check_manifests.py')
-PRED = os.path.join(HERE, 'PREDICTIONS-drift.txt')
+PRED = tuple(os.path.join(HERE, 'PREDICTIONS-drift%s.txt' % n) for n in ('', '-2', '-3', '-4'))
 VERDICT = re.compile(r'DRIFT (HELD|ORIGIN AHEAD|FAILED)\b')
 ROWLINE = re.compile(r'^  (D[1-6]) +(ok|FAIL) ')
 C0 = {'a.txt': b'alpha\n', 'c.txt': b'gamma\n', 'dir/b.txt': b'beta\n',
@@ -52,7 +60,7 @@ EDITED = b'alpha edited\n'
 SECTION = '## Drift classification (SY-2)\n\n| File | sha256 before | sha256 after | Class |\n|---|---|---|---|\n'
 VERDANDI_D = 'Ver\u00f0andi'
 ORLOG_D = '\u00d8rl\u01ebg'
-GRAMMAR = ('SECTION', 'HEADING', 'ROW', 'HEADER', 'SEPARATOR', 'RULING_ID', 'CLASSES')
+GRAMMAR = ('HIDING', 'SECTION', 'HEADING', 'ROW', 'HEADER', 'SEPARATOR', 'RULING_ID', 'CLASSES')
 
 
 def sha(b):
@@ -107,6 +115,22 @@ class Fixture:
             raise RuntimeError('the outer repository\'s commit is not c0')
         os.makedirs(os.path.join(tmp, 'plain'))
         os.makedirs(os.path.join(tmp, 'empty'))
+        # for the later files: a branch without c.txt, main as a remote branch too, and a copy that replaces a blob
+        self.git('checkout', '-q', '-b', 'gone', self.c0)
+        self.git('rm', '-q', 'c.txt')
+        self.gone = self.commit({}, 'gone')
+        self.git('checkout', '-q', 'main')
+        self.git('update-ref', 'refs/remotes/origin/main', self.c0)
+        self.replaced = os.path.join(tmp, 'replaced')
+        shutil.copytree(self.origin, self.replaced)
+        blob = self.git('rev-parse', self.c0 + ':a.txt').stdout.decode().strip()
+        wb(os.path.join(tmp, 'edited.txt'), EDITED)
+        new = self.git('hash-object', '-w', os.path.join(tmp, 'edited.txt'), where=self.replaced)
+        new = new.stdout.decode().strip()
+        self.git('replace', blob, new, where=self.replaced)
+        self.grafted = os.path.join(tmp, 'grafted')      # a copy whose main has the side branch behind it
+        shutil.copytree(self.origin, self.grafted)
+        wb(os.path.join(self.grafted, '.git', 'info', 'grafts'), ('%s %s\n' % (self.c0, self.side)).encode())
 
     def git(self, *args, where=None):
         p = subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', 'core.hooksPath=' + self.nohooks] + list(args),
@@ -224,11 +248,93 @@ def cases(fx):
     }
 
 
+def edited(root, name, change):
+    """root, after the bytes of its file name went through change."""
+    path = os.path.join(root, name)
+    with open(path, 'rb') as fh:
+        data = fh.read()
+    wb(path, change(data))
+    return root
+
+
+def without(root, name):
+    """root, without its file or folder name."""
+    path = os.path.join(root, name)
+    shutil.rmtree(path) if os.path.isdir(path) else os.remove(path)
+    return root
+
+
+def more_cases(fx):
+    """The cases of the later predictions files, as cases() gives the first file's."""
+    def v(root, later='main', origin=fx.origin):
+        return ['--root', root, '--part', 'verdandi', '--origin', origin, '--later', later]
+    sk, man, log = fx.skuldd, 'MANIFEST.verdandi.txt', 'CHANGES-AFTER-IMPORT.md'
+    a0, ae, other, only = sha(C0['a.txt']), sha(EDITED), sha(b'other\n'), 'SKULDD-ONLY BY RULING C2 (b)'
+    good, late = row('verdandi/a.txt', a0, ae, only), row('verdandi/a.txt', a0, other, only)
+    ed = {'a.txt': EDITED}
+    note = 'Re-pin 2026-11-21: `verdandi/` pinned at commit %s, tree %s'
+    repinned = row('verdandi/c.txt', sha(b'gamma\n'), sha(b'gamma 2\n'), 'RE-PIN ' + fx.repin) + \
+        row('verdandi/d.txt', 'absent', sha(b'delta\n'), 'RE-PIN ' + fx.repin)
+    second = '| `verdandi/` | the test origin | commit %s, tree %s | 4 | none |\n' % (fx.side, fx.tree(fx.side))
+    line = lambda text: (lambda data: data + text)
+    options = v(sk('N17'))
+    return {
+        'E01': v(sk('E01', copy=ed, changes='<!--\n' + SECTION + good + '-->\n')),
+        'E02': v(sk('E02', copy=ed, changes=SECTION + '\n```\n' + good + '```\n')),
+        'E03': v(sk('E03', copy=ed, changes=SECTION + good + ' ' + late)),
+        'E04': v(sk('E04', copy=ed, changes=SECTION + good + late[2:])),
+        'E05': v(sk('E05', notes=note % ('ab' * 20, 'cd' * 20) + '\n')),
+        'E06': v(sk('E06', notes=note % (fx.repin, 'cd' * 20) + ', the merge of #1.\n')),
+        'E07': v(sk('E07', base='repin', notes='<!--\n' + note % (fx.repin, fx.tree(fx.repin)) + '. A test.\n-->\n',
+                    changes=SECTION + repinned), 'repin'),
+        'E08': v(sk('E08', copy=ed, changes=SECTION + good + '\n### More\n\n| `verdandi/c.txt` | x | y |\n')),
+        'E09': v(sk('E09', copy=ed, changes=SECTION + good + '\n ' + SECTION + late)),
+        'E10': v(sk('E10', copy=ed, manifest={'verdandi/a.txt': ae}), origin=fx.replaced),
+        'E11': v(sk('E11', copy=ed, changes=SECTION + good + '\n## Another section\n\n ' + SECTION + late)),
+        'E12': v(sk('E12', notes='- ' + note % (fx.repin, fx.tree(fx.repin)) + '. A test.\n')),
+        'E13': v(sk('E13', changes='\nIt went from 12 --> 34.\n')),
+        'E14': v(sk('E14', notes='1. ' + note % ('ab' * 20, 'cd' * 20) + '. A test.\n')),
+        'E15': v(sk('E15', notes='_' + note % ('ab' * 20, 'cd' * 20) + '. A test._\n')),
+        'E16': v(sk('E16', base='side'), origin=fx.grafted),
+        'F01': v(sk('F01')),
+        'N01': v(sk('N01', copy=ed, changes=SECTION + good + '| `verdandi/c.txt` | x | y |\n')),
+        'N02': v(sk('N02', copy=ed, changes=SECTION + row('verdandi/a.txt', other, ae, only))),
+        'N03': v(edited(sk('N03'), 'PROVENANCE.md', line(second.encode()))),
+        'N04': v(edited(sk('N04'), man, line(b'a' * 63 + b'  verdandi/x\n'))),
+        'N05': v(edited(sk('N05'), man, line(b'a' * 64 + b'  kernel/x\n'))),
+        'N06': v(edited(sk('N06'), man, lambda data: data + data.split(b'\n')[0] + b'\n')),
+        'N07': v(edited(sk('N07'), man, line(b'a' * 64 + b' verdandi/x\n'))),
+        'N08': v(sk('N08', copy={REC: b'{"host": 2}\n'}, changes=SECTION + row(
+            'verdandi/kernel/attest/rec-<host>.json', sha(C0[REC]), sha(b'{"host": 2}\n'), only))),
+        'N09': v(sk('N09', copy={'c.txt': None}, notes=note % (fx.gone, fx.tree(fx.gone)) + '. A test.\n',
+                    changes=SECTION + row('verdandi/c.txt', sha(b'gamma\n'), 'removed', 'RE-PIN ' + fx.gone)), 'gone'),
+        'N10': v(edited(sk('N10'), man, line(b'\xff\n'))),
+        'N11': v(without(sk('N11'), log)),
+        'N12': v(without(sk('N12'), 'verdandi')),
+        'N13': v(sk('N13'), origin=os.path.join(fx.tmp, 'no-such-folder')),
+        'N14': v(sk('N14'), 'refs/remotes/origin/main'),
+        'N15': v(sk('N15'), 'no-such-branch'),
+        'N16': v(sk('N16', copy=ed, changes=SECTION + good + row('verdandi/a.txt', a0, a0, 'RE-PIN ' + fx.c0))),
+        'N17': options[2:],
+        'N18': options[:2] + options[4:],
+        'N19': options[:4] + options[6:],
+        'N20': options[:6],
+        'N21': v(sk('N21', copy={'build/x.txt': b'x\n'})),
+        'N22': v(edited(sk('N22', copy=ed, changes=SECTION + good), log, lambda data: data.replace(b'\n', b'\r\n'))),
+        'N23': v(sk('N23', copy=ed, changes=SECTION.replace('Drift classification', 'Another') + good)),
+        'N24': v(sk('N24', copy=ed, changes=SECTION + row('verdandi/a.txt', a0, ae, only + ' maybe'))),
+        'N25': v(sk('N25'), fx.c0[:7]),
+        'N26': v(sk('N26'), 'FETCH_HEAD'),
+    }
+
+
 def predictions():
     preds, probs = {}, []
-    with open(PRED, 'rb') as fh:
-        for n, line in enumerate(fh.read().decode('utf-8').split('\n'), 1):
-            if not line or line.startswith('#'):
+    for name in PRED:
+        with open(name, 'rb') as fh:
+            text = fh.read().decode('utf-8')
+        for n, line in enumerate(text.split('\n'), 1):
+            if not line or line.startswith(('#', 'mutant |')):
                 continue
             parts = line.split(' | ')
             if len(parts) != 7 or parts[0] in preds or parts[1] not in ('0', '1', '2', '3') or \
@@ -288,6 +394,43 @@ def grammar():
     return True, '%d names, each the same in both scripts' % len(GRAMMAR)
 
 
+def no_path():
+    """(ok, detail): what drift.py prints for an error that names a file of the tree or of the clone."""
+    top = 'C:\\some where\\' if os.name == 'nt' else '/some where/'
+    a = types.SimpleNamespace(root=top + 'skuldd', origin=top + 'origin')
+    told = io.StringIO()
+    try:
+        tool = load('skuldd_drift_errors', TOOL)
+        with contextlib.redirect_stdout(told):
+            for path in (a.root, a.origin):
+                tool.unread(PermissionError(13, 'Permission denied', os.path.join(path, 'dir', 'a.txt')), a)
+    except (OSError, SyntaxError, ImportError, AttributeError) as e:
+        return False, 'the error could not be printed (%s)' % type(e).__name__
+    out = told.getvalue()
+    ok = 'some where' not in out and out.count('a.txt') == 2 and '<root>' in out and '<origin>' in out
+    return ok, 'the file is named from the top of its folder' if ok else 'printed: %s' % out.replace('\n', ' / ')[:160]
+
+
+def closed(root):
+    """(ok, detail): what drift.py's walk of the copy makes of a folder that nobody may list."""
+    wb(os.path.join(root, 'verdandi', 'closed', 'x.txt'), b'x\n')
+    scandir = os.scandir
+
+    def scan(path='.'):
+        if os.path.basename(os.fspath(path)) == 'closed':
+            raise PermissionError(13, 'Permission denied', path)
+        return scandir(path)
+    tool = load('skuldd_drift_closed', TOOL)
+    try:
+        os.scandir = scan
+        tool.tree_files(root, 'verdandi')
+    except PermissionError:
+        return True, 'the walk stops there'
+    finally:
+        os.scandir = scandir
+    return False, 'the walk goes on in silence'
+
+
 def main(argv):
     if argv:
         sys.stderr.write('test_drift.py: usage error: this test takes no option\n')
@@ -297,16 +440,19 @@ def main(argv):
     results = []
     try:
         fx = Fixture(tmp)
-        defined = cases(fx)
+        defined = dict(cases(fx), **more_cases(fx))
         same = set(defined) == set(preds)
         results.append(('predictions', not probs and same, '; '.join(probs) if probs else
                         '%d cases, each predicted' % len(defined) if same else
                         'the cases defined here and the predicted ones differ'))
         results.append(('grammar',) + grammar())
+        results.append(('paths',) + no_path())
+        results.append(('closed',) + closed(fx.skuldd('CLOSED')))
         for cid in sorted(defined):
             if cid not in preds:
                 continue
-            p = subprocess.run([sys.executable, '-B', TOOL] + defined[cid], cwd=tmp, env=fx.env,
+            env = dict(fx.env, PATH=os.path.join(tmp, 'empty')) if cid == 'F01' else fx.env   # F01: no git to be found
+            p = subprocess.run([sys.executable, '-B', TOOL] + defined[cid], cwd=tmp, env=env,
                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=600)
             out = (p.stdout + b'\n' + p.stderr).decode('utf-8', 'replace').replace('\r', '')
             bad = judge(preds[cid], p.returncode, out)

@@ -1,0 +1,18 @@
+# Predictions for tools/ci/tests/test_check_manifests.py, second file. Written by the assistant on 2026-12-24, after the
+# first run of the first file's cases and before the first run of these. That file's cases came out as predicted, but
+# for U07 and closed, which showed two faults of the script that were repaired then. Its line on the old script named
+# H11, which holds there: the old script did leave out folders named out5 (drift.py's header said that it did not). The
+# line is given anew below. These cases were chosen from the one-word changes of the script that the first ones let pass.
+# case | outcome | rows that fail, or - | the output holds, or - | the output does not hold, or - | what the tree is
+H14 | HELD | - | 1 changed and listed | - | H02, its table row written without blanks
+H15 | HELD | - | 1 file(s) of orlog/ and verdandi/ differ | - | H03, then a level-1 heading and a table of another form
+H16 | HELD | - | 0 file(s) of orlog/ and verdandi/ differ | HOSTX | a record taken away by a re-pin, its row writing <host>
+H17 | HELD | - | 9 unchanged, 0 changed and listed | - | the script itself in the tree, listed, run without an argument
+H18 | HELD | - | - | - | a folder __pycache__ at the top
+R26 | RED | M5 | its last table row | - | H03, then a RE-PIN row of the file that gives its import bytes
+S09 | RED | M2,M4,M5 | a file of a copy | HOSTX | an orlog record gone and not listed: its path is not printed
+S10 | RED | M5 | kernel/n.txt is in no manifest, and no table row | - | an added file that only a sentence lists
+L07 | RED | M4 | hides rows from a reader | - | H03 inside an HTML comment that opens in the middle of a line
+D05 | RED | M3,M5 | .github/x is in no manifest and no line | - | an unlisted file in .github
+D06 | RED | M3,M4,M5 | orlog/builder/x is in no manifest and no line | - | a file in orlog/builder whose row gives other bytes
+mutant | OLD | H12, R01, R03, R04, R05, R06, R07, R13, R14, R25, R26, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, L01, L02, L03, L04, L05, L06, L07, D01, D02, D03, D04, D05, D06, U01, U02, U03, U04, U05, U06, U07, U08, U09, rows, links, closed

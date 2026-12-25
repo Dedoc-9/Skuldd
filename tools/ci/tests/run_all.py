@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # tools/ci/tests/run_all.py: runs every test of tools/ci (each tools/ci/tests/test_*.py) and gives one verdict.
-# Standard library only (Python 3.12 or later). It writes nothing; each test writes only in a temporary folder.
+# Standard library only (Python 3.12 or later); some of the tests also start git, sh and bash from the PATH and fail
+# without them. It writes nothing; each test writes only in a temporary folder.
 #
 #   python3 -B tools/ci/tests/run_all.py [--image-log LOG]
 #       [--ci-logs DIR [--ci-run ID] [--local-tree T --local-folder F --local-console C --local-libs-from C2
@@ -20,6 +21,13 @@
 # --local, where a case that needs bash to keep a carriage return, which Git Bash drops, may print NOT RUN with that
 # reason. Every test runs from the repository's root; a path option is made absolute first, relative to the caller's
 # folder.
+#
+# On Windows, start it from Git Bash: the bash that PowerShell finds may be another system's launcher, and then every
+# case of test_workflow_guards.py fails. From Git Bash the CI form ends in FAILED on an honest tree, for that test's
+# row alone: that bash drops the carriage return that four of its 167 cases plant (MEASURED on 2026-12-24, before
+# test_check_manifests.py and test_check_split.py were here: the 14 other rows held; the whole run took 84 minutes
+# beside other work). "python3 -B tools/ci/tests/test_workflow_guards.py --local" says NOT RUN for those four and HELD
+# for the rest.
 #
 # Each test has TIMEOUT (3600 seconds); one still running then fails its row. The slowest, test_inventory.py, took
 # about 17 minutes alone on one Windows host on the tree of thirteen gated folders, about 20 under the read audit's
@@ -43,10 +51,10 @@ sys.dont_write_bytecode = True
 NAME = 'CI TESTS'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-KNOWN = ('test_check_boundaries.py', 'test_check_examples.py', 'test_check_gate_log.py', 'test_check_sweep.py',
-         'test_check_toolchain.py', 'test_drift.py', 'test_feature_row4.py', 'test_inventory.py',
-         'test_judge_digest.py', 'test_read_audit.py', 'test_records.py', 'test_safepath.py', 'test_usage.py',
-         'test_workflow_guards.py', 'test_workflow_pins.py')
+KNOWN = ('test_check_boundaries.py', 'test_check_examples.py', 'test_check_gate_log.py', 'test_check_manifests.py',
+         'test_check_split.py', 'test_check_sweep.py', 'test_check_toolchain.py', 'test_drift.py',
+         'test_feature_row4.py', 'test_inventory.py', 'test_judge_digest.py', 'test_read_audit.py', 'test_records.py',
+         'test_safepath.py', 'test_usage.py', 'test_workflow_guards.py', 'test_workflow_pins.py')
 GATE_LOG_TEST = 'test_check_gate_log.py'
 TOOLCHAIN_TEST = 'test_check_toolchain.py'
 GUARDS_TEST = 'test_workflow_guards.py'

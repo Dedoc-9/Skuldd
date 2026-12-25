@@ -39,12 +39,19 @@
 # another spelling, which the audit must refuse as a usage error and not write: on Windows its folder's 8.3 short
 # form, or long form where the tree is given short, and a junction outside the tree to it; on POSIX a symbolic link to
 # the tree and one to a folder inside it), PREDICTIONS-read_audit-7.txt (a60, after the ninth: an existing --json
-# file that is a second name, a hard link, of a file inside the tree, refused as a usage error and not written) and
+# file that is a second name, a hard link, of a file inside the tree, refused as a usage error and not written),
 # PREDICTIONS-read_audit-8.txt (a61-a69, ruling S283-1 (a): a file CHANGES-AFTER-IMPORT.md names on one line with
 # its present sha256 and its path in backticks is bound; a file it does not name, though it has a named file's
 # bytes, is not, nor is one named with a wrong sha256, with its sha256 on another line, out of backticks, in another
-# case, under a folder named build, PROVENANCE.md, or one named in a CHANGES-AFTER-IMPORT.md that is not UTF-8), each
-# frozen before its cases first ran, a case named in one of them only:
+# case, PROVENANCE.md, or one named in a CHANGES-AFTER-IMPORT.md that is not UTF-8; its a68, a folder named build
+# anywhere, is retired by PREDICTIONS-read_audit-10.txt, whose a82 and a83 take its place: M3 reads docs/build/ and
+# leaves out a gate's outputs),
+# PREDICTIONS-read_audit-9.txt (a70 to a75, a77, a78: a file that C code opens by its name, through sqlite3, ctypes,
+# an extension module's import or CreateFile; a76: --json naming the inventory JSON; a79:
+# a run stopped at its limit whose child outlives it and holds its output; a80, a81: the audit run by the Python of a
+# virtual environment) and PREDICTIONS-read_audit-11.txt (from a84 on: names in forms that the hook had read otherwise
+# than the C code that opens them, and a named pipe), each frozen before its cases first ran, a case named in one of
+# them only:
 # the exit code and the rows that
 # fail, and for a case of the third to fifth files whether its marker file was written; a case predicted to exit 2 (a
 # usage error) must print no row and no verdict.
@@ -66,6 +73,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 sys.dont_write_bytecode = True
 try:
@@ -79,7 +87,9 @@ AUDIT = os.path.join(ROOT, 'tools', 'ci', 'read_audit.py')
 PREDS = (os.path.join(HERE, 'PREDICTIONS-read_audit.txt'), os.path.join(HERE, 'PREDICTIONS-read_audit-2.txt'),
          os.path.join(HERE, 'PREDICTIONS-read_audit-3.txt'), os.path.join(HERE, 'PREDICTIONS-read_audit-4.txt'),
          os.path.join(HERE, 'PREDICTIONS-read_audit-5.txt'), os.path.join(HERE, 'PREDICTIONS-read_audit-6.txt'),
-         os.path.join(HERE, 'PREDICTIONS-read_audit-7.txt'), os.path.join(HERE, 'PREDICTIONS-read_audit-8.txt'))
+         os.path.join(HERE, 'PREDICTIONS-read_audit-7.txt'), os.path.join(HERE, 'PREDICTIONS-read_audit-8.txt'),
+         os.path.join(HERE, 'PREDICTIONS-read_audit-9.txt'), os.path.join(HERE, 'PREDICTIONS-read_audit-10.txt'),
+         os.path.join(HERE, 'PREDICTIONS-read_audit-11.txt'))
 ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 ROW_NAMES = {'runs': 'runs: every run ended in its time',
              'hook': 'hook: every process of every run ran under the hook',
@@ -301,6 +311,75 @@ elif child == 'rmtree':
         fh.write(b'x\n')
     shutil.rmtree('gone')
     mark(b'rmtree')
+elif child in ('sqlite', 'sqlite-uri', 'sqlite-extension', 'cdll', 'extension', 'createfile', 'other-readers',
+               'sqlite-entry', 'sqlite-null', 'sqlite-quoted', 'sqlite-drive', 'cdll-ending'):
+    ways = ('sqlite', 'sqlite-uri', 'sqlite-extension', 'cdll', 'extension', 'createfile')
+    ways = ways if child == 'other-readers' else (child,)
+    for how in ways:
+        for x in [os.path.abspath(x) for x in os.environ.get('PLANT_CHILD_READS', '').split(';') if x]:
+            try:
+                if how in ('sqlite', 'sqlite-uri'):
+                    import pathlib, sqlite3
+                    uri = how == 'sqlite-uri'
+                    c = sqlite3.connect(pathlib.Path(x).as_uri() + '?mode=ro' if uri else x, uri=uri)
+                    try:
+                        c.execute('select * from sqlite_master').fetchall()
+                    finally:
+                        c.close()
+                elif how == 'sqlite-entry':
+                    import sqlite3
+                    sqlite3.connect([e for e in os.scandir(os.path.dirname(x)) if e.path == x][0]).close()
+                elif how in ('sqlite-null', 'sqlite-quoted', 'sqlite-drive'):
+                    import sqlite3, urllib.parse
+                    path = '/' + x.replace(os.sep, '/').lstrip('/')   # on Windows "/C:/..."
+                    name = {'sqlite-null': 'file:' + path + '%00x', 'sqlite-drive': path,
+                            'sqlite-quoted': 'file://' + urllib.parse.quote(path)}[how]
+                    sqlite3.connect(name, uri=True).close()
+                elif how == 'sqlite-extension':
+                    import sqlite3
+                    c = sqlite3.connect(':memory:')
+                    try:
+                        if hasattr(c, 'enable_load_extension'):
+                            c.enable_load_extension(True)
+                            c.load_extension(x)
+                        else:   # a Python built without it: its event raised by hand
+                            sys.audit('sqlite3.load_extension', c, x)
+                    finally:
+                        c.close()
+                elif how == 'cdll':
+                    import ctypes
+                    ctypes.CDLL(x)
+                elif how == 'cdll-ending':   # Windows adds .dll to a name without an ending
+                    import ctypes
+                    ctypes.CDLL(x if os.name == 'nt' else x + '.so')
+                elif how == 'extension':
+                    import importlib.machinery, importlib.util
+                    loader = importlib.machinery.ExtensionFileLoader('plant_ext', x)
+                    importlib.util.module_from_spec(importlib.machinery.ModuleSpec('plant_ext', loader, origin=x))
+                elif os.name == 'nt':
+                    import _winapi
+                    _winapi.CloseHandle(_winapi.CreateFile(x, 0x80000000, 1, 0, 3, 0, 0))
+                else:
+                    with open(x, 'rb') as fh:
+                        fh.read()
+            except Exception as e:   # the file is no database and no library: refused after it was opened
+                print('%s: %s' % (how, type(e).__name__))
+    mark(child.encode('ascii'))
+elif child == 'pipe':
+    if os.name == 'nt':
+        import _winapi
+        name = r'\\.\pipe\plant-%d' % os.getpid()
+        pipe = _winapi.CreateNamedPipe(name, 3, 0, 1, 512, 512, 0, 0)
+        _winapi.CloseHandle(_winapi.CreateFile(name, 0x80000000, 0, 0, 3, 0, 0))
+        _winapi.CloseHandle(pipe)
+    mark(b'pipe')
+elif child == 'late':
+    # a process that outlives this one and holds the run's output until the flag file exists (300 seconds at most)
+    wait = ("import os, sys, time\n"
+            "t = time.monotonic()\n"
+            "while not os.path.exists(sys.argv[1]) and time.monotonic() - t < 300:\n"
+            "    time.sleep(0.1)\n")
+    subprocess.Popen([py, '-B', '-c', wait, os.environ['PLANT_FLAG']]).wait()
 elif child == 'multiprocessing':
     import multiprocessing
     mark(b'imported ' + multiprocessing.__name__.encode('ascii'))
@@ -429,8 +508,30 @@ CASES = {
     'a65': {'PLANT_READS': BOUND + ';docs/c.md'},
     'a66': {'PLANT_READS': BOUND + ';PROVENANCE.md'},
     'a67': {'PLANT_READS': BOUND + ';docs/c.md'},
-    'a68': {'PLANT_READS': BOUND + ';docs/build/c.md'},
     'a69': {'PLANT_READS': BOUND + ';docs/c.md'},
+    # Added after an attack on the hook (PREDICTIONS-read_audit-9.txt)
+    'a70': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite', 'PLANT_CHILD_READS': UNBOUND},
+    'a71': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-uri', 'PLANT_CHILD_READS': UNBOUND},
+    'a72': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'cdll', 'PLANT_CHILD_READS': UNBOUND},
+    'a73': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'extension', 'PLANT_CHILD_READS': UNBOUND},
+    'a74': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'createfile', 'PLANT_CHILD_READS': UNBOUND},
+    'a75': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'other-readers', 'PLANT_CHILD_READS': 'docs/m.md'},
+    'a76': {'PLANT_READS': BOUND},
+    'a77': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-extension', 'PLANT_CHILD_READS': UNBOUND},
+    'a78': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-extension', 'PLANT_CHILD_READS': 'unbound'},
+    'a79': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'late'},
+    'a80': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'inherit', 'PLANT_CHILD_READS': 'docs/m.md'},
+    'a81': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'isolated', 'PLANT_CHILD_READS': 'docs/m.md'},
+    # in a68's place (PREDICTIONS-read_audit-10.txt)
+    'a82': {'PLANT_READS': BOUND + ';docs/build/c.md'},
+    'a83': {'PLANT_READS': BOUND + ';kernel/coq/zz/out4/c.md'},
+    # after a second reading (PREDICTIONS-read_audit-11.txt)
+    'a84': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-entry', 'PLANT_CHILD_READS': UNBOUND},
+    'a85': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-null', 'PLANT_CHILD_READS': UNBOUND},
+    'a86': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-quoted', 'PLANT_CHILD_READS': UNBOUND},
+    'a87': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'sqlite-drive', 'PLANT_CHILD_READS': UNBOUND},
+    'a88': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'pipe'},
+    'a89': {'PLANT_READS': BOUND, 'PLANT_CHILD': 'cdll-ending', 'PLANT_CHILD_READS': 'unbound'},
 }
 # The eighth file's cases: the text of CHANGES-AFTER-IMPORT.md each writes, beside docs/c.md, docs/d.md and
 # docs/build/c.md (the bytes C_TEXT, whose sha256 is C_SHA) and PROVENANCE.md.
@@ -445,12 +546,13 @@ NAMED = {
     'a65': ('| docs/c.md | (new) | %s |\n' % C_SHA).encode('ascii'),
     'a66': ('| `PROVENANCE.md` | (new) | %s |\n' % hashlib.sha256(PROVENANCE).hexdigest()).encode('ascii'),
     'a67': ('| `docs/C.md` | (new) | %s |\n' % C_SHA).encode('ascii'),
-    'a68': ('| `docs/build/c.md` | (new) | %s |\n' % C_SHA).encode('ascii'),
     'a69': ('| `docs/c.md` | (new) | %s |\n' % C_SHA).encode('ascii') + b'\xff\n',
+    'a82': ('| `docs/build/c.md` | (new) | %s |\n' % C_SHA).encode('ascii'),
+    'a83': ('| `kernel/coq/zz/out4/c.md` | (new) | %s |\n' % C_SHA).encode('ascii'),
 }
 # The cases whose reading process writes a marker file, and whether it must exist after the run (a31's child cannot
 # start, so it writes none).
-MARKED = dict(('a%d' % k, k != 31) for k in range(22, 58))
+MARKED = dict(('a%d' % k, k != 31) for k in list(range(22, 58)) + list(range(70, 76)) + [77, 78] + list(range(84, 90)))
 HELD_INVENTORY = {'schema': 'skuldd-inventory/1', 'held': True, 'gated': [{'folder': 'zz'}], 'mirrors': []}
 INVENTORIES = {
     'a18': {},
@@ -502,6 +604,27 @@ def hard_link_form(t):
 
 JSON_INSIDE = {'a58': other_form, 'a59': linked_form, 'a60': hard_link_form}
 
+# a79: read_audit.py run by a script that loads it and makes its two limits short; the audit must end within LATE_LIMIT
+LATE_DRIVER = '''import importlib.util, sys
+spec = importlib.util.spec_from_file_location('read_audit', sys.argv[1])
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+m.TIMEOUT, m.GRACE = 10, 2
+sys.exit(m.main(sys.argv[2:]))
+'''
+LATE_LIMIT = 90
+
+
+
+def venv_python(folder):
+    """The Python of the virtual environment in folder, made when it is not there. On Windows its python.exe is a
+    launcher that starts the interpreter as its child."""
+    exe = os.path.join(folder, *(('Scripts', 'python.exe') if os.name == 'nt' else ('bin', 'python')))
+    if not os.path.exists(exe):
+        subprocess.run([sys.executable, '-B', '-m', 'venv', '--without-pip', folder], cwd=os.path.dirname(folder), env=ENV,
+                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=300)
+    return exe
+
 
 def wb(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -526,7 +649,7 @@ def tree(t):
 
 def named_tree(t, cid):
     """The eighth file's additions to the tree of case cid."""
-    for rel in ('docs/c.md', 'docs/d.md', 'docs/build/c.md'):
+    for rel in ('docs/c.md', 'docs/d.md', 'docs/build/c.md') + (('kernel/coq/zz/out4/c.md',) if cid == 'a83' else ()):
         wb(os.path.join(t, *rel.split('/')), C_TEXT)
     wb(os.path.join(t, 'PROVENANCE.md'), PROVENANCE)
     wb(os.path.join(t, 'CHANGES-AFTER-IMPORT.md'), NAMED[cid])
@@ -535,16 +658,19 @@ def named_tree(t, cid):
 def predictions():
     """{case: (exit, set of failing row keys)}, problems. A line: "case | exit <n> | <rows or -> | what"."""
     # (the marker each case of MARKED writes, or does not, is said in the third file's "what" and checked in main)
-    preds, probs = {}, []
+    preds, probs, retired = {}, [], set()
     for path in PREDS:
         with open(path, 'rb') as fh:
             for n, line in enumerate(fh.read().decode('utf-8').split('\n'), 1):
                 if not line or line.startswith('#'):
                     continue
                 parts = line.split(' | ')
+                if len(parts) == 4 and parts[1] == 'retired' and preds.pop(parts[0], None):
+                    retired.add(parts[0])   # a later file takes out the case an earlier one predicts
+                    continue
                 m = re.fullmatch(r'exit (\d)', parts[1]) if len(parts) == 4 else None
                 rows = None if len(parts) != 4 else set() if parts[2] == '-' else set(parts[2].split(','))
-                if not m or parts[0] in preds or rows is None or not rows <= set(ROW_NAMES):
+                if not m or parts[0] in preds or parts[0] in retired or rows is None or not rows <= set(ROW_NAMES):
                     probs.append('%s line %d is not "case | exit <n> | rows | what", or names a case twice'
                                  % (os.path.basename(path), n))
                     continue
@@ -564,6 +690,8 @@ def main():
             tree(t)
             if cid in NAMED:
                 named_tree(t, cid)
+            if cid in ('a78', 'a89'):
+                wb(os.path.join(t, 'unbound' + ('.dll' if os.name == 'nt' else '.so')), b'no library\n')
             inv = os.path.join(tmp, cid + '-inventory.json')
             wb(inv, json.dumps(INVENTORIES.get(cid, HELD_INVENTORY)).encode('ascii'))
             env = dict(ENV, **CASES[cid])
@@ -579,8 +707,25 @@ def main():
                     continue
                 extra = ['--json', os.path.join(given, 'audit.json')]
                 inside = os.path.join(where, 'audit.json') if where is not None else None
-            p = subprocess.run([sys.executable, '-B', AUDIT, '--root', t, '--inventory-json', inv] + extra, env=env,
-                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+            if cid == 'a76':
+                extra = ['--json', inv]
+            script, limit, python = [AUDIT], 600, sys.executable
+            if cid in ('a80', 'a81'):   # the audit, and so every run of it, under a virtual environment's Python
+                python = venv_python(os.path.join(tmp, 'venv'))
+            if cid == 'a79':
+                script, limit = [os.path.join(tmp, 'late.py'), AUDIT], LATE_LIMIT
+                wb(script[0], LATE_DRIVER.encode('ascii'))
+                env['PLANT_FLAG'] = flag = os.path.join(tmp, 'late-flag')
+            try:
+                p = subprocess.run([python, '-B'] + script + ['--root', t, '--inventory-json', inv] + extra, env=env,
+                                   stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=limit)
+            except subprocess.TimeoutExpired:
+                results.append((cid, False, 'the audit still ran after %d seconds; stopped' % limit))
+                continue
+            finally:
+                if cid == 'a79':   # the process that outlived the stopped run ends now
+                    wb(flag, b'end\n')
+                    time.sleep(1)
             marked = os.path.isfile(mark) and os.path.getsize(mark) > 0
             out = p.stdout.decode('utf-8', 'replace').replace('\r', '')
             failing = set(k for k, name in ROW_NAMES.items() for m in (ROW.fullmatch(x) for x in out.split('\n'))
@@ -604,6 +749,11 @@ def main():
                     if fh.read() != b'a manifest-listed file\n':
                         ok = False
                         out += '\n--json FAIL written into docs/m.md through its other name'
+            if cid == 'a76':
+                with open(inv, 'rb') as fh:
+                    if json.loads(fh.read().decode('utf-8')) != HELD_INVENTORY:
+                        ok = False
+                        out += '\n--json FAIL written over the inventory JSON'
             fails = ' / '.join(x for x in out.split('\n') if ' FAIL ' in x)[:300]
             results.append((cid, ok, 'exit %d; failing %s; %s%s%s' % (
                 p.returncode, ','.join(sorted(failing)) or '-', last[0][:80],

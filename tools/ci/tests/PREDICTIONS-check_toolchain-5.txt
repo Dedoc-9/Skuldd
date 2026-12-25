@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# PREDICTIONS-check_toolchain-5.txt: a fifth round of plants for tools/ci/tests/test_check_toolchain.py. Written by an
+# agent (Claude Opus 5.6) on 2026-12-24 (UTC): each plant before its own first run; no line changes after that run. The
+# rows R1 to R9 are the ones PREDICTIONS-check_toolchain.txt names, and the form of a plant line is that file's. "both"
+# changes the observed output and the expected file in the same way.
+# Why: with the same word on both sides ("failed", "not-found", an empty value, a hash cut to 12 digits) the check held,
+# although nothing had been read. tools/ci/check_toolchain.py now asks for 64 lower-case hex digits after a sha256 key of
+# the expected file and refuses there the words that stand for no value.
+# The plants from both-no-switch-export on are single changes of the script that no earlier plant noticed: the four
+# required hashes taken out of its list (every earlier plant leaves the expected file's line in place), and the lines of
+# the observed output that are no key and value.
+plant both-coqc-hash-failed | both | the sha256 of /opt/opam/4.14.2/bin/coqc made "failed" | R1; R3; R8
+plant both-coqc-hash-cut | both | the sha256 of /opt/opam/4.14.2/bin/coqc cut to its first 12 digits | R1; R3; R8
+plant both-coq-version-empty | both | the coq-version line left without a value | R1; R4; R8
+plant both-python-version-not-found | both | the python-version made "not-found" | R1; R5; R8
+plant both-opam-version-failed | both | "opam zarith 1.14" made "opam zarith failed" | R1; R7
+plant both-no-switch-export | both | the sha256 line of /opt/mk-switch.export removed | R3
+plant both-no-coqc | both | the sha256 line of coqc removed | R3
+plant both-no-coqchk | both | the sha256 line of coqchk removed | R3
+plant both-no-python3 | both | the sha256 line of python3 removed | R3
+plant both-hash-no-path | both | a line "sha256", two blanks and the coqc hash added | R1; R2
+plant both-opam-no-name | both | a line "opam", two blanks and "1" added | R1; R2
+plant both-env-other | both | a line "env HOME /root" added | R1; R8
+plant observed-blank-line-last | observed | an empty line added at its end | R2
+plant observed-one-word | observed | a line "x" added | R2
+plant observed-opam-no-version | observed | a line "opam x" added | R2
+plant observed-blank-first | observed | a line " x y" added | R2

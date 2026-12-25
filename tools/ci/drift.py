@@ -19,10 +19,12 @@
 # The pin. PROVENANCE.md's table row for `<part>/` names the import pin ("commit <40 hex>, tree <40 hex>"). A re-pin
 # adds a dated note, one line, of the form
 #   Re-pin YYYY-MM-DD: `<part>/` pinned at commit <40 hex>, tree <40 hex>. <words>
-# and the last such note for the part names the current pin.
+# and the last such note for the part names the current pin. A line whose first word is Re-pin and that is no such note
+# fails D1.
 #
 # The reasons. CHANGES-AFTER-IMPORT.md holds one or more sections whose heading starts "## Drift classification".
-# Inside them every table line is the header, the separator or a row
+# Inside them, up to the next heading of level 1 or 2, every line that holds a bar (|) is the header, the separator or
+# a row
 #   | `<part>/<path>` | <sha256 before or absent> | <sha256 after or removed> | <class> |
 # with <class> one of
 #   RE-PIN <40 hex>                       the file now equals the original at that commit (a pin PROVENANCE.md names)
@@ -33,17 +35,21 @@
 # classification row, before is the pin's sha256 (absent: the pin has no such file) and after the file's sha256 here
 # (removed: this tree has none). For a RE-PIN row, before is the file here before the re-pin and after the new pin's.
 # Rows are history: they are appended, never rewritten, and for a path the last row naming it is the one that counts.
+# Neither file holds a code fence, or an HTML comment that is not whole on its line: a reader would not see what stands
+# inside, and this script would.
 #
 # Rows, each ok or FAIL:
-#   D1  PROVENANCE.md names the part's import pin once; every pin it names (import and re-pins) is a commit of the
-#       origin whose tree id is the one recorded; the current pin is the last re-pin note's, or the import pin
+#   D1  PROVENANCE.md names the part's import pin once; every re-pin note in it parses; every pin it names (import and
+#       re-pins) is a commit of the origin whose tree id is the one recorded; the current pin is the last re-pin
+#       note's, or the import pin
 #   D2  MANIFEST.<part>.txt is the import pin's tree: the same paths, each sha256 that of the pin's blob
 #   D3  the manifest, with the RE-PIN rows laid over it in order, is the current pin's tree (paths and sha256), and
 #       each RE-PIN row names a pin PROVENANCE.md names
 #   D4  the current pin is the later branch's commit or an ancestor of it (a pin on a side branch fails here)
 #   D5  every file here that differs from the current pin (changed, removed, added) has, as the last row naming it, a
 #       SKULDD-ONLY or SENT BACK row whose before is the pin's sha256 and whose after is this file's
-#   D6  every table line in the classification sections parses, and a SENT BACK row names its own part's route
+#   D6  every line with a bar in the classification sections parses, a SENT BACK row names its own part's route, and
+#       CHANGES-AFTER-IMPORT.md holds no fence or longer comment
 # Then the origin's side: the files that differ between the current pin and the later branch (changed, added,
 # removed in the original since the pin). They need a re-pin, or a reason in the push restatement; this script cannot
 # judge that reason.
@@ -52,7 +58,8 @@
 #   "DRIFT HELD: n of n rows"                                   exit 0  nothing differs without a listed reason, and
 #                                                                       the original has not moved since the pin
 #   "DRIFT ORIGIN AHEAD: n of n rows held; k files differ ..."  exit 3  the rows hold; the original moved since the pin
-#   "DRIFT FAILED: k of n rows failed"                          exit 1
+#   "DRIFT FAILED: k of n rows failed"                          exit 1  also "DRIFT FAILED: the inputs could not be
+#                                                                       read", for one when git cannot be started
 # Exit 2 on a usage error (an unknown or abbreviated option, --help among them; a root that is not a Skuldd tree; an
 # origin that is not a git repository's top folder; --later that is not a branch), with no verdict line.
 #
@@ -61,8 +68,9 @@
 #   - that a ruling id names a real ruling, or that a SENT BACK patch or pull request exists or was applied (words);
 #   - that the later branch is the original's main on GitHub: a local clone shows what it last fetched (the line
 #     "later" gives the branch's commit and date, and when the clone last fetched, if git recorded it);
-#   - files in folders named .git, out4, out5, libcache, build or __pycache__ (skipped, as tools/check_manifests.py
-#     skips them), a file's mode, or a link's target as git would store it (a link here is read through);
+#   - files in folders named .git, out4, out5, libcache, build or __pycache__ (skipped; in the
+#     copies tools/check_manifests.py skips them too, but for .git), a file's mode, or a link's target as git would
+#     store it (a link here is read through);
 #   - line-ending conversion: it compares the bytes on disk with git's blobs; .gitattributes (eol=lf) and the
 #     manifests check are what keep a checkout's bytes the blob's bytes.
 import argparse
@@ -87,8 +95,12 @@ HEX64 = re.compile(r'[0-9a-f]{64}')
 IMPORT_ROW = re.compile(r'^\| `(orlog|verdandi)/` \|.*?\bcommit ([0-9a-f]{40}), tree ([0-9a-f]{40})\b')
 REPIN_NOTE = re.compile(r'^Re-pin (\d{4}-\d{2}-\d{2}): `(orlog|verdandi)/` pinned at commit ([0-9a-f]{40}), '
                         r'tree ([0-9a-f]{40})\.')
-SECTION = re.compile(r'^## Drift classification\b')
-HEADING = re.compile(r'^#{1,6} ')
+REPIN_START = re.compile(r'^[\W\d_]*Re-pin\b')      # a list item's number or an underscore may stand before it
+# a line that opens or closes a code fence, or an HTML comment that is not whole on one line: a reader does not see a
+# table row that stands inside
+HIDING = re.compile(r'^ {0,3}(?:```|~~~)|<!--(?!.*-->)')
+SECTION = re.compile(r'^ {0,3}## +Drift classification\b')
+HEADING = re.compile(r'^ {0,3}#{1,2}(?: |$)')
 ROW = re.compile(r'^\| `((?:orlog|verdandi)/[^`|]+)` \| (absent|[0-9a-f]{64}) \| (removed|[0-9a-f]{64}) \| '
                  r'([^|]*[^| ]) \|$')
 HEADER = re.compile(r'^\| File \| sha256 before \| sha256 after \| Class \|$')
@@ -123,13 +135,19 @@ class Origin:
 
     def __init__(self, path):
         self.path = path
-        self.env = dict(os.environ, GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0', LC_ALL='C')
+        # GIT_NO_REPLACE_OBJECTS: an object is the one its id names, not one that the clone puts in its place;
+        # GIT_GRAFT_FILE: a path that no system has, so that a commit has its own parents, not those of info/grafts
+        self.env = dict(os.environ, GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0', GIT_NO_REPLACE_OBJECTS='1',
+                        GIT_GRAFT_FILE=os.path.join(os.devnull, 'none'), LC_ALL='C')
         for k in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_NAMESPACE'):
             self.env.pop(k, None)
 
     def git(self, args, data=None, ok=(0,)):
-        p = subprocess.run(['git', '-C', self.path] + args, input=data, cwd=self.path, env=self.env,
-                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            p = subprocess.run(['git', '-C', self.path] + args, input=data, cwd=self.path, env=self.env,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        except OSError as e:
+            raise RuntimeError('git could not be started (%s)' % (e.strerror or type(e).__name__))
         if p.returncode not in ok:
             raise RuntimeError('git %s exited %d: %s' % (args[0], p.returncode,
                                                          p.stderr.decode('utf-8', 'replace').strip()[:160]))
@@ -190,10 +208,14 @@ class Origin:
         return result
 
 
+def stop(e):
+    raise e
+
+
 def tree_files(root, part):
     out = {}
     base = os.path.join(root, part)
-    for dp, dn, fn in os.walk(base):
+    for dp, dn, fn in os.walk(base, onerror=stop):       # a folder that cannot be listed is an error, not a gap
         dn[:] = sorted(d for d in dn if d not in SKIP)
         for f in fn:
             p = os.path.join(dp, f)
@@ -217,10 +239,12 @@ def classify(text, part):
     rows, problems, inside = [], [], False
     for n, line in enumerate(text.split('\n'), 1):
         line = line.rstrip('\r')
+        if HIDING.search(line):
+            problems.append('CHANGES-AFTER-IMPORT.md line %d hides rows from a reader (a code fence or a comment)' % n)
         if HEADING.match(line):
             inside = bool(SECTION.match(line))
             continue
-        if not inside or not line.startswith('|'):
+        if not inside or '|' not in line:
             continue
         if HEADER.match(line) or SEPARATOR.match(line):
             continue
@@ -277,6 +301,11 @@ def run(a):
     bad = []
     if len(imports) != 1:
         bad.append('PROVENANCE.md names the import pin of %s/ %d times, not once' % (part, len(imports)))
+    for n, x in enumerate(prov, 1):
+        if REPIN_START.match(x) and not REPIN_NOTE.match(x.rstrip('\r')):
+            bad.append('PROVENANCE.md line %d starts "Re-pin" and is no note of the form this script reads' % n)
+        if HIDING.search(x):
+            bad.append('PROVENANCE.md line %d hides notes from a reader (a code fence or a comment)' % n)
     named = [(c, t, 'the import pin') for _, c, t in imports] + [(c, t, 'the re-pin of %s' % d) for d, _, c, t in notes]
     for c, t, what in named:
         if origin.commit(c) != c:
@@ -368,7 +397,7 @@ def run(a):
 
 
 def show(p, a, here):
-    """A path, or, unless --show-paths, its sha256's first digits when this tree has no such file."""
+    """A path, or, unless --show-paths, words in its place when this tree has no such file."""
     return p if a.show_paths or p in here else '(a path not in this tree)'
 
 
@@ -416,6 +445,16 @@ def report(a, rows, info):
     return 0
 
 
+def unread(e, a):
+    said = str(e)
+    for name, path in (('<root>', a.root), ('<origin>', a.origin)):   # no path it was given is printed
+        for form in (path.replace('\\', '\\\\'), path, path.replace('\\', '/')):
+            said = said.replace(form, name)
+    print('  ERR   %s' % said[:200])
+    print('%s FAILED: the inputs could not be read' % NAME)
+    return 1
+
+
 def main(argv):
     ap = Parser(prog='drift.py', allow_abbrev=False, add_help=False,
                 description='Drift of a Skuldd copy from its original (see the header of this file).')
@@ -452,6 +491,8 @@ def main(argv):
     except Usage as e:
         sys.stderr.write('drift.py: usage error: %s\n' % e)
         return 2
+    except RuntimeError as e:
+        return unread(e, a)
     print('drift.py: part %s' % a.part)
     try:
         rows, info = run(a)
@@ -459,9 +500,7 @@ def main(argv):
         sys.stderr.write('drift.py: usage error: %s\n' % e)
         return 2
     except (RuntimeError, OSError, UnicodeDecodeError, ValueError) as e:
-        print('  ERR   %s' % str(e)[:200])
-        print('%s FAILED: the inputs could not be read' % NAME)
-        return 1
+        return unread(e, a)
     if info is None:
         for rid, ok, detail in rows:
             print('  %-3s %-4s  %s' % (rid, 'ok' if ok else 'FAIL', detail))

@@ -1,0 +1,8 @@
+# Predictions for tools/ci/tests/test_check_boundaries.py, fifth file. Written by an agent (Claude Opus 5.6) on
+# 2026-12-25 (UTC), before the case first ran in this test; no line changes after that run. The test reads it after
+# the first four; the format is theirs. Why: the last thing that the script asks about a path, whether what is
+# listed also leads somewhere, could be taken out and no case noticed.
+P71 | FAILED | paths | B003 names `docs/gone`, a link in docs/ whose folder was removed
+#
+# The mutant, a copy of tools/ci with one change, the test run on the copy (not read by the test):
+mutant | M14 | P71 | path_problem() ends with "return None", without os.path.exists()

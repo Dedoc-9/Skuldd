@@ -68,7 +68,8 @@
 # "CI JUDGE HELD: n of n rows" or "CI JUDGE FAILED: k of n rows failed". The digest is printed even when a row fails,
 # so a failure can be diagnosed; a digest from a FAILED run is not one to set.
 # Exit 0 only when HELD, 1 when FAILED, 2 on a usage error: a bad option (an unknown or abbreviated one, --help among
-# them), a root that is not a folder, a --json path that would itself be a judge file, or a --json file that cannot
+# them), a root that is not a folder, a --json path that would itself be a judge file or is the --inventory-json
+# file, or a --json file that cannot
 # be written.
 #
 # What a pass shows: the judge files and the inventory are, byte for byte, the ones whose digest is HEX.
@@ -558,6 +559,12 @@ def parse(argv):
         rel = judge_rel(args.json_out, root)
         if rel is not None and would_be_judged(rel):
             raise Usage('--json names a path among the judge files (%s); write it elsewhere' % rel)
+        try:
+            same = args.inventory_json is not None and os.path.samefile(args.json_out, args.inventory_json)
+        except (OSError, ValueError):
+            same = False
+        if same:
+            raise Usage('--json names the --inventory-json file, which it would overwrite')
         # an existing file with another name (a hard link, which realpath does not merge): the other name, which may
         # be a judge file, would be written too
         try:

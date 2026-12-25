@@ -82,7 +82,8 @@
 # last ones of coqc's output or the first ones of the reader's answer); anything a gate row itself does not show.
 #
 # Output: one line per row, then the digest line, then one verdict line, GATE LOG HELD: n of n rows or GATE LOG
-# FAILED: k of n rows failed. Exit 0 only if HELD, 1 if FAILED, 2 on a usage error. A missing input is a FAIL row; so
+# FAILED: k of n rows failed. Exit 0 only if HELD, 1 if FAILED, 2 on a usage error (--json naming the log or the
+# expected-libraries file, which it would overwrite, among them). A missing input is a FAIL row; so
 # is a gate.json that does not parse (nested too deep included) or whose "tier" is not a plain name.
 # Standard library only; Python 3.12 or later.
 import argparse
@@ -115,8 +116,9 @@ KNOWN = (re.compile(r'not anchored: no ANCHOR given'), re.compile(r'  sources ju
          re.compile(r'  libcache/checked4\.log: \d+ lines not of the form .*'))
 ANCHORED = 'freeze list is the anchored one'
 CLOSURE = 'closure: every outside library passed coqchk -norec, unsafe <none>'
-CLOSURE_COUNTS = re.compile(r'(\d+) libraries by the sha256 of their files: (\d+) from the log, '
-                            r'(\d+) checked in this run')
+# a count has nine digits at most: a longer one is no count (int() refuses 4301 digits and more)
+CLOSURE_COUNTS = re.compile(r'(?<!\d)(\d{1,9}) libraries by the sha256 of their files: (\d{1,9}) from the log, '
+                            r'(\d{1,9}) checked in this run')
 IDENTITY = 'identity: Print Assumptions is exactly the '
 FROZEN_LINE = re.compile(r'([0-9a-f]{64})  ([A-Za-z0-9_][A-Za-z0-9_.+-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.+-]*)*)')
 CLOSURE_ENTRY = re.compile(r' +[A-Za-z_][\w.]*')
@@ -173,6 +175,13 @@ def read_bytes(path):
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
+
+
+def same_file(p, q):
+    try:
+        return os.path.samefile(p, q)
+    except (OSError, ValueError):
+        return False
 
 
 def short(items, k=6):
@@ -278,6 +287,8 @@ def main():
         ap.error('--anchor must be exactly 64 lower-case hex digits')
     if a.json and not os.path.isdir(os.path.dirname(os.path.abspath(a.json))):
         ap.error('--json: the folder of %s does not exist' % a.json)
+    if a.json and any(same_file(a.json, p) for p in (a.log, a.expected_libs)):
+        ap.error('--json names an input file, which it would overwrite')
     F, A, A16 = a.folder, a.anchor, a.anchor[:16]
     coq = os.path.join(a.root, 'kernel', 'coq')
     rows = []
@@ -290,7 +301,7 @@ def main():
     GW, GP, FZ, OUT = FM['word'], FM['gate'], FM['frozen'], FM['out']
     HEADER = re.compile(re.escape(GP) + r' ([0-9a-f]{64}) judges (\S+) \(identity (\S+); sources of ([^)]*)\) '
                         r'in (.*?)(  --recheck)?')
-    VERDICT_COUNTS = re.compile(GW + r' (?:HELD|FAILED): (\d+) of (\d+)')
+    VERDICT_COUNTS = re.compile(GW + r' (?:HELD|FAILED): (\d{1,9}) of (\d{1,9})(?!\d)')
 
     def rep(ok, detail):
         rows.append((names[len(rows)], bool(ok), detail))
@@ -401,7 +412,8 @@ def main():
     elif cfg is None:
         rep(False, cfg_why)
     else:
-        m = re.fullmatch(re.escape(cfg['name']) + r' ' + GW + r' HELD: (\d+) of (\d+)  \[anchor ' + A16 + r'\]', vline)
+        m = re.fullmatch(re.escape(cfg['name']) + r' ' + GW + r' HELD: (\d{1,9}) of (\d{1,9})  \[anchor ' + A16 +
+                         r'\]', vline)
         ok = m and m.group(1) == m.group(2) and int(m.group(2)) >= 1
         rep(ok, vline if ok else '"%s" is not "%s %s HELD: n of n  [anchor %s]"' % (vline[:120], cfg['name'], GW, A16))
 
@@ -425,8 +437,8 @@ def main():
     if len(cr) != 1:
         rep(False, '%d closure rows for the outside libraries' % len(cr))
     else:
-        m = re.fullmatch(r'  ' + re.escape(CLOSURE) + r' +ok  (\d+) libraries by the sha256 of their files: '
-                         r'0 from the log, (\d+) checked in this run', cr[0][3])
+        m = re.fullmatch(r'  ' + re.escape(CLOSURE) + r' +ok  (\d{1,9}) libraries by the sha256 of their files: '
+                         r'0 from the log, (\d{1,9}) checked in this run', cr[0][3])
         ok = m and m.group(1) == m.group(2) and int(m.group(1)) >= 1
         rep(ok, '%d libraries: 0 from the log, %d checked in this run' % (N, M) if ok else
             '"%s"' % ' '.join(cr[0][3].split())[:200])
@@ -521,7 +533,7 @@ def main():
                  if len(ir) == 1 else None)
             ok = m and want == 0
         else:
-            m = (re.fullmatch(r'  ' + re.escape(IDENTITY + cfg['tier']) + r' list +ok  (\d+) axioms', ir[0][3])
+            m = (re.fullmatch(r'  ' + re.escape(IDENTITY + cfg['tier']) + r' list +ok  (\d{1,9}) axioms', ir[0][3])
                  if len(ir) == 1 else None)
             ok = m and want is not None and int(m.group(1)) == want
         rep(ok, ('the closed line, %s lists none' % epa_rel[5:] if form == 5 else

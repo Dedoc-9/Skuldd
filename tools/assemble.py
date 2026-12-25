@@ -10,9 +10,11 @@
 # 2. kernel/: the proof tier and its evidence, copied byte for byte from the workspace by the explicit rules below.
 # 3. Root files: LICENSE (the Orlog blob, refused unless equal to the Verdandi blob), this script as tools/assemble.py,
 #    and every file of --top; PROVENANCE.md is rendered from --top's PROVENANCE.template.md with the values found.
-# 4. Every kernel freeze list (kernel/coq/<folder>/FROZEN4.txt) is checked against the copy; a mismatch refuses.
+# 4. Every kernel freeze list (kernel/coq/<folder>/FROZEN4.txt or FROZEN5.txt) is checked against the copy; a mismatch
+#    refuses, and so does a line that is neither a comment ("#") nor "sha256, two spaces, path".
 # 5. MANIFEST.<part>.txt for orlog, verdandi, kernel and root: "sha256  path" lines, sorted by path, LF.
-# It refuses an output directory that exists and is not empty, and it writes nothing outside it.
+# It refuses an output directory that exists and is not empty, and it writes nothing outside it (a path of a source
+# with an empty, ".", ".." or drive part is refused).
 import argparse, hashlib, os, re, subprocess, sys
 sys.dont_write_bytecode = True
 
@@ -65,6 +67,7 @@ def sha256(b): return hashlib.sha256(b).hexdigest()
 def git_blob_id(b): return hashlib.sha1(b'blob %d\x00' % len(b) + b).hexdigest()
 
 def write(out, rel, data, manifest):
+    if any(x in ('', '.', '..') or '\\' in x or ':' in x for x in rel.split('/')): sys.exit('refused: the path %r' % rel)
     p = os.path.join(out, *rel.split('/'))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if os.path.exists(p): sys.exit('refused: %s written twice' % rel)
@@ -107,16 +110,18 @@ def copy_tree(src, dst_rel, out, manifest):
 def check_freeze_lists(out):
     coq = os.path.join(out, 'kernel', 'coq'); lists = entries = 0
     for d in sorted(os.listdir(coq)):
-        lst = os.path.join(coq, d, 'FROZEN4.txt')
-        if not os.path.isfile(lst): continue
-        lists += 1
-        for line in open(lst, encoding='ascii').read().splitlines():
-            m = re.fullmatch(r'([0-9a-f]{64})  (\S+)', line)
-            if not m: continue
-            entries += 1
-            p = os.path.join(coq, *m.group(2).split('/'))
-            got = sha256(open(p, 'rb').read()) if os.path.isfile(p) else 'MISSING'
-            if got != m.group(1): sys.exit('refused: freeze list %s names %s with %s, the copy has %s' % (d, m.group(2), m.group(1)[:16], got[:16]))
+        for name in ('FROZEN4.txt', 'FROZEN5.txt'):
+            lst = os.path.join(coq, d, name)
+            if not os.path.isfile(lst): continue
+            lists += 1
+            for line in open(lst, encoding='ascii').read().splitlines():
+                if not line or line.startswith('#'): continue
+                m = re.fullmatch(r'([0-9a-f]{64})  (\S+)', line)
+                if not m: sys.exit('refused: %s/%s holds a line that is not "sha256, two spaces, path": %r' % (d, name, line[:90]))
+                entries += 1
+                p = os.path.join(coq, *m.group(2).split('/'))
+                got = sha256(open(p, 'rb').read()) if os.path.isfile(p) else 'MISSING'
+                if got != m.group(1): sys.exit('refused: freeze list %s/%s names %s with %s, the copy has %s' % (d, name, m.group(2), m.group(1)[:16], got[:16]))
     return lists, entries
 
 def main():

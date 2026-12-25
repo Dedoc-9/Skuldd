@@ -130,11 +130,14 @@ def canonical(obj):
 
 
 def no_duplicates(pairs):
-    keys = [k for k, _ in pairs]
-    twice = sorted({k for k in keys if keys.count(k) > 1})
+    out, twice = {}, set()   # one pass: an object of many keys must not cost their number squared
+    for k, x in pairs:
+        if k in out:
+            twice.add(k)
+        out[k] = x
     if twice:
-        raise ValueError('a key is given twice: %s' % ', '.join(twice))
-    return dict(pairs)
+        raise ValueError('a key is given twice: %s' % ', '.join(sorted(twice)))
+    return out
 
 
 def no_constant(name):

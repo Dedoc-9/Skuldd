@@ -1,0 +1,46 @@
+# Predictions for tools/ci/tests/test_drift.py, second file. Written by the assistant on 2026-12-24, before the first
+# run of these cases; no line changes after it (a correction is a new file). The test reads it after
+# PREDICTIONS-drift.txt, whose lines stand as they are; the format and the fixture are that file's. The fixture gains a
+# branch gone (c.txt removed), main as the remote branch origin/main, and a copy of the origin, "replaced", that holds
+# a refs/replace entry giving a.txt's edited bytes for its blob. E: what a reader of the two lists sees, and the script
+# too. F: git missing. N: faults, and honest forms, that no case of the first file has.
+E01 | 1 | D6 | FAILED | hides rows from a reader | - | a.txt edited; its reason row stands inside an HTML comment
+E02 | 1 | D6 | FAILED | hides rows from a reader | - | a.txt edited; its reason row stands inside a code fence
+E03 | 1 | D6 | FAILED | is not a classification row | - | C01 with a later row, one blank before it, naming other bytes
+E04 | 1 | D6 | FAILED | is not a classification row | - | C01 with a later row, its first bar missing, naming other bytes
+E05 | 1 | D1 | FAILED | is no note of the form | - | a re-pin note without its period names a commit that does not exist
+E06 | 1 | D1 | FAILED | is no note of the form | - | a re-pin note with a comma where its period stands
+E07 | 1 | D1 | FAILED | hides notes from a reader | - | C04 with its re-pin note inside an HTML comment
+E08 | 1 | D6 | FAILED | is not a classification row | - | C01, a level-3 heading, then a table line of three cells
+E09 | 1 | D5 | FAILED | names other bytes | - | C01, then a section with one blank before its heading, a later row in it
+E10 | 1 | D2,D3,D5 | FAILED | UNEXPLAINED | - | a.txt edited, the manifest alike, against the clone "replaced"
+F01 | 1 | - | FAILED | git could not be started | Traceback | H01 with no git on the PATH
+N01 | 1 | D6 | FAILED | is not a classification row | - | C01 with a table line of three cells
+N02 | 1 | D5 | FAILED | names other bytes | - | P01 with a row whose before is not the pin's sha256
+N03 | 1 | D1 | FAILED | 2 times, not once | - | PROVENANCE.md names the import pin a second time, another commit
+N04 | 1 | D2 | FAILED | is not "64 hex | - | a manifest line more, its sha256 of 63 digits
+N05 | 1 | D2 | FAILED | is not "64 hex | - | a manifest line more, for a file outside the part
+N06 | 1 | D2 | FAILED | is not "64 hex | - | a manifest line given twice
+N07 | 1 | D2 | FAILED | is not "64 hex | - | a manifest line more, with one blank between its sha256 and its path
+N08 | 1 | D5,D6 | FAILED | in the path of a file that is still here | - | a record edited, its row writing <host>
+N09 | 0 | - | HELD | 1 RE-PIN row(s) | - | a re-pin that takes c.txt away, with its row, against the branch gone
+N10 | 1 | - | FAILED | the inputs could not be read | Traceback | a manifest that is not UTF-8
+N11 | 2 | - | USAGE | - | - | a tree without its CHANGES-AFTER-IMPORT.md
+N12 | 2 | - | USAGE | - | - | a tree without the folder verdandi/
+N13 | 2 | - | USAGE | - | - | --origin a folder that does not exist
+N14 | 0 | - | HELD | refs/remotes/origin/main | - | the honest twin against the remote branch origin/main
+N15 | 2 | - | USAGE | - | - | --later a branch that the origin does not have
+N16 | 0 | - | HELD | SKULDD-ONLY BY RULING C2 (b) | - | C01 with a later RE-PIN row for a.txt: the reason still counts
+N17 | 2 | - | USAGE | - | - | no --root
+N18 | 2 | - | USAGE | - | - | no --part
+N19 | 2 | - | USAGE | - | - | no --origin
+N20 | 2 | - | USAGE | - | - | no --later
+N21 | 0 | - | HELD | - | build/x.txt | a file in the copy's folder build/, which the script leaves out
+N22 | 0 | - | HELD | SKULDD-ONLY BY RULING C2 (b) | - | C01, CHANGES-AFTER-IMPORT.md with CR LF line ends
+N23 | 1 | D5 | FAILED | UNEXPLAINED | - | P01 with its reason row under a heading that is no classification section
+N24 | 1 | D5,D6 | FAILED | is no class | - | C01 with a word after the class
+N25 | 2 | - | USAGE | - | - | --later seven digits of c0's commit id
+N26 | 2 | - | USAGE | - | - | --later FETCH_HEAD
+#
+# Mutants, each a copy with one change, the test run on the copy (not read by the test):
+mutant | OLD | E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, F01, paths | drift.py as at commit db1956736eb9

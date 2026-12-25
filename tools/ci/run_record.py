@@ -22,7 +22,11 @@
 #   git top       ROOT is the top folder of a git checkout
 #   git head      HEAD is GITHUB_SHA
 #   git objects   HEAD^{tree}, HEAD:kernel/coq (a tree) and HEAD:.github/workflows/mathkernel-linux.yml (a blob)
-#   git clean     no tracked file differs from HEAD, so the files the gate read are the commit's
+#   git clean     no tracked file differs from HEAD, so the files the gate read are the commit's: by git diff, and
+#                 by each file's own bytes (a link's target), hashed as git hashes a blob and compared with HEAD's
+#                 tree. git diff alone trusts the index and the clone's settings: it lists no file marked
+#                 assume-unchanged or skip-worktree, and none whose bytes a line-end conversion or a filter maps
+#                 back to the commit's. A submodule (this tree has none) fails the row
 #   anchor        the sha256 of kernel/coq/<folder>/FROZEN4.txt (its bytes) equals --anchor
 #   inventory     --inventory-json is the inventory's (schema skuldd-inventory/1), HELD, its digest the sha256 of its
 #                 own gated, mirrors and gate_dir_files, and it names the folder once, with that same sha256
@@ -141,11 +145,14 @@ def read_bytes(path):
 
 
 def no_duplicates(pairs):
-    keys = [k for k, _ in pairs]
-    twice = sorted({k for k in keys if keys.count(k) > 1})
+    out, twice = {}, set()   # one pass: an object of many keys must not cost their number squared
+    for k, x in pairs:
+        if k in out:
+            twice.add(k)
+        out[k] = x
     if twice:
-        raise ValueError('a key is given twice: %s' % ', '.join(twice))
-    return dict(pairs)
+        raise ValueError('a key is given twice: %s' % ', '.join(sorted(twice)))
+    return out
 
 
 def no_constant(name):
@@ -179,6 +186,25 @@ def git(root, *args):
         msg = ' '.join(p.stderr.decode('utf-8', 'replace').split())[:160]
         return None, 'git %s exit %d: %s' % (args[0], p.returncode, msg)
     return p.stdout, ''
+
+
+def blob_id(path, mode, digits):
+    """git's id of the blob that the file at path makes (a link's target when HEAD holds a link), or None when it
+    cannot be read as what HEAD holds."""
+    try:
+        if os.path.islink(path):
+            if mode != '120000':
+                return None
+            data = os.fsencode(os.readlink(path))
+        else:
+            with open(path, 'rb') as fh:
+                data = fh.read()
+    except OSError:
+        return None
+    h = hashlib.sha256() if digits == 64 else hashlib.sha1(usedforsecurity=False)
+    h.update(b'blob %d\0' % len(data))
+    h.update(data)
+    return h.hexdigest()
 
 
 def git_oid(root, rev):
@@ -321,10 +347,20 @@ def main(argv):
         out, why = git(root, 'diff', '--name-only', '--no-renames', '-z', 'HEAD', '--')
         if out is None:
             return False, why
-        changed = sorted(p for p in out.decode('utf-8', 'replace').split('\0') if p)
+        changed = set(p for p in out.decode('utf-8', 'replace').split('\0') if p)
+        out, why = git(root, 'ls-tree', '-r', '-z', '--full-tree', 'HEAD')
+        if out is None:
+            return False, why
+        entries = [e.split(b'\t', 1) for e in out.split(b'\0') if e]
+        for head, path in entries:
+            mode, kind, oid = head.decode('ascii').split(' ')
+            full = os.path.join(root, *os.fsdecode(path).split('/'))
+            if kind != 'blob' or blob_id(full, mode, len(oid)) != oid:
+                changed.add(path.decode('utf-8', 'replace'))
         if changed:
-            return False, 'tracked files that differ from HEAD (%d): %s' % (len(changed), ', '.join(changed[:6]))
-        return True, 'every tracked file is HEAD\'s'
+            return False, 'tracked files that differ from HEAD (%d): %s' % (len(changed),
+                                                                            ', '.join(sorted(changed)[:6]))
+        return bool(entries), 'every tracked file is HEAD\'s (%d, by git diff and by their bytes)' % len(entries)
 
     def anchor():
         if not FOLDER.fullmatch(a.folder):

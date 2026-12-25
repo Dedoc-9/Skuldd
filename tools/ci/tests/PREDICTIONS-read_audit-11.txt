@@ -1,0 +1,13 @@
+# Predictions for tools/ci/tests/test_read_audit.py, eleventh file, written by an agent (Claude Opus 5.6) on
+# 2026-12-25 (UTC): each case before its own first run; no line changes after that run. A line: as in the ninth file.
+# Why: a reader of the hook's last change opened README-unbound.md, which nothing binds, by sqlite3 in ways that the
+# hook read otherwise than sqlite3 does, and the audit held. He had tried each with a repair too, so the outcomes were
+# known. Each writes its marker file.
+a84 | exit 1 | reads | sqlite3.connect given an os.DirEntry of README-unbound.md
+a85 | exit 1 | reads | a file: URI of README-unbound.md with "%00x" after the name, where sqlite reads no further
+a86 | exit 1 | reads | "file://" and its whole path as urllib.parse.quote gives it ("/C%3A/..." on Windows)
+a87 | exit 1 | reads | its path with a "/" before the drive's letter, no URI (Windows; its plain path elsewhere)
+# The hook resolved a named pipe's name, which opens the pipe: its one instance was used up before the program came.
+a88 | exit 0 | - | a named pipe of one instance, made and opened by _winapi (Windows; nothing is opened elsewhere)
+# The next case fails on the hook as it was too: no earlier case noticed the ending that Windows adds taken out of it.
+a89 | exit 1 | reads | ctypes.CDLL on "unbound", beside which stands unbound.dll (on POSIX on unbound.so by its name)

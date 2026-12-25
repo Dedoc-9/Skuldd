@@ -3010,3 +3010,111 @@ second each changed file with its sha256 before and after.
 | `kernel/records/INDEX.md` | 2d3129246e6e8d1f333b2ae94168956b356487cf05248dfff767b89427c4aac9 | 57870ffcb2e86f9150dc6b0ce4b5c0a8c20acce456a8c58aa49a86a73bbfc3fd |
 | `kernel/records/rayline7/README.md` | 36dccc782c0d63c765be6e87130dbe0fef114a819fbcb6e35c45576a569cba2e | 8b7659ccd5ea28870570a8a143faf0d26daa3aed6f42dc6e6d68df6f62f15cbd |
 | `tools/ci/tests/test_feature_row4.py` | fb64dc94562bafc44d3db57028d6550a92fca97a9fb68a315229dfc86207b45f | 4f8d3842236fb3c8251fd8319ce899f6f5baf82b343d2d4e9c60136611090d0f |
+
+## The check scripts of tools/ see what a reader sees (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the fourth of five entries. Each fault below was shown by a run of the old script.
+
+- `tools/check_manifests.py`: a new row, M5: the tree is what this file says it is now. Before, an added file that was
+  gone passed, and so did a file put back to older bytes that some row still named. Build folders are left out by their
+  place, not by their name alone; a link is read as the path it holds; a git worktree holds. The classification sections
+  are read as a reader sees them: a row inside a comment and a line with a bar that is no row fail, an arrow in a
+  sentence does not. A row may have words in round brackets after its path and its sha256 in backticks. `PROVENANCE.md`,
+  this file and the manifests need no row, so a re-pin does not turn M5 red. A folder without manifests and a file that
+  cannot be read end with a usage line or a verdict;
+- `tools/ci/drift.py`: the same reading of the sections, and a re-pin note that does not parse fails, also behind a
+  list's number; the original's own objects and parents are read, not those that a clone puts in their place
+  (`refs/replace`, `info/grafts`); a message prints `<root>` and `<origin>` for this computer's paths;
+- `tools/ci/check_boundaries.py`: a heading is read as GitHub shows one. Before, a row whose marks stood after a blank
+  was not read, and a line such as `#x` ended a row. A path counts only as its folder spells it, so Windows and Linux
+  give one answer;
+- `tools/ci/run_record.py`: "no tracked file differs from HEAD" also compares each file's bytes with HEAD's. Before, a
+  changed file that git diff does not name (marked assume-unchanged, its line ends converted, its size and time as
+  before) got a record;
+- `tools/ci/read_audit.py`: a file that C code opens by its name (`sqlite3.connect`, `ctypes.CDLL`, an extension module)
+  is a read too; before, the audit held over such a read of a file that nothing binds. sqlite's own reading of a name is
+  followed (a `file:` address, a `%00`, a path object); a named pipe is no file and is not opened. A run stopped at its
+  limit is waited for 30 seconds more, not until its last child ends. It works from a virtual environment on Windows;
+- `tools/ci/check_toolchain.py`: the expected file must name real values; before, "failed" or an empty value on both
+  sides held. Its output is UTF-8;
+- `tools/ci/check_gate_log.py` and `check_sweep.py`: a count of thousands of digits, also in the sweep program's own
+  output, is a failed row or a usage error, not a traceback. `verify_records.py` and `run_record.py`: an object of many
+  keys is read in one pass; before, 511 KiB of them took 50 seconds;
+- `judge_digest.py`, `check_gate_log.py`, `check_toolchain.py` and `read_audit.py`: `--json` with the name of an input
+  file is a usage error (for `check_gate_log.py` the log and the expected-libraries file, not the files it reads under
+  `--root`); before, the input was written over and the script held;
+- `tools/ci/tests/`: a test for `check_manifests.py`, which had none, a case for each of these faults, and more for
+  faults that the tests did not notice when they were planted in the scripts. Each case was predicted before its own
+  first run; for most of the 22 that came from the second reading a reader had tried the form by hand, so the outcomes
+  were known. `PREDICTIONS-drift-3.txt` keeps its bytes: it names 14 cases that fail on the script as it was, and 15 do.
+  The read audit's case a68 is retired, as `docs/build/` is read now;
+- `tools/assemble.py`: checks the freeze lists of the fifth form as well, and refuses a list's line that it cannot read
+  and a source's path with `..` in it. The import is not made again.
+
+Three files that earlier entries changed have their present sha256 there in a sentence only; the last table gives it as
+a row, as the new row M5 asks, and a fourth file's row once more. They do not change now.
+
+What ran (MEASURED, 2026-12-25 UTC, one Windows host, the tree of this landing): all 17 test files of `tools/ci/tests`,
+each for itself, three at a time, in about 35 minutes. Sixteen held, 1,673 cases in all; `test_workflow_guards.py`
+failed 5 of its 182, as predicted, since Git Bash drops the carriage return that they plant. Nothing of this has run on
+Linux or on GitHub's runners yet.
+
+The scripts of `tools/ci` and their tests, and `tools/check_manifests.py`, are judge files, so the CI judge's digest
+changes, and the owner sets MK_ANCHOR_CI to the new digest after review. The first table lists each new file with its
+sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_boundaries-4.txt` | bf8b0f049cb6eeffcc7ee174800a6f8d554ae5adc0211a0ae9bb85965c33aa2b |
+| `tools/ci/tests/PREDICTIONS-check_boundaries-5.txt` | a145ae7ea452467feb2ff8af162b5a9ac82097f56a3ab68f069ca642e0b91c08 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-addendum3.txt` | 2cb822228a196aca431590c0948f243845085fb677fb880fcb47ee32fb4a3b9f |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-addendum4.txt` | 6012f4f37c2a26352b93f57722da71c510db7cf93ce47d325afae98849f12f41 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-19.txt` | b6fdf91556e1e6026b0c1d343a30759eb2341e2497fac731e27dfbc9b5d2e865 |
+| `tools/ci/tests/PREDICTIONS-check_manifests-2.txt` | 9e0b1f357da907b5ba7dbedcac8b4bfd04e29ffddb5f5bac68fe19c7e2f1cb4d |
+| `tools/ci/tests/PREDICTIONS-check_manifests-3.txt` | 0225fdfbdf223f467a68c6f6fe7b59af5df4a3e07cb35083a75685b68252a91a |
+| `tools/ci/tests/PREDICTIONS-check_manifests.txt` | e22a25977bc1a7c6ec383c5cea2ae62c8a20e6bdc9f1ac6d4ff2a6e565560da2 |
+| `tools/ci/tests/PREDICTIONS-check_sweep-2.txt` | 849987bccabd13f1c268f25253162a876824ccab67699515ff60ccd590887335 |
+| `tools/ci/tests/PREDICTIONS-check_sweep-3.txt` | b4ebbdf6c2a17ee37e1f92be8d2ed576124c3e4ab4ea20a60c55ace92fcf7616 |
+| `tools/ci/tests/PREDICTIONS-check_toolchain-5.txt` | b06514b6c6273e3e06cee3d9c9123955408e48f5c8eb985d2f99d3ecd37ae197 |
+| `tools/ci/tests/PREDICTIONS-check_toolchain-6.txt` | f8e5965b5320c5e1880ce8b6349946636db2e055c908ab462d9d576e7c44b253 |
+| `tools/ci/tests/PREDICTIONS-drift-2.txt` | ce51387330ccfcde1d5a5f1154fd9c8f409d9241832e557153a463bab8205709 |
+| `tools/ci/tests/PREDICTIONS-drift-3.txt` | 7b0171b57f4e95953f174e7a7a9c5c6b62562e0af58d8c30bfe01ecdf1c60856 |
+| `tools/ci/tests/PREDICTIONS-drift-4.txt` | 79eb2e88b7f9b92dd747215ba811b40a7737dd426334399ffac191bf69fd8d35 |
+| `tools/ci/tests/PREDICTIONS-judge_digest-11.txt` | 5cb4a4171ad8cbd716551aa9b3d386aba1f30f83088e86e242e8795f1be38523 |
+| `tools/ci/tests/PREDICTIONS-judge_digest-12.txt` | adb8a222cf1326d7835fdd7809f2000a662c6658d918a6f59a6e321f2ee9ba10 |
+| `tools/ci/tests/PREDICTIONS-read_audit-10.txt` | 853e5bdd606b4b0576e56937a2ecfdc438709d0478042dc1bf29599525830344 |
+| `tools/ci/tests/PREDICTIONS-read_audit-11.txt` | 771d8e95e29842ace849abaff4b5fdb0529f5a0152f4f6fedf2aa87acae8f7fd |
+| `tools/ci/tests/PREDICTIONS-read_audit-9.txt` | 2885a21a02aef5050583a5c144f59a7c30ff99b67e5fef4f892327ea961e3d33 |
+| `tools/ci/tests/PREDICTIONS-records-addendum11.txt` | 4090844d77af5af9f523c822fceb2b68434905ed91bd50a8b354a66c88c5d22d |
+| `tools/ci/tests/PREDICTIONS-records-addendum12.txt` | 39d7089729f61288878cf22a73c405d3d925cfd50614febbd232c2fb5a412faf |
+| `tools/ci/tests/test_check_manifests.py` | 2aaf977d9b62ffdf74991513498f280787774c5855485448d9a72f702966599b |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `tools/assemble.py` | baf893704bcdd14b89b3f47eb0d6882b0ebcec2df411cd02c552fb470dc5c727 | 750570948295e4ab7b56f6206ec7ab2c63deca8f3dcfd57f9f520cf85758a2e1 |
+| `tools/check_manifests.py` | eec017fd3ef7e103b50b582735bf8f99db75bda46200a5bff6de47b6e49f8c77 | 9e185d083799f1f8e2f2f8826b45b695e004e64f8eb8a25e8876912a6b7148a5 |
+| `tools/ci/check_boundaries.py` | a3226def623b1821f464c7d4eebb2a7de4e7cf49d39f34056b8ec1d87da5775b | 61fdb5bea52c6e273a9a3299a54cab1c8ea8e639c6b502dd140a1caeb1cdf5f4 |
+| `tools/ci/check_gate_log.py` | 581d123ab1fa0fb04a4af52d3fb21a98537e311e0db1c7e61a8801d3d1373931 | 055a9caf5e9ee5e257765140d56ec6572941a45c2c5807a6101faa2a54df2588 |
+| `tools/ci/check_sweep.py` | e64848863c6e00ab77ba020e4f67e63a1d6ed51d4fdf4a3af7e7eb82c5a2ce0a | 39ff9f850e7f50b139153c61b4549fb98d5b951e86c09bf09d615db084fc1369 |
+| `tools/ci/check_toolchain.py` | 741ff2471a9823ccf45729ac01a6e7b130f2b6f05bd36c8c05d0f69994ee517d | d9122071b1b264c5862ad0e2dd056df24305b7e1b5cccb7a762e27b59a8af87d |
+| `tools/ci/drift.py` | 192f87332e139f58c9532e182995afdfa1540e49ad36f4a33721c9deb283f467 | 43cd4d70b05d9bc56b1e30d010d89c9285de5a81fd4e12233fb9ab9b00c36653 |
+| `tools/ci/judge_digest.py` | fd0d7044255967eb437c35d29433616fb246d53b1e6e540b98593d3748458a3d | 09275a70b6f591b7264eb858c113ccb1fd7b8637cc2665dc14ca986a0595acc9 |
+| `tools/ci/read_audit.py` | 9d466032e74462f9708fa14f78b5fbde6cd5c66e967b588b9b1e0e84bce20269 | ba008a845166e39e8d8ba7356a3b5ab4b5a16d0d1fb953ef40dae92cea99ca64 |
+| `tools/ci/run_record.py` | 64994c79e6cb5a71c0cfcef6c6fdea6bb20d79431db80f30a6ae52bfde504ddc | c0fcda74f45e87eaf5bebb6fa816b20992cda4ff92318e32f70eb38e32406a64 |
+| `tools/ci/tests/run_all.py` | 0b96196c7a59984579698805d48dd0d4de4923c7595512fc56fede830c49b730 | 9f37e04b7d1aece32cf8baf2c7ee70ebc7c9afb5f1ecac00d2538237573e0b6a |
+| `tools/ci/tests/test_check_boundaries.py` | 4f9182337899d224d782f1d1c7b455f50de3c8b59ec77d8d2a8b9aa7f2d0e291 | add247415d5f2f1ad6da3ea83cb74b6fb069b125f365be77706fc6ffab3b6f5a |
+| `tools/ci/tests/test_check_gate_log.py` | 9c66dc3285fddf115dc14fab0e07f6038d5a993152f6d397fea92e77b3d9114e | 2d37f735b8709402f43527956a94d66e9e213f43343482dbb8d9642de78db3b7 |
+| `tools/ci/tests/test_check_sweep.py` | 9bda918fbb2c8bae5b20e092747eddf66f9047d9244a296214e53e9d35fe68f6 | f5a0819e453cf73a6b06b430188a2eea80c3f76cc276360b3c8857b085eab1f4 |
+| `tools/ci/tests/test_check_toolchain.py` | 2647841eea5a2e5e74322a4c046319e965a0b89f11104c3998748ce67502f9bc | 1d6596292377f1b364d1646c3935417febb5480b5b5d96c74b4b527afac25ef3 |
+| `tools/ci/tests/test_drift.py` | 71ea73a7a4286713f1af3d3988bfc5cf4cba546d4599b364d69cc342a2007f3a | 2e4329fd23470c7264081dee6d631e505d41b82dbbc9c7bf8ff0dc645f11af9e |
+| `tools/ci/tests/test_judge_digest.py` | 7892e1371e44a732e80132bc6b50dfc52c2f953adbe69736f09b5e0254746650 | 847f45d0d48bebb8b8993bee921692063b3a3ade2c8fdd8d8655e5d141ab65c0 |
+| `tools/ci/tests/test_read_audit.py` | 05a025a51f9ce00ea66689257b03096727987e4b82dadebc5c33f3e2653bac4f | 2bb18de225af6f24879ef6a085187d89a2bc9eda78966e2ffea81245fed94bc0 |
+| `tools/ci/tests/test_records.py` | a7b4c25fa07b735873076ce7b94fcf7e13d9e9b41af28c227139c32ed163c209 | fede79b2a9d09f73b57aa454fc8b3c1b94cf3bb8ff404c93c9b1085ca9c5bd3d |
+| `tools/ci/verify_records.py` | 783f533539f6117e594e22ff33e1b20e456b46bebf86c5a4ba8594d8d049f2cf | 7099c16c2efc931b6f62a3daad2e96a7397020c572f77de38096a75efaaf9e7d |
+
+| File, not changed | sha256 |
+|---|---|
+| `LICENSING.txt` | 4abc58d6db5c687e09971a09ba102a50afb86134402cb5bd44214967c69b7928 |
+| `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md` | ffc917b666342f54e806fa9a45c49b19a1c2d5554daa1195edd412e737522dc1 |
+| `kernel/hardening/plants/PLANT-LABELS.md` | 7389613de51a1c08fd382013e60585272820487c1626d9429a0e3b9d6563c09f |
+| `kernel/notes/CORRECTIONS-2026-11-16.md` | 2964abafc068394abf7d0b24ff4682a95f41363175b4ffdd19042e27d8db209a |

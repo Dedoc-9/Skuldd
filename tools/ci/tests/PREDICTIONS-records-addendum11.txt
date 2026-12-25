@@ -1,0 +1,14 @@
+# Addendum 11 to PREDICTIONS-records.txt, written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before the first
+# run of these cases; no earlier file is changed. (Addendum 10 is another branch's.) Why: run_record.py's row "no
+# tracked file differs from HEAD" asked git diff alone, which trusts the index and the clone's settings: a tracked file
+# changed under assume-unchanged or skip-worktree, removed under skip-worktree, or with CR LF line ends under
+# core.autocrlf was not listed, and the record was written. The row now also hashes each tracked file's bytes as git
+# hashes a blob and compares the id with HEAD's tree. In each case the test first asks that git diff lists nothing, so
+# that the case is about the bytes.
+#
+# R38, R39, R40, R41: a tracked file (the second folder's gate.json) given one blank more under assume-unchanged, the
+# same under skip-worktree, the file removed under skip-worktree, its line ends made CR LF under core.autocrlf=true.
+case R38 run_record exit 1 fails RR05,RR14
+case R39 run_record exit 1 fails RR05,RR14
+case R40 run_record exit 1 fails RR05,RR14
+case R41 run_record exit 1 fails RR05,RR14

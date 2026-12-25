@@ -90,7 +90,9 @@ PRED_SAVED = os.path.join(HERE, 'PREDICTIONS-check_gate_log.txt')
 PRED_REPO = os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo.txt')
 # Cases added later, in both modes; a later round adds a file, never edits one.
 PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),
-                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum2.txt'))
+                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum2.txt'),
+                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum3.txt'),
+                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum4.txt'))
 # Cases added later in the --repo-data mode only: repo-2, the honest cases of the folders gated after PRED_REPO was
 # frozen; repo-3 to repo-6, the cases of ruling RD-2 (a) (row 14's list of modules allowed outside the closure, and
 # its rule for the identity's module); repo-7, the honest cases of dxsqrt32 and the case of ruling NP-3 (a)
@@ -117,7 +119,8 @@ PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt')
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-15.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-16.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-17.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-18.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-18.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-19.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')
@@ -938,6 +941,69 @@ def planted_checker(ctx, cid):
     return p
 
 
+def without(rel):
+    return lambda coq: os.remove(os.path.join(coq, *rel.split('/')))
+
+
+def rsub(pattern, new):
+    def fn(x):
+        out, k = re.subn(pattern, lambda m: new, x)
+        if k != 1:
+            raise PlantMiss('%r matches %d times' % (pattern[:60], k))
+        return out
+    return fn
+
+
+def cases_v(ctx):
+    """{case id: (folder, what ci_args is given)}: PREDICTIONS-check_gate_log-addendum3.txt and -repo-19.txt."""
+    def ident(x):
+        return x.startswith('  identity: ')
+    first = libs_of(ctx.section('f32'))[0].encode('ascii')
+    many = '9' * 5000
+    out = {
+        'v01-library-exit-1-clean': dict(log=p_library_end(' exit 1 clean')),
+        'v02-library-exit-0-notclean': dict(log=p_library_end(' exit 0 notclean')),
+        'v03-no-gate4': dict(tree=without('gate/gate4.py')),
+        'v04-no-freeze-list': dict(tree=without('f32/FROZEN4.txt')),
+        'v05-no-expected-axioms': dict(tree=without('gate/expected-pa-flocq4.txt')),
+        'v06-header-other-form': dict(log=on_line(lambda x: x.startswith('gate4.py '), 'the header', lambda x: one(
+            x, 'f32.Identity; sources', 'f32.Identity, sources'))),
+        'v07-anchored-row-other': dict(log=on_line(lambda x: x.startswith('  freeze list is the anchored one '),
+                                                   'the anchored row', flip)),
+        'v08-verdict-0-of-0': dict(log=on_line(is_verdict, 'the verdict', rsub(r'HELD: \d+ of \d+', 'HELD: 0 of 0'))),
+        'v09-verdict-long-counts': dict(log=on_line(is_verdict, 'the verdict', rsub(
+            r'HELD: \d+ of \d+', 'HELD: %s of %s' % (many, many)))),
+        'v10-closure-long-counts': dict(log=on_line(is_closure_row, 'the closure row', lambda x: rsub(
+            r'\d+ checked in this run$', many + ' checked in this run')(rsub(
+                r'ok  \d+ libraries', 'ok  %s libraries' % many)(x)))),
+        'v11-axioms-long-count': dict(log=on_line(ident, 'the identity row', rsub(r'\d+ axioms$', many + ' axioms'))),
+        'v12-files-empty': dict(tree=edit_file('f32/gate.json', bone(
+            b'["F32_Statement.v", "F32.v", "Identity.v"]', b'[]'))),
+        'v13-files-an-object': dict(tree=edit_file('f32/gate.json', bone(
+            b'["F32_Statement.v", "F32.v", "Identity.v"]', b'{"F32_Statement.v": 0, "F32.v": 0, "Identity.v": 0}'))),
+        'v15-expected-crlf': dict(expected=lambda b: b.replace(b'\n', b'\r\n')),
+        'v16-expected-short-sha256': dict(expected=lambda b: re.sub(
+            rb'(?m)^(' + re.escape(first) + rb' [0-9a-f]{63})[0-9a-f]$', rb'\1', b)),
+    }
+    out = {k: ('f32', v) for k, v in out.items()}
+    out['v14-deps-an-object'] = ('p32', dict(tree=edit_file('p32/gate.json', bone(b'"deps": ["f32"]', b'"deps": {}'))))
+    if ctx.repo:
+        out['v17-closed-line-other'] = ('cubesum7', dict(log=on_line(ident, 'the identity row', lambda x: one(
+            x, 'ok  Closed under the global context', 'ok  Axioms:'))))
+        out['v18-fifth-list-holds-an-axiom'] = ('cubesum7', dict(tree=edit_file(
+            'gate/expected-pa-noaxiom.txt', lambda b: appended(b, b'Planted.extra_axiom : False\n'))))
+    return out
+
+
+def p_library_end(end):
+    def plant(lines):
+        lines = list(lines)
+        i = first_lib(lines)
+        lines[i] = one(lines[i], ' exit 0 clean', end)
+        return lines
+    return plant
+
+
 def ci_cases(ctx):
     """(case id, function returning the checker's arguments, an extra check or None)."""
     out = []
@@ -1079,6 +1145,20 @@ def ci_cases(ctx):
                        ('u03-folder-dotdot', ['--folder', '../f32']), ('u04-folder-upper', ['--folder', 'F32']),
                        ('u05-folder-digit', ['--folder', '9f32'])):
         out.append((cid, lambda cid=cid, extra=extra: usage_args(ctx, cid, extra), None))
+    for cid, (f, kw) in cases_v(ctx).items():
+        out.append((cid, lambda cid=cid, f=f, kw=kw: ci_args(ctx, cid, f, **kw), None))
+
+    def json_onto(cid, key):   # --json naming an input; the expected file is a copy, never the tree's own
+        args = ci_args(ctx, cid, 'f32', expected=lambda b: b)
+        return args + ['--json', args[args.index(key) + 1]]
+
+    def inputs_kept(args, out):
+        ok = (rb(args[args.index('--log') + 1]).startswith(b'gate4.py ')
+              and rb(args[args.index('--expected-libs') + 1]) == rb(EXPECTED))
+        return ok, 'both inputs keep their bytes' if ok else 'an input file was written over'
+    out.append(('u06-json-is-the-log', lambda: json_onto('u06-json-is-the-log', '--log'), inputs_kept))
+    out.append(('u07-json-is-expected-libs', lambda: json_onto('u07-json-is-expected-libs', '--expected-libs'),
+                inputs_kept))
     return out
 
 

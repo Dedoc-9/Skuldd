@@ -1,0 +1,6 @@
+# Predictions for tools/ci/tests/test_check_sweep.py, third file, in the first file's form (see its header) and with its
+# honest cases as the base. Written by an agent (Claude Opus 5.6) on 2026-12-25 (UTC): each case before its own first
+# run; no line changes after that run. A reader had tried both by hand, with a repair too, so the outcomes were known.
+# Why: a number of 5000 digits in the program's own output ended the script with an error of Python and no verdict line.
+P83 | FAILED | sweep cc1 -O0 frozen | the number of inputs has 5000 digits
+P84 | FAILED | sweep cc1 -O0 frozen | the first comparison's count has 5000 digits

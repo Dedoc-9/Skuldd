@@ -1,0 +1,28 @@
+# Predictions for tools/ci/tests/test_judge_digest.py, twelfth file: cases Y01-Y21. Written by the assistant on
+# 2026-12-24, before the first run of these cases (the same trees had been run by hand: they were chosen because
+# one-word changes of the judge went unnoticed by the earlier cases). They were frozen then as a tenth file, sha256
+# b38e6c7d2ab8242974590981fa629c22a3e9382a239c254a78cf06cdbc1ce109,
+# which names them X01-X21. Another change of the same day has a tenth round of its own with X01-X07, so here the round
+# is the twelfth and the names are Y01-Y21; no outcome and no other word of a line changed, and the outcomes were known
+# when this file was written. The format is the first file's.
+Y01 | FAILED group check-manifests | tools/check_manifests.py removed
+Y02 | FAILED group ci-mathkernel | every file under ci/mathkernel removed
+Y03 | FAILED group feature-row3 | kernel/hardening/features/feature_row3.py removed
+Y04 | FAILED group fpenv-check | kernel/runtime/check_fpenv.py removed
+Y05 | FAILED group ci-mathkernel | a file named ci/mathkernel in place of the folder
+Y06 | FAILED judge files are plain files | a file named .github/actions, where a folder may stand
+Y07 | FAILED judge files are plain files | a file under tools/ci whose name holds the control character 0x7f
+Y08 | FAILED judge files are plain files | a workflow whose name holds it
+Y09 | FAILED inventory digest | an inventory JSON that is a list
+Y10 | FAILED inventory digest | an inventory JSON without its digest
+Y11 | FAILED inventory digest | an inventory JSON with its digest in capitals
+Y12 | FAILED inventory digest | an inventory JSON with a failed verdict and "held" true
+Y13 | FAILED inventory digest | an inventory JSON without its verdict
+Y14 | FAILED inventory digest | run mode: an inventory that writes a held JSON, prints its verdict and exits 1
+Y15 | FAILED inventory digest | run mode: it prints its digest twice
+Y16 | FAILED inventory digest | run mode: it prints no digest
+Y17 | FAILED inventory digest | run mode: it writes no JSON
+Y18 | HELD | run mode: the same fake inventory unchanged (the twin of Y14 to Y17)
+Y19 | USAGE | --json THEOREMS.md of a fresh copy: exit 2, no verdict line, its bytes as they were
+Y20 | USAGE | --json tools/check_manifests.py of a fresh copy: the same
+Y21 | USAGE | --json kernel/runtime/test_fpenv.c of a fresh copy: the same

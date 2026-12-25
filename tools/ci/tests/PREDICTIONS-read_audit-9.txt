@@ -1,0 +1,26 @@
+# Predictions for tools/ci/tests/test_read_audit.py, ninth file, written by two agents (Claude Opus 5.6) on 2026-12-24
+# (UTC): each case before its own first run; no line changes after that run. A line: "case | exit <n> | rows that FAIL
+# (hook, reads, runs) or - | what the case does".
+#
+# Why. read_audit.py's hook logged the events open and os.open only, so a test that read a file of the tree by another
+# way that Python announces (the events sqlite3.connect, sqlite3.load_extension, ctypes.dlopen, import with a file,
+# _winapi.CreateFile) was reported as reading bound files only: a file that nothing binds could change what a test says,
+# and the audit held. The hook now logs these as reads. In a70 to a74 and a77 the stand-in opens README-unbound.md, which
+# nothing binds, by one of them; the file is no database and no library, so sqlite3, ctypes and the import refuse it
+# after opening it, which the stand-in lets pass. On a system other than Windows a74 opens the file with open(). a75 is
+# the decoy: all six ways on docs/m.md, which a manifest binds. a76: --json naming the --inventory-json file wrote
+# over it. a79: after stopping a run at its limit the audit waited for as long as any process of it lived.
+# a80 and a81: on Windows a virtual environment's python.exe is a launcher, whose child runs the script and logs the
+# start under its own id, so every run was said to have logged none.
+a70 | exit 1 | reads | sqlite3.connect on README-unbound.md, and one query
+a71 | exit 1 | reads | the same through a file: URI (mode=ro)
+a72 | exit 1 | reads | ctypes.CDLL on README-unbound.md
+a73 | exit 1 | reads | an extension module loader given README-unbound.md
+a74 | exit 1 | reads | _winapi.CreateFile on README-unbound.md (Windows; open() elsewhere)
+a75 | exit 0 | - | the ways of a70 to a74 and a77 on docs/m.md, a file that a manifest binds
+a76 | exit 2 | - | --json names the --inventory-json file, which keeps its bytes
+a77 | exit 1 | reads | sqlite3's load_extension on README-unbound.md
+a78 | exit 1 | reads | load_extension on "unbound", beside which stands unbound.dll (unbound.so on POSIX), bound by nothing
+a79 | exit 1 | runs | with the limit made 10 seconds and the grace 2: a run whose child outlives it and holds its output; the audit ends
+a80 | exit 0 | - | the audit run by a virtual environment's Python; a child that keeps the hook reads docs/m.md
+a81 | exit 1 | hook | the same, and a child started with -I, so without the hook

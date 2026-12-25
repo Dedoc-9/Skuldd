@@ -1,0 +1,25 @@
+# Addendum 3 to the predictions of tools/ci/tests/test_check_gate_log.py: cases of both modes, read after the mode's own
+# file, whose rows they use. Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC): each case before its own first
+# run; no line changes after that run. (Addendum 2 is another branch's.)
+# u06 and u07: --json given the name of an input file wrote over it, and the script said HELD.
+# v09 to v11: a count of 5000 digits ended the script with an error of Python and no verdict line.
+# v01 to v08 and v12 to v16: check_gate_log.py was changed in one place at a time (693 changes), and some changes that
+# let a wrong console or tree hold were noticed by no case. Each of these is such a case, a fault that stands alone.
+u06-json-is-the-log | usage | --json names the --log file, which must keep its bytes
+u07-json-is-expected-libs | usage | --json names the --expected-libs file (a copy), which must keep its bytes
+v09-verdict-long-counts | 6,7 | both counts of the verdict are numbers of 5000 digits
+v10-closure-long-counts | 8,9 | both counts of the closure row are numbers of 5000 digits
+v11-axioms-long-count | 12 | the identity row's count is a number of 5000 digits
+v01-library-exit-1-clean | 9 | one library line says "exit 1 clean"
+v02-library-exit-0-notclean | 9 | one library line says "exit 0 notclean"
+v03-no-gate4 | 3,13 | the tree holds no gate/gate4.py
+v04-no-freeze-list | 13 | the tree holds no f32/FROZEN4.txt
+v05-no-expected-axioms | 12,13 | the tree holds no gate/expected-pa-flocq4.txt
+v06-header-other-form | 3 | the header has a comma where gate4.py prints a semicolon
+v07-anchored-row-other | 5 | the anchored row names another anchor (its last digit changed)
+v08-verdict-0-of-0 | 6,7 | the verdict says "HELD: 0 of 0" (every row of the console stays)
+v12-files-empty | 3,6,12,13,14 | the tree's gate.json lists no file ("files": []), so gate.json is not read
+v13-files-an-object | 3,6,12,13,14 | the tree's gate.json gives "files" as an object whose keys are the names
+v14-deps-an-object | 3,6,12,13,14 | p32's console; the tree's p32/gate.json gives "deps" as {}
+v15-expected-crlf | 10,11 | --expected-libs names a copy with CR LF line ends
+v16-expected-short-sha256 | 10,11 | the sha256 of the first library logged is cut to 63 digits in a copy of the expected file
