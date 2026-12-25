@@ -57,7 +57,7 @@
 # failed (<c>; <machine>; <families>)" (exit 1), where a value not known is "?" and <families> are the compilers'
 # families in the order given, joined by ", ". Exit 2 on a usage error: a bad option (an unknown or abbreviated one,
 # --help among them), a ROOT that is not a folder, an input outside ROOT, a --work folder inside ROOT or one that
-# exists and is not empty, --jobs or --timeout not a positive whole number.
+# exists and is not empty or cannot be made, --jobs or --timeout not a positive whole number of 19 digits at most.
 #
 # What a pass shows: on this machine, with these compilers and this objdump, the declared source with the frozen
 # sha256, built at -O0 and -O2 with contraction off, held on all 2^32 inputs of each function as the program itself
@@ -88,11 +88,11 @@ WORD = re.compile(r'[a-z][a-z0-9_-]*')
 REL = re.compile(r'[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*')
 HEX64 = re.compile(r'[0-9a-f]{64}')
 DEFINE = re.compile(r'[A-Z_][A-Z0-9_]*=[0-9]+')
-COUNT = re.compile(r'0|[1-9][0-9]*')
+COUNT = re.compile(r'0|[1-9][0-9]{0,18}')   # 19 digits at most (int() refuses 4301 and more)
 FUNCS = ('floor32', 'ceil32')
 FIRST_DIFF = re.compile(r'  first difference from the host at 0x[0-9a-f]{8}')
-HEAD = re.compile(r'(floor32|ceil32) +(?:plant=[0-9]+ )?inputs ([0-9]+)')
-FIELD = re.compile(r'(.+): ([0-9]+)')
+HEAD = re.compile(r'(floor32|ceil32) +(?:plant=[0-9]+ )?inputs ([0-9]{1,19})')
+FIELD = re.compile(r'(.+): ([0-9]{1,19})')
 NAN_LABEL = 'NaN-ness disagrees'
 NEGZ_LABEL = '-0 results'
 X86_PREFIXES = {'rep', 'repz', 'repnz', 'repe', 'repne', 'lock', 'data16', 'data32', 'addr32', 'cs', 'ds', 'es', 'fs',
@@ -546,6 +546,10 @@ def parse(argv):
         raise Usage('--work must be outside --root')
     if os.path.lexists(a.work) and (not os.path.isdir(a.work) or os.listdir(a.work)):
         raise Usage('--work exists and is not an empty folder')
+    try:
+        os.makedirs(a.work, exist_ok=True)   # now, not after the first rows: a path under a file ends here
+    except (OSError, ValueError) as e:
+        raise Usage('--work cannot be made (%s)' % type(e).__name__)
     return a
 
 

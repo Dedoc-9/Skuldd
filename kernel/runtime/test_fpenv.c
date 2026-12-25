@@ -9,8 +9,8 @@
  * The exception plants unmask one exception that the probes raise (inexact, underflow, denormal): the check must
  * still return, report traps alone and leave the register as planted, its flags included.
  * Built with -DMK_FPENV_EXPECT_CONTRACT, with contraction switched on (check_fpenv.py does), mk_fpenv.c fuses, and
- * every row requires contraction beside its own problem: the pairs, an unmasked inexact exception and contraction
- * among them, are then rows too.
+ * every row but FPCR.FZ's requires contraction beside its own problem: the pairs, an unmasked inexact exception and
+ * contraction among them, are then rows too.
  * Last line: "FPENV SELFTEST n/n" (exit 0) or "FPENV SELFTEST k/n" (exit 1).
  */
 #include "mk_fpenv.h"
@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#if defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64) || defined(__SSE2_MATH__) /* the last: 32-bit x86 where SSE2 computes */
 #include <xmmintrin.h>
 #define MK_MXCSR 1
 #endif
@@ -76,7 +76,7 @@ int main(void)
     char buf[96];
     unsigned got;
 #if defined(MK_FPENV_EXPECT_CONTRACT)
-    printf("this build fuses on purpose: every row requires contraction beside its own problem\n");
+    printf("this build fuses on purpose: every row but FPCR FZ's requires contraction beside its own problem\n");
 #endif
     got = mk_fpenv_check();
     row(got == WITH, "the admitted state reads as admitted", got);
@@ -147,9 +147,20 @@ int main(void)
 #endif
     }
 #endif
+#if !defined(MK_FPENV_PROBES_ONLY) && \
+    (defined(MK_MXCSR) || (defined(__aarch64__) && (defined(__GNUC__) || defined(__clang__))))
+    feclearexcept(FE_ALL_EXCEPT);
+    got = mk_fpenv_check();
+    row(got == WITH && fetestexcept(FE_ALL_EXCEPT) == 0, "the check leaves the exception flags as it found them", got);
+#endif
     got = mk_fpenv_check();
     row(got == WITH, "the admitted state reads as admitted again after the plants", got);
-    printf("problems this build can report: %s\n", mk_fpenv_describe(MK_FPENV_ALL, buf, sizeof buf));
+#if defined(MK_FPENV_PROBES_ONLY) || !(defined(MK_MXCSR) || defined(__aarch64__))
+    got = MK_FPENV_ALL & ~MK_FPENV_TRAPS; /* no register is read, and the probes cannot see a trap that is enabled */
+#else
+    got = MK_FPENV_ALL;
+#endif
+    printf("problems this build can report: %s\n", mk_fpenv_describe(got, buf, sizeof buf));
     printf("FPENV SELFTEST %d/%d\n", passed, rows);
     return passed == rows ? 0 : 1;
 }

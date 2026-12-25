@@ -1,0 +1,31 @@
+# Predictions for tools/ci/tests/test_check_sweep.py, round 2: a new file beside PREDICTIONS-check_sweep.txt, in its
+# form (see its header) and with its honest cases as the base. Written by an agent (Claude Opus 5.6) on 2026-12-24
+# (UTC): each case before its own first run; no line changes after that run.
+# U09 and U11: a --work folder that cannot be made, and a number of 5000 digits, ended the script with an error of
+# Python and no verdict line.
+# P63 to P82, U08 and U10: check_sweep.py was changed in one place at a time (843 changes), and some changes that let a
+# wrong object, output or input pass were noticed by no case. Each of these is such a fault, alone.
+U09 | USAGE | - | --work names a folder under a file
+U11 | USAGE | - | --timeout a number of 5000 digits
+P63 | FAILED | scan cc1 -O2 frozen, sweep cc1 -O2 frozen | "{evex} vfmadd231sd" in that object
+P64 | FAILED | scan cc2 -O2 frozen, sweep cc2 -O2 frozen | "data16 vfmadd231sd" in that object
+P65 | FAILED | scan cc2 -O0 never-step, sweep cc2 -O0 never-step | "rex.W fldt" in that object
+P66 | FAILED | scan cc1 -O0 frozen, sweep cc1 -O0 frozen | "cs vfmsub213sd" in that object
+P67 | FAILED | scan cc1 -O2 never-step, sweep cc1 -O2 never-step | an unknown instruction with the operand %st(1)
+P68 | FAILED | sweep cc1 -O2 frozen | the first line names ceil32, with floor32's counts
+P69 | FAILED | sweep cc2 -O0 frozen | the words "or so" after the number of inputs
+P70 | FAILED | sweep cc1 -O0 frozen | the words "of 5" after a comparison's count
+P71 | FAILED | sweep cc2 -O2 never-step | the word "more" after the first difference's address
+P72 | FAILED | input | alpha's path given twice
+P73 | FAILED | input | the frozen run's sha256 given twice
+P74 | FAILED | input | the frozen run's verdict given twice
+P75 | FAILED | input | the frozen run's expect line for floor32 given twice
+P76 | FAILED | input | the frozen run's define WANT_F given twice
+P77 | FAILED | input | the frozen run's source line given twice
+P78 | FAILED | input | a word after alpha's path
+P79 | FAILED | input | a control byte (0x01) at the end of a comment
+P80 | FAILED | input | alpha fields 0
+P81 | FAILED | input | the line "alpha run frozen" given twice
+P82 | FAILED | input | the plant's declared sha256 cut to 63 digits
+U08 | USAGE | - | --root names a file
+U10 | USAGE | - | --jobs 01

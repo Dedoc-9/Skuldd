@@ -1,0 +1,33 @@
+# Addendum 12 to PREDICTIONS-records.txt, written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before the first
+# run of these cases; no earlier file is changed. Why: verify_records.py was changed in one place at a time (497
+# changes); 160 were not noticed by any case here. The cases V50 to V68 are the ones whose loss let a wrong set of
+# records hold: four of the values one run shares, two of the values compared with GITHUB_ variables, and the conditions
+# on the schema, "held" and the verdict of the three JSON files, each alone; a path listed twice, a verdict of no row,
+# more rows than there are, and a file over the size limit.
+#
+# V50 to V53: one record with another tree, kernel_tree, workflow_blob, base_image.
+case V50 verify_records exit 1 fails VR02
+case V51 verify_records exit 1 fails VR02
+case V52 verify_records exit 1 fails VR02
+case V53 verify_records exit 1 fails VR02
+# V54, V55: every record with another repository, another ref than the GITHUB_ variables say.
+case V54 verify_records exit 1 fails VR03
+case V55 verify_records exit 1 fails VR03
+# V56 to V58: the CI judge's JSON of another schema; "held" false beside a HELD verdict; a FAILED verdict beside
+# "held" true. V59 to V61: the same three for the inventory's JSON. V62 to V64: for the toolchain check's.
+case V56 verify_records exit 1 fails VR05
+case V57 verify_records exit 1 fails VR05
+case V58 verify_records exit 1 fails VR05
+case V59 verify_records exit 1 fails VR04
+case V60 verify_records exit 1 fails VR04
+case V61 verify_records exit 1 fails VR04
+case V62 verify_records exit 1 fails VR06
+case V63 verify_records exit 1 fails VR06
+case V64 verify_records exit 1 fails VR06
+# V65: the judge's JSON lists gate4.py twice, its digest made over that list and every record naming it.
+case V65 verify_records exit 1 fails VR05
+# V66: one record whose gate verdict line says "HELD: 0 of 0"; V67: a log check verdict of one row more than there are;
+# V68: one record file with blanks after its JSON up to one byte over the size limit (1 MiB).
+case V66 verify_records exit 1 fails VR09
+case V67 verify_records exit 1 fails VR10
+case V68 verify_records exit 1 fails VR01,VR07

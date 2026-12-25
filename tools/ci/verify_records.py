@@ -24,8 +24,8 @@
 #                every record's workflow_sha256, and its digest is every record's
 #   toolchain    the toolchain JSON (schema skuldd-toolchain/1) is HELD, and its digest is every record's
 #   folders      one record per gated folder of the inventory: none missing, none extra, none twice
-#   (THE TWO GATE FORMS, 2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the
-#   owner sets MK_ANCHOR_CI: a record of a folder gated in the fifth form, for a gate.json naming the tier
+#   (THE TWO GATE FORMS, 2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged:
+#   a record of a folder gated in the fifth form, for a gate.json naming the tier
 #   "noaxiom", holds frozen5_sha256 in place of frozen4_sha256 and a GATE5 verdict line; the inventory names that
 #   folder with its frozen5_sha256. In the rows below, frozen4_sha256, FROZEN4.txt and GATE4 read as frozen5_sha256,
 #   FROZEN5.txt and GATE5 for such a record, and a record's form must be the inventory's form for its folder. Every
@@ -34,7 +34,7 @@
 #   gates        each record's gate verdict line is "<NAME> GATE4 HELD: n of n  [anchor <16>]", n at least 1, the 16
 #                digits its frozen4_sha256's first
 #   gate checks  each record's log check verdict is "GATE LOG HELD: n of n rows" with n exactly GATE_LOG_ROWS, the
-#                number of rows tools/ci/check_gate_log.py prints (15; tools/ci/tests/test_records.py compares the two)
+#                number of rows tools/ci/check_gate_log.py prints (16; tools/ci/tests/test_records.py compares the two)
 #   summary      (with --out) FILE written
 # A row over the records fails when there is no readable record: nothing is held over an empty set.
 # --out FILE: run-summary.json, keys sorted: every record's file, folder, anchor and verdict lines, the files that are
@@ -110,7 +110,7 @@ def frozen_of(r):
 CHECK_HELD = re.compile(r'GATE LOG HELD: (\d+) of (\d+) rows')
 # The number of rows tools/ci/check_gate_log.py prints (its NAMES); tools/ci/tests/test_records.py compares this
 # value with the count that script prints, so a log check of another version, with other rows, is refused.
-GATE_LOG_ROWS = 15
+GATE_LOG_ROWS = 16
 # The other scripts' JSON, and what is read from each.
 INVENTORY_SCHEMA = 'skuldd-inventory/1'
 INVENTORY_KEYS = ('gated', 'mirrors', 'gate_dir_files')
@@ -130,11 +130,14 @@ def canonical(obj):
 
 
 def no_duplicates(pairs):
-    keys = [k for k, _ in pairs]
-    twice = sorted({k for k in keys if keys.count(k) > 1})
+    out, twice = {}, set()   # one pass: an object of many keys must not cost their number squared
+    for k, x in pairs:
+        if k in out:
+            twice.add(k)
+        out[k] = x
     if twice:
-        raise ValueError('a key is given twice: %s' % ', '.join(twice))
-    return dict(pairs)
+        raise ValueError('a key is given twice: %s' % ', '.join(sorted(twice)))
+    return out
 
 
 def no_constant(name):

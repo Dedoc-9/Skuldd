@@ -19,6 +19,8 @@
 #   ci-mathkernel       every file under ci/mathkernel/ (nothing skipped)
 #   gate                every file under kernel/coq/gate/ (nothing skipped)
 #   expected-libraries  kernel/coq/EXPECTED-CI-LIBRARIES.txt
+#   plant-reasons       kernel/coq/PLANT-REASONS.tsv (the printed end and the reason of each planted copy's refusal,
+#                       which row 16 of tools/ci/check_gate_log.py holds every gate job's log to)
 #   feature-row3        kernel/hardening/features/feature_row3.py
 #   feature-row4        kernel/hardening/features/feature_row4.py
 #   anchors-ledger      kernel/coq/ANCHORS.md (its prose and its Record column; the inventory binds its values)
@@ -33,6 +35,8 @@
 #                       that holds one (its name's exact case; one level only). It must hold BOUNDARIES.md and at
 #                       least one FROZEN.txt; a link directly under kernel/coq, where a FROZEN.txt is looked for, is
 #                       refused as a link where a judge file is looked for
+#   longgate            every file under kernel/longgate/ (nothing skipped): the scripts that give the verdict of
+#                       .github/workflows/longgate-sincos32c.yml, and the lists and Coq files they use
 #   top-py             every *.py file at the repository's top (optional: none is expected). A script read from
 #                       stdin by a workflow step would import such a file in place of a standard module if Python put
 #                       the current folder on its import path; the workflows set PYTHONSAFEPATH=1, and this group
@@ -64,7 +68,8 @@
 # "CI JUDGE HELD: n of n rows" or "CI JUDGE FAILED: k of n rows failed". The digest is printed even when a row fails,
 # so a failure can be diagnosed; a digest from a FAILED run is not one to set.
 # Exit 0 only when HELD, 1 when FAILED, 2 on a usage error: a bad option (an unknown or abbreviated one, --help among
-# them), a root that is not a folder, a --json path that would itself be a judge file, or a --json file that cannot
+# them), a root that is not a folder, a --json path that would itself be a judge file or is the --inventory-json
+# file, or a --json file that cannot
 # be written.
 #
 # What a pass shows: the judge files and the inventory are, byte for byte, the ones whose digest is HEX.
@@ -77,7 +82,9 @@
 #     and nothing refuses a tracked .so; PYTHONSAFEPATH keeps the top folder off the import path).
 #   - the files a test or a feature row reads only as copies of the tree it judges (records, consoles and notes beside
 #     the gated folders and in Verdandi's copies, README.md as the file outside the judge that a test changes): their
-#     bytes decide no verdict.
+#     bytes decide no verdict, but for five files of Verdandi's copies that the inventory's row on the FROZEN.txt files
+#     reads: the FROZEN.txt of exp32, exp32r, f32, p32 and p32r. The manifests check binds them
+#     (MANIFEST.verdandi.txt).
 #   - kernel/records: kernel/records/INDEX.md lists its records by name and sha256, no judge group holds them, and no
 #     check compares a record with its line there (ruling S282-3 (b): a records check is a later push). One record,
 #     kernel/records/floor32/sweep_fc.c, has its sha256 in tools/ci/SWEEP-SOURCE.txt too, which the sweep check holds
@@ -135,6 +142,7 @@ GROUPS = (
     ('gate', 'tree', 'kernel/coq/gate', 'kernel/coq/gate/**', True),
     ('expected-libraries', 'file', 'kernel/coq/EXPECTED-CI-LIBRARIES.txt', 'kernel/coq/EXPECTED-CI-LIBRARIES.txt',
      True),
+    ('plant-reasons', 'file', 'kernel/coq/PLANT-REASONS.tsv', 'kernel/coq/PLANT-REASONS.tsv', True),
     ('feature-row3', 'file', 'kernel/hardening/features/feature_row3.py',
      'kernel/hardening/features/feature_row3.py', True),
     ('feature-row4', 'file', 'kernel/hardening/features/feature_row4.py',
@@ -147,6 +155,7 @@ GROUPS = (
      'kernel/hardening/features/PREDICTIONS-row4-2026-11-18.md', True),
     ('row4-plants', 'tree', 'kernel/hardening/features/plants4', 'kernel/hardening/features/plants4/**', True),
     ('boundaries-frozen', 'map-frozen', 'BOUNDARIES.md', 'BOUNDARIES.md, kernel/coq/*/FROZEN.txt', True),
+    ('longgate', 'tree', 'kernel/longgate', 'kernel/longgate/**', True),
     ('top-py', 'top-py', '', '*.py at the top (optional)', False),
     ('local-actions', 'tree', '.github/actions', '.github/actions/** (optional)', False),
 )
@@ -550,6 +559,12 @@ def parse(argv):
         rel = judge_rel(args.json_out, root)
         if rel is not None and would_be_judged(rel):
             raise Usage('--json names a path among the judge files (%s); write it elsewhere' % rel)
+        try:
+            same = args.inventory_json is not None and os.path.samefile(args.json_out, args.inventory_json)
+        except (OSError, ValueError):
+            same = False
+        if same:
+            raise Usage('--json names the --inventory-json file, which it would overwrite')
         # an existing file with another name (a hard link, which realpath does not merge): the other name, which may
         # be a judge file, would be written too
         try:

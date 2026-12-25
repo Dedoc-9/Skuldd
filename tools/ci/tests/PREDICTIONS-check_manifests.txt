@@ -1,0 +1,72 @@
+# Predictions for tools/ci/tests/test_check_manifests.py. Written by the assistant on 2026-12-24, before the first run
+# of any case; no line changes after it (a correction is a new file).
+# case | outcome | rows that fail, or - | the output holds, or - | the output does not hold, or - | what the tree is
+H01 | HELD | - | 1 added file(s) | - | the small tree: nine files as their manifests give them, one added and listed
+H02 | HELD | - | 1 changed and listed | - | a kernel file changed, with its table row
+H03 | HELD | - | 1 file(s) of orlog/ and verdandi/ differ | - | a copy's file changed, with its reason
+H04 | HELD | - | 1 removed and listed | - | a copy's file taken away, with its reason
+H05 | HELD | - | 1 removed and listed | HOSTX | a copy's record taken away, its row writing <host>
+H06 | HELD | - | 0 file(s) of orlog/ and verdandi/ differ | - | a copy's file changed by a re-pin, with its RE-PIN row
+H07 | HELD | - | 0 file(s) of orlog/ and verdandi/ differ | - | a copy's file taken away by a re-pin, with its row
+H08 | HELD | - | 0 file(s) of orlog/ and verdandi/ differ | - | a copy's file added by a re-pin, with its row
+H09 | HELD | - | 2 file(s) of orlog/ and verdandi/ differ | - | one file sent back by each repository's own route
+H10 | HELD | - | 1 file(s) of orlog/ and verdandi/ differ | - | H03, its list of changes with CR LF line ends
+H11 | HELD | - | - | - | an unlisted file in each kind of folder that the script leaves out
+H12 | HELD | - | - | - | .git is a file, as in a git worktree
+H13 | HELD | - | 1 changed and listed | - | a kernel file changed twice, a row for each change
+R01 | RED | M2,M5 | kernel/a.txt | - | a kernel file changed, not listed
+R02 | RED | M2 | the before hash | - | a kernel file changed, only its new sha256 listed
+R03 | RED | M2,M5 | the present hash | - | a kernel file changed, only its old sha256 listed
+R04 | RED | M2,M5 | kernel/a.txt is gone | - | a kernel file gone, not listed
+R05 | RED | M3,M5 | kernel/n.txt | - | a kernel file added, not listed
+R06 | RED | M3,M5 | kernel/n.txt | - | a kernel file added, its path and its sha256 on two lines
+R07 | RED | M3,M5 | kernel/n.txt | - | a kernel file added, its row without backticks
+R08 | RED | M4 | no classification row gives its reason | - | a verdandi file changed and listed, without its reason
+R09 | RED | M4 | no classification row gives its reason | - | an orlog file changed and listed, without its reason
+R10 | RED | M4 | no classification row gives its reason | - | a verdandi file added and listed, without its reason
+R11 | RED | M4 | no classification row gives its reason | - | a verdandi file gone and listed, without its reason
+R12 | RED | M4 | names other bytes | - | a reason whose sha256 before is not the pin's
+R13 | RED | M4,M5 | names other bytes | - | a reason whose sha256 after is not the file's
+R14 | RED | M4,M5 | names other bytes | - | a good reason, then a later one that gives other bytes
+R15 | RED | M4 | no classification row gives its reason | - | the reason under a heading that is no classification section
+R16 | RED | M4 | is not a classification row | - | a class with a word after it
+R17 | RED | M4 | is not a classification row | - | a table line of three cells in a classification section
+R18 | RED | M4 | by the other repository's route | - | a verdandi file sent back as an Orlog pull request
+R19 | RED | M4 | writes <host> in a file that is still here | - | a record changed, its reason writing <host>
+R20 | RED | M1 | is not '64 hex | - | a manifest line with a sha256 of 63 digits
+R21 | RED | M1 | is not '64 hex | - | a manifest line with one blank between its sha256 and its path
+R22 | RED | M1 | is not '64 hex | - | a manifest line without a path
+R23 | RED | M1 | twice | - | a manifest whose lines are given twice
+R24 | RED | M1 | does not give MANIFEST.orlog.txt's sha256 | - | a manifest whose sha256 PROVENANCE.md does not hold
+R25 | RED | M1,M3,M5 | is not '64 hex | - | a manifest line with its sha256 in capitals, its file so in no manifest
+S01 | RED | M5 | docs/new.md | - | an added file, listed, that is gone
+S02 | RED | M5 | kernel/a.txt | - | a file the list says was changed, with its import bytes
+S03 | RED | M5 | kernel/n.txt | - | an added file, listed with a later change, with its first bytes
+S04 | RED | M5 | no table row of CHANGES-AFTER-IMPORT.md names it | - | a changed file, listed by a sentence with both sha256
+S05 | RED | M5 | kernel/n.txt | - | an added file whose row stands inside an HTML comment on one line
+S06 | RED | M5 | gives it as removed | - | a file the list says was removed, back in the tree
+S07 | RED | M5 | it is not in the tree | - | a file the list says was changed, gone
+S08 | RED | M2,M4,M5 | a file of a copy | HOSTX | a copy's record gone and not listed: its path is not printed
+L01 | RED | M4 | hides rows from a reader | - | H03, the section inside an HTML comment over several lines
+L02 | RED | M4 | hides rows from a reader | - | H03, the row inside a code fence
+L03 | RED | M4,M5 | is not a classification row | - | H03, then a row, one blank before it, that gives other bytes
+L04 | RED | M4,M5 | is not a classification row | - | H03, then a row without its first bar that gives other bytes
+L05 | RED | M4,M5 | names other bytes | - | H03, another section, then a section, one blank before its heading
+L06 | RED | M4 | is not a classification row | - | a table line of three cells after a level-3 heading in a section
+D01 | RED | M3,M5 | docs/build/x | - | an unlisted file in docs/build
+D02 | RED | M3,M5 | kernel/runtime/libcache/x | - | an unlisted file in kernel/runtime/libcache
+D03 | RED | M3,M5 | kernel/coq/bits/build/x | - | an unlisted file in a gated folder's build
+D04 | RED | M3,M5 | kernel/.git/config | - | a folder named .git below the top
+U01 | USAGE | - | - | - | --help
+U02 | USAGE | - | - | - | two folders
+U03 | USAGE | - | - | - | a folder that holds no manifest
+U04 | UNREAD | - | MANIFEST.kernel.txt | - | a tree with three of the four manifests
+U05 | UNREAD | - | CHANGES-AFTER-IMPORT.md | - | a tree without its list of changes
+U06 | UNREAD | - | - | - | a list of changes that is not UTF-8
+U07 | UNREAD | - | no plant can be made | - | an empty MANIFEST.root.txt
+U08 | RED | M3,M5 | - | - | an unlisted file whose name the console's encoding (ASCII) cannot show
+U09 | UNREAD | - | no plant can be made | - | every file of the two copies changed, not listed
+#
+# Mutants: tools/check_manifests.py changed, the test run on a copy that holds it and this test (not read by the test).
+# OLD: the script as at commit db1956736eb9.
+mutant | OLD | H11, H12, R01, R03, R04, R05, R06, R07, R13, R14, R25, S01, S02, S03, S04, S05, S06, S07, S08, L01, L02, L03, L04, L05, L06, D01, D02, D03, D04, U01, U02, U03, U04, U05, U06, U07, U08, U09, links, closed

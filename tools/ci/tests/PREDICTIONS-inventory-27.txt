@@ -1,0 +1,12 @@
+# Predictions for tools/ci/tests/test_inventory.py, twenty-seventh file: two more cases for the rows of
+# PREDICTIONS-inventory-25.txt. Written by the builder (the assistant, Opus 5.6) on 2026-12-24 (UTC), scratch. Form as
+# in PREDICTIONS-inventory.txt. This file names no earlier case and is not in SUPERSEDING.
+# Why: two refusals of those rows had no case in which nothing else fails them: a line of a FROZEN.txt that cannot be
+# read, beside lines that can; and a count for a name that is no gated folder.
+# Not blind: a change of each kind had been tried on a copy, outside the test, before this file was written, and the
+# row had refused it alone. The two changes below are others of the same kinds. This file's sha256 was recorded outside
+# the tree before they first ran.
+R52 frozen-txt-line-one-digit-short: rti32's FROZEN.txt also lists rti32/Closed.v, its sha256 short of its last digit
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R53 count-for-no-folder: at the end of THEOREMS.md the item "- `f23`, 20 of 20: its gate."
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them

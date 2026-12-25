@@ -1,0 +1,37 @@
+# Predictions for kernel/hardening/gate5/gate5_selftest.py: what gate5.py says about each faulty copy of cubesum7.
+# Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before the first run of that file, from the text of
+# kernel/coq/gate/gate5.py and from the recorded run of the fourth form's own test
+# (verdandi/mathkernel/F32/gate/gate4-selftest-run2-main.txt). Its sha256 was recorded then, and no line changes after
+# it: a correction is a new file.
+# One line per case: case | the anchor given or not | what the run must say | the rows that must fail, no more and no
+# fewer, the one meant for the fault first (STOPPED: a text of the message; HELD: "-") | what is done to the copy.
+# "Listed again" means that the freeze list's lines are brought up to date, so that only a check of the content, or the
+# anchor, can see the fault. coqchk's summary names what a module's own imports hold too, so a fault that the second
+# checker sees in one file fails its row for every file that requires it.
+honest | anchor given | HELD | - | the copy as it is
+statement-edited | anchor given | FAILED | frozen inputs unchanged ; fresh root holds only the listed sources | the statement weakened, the proof adjusted so that it compiles, the list left as it was
+statement-rehashed | anchor given | FAILED | freeze list is the anchored one | the same, both files listed again: only the anchor can see it
+statement-line-removed | no anchor | FAILED | freeze list: every required entry is on it ; fresh root holds only the listed sources | the same, the statement's line taken out of the list
+statement-line-uppercase | no anchor | FAILED | freeze list: every line is readable ; freeze list: every required entry is on it ; fresh root holds only the listed sources | the same, listed again, the statement's sha256 in capitals
+path-listed-twice | no anchor | FAILED | freeze list: no path is listed twice | the statement's line twice in the list
+admitted-beside-honest-vo | no anchor | FAILED | identity: Print Assumptions is exactly the closed line | a lemma of the proof Admitted, listed again, the honest compiled proof left beside the source
+axiom-classic-used | no anchor | FAILED | identity: Print Assumptions is exactly the closed line | the closing proof uses Coq's axiom classic, which the other tier accepts, listed again
+guard-bypassed | no anchor | FAILED | coqchk -norec cubesum7/CubeSum7 ; identity: Print Assumptions is exactly the closed line ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | a recursion with its termination check switched off proves a lemma, listed again
+guard-bypassed-unused | no anchor | FAILED | coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | such a recursion that no theorem uses, listed again: only the second checker can see it
+universes-bypassed-unused | no anchor | FAILED | coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | an unused definition made with the universe check switched off, listed again
+positivity-bypassed-unused | no anchor | FAILED | coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | an unused inductive type made with the positivity check switched off, listed again
+proof-broken | no anchor | FAILED | compile cubesum7/Closed ; compile cubesum7/Identity ; identity: Print Assumptions is exactly the closed line ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity ; closure: every MKF library is one compiled and rechecked above ; closure: every outside library passed coqchk -norec, unsafe <none> | the closing proof is a proof of something else, listed again
+reader-accepts-all | no anchor | FAILED | reader plant refused: an axiom listed ; reader plant refused: an axiom listed beside the closed line ; reader plant refused: two answers ; reader plant refused: a tier that expects axioms, given the closed line ; reader plant refused: an unexpected line ; reader plant refused: an unexpected line: a blank before the closed line | the reader of Print Assumptions says yes to everything, listed again
+reader-refuses-all | no anchor | FAILED | reader accepts the closed line alone, empty expected list ; identity: Print Assumptions is exactly the closed line | the reader says no to everything, listed again
+generator-prints-other-bytes | no anchor | FAILED | cubesum7/CUBESUM7_Statement.v is what cubesum7/gen_stmt.py emits | the statement gets a listed generator that prints one more blank
+generator-writes-in-the-tree | no anchor | FAILED | nothing written to the tree outside out5 and the library log | the statement gets a listed generator that prints it and writes a file beside it
+stray-mkf-library | no anchor | FAILED | closure: every MKF library is one compiled and rechecked above | the proof requires a library named MKF.zz.Extra that stands in the image's library root, listed again
+unclean-outside-library | no anchor | FAILED | closure: every outside library passed coqchk -norec, unsafe <none> ; coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | the proof requires an outside library that holds a recursion with its check switched off, listed again
+unclean-library-logged-clean | no anchor | FAILED | coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | the same, and the library log says "0 clean" for it under its true hash: the row on outside libraries believes that line, as gate5.py's header says, and the rows of the folder's own files still see the fault
+unclean-library-logged-recheck | no anchor | FAILED | closure: every outside library passed coqchk -norec, unsafe <none> ; coqchk -norec cubesum7/CubeSum7 ; coqchk -norec cubesum7/Closed ; coqchk -norec cubesum7/Identity | the same with --recheck, which believes no line of the log
+log-line-forged | anchor given | HELD | - | the library log says "0 clean" for Coq.ZArith.ZArith under another hash: the gate must check that library itself, and it alone
+plant-without-a-fault | no anchor | FAILED | plant mod-19 refused | the planted statement of mod-19 is the honest statement, listed again
+plant-refused-elsewhere | no anchor | FAILED | plant divides-xy refused | the planted statement of divides-xy does not parse, so it is refused at another file than the one named, listed again
+plant-at-another-line | no anchor | FAILED | plant remainder-6-left-out refused | gate.json names line 12 where Coq's message names line 16, listed again
+tier-of-the-fourth-form | no anchor | STOPPED | this form judges only the tier 'noaxiom' | gate.json names the tier flocq4
+expected-axioms-not-empty | no anchor | STOPPED | lists 1 axioms; the tier 'noaxiom' has none | the tier's list of expected axioms holds one, listed again

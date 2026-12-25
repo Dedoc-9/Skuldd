@@ -15,16 +15,17 @@
 # process. The workflow cases (W) read .github/workflows/integrity.yml, a judge file: W01 finds in it the step that
 # runs the check on every push, and W02 to W04 are plants made in memory from that text.
 #
-# Cases, one line each, held to tools/ci/tests/PREDICTIONS-check_boundaries.txt, PREDICTIONS-check_boundaries-2.txt
-# and PREDICTIONS-check_boundaries-3.txt (each frozen before the first run of its cases; no case id is in two):
-# "<case> | <outcome> | <detail> | <what>". HELD: the check holds (exit 0 for a process) and its last line is HELD;
-# FAILED: it fails (exit 1 for a process), its last line is FAILED and the rows that fail are exactly those the detail
+# Cases, one line each, held to tools/ci/tests/PREDICTIONS-check_boundaries.txt and -2.txt to -5.txt beside it (each
+# frozen before the first run of its cases; no case id is in two):
+# "<case> | <outcome> | <detail> | <what>". HELD: the check holds (it returns True, or exits 0 as a process) and its
+# last line is HELD; FAILED: it fails (it returns False, or exits 1), its last line is FAILED and the rows that fail
+# are exactly those the detail
 # names (comma-separated); USAGE: exit 2 and no verdict line; ok (W01): the step is found as the detail says. The
 # file's mutant lines ("mutant | <id> | <cases> | <what>") are not read here: they say which cases fail when the check
 # named is taken out (tools/ci/check_boundaries.py, or the workflow's step).
 # What a pass shows: the check's rows hold on an honest map and each plant turns exactly its rows red; the workflow
 # holds the step. What it does not show: the check on the tree's own map (the workflow's step runs it); a link on a
-# path (not planted: a link needs a privilege on Windows); that a row of the tree's map is true.
+# path that leads somewhere (not planted); that a row of the tree's map is true.
 # Last line: "TEST check_boundaries HELD: n of n cases" (exit 0) or "TEST check_boundaries FAILED: k of n cases
 # failed" (exit 1); exit 2 on a usage error (this test takes no option).
 import importlib.util
@@ -47,7 +48,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CHECK = os.path.join(ROOT, 'tools', 'ci', 'check_boundaries.py')
 PRED = (os.path.join(HERE, 'PREDICTIONS-check_boundaries.txt'),
         os.path.join(HERE, 'PREDICTIONS-check_boundaries-2.txt'),
-        os.path.join(HERE, 'PREDICTIONS-check_boundaries-3.txt'))
+        os.path.join(HERE, 'PREDICTIONS-check_boundaries-3.txt'),
+        os.path.join(HERE, 'PREDICTIONS-check_boundaries-4.txt'),
+        os.path.join(HERE, 'PREDICTIONS-check_boundaries-5.txt'))
 WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'integrity.yml')
 ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 ROW = re.compile(r'  (\S+) +(ok|FAIL)  (.*)')
@@ -256,6 +259,27 @@ def cases():
     add('P53', map=chain(no_b2, sub('## 2. Pending and stated\n',
                                     '## Raw\n   <div>\n' + HIDDEN + '## end\n   </div>\n\n## 2. Pending and stated\n')))
     add('H08', map=in_row('B001', '- Stop: a model without overflow\n', '- Stop: <b>x</b> a model without overflow\n'))
+    bad_row = '### B098 planted\n- Claim: `zz.ZZ_Statement.ZZ`\n- Kind: magic\n\n'
+    for cid, before in (('P54', ' '), ('P55', '   '), ('P56', '> '), ('P57', '1. ')):
+        add(cid, map=sub('## 2. Pending and stated\n', '## 2. Pending and stated\n\n' + before + bad_row))
+    add('P58', map=in_row('B001', '- Proof again: now: B1 is gated in this tree\n',
+                          '- Proof again: now: B1 is gated in this tree\n#x\n- Grade: PROVEN\n'))
+    add('H09', map=sub('## 2. Pending and stated\n', ' ## 2. Pending and stated\n'))
+    add('P59', map=in_row('B003', '- Claimed in: `docs/x.md`', '- Claimed in: `docs/X.md`'))
+    add('P60', map=in_row('B003', '- Claimed in: `docs/x.md`', '- Claimed in: `docs/x.md.`'))
+    add('P61', map=in_row('B003', '- Claimed in: `docs/x.md`', '- Claimed in: `docs\\x.md`'))
+    add('P62', map=in_row('B003', '- Claimed in: `docs/x.md`', '- Claimed in: `docs/./x.md`'))
+    add('P63', map=in_row('B001', '- Stop: a model without', '- Stop: a model <!-- a word --> without'))
+    add('P64', map=in_row('B002', '- Proof again: never: a reason', '- Proof again: not now: a reason'))
+    add('P65', map=chain(in_row('B002', '- Grade: MEASURED, ARGUED', '- Grade: ARGUED'), sub(
+        '- Covers beyond: a run (MEASURED, `kernel/k/rec.txt`); an argument (ARGUED, `docs/x.md`)',
+        '- Covers beyond: an argument, given nowhere')))
+    add('P66', map=in_row('B003', 'kept outside, sha256 ' + SHA_B, 'kept outside'))
+    add('P67', thm=sub('Gate |\n|---|---|---|---|---|\n', 'Gate |\n'))
+    add('P68', thm=sub('| 2 of 2 |\n', '| 2 of 2 |\n| `cc` |\n'))
+    add('P69', thm=lambda t: t[:t.index('| `aa` |')] + t[t.index('\n## Successors'):])
+    add('P70', map=in_row('B001', "### B001 AA's model\n", "### B001 AA's model\n  words before the first field\n"))
+    add('P71', map=in_row('B003', '- Claimed in: `docs/x.md`', '- Claimed in: `docs/gone`'), dead_link='docs/gone')
     add('U01', cli=[])
     add('U02', cli=['--root', '.', '--json', 'x'])
     add('U03', cli=['--help'])
@@ -292,6 +316,18 @@ def wb(path, data):
         fh.write(data)
 
 
+def dead_link(link):
+    """A link whose folder is gone: a junction on Windows, which needs no privilege, a symbolic link elsewhere."""
+    target = link + '-target'
+    os.mkdir(target)
+    if os.name == 'nt':
+        import _winapi
+        _winapi.CreateJunction(target, link)
+    else:
+        os.symlink(target, link, target_is_directory=True)
+    os.rmdir(target)
+
+
 def make_root(tmp, cid, spec):
     root = os.path.join(tmp, cid)
     os.makedirs(root)
@@ -305,6 +341,8 @@ def make_root(tmp, cid, spec):
         wb(os.path.join(root, 'BOUNDARIES.md'), spec['raw_map'])
     elif not spec.get('no_map'):
         wb(os.path.join(root, 'BOUNDARIES.md'), spec.get('map', lambda t: t)(MAP).encode('utf-8'))
+    if 'dead_link' in spec:
+        dead_link(os.path.join(root, *spec['dead_link'].split('/')))
     return root
 
 
@@ -313,7 +351,7 @@ def failed_rows(lines):
 
 
 def judge(pred, code, lines):
-    """(ok, detail) of a check run: code is 0, 1 or 2 (None when the function was called in this process)."""
+    """(ok, detail) of a check run: code is 0, 1 or 2 (0 or 1 for the True or False that the function returned)."""
     outcome, detail = pred
     verdicts = [x for x in lines if x.startswith('BOUNDARIES HELD') or x.startswith('BOUNDARIES FAILED')]
     last = lines[-1] if lines else ''
@@ -324,11 +362,11 @@ def judge(pred, code, lines):
         return False, 'exit %s; %d verdict lines; last line: %s' % (code, len(verdicts), last[:100])
     rows = failed_rows(lines)
     if outcome == 'HELD':
-        ok = last.startswith('BOUNDARIES HELD') and code in (None, 0) and not rows
-        return ok, last
+        ok = last.startswith('BOUNDARIES HELD') and code == 0 and not rows
+        return ok, 'exit %s; %s' % (code, last)
     want = sorted(x.strip() for x in detail.split(','))
-    ok = last.startswith('BOUNDARIES FAILED') and code in (None, 1) and rows == want
-    return ok, 'failed rows: %s; %s' % (', '.join(rows) or 'none', last)
+    ok = last.startswith('BOUNDARIES FAILED') and code == 1 and rows == want
+    return ok, 'exit %s; failed rows: %s; %s' % (code, ', '.join(rows) or 'none', last)
 
 
 def load_check():
@@ -373,7 +411,7 @@ def run_case(mod, tmp, cid, spec, pred):
         lines = p.stdout.decode('utf-8', 'replace').replace('\r\n', '\n').rstrip('\n').split('\n')
         return judge(pred, p.returncode, [x for x in lines if x])
     held, lines = mod.check(root)
-    return judge(pred, None, lines)
+    return judge(pred, {True: 0, False: 1}.get(held), lines)
 
 
 def main(argv):

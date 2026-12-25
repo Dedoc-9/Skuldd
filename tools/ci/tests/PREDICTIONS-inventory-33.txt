@@ -1,0 +1,24 @@
+# Predictions for tools/ci/tests/test_inventory.py, thirty-third file: seven more plants for the five rows that
+# PREDICTIONS-inventory-30.txt introduces. Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before any of
+# these cases first ran; its sha256 was recorded outside the tree before that run. Form as in
+# PREDICTIONS-inventory.txt.
+# Why: the rows' code was then changed one line at a time, in 42 ways, to see which case turns red. 35 changes had a
+# case that did. One more fails the unchanged tree itself. For the other six no case stood; R89 to R94 are those cases.
+# R95 is for a branch that no case reached: a definition file with a character that this script does not read.
+# This file names no earlier case and is not in SUPERSEDING. "Renewed" as in PREDICTIONS-inventory-30.txt.
+
+R89 comment-closes-in-a-string: sincos32z/Zero.v gains "(* "*)" *)"; renewed
+  FAIL .v files: no string in a comment holds a comment mark
+R90 name-listed-for-another-file: sincos32c/CRQ_Guard.v gains "Definition add (x y : nat) : nat := x.", a name that only dxsqrt32/DXSQRT32_Kernel.v may define; renewed
+  FAIL definition files: each read, and no name hides another
+R91 import-after-a-definition: rayline7/RAYLINE7_Statement.v, which opens no scope and which others import, gains "From Coq Require Import ZArith." after its last definition; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R92 notation-listed-for-another-file: log32/Graph.v gains the notation "'do' x <- o ; f", which only sincos32c/CRQ_Guard.v may hold; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R93 second-scope-in-another-file: sincos32c/CRQ_Kernel.v gains "Local Open Scope R_scope." after its last definition, the pair of scopes that only sincos32c/CRQ_Clear.v may open; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R94 unreached-name-in-another-folder: log32/LOG32_Statement.v gains a proposition named as the one that only hypot32c may leave unreached; renewed
+  FAIL statement files: each name defined in one of them
+  FAIL statement files: Identity.v reaches every proposition they state
+R95 letter-outside-ascii-in-a-definition-file: log32/Graph.v gains a definition whose name holds the letter U+00E9; renewed
+  FAIL definition files: each read, and no name hides another

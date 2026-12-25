@@ -5,6 +5,7 @@
 # gate's identity therefore points at a comment glued between two tokens (or at a string inside a comment, which
 # version 1 found in no tier file). White space inside strings is collapsed on both sides, as the gate does; a statement
 # file without string literals is not affected by that. Usage: python -B identity_check2.py FILE ...
+# Exit 1 when a file differs, 0 when none does.
 import hashlib, sys
 sys.dont_write_bytecode = True
 
@@ -47,3 +48,4 @@ for p in sys.argv[1:]:
     print('%s  %s  quotes %d  gate %s  coq %s' % ('same' if same else 'DIFFERENT', p, t.count('"'),
           hashlib.sha256(a.encode()).hexdigest()[:16], hashlib.sha256(b.encode()).hexdigest()[:16]))
 print('files %d, different %d' % (len(sys.argv) - 1, bad))
+sys.exit(1 if bad else 0)

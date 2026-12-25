@@ -1,0 +1,16 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: four more cases of row 16 of
+# tools/ci/check_gate_log.py, "each planted copy refused as PLANT-REASONS.tsv lists", in the --repo-data mode only
+# (PRED_REPO_ADDENDA). Written by the agent (Claude Opus 5.6) of PREDICTIONS-check_gate_log-repo-17.txt on 2026-12-24
+# (UTC), after the first run of that file's cases, which held, and before the change named here was made and before any
+# run with it; its sha256 was recorded outside the tree before that run, and no line changes after it. A case whose
+# result differs from its line stays red and is explained.
+# "row 16 says" means what PREDICTIONS-check_gate_log-addendum2.txt says.
+# Why: the change that PREDICTIONS-check_gate_log-repo-17.txt describes refused the word "pending" wherever it stood in
+# a reason. "Pending" is also a plain word about proofs (coqc has a message about pending proofs for a file that ends
+# inside one: as remembered, NOT_CHECKED), so an honest reason of a new copy may well hold it. Now PENDING, TODO, TBD
+# and FIXME count as the mark of a reason still to be written only in capitals, or as the first word in any letter case.
+# Every line of PREDICTIONS-check_gate_log-repo-17.txt stands as it is. t44 is honest: the row must not refuse it.
+t44-reason-pending-proofs | none | the reason of guard is "The file ends inside a proof, so coqc says that there are pending proofs."
+t45-mark-in-a-sentence | 16 | row 16 says "1 fault: f32/guard: the reason is still PENDING"; the reason of guard is "The reason is PENDING until its author answers."
+t46-mark-in-brackets | 16 | row 16 says "1 fault: f32/guard: the reason is still TBD"; the reason of guard is "(tbd) the words of the author come here"
+t47-mark-fixme | 16 | row 16 says "1 fault: f32/guard: the reason is still FIXME"; the reason of guard is "Fixme: this copy fails at another place now."

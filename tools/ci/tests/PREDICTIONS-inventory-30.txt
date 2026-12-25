@@ -1,0 +1,76 @@
+# Predictions for tools/ci/tests/test_inventory.py, thirtieth file: the five rows on what a script writes, what a
+# comment holds and what a statement file is read with. Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC),
+# before any of these cases first ran; its sha256 was recorded outside the tree before that run. Form as in
+# PREDICTIONS-inventory.txt.
+# Why: a reading of the gate on 2026-12-24 (its items GATE-2, GATE-4 and GATE-11, and two sentences that ended "No check
+# holds this") found changes that every check without Coq accepted: a file that a script writes and no gate compares; a
+# string in a comment that shows a reader code where Coq reads none; an import, a scope or a notation that changes how a
+# statement's text is read; a proposition that is stated and proved nowhere; a definition of cos in a file that a
+# statement imports.
+# Known before: the unchanged tree holds with the five rows. No planted case had run.
+# This file names no earlier case and is not in SUPERSEDING; the earlier cases that the new rows move are in
+# PREDICTIONS-inventory-31.txt. The numbers 25 to 29 are left to another change of the same day.
+# "Renewed" means: every freeze list that names the changed file, its copy, and the ANCHORS.md values follow the change.
+
+R60 script-no-gate-names: a new script kernel/coq/f32/make_closed.py that no gate.json names
+  FAIL generated files: a gate.json names each one, and each script
+R61 pinned-file-not-named: sincos32c/gate.json names crql2.h where it named crql.h, which does not say that a script writes it; renewed
+  FAIL generated files: a gate.json names each one, and each script
+R62 says-do-not-edit: a new file kernel/coq/f32/table.inc that says "DO NOT" on its first line and "EDIT" on its second
+  FAIL generated files: a gate.json names each one, and each script
+R63 plant-not-named: under "generated", compose/gate.json names Compose_axiom_landed.v where it named the plant Compose_axiom_landing.v; renewed
+  FAIL generated files: a gate.json names each one, and each script
+R64 gate-json-not-named: under "generated", compose/gate.json names gates.json where it named itself; renewed
+  FAIL generated files: a gate.json names each one, and each script
+R65 script-says-plants: dxsqrt32/g1.py, a script that dxsqrt32's gate runs, gains a line with the word 'plants' in quotes; dxsqrt32's gate.json names no plant under "generated"; renewed
+  FAIL generated files: a gate.json names each one, and each script
+E40 words-on-a-sixth-line: a new file kernel/coq/f32/notes.txt that says "do not edit" on its sixth line only
+  HELD
+R66 comment-ends-in-a-string: sincos32z/Zero.v gains "(* "*) Definition hidden : nat := 0. (* " *)"; renewed
+  FAIL .v files: no string in a comment holds a comment mark
+R67 comment-opens-in-a-string-of-a-plant: the plant compose/plants/Compose_axiom_landing.v gains "(* "(*" *)"; renewed
+  FAIL .v files: no string in a comment holds a comment mark
+R68 quote-never-closed: sincos32z/Zero.v gains "(* 5" wide *)"; renewed
+  FAIL .v files: no string in a comment holds a comment mark
+E41 strings-that-hide-nothing: sincos32z/Zero.v gains a comment with two strings, one of them with an escaped quote, and a string with both comment marks outside any comment; renewed
+  HELD
+R69 scope-after-a-definition: log32/LOG32_Statement.v gains "Open Scope Z_scope." and a definition after it; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R70 import-after-the-scope: log32/LOG32_Statement.v opens its scope before its last import; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R71 scope-left-to-an-import: log32/LOG32_Statement.v without its "Open Scope R_scope.", which files it imports open for it; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R72 notation-in-a-definition-file: sincos32c/CRQ_Kernel.v gains "Notation "x + y" := (Z.sub x y) : Z_scope."; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R73 export-in-a-definition-file: log32/Graph.v requires p32's Graphs with Export where it had Import; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R74 scope-closed-again: log32/LOG32_Statement.v gains "Close Scope R_scope." under its "Open Scope R_scope."; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R75 arguments-with-a-scope: log32/Graph.v gains "Arguments Rplus (x y)%R_scope."; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R76 scope-at-the-end-of-an-imported-statement: f32/F32_Statement.v, which other statement files import, gains "Open Scope Z_scope." after its last definition; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+R77 section-in-a-definition-file: log32/Graph.v gains "Section sq_s." and "End sq_s."; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+E42 two-scopes-before-the-definitions: log32/LOG32_Statement.v opens Z_scope and then R_scope before its first definition; renewed
+  HELD
+R78 proposition-not-reached: log32/LOG32_Statement.v gains "Definition sq_p1 (x : R) : Prop := x = x."; renewed
+  FAIL statement files: Identity.v reaches every proposition they state
+R79 definition-without-a-type: log32/LOG32_Statement.v gains "Definition sq_p2 := forall x : R, x = x."; renewed
+  FAIL statement files: Identity.v reaches every proposition they state
+E43 proposition-reached: rayline7s/RAYLINE7S_Statement.v gains a proposition that its closing statement names; renewed
+  HELD
+R80 cosine-in-a-definition-file: sincos32c/CRQ_Clear.v gains "Definition cos (x : R) : R := 1."; renewed
+  FAIL definition files: each read, and no name hides another
+R81 logarithm-in-a-statement-file: log32/LOG32_Statement.v gains "Definition ln (x : R) : R := x."; renewed
+  FAIL definition files: each read, and no name hides another
+R82 name-of-another-file: log32/Graph.v gains "Definition SQRT32 : nat := 0.", a name of p32/P32_Statement.v, which log32's statement is read with; renewed
+  FAIL definition files: each read, and no name hides another
+R83 command-in-a-definition-file: log32/Graph.v gains "Coercion IZR : Z >-> R."; renewed
+  FAIL definition files: each read, and no name hides another
+R84 file-not-in-the-tree: log32/LOG32_Statement.v requires log32's Graphs, which is no file, where it required Graph; renewed
+  FAIL definition files: each read, and no name hides another
+R85 library-by-a-short-name: log32/LOG32_Statement.v says "Require Import Reals." for "From Coq Require Import Reals."; renewed
+  FAIL definition files: each read, and no name hides another
+E44 new-name-in-a-definition-file: log32/Graph.v gains "Definition sq_g1 : nat := 0."; renewed
+  HELD

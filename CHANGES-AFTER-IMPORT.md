@@ -2,7 +2,7 @@
 # Changes after the import
 
 The first commit is the import, exactly as `PROVENANCE.md` and the manifests describe it. Each later change is
-listed here, file by file, with its sha256 before and after, and the owner's ruling it carries out.
+listed here, file by file, with its sha256 before and after and, where it has one, the owner's ruling it carries out.
 
 ## Ruling C2 (b): account-name paths and host-named records
 
@@ -2520,3 +2520,869 @@ lists each changed file with its sha256 before (as the two entries above leave i
 | `docs/engineering/SINCOS32C.md` | 3661bec787709fc88aec1baa1f2529d2703250c4a13b600b0d3128757c3d4c20 | ecfa88e7a703659abe5be037a6df3f179bb0526b738bef4e0728ba676b32195b |
 | `THEOREMS.md` | 8648c27a6ef9bc86c02dc9e472c148abc204dd8b41234c78ac060bc8397f34b4 | 26663bfce5d057233fd8e0d4e5a4fec3815058329ab5dd609d0547bdcf1545c1 |
 | `BOUNDARIES.md` | f31a370d3c02756caf9a9c9801405c5882f93dece5d3928742d349b3b23e77d3 | 730e4f28ca399374097d3d054be8c6c21c21fd7915392a6a0d2c5e2c9e3dd7cb |
+
+## A program that a visitor can run: the folder `demo/nearest` (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24. Adds `demo/nearest/try_hypot.py` and its page,
+`demo/nearest/README.md`. The program repeats the steps of `G_hypot32c`
+in Python and asks, beside them, the plain binary64 formula and the `hypotf` of the computer's C library; whole numbers
+decide which binary32 number is nearest. It needs Python 3.8 or later and no package, uses no network and writes no
+file. No theorem is about its text.
+
+- `BOUNDARIES.md`: row B146, what the program showed and where that stops; rows B142 to B145 name its page, and B144 the
+  program; `demo/nearest/` in the list of what the map covers;
+- `docs/engineering/HYPOT32C.md`: the sentence on program texts of hypot32c names the program.
+
+What ran, on one host (MEASURED; one console, not in this tree, sha256
+3bf873214635b362bdb8b836ec9301f3c136a2dc6710a1f8fdabd99cffc1044e): the program, HELD on 222,075 of 222,075 pairs, and
+its self-test, 12 of 12 rows, with seven wrong functions and three wrong judges noticed; its three functions beside the
+Coq definitions, equal operation by operation, by a check that refused each of 27 changed texts; its judge beside
+another that takes no root, equal on 40,340 pairs; and the 1,813,044 base pairs of row B145, the nearest number on
+each. No CI run starts the program.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+before the push. No other file changes. The first table lists the new files with their sha256; the second lists each
+changed file with its sha256 before (as the entry above leaves it) and after.
+
+| New file | sha256 |
+|---|---|
+| `demo/nearest/README.md` | ed1dcad352a6e9dcfb68d6aaf948a528771c887675fb04c2d93c761e4f9b084b |
+| `demo/nearest/try_hypot.py` | 0927a6f676838a2af9de1bb496e7169700c3b27d149d4a61b9faa2c15c1f4ee5 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 730e4f28ca399374097d3d054be8c6c21c21fd7915392a6a0d2c5e2c9e3dd7cb | a5ac8fbad77fbf6ccf295b646ec233449a03863c6bfc13fc72b999dfcbac214f |
+| `docs/engineering/HYPOT32C.md` | 80cddfb44073fc0bec82604ea4cdcb497decead62fbb403e4c0ad13769402998 | 707b3652656e69fb78c16a152c353633acb72de8a44dea217725dc0362b230c8 |
+
+## The documents say each changing fact in one place (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24.
+An audit of every public document of the kernel against its sources (2026-12-24, by agents of the authors' model family)
+found 410 sentences to repair: 130 said something wrong, 91 left a needed limit out, 78 were unclear and 111 were small
+matters. Most of the wrong ones had been true once: a count, a date or a list of folders stood in many files, and a
+later landing had changed it in some of them only. So each such fact now has one home, and the other places point to it
+or say nothing:
+
+- `THEOREMS.md`: the folders, the statements, the tiers with their axioms, each gate's count, and when each gate ran on
+  the authors' host;
+- `README.md`: which statement is approved as stated and which is a candidate;
+- `docs/GUARANTEES-LEDGER.md`, "Outside reading": who outside the authors has read which statement;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`, "What has run on GitHub": the runs that are cited;
+- `kernel/coq/ANCHORS.md`: each freeze list's sha256, who set it and when;
+- `kernel/longgate/sincos32c/README.md`: where and how often CRQ_CLEAR was checked.
+
+No statement, proof, plant, gate, checker or workflow changes, and no frozen file. The audit's other findings, on
+scripts and workflows, are not part of this change. Every changed sentence was compared with its source by a second
+reader of the same model family (READ); that is no proof that none is wrong.
+
+An AI agent that did not know the project then read the new front page as a visitor would. After its report the page
+opens with what the project is for and who wrote it, says what each grade means, and says that no speed is measured.
+
+One thing that this file says above, corrected here:
+
+- Note, 2026-12-24, on "DH-4: the DirectX host runner, third version", which says that `s1gpu2.c` stays as Push B2's
+  runs ran it: this tree records no device run of Push B2. The device runs of the square roots that it records are the
+  earlier study's, of 2026-11-18; the one recorded run with this text of `s1gpu2.c` is the check of `BOUNDARIES.md`
+  row B091.
+
+`THEOREMS.md` and `BOUNDARIES.md` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to
+the new digest before the push. The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | b0052828bafe45c72e8ab2fb242e526e80daec7f8b0d6e14f5f1dfbd992b351b | f7d58d18d5684c1e94c0f6b3651f734861edda0738e0dc023d9dec382393302c |
+| `BOUNDARIES.md` | a5ac8fbad77fbf6ccf295b646ec233449a03863c6bfc13fc72b999dfcbac214f | 5bc70d7406d8cc507897f4824e92c2b6339e54a1b46bfad3be1c6986e942584f |
+| `PROVENANCE.md` | b94c6d3ec02527cf80b7d04c588c523589fb35b7ba98b1ddcf207d93ec0187a4 | 96e1ae62f03c223f497a803b9d48f6659efd1b8c4376b5077113419d89d05f08 |
+| `README.md` | 604ca075693a7b4df4ba9754dd0befdac03cad42cc4e5b89a3ffce3a43bd6e9f | 0f48be9674396a5d91b862c711fe8ddd3ffb839712f32201237a1b8c6a2c825b |
+| `THEOREMS.md` | 26663bfce5d057233fd8e0d4e5a4fec3815058329ab5dd609d0547bdcf1545c1 | 1db803c1a2c017712c230fde7d47d6eb6a71fb5bdbfe43bf3c967700f5bca671 |
+| `THIRD-PARTY.md` | 055f0f8d5af9590a1f77bc536a9036d8edd6037075b4e676e6d538d160face33 | 942377ad2d3996c9b617465ece0d93e91648ef8a598499ed2d9723271cc2ed7f |
+| `docs/GUARANTEES-LEDGER.md` | 9721d2a348bfd1d44bb59a685623a645e391b9de75bd30827787fd7400029cf8 | 056919875b34409784f32729d97d5233fc6c89cb9de2b69a80fab8bdaff40340 |
+| `docs/engineering/BRANCH-PROTECTION.md` | abee739e23a76d3b9f333a754bee066c022a7328920263bd5de4943e024942f1 | 09e77400ae4967dc1e6f58a2cd1127ac75e55b8850f2a03d285ce254a268a7d7 |
+| `docs/engineering/DXSQRT32.md` | 1d4894b13f31b15ac3ffc73676cc7faf8f88db2aebe571bc1da2da7ae1e167db | b3049d84c003481ada8790625ce327cd726bb6dd05fad17a719b44170655c08a |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | b1a5e9385a9ee484a9417c0a4607efbe9bab26383f202107224398432bc47b92 | b0c4b7b9698aa3905550265d5f1462a10d5653cad0602abd654119ec603035b4 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 09bd79d8141deee349bc2afbec9c5b8be0d30a871d110664ee3c19d9b7f641db | 0f6b6a1367a25cb0e9a92e5a782f1b779ad82e2fa2be1490a3f5a250e41fb08c |
+| `docs/engineering/RAYLINE7.md` | 58b8feade6e9c1818412746a447180c6a3b7749cfde03a5ebc37279f1a112fc4 | 04fbbd4a29a6ee911ccc8a991425c069925ddc65decdec01cb619f98fc0c2bfd |
+| `docs/engineering/SINCOS32C.md` | ecfa88e7a703659abe5be037a6df3f179bb0526b738bef4e0728ba676b32195b | 4e917c0e4e7766e7856d321edcb2ade1257ebe1350d8875c765ea6cb0ed1c64a |
+| `docs/engineering/SQRT32CR.md` | a5f2cc959a79bbcdf621a3d8d9c97d9724861f35e2a5140358b99a145bb5528b | 4aa296da4827ba4c5d62c0df858a49322c07b4d8a2d781089bf5092355fda7f5 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 34d174c6e0ea12f9e5f08bfe2cd8408a2a63b3294fb1679cfa994d5f75280260 | 2ebbe9f97721794ed52d70074b2f8b12db9f69140ce2b8f6e213e22089fc3286 |
+| `kernel/longgate/sincos32c/README.md` | 8eda24a1f16d89285b5a32dfa210bdf11703bfc5a773acf17e89c75d0f59535e | aaf9cb6fa17a0ecddc0c8766cea1c5a96ddeeeabe59c536923b1ee80a71f5089 |
+| `kernel/notes/CORRECTIONS-2026-11-16.md` | 73a0e236eec7a8ea1910c546aac3ea8b7669d6dd834bbbf1603d9f443ea6c5ba | 2964abafc068394abf7d0b24ff4682a95f41363175b4ffdd19042e27d8db209a |
+| `kernel/notes/FCLINK-TRUSTED-2026-11-22.md` | fcbd50a072cd61cd4eedc75a6b8489575bea0fff9c5b8e17090bfd85890cb912 | d401a590b6fceb99c52ffacc9961577b8b09855ee3eef99b549991a43002030d |
+| `kernel/notes/LIMITATIONS.md` | d2fe121f7aa94ae43435a1e12f3efe5df9688964f0dead0dde2d3aaa27d2b5ec | d13a8c444bf2ee5a6cbc2e904e16b9fa0f8a004ec4eee425e022e9ffd8e949bd |
+| `kernel/records/INDEX.md` | 49bc83537d4435c06b1b80c49c6b110270786fad1a2cd85678a62428ae52789d | 9407bb35a3c89fc566d6f41563b57bb9f1c2b7d0cceea2ad7ab9dd79043a8835 |
+| `kernel/records/rayline7/README.md` | c0c59ab99ebd77f22d858885ba487d247fc5e52e3e29bf4722a45093d80780fb | af49ccdd74eb236289e1000ad1f615ea1fb5e225c5dde6505b802a75cac259ee |
+| `kernel/runtime/README.md` | e08569cd911b113191e8ad8ea69f0a3a42a49fa076953c816d5e0a0ab9c738ad | d28d8a3024e3e8213a78b111ae9c1c6f2250478386a2ad361d27698ab46eed0a |
+
+## Checks beside the gate: a reason for each refused copy, nine inventory rows, the examples in CI (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24 by the owner. Checks only: no statement, proof, plant, gate or freeze list changes,
+so no folder's anchor changes, and the inventory's digest is the same.
+
+**What each refusal prints, and why.** A gate accepts the refusal of a planted copy when the copy fails in the named
+module and a named text stands somewhere in coqc's output (for a copy that compiles: in the answer of the reader of its
+assumptions; nine copies of generated files are refused because they are not the generator's output). It prints a part
+of that output, but nothing compared it with anything, so a copy that came to be refused at another place, with the same
+named text, would have passed. Now:
+
+- `kernel/coq/PLANT-REASONS.tsv` (new) has one line for each of the 359 planted copies of the 33 gated folders: the
+  printed end, the random name of the gate's folder written as `*`, and the reason in plain words. The printed ends come
+  from the gate jobs of two public CI runs, 51614447978 for `hypot32c` and 50431905892 for the other folders;
+- `tools/ci/check_gate_log.py` has a row 16, which fails when a copy has no line, a line no copy, a printed end differs
+  or a reason is missing or still open; `tools/ci/verify_records.py` asks each record for 16 of 16 rows; the list is a
+  judge file (`tools/ci/judge_digest.py`, the group plant-reasons).
+
+What the reading of the copies found, one line a copy, by six agents and again by three others (`hypot32c`'s ten by
+one). Of the 359, 246 change what is claimed: 227 a statement or a definition that it speaks of, 19 a table, a generated
+text or a generated file. Six change a step of a proof. 107 rest on something unproved, or on a smaller claim under the
+old name. The changed claim is false for 226 of the 246: a program found an input, a number or a line of text at which
+it fails, and Coq has refuted 44 of them (`kernel/hardening/plants/PLANT-LABELS.md`). It is still true for 20: eight
+have only a blank more, or three words more in a comment, in a generated file, and for the other twelve it is argued,
+not proved. The printed end names or shows the change for 276 copies, only follows from it for 82, and has another cause
+for one, `sincos32/big-2p22`: Coq stops there at a step that is right in the copy too, since the proof has the old
+number written in. Not shown: that a reason is right, since no program compares it with the printed end, or what a gate
+leaves out of a refusal, of which it prints 170 characters at most.
+
+**The long gate in the CI judge, and nine rows of the inventory.**
+
+- `tools/ci/judge_digest.py` has a required group, `longgate`: every file under `kernel/longgate/`, whose scripts give
+  the verdict of `longgate-sincos32c.yml`. A change to one of them moved no digest before.
+- `tools/ci/inventory.py` has five more rows: every script under `kernel/coq`, `gate/` apart, is named under `generated`
+  in a `gate.json`, and so is every file of a gated folder that one of four signs shows as written by one; no string in
+  a comment holds a comment mark; imports, then scopes, then definitions in each file a statement is read with;
+  `Identity.v` reaches every proposition of the statement files; no name hides another file's or a library's, as far as
+  the script's two lists of names go. The known exceptions stand in the script with a reason each. A second agent tried
+  44 planted changes on these rows: eleven had got past a row and are refused now, and the ten that still pass are named
+  in the script.
+- `tools/ci/inventory.py` has four rows more, from another agent, repaired after a second one's trial: every key of a
+  `gate.json` is a known word, so a misspelt `generated` is refused; each `gate.json` names a planted file; every file
+  that a folder's `FROZEN.txt` lists has the listed sha256; and the numbers of gate rows and of plants that
+  `THEOREMS.md` gives for a folder, in the forms that the script names, are the ones its `gate.json` gives.
+
+**The counted examples in CI, and a test of `gate5.py`'s own rows.**
+
+- `tools/ci/check_examples.py` with its list `tools/ci/EXAMPLES.txt` compiles again the 57 examples, the 45 refutations
+  and the probe of `kernel/hardening/` that `THEOREMS.md` counts, and holds each to its line of the list: its bytes, its
+  claim and the axioms it may rest on, one run of coqchk over all of them, and eight planted faults that each run must
+  refuse. In the authors' own image, not CI's, on one host, its second run held 35 of 35 rows in 364 s
+  (`kernel/hardening/runs/check_examples-run2-console.txt`); the first had failed eight of them, for two faults of the
+  script, since repaired. The console names the list by another sha256: three texts that the list looks for in
+  `THEOREMS.md` were changed after the run, with the sentence there. `mathkernel-linux.yml` has a job, `examples`, that
+  runs the script; the verdict needs it. Neither the job nor the new rows above have run on GitHub: NOT MEASURED.
+- `kernel/hardening/gate5/gate5_selftest.py` tests the rows of `kernel/coq/gate/gate5.py`, in the manner of
+  `verdandi/mathkernel/F32/gate/gate4_selftest.py`: in the authors' own image, on one host, 27 of 27 cases on copies of
+  `cubesum7` (`kernel/hardening/gate5/runs/gate5_selftest-run1-console.txt`). It is run by hand.
+
+**The tests**, on one Windows host with all of this in the tree, before it was joined with the documents of this day
+(MEASURED): `test_check_gate_log.py` 176 of 176 cases,
+`test_judge_digest.py` 102 of 102, `test_inventory.py` 361 of 361, `test_check_examples.py` (new) 81 of 81,
+`test_records.py` 93 of 93, `test_safepath.py` 12 of 12, and `test_workflow_guards.py` 177 of 182: this host's shell
+drops the carriage return that the other five plant. Each new case was predicted in a file before its first run.
+Three of those files gave cases names that were taken; their predictions stand in further files under free names,
+`PREDICTIONS-workflow_guards-10.txt`, `PREDICTIONS-judge_digest-10.txt` and `PREDICTIONS-inventory-36.txt`. Two
+sentences in frozen predictions files are wrong and stay: `PREDICTIONS-records-addendum10.txt` names, in a comment,
+the cases that fail when `verify_records.py` still asks for 15 rows, and missed 38 of the 41 and named one too many;
+`PREDICTIONS-inventory-35.txt` counts 47 planted and 16 honest changes, which were 44 and 22.
+
+`docs/engineering/MATHKERNEL-LINUX-CI.md` and `BOUNDARIES.md` (rows B147 to B151) say what the checks show and what
+they do not; `docs/engineering/BRANCH-PROTECTION.md` and `.github/CODEOWNERS` name the two new judge paths. The
+workflows, the files of `tools/ci`, the list of reasons, `BOUNDARIES.md`, `THEOREMS.md` and `.github/CODEOWNERS` are
+judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest after review.
+The first table lists the new files with their sha256; the second
+lists each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/coq/PLANT-REASONS.tsv` | e3de4d9f709c2ae7a77e105975c9ad9ccfaa6456c384a035aca87ff558f17806 |
+| `kernel/hardening/gate5/PREDICTIONS-gate5_selftest.txt` | 9dfd4532116b9adbb4422f045a805f82bb38d8e186ace744e2626a7f01c1be2e |
+| `kernel/hardening/gate5/gate5_selftest.py` | b15c4b7eb182385a6d22dc6b0b77c6eeeb97639f414d930c71f4dc8e702b5f5b |
+| `kernel/hardening/gate5/runs/gate5_selftest-run1-console.txt` | d94d05a844979437afee1dcaf663154045d1b148b81dcdcab427c54670e3fb63 |
+| `kernel/hardening/runs/check_examples-run2-console.txt` | 1b2f5f87f247df93a7340684acab7a8fd2e8ef1e785266bc671d95b564d9cb2c |
+| `tools/ci/EXAMPLES.txt` | df385f29145180330547676be48dad03246f091ff2fe58d5acd7259294ed8967 |
+| `tools/ci/check_examples.py` | 7791ae525c8ef6579cb251ad3cbc3478b8ef14ad4c5c896dff58ea55fe01a959 |
+| `tools/ci/tests/PREDICTIONS-check_examples-2.txt` | ffaeeb51721d6953949752e0ed1922ae05aa6d4d9255e97b86df335456ae26c8 |
+| `tools/ci/tests/PREDICTIONS-check_examples.txt` | a3cf98ed9ea31e1012a4a14b99b9b884b020a7b85988eaa0c9847bed7afa87c0 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-addendum2.txt` | 696b0f90f76a7dce3701c73b68651b49768c204014e3ca4f059144104b84d102 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-16.txt` | 95af154c5cdaa0ee5da6620f1bbcb25a865774e6935f290be67739166fba02f2 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-17.txt` | 2723be57a7b95ed4de28502b32181a599d4f68f767ddc7d6cdc151c11d9aec7e |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-18.txt` | 04632d4279691b832bfde2b9d7eaa4a788bdcf6a58f3dbeece41e5110deaeb9e |
+| `tools/ci/tests/PREDICTIONS-inventory-25.txt` | a35e4079fb766356b36c6b3b852a07f37a57bbfc752eff3e0d8170ed933d2de7 |
+| `tools/ci/tests/PREDICTIONS-inventory-27.txt` | 87815cd6ff3f9cc693010b29a4669a50b886d31cdf72efc5d4505d431371fa2b |
+| `tools/ci/tests/PREDICTIONS-inventory-29.txt` | f3d571f456cd0d95ac201b2279b1de610823a3d4201a03182986586edec0bb12 |
+| `tools/ci/tests/PREDICTIONS-inventory-30.txt` | 634def3cc490e538d3d7a52f85fc8a3db2dc22ba2cbd1e90d600128cde31399d |
+| `tools/ci/tests/PREDICTIONS-inventory-31.txt` | 58a2030d6bc34e8108a572c48dfec6669b99739b48d9bce4ab7e8f53d2f89e86 |
+| `tools/ci/tests/PREDICTIONS-inventory-32.txt` | f71dc8f4e936881620a30e0ab471cb5349b6b5be0d2ead746482b7d178cb743d |
+| `tools/ci/tests/PREDICTIONS-inventory-33.txt` | e700139d763c78d3ca147a52566f28832b0d20d23c6f26babcf3ac3bc27f7e62 |
+| `tools/ci/tests/PREDICTIONS-inventory-34.txt` | 972c9c636f6c1fc88feb057161eb6556849d04a2a93139ed92f0507e26a90df2 |
+| `tools/ci/tests/PREDICTIONS-inventory-35.txt` | 7e2c33a2e9d3a4f48a86a8aa56d8b42a5ac41b347636f3645f815ec8e5179935 |
+| `tools/ci/tests/PREDICTIONS-inventory-36.txt` | 6c403452ff45307ae97308197d52379775eb8d7a0656ebd1c375753dea38a776 |
+| `tools/ci/tests/PREDICTIONS-judge_digest-10.txt` | 98db76354531020f7589606a7324440c028ff13a52cd221bcb97293a72c8e699 |
+| `tools/ci/tests/PREDICTIONS-judge_digest-9.txt` | e6c94d76a51c8da57b6b8d62f91b2e9e443050d3711d50783aad631c00e4df65 |
+| `tools/ci/tests/PREDICTIONS-records-addendum10.txt` | 712f900e5f313423db588f0c75ffbc22d5f0dec5ce61eedfbd653ab8714dd132 |
+| `tools/ci/tests/PREDICTIONS-safepath-5.txt` | c617d0efe361fce5f38201b46cdcab0aa0ca39277f3e73bcdb12091914af9a5a |
+| `tools/ci/tests/PREDICTIONS-workflow_guards-10.txt` | f1dbb24720e45d4742a1652c4442861ab03e27cf23789c6247ab6377ade73edd |
+| `tools/ci/tests/PREDICTIONS-workflow_guards-9.txt` | bbf03df3bbc9b10d3ed9ce158cb10dcbde371560ec62eba632bf881a306a4174 |
+| `tools/ci/tests/test_check_examples.py` | 68f1a92fa169c2296e05ffe73a0d95569c85882cad32e6b170c60a7b857d6578 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/CODEOWNERS` | 21ac17c32495ae9631d103ae9cac09c8bb1b621b8fd4310fb5aa5c011c43a68a | 3d93e9ea6a3650451cc537fa6dd64e10686913f6e6c68b529016724660c91b5a |
+| `.github/workflows/integrity.yml` | 1d3a174c013c8f2eab84cce100bc418bbd8a6cd679b738bda598f85603c3f1aa | 3b0ff28666fe5c3ed917af2146c239d44d032cae75b072427df52139ffb7aa29 |
+| `.github/workflows/longgate-sincos32c.yml` | 2b20a29a70243828a17f8fbf834dac9810ce3dad6caa1f0c1235279cf666d6bc | d38b1eb1f3af854ae112adc06a7a04898d7072bca1adcf16e16b67bd156988e3 |
+| `.github/workflows/mathkernel-linux.yml` | 838fe0d03af7b17e80b6bd6fa37ac83191508492813d830dd12ae94d9bfb456c | c199512f3863664cabcde68eb27129d2209bf4030209c224f4003e9d85f55a2e |
+| `AGENTS.md` | f7d58d18d5684c1e94c0f6b3651f734861edda0738e0dc023d9dec382393302c | bb4515138f8dd765491001db26b8031eafbc9d0ae100593d82fb0250d1a1db1c |
+| `BOUNDARIES.md` | 5bc70d7406d8cc507897f4824e92c2b6339e54a1b46bfad3be1c6986e942584f | d3186336b142891ffcff6a53483458a31018d0d0544fd2e46640995f153fe839 |
+| `README.md` | 0f48be9674396a5d91b862c711fe8ddd3ffb839712f32201237a1b8c6a2c825b | 85ffa5d4e6caa76b6ce6979e861d9317be032e2fd82882278e8b91d4e970a97e |
+| `THEOREMS.md` | 1db803c1a2c017712c230fde7d47d6eb6a71fb5bdbfe43bf3c967700f5bca671 | 09e06b457b7a8bb3573c11da59f67f80d9fc2c59e6ed4236808a63e607902989 |
+| `docs/engineering/BRANCH-PROTECTION.md` | 09e77400ae4967dc1e6f58a2cd1127ac75e55b8850f2a03d285ce254a268a7d7 | 613e8b4b29257f88a9d7334c4692aa15d14e5030346213eeefe2e2f7f3a16bc0 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 0f6b6a1367a25cb0e9a92e5a782f1b779ad82e2fa2be1490a3f5a250e41fb08c | 5e9d01a51245dd6fd2fd8ab1a15aa7fa8cec258c9fa62a55969331c2f3f1ffd8 |
+| `docs/engineering/SINCOS32C.md` | 4e917c0e4e7766e7856d321edcb2ade1257ebe1350d8875c765ea6cb0ed1c64a | f32f49a65a58f9382dd0572981f8fd2c015e8fc5f26894c3f6a46284327c5b5f |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 2ebbe9f97721794ed52d70074b2f8b12db9f69140ce2b8f6e213e22089fc3286 | 65edb4456569a08973b423d937c8a5d2b68f681549c64b8b56e068cb341bddbb |
+| `tools/ci/check_gate_log.py` | 410542e51c8d296c5b804ce84688cebb8d1146ecc4342ac2e1c087153d0281f8 | 5fa509567db1efc7f3af933c653990fbe9e977bdeffcfe7d42c94de8452c9512 |
+| `tools/ci/inventory.py` | 67e301d4deff492086531822e839f7accfd955f95769a065264eba867dc55db0 | 81808bed52bb1b3ad201bf08f35d96b5a70140addffb47ba107e833e817d6667 |
+| `tools/ci/judge_digest.py` | b316cd9b1ae12e54abfe4fd8c496b591a2f0defc4d7d5e80593d12068e186058 | fd0d7044255967eb437c35d29433616fb246d53b1e6e540b98593d3748458a3d |
+| `tools/ci/tests/run_all.py` | 793d074760bfd09c90b9582a81cd06326ba3c01f59c52aea08ad64451eb8e6fa | 0b96196c7a59984579698805d48dd0d4de4923c7595512fc56fede830c49b730 |
+| `tools/ci/tests/test_check_gate_log.py` | b1d8b3e0ddaeec7d755af216e43daa9b7ac06583193059410088522794c8888b | f87963d8a6d76e07ad8b0076e2554f8580c6cad3b81db363ce96c327318358c2 |
+| `tools/ci/tests/test_inventory.py` | f853bda01d1f72f59f5f13ff3d9c34961d710169dda08b3f50e92ca21d1f4b68 | f07473b246fcaad72621e6647064782eeb8ea8102e9dceb1aa98ad82891e2e30 |
+| `tools/ci/tests/test_judge_digest.py` | 4a63054b8a1edf38e1a94b80043c15e3a428ef2606eb083bd3947803249f21a7 | 7892e1371e44a732e80132bc6b50dfc52c2f953adbe69736f09b5e0254746650 |
+| `tools/ci/tests/test_records.py` | fdf790fb34941640abca8e60cb3038dc526f83244d805f4e9879c1a26cba95d7 | 4781f9834d1948707a1076c7223f0679c28844959d9c8531a32dc69f0984ffa0 |
+| `tools/ci/tests/test_safepath.py` | ad819363b453dfddb514553fd8b40841c06337e47757679b2a264ba29ad1a7c5 | f620892e886bd198b28bdff875d62f81ab90f1b64fad9d3ddeb321e044457a7a |
+| `tools/ci/tests/test_workflow_guards.py` | 67f96fe05690bed746934a1b1df11427325d6ca84ad6f6f18034bd7ba643b705 | 7c94d8a2d23ae005e207cb5b53c5178b3eefbb58cd80fe9692691caea474e76a |
+| `tools/ci/verify_records.py` | c2552d9cfe6cefb202b53f6fe724caf5ac79b2001f77ec1a5dcdd16aef6a79f8 | 34dda19331b0065ec515337bbf7ec4b7eba17c610971ec2f945d55c1eb7ac9a4 |
+
+## A second reading of the public pages: 273 faults found (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24. The pages that the entry "The documents say each changing fact in one
+place" above lists, as it left them, and the words of the scripts and workflows that they name, were read again in
+eleven parts, but for closed dated notes and for what the pages say of `hypot32c`. The entries of this file,
+`demo/nearest`, `docs/engineering/HYPOT32C.md` and the words that the entry before this one added were not read.
+Two readers took each part, apart from each other and without
+knowing the project, and compared each sentence with its source. Other agents then tried to refute every finding. Of 410
+findings 399 stand; they are 273 separate faults, 119 of them found by both readers, and at least one reader called 90
+of them wrong or wider than the evidence. Two of the 273 have no correction here. The corrected sentences are in the
+files listed below.
+
+What a reader of the project may notice:
+
+- `THEOREMS.md` gives for each of seven more folders (`sin32`, `cos32`, `log32`, `sincos32`, `compose`, `sincos32i`,
+  `sincos32z`) the day on which its gate ran on the authors' host and the sha256 of its console, which is not in this
+  tree; and its table of successors names CUBICCLASS after CUBICSIGN.
+- Many sentences now say what their evidence is: that a number is REPORTED since no record of its run is here, that a
+  statement about a gate's own rules was read and not proved, or on which host and day something was measured.
+- `docs/engineering/GPU-BIT-EXACTNESS.md` cites two outside texts at their source: LLVM 3.7's language reference, whose
+  integer rules DXIL takes over, and Vulkan's extension `VK_KHR_shader_fma`.
+- Eighteen of the scripts and workflows change in comments only. `demo/dxsqrt32/gate2.py`, `demo/dxsqrt32/s1gpu3.c` and
+  `kernel/runtime/test_fpenv.c` also print other words. No computation changes (compared without comments).
+- The second sentence of this file now says that an entry names its ruling where it has one.
+
+What this does not show: that no fault is left. The overlap of the two readers of each part suggests that about 48 were
+seen by neither, and that about 30 of them were not met later either (ESTIMATED, by Chapman's form of the capture and
+recapture count, which takes the readers as independent; they are one model, so the number is a floor). No person
+outside the authors has read these pages for this change.
+
+Seventeen of the files are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new
+digest after review. No statement, proof, plant or freeze list changes, and nothing in `kernel/coq/gate/`. Four other
+scripts that are called gates change in their words only: `gate2.py`, `gate3.py`, `gate_crql.py` and `check_fpenv.py`.
+The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/integrity.yml` | 3b0ff28666fe5c3ed917af2146c239d44d032cae75b072427df52139ffb7aa29 | 4d3d354e0eb36f314637e437e3d83752b8eec7a58945052e91bc4eab160fd7d0 |
+| `.github/workflows/mathkernel-linux.yml` | c199512f3863664cabcde68eb27129d2209bf4030209c224f4003e9d85f55a2e | d9d723a25f294d75d169012704abfd4ee9a3d2ea07484f89840e23a216c3ea29 |
+| `AGENTS.md` | bb4515138f8dd765491001db26b8031eafbc9d0ae100593d82fb0250d1a1db1c | 189161aa2b626b920ad8349cf6940c0b3d5873c917e88aa5c70e0378a12d0840 |
+| `BOUNDARIES.md` | d3186336b142891ffcff6a53483458a31018d0d0544fd2e46640995f153fe839 | bf872655b73af5e0b96448a364fb571c5756f89a22dd733ffbe17f98692cd84a |
+| `PROVENANCE.md` | 96e1ae62f03c223f497a803b9d48f6659efd1b8c4376b5077113419d89d05f08 | bb96ce8ad5d4510ea184df537267211c2e52751d7b7d993d02b3343dfd65436b |
+| `README.md` | 85ffa5d4e6caa76b6ce6979e861d9317be032e2fd82882278e8b91d4e970a97e | 1d25eaa4d087f171f6fd43a9d70cbfbfa01a5d84d780e45c9488fa5c30a5e407 |
+| `THEOREMS.md` | 09e06b457b7a8bb3573c11da59f67f80d9fc2c59e6ed4236808a63e607902989 | ddb79b40c8a1e426a953d9e07b73c6b580d7b666795bb733e0fcd439f4e13b13 |
+| `THIRD-PARTY.md` | 942377ad2d3996c9b617465ece0d93e91648ef8a598499ed2d9723271cc2ed7f | c5320ad1c0d93485ddbc56bdcd06d6b5e154c2fd1ef9eb376fda9edf57bb15c9 |
+| `demo/dxsincos32c/gate_crql.py` | 4d4dae7cb82cf0d9f1e6d6a218a66819bc8cb9c3d9f7a164076d0fb0910afd07 | 3dc85a0d5b587f0669cd6d27babb776926628ba699bb411e18187d17faed82f0 |
+| `demo/dxsqrt32/check_g1v3.py` | 0ac9f4c9cd0476b95688ca5f42ad4464c99a8ee9bdd756b67b5887b69b56166f | 190289902ee902b3826a2b72942742d3e32a9a691dbb49353402e85dfeb272a4 |
+| `demo/dxsqrt32/gate2.py` | 3e18854939fbce604e0b9673da14da877b34801c37d9e089240c8316b952c4fa | 91a52e8c6a2ce2c423721479caea3eddb97b9a0ddef8efaedf74048a0181dc43 |
+| `demo/dxsqrt32/gate3.py` | 6c974ae64a18b5634973961d6672a88a163343022b7593feb143162e0ff1721e | 3b8d79d7af7b6b1a994302ad77b0dddc09a7dec7a8e05e6352ce83e4a6bc2240 |
+| `demo/dxsqrt32/ref.h` | 96210526f571f6e4e939b59940314ee172c8bb5bd6712f7c5d3751bc281c16d1 | 0e4c3906e85f93cbde7d32de8342a6aacda355fdb47d011cf938f0b3199a5074 |
+| `demo/dxsqrt32/s1gpu3.c` | 1e8e7076dddadad5395c3f868a6a61749903092ee84b957ef6502857965d4d41 | 854611f8cd08d643c5d4a005c468fd535605e75bc70bcc8b2e334272a6244e14 |
+| `demo/dxsqrt32/twin3.c` | 0994632fd823f93d8cea8e8d1b6a699d5b94817a8540737164ec51cb425a880e | b31ec3b9ac48bda47c6bde539e04ee12a6a8a55c7393029c2cd00ddebae67716 |
+| `docs/GUARANTEES-LEDGER.md` | 056919875b34409784f32729d97d5233fc6c89cb9de2b69a80fab8bdaff40340 | f7d8a799dc84dba426acc1a550d211728b7ef23abb97888208683dd70f1f9990 |
+| `docs/engineering/BRANCH-PROTECTION.md` | 613e8b4b29257f88a9d7334c4692aa15d14e5030346213eeefe2e2f7f3a16bc0 | b2e2a148ea7f077a5b768ad737e92fbb094987469c25ea048ef804ba35cd1a99 |
+| `docs/engineering/DXSQRT32.md` | b3049d84c003481ada8790625ce327cd726bb6dd05fad17a719b44170655c08a | ad8f20cf912169f57d296315e3edd9166c1bdde79f965809a49c6e45abd92981 |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | b0c4b7b9698aa3905550265d5f1462a10d5653cad0602abd654119ec603035b4 | 95f329c70a358743d6c45709179ee65745f45b92d9a3f52e205a326324192c43 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 5e9d01a51245dd6fd2fd8ab1a15aa7fa8cec258c9fa62a55969331c2f3f1ffd8 | 6eb309658e36d0b12e20d5c1b68a037bc280361af0fd98c827222aa7a870b09e |
+| `docs/engineering/RAYLINE7.md` | 04fbbd4a29a6ee911ccc8a991425c069925ddc65decdec01cb619f98fc0c2bfd | 13982a0fab5d5ffe132c92a0b739833857b0feb3770dc8cc669e8bd9839958c0 |
+| `docs/engineering/SINCOS32C.md` | f32f49a65a58f9382dd0572981f8fd2c015e8fc5f26894c3f6a46284327c5b5f | c7f029d2e2b3873ffbf9a9bda3d1c9987f4b10f80cc28cd88ebb975ba014dac0 |
+| `docs/engineering/SQRT32CR.md` | 4aa296da4827ba4c5d62c0df858a49322c07b4d8a2d781089bf5092355fda7f5 | ab7a492c1c71ea2d2cc47457579ac242944e9006d5dbe030aa1c88fd2ffda2b1 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 65edb4456569a08973b423d937c8a5d2b68f681549c64b8b56e068cb341bddbb | 1ecab0f8691efa40fae81cef5cf8531a5b38d6c1819c550450670374bb9a1331 |
+| `kernel/longgate/sincos32c/README.md` | aaf9cb6fa17a0ecddc0c8766cea1c5a96ddeeeabe59c536923b1ee80a71f5089 | d647bd2d68ce2fb0db78b29252d52fb818090392fbf92e14620182f4747f3c25 |
+| `kernel/notes/FCLINK-TRUSTED-2026-11-22.md` | d401a590b6fceb99c52ffacc9961577b8b09855ee3eef99b549991a43002030d | 52d1bfb69e08696ceace22b5526b34903e7fb56f0f14f3ec5676b4b6437c2287 |
+| `kernel/notes/LIMITATIONS.md` | d13a8c444bf2ee5a6cbc2e904e16b9fa0f8a004ec4eee425e022e9ffd8e949bd | 714368eaadaa335376c1f8d9b256da210030ab13711ce40c4a59c6c151541796 |
+| `kernel/records/INDEX.md` | 9407bb35a3c89fc566d6f41563b57bb9f1c2b7d0cceea2ad7ab9dd79043a8835 | 2d3129246e6e8d1f333b2ae94168956b356487cf05248dfff767b89427c4aac9 |
+| `kernel/records/rayline7/README.md` | af49ccdd74eb236289e1000ad1f615ea1fb5e225c5dde6505b802a75cac259ee | 36dccc782c0d63c765be6e87130dbe0fef114a819fbcb6e35c45576a569cba2e |
+| `kernel/runtime/README.md` | d28d8a3024e3e8213a78b111ae9c1c6f2250478386a2ad361d27698ab46eed0a | 3aa18c776f7d6152ad3cb7dfda5e18afae9e9284a20a246089072255db1eb8f1 |
+| `kernel/runtime/check_fpenv.py` | 61dc8ffbe3f9540bfc98404917f8f0331c1c77eac7ca3731a2b3813f99c5b12e | ca366aba2771faaa56582a4506bcb222561c028015fc15a276ae52dafe4b2026 |
+| `kernel/runtime/test_fpenv.c` | 94a0eecef5ecc6b3415ccb5fcd2df34d720df821f41da45c59a1318146a70e01 | 2557587dc4c00b2b9b29cbe5aaef771d24bc4d1cc210f20337d0755f64663aec |
+| `tools/ci/check_gate_log.py` | 5fa509567db1efc7f3af933c653990fbe9e977bdeffcfe7d42c94de8452c9512 | 581d123ab1fa0fb04a4af52d3fb21a98537e311e0db1c7e61a8801d3d1373931 |
+| `tools/ci/drift.py` | 730eddcd21f011f888cf81489d57790611fb78eee70b847de9983d0dff506ce8 | 192f87332e139f58c9532e182995afdfa1540e49ad36f4a33721c9deb283f467 |
+| `tools/ci/inventory.py` | 81808bed52bb1b3ad201bf08f35d96b5a70140addffb47ba107e833e817d6667 | a96baf5b76e9bd3932f3382908556656a32363f23807edf5256b6b7b88078643 |
+| `tools/ci/read_audit.py` | ac1747cc03c28251f44dad31b5fc901617d128f82e9c7d46786359635951ff02 | 9d466032e74462f9708fa14f78b5fbde6cd5c66e967b588b9b1e0e84bce20269 |
+| `tools/ci/run_record.py` | e65a0844da1ad01cb96b037a63d4fe3fa173f21ab4ac9494c5daa47ea57a94c3 | 64994c79e6cb5a71c0cfcef6c6fdea6bb20d79431db80f30a6ae52bfde504ddc |
+| `tools/ci/tests/test_check_gate_log.py` | f87963d8a6d76e07ad8b0076e2554f8580c6cad3b81db363ce96c327318358c2 | 9c66dc3285fddf115dc14fab0e07f6038d5a993152f6d397fea92e77b3d9114e |
+| `tools/ci/tests/test_inventory.py` | f07473b246fcaad72621e6647064782eeb8ea8102e9dceb1aa98ad82891e2e30 | 6c252363a24a368860d8ac588e8b6f52afcb38ef19751150dcc00e4acfddebd7 |
+| `tools/ci/tests/test_records.py` | 4781f9834d1948707a1076c7223f0679c28844959d9c8531a32dc69f0984ffa0 | a7b4c25fa07b735873076ce7b94fcf7e13d9e9b41af28c227139c32ed163c209 |
+| `tools/ci/tests/test_workflow_guards.py` | 7c94d8a2d23ae005e207cb5b53c5178b3eefbb58cd80fe9692691caea474e76a | 15e054cce23ff7eeba511d8a9818baa9545b5f55ee3c58d83cb01e8590410f4f |
+| `tools/ci/verify_records.py` | 34dda19331b0065ec515337bbf7ec4b7eba17c610971ec2f945d55c1eb7ac9a4 | 783f533539f6117e594e22ff33e1b20e456b46bebf86c5a4ba8594d8d049f2cf |
+
+## What others did before: the texts on earlier work, read again at the sources (2026-12-24)
+
+Under ruling NM-1 (a) of 2026-12-24. Most of what these pages said about earlier work had been written from search
+results and summaries. Ten readers opened the sources: papers, manuals, and the files of programs and proofs at named
+versions. Three others tried to refute what they wrote, and one joined the texts. All are agents of one model family.
+156 passages in the nine files below are new.
+
+What a reader of the project may notice:
+
+- Thirteen sentences were wrong. Seven gave a false fact: of Coq's own list, two guard-checker bugs reach version 8.20.1
+  and not three (section 5.5 of the paper and row B001 of `BOUNDARIES.md`); five are in rows S2, S6, S8, P2 and P5 of
+  `docs/engineering/DXSQRT32.md`, and one is in `docs/engineering/RAYLINE7.md`. Six said that nothing had been found, or
+  called a work the nearest, where there is more: rows S3, S4, K6, P1 and C1 of `DXSQRT32.md`, with the records of the
+  searches behind them, and one sentence of `RAYLINE7.md`.
+- 117 works and programs are named that no page named before (counted by a list of names; two parts of one library count
+  as two). For most functions here they include a machine-checked proof by others that says as much or more; the table
+  in `README.md`, "Prior art", says which.
+- `DXSQRT32.md` has one more grade, READ (source), for a text that was opened itself. Its records of searches that found
+  nothing stay, and seven of the fourteen say what was found since.
+
+What this does not show: that no earlier work is missing. None of the proofs and programs named was run for this change.
+Some papers were read in their abstract only or at second hand, as their grades say. Several of the projects are of 2026
+and change often; they were read on 24 December 2026.
+
+Two of the files, `BOUNDARIES.md` and `THEOREMS.md`, are judge files, so the CI judge's digest changes, and the owner
+sets MK_ANCHOR_CI to the new digest after review. No statement, proof, plant, gate or freeze list changes. The table
+lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | bf872655b73af5e0b96448a364fb571c5756f89a22dd733ffbe17f98692cd84a | 3109c1b23a9cea2b832f64833b33570dfb9f9bf9791e3436b5d3c0a466ce797e |
+| `README.md` | 1d25eaa4d087f171f6fd43a9d70cbfbfa01a5d84d780e45c9488fa5c30a5e407 | 6f5cc862b7705104fda10d63c4dac9a1cbf25bf3ff744031fd533545c60b2049 |
+| `THEOREMS.md` | ddb79b40c8a1e426a953d9e07b73c6b580d7b666795bb733e0fcd439f4e13b13 | 8be5d7d8003ab0cd6355a37f1d3b297a4ef86057bf1b6001c1cbec57231b099c |
+| `docs/engineering/DXSQRT32.md` | ad8f20cf912169f57d296315e3edd9166c1bdde79f965809a49c6e45abd92981 | 9085e0d92529b3dc7169281dc8601de9cea80f068dd7b693009ec0123534176c |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | 95f329c70a358743d6c45709179ee65745f45b92d9a3f52e205a326324192c43 | ab50046d66f2b0801185d38d5fa0b20c1c1b842b88fc63633dc444e289e3b636 |
+| `docs/engineering/RAYLINE7.md` | 13982a0fab5d5ffe132c92a0b739833857b0feb3770dc8cc669e8bd9839958c0 | 01d3613d7aecb1304575680076d041ad052531e33a47738869d8ea940ffda8d7 |
+| `docs/engineering/SINCOS32C.md` | c7f029d2e2b3873ffbf9a9bda3d1c9987f4b10f80cc28cd88ebb975ba014dac0 | 1d5d4f590c432d86416b47c2dc218e5832bf670c5ec95b62d6ff394f773b462c |
+| `docs/engineering/SQRT32CR.md` | ab7a492c1c71ea2d2cc47457579ac242944e9006d5dbe030aa1c88fd2ffda2b1 | 926186330d6d8879bad3f13073bc6aa3a09c5267f1d30097c4891dbc78436f5a |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 1ecab0f8691efa40fae81cef5cf8531a5b38d6c1819c550450670374bb9a1331 | 6bff5601ed933076c6fa05940b7d901a9f3a526785f964785a43b1e02ed73aeb |
+
+## The runtime guard refuses x86 where x87 may compute, and its gate knows its command line (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24. This entry and the four after it correct faults in public programs, scripts and the
+commands that the documents give. Ten agents of the authors' model family used five parts of the tree as a hostile user
+would and ran what they suspected; five others repeated the findings, refuted what did not hold and repaired the rest;
+one more joined the repairs. Five readers then tried to break the joined repairs and found 37 faults, most of them
+small; another repeated all 37 and repaired nearly all of them, and the lead of the work read each repair. No file on a
+freeze list, no sealed file and no registered record changes: most of what such a file's own text leaves out or gets
+wrong stands in a note now.
+
+The runtime guard, `kernel/runtime/`:
+
+- `mk_fpenv.h`: refuses x86 where x87 may compute, so every 32-bit build by Microsoft's compiler, every 32-bit build
+  with SSE and without SSE2, and clang's `-mno-sse2` on x86-64; before, Microsoft's default 32-bit build and clang's
+  builds of the other two kinds passed, and the check said 0 beside results computed in x87. On ARM targets it refuses
+  `-funsafe-math-optimizations`, which clang announces there. It links from C++. Its sentences on contraction with GCC,
+  on `FLT_EVAL_METHOD` 16 and on ARM64 are now so;
+- `mk_fpenv.c`: the probes are a function of their own, so the canary sees `/fp:contract` of Microsoft's compiler; MXCSR
+  is read in 32-bit x86 builds too, where an unmasked exception ended the program inside the check or went unreported;
+  on AArch64 the exception flags are put back as well; it compiles after `windows.h`;
+- `check_fpenv.py` and `test_fpenv.c`: a command line that the gate does not know is refused; before, `--cc=NAME` was
+  dropped and the gate held for a compiler that it never ran. A header that accepts x87, or a part of fast-math that the
+  compiler announces, fails the gate. On a processor that cannot fuse, the plants that need it are skipped by name;
+- `kernel/runtime/README.md` and `docs/GUARANTEES-LEDGER.md`: what this version was measured to do.
+
+What ran (MEASURED, 2026-12-25 UTC, one x86-64 Windows host, clang 22.1.8, this tree): `check_fpenv.py --cc clang` held
+with 23 of 23 rows, and in a Linux container on that host `--cc gcc` (GCC 14.2.0) with 23 of 23; two planted faults that
+change nothing on this processor are skipped by name. Not run: this version on AArch64, on GitHub's runners, with
+Microsoft's ARM64 compiler, or on processors without fused multiply-add.
+
+`check_fpenv.py` and `test_fpenv.c` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI
+to the new digest after review. The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/GUARANTEES-LEDGER.md` | f7d8a799dc84dba426acc1a550d211728b7ef23abb97888208683dd70f1f9990 | 15dab79b782eab7e7f6b60021f65c2cf9a2eda6d977cb94b04bf0dbe706b974f |
+| `kernel/runtime/README.md` | 3aa18c776f7d6152ad3cb7dfda5e18afae9e9284a20a246089072255db1eb8f1 | 44ce7460489f6de9685ff84ab5733914fec6a845d547436e188d2468c99ebc2e |
+| `kernel/runtime/check_fpenv.py` | ca366aba2771faaa56582a4506bcb222561c028015fc15a276ae52dafe4b2026 | 74723d830114bcf0a002369695fceda67d9c1bb7b1e1c5f299b9069555192446 |
+| `kernel/runtime/mk_fpenv.c` | 3e4648d8e6ff21f1ed0edf96d8bb4fe960add0a006bdcabf5379797e4c339ab8 | 37722fafdbbb7a3917eed02882034f208ace71d56f256c0e203819ef5ccafb2f |
+| `kernel/runtime/mk_fpenv.h` | 557b11e177c684c863baeddb3c9768e003d3e176ee88b92ef2ccab42c884d836 | c8e5c9e5f6042fab43c921001967f87fd4183a76a0caa9f9eaf9a7d888fc503f |
+| `kernel/runtime/test_fpenv.c` | 2557587dc4c00b2b9b29cbe5aaef771d24bc4d1cc210f20337d0755f64663aec | de6aa5938a327e0a2bf93e1efe263b239a1c810665066c40407b11ecbae4d945 |
+
+## The shader gates compare the kernels' blobs, and their programs refuse a command they do not know (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the second of five entries, see the one before. The shaders, the pinned lists, the
+recorded blobs and `s1gpu2.c`, the second version of the device runner, keep their bytes.
+
+- `demo/dxsqrt32/ref.h`: refuses x87 arithmetic, at the compile or, for clang without SSE2, at the start. With the x87
+  at 64 bits 2,049 of 8,323,327 patterns tried gave a neighbour of the right value;
+- `twin3.c`: a thread that does not start refuses the run; before, its inputs were left out and the line said PASS;
+- `gate2.py` and `demo/dxsincos32c/gate_crql.py`: the pinned lists count operations, so a changed constant passed. The
+  check now also compares the kernels' blobs with the recorded ones when DXC is release 1.8.2502.11, and says so when it
+  is another. A header beside the shaders that is not the kernel's, which DXC would take, is refused. A row that expects
+  a refusal names the rule it is for. The lints find a function without FN, one with brackets two deep between its own,
+  and in `gate2.py` a second function of a name that the header defines for C alone. Two rows of `gate_crql.py`'s
+  self-test run the check's own steps, so a check without them fails its self-test. Each row compiles in a folder of its
+  own, so two runs with one run name do not read each other's blobs. A misspelt command line ends with exit 2 and no
+  verdict;
+- `gate3.py` and `twin3.c` name the new sha256 of `gate2.py` and of `ref.h`; `blob_check4.py` runs in a folder whose
+  name holds letters outside ASCII;
+- `s1gpu3.c`: a word it does not know, or in the wrong place, refuses the run, also `--warp` joined to the word before
+  it and a number with something behind it; before, such words were dropped, `--warp` among them (of a number, only what
+  stood behind it), and the run went to the hardware. `time` wants verify's own line for the blob on this machine.
+  verify and paths print the sha256 of the blob they ran. info asks for the shader model from 6.15 downward. The
+  adapter's name fits its buffer. Its refusal to start, like `twin3.c`'s, names the x87's precision beside MXCSR.
+  `--nobarrier` resolves only the two timestamps it wrote;
+- `kernel/coq/sincos32c/NOTE-crql-2026-12-24.md` (new) and a sentence in `docs/engineering/SINCOS32C.md`: `crql.h` with
+  a 16-bit `int`, the names it leaves defined, a float handed over, the older shader compiler;
+- `docs/engineering/DXSQRT32.md`: four things to know when using the frozen header, model check and script.
+  `GPU-BIT-EXACTNESS.md` and `SINCOS32C.md`: what the counts do not see, and the comparison of the blobs.
+
+What ran (MEASURED, 2026-12-25 UTC, one Windows host, DXC 1.8.2502.11, this tree): `gate3.py check` and `gate_crql.py
+check` pass, their self-tests hold with 8 of 8 and 18 of 18 rows, and `blob_check4.py` holds with 11 of 11. Nothing ran
+on a graphics card for this entry, and no other release of DXC.
+
+The first table lists the new file with its sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/coq/sincos32c/NOTE-crql-2026-12-24.md` | 8f7345dfc6c57b38a0ff7a8eb7b0d7527a303b5549237cffa28561410fc42064 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `demo/dxsincos32c/gate_crql.py` | 3dc85a0d5b587f0669cd6d27babb776926628ba699bb411e18187d17faed82f0 | 733b1313e5fdc02b2dc4496f850bfccdfa4647c7699a416c72597f293cbda6cd |
+| `demo/dxsqrt32/blob_check4.py` | 164197df97e12457bc4cca3d1a290a4fdeb3b79e94542c96dc12be853e40f435 | 4d654417d7afb6e452f0f066863ca2759c88080310ba791db5069b01377c9b72 |
+| `demo/dxsqrt32/gate2.py` | 91a52e8c6a2ce2c423721479caea3eddb97b9a0ddef8efaedf74048a0181dc43 | 493f07b2ace48b93e72451c934f043720ac8e9a69d1ca143170d993fd00671c1 |
+| `demo/dxsqrt32/gate3.py` | 3b8d79d7af7b6b1a994302ad77b0dddc09a7dec7a8e05e6352ce83e4a6bc2240 | 27d7f43a3f55bd0163f32236d3b1cc768b4e1ce7a72836bf42f07e2ed4575543 |
+| `demo/dxsqrt32/ref.h` | 0e4c3906e85f93cbde7d32de8342a6aacda355fdb47d011cf938f0b3199a5074 | 6e0e6712839378ac79b0ece4808bfd93277ea3c821d5f0a7b6b7d455f39b8c94 |
+| `demo/dxsqrt32/s1gpu3.c` | 854611f8cd08d643c5d4a005c468fd535605e75bc70bcc8b2e334272a6244e14 | 77736f213c64858481d61a9ebbea05257a906ea0ef8497c07619363961ad7c91 |
+| `demo/dxsqrt32/twin3.c` | b31ec3b9ac48bda47c6bde539e04ee12a6a8a55c7393029c2cd00ddebae67716 | 7661095bada121d339c1cf9c56531c7f40b408a93a75e025f0c17b9a98f4d478 |
+| `docs/engineering/DXSQRT32.md` | 9085e0d92529b3dc7169281dc8601de9cea80f068dd7b693009ec0123534176c | 9ec641b1b9f2cb0f80c19c713e729db28cef127e5a70367093531d579d0577dd |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | ab50046d66f2b0801185d38d5fa0b20c1c1b842b88fc63633dc444e289e3b636 | df8c4a72ccfc9ac4b1de0574e5f0134860499f37db686d618e26be70ba517dfe |
+| `docs/engineering/SINCOS32C.md` | 1d5d4f590c432d86416b47c2dc218e5832bf670c5ec95b62d6ff394f773b462c | 809ea987c1b877c7b704defda831d47ae8b58f85f506ffbc21503165e8e4a7aa |
+
+## The long gate's split check reads the whole output, and notes stand beside files that stay (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the third of five entries. The kernel's own scripts:
+
+- `kernel/longgate/sincos32c/check_split.py`: the row on axioms reads the whole output with the gate's own reader;
+  before, it read as far as the first line that is no axiom, and Coq's "logic is inconsistent" after it passed. A
+  console that names no Coq version, a negative test ended by a time limit, and a missing folder no longer pass or end
+  with a traceback;
+- `kernel/hardening/features/`: `feature_row4.py` without `--list` refuses a file that is no `.v` file; before, a freeze
+  list given there was scanned as if it were a source, and held. `identity_check.py` and `identity_check2.py` end with
+  exit 1 when a file differs; before, with 0.
+
+Notes beside files that keep their bytes:
+
+- `kernel/coq/orl/README.md` (new): how to run the modes of `emit.py` and `emit2.py` that no gate runs, in a copy
+  outside the tree; that the hash in the sweeps' last line is the C text's, not the program's; the numbers of inputs to
+  compare; what a log that was cut makes of later runs; the names that `sweep.exe` knows;
+- `kernel/longgate/sincos32c/README.md`: the long gate's tree goes outside this repository, and how to tell a good run
+  of `lg_in.sh`, which ends with exit 0 whatever failed: its two controls must end with exit 1, which a time limit does
+  not give;
+- `kernel/records/rayline7/README.md` and `kernel/records/INDEX.md`: running the sealed files again; what rayline7's
+  sweep notices of its output file; the flags with which `ib32_caller.c` must not be built; which runners are for
+  Windows; the build line of `sweep_fc2.c`.
+
+The changed `check_split.py` was tried on made-up consoles only, by its new test, `tools/ci/tests/test_check_split.py`;
+its first real one is the next long gate's. `check_split.py`, the README beside it, `feature_row4.py` and the four files
+of `tools/ci/tests/` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new
+digest after review. Nothing in `kernel/coq/gate/` changes. The first table lists the new files with their sha256; the
+second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/coq/orl/README.md` | 017fa07ac0b6f575806ee615204f61916d3598c6a697c21cee229cad46de0e5c |
+| `tools/ci/tests/PREDICTIONS-check_split.txt` | 39017f388d8dcbf0531e4f1a11587d4a642c53257d1ed20026f8cec58858d893 |
+| `tools/ci/tests/PREDICTIONS-row4-addendum5.md` | 8ceb0aa59f84db205f8a99aa26fea6f967adcea0b104f242a039c9a09f08bd6e |
+| `tools/ci/tests/test_check_split.py` | cec5c3675842b7cd5046a6e5026929394c304eb65d1421b9cafa99d0272d6651 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `kernel/hardening/features/feature_row4.py` | 8bc817c866f8912c30c2ca357e5f4c3ecbe535ce380f89dc1859081ecf4e5262 | ee93eb7b6337e76f4d46614115407a557bd8abb5d433dd32c40a17bd9f8eb379 |
+| `kernel/hardening/features/identity_check.py` | dce524a0c69e5127392d22d047329da2a955d0e7243e19644967853fc3f62298 | e97d22faff3d99c71484e851bb100cd48c9fb4b87ee11f0080f8ae87d0db4641 |
+| `kernel/hardening/features/identity_check2.py` | f8897ff7b734784eb5632e64c498a1ceb1e23446908e5725f41bdd2bf536dbf0 | 1f51e29c4134dbb352567da6d78f7e26466900eb00bd01681395a93568258d20 |
+| `kernel/longgate/sincos32c/README.md` | d647bd2d68ce2fb0db78b29252d52fb818090392fbf92e14620182f4747f3c25 | 67c63e117be1db1d97719887e713a3a9a62bf2b759fe2d131693ce9e73d78d77 |
+| `kernel/longgate/sincos32c/check_split.py` | 853f8439d29cb25c36f5a1b182060c0995de89311baa0699966544ce9a051a69 | 07ff97d67633118cb7915738190b1a8dca1fe3705d37bd0e099b25157ad5ec12 |
+| `kernel/records/INDEX.md` | 2d3129246e6e8d1f333b2ae94168956b356487cf05248dfff767b89427c4aac9 | 57870ffcb2e86f9150dc6b0ce4b5c0a8c20acce456a8c58aa49a86a73bbfc3fd |
+| `kernel/records/rayline7/README.md` | 36dccc782c0d63c765be6e87130dbe0fef114a819fbcb6e35c45576a569cba2e | 8b7659ccd5ea28870570a8a143faf0d26daa3aed6f42dc6e6d68df6f62f15cbd |
+| `tools/ci/tests/test_feature_row4.py` | fb64dc94562bafc44d3db57028d6550a92fca97a9fb68a315229dfc86207b45f | 4f8d3842236fb3c8251fd8319ce899f6f5baf82b343d2d4e9c60136611090d0f |
+
+## The check scripts of tools/ see what a reader sees (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the fourth of five entries. Each fault below was shown by a run of the old script.
+
+- `tools/check_manifests.py`: a new row, M5: the tree is what this file says it is now. Before, an added file that was
+  gone passed, and so did a file put back to older bytes that some row still named. Build folders are left out by their
+  place, not by their name alone; a link is read as the path it holds; a git worktree holds. The classification sections
+  are read as a reader sees them: a row inside a comment and a line with a bar that is no row fail, an arrow in a
+  sentence does not. A row may have words in round brackets after its path and its sha256 in backticks. `PROVENANCE.md`,
+  this file and the manifests need no row, so a re-pin does not turn M5 red. A folder without manifests and a file that
+  cannot be read end with a usage line or a verdict;
+- `tools/ci/drift.py`: the same reading of the sections, and a re-pin note that does not parse fails, also behind a
+  list's number; the original's own objects and parents are read, not those that a clone puts in their place
+  (`refs/replace`, `info/grafts`); a message prints `<root>` and `<origin>` for this computer's paths;
+- `tools/ci/check_boundaries.py`: a heading is read as GitHub shows one. Before, a row whose marks stood after a blank
+  was not read, and a line such as `#x` ended a row. A path counts only as its folder spells it, so Windows and Linux
+  give one answer;
+- `tools/ci/run_record.py`: "no tracked file differs from HEAD" also compares each file's bytes with HEAD's. Before, a
+  changed file that git diff does not name (marked assume-unchanged, its line ends converted, its size and time as
+  before) got a record;
+- `tools/ci/read_audit.py`: a file that C code opens by its name (`sqlite3.connect`, `ctypes.CDLL`, an extension module)
+  is a read too; before, the audit held over such a read of a file that nothing binds. sqlite's own reading of a name is
+  followed (a `file:` address, a `%00`, a path object); a named pipe is no file and is not opened. A run stopped at its
+  limit is waited for 30 seconds more, not until its last child ends. It works from a virtual environment on Windows;
+- `tools/ci/check_toolchain.py`: the expected file must name real values; before, "failed" or an empty value on both
+  sides held. Its output is UTF-8;
+- `tools/ci/check_gate_log.py` and `check_sweep.py`: a count of thousands of digits, also in the sweep program's own
+  output, is a failed row or a usage error, not a traceback. `verify_records.py` and `run_record.py`: an object of many
+  keys is read in one pass; before, 511 KiB of them took 50 seconds;
+- `judge_digest.py`, `check_gate_log.py`, `check_toolchain.py` and `read_audit.py`: `--json` with the name of an input
+  file is a usage error (for `check_gate_log.py` the log and the expected-libraries file, not the files it reads under
+  `--root`); before, the input was written over and the script held;
+- `tools/ci/tests/`: a test for `check_manifests.py`, which had none, a case for each of these faults, and more for
+  faults that the tests did not notice when they were planted in the scripts. Each case was predicted before its own
+  first run; for most of the 22 that came from the second reading a reader had tried the form by hand, so the outcomes
+  were known. `PREDICTIONS-drift-3.txt` keeps its bytes: it names 14 cases that fail on the script as it was, and 15 do.
+  The read audit's case a68 is retired, as `docs/build/` is read now;
+- `tools/assemble.py`: checks the freeze lists of the fifth form as well, and refuses a list's line that it cannot read
+  and a source's path with `..` in it. The import is not made again.
+
+Three files that earlier entries changed have their present sha256 there in a sentence only; the last table gives it as
+a row, as the new row M5 asks, and a fourth file's row once more. They do not change now.
+
+What ran (MEASURED, 2026-12-25 UTC, one Windows host, the tree of this landing): all 17 test files of `tools/ci/tests`,
+each for itself, three at a time, in about 35 minutes. Sixteen held, 1,673 cases in all; `test_workflow_guards.py`
+failed 5 of its 182, as predicted, since Git Bash drops the carriage return that they plant. Nothing of this has run on
+Linux or on GitHub's runners yet.
+
+The scripts of `tools/ci` and their tests, and `tools/check_manifests.py`, are judge files, so the CI judge's digest
+changes, and the owner sets MK_ANCHOR_CI to the new digest after review. The first table lists each new file with its
+sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_boundaries-4.txt` | bf8b0f049cb6eeffcc7ee174800a6f8d554ae5adc0211a0ae9bb85965c33aa2b |
+| `tools/ci/tests/PREDICTIONS-check_boundaries-5.txt` | a145ae7ea452467feb2ff8af162b5a9ac82097f56a3ab68f069ca642e0b91c08 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-addendum3.txt` | 2cb822228a196aca431590c0948f243845085fb677fb880fcb47ee32fb4a3b9f |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-addendum4.txt` | 6012f4f37c2a26352b93f57722da71c510db7cf93ce47d325afae98849f12f41 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-19.txt` | b6fdf91556e1e6026b0c1d343a30759eb2341e2497fac731e27dfbc9b5d2e865 |
+| `tools/ci/tests/PREDICTIONS-check_manifests-2.txt` | 9e0b1f357da907b5ba7dbedcac8b4bfd04e29ffddb5f5bac68fe19c7e2f1cb4d |
+| `tools/ci/tests/PREDICTIONS-check_manifests-3.txt` | 0225fdfbdf223f467a68c6f6fe7b59af5df4a3e07cb35083a75685b68252a91a |
+| `tools/ci/tests/PREDICTIONS-check_manifests.txt` | e22a25977bc1a7c6ec383c5cea2ae62c8a20e6bdc9f1ac6d4ff2a6e565560da2 |
+| `tools/ci/tests/PREDICTIONS-check_sweep-2.txt` | 849987bccabd13f1c268f25253162a876824ccab67699515ff60ccd590887335 |
+| `tools/ci/tests/PREDICTIONS-check_sweep-3.txt` | b4ebbdf6c2a17ee37e1f92be8d2ed576124c3e4ab4ea20a60c55ace92fcf7616 |
+| `tools/ci/tests/PREDICTIONS-check_toolchain-5.txt` | b06514b6c6273e3e06cee3d9c9123955408e48f5c8eb985d2f99d3ecd37ae197 |
+| `tools/ci/tests/PREDICTIONS-check_toolchain-6.txt` | f8e5965b5320c5e1880ce8b6349946636db2e055c908ab462d9d576e7c44b253 |
+| `tools/ci/tests/PREDICTIONS-drift-2.txt` | ce51387330ccfcde1d5a5f1154fd9c8f409d9241832e557153a463bab8205709 |
+| `tools/ci/tests/PREDICTIONS-drift-3.txt` | 7b0171b57f4e95953f174e7a7a9c5c6b62562e0af58d8c30bfe01ecdf1c60856 |
+| `tools/ci/tests/PREDICTIONS-drift-4.txt` | 79eb2e88b7f9b92dd747215ba811b40a7737dd426334399ffac191bf69fd8d35 |
+| `tools/ci/tests/PREDICTIONS-judge_digest-11.txt` | 5cb4a4171ad8cbd716551aa9b3d386aba1f30f83088e86e242e8795f1be38523 |
+| `tools/ci/tests/PREDICTIONS-judge_digest-12.txt` | adb8a222cf1326d7835fdd7809f2000a662c6658d918a6f59a6e321f2ee9ba10 |
+| `tools/ci/tests/PREDICTIONS-read_audit-10.txt` | 853e5bdd606b4b0576e56937a2ecfdc438709d0478042dc1bf29599525830344 |
+| `tools/ci/tests/PREDICTIONS-read_audit-11.txt` | 771d8e95e29842ace849abaff4b5fdb0529f5a0152f4f6fedf2aa87acae8f7fd |
+| `tools/ci/tests/PREDICTIONS-read_audit-9.txt` | 2885a21a02aef5050583a5c144f59a7c30ff99b67e5fef4f892327ea961e3d33 |
+| `tools/ci/tests/PREDICTIONS-records-addendum11.txt` | 4090844d77af5af9f523c822fceb2b68434905ed91bd50a8b354a66c88c5d22d |
+| `tools/ci/tests/PREDICTIONS-records-addendum12.txt` | 39d7089729f61288878cf22a73c405d3d925cfd50614febbd232c2fb5a412faf |
+| `tools/ci/tests/test_check_manifests.py` | 2aaf977d9b62ffdf74991513498f280787774c5855485448d9a72f702966599b |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `tools/assemble.py` | baf893704bcdd14b89b3f47eb0d6882b0ebcec2df411cd02c552fb470dc5c727 | 750570948295e4ab7b56f6206ec7ab2c63deca8f3dcfd57f9f520cf85758a2e1 |
+| `tools/check_manifests.py` | eec017fd3ef7e103b50b582735bf8f99db75bda46200a5bff6de47b6e49f8c77 | 9e185d083799f1f8e2f2f8826b45b695e004e64f8eb8a25e8876912a6b7148a5 |
+| `tools/ci/check_boundaries.py` | a3226def623b1821f464c7d4eebb2a7de4e7cf49d39f34056b8ec1d87da5775b | 61fdb5bea52c6e273a9a3299a54cab1c8ea8e639c6b502dd140a1caeb1cdf5f4 |
+| `tools/ci/check_gate_log.py` | 581d123ab1fa0fb04a4af52d3fb21a98537e311e0db1c7e61a8801d3d1373931 | 055a9caf5e9ee5e257765140d56ec6572941a45c2c5807a6101faa2a54df2588 |
+| `tools/ci/check_sweep.py` | e64848863c6e00ab77ba020e4f67e63a1d6ed51d4fdf4a3af7e7eb82c5a2ce0a | 39ff9f850e7f50b139153c61b4549fb98d5b951e86c09bf09d615db084fc1369 |
+| `tools/ci/check_toolchain.py` | 741ff2471a9823ccf45729ac01a6e7b130f2b6f05bd36c8c05d0f69994ee517d | d9122071b1b264c5862ad0e2dd056df24305b7e1b5cccb7a762e27b59a8af87d |
+| `tools/ci/drift.py` | 192f87332e139f58c9532e182995afdfa1540e49ad36f4a33721c9deb283f467 | 43cd4d70b05d9bc56b1e30d010d89c9285de5a81fd4e12233fb9ab9b00c36653 |
+| `tools/ci/judge_digest.py` | fd0d7044255967eb437c35d29433616fb246d53b1e6e540b98593d3748458a3d | 09275a70b6f591b7264eb858c113ccb1fd7b8637cc2665dc14ca986a0595acc9 |
+| `tools/ci/read_audit.py` | 9d466032e74462f9708fa14f78b5fbde6cd5c66e967b588b9b1e0e84bce20269 | ba008a845166e39e8d8ba7356a3b5ab4b5a16d0d1fb953ef40dae92cea99ca64 |
+| `tools/ci/run_record.py` | 64994c79e6cb5a71c0cfcef6c6fdea6bb20d79431db80f30a6ae52bfde504ddc | c0fcda74f45e87eaf5bebb6fa816b20992cda4ff92318e32f70eb38e32406a64 |
+| `tools/ci/tests/run_all.py` | 0b96196c7a59984579698805d48dd0d4de4923c7595512fc56fede830c49b730 | 9f37e04b7d1aece32cf8baf2c7ee70ebc7c9afb5f1ecac00d2538237573e0b6a |
+| `tools/ci/tests/test_check_boundaries.py` | 4f9182337899d224d782f1d1c7b455f50de3c8b59ec77d8d2a8b9aa7f2d0e291 | add247415d5f2f1ad6da3ea83cb74b6fb069b125f365be77706fc6ffab3b6f5a |
+| `tools/ci/tests/test_check_gate_log.py` | 9c66dc3285fddf115dc14fab0e07f6038d5a993152f6d397fea92e77b3d9114e | 2d37f735b8709402f43527956a94d66e9e213f43343482dbb8d9642de78db3b7 |
+| `tools/ci/tests/test_check_sweep.py` | 9bda918fbb2c8bae5b20e092747eddf66f9047d9244a296214e53e9d35fe68f6 | f5a0819e453cf73a6b06b430188a2eea80c3f76cc276360b3c8857b085eab1f4 |
+| `tools/ci/tests/test_check_toolchain.py` | 2647841eea5a2e5e74322a4c046319e965a0b89f11104c3998748ce67502f9bc | 1d6596292377f1b364d1646c3935417febb5480b5b5d96c74b4b527afac25ef3 |
+| `tools/ci/tests/test_drift.py` | 71ea73a7a4286713f1af3d3988bfc5cf4cba546d4599b364d69cc342a2007f3a | 2e4329fd23470c7264081dee6d631e505d41b82dbbc9c7bf8ff0dc645f11af9e |
+| `tools/ci/tests/test_judge_digest.py` | 7892e1371e44a732e80132bc6b50dfc52c2f953adbe69736f09b5e0254746650 | 847f45d0d48bebb8b8993bee921692063b3a3ade2c8fdd8d8655e5d141ab65c0 |
+| `tools/ci/tests/test_read_audit.py` | 05a025a51f9ce00ea66689257b03096727987e4b82dadebc5c33f3e2653bac4f | 2bb18de225af6f24879ef6a085187d89a2bc9eda78966e2ffea81245fed94bc0 |
+| `tools/ci/tests/test_records.py` | a7b4c25fa07b735873076ce7b94fcf7e13d9e9b41af28c227139c32ed163c209 | fede79b2a9d09f73b57aa454fc8b3c1b94cf3bb8ff404c93c9b1085ca9c5bd3d |
+| `tools/ci/verify_records.py` | 783f533539f6117e594e22ff33e1b20e456b46bebf86c5a4ba8594d8d049f2cf | 7099c16c2efc931b6f62a3daad2e96a7397020c572f77de38096a75efaaf9e7d |
+
+| File, not changed | sha256 |
+|---|---|
+| `LICENSING.txt` | 4abc58d6db5c687e09971a09ba102a50afb86134402cb5bd44214967c69b7928 |
+| `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md` | ffc917b666342f54e806fa9a45c49b19a1c2d5554daa1195edd412e737522dc1 |
+| `kernel/hardening/plants/PLANT-LABELS.md` | 7389613de51a1c08fd382013e60585272820487c1626d9429a0e3b9d6563c09f |
+| `kernel/notes/CORRECTIONS-2026-11-16.md` | 2964abafc068394abf7d0b24ff4682a95f41363175b4ffdd19042e27d8db209a |
+
+## What the documents' commands need, and how they end (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24; the last of five entries.
+
+- `README.md`: the checks want a clean clone; their tests take an hour or more and end in FAILED on Windows;
+  `MSYS_NO_PATHCONV=1` for the docker command in Git Bash; what the gate's anchor binds;
+- `THEOREMS.md`: "Checking a row yourself" compiles the folders that `gate.json` names first, and in a copy outside the
+  repository, where the compiled files do not fail `check_manifests.py`; the harness runs one recursive coqchk;
+- `AGENTS.md`: what to know before running the kernel's checks (a Coq start file, a count of 0 files, `--list`
+  forgotten, `--build`, `gate4.py` on a folder of the noaxiom tier, a library check that was cut off, the freeze scripts
+  given `./<folder>`), the folders that the harness can hold on, and the commands that stop here; the harness's command
+  no longer reads as the folder's gate's.
+
+`THEOREMS.md` is a judge file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest after
+review. The table lists each changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 189161aa2b626b920ad8349cf6940c0b3d5873c917e88aa5c70e0378a12d0840 | dca4b67124bb4c3f1f8debd686eae3ade737480294a41f9dadd4179416522133 |
+| `README.md` | 6f5cc862b7705104fda10d63c4dac9a1cbf25bf3ff744031fd533545c60b2049 | 8445550b210e0d9958e609083cfd32984d0d4ed93acc77f47428b07da7abff1c |
+| `THEOREMS.md` | 8be5d7d8003ab0cd6355a37f1d3b297a4ef86057bf1b6001c1cbec57231b099c | a076ee3da7e1151686e12dd7a297094852cfeaa15364c92ac550d47261475d72 |
+
+## The day's corrections read again by second readers, and the source of two shader functions (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24, which lets a piece land only as far as a second reader has confirmed it. Five
+agents, none of whom had written the words, compared 880 places (a sentence, a table cell or a field each) with their
+sources: what the entries "Checks beside the gate" and "A second reading of the public pages" above changed, and the
+first screen of `README.md`. 841 were right. The other 39, and four beside them that no longer agreed with them, got 41
+repairs, one of which mends three sentences. A sixth agent opened the evidence of each fault again; it refused none and
+worded one repair anew.
+
+- 11 were wrong, 12 said more than their evidence, 5 said less than the tree holds, 5 were unclear, and 8 contradicted
+  another sentence. Six of the 41 still spoke of a tree without the checks of "Checks beside the gate".
+- Seven more sentences changed so that every page says the same, and six more on the offer of the readers: the seven
+  states of row B065 by name, a second script outside this tree that agrees with the counts over the field of 13
+  elements, that the first run of a check in `docs/engineering/GPU-BIT-EXACTNESS.md` had found 127 wrong results, and
+  how `hypot32c`'s closing theorem gives its optional statement (row B149).
+- Two entries above, whose words were repaired too, are corrected in place, since neither had been published.
+- What a reader may notice: `docs/engineering/MATHKERNEL-LINUX-CI.md` names a run on GitHub for `sincos32j` and one for
+  `hypot32c`; every page that says why the turns law is withheld gives both conditions; of the 20 planted copies whose
+  changed claim is still true, 8 change only a blank or a comment; `kernel/runtime/check_fpenv.py` prints another label
+  in one row.
+- Five sentences gave a gender to authors whose pronouns this project does not know; they no longer do.
+- `THIRD-PARTY.md` names the source of two short shader functions in two WebGL files of Verðandi: one of the two faults
+  that the entry "A second reading of the public pages" leaves open.
+
+Six more agents then read, each a share, what no second reader had seen: this entry's own changes, the examples and the
+usage page of the two entries below, the whole tree as a newcomer, other people's code in it, and the ruling as a limit.
+They made 106 finds in 2,658 places, 34 of them more than small; the lead opened the evidence, joined their repairs,
+and laid them here and, where a page is new with an entry below, there:
+
+- other people's code: a search of the whole tree found three more pieces whose authors no file named: the inverse of a
+  4 x 4 matrix (SGI), the test whether a point lies in a polygon (W. Randolph Franklin) and a noise function (Inigo
+  Quilez). And Ørlǫg's runtime holds the text of musl's `scalbn`, not only its method, and the graybox follows
+  fdlibm's text nearly statement by statement. `THIRD-PARTY.md` says so now, with the notices, and the paper's
+  section 8 and `README.md` agree;
+- the table of gate runs in `THEOREMS.md` names the day first: its rows began like those of the proved table, so that
+  five of the faults that `tools/ci/tests/test_inventory.py` plants could not be laid;
+- `LICENSING.txt`: two places say now that the functions by other authors stay under their own terms (the owner's ruling
+  LN-1 (a) of 2026-12-25);
+- three pages still gave the limits that `tools/check_manifests.py` had before the entry "The check scripts of tools/
+  see what a reader sees"; rows B091, B092 and B141 of `BOUNDARIES.md` say which version of a program a run was of;
+- `docs/GUARANTEES-LEDGER.md`, `kernel/runtime/README.md` and `README.md` say in plain words what the S1 policy, G4,
+  DH-4 and the blind formalisation are.
+
+On 2026-12-25 the lead opened again the pages of sixteen of the projects on GitHub that these documents name, and read
+what five of them had added in the last day. One addition changes sentences here: as-if now proves the machine code of
+two builds of its functions, and the PTX text of 38 of them. It also had proofs about compiled Vulkan shaders since
+2026-12-18, which are nearer to row E1 of `docs/engineering/DXSQRT32.md` than the works that row named. Five pages say
+so now (READ in its Lean files at commit ce011d48; nothing of it was run). One more agent tried to refute the new
+sentences at the source: the facts stood, and six wordings, a missing proof and one more place were repaired.
+
+Last, three more agents read every line newer than these readings, the entries and messages of this change, and the page
+that asks the owner to confirm it. A fourth repeated each of their 50 finds: it refused none and called nine smaller
+than told. The largest here: two rules in `AGENTS.md` and a sentence of `docs/paper/SYSTEM-GUARANTEES.md` had become
+narrower than they were before this change. They say again what they said: the owner computes the sha256 of every
+statement file and of every freeze list, a successor lands with its row in `THEOREMS.md`'s table, and conversions to and
+from binary32 go on integer bits. The other repairs correct dates, grades that were missing in `BOUNDARIES.md` and small
+words, here and in the entries above and below.
+
+Not checked: 267 of the 359 reasons in `kernel/coq/PLANT-REASONS.tsv`, `docs/engineering/HYPOT32C.md`, most of the
+outside pages, copies of other people's code in which every name and number was changed, and whether each correction
+answers its finding (they were read as sentences). No proof was compiled and no device run repeated. All these agents
+are of one model family; no person outside the authors read this.
+
+Five of the files are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+after review. No statement, proof, plant or freeze list changes, and nothing in `kernel/coq/gate/`. The table lists each
+changed file with its sha256 before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | d9d723a25f294d75d169012704abfd4ee9a3d2ea07484f89840e23a216c3ea29 | bc38db77dae1920d93a87c4ff418272a546fff455f900c1b622f9b4f0ef917a0 |
+| `AGENTS.md` | dca4b67124bb4c3f1f8debd686eae3ade737480294a41f9dadd4179416522133 | db39e2bb930b7246df77585d8e482bd6c9e409a741a3f7e4d6bc22789d0cd0ce |
+| `BOUNDARIES.md` | 3109c1b23a9cea2b832f64833b33570dfb9f9bf9791e3436b5d3c0a466ce797e | bd76f32871a1cc563477d8dd0a992bad2b9a5be51985790fe02faa275734ea29 |
+| `LICENSING.txt` | 4abc58d6db5c687e09971a09ba102a50afb86134402cb5bd44214967c69b7928 | 90b2b7958acdbf380328275c0969e737356c744a3ce1811e3de1f4ee0a5959d2 |
+| `PROVENANCE.md` | bb96ce8ad5d4510ea184df537267211c2e52751d7b7d993d02b3343dfd65436b | 1225145be912116c43b7c0b0cb09f741764a877dee415aa899cac3a791c7e3d9 |
+| `README.md` | 8445550b210e0d9958e609083cfd32984d0d4ed93acc77f47428b07da7abff1c | 0eebdadceb8b27432c96a44e22f9b42ff7c95494878bdd313b2539bc055b2804 |
+| `THEOREMS.md` | a076ee3da7e1151686e12dd7a297094852cfeaa15364c92ac550d47261475d72 | 0cf6b3be7e1cff81f0977095fa6f6419532a084e577078418ab70921066fe517 |
+| `THIRD-PARTY.md` | c5320ad1c0d93485ddbc56bdcd06d6b5e154c2fd1ef9eb376fda9edf57bb15c9 | 584b99e54040aafc84a43da01bf0ca100332fe56a6cb72139f2f24bb283b67a5 |
+| `demo/dxsqrt32/s1gpu3.c` | 77736f213c64858481d61a9ebbea05257a906ea0ef8497c07619363961ad7c91 | 4e4ec0e02f1a4b6fcd433efcfb06cafa549a2de943ecff1f1bf9d60ff10af376 |
+| `demo/nearest/README.md` | ed1dcad352a6e9dcfb68d6aaf948a528771c887675fb04c2d93c761e4f9b084b | f7b121b79f18ead6b9b0fd24986f97a6652b422fafec1624700f9ffef3e4d369 |
+| `docs/GUARANTEES-LEDGER.md` | 15dab79b782eab7e7f6b60021f65c2cf9a2eda6d977cb94b04bf0dbe706b974f | 716187810c43af9041b534e31735a4c03dfcfdfb32ed30dc3b3921822608f059 |
+| `docs/engineering/DXSQRT32.md` | 9ec641b1b9f2cb0f80c19c713e729db28cef127e5a70367093531d579d0577dd | 974a0ff4461546a9d42c530d2c05387c4f4790277a694115d91553f1c8dca87e |
+| `docs/engineering/GPU-BIT-EXACTNESS.md` | df8c4a72ccfc9ac4b1de0574e5f0134860499f37db686d618e26be70ba517dfe | 2998f0ba95c587de19139494ca99b1befea0df4d035dd62a805f312f8fa5f078 |
+| `docs/engineering/HYPOT32C.md` | 707b3652656e69fb78c16a152c353633acb72de8a44dea217725dc0362b230c8 | ee0eb19ef53016f5cbf94e89a6b2e02506a1456b1f448fc4b3b81c7c425225a1 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 6eb309658e36d0b12e20d5c1b68a037bc280361af0fd98c827222aa7a870b09e | a4d656f948236050485d47eadea74aa3dc2b88450796afc931693c8442b3ebb6 |
+| `docs/engineering/RAYLINE7.md` | 01d3613d7aecb1304575680076d041ad052531e33a47738869d8ea940ffda8d7 | 16bcb52125807cde7fc61a2e00f8ced4ff68e4929fcf918eb5f8b3c91c5a39e3 |
+| `docs/engineering/SINCOS32C.md` | 809ea987c1b877c7b704defda831d47ae8b58f85f506ffbc21503165e8e4a7aa | 678bf9452cc26eb8c0fccc345dcb68377531841a9bf44f37253b059036d48e14 |
+| `docs/engineering/SQRT32CR.md` | 926186330d6d8879bad3f13073bc6aa3a09c5267f1d30097c4891dbc78436f5a | e3a52b82f03828b5305b338ae9ec3c717a63765d8695071281b0efe43ae0006a |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 6bff5601ed933076c6fa05940b7d901a9f3a526785f964785a43b1e02ed73aeb | cace4a63e4f54b4cdca920ad6ade382a322f55db0b7c98b4e516dfd2e289b569 |
+| `kernel/notes/LIMITATIONS.md` | 714368eaadaa335376c1f8d9b256da210030ab13711ce40c4a59c6c151541796 | 073f8291ff10dd2201a5d46445dcf585de96bffcceeb408304fa7a9c1c099788 |
+| `kernel/records/INDEX.md` | 57870ffcb2e86f9150dc6b0ce4b5c0a8c20acce456a8c58aa49a86a73bbfc3fd | 0f02d4d6a27698034b4abc6ca13dcc8a5d5132fda17ffe08b2fd753d0cdf5406 |
+| `kernel/runtime/README.md` | 44ce7460489f6de9685ff84ab5733914fec6a845d547436e188d2468c99ebc2e | 5b8a4953c4ee2c06cd3d6f2d2c29826321d936be518902d77062bf9ccf4d480e |
+| `kernel/runtime/check_fpenv.py` | 74723d830114bcf0a002369695fceda67d9c1bb7b1e1c5f299b9069555192446 | ccca0e0bfc1960596836e0c14b290ac23afe0e0352b1a2376c51fbc213885861 |
+| `tools/ci/tests/run_all.py` | 9f37e04b7d1aece32cf8baf2c7ee70ebc7c9afb5f1ecac00d2538237573e0b6a | d4d22f1dc2768d734e4b9a3ea7f2edc87f3dc0d42300a6f417f2a1c58f4e35f2 |
+
+## Plain examples of what the statements say, derived by Coq from the statements, with a check (2026-12-25)
+
+Under ruling NM-1 (a) of 2026-12-24. No statement, proof or freeze list changes, and nothing in `kernel/coq/gate/`.
+
+- `kernel/records/examples/` (new): 36 Coq files, one for each statement file of `THEOREMS.md`, that derive plain facts,
+  582 in all, from the statement and not from its proof: what the computed square root of 2 is, that e^x is too large
+  for 32 bits one step above the last input that `exp32`'s statement covers, and so on. `EXAMPLES.md` there tells some
+  of them in words; `check_examples.py` compiles them and refuses each changed statement and each wrong number of
+  `plants.json`; the console is of one whole run, and `SHA256.txt` names each file there but itself and the console;
+- `tools/ci/EXAMPLES.txt`: the 38 results of these files, so that the CI job `examples` compiles them too;
+  `kernel/hardening/runs/check_examples-run3-console.txt` (new) is that script's run over the longer list;
+- `README.md`, `THEOREMS.md`, `AGENTS.md`, `kernel/records/INDEX.md` and the CI page point to the folder, and
+  `BOUNDARIES.md` has row B152.
+
+MEASURED on 2026-12-25 UTC on one Windows host, in the authors' own image, not CI's: the record's check, 685 rows, and
+`tools/ci/check_examples.py`, 39 rows, every row held. Not run yet: the CI job with these files, and the record's own
+check in the image that `ci/mathkernel/Dockerfile` builds. No program compares the words of the page with the facts;
+agents of the authors' model family read them against each other.
+
+`tools/ci/EXAMPLES.txt`, `BOUNDARIES.md`, `THEOREMS.md` and the workflow are judge files, so the CI judge's digest
+changes, and the owner sets MK_ANCHOR_CI to the new digest after review. The first table lists the new files with their
+sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/hardening/runs/check_examples-run3-console.txt` | a2eb3572a8511bc99cdcba7385bdcd529c7af6b5fc65782f03caf5cf68614580 |
+| `kernel/records/examples/EXAMPLES.md` | f64d65b9ee9bdd074fd9baa4e9c3aade17f76be5790fd81e69a5eb33013908f6 |
+| `kernel/records/examples/Ex_BITS32.v` | 0197fb3ade56948dceb53ca50be9df00b4492439c9c4ea2093e38319c1ed15ae |
+| `kernel/records/examples/Ex_CEIL32.v` | 33e475e5e776365094c3c230bc5f355d13e3569736c7bad9bcba7c0f01a5b76d |
+| `kernel/records/examples/Ex_COMPOSE.v` | 87c4d3393d3523268273ea7e909dcaa43d15d88bccc47dfddc2594958bf39f11 |
+| `kernel/records/examples/Ex_COS32.v` | 4d69afa3b11e730038a63d0648fe04f689a9a2479b1550b51a30dcc700da2270 |
+| `kernel/records/examples/Ex_CRQL_LIMB.v` | ed0c77cc4231647ff394e63e5922028101a59780833aeac09ce3f00b8a4db50e |
+| `kernel/records/examples/Ex_CRQ_NOWRAP.v` | 39d7a78bfde56a3bec52e0439e7efd72e304dca7d1e0abafb9028e4b3f443cda |
+| `kernel/records/examples/Ex_CRQ_VALUE_FLOCQ.v` | f635d17ea1cb79b0f69974f32e8c9e7bc256850babf358195e288c99d0e0b584 |
+| `kernel/records/examples/Ex_CUBESUM7.v` | 2e92e988a5f860d54905d2272089d3d01ad95df9a7f4c3ba0a23184b00ab7a96 |
+| `kernel/records/examples/Ex_CUBICACF.v` | 185f4a4299d91cf56d161b6eff3680aa42b6e3f294717bad8831bfc51746694f |
+| `kernel/records/examples/Ex_CUBICCLASS.v` | 539d66c0455a95b03865153e98e91905540e8167e954d83b20896dbc5fed55e2 |
+| `kernel/records/examples/Ex_CUBICSIGN.v` | a3f639687fcf6b8289e4f6c5666f033fdef7777e4569c28b4ec69d6fdb271e40 |
+| `kernel/records/examples/Ex_DXSQRT32.v` | 7d0073840773da1b29cad1acc4c650f1b7053f0b99986a07d173bfd74cb706a9 |
+| `kernel/records/examples/Ex_EXP32.v` | cf4e0fdc04637017eecd9ae540d7e44929c429188e9569b9422185b58183561f |
+| `kernel/records/examples/Ex_EXP32_ADJ.v` | aa8df50eb00acd9c43529bd83228d520307a5ce2855037c97317779f19c0f0db |
+| `kernel/records/examples/Ex_EXP32_RANGE.v` | be6ca0ff7797fa8e52af5e9b531b481d3f5fa83c7e7c52bbe1dff762cef7dcfe |
+| `kernel/records/examples/Ex_F32.v` | ab5a31dd29ac5ec7deb97eedc275f7dea4d7c175fee1ee2774a13736da52dd47 |
+| `kernel/records/examples/Ex_FCLINK.v` | 5a4bffb6633026f945eb582b82493e831d705d7a12762a8276ca2b1f38445387 |
+| `kernel/records/examples/Ex_FLOOR32.v` | 2e2a9cce847a4ddaf662ce9cb47c50f4f0aa53f3ca760e1e2c6cd9d422cd9f31 |
+| `kernel/records/examples/Ex_HYPOT32C.v` | c59eec67863e8cead983daa7c5eb922345d2e3832aa57a6e44a77c8dea304f56 |
+| `kernel/records/examples/Ex_IEEE64.v` | 88de6ae53ecba91e39682b87c3bb870fef2a6ed2e22c9532048b2a59f0acb11b |
+| `kernel/records/examples/Ex_LOG32.v` | 073ccc26cf7eef8d1b718ac4a9fb7ded3c3c95332bd29f9fbdb0ed03e9d9f99c |
+| `kernel/records/examples/Ex_ORDER32.v` | 32b0a1aff156861557bf75454c9285cfb6a4d48031200fe25c5efa119e5d1083 |
+| `kernel/records/examples/Ex_P32.v` | dcf4ff1898e25363709d219b0c794c60b600e25ef24c591eb824dd1f071e7eb7 |
+| `kernel/records/examples/Ex_P32R.v` | d06ffdfe6c7153dd5fc40318f3043b7744477bf24954270dd1c6c7245e289bb7 |
+| `kernel/records/examples/Ex_RAYLINE7.v` | b809d6dc317fc7d75644cc314c61e02fb38c94a82148f351c17134040840a0d0 |
+| `kernel/records/examples/Ex_RAYLINE7S.v` | 946dee4837c3a7545f2035fa91418fdd974ec64d763fa2d4dbcd85ce97e4a1c8 |
+| `kernel/records/examples/Ex_RL7_CODE.v` | 473fdebf3fad69db10f58008d005bca169a3927e175145f5e93fe903c9ce510c |
+| `kernel/records/examples/Ex_RTI32.v` | c93fbe39e007b7caf44a3f1bef568f590562e285991c7be55990800ca98852e7 |
+| `kernel/records/examples/Ex_SIN32.v` | 18847942cc9e012a258ce9508216b3df1cdc45dbfe8ff1aa92545f018d1bcbd1 |
+| `kernel/records/examples/Ex_SINCOS32.v` | b7ef17af05783e88203134932ea5ba9a7a3e8ff614ac2d2e8ff9263394adf2b4 |
+| `kernel/records/examples/Ex_SINCOS32_CR_JOINED_OF_CLEAR.v` | 505551f24b4c17ac66503648e3113356fd722932f4e9a7126a1ac838988867d8 |
+| `kernel/records/examples/Ex_SINCOS32_CR_OF_CLEAR.v` | bae3b34c9bc0b7dda1a54f97fe52e687bb396b3d86342cba2caf09b145b42b38 |
+| `kernel/records/examples/Ex_SINCOS32_IEEE.v` | 48f22d4901ea7cea8c7cfe1cadbf7c6b1c6da520a056b147e695fefe540dcc55 |
+| `kernel/records/examples/Ex_SINCOS32_IEEE_ZERO.v` | 404196a350c257a89636fd3f53fcf5b524194e0b927bb1eb0a0a4124e516b09e |
+| `kernel/records/examples/Ex_SINCOS32_NONZERO.v` | 1da78015da6837f56b0add297aad360caee25d24b94a485bc82af992d1baf1c0 |
+| `kernel/records/examples/Ex_SQRT32CR.v` | 154a127ccb9a017828c0d194659f3726175c494fe4f10a18776442707613f296 |
+| `kernel/records/examples/Numbers.v` | 184b1885a9ee66da8323620e116f9804b90fe06d22f3ab0a1e364c31c74dfedf |
+| `kernel/records/examples/SHA256.txt` | c8fd180ee28c96d1fca22cd915784437201ce642b5818c5c6e06d65fb954434c |
+| `kernel/records/examples/check_examples.py` | 8206fb387610807b8818d519cbed86089622e34614418fb53e7ecba71072cfde |
+| `kernel/records/examples/console-1.txt` | 5d10fd9d4945605064bc25ac5832cd8658921cac19491b973fc54622fe366c45 |
+| `kernel/records/examples/plants.json` | 10c2601e93e71fb8d1e6a43720bb76cd4edefaab5f50f4ce5a8d3fd222e79e77 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | bc38db77dae1920d93a87c4ff418272a546fff455f900c1b622f9b4f0ef917a0 | c27e1f8f1bff55c3f94292307fe28c5a7c1d65ae29cb0f50aaf37b66e3bee9c2 |
+| `AGENTS.md` | db39e2bb930b7246df77585d8e482bd6c9e409a741a3f7e4d6bc22789d0cd0ce | 1f4811139a6e785799fa6d88f6da38cd5d181a01f1a12b759c7815ef583e396e |
+| `BOUNDARIES.md` | bd76f32871a1cc563477d8dd0a992bad2b9a5be51985790fe02faa275734ea29 | 3cfc3f24eb02b88e8d56b6eaabdb003a6b1ea510375dfa9280cf320d94df6b5b |
+| `README.md` | 0eebdadceb8b27432c96a44e22f9b42ff7c95494878bdd313b2539bc055b2804 | 94c591f09aed90e8272f93253fde027da054cc1cbc54190024a0b1adc41e4b36 |
+| `THEOREMS.md` | 0cf6b3be7e1cff81f0977095fa6f6419532a084e577078418ab70921066fe517 | c221e9201133a8c32a3722664e02560a62b2c5a121624f251e218243cd8c6dae |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | a4d656f948236050485d47eadea74aa3dc2b88450796afc931693c8442b3ebb6 | 21520c7b889201c4cb56e27e94ddb59c9c8d5cc0a1066bbffbdd16eabf56bc01 |
+| `kernel/records/INDEX.md` | 0f02d4d6a27698034b4abc6ca13dcc8a5d5132fda17ffe08b2fd753d0cdf5406 | 92dca6e8842d38f8990ca347b235e9189a14853dbc279e912c4d06d83d033028 |
+| `tools/ci/EXAMPLES.txt` | df385f29145180330547676be48dad03246f091ff2fe58d5acd7259294ed8967 | 7e944ca1d7629d62063d5e487dbc38ce2f365f8e348b01821d164a9a2354826a |
+
+## How to use `crql.h` in a program of your own: a page, its example and a check (2026-12-25)
+
+Under rulings NM-1 (a) and NM-4 (a) of 2026-12-24. The header itself does not change.
+
+- `docs/USING-CRQL.md` (new): what the function `crql_sincos` returns, how to call it from C and C++, which shader
+  compilers take it, what the caller must look after, what is proved about it and what is not, how to compare one's own
+  build with stored sums, and in plain words what the licence asks of somebody who copies the file;
+- `demo/sincos32c/turn.c` (new) is the page's example, `blocks.c` (new) compares a build with a list of sums, and
+  `check_page.py` (new) checks both: the page shows the example as it is, the example prints the page's lines and check
+  sum, three of 512 blocks have their stored sha256, and a planted change of one constant is seen;
+- `kernel/records/sincos32c/blocks-512.txt` (new): the sha256 of the answers for each of 512 blocks of 2^23 patterns,
+  all 2^32 inputs, of one clang build of this header;
+- `.github/workflows/mathkernel-linux.yml`: the job dxmc runs that check with GCC and clang on x86-64 and arm64; the CI
+  page says so. `README.md`, `docs/engineering/SINCOS32C.md` and `kernel/records/INDEX.md` point to the page and the
+  list, and `BOUNDARIES.md` has row B153.
+
+MEASURED on 2026-12-25 UTC on one Windows host: `PAGE CHECK HELD: 8 of 8 rows` with clang 22.1.8, and the same with GCC
+14.2.0 under Linux in the authors' own image, not CI's. Not run yet: the CI step, which expects 12 of 12 rows with both
+compilers. The sums say that two builds agree, not that their answers are right; for that the page points to rows B119
+to B122.
+
+`check_page.py` decides a step of CI and is no judge file, so the workflow, which is one, holds its sha256. The workflow
+and `BOUNDARIES.md` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to
+the new digest after review. The first table lists the new files with their sha256; the second each changed file with
+its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `demo/sincos32c/blocks.c` | b70ec86a66c9a6dc959813c2f2ffb2362d4b5a33c5c2ffbdc38a96e4a44600f8 |
+| `demo/sincos32c/check_page.py` | 711b123f47e06d18109c20205e681bc0994c2fc5f4050109cc5fa62b2c111d2e |
+| `demo/sincos32c/turn.c` | f92cffdb35506290f600fc92588e9977142df102bc56e09f506e7f0322a45ae6 |
+| `docs/USING-CRQL.md` | 8bd17712941cdb238f4ae3964b00cd9d9418a22c0575cdce40bfea3a5232d1d4 |
+| `kernel/records/sincos32c/blocks-512.txt` | 18fc81aa4432fc59f218450eab0ff09866d91990c96153f4f5dc429e90e7b8b9 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | c27e1f8f1bff55c3f94292307fe28c5a7c1d65ae29cb0f50aaf37b66e3bee9c2 | 23921f7a67781c191068ab32dfbcac4a3289492ee64b1bce4b8a8421db816739 |
+| `BOUNDARIES.md` | 3cfc3f24eb02b88e8d56b6eaabdb003a6b1ea510375dfa9280cf320d94df6b5b | df6e425a6f2425fb1a62fb9d27faf0c0223176f72714c4ebd63e916fb506ce16 |
+| `README.md` | 94c591f09aed90e8272f93253fde027da054cc1cbc54190024a0b1adc41e4b36 | 10cb39fa6be05b95929f52ff7f721c78044ec76a81a67bf34be66f8e4e9764aa |
+| `docs/GUARANTEES-LEDGER.md` | 716187810c43af9041b534e31735a4c03dfcfdfb32ed30dc3b3921822608f059 | 311ebc15079aa70ac7e201bc7d5460d96f817b0ee114687bb097bf954620c74c |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 21520c7b889201c4cb56e27e94ddb59c9c8d5cc0a1066bbffbdd16eabf56bc01 | 6747c38af8550044dfced03e1668bcb8957c573f4b14cc6d88672e84fc81788b |
+| `docs/engineering/SINCOS32C.md` | 678bf9452cc26eb8c0fccc345dcb68377531841a9bf44f37253b059036d48e14 | 73c9bfb26bead3c227e8aa5c3ebb084ce32708629775ffb6231001b76266f602 |
+| `kernel/records/INDEX.md` | 92dca6e8842d38f8990ca347b235e9189a14853dbc279e912c4d06d83d033028 | 47876ce37a700a711e49476d31db606243328149be27feee9ba3df54b5b9e404 |
+
+## Re-pin: `verdandi/` follows Verðandi's commit 5dead7f, which names the other authors whose code it holds (2026-12-25)
+
+`verdandi/` is now pinned at Verðandi's commit 5dead7f3d489c6e6c0231bf123bef465bcc48987 (tree
+bebd5e35d2c29e4553f8dcdc32c2e934fc8a6cc7), as the dated note in `PROVENANCE.md` says. It and the commit before it,
+6e0dd12, come directly after 1e25935 on Verðandi's main; they add `THIRD-PARTY.md` and change one line of `README.md`;
+no program, map or gate row of Verðandi changes with them. Before this re-pin, `tools/ci/drift.py --part verdandi`
+against Verðandi's main reported the original ahead of the pin by these two files. Row B101 of `BOUNDARIES.md` now
+says on which pin the check held on GitHub, and that on this one it has not run there yet. `BOUNDARIES.md` is a judge
+file, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest after review.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | df6e425a6f2425fb1a62fb9d27faf0c0223176f72714c4ebd63e916fb506ce16 | c22fffe454f90cd70ff4086f055ae16fa5fdaad2a043805115ff180d88aaf5b1 |
+| `PROVENANCE.md` | 1225145be912116c43b7c0b0cb09f741764a877dee415aa899cac3a791c7e3d9 | b18f3b3a492efd5d0656659dc13a4f14c34dbaa70928bf73592a29f2bb90b1fa |
+
+## Drift classification (the re-pin of `verdandi/` to 5dead7f) (2026-12-25)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each of the two files is a RE-PIN row: before is
+the file here before the re-pin (`absent` for the added file), after its blob at 5dead7f. `README.md` has a second row,
+which counts: this tree's copy still differs from the original by the words that patch 0002 sends back. The other
+rows of `verdandi/` stand as they are: their files are the same at 5dead7f as at 1e25935.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `verdandi/THIRD-PARTY.md` | absent | 7e3a52f13261986c651ad9a7d438a41ee4123ff7d41f8122844dd84bb0fc5ddc | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
+| `verdandi/README.md` | a1e6ccecbf5301d22ea15f574f3d0c6a718eda30f591183c165b3d1ac9721449 | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
+| `verdandi/README.md` | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | 393919754d6d40958b706ba18b2ce68aa601a2e4b82bb98b94d793da0f37ad54 | SENT BACK Verdandi patch 0002-docs-an-engine-s-name-replaced-by-future-engine-word.patch |

@@ -1,0 +1,25 @@
+# Predictions for tools/ci/tests/test_workflow_guards.py, ninth file: the examples job of mathkernel-linux.yml. Written
+# by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before any run of these cases; its sha256 was recorded then, and
+# no line changes after it. The format and the checks are those of PREDICTIONS-workflow_guards.txt.
+#
+# What changed in the workflow: a job "examples" loads the image the image job checked, as the gate job does, runs
+# tools/ci/check_examples.py in it and passes only when the last line is "EXAMPLES HELD: n of n rows"; the verdict job
+# needs it. So STEPS holds twenty steps, and the v cases of the first file run with a needs object that holds examples
+# as well (succeeded); their predicted outcomes and checks are unchanged, and so are the needs-list lines of the eighth
+# file, whose plants now start from the longer lists. The x cases run the job's check with a stand-in docker that
+# prints the console the case plants and exits as planted.
+o01 | exit 0 | - | the examples job's load step, the image job's id and base
+o02 | exit 2 | msg:the image job checked | the loaded image's id differs in its last digit
+o03 | exit 2 | msg:the image job checked | the image job's id empty
+o04 | exit 2 | msg:the image job's is | the cached base-image.txt naming another digest
+x01 | exit 0 | say:EXAMPLES HELD: 33 of 33 rows | the check exits 0, its last line its HELD verdict
+x02 | exit 1 | say:EXAMPLES FAILED | the check exits 1, its last line a FAILED verdict
+x03 | exit 1 | msg:REFUSED | the check exits 0, its last line a FAILED verdict
+x04 | exit 1 | - | the check exits 1, its last line the HELD verdict
+x05 | exit 1 | msg:REFUSED | the check exits 0, its HELD line followed by a line "done"
+x06 | exit 1 | msg:REFUSED | the check exits 0, its HELD line with 32 of 33 rows
+x07 | exit 1 | msg:REFUSED | the check exits 0, its HELD line with no row
+x08 | exit 1 | msg:REFUSED | the check exits 0, its verdict that of a run of one set only
+x09 | exit 1 | msg:REFUSED | the check exits 0 and prints nothing
+x10 | exit 1 | msg:REFUSED,cr | the check exits 0, its HELD line ended by CR LF
+v11 | exit 1 | msg:examples: failure | the verdict's first step, the examples job failed and every other one succeeded

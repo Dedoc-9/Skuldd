@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# PREDICTIONS-check_toolchain-6.txt: a sixth round of plants for tools/ci/tests/test_check_toolchain.py. Written by an
+# agent (Claude Opus 5.6) on 2026-12-25 (UTC): each plant before its own first run; no line changes after that run. The
+# rows R1 to R9 are the ones PREDICTIONS-check_toolchain.txt names, and the form of a plant line is that file's. "both"
+# changes the observed output and the expected file in the same way.
+# Why: two parts of the check of the fifth round could be taken out and no plant noticed: a value of blanks only read as
+# an empty one, and the end of a hash. Both plants fail on the script as it was too.
+plant both-coq-version-blank | both | the coq-version made one blank | R1; R4; R8
+plant both-coqc-hash-long | both | the sha256 of /opt/opam/4.14.2/bin/coqc with one digit more | R1; R3; R8

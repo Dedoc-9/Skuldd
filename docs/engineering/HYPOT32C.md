@@ -92,7 +92,9 @@ beside an infinity. A refusal shows that the gate rejects the planted file, not 
 ## What it does not show
 
 - That a compiler, a processor or a program in any language performs these operations in this order (`BOUNDARIES.md`,
-  row B144). No C, HLSL, Rust or Python text of `G_hypot32c` is in this tree.
+  row B144). No C, HLSL or Rust text of `G_hypot32c` is in this tree. One Python text repeats its steps, the
+  demonstration [demo/nearest](../../demo/nearest/README.md): on one host it gave the nearest number on every pair
+  it was tried on, the 1,813,044 base pairs of row B145 among them (MEASURED, row B146). No theorem is about it.
 - That storing the binary64 result as binary32 gives an infinity above the threshold: that is IEEE 754's conversion
   (row B143). Exception flags and other rounding modes.
 - Anything about a NaN's payload, sign or quiet bit, or about two finite binary64 inputs of which one is not a binary32
@@ -112,12 +114,14 @@ beside an infinity. A refusal shows that the gate rejects the planted file, not 
   beside a midpoint only, without a fused operation, for every pair of binary32 inputs, infinities and NaN included:
   Mathri (github.com/lifthrasiir/mathri, `hypotfCR_spec`, first committed on 2026-12-09) and as-if
   (github.com/phongndo/as-if, `hypotf_correct` and `hypotf_special`; its midpoint proof, by the argument of step 1
-  above, first committed on 2026-12-20).
-  rattle (github.com/anthropics/rattle), a language with its own proof assistant, proves its `f32::hypot_nearest` for
-  every pair too: it narrows the binary64 root where that is clear of a midpoint, and decides in whole numbers where it
-  is not. FloatLib (Lean 4, arXiv:2609.19352) proves a hypotenuse taken from an exact sum correctly rounded in every
-  IEEE binary format, for finite inputs. READ on 2026-12-24: statements and code, at commits 0e84c72b, f05ec44d and
-  3237c149, and FloatLib's `HypotProof.lean`. None was run here.
+  above, first committed on 2026-12-20). By 2026-12-25 as-if proves its `hypotf` for the machine code of two builds,
+  x86-64 and AArch64, and for its text in PTX, the intermediate language that NVIDIA's tools turn into GPU code, as
+  well, over models of the instructions written by hand (READ on 2026-12-25, commit ce011d48). rattle
+  (github.com/anthropics/rattle), a language with its own proof assistant, proves its `f32::hypot_nearest` for every
+  pair too: it narrows the binary64 root where that is clear of a midpoint, and decides in whole numbers where it is
+  not. FloatLib (Lean 4, arXiv:2609.19352) proves a hypotenuse taken from an exact sum correctly rounded in every IEEE
+  binary format, for finite inputs. READ on 2026-12-24: statements and code, at commits 0e84c72b, f05ec44d and 3237c149,
+  and FloatLib's `HypotProof.lean`. None was run here.
 - N. Brisebarre, M. Joldes, P. Kornerup, E. Martin-Dorel and J.-M. Muller, "Augmented Precision Square Roots and 2-D
   Norms, and Discussion on Correctly Rounding sqrt(x^2+y^2)" (ARITH 2011): how near to a midpoint the root can lie, and
   when that allows correct rounding (the abstract's level only; the paper was not read).

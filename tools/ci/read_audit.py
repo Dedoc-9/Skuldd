@@ -12,7 +12,7 @@
 #   - kernel/hardening/features/feature_row3.py and feature_row4.py, "<base> --list <base>/<f>/FROZEN4.txt", on every
 #     freeze list the inventory JSON (tools/ci/inventory.py's) names: kernel/coq for each gated folder,
 #     verdandi/mathkernel/F32 for each of Verdandi's copies; standard input empty. (The two gate forms, 2026-12-14,
-#     the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner sets MK_ANCHOR_CI: a
+#     the ray line's CJ-1 (a) work, on main since its pull request, #12, merged: a
 #     folder the inventory names with frozen5_sha256 and no frozen4_sha256, a fifth-form folder, is read and bound
 #     by its FROZEN5.txt; every other folder by its FROZEN4.txt, exactly as before.)
 # Every Python process of those runs that is started with the hook's variables (each run, and every process it starts
@@ -22,7 +22,11 @@
 # it loads no module that a test plants), and writes one line per event to a log file of its own (a thread's events
 # inside the hook are not logged; another thread's are): its process's start, with its run's number; each file opened
 # (the audit event "open": its path, whether it is opened for reading, and for a read the path with its links,
-# junctions and short names resolved in that process); each copy's source, as a read (the events "_winapi.CopyFile2",
+# junctions and short names resolved in that process); each file that C code opens by its name, with no event
+# "open", as a read: a library ("ctypes.dlopen"), an extension module ("import", which names its file), a database
+# ("sqlite3.connect"; a "file:" URI is also read as sqlite reads one), an extension that sqlite3 loads
+# ("sqlite3.load_extension") and what "_winapi.CreateFile" opens, but for a named pipe;
+# each copy's source, as a read (the events "_winapi.CopyFile2",
 # through which shutil.copy2 and copytree read on Windows, "shutil.copyfile", "shutil.copymode", "shutil.copystat" and
 # "shutil.copytree"); each link ("os.link", "os.symlink", "_winapi.CreateJunction": both its ends), removal
 # ("os.remove", which os.unlink raises too, "os.rmdir", "shutil.rmtree") and move ("os.rename", which os.replace raises
@@ -55,8 +59,11 @@
 #            shown: the tests' and the feature rows' own steps judge those). The longest run, the tests in their CI form
 #            under the hook, took about 26 minutes alone on one Windows host and about 72 under heavy outside load; a
 #            limit that stops an honest run turns this row red with no defect in the tree, so it stands at more than
-#            three times the time alone.
-#   hook     every run's first process logged its start (matched by its process id and its run's number), and every
+#            three times the time alone. The output of a run stopped at its limit is waited for GRACE (30 seconds) more:
+#            a process it started may outlive it and hold that output open.
+#   hook     every run's first process logged its start (matched by its process id and its run's number; in a virtual
+#            environment on Windows, whose python.exe starts the interpreter as its child, by the parent's id), and
+#            every
 #            process a run started kept the hook, and none is a start, a change or an import the hook cannot judge,
 #            and no program that is not Python was started given the hook's environment (the hook runs in no such
 #            program, so what it reads would not be seen; without that environment it is a process started without
@@ -75,8 +82,8 @@
 #            reading of row M3 of tools/check_manifests.py: a line of that file, read as UTF-8 text, holds both the
 #            sha256 of the file's bytes when the runs have ended and its path from ROOT in backticks, the path written
 #            with its exact case; the files are those that check_manifests.py's own walk finds (M3 judges those no
-#            manifest lists; a listed one is bound by its manifest already), which skips every folder named .git,
-#            out4, libcache, build or __pycache__, less its list of the import's own records, the four manifests,
+#            manifest lists; a listed one is bound by its manifest already), which leaves out git's folder and the
+#            folders of build outputs that it names, less its list of the import's own records, the four manifests,
 #            PROVENANCE.md and CHANGES-AFTER-IMPORT.md; an absent CHANGES-AFTER-IMPORT.md, or one that does not read as
 #            UTF-8, binds nothing), or a file inside a new temporary folder that a run made.
 #            A path is compared as written and as the reading
@@ -91,7 +98,8 @@
 # usage error (an unknown or abbreviated option, --help among them, a root that is not a folder, an inventory JSON
 # that cannot be read, or is not a held inventory of schema skuldd-inventory/1 naming at least one gated folder and
 # its mirrors by plain names, a --json path inside ROOT, as written or as resolved (links, junctions, short names),
-# or in a folder that does not exist, or an existing --json file that has another name, a hard link; the path is
+# or in a folder that does not exist, or the --inventory-json file, or an existing --json file that has another
+# name, a hard link; the path is
 # checked when the run starts, and a link made to it during the run is not refused: local use only, since the
 # workflows give no --json).
 # What a pass shows: in this run no Python process of a test of the CI form or of a feature-row run that kept the hook
@@ -109,7 +117,10 @@
 # bash only there: test_records.py, test_check_toolchain.py, test_workflow_guards.py, test_drift.py (git) and the
 # stand-ins of test_read_audit.py; sh reads tools/ci/toolchain_probe.sh, a judge file, by its path, unseen); what a
 # program that is not Python reads (it raises no event of the watched processes: its start is judged, its reads are
-# not); a file opened relative to a folder's descriptor (os.open with dir_fd: the event "open" names no descriptor,
+# not); a file that C code opens by its name with no event at all (ssl's certificate files, a database that
+# sqlite3 attaches, a sound that winsound plays, a call made through ctypes); a library that the system finds in a
+# search folder, for a name given without one;
+# a file opened relative to a folder's descriptor (os.open with dir_fd: the event "open" names no descriptor,
 # so the path is placed against the process's own folder; on Linux shutil.rmtree opens each folder it removes so,
 # which logs that folder's name as a read at the process's folder, a read of a file only if a file of that name stood
 # there, and would hide a read of a file inside ROOT by a process whose folder is outside it);
@@ -151,6 +162,7 @@ SCHEMA = 'skuldd-read-audit/1'
 INVENTORY_SCHEMA = 'skuldd-inventory/1'
 HERE = os.path.dirname(os.path.abspath(__file__))
 TIMEOUT = 5400
+GRACE = 30   # seconds a stopped run's output is waited for
 RUN_ALL = 'tools/ci/tests/run_all.py'
 ROWS = ('kernel/hardening/features/feature_row3.py', 'kernel/hardening/features/feature_row4.py')
 BASES = (('gated', 'kernel/coq'), ('mirrors', 'verdandi/mathkernel/F32'))
@@ -171,7 +183,9 @@ EVENTS = ('open', 'subprocess.Popen', 'os.posix_spawn', 'os.exec', 'os.spawn', '
           'os.startfile/2', 'tempfile.mkdtemp', 'os.putenv', 'os.unsetenv', '_winapi.CopyFile2', 'shutil.copyfile',
           'shutil.copymode', 'shutil.copystat', 'shutil.copytree', 'os.link', 'os.symlink', '_winapi.CreateJunction',
           'os.remove', 'os.rename', 'os.rmdir', 'shutil.rmtree', 'import', 'os.fork', 'os.forkpty',
-          '_winapi.CreateProcess')
+          '_winapi.CreateProcess', 'ctypes.dlopen', 'sqlite3.connect', 'sqlite3.load_extension', '_winapi.CreateFile')
+# the events of a file that C code opens by its name, and that raises no "open": each is logged as a read
+LOADS = ('ctypes.dlopen', 'sqlite3.connect', 'sqlite3.load_extension', '_winapi.CreateFile')
 # the events of a copy that name its source and are no "open" (on Windows shutil.copy2 and copytree read through
 # CopyFile2): each is logged as a read of its source
 COPIES = ('_winapi.CopyFile2', 'shutil.copyfile', 'shutil.copymode', 'shutil.copystat', 'shutil.copytree')
@@ -210,6 +224,25 @@ if _DIRS:
             return os.path.realpath(p)
         except Exception:
             return None
+
+    def _database(name):
+        """The file a name given to sqlite3.connect means: itself, or the path of a "file:" URI (its host, query and
+        fragment taken off, its %XX read, as far as a %00); of both, on Windows, the / before a drive's letter taken
+        off."""
+        if name[:5].lower() != 'file:':
+            return name[1:] if os.name == 'nt' and name[:1] == '/' and name[2:3] == ':' else name
+        p = name[5:].split('?')[0].split('#')[0]
+        if p.startswith('//'):
+            p = '/' + p[2:].partition('/')[2]
+        first, *rest = os.fsencode(p).split(b'%')
+        out = bytearray(first)
+        for x in rest:
+            try:
+                out += bytes([int(x[:2], 16)]) + x[2:]
+            except ValueError:
+                out += b'%' + x
+        p = os.fsdecode(bytes(out).split(b'\\0')[0])   # sqlite reads no further than a %00
+        return p[1:] if os.name == 'nt' and p[:1] == '/' and p[2:3] == ':' else p
 
     def _text(x):
         return os.fsdecode(x) if isinstance(x, (bytes, str)) else str(x)
@@ -396,10 +429,29 @@ if _DIRS:
         _STATE['busy'].add(me)
         try:
             if event == 'import':
+                if len(args) > 1 and args[1] is not None:   # an extension module's file
+                    p = _path(args[1])
+                    if p is not None:
+                        _put('open', p, True, _real(p))
                 name = _text(args[0])
                 if name == 'multiprocessing' or name.startswith('multiprocessing.') \\
                         or name == 'concurrent.futures.process':
                     _refuse('import %s: multiprocessing starts processes this hook cannot judge' % name)
+            elif event in LOADS:
+                name = args[1] if event == 'sqlite3.load_extension' else args[0]
+                if name is not None:
+                    name = os.fsdecode(name)   # a path object too: str() of an os.DirEntry is no path
+                    names = [name]
+                    if event == 'sqlite3.connect':
+                        names.append(_database(name))
+                    elif event == 'sqlite3.load_extension':   # sqlite tries the name with each of these endings too
+                        names += [name + x for x in ('.dll', '.so', '.dylib')]
+                    elif event == 'ctypes.dlopen' and os.name == 'nt':
+                        names.append(name + '.dll')   # the system adds it to a name without an extension
+                    for p in [_path(x) for x in names]:
+                        # a named pipe of Windows is no file: resolving its name would open it and use it up
+                        if p is not None and not p.lower().startswith('\\\\\\\\.\\\\pipe\\\\'):
+                            _put('open', p, True, _real(p))
             elif event in COPIES:
                 p = _path(args[0])
                 if p is not None:
@@ -645,6 +697,12 @@ def parse(argv):
         inside = any(under(k, r) for k in (key(a.json_out), realkey(a.json_out)) for r in (key(root), realkey(root)))
         if inside or not os.path.isdir(os.path.dirname(os.path.abspath(a.json_out))):
             raise Usage('--json must name a file outside --root, in a folder that exists')
+        try:
+            same = os.path.samefile(a.json_out, a.inventory_json)
+        except (OSError, ValueError):
+            same = False
+        if same:
+            raise Usage('--json names the --inventory-json file, which it would overwrite')
         # an existing file with another name (a hard link, which resolving does not merge): the other name, which may
         # lie inside ROOT, would be written too
         try:
@@ -694,8 +752,12 @@ def main(argv):
                 out, _ = p.communicate(timeout=TIMEOUT)
             except subprocess.TimeoutExpired:
                 p.kill()
-                out, _ = p.communicate()
                 late.append(label)
+                try:
+                    out, _ = p.communicate(timeout=GRACE)
+                except subprocess.TimeoutExpired as e:   # a process the run started still holds its output
+                    out = e.output or b''
+                    p.wait()
             last = ([x for x in out.decode('utf-8', 'replace').replace('\r', '').split('\n') if x.strip()] or [''])[-1]
             done.append((label, p.pid, p.returncode))
             record['runs'].append({'run': label, 'exit': p.returncode, 'last': last[:200]})
@@ -714,6 +776,10 @@ def main(argv):
         # a start is matched by its process id and the run's number, so a process id the system reused within the
         # audit cannot stand for a run whose first process logged nothing
         starts = {(e[1], e[3]) for e in events if e[0] == 'start' and len(e) == 4}
+        first = set(starts)
+        if os.name == 'nt' and sys.prefix != sys.base_prefix:
+            # a virtual environment's python.exe is a launcher there: the interpreter is its child
+            first |= {(e[2], e[3]) for e in events if e[0] == 'start' and len(e) == 4}
         # a temporary folder a run made: "tempfile.mkdtemp" is raised before the folder is made, so a folder that
         # existed then is no new one (an event raised by hand) and exempts nothing; and a logged folder that is the
         # root, holds the root or holds a bound file is no new one either, whatever its "existed" field says (a line
@@ -745,7 +811,7 @@ def main(argv):
             kr = key(real) if isinstance(real, str) and real else None
             return ka is not None and temporary(ka, kr)
 
-        nostart = [label for k, (label, pid, _) in enumerate(done) if (pid, str(k)) not in starts]
+        nostart = [label for k, (label, pid, _) in enumerate(done) if (pid, str(k)) not in first]
         spawns = [e for e in events if e[0] == 'spawn' and len(e) == 6]
         unhooked = sorted({'%s (in %s)' % (e[3], e[2]) for e in spawns if not e[1] and not started_in_temporary(e)})
         # a program that is not Python, given the hook's environment: the hook runs in no such process, so what it

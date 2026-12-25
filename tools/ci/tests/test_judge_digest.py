@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # The test of tools/ci/judge_digest.py (standard library only). It copies this repository's judge files into
 # temporary trees, runs the judge on them as a subprocess, and requires each case's outcome exactly as
-# tools/ci/tests/PREDICTIONS-judge_digest.txt (and -2.txt to -8.txt, later rounds) states it. Each file was
+# tools/ci/tests/PREDICTIONS-judge_digest.txt (and the later rounds' files, PREDICTIONS) states it. Each file was
 # written, and its sha256 recorded, before the first run of its cases. Each line names a case, its outcome and, for a
 # plant, the row that must fail. C01 and C02 count the rows from this test's own table of the groups (GROUP_COUNT).
 #   C  the honest twin: HELD; its digest equals this test's own computation from the formula in
@@ -9,7 +9,8 @@
 #      another order or handed to the digest in any order.
 #   P  plants: each must give "CI JUDGE FAILED" with its named row failing.
 #   D  decoys: changes the judge must not see (outside its files, or in a __pycache__ folder, which it skips).
-#   U  usage errors: exit 2 and no verdict line.
+#   U  usage errors: exit 2 and no verdict line; U06 (the eleventh file's): --json naming the --inventory-json
+#      file, which must keep its bytes.
 #   M  run mode: without --inventory-json the judge runs tools/ci/inventory.py; it must agree with that script's own
 #      outcome and digest.
 #   Q, R, S  the later rounds' plants (-2.txt, -3.txt, -4.txt): each file's header says what they add.
@@ -18,9 +19,17 @@
 #      of the sixth file: the same path as Windows' volume GUID path (a leading "//" on POSIX, which has none); of
 #      the seventh: --json a new name (a hard link, made outside the tree) of a judge file, which the judge would
 #      write through: exit 2, no verdict line, the judge file's bytes unchanged.
+#   Y  the twelfth file's cases (Y01 on): a judge file or folder of a group that no plant had taken away; a file in a
+#      folder's place; a control character in a name; inventory answers of forms that no plant had; --json naming a
+#      single judge file.
 #   V  the eighth file's cases, for the group boundaries-frozen (ruling S282-3 (b)): BOUNDARIES.md and each
 #      kernel/coq/<folder>/FROZEN.txt changed, added, removed, made a folder or reached through a link; decoys beside
 #      them, under kernel/records and two levels down; --json naming one of them (exit 2, the path as it was).
+#   W  the ninth file's cases, for the group plant-reasons (kernel/coq/PLANT-REASONS.tsv): one byte changed, the file
+#      removed, --json naming it (exit 2, its bytes as they were).
+#   X  the tenth file's cases, for the group longgate, every file under kernel/longgate/: a script and a list there
+#      changed, a file added, every file removed, a folder there reached through a link; a decoy beside the folder;
+#      --json naming one of its files (exit 2, the file as it was).
 # When this tree lacks a judge file (before that file is added), the copies hold a stand-in, and a note says so:
 # the cases test the judge, not the tree. The judge's run on the real tree is a separate step.
 # What a pass shows: the judge computes the digest of that header's formula over the groups it lists, every plant
@@ -49,7 +58,8 @@ JUDGE = os.path.join(REPO, 'tools', 'ci', 'judge_digest.py')
 # Each file was frozen before the first run of the cases it adds; a later round adds a file, never edits one.
 PREDICTIONS = ('PREDICTIONS-judge_digest.txt', 'PREDICTIONS-judge_digest-2.txt', 'PREDICTIONS-judge_digest-3.txt',
                'PREDICTIONS-judge_digest-4.txt', 'PREDICTIONS-judge_digest-5.txt', 'PREDICTIONS-judge_digest-6.txt',
-               'PREDICTIONS-judge_digest-7.txt', 'PREDICTIONS-judge_digest-8.txt')
+               'PREDICTIONS-judge_digest-7.txt', 'PREDICTIONS-judge_digest-8.txt', 'PREDICTIONS-judge_digest-9.txt',
+               'PREDICTIONS-judge_digest-10.txt')
 # T01's path prefix: a long-path prefix on Windows; a leading "//" on POSIX, which has none
 LONG = '\\\\?\\' if os.name == 'nt' else '/'
 ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
@@ -59,11 +69,13 @@ ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECO
 WORKFLOWS = '.github/workflows'
 ROW4_PREDICTIONS = 'kernel/hardening/features/PREDICTIONS-row4-2026-11-18.md'
 ROW4_PLANTS = 'kernel/hardening/features/plants4'
-SINGLE = ('.github/CODEOWNERS', 'tools/check_manifests.py', 'kernel/coq/EXPECTED-CI-LIBRARIES.txt',
+REASONS = 'kernel/coq/PLANT-REASONS.tsv'
+SINGLE = ('.github/CODEOWNERS', 'tools/check_manifests.py', 'kernel/coq/EXPECTED-CI-LIBRARIES.txt', REASONS,
           'kernel/hardening/features/feature_row3.py', 'kernel/hardening/features/feature_row4.py',
           'kernel/coq/ANCHORS.md', 'kernel/runtime/check_fpenv.py', 'kernel/runtime/test_fpenv.c', 'THEOREMS.md',
           ROW4_PREDICTIONS)
-TREES = ('tools/ci', 'ci/mathkernel', 'kernel/coq/gate', ROW4_PLANTS)
+LONGGATE = 'kernel/longgate'
+TREES = ('tools/ci', 'ci/mathkernel', 'kernel/coq/gate', ROW4_PLANTS, LONGGATE)
 OPTIONAL_TREES = ('.github/actions',)   # may be absent; every file under it is judged
 COPIED_TREES = ('.github',) + TREES
 # The group boundaries-frozen: the boundary map and FROZEN_NAME in each folder directly under FROZEN_TOP.
@@ -850,6 +862,18 @@ CASES = [
     ('V11', usage_json_over(MAP)),
     ('V12', usage_json_over(first_frozen)),
     ('V13', usage_json_over('boundaries.md')),
+    # the ninth round (PREDICTIONS-judge_digest-9.txt): the group plant-reasons
+    ('W01', plant(m_byte(REASONS))),
+    ('W02', plant(m_remove([REASONS]))),
+    ('W03', usage_json_over(REASONS)),
+    # the tenth round (PREDICTIONS-judge_digest-10.txt): the group longgate
+    ('X01', plant(m_byte(LONGGATE + '/sincos32c/check_split.py'))),
+    ('X02', plant(m_byte(LONGGATE + '/sincos32c/SLICES-SHA256.txt'))),
+    ('X03', plant(m_add(LONGGATE + '/zz32/check.py'))),
+    ('X04', plant(m_remove(lambda ctx: sorted(r for r in ctx.files if r.startswith(LONGGATE + '/'))))),
+    ('X05', plant(m_link_folder(LONGGATE + '/sincos32c'))),
+    ('X06', plant(m_add(LONGGATE + '.txt'))),
+    ('X07', usage_json_over(LONGGATE + '/sincos32c/check_split.py')),
 ]
 
 
@@ -874,6 +898,58 @@ def read_predictions():
     return got, problems
 
 
+# ---- the twelfth round (PREDICTIONS-judge_digest-12.txt) ----
+def m_file_for_folder(rel):
+    def mutate(ctx, tree):
+        shutil.rmtree(at(tree, rel), ignore_errors=True)
+        write(at(tree, rel), b'a file in a folder\'s place\n')
+    return mutate
+
+
+def m_inventory(old, new):
+    """The honest fake inventory with one of its lines changed (a line that is not there once raises)."""
+    def mutate(ctx, tree):
+        lines = (FAKE_INVENTORY % 'holds').split('\n')
+        if lines.count(old) != 1:
+            raise ValueError('the fake inventory has %d lines %r' % (lines.count(old), old[:40]))
+        text = '\n'.join(new if x == old else x for x in lines)
+        write(at(tree, 'tools/ci/inventory.py'), text.encode('ascii'))
+    return mutate
+
+
+def inventory_with(**change):
+    doc = dict(inventory_doc(), **change)
+    return dict((k, v) for k, v in doc.items() if v is not None)
+
+
+SAYS, WRITES = 'print("INVENTORY DIGEST " + ("0" * 64 if MODE == "lies" else d))', \
+    'open(out, "w").write(json.dumps(doc, sort_keys=True))'
+PREDICTIONS += ('PREDICTIONS-judge_digest-12.txt',)
+CASES += [
+    ('Y01', plant(m_remove(['tools/check_manifests.py']))),
+    ('Y02', plant(m_remove(lambda ctx: [r for r in ctx.files if r.startswith('ci/mathkernel/')]))),
+    ('Y03', plant(m_remove(['kernel/hardening/features/feature_row3.py']))),
+    ('Y04', plant(m_remove(['kernel/runtime/check_fpenv.py']))),
+    ('Y05', plant(m_file_for_folder('ci/mathkernel'))),
+    ('Y06', plant(m_file_for_folder('.github/actions'))),
+    ('Y07', plant(m_add('tools/ci/a\x7fb.py'))),
+    ('Y08', plant(m_add('.github/workflows/a\x7fb.yml'))),
+    ('Y09', plant(lambda ctx, tree: None, inv_file(b'[]\n'))),
+    ('Y10', plant(lambda ctx, tree: None, inv_file(inventory_with(digest=None)))),
+    ('Y11', plant(lambda ctx, tree: None, inv_file(inventory_with(digest=inventory_doc()['digest'].upper())))),
+    ('Y12', plant(lambda ctx, tree: None, inv_file(inventory_with(verdict='INVENTORY FAILED: 1 of 1 rows failed')))),
+    ('Y13', plant(lambda ctx, tree: None, inv_file(inventory_with(verdict=None)))),
+    ('Y14', plant(m_inventory('sys.exit(1 if MODE == "failed" else 0)', 'sys.exit(1)'), run_mode)),
+    ('Y15', plant(m_inventory(SAYS, SAYS + '\n' + SAYS), run_mode)),
+    ('Y16', plant(m_inventory(SAYS, ''), run_mode)),
+    ('Y17', plant(m_inventory(WRITES, ''), run_mode)),
+    ('Y18', plant(m_inventory(SAYS, SAYS), run_mode)),
+    ('Y19', usage_json_over('THEOREMS.md')),
+    ('Y20', usage_json_over('tools/check_manifests.py')),
+    ('Y21', usage_json_over('kernel/runtime/test_fpenv.c')),
+]
+
+
 def remove_links(ctx):
     for link in ctx.links:
         try:
@@ -883,6 +959,22 @@ def remove_links(ctx):
                 os.unlink(link)
         except OSError:
             pass
+
+
+# ---- the eleventh round (PREDICTIONS-judge_digest-11.txt) ----
+def u06(ctx, predicted):
+    """--json naming the --inventory-json file (a copy): a usage error, and the file keeps its bytes."""
+    tree, inv = ctx.fresh(), ctx.path('inv') + '.json'
+    write(inv, dump(inventory_doc()))
+    before = read(inv)
+    res = run_judge(['--root', tree, '--inventory-json', inv, '--json', inv])
+    ok, detail = outcome(res, predicted)
+    same = read(inv) == before
+    return ok and same, '%s; the inventory JSON %s' % (detail, 'as it was' if same else 'CHANGED')
+
+
+PREDICTIONS += ('PREDICTIONS-judge_digest-11.txt',)
+CASES += [('U06', u06)]
 
 
 def onerror(func, path, _exc):

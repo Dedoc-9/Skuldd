@@ -14,7 +14,9 @@ the twin gives the six of them the value "not-in-saved-log" (they are recorded, 
   plant <name>             one change to the twin or to the expected copy: FAILED, exit 1, and exactly the rows that
                            tools/ci/tests/PREDICTIONS-check_toolchain.txt names for it fail (read from that file, which
                            was frozen before the first run)
-  usage: <how>             exit 2 and no verdict line
+  expected file: <how>     the expected copy without its last line end, or with an empty line more: HELD, same digest
+  usage: <how>             exit 2 and no verdict line; for a --json that names an input, that input keeps its bytes
+  output outside ASCII     a package name outside ASCII with the output's encoding set to ASCII: one verdict line
   probe with stub tools    toolchain_probe.sh run by sh (--sh SH, default the sh on PATH) with stub coqc, coqchk,
                            python3 and opam that print the excerpt's outputs: the version and opam lines equal the
                            twin's, each tool's sha256 is the stub's, the record-only lines are as the stub environment
@@ -33,8 +35,8 @@ the twin gives the six of them the value "not-in-saved-log" (they are recorded, 
                            It needs an sh that passes such a value on (Git Bash's sh does, MEASURED; dash, ARGUED)
 
 The plants are named in tools/ci/tests/PREDICTIONS-check_toolchain.txt, PREDICTIONS-check_toolchain-2.txt,
-PREDICTIONS-check_toolchain-3.txt and PREDICTIONS-check_toolchain-4.txt (later rounds, each frozen before its first
-run); every plant is in one of them.
+PREDICTIONS-check_toolchain-3.txt, PREDICTIONS-check_toolchain-4.txt, PREDICTIONS-check_toolchain-5.txt and
+PREDICTIONS-check_toolchain-6.txt (later rounds, each frozen before its first run); every plant is in one of them.
 
 Last line: "TEST check_toolchain HELD: n of n cases" or "TEST check_toolchain FAILED: k of n cases failed"; exit 0 only
 when HELD. What a pass shows: the checker holds on the twin and turns each planted difference red on exactly its
@@ -162,6 +164,11 @@ def flip(hexvalue):
     return hexvalue[:-1] + "0123456789abcdef"[(int(hexvalue[-1], 16) + 1) % 16]
 
 
+def both(change):
+    """The same change to the observed lines and to the expected file's."""
+    return lambda o, e: (encode(change(o)), encode(change(e.decode("utf-8").split("\n")[:-1])))
+
+
 def truncated(lines):
     """The output cut short inside the python3 hash line: the first three lines, then 32 characters, no newline."""
     head = [l for l in lines if l.startswith("sha256 ")]
@@ -196,9 +203,29 @@ PLANTS = {
     "observed-empty": lambda o, e: (b"", e),
     # the third round (PREDICTIONS-check_toolchain-3.txt)
     "expected-no-keys": lambda o, e: (encode(o), b"".join(l for l in e.splitlines(True) if l.startswith(b"#"))),
+    # the fifth round (PREDICTIONS-check_toolchain-5.txt)
+    "both-coqc-hash-failed": both(lambda x: replace(x, COQC, "failed")),
+    "both-coqc-hash-cut": both(lambda x: replace(x, COQC, value_of(x, COQC)[:12])),
+    "both-coq-version-empty": both(lambda x: replace(x, "coq-version", "")),
+    "both-python-version-not-found": both(lambda x: replace(x, "python-version", "not-found")),
+    "both-coq-version-blank": both(lambda x: replace(x, "coq-version", " ")),
+    "both-coqc-hash-long": both(lambda x: replace(x, COQC, value_of(x, COQC) + "0")),
+    "both-opam-version-failed": both(lambda x: replace(x, "opam zarith", "failed")),
+    "both-no-switch-export": both(lambda x: drop(x, EXPORT)),
+    "both-no-coqc": both(lambda x: drop(x, COQC)),
+    "both-no-coqchk": both(lambda x: drop(x, "sha256 /opt/opam/4.14.2/bin/coqchk")),
+    "both-no-python3": both(lambda x: drop(x, "sha256 /usr/bin/python3")),
+    "both-hash-no-path": both(lambda x: x + ["sha256  " + value_of(x, COQC)]),
+    "both-opam-no-name": both(lambda x: x + ["opam  1"]),
+    "both-env-other": both(lambda x: x + ["env HOME /root"]),
+    "observed-blank-line-last": lambda o, e: (encode(o + [""]), e),
+    "observed-one-word": lambda o, e: (encode(o + ["x"]), e),
+    "observed-opam-no-version": lambda o, e: (encode(o + ["opam x"]), e),
+    "observed-blank-first": lambda o, e: (encode(o + [" x y"]), e),
 }
 PREDICTION_FILES = ("PREDICTIONS-check_toolchain.txt", "PREDICTIONS-check_toolchain-2.txt",
-                    "PREDICTIONS-check_toolchain-3.txt", "PREDICTIONS-check_toolchain-4.txt")
+                    "PREDICTIONS-check_toolchain-3.txt", "PREDICTIONS-check_toolchain-4.txt",
+                    "PREDICTIONS-check_toolchain-5.txt", "PREDICTIONS-check_toolchain-6.txt")
 BASE_PACKAGES = ("opam base-bigarray base", "opam base-threads base", "opam base-unix base")
 STUB_PLANT = "probe-stub-judged"
 LF_PLANT = "probe-env-line-feed"
@@ -236,9 +263,9 @@ class Run:
     def __init__(self, root, tmp):
         self.root, self.tmp, self.count = root, tmp, 0
 
-    def checker(self, args):
+    def checker(self, args, **more):
         cmd = [sys.executable, "-B", str(self.root / "tools" / "ci" / "check_toolchain.py")] + args
-        env = dict(os.environ, PYTHONHASHSEED="0", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+        env = dict(os.environ, PYTHONHASHSEED="0", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", **more)
         p = subprocess.run(cmd, capture_output=True, env=env, timeout=120)
         return p.returncode, p.stdout, p.stderr
 
@@ -537,6 +564,32 @@ def main(argv):
             rc, text, doc, problems = run.judge(encode(list(reversed(twin))), expected)
             ok = rc == 0 and doc is not None and not problems and doc.get("held") is True and doc["digest"] == want
             case("honest twin reversed", ok, "HELD, same digest" if ok else "exit %d; %s" % (rc, problems))
+
+            for how, data in (("no last line end", expected.rstrip(b"\n")), ("an empty line more", expected + b"\n")):
+                rc, text, doc, problems = run.judge(encode(twin), data)
+                ok = rc == 0 and doc is not None and not problems and doc.get("held") is True and doc["digest"] == want
+                case("expected file: " + how, ok, "HELD, same digest" if ok else "exit %d; %s" % (rc, problems))
+
+            o_path, e_path = run.tmp / "o.txt", run.tmp / "e.txt"
+            o_path.write_bytes(encode(twin))
+            e_path.write_bytes(expected)
+            for how, target in (("the observed output", o_path), ("the expected file", e_path)):
+                rc, stdout, _ = run.checker(["--observed", str(o_path), "--expected", str(e_path), "--json",
+                                             str(target)])
+                kept = o_path.read_bytes() == encode(twin) and e_path.read_bytes() == expected
+                ok = rc == 2 and kept and not any(VERDICT.match(l) for l in
+                                                  stdout.decode("utf-8", "replace").split("\n"))
+                case("usage: --json names " + how, ok, "exit %d; the inputs %s" % (
+                    rc, "keep their bytes" if kept else "CHANGED"))
+                o_path.write_bytes(encode(twin))
+                e_path.write_bytes(expected)
+
+            o_path.write_bytes(encode(twin + ["opam caf\u00e9 1"]))
+            rc, stdout, _ = run.checker(["--observed", str(o_path), "--expected", str(e_path)],
+                                        PYTHONIOENCODING="ascii")
+            lines = [l for l in stdout.decode("utf-8", "replace").split("\n") if l]
+            ok = rc == 1 and lines[-1:] == ["TOOLCHAIN FAILED: 1 of %d rows failed" % ROW_COUNT]
+            case("output outside ASCII", ok, "exit %d; last line %r" % (rc, lines[-1:]))
 
             for name in sorted(PLANTS):
                 if predictions is None or name not in predictions:

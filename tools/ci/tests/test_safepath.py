@@ -10,8 +10,9 @@
 # So a file named like a standard module (re.py, json.py) beside a script that CI runs, or at the top of the checkout
 # for the workflows' inline steps (run as "python3 -B -" from the checkout's top), would be imported in place of the
 # standard one. With PYTHONSAFEPATH=1 (Python 3.11 and later) neither folder is put on the path. Cases, one line each,
-# held to tools/ci/tests/PREDICTIONS-safepath.txt, PREDICTIONS-safepath-2.txt and PREDICTIONS-safepath-3.txt (the
-# third workflow, drift.yml; each frozen before its first run;
+# held to tools/ci/tests/PREDICTIONS-safepath.txt, PREDICTIONS-safepath-2.txt, PREDICTIONS-safepath-3.txt (the
+# third workflow, drift.yml), PREDICTIONS-safepath-4.txt (the verdict's sixth job) and PREDICTIONS-safepath-5.txt (its
+# seventh; each frozen before its first run;
 # a line of a later file whose outcome is "retired" takes out the case an earlier file predicts, and no other line of
 # a later file may name a case an earlier one names):
 #   premise       a script run by this interpreter finds neither re nor json loaded before it runs; a module already
@@ -19,11 +20,11 @@
 #   F0, F1, F2    a copy of kernel/hardening/features/feature_row4.py on two plants it refuses: alone (FAILED);
 #                 with a planted re.py beside it and PYTHONSAFEPATH removed (the control: HELD, the plant took
 #                 effect); with the same re.py and PYTHONSAFEPATH=1 (FAILED, the honest verdict)
-#   V3, V4, V5    the script of the verdict job's first step, read from .github/workflows/mathkernel-linux.yml and run
-#                 from stdin as the step runs it, with fpenv failed and the four other jobs (inventory, sweep, image,
-#                 gate) succeeded: alone (REFUSED); with a planted json.py in the current folder and PYTHONSAFEPATH
-#                 removed (the control: it passes); with json.py and PYTHONSAFEPATH=1 (REFUSED). V0, V1 and V2, the
-#                 same runs before the sweep job (four jobs), are retired by the second file
+#   V9, V10, V11  the script of the verdict job's first step, read from .github/workflows/mathkernel-linux.yml and run
+#                 from stdin as the step runs it, with fpenv failed and the six other jobs (dxmc, examples, gate,
+#                 image, inventory, sweep) succeeded: alone (REFUSED); with a planted json.py in the current folder and
+#                 PYTHONSAFEPATH removed (the control: it passes); with json.py and PYTHONSAFEPATH=1 (REFUSED). V0 to
+#                 V8, the same runs when the verdict needed fewer jobs, are retired by the later files
 #   W0            integrity.yml and mathkernel-linux.yml set PYTHONSAFEPATH "1" in their top-level env, and every
 #                 docker run whose command starts Python (python3, the toolchain probe, the gate, a feature row)
 #                 passes -e PYTHONSAFEPATH
@@ -52,7 +53,8 @@ except (AttributeError, ValueError):
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PRED = (os.path.join(HERE, 'PREDICTIONS-safepath.txt'), os.path.join(HERE, 'PREDICTIONS-safepath-2.txt'),
-        os.path.join(HERE, 'PREDICTIONS-safepath-3.txt'), os.path.join(HERE, 'PREDICTIONS-safepath-4.txt'))
+        os.path.join(HERE, 'PREDICTIONS-safepath-3.txt'), os.path.join(HERE, 'PREDICTIONS-safepath-4.txt'),
+        os.path.join(HERE, 'PREDICTIONS-safepath-5.txt'))
 ROW4 = os.path.join(ROOT, 'kernel', 'hardening', 'features', 'feature_row4.py')
 PLANTS4 = os.path.join(ROOT, 'kernel', 'hardening', 'features', 'plants4')
 PLANT_FILES = ('refuse4_conjectures.v', 'refuse4_admit_obligations.v')
@@ -60,9 +62,10 @@ WORKFLOW = os.path.join(ROOT, '.github', 'workflows', 'mathkernel-linux.yml')
 INTEGRITY = os.path.join(ROOT, '.github', 'workflows', 'integrity.yml')
 DRIFT = os.path.join(ROOT, '.github', 'workflows', 'drift.yml')
 VERDICT_STEP = '- name: Every other job of this run succeeded'
-NEEDS = '{"dxmc": {"result": "success"}, "fpenv": {"result": "failure"}, "gate": {"result": "success"}, ' \
-        '"image": {"result": "success"}, "inventory": {"result": "success"}, "sweep": {"result": "success"}}'
-V_CASES = (('V6-honest', False, False), ('V7-control', True, False), ('V8-guarded', True, True))
+NEEDS = '{"dxmc": {"result": "success"}, "examples": {"result": "success"}, "fpenv": {"result": "failure"}, ' \
+        '"gate": {"result": "success"}, "image": {"result": "success"}, "inventory": {"result": "success"}, ' \
+        '"sweep": {"result": "success"}}'
+V_CASES = (('V9-honest', False, False), ('V10-control', True, False), ('V11-guarded', True, True))
 
 # The planted modules. Each loads the standard module from the standard library's own folder and changes one thing.
 LOAD_REAL = '''import importlib.util

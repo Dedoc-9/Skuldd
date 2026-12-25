@@ -1,0 +1,7 @@
+# Two cases of the fifth form (row 12), for the --repo-data mode of tools/ci/tests/test_check_gate_log.py only. Written
+# by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before any run of these cases; its sha256 was recorded then, and no
+# line changes after it. (repo-16 to repo-18 are another branch's.)
+# Why: with row 12's condition on the closed line, or the one on the empty expected list, taken out of
+# check_gate_log.py, no case failed.
+v17-closed-line-other | 12 | cubesum7's console; its identity row's detail is "Axioms:" in place of the closed line
+v18-fifth-list-holds-an-axiom | 12,13 | an axiom line appended to the tree's gate/expected-pa-noaxiom.txt

@@ -31,24 +31,25 @@
 # count before a line continuation or the line's end, and its byte rule reading the file as text, so a NUL byte is
 # refused, after the eighth) and PREDICTIONS-workflow_guards-7.txt (the sweep job's step, the verdict's reading of
 # each sweep leg's evidence and the sweep job's legs, ruling S280-13 (a)) and PREDICTIONS-workflow_guards-8.txt (the
-# verdict job's needs: list and its first step's want list; each frozen before its first run): the exit
-# code, and where
+# verdict job's needs: list and its first step's want list) and PREDICTIONS-workflow_guards-10.txt (the examples job's
+# two steps; each frozen before its first run): the exit code, and where
 # the prediction names them, a word of
 # the step's error output, a whole line of it, a text of its output, the number of lines it wrote to GITHUB_OUTPUT, a
 # value written there, the base image it recorded, or the fpenv evidence it wrote.
 #   steps        every step these cases run is in the workflow text, once, with a run: block; steps-plant: the same
 #                check on a copy of mathkernel-linux.yml with one step renamed names that step as missing. The steps
-#                are eighteen, every step of the two workflows with an inline check: the fpenv job's and the sweep
-#                job's (each one's compiler search, run with a PATH of one folder that holds only what the case puts
-#                there, and its check of the verdict line it keeps) and the verdict job's reading of each fpenv leg's
-#                and each sweep leg's evidence among them
+#                are twenty, every step of the two workflows with an inline check but the dxmc job's: the fpenv job's
+#                and the sweep job's (each one's compiler search, run with a PATH of one folder that holds only what
+#                the case puts there, and its check of the verdict line it keeps), the examples job's load of the image
+#                and its check of the verdict line, and the verdict job's reading of each fpenv leg's and each sweep
+#                leg's evidence among them
 #   legs         the fpenv job's matrix runners are the legs the verdict reads; legs-plant: a third runner added
 #   sweep-legs   the sweep job's matrix runners are the fpenv job's, and the legs and machines the verdict's sweep
 #                step reads; sweep-legs-plant: a third runner added to the sweep job's matrix alone
 #   needs-list   the verdict job's needs: list, sorted, is the want list its first step compares the jobs with;
 #                needs-list-plant: a job added to the needs: list; needs-list-plant2: sweep taken from the want list
-#   k, m, b, i, d, t, a, r, l, g, f, e, v, n, p, w, s, y   the cases of one step each (the predictions files say
-#                which)
+#   k, m, b, i, d, t, a, r, l, g, f, e, v, n, p, w, s, x, y, o, q   the cases of one step each (the predictions files
+#                say which)
 # A probe first asks whether this bash keeps a carriage return before the final newline of a command substitution
 # (bash on Linux keeps it; Git Bash drops it); it runs "bash -c" in the test's own temporary folder, where the read
 # audit (tools/ci/read_audit.py), which refuses a shell given a command, does not judge it. The cases the
@@ -60,7 +61,7 @@
 # expressions, the actions, docker, the image or the gate (stand-ins replace them); a step this test does not name.
 # Last line: "TEST workflow_guards HELD: n of n cases" (exit 0) or "TEST workflow_guards FAILED: k of n cases failed"
 # (exit 1); exit 2 on a usage error.
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged). A
 # folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
 # list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
 # such a folder in that form, its anchor the sha256 of its FROZEN5.txt (its matrix entry holds "form":"5"). Every
@@ -91,7 +92,8 @@ PRED = (os.path.join(HERE, 'PREDICTIONS-workflow_guards.txt'), os.path.join(HERE
         os.path.join(HERE, 'PREDICTIONS-workflow_guards-5.txt'),
         os.path.join(HERE, 'PREDICTIONS-workflow_guards-6.txt'),
         os.path.join(HERE, 'PREDICTIONS-workflow_guards-7.txt'),
-        os.path.join(HERE, 'PREDICTIONS-workflow_guards-8.txt'))
+        os.path.join(HERE, 'PREDICTIONS-workflow_guards-8.txt'),
+        os.path.join(HERE, 'PREDICTIONS-workflow_guards-10.txt'))
 WF = {'mk': '.github/workflows/mathkernel-linux.yml', 'in': '.github/workflows/integrity.yml'}
 STEPS = {
     'pyc-mk': ('mk', 'No compiled Python is tracked'),
@@ -113,6 +115,8 @@ STEPS = {
     'sweep': ('mk', 'The frozen floor32/ceil32 sweep with GCC and clang at -O0 and -O2 (its sha256, no x87 or FMA, '
                     'plants)'),
     'swv': ('mk', 'Each sweep leg held, by its own evidence'),
+    'exload': ('mk', 'Load it for the examples; it is the image the image job checked'),
+    'examples': ('mk', 'The examples, the refutations and the probe, each compiled and held to its line of the list'),
 }
 RENAMED = ('- name: Every other job of this run succeeded', '- name: Every job succeeded')
 COPIED = ('ci/mathkernel/Dockerfile', 'ci/mathkernel/EXPECTED-TOOLCHAIN.txt', 'tools/ci/check_toolchain.py',
@@ -170,6 +174,9 @@ case $1 in
         gate/gate4.py)
           if [ -n "${FAKE_GATE_OUT:-}" ]; then cat "$FAKE_GATE_OUT"; fi
           exit "${FAKE_GATE_EXIT:-0}" ;;
+        tools/ci/check_examples.py)
+          if [ -n "${FAKE_EXAMPLES_OUT:-}" ]; then cat "$FAKE_EXAMPLES_OUT"; fi
+          exit "${FAKE_EXAMPLES_EXIT:-0}" ;;
         kernel/hardening/features/feature_row*.py)
           if [ "$a" = "kernel/hardening/features/${FAKE_ROW_FAILS:-none}" ]; then
             echo "FEATURE ROW (stand-in) FAILED"
@@ -503,7 +510,8 @@ def gate_console(anchor16, status='ok'):
 def needs(**res):
     d = {'inventory': {'result': 'success', 'outputs': {'matrix': '{}'}}, 'fpenv': {'result': 'success', 'outputs': {}},
          'sweep': {'result': 'success', 'outputs': {}}, 'image': {'result': 'success', 'outputs': {}},
-         'gate': {'result': 'success', 'outputs': {}}, 'dxmc': {'result': 'success', 'outputs': {}}}
+         'gate': {'result': 'success', 'outputs': {}}, 'dxmc': {'result': 'success', 'outputs': {}},
+         'examples': {'result': 'success', 'outputs': {}}}
     for k, v in res.items():
         d[k]['result'] = v
     return json.dumps(d, indent=2)
@@ -781,6 +789,28 @@ def cases(ctx):
     add('y12', 'swv', env=att, temp_files={sx86: sweep_evidence('ubuntu-24.04', line=SW_HELD.replace('fclink', 'p1')),
                                            sarm: sweep_evidence('ubuntu-24.04-arm',
                                                                 line=SW_HELD_ARM.replace('fclink', 'p1'))})
+
+    # PREDICTIONS-workflow_guards-10.txt: the examples job's load of the image (o01-o04, as l01-l04) and its check of
+    # tools/ci/check_examples.py's last line (q01-q10); v11, the verdict's first step with that job failed
+    add('o01', 'exload', base_txt=hb, env=hbase)
+    add('o02', 'exload', base_txt=hb, env=dict(hbase, FAKE_ID=FAKE_ID[:-1] + ('0' if FAKE_ID[-1] != '0' else '1')))
+    add('o03', 'exload', base_txt=hb, env=dict(hbase, BUILT_IMAGE_ID=''))
+    add('o04', 'exload', base_txt=(ctx.other_ref + '\n').encode(), env=hbase)
+    ex_held = 'EXAMPLES HELD: 33 of 33 rows'
+
+    def ex(cid, text, code='0'):
+        add(cid, 'examples', files={'FAKE_EXAMPLES_OUT': text.encode('ascii')}, env={'FAKE_EXAMPLES_EXIT': code})
+    ex('q01', '  a row  ok\n%s\n' % ex_held)
+    ex('q02', '  a row  FAIL\nEXAMPLES FAILED: 1 of 33 rows failed\n', '1')
+    ex('q03', '  a row  FAIL\nEXAMPLES FAILED: 1 of 33 rows failed\n')
+    ex('q04', '%s\n' % ex_held, '1')
+    ex('q05', '%s\ndone\n' % ex_held)
+    ex('q06', 'EXAMPLES HELD: 32 of 33 rows\n')
+    ex('q07', 'EXAMPLES HELD: 0 of 0 rows\n')
+    ex('q08', 'EXAMPLES PARTIAL: only big106; 21 of 21 rows held\n')
+    ex('q09', '')
+    ex('q10', '%s\r\n' % ex_held)
+    add('v11', 'needs', env={'NEEDS': needs(examples='failure')})
     return out
 
 
@@ -887,10 +917,10 @@ def main(argv):
                                 'sweep matrix %s; fpenv matrix %s; the verdict reads %s with machines for %s'
                                 % (runners, fp_runners, legs, keys)))
         mk = ctx.texts['mk']
-        n_old = '    needs: [inventory, fpenv, sweep, image, gate, dxmc]\n'
-        w_old = "want = ['dxmc', 'fpenv', 'gate', 'image', 'inventory', 'sweep']"
+        n_old = '    needs: [inventory, fpenv, sweep, image, gate, dxmc, examples]\n'
+        w_old = "want = ['dxmc', 'examples', 'fpenv', 'gate', 'image', 'inventory', 'sweep']"
         needs_cases = (('needs-list', mk, 1),
-                       ('needs-list-plant', mk.replace(n_old, n_old.replace('dxmc]', 'dxmc, extra]'), 1),
+                       ('needs-list-plant', mk.replace(n_old, n_old.replace('examples]', 'examples, extra]'), 1),
                         mk.count(n_old)),
                        ('needs-list-plant2', mk.replace(w_old, w_old.replace(", 'sweep'", ''), 1), mk.count(w_old)))
         for cid, text, applies in needs_cases:

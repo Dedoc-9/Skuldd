@@ -1,0 +1,696 @@
+Coq 8.20.1, Flocq 4.2.1. 36 example files for 36 of the 36 statement files of THEOREMS.md: 582 facts, 685 rows (a 38, b 37, c 395, d 112, e 73, f 30).
+Files of kernel/coq in use: 49; the sha256 of their list, sorted and as sha256sum prints it, is
+3e88255ac40d0d94c967e9f5fe36930e9d5c52e0f9776846202866d10b8a687c
+No row f for Ex_CRQ_VALUE_FLOCQ.v: its facts are about a function of Flocq, which is not a file of this tree
+No row f for Ex_CUBESUM7.v: a statement about whole numbers, not about a function
+No row f for Ex_EXP32_ADJ.v: a statement about e^x itself, not about a computed function
+No row f for Ex_F32.v: a rule about rounding, not about a function
+No row f for Ex_RAYLINE7.v: its facts run the test on their tables, because the test is a condition of the statement
+No row f for Ex_RAYLINE7S.v: its facts run the test on one table, because the test is a condition of the statement
+HELD    a  BITS32                        rests on the four axioms and on no other axiom
+HELD    b  BITS32                        the theorem says: BITS32 -> the facts
+HELD    c  BITS32                        B32_WIDEN says nothing: refused at line 159 (Illegal application (Non-functional construction): The expression "W" of type "B32_WIDEN" cannot be applied to the t ...)
+HELD    c  BITS32                        B32_WIDEN, line 1 of 5, says nothing: is_nan (widen32 v) = false: refused at line 187 ([Focus] Wrong bullet -: Current bullet - is not finished.)
+HELD    c  BITS32                        B32_WIDEN, line 2 of 5, says nothing: is_finite (widen32 v) = is_finite32 v: refused at line 160 (Found no subterm matching "is_finite (widen32 (dec32 u)) = is_finite32 (dec32 u)" in the current goal.)
+HELD    c  BITS32                        B32_WIDEN, line 3 of 5, says nothing: B2R (widen32 v) = val32 v: refused at line 160 (Found no subterm matching "B2R (widen32 (dec32 u)) = val32 (dec32 u)" in the current goal.)
+HELD    c  BITS32                        B32_WIDEN, line 4 of 5, says nothing: Bsign (widen32 v) = sign32 v: refused at line 160 (Found no subterm matching "Bsign (widen32 (dec32 u)) = sign32 (dec32 u)" in the current goal.)
+HELD    c  BITS32                        B32_WIDEN, line 5 of 5, says nothing: format32 (B2R (widen32 v)): refused at line 187 (The term "proj2 (proj2 (proj2 (proj2 (W (dec32 1075838976) (eq_refl <: is_nan32 (dec32 1075838976) = false)))))" has ...)
+HELD    c  BITS32                        SPEC32_RANGE says nothing: refused at line 144 (Illegal application (Non-functional construction): The expression "A" of type "SPEC32_RANGE" cannot be applied to th ...)
+HELD    c  BITS32                        SPEC32_VALUE says nothing: refused at line 143 (Illegal application (Non-functional construction): The expression "V" of type "SPEC32_VALUE" cannot be applied to th ...)
+HELD    c  BITS32                        SPEC32_VALUE, line 1 of 3, says nothing: is_finite32 w = true: refused at line 145 (The term "conj F (conj (eq_trans S Su) ?y)" has type "(is_finite32 (dec32 (SPEC32 false u)) = true \/ True) /\ sign3 ...)
+HELD    c  BITS32                        SPEC32_VALUE, line 2 of 3, says nothing: val32 w = IZR (if up then Zceil x else Zfloor x): refused at line 145 (Found no subterm matching "val32 (dec32 (SPEC32 false u)) = IZR (Zfloor (val32 (dec32 u)))" in the current goal.)
+HELD    c  BITS32                        SPEC32_VALUE, line 3 of 3, says nothing: sign32 w = sign32 (dec32 u): refused at line 145 (The term "S" has type "sign32 (dec32 (SPEC32 false u)) = sign32 (dec32 u) \/ True" while it is expected to have type ...)
+HELD    c  BITS32                        SPEC32_INF says nothing: refused at line 223 (Illegal application (Non-functional construction): The expression "I" of type "SPEC32_INF" cannot be applied to the ...)
+HELD    c  BITS32                        SPEC32_NAN says nothing: refused at line 231 (Illegal application (Non-functional construction): The expression "N" of type "SPEC32_NAN" cannot be applied to the ...)
+HELD    c  BITS32                        SPEC32_NAN31 says nothing: refused at line 237 (Illegal application (Non-functional construction): The expression "N" of type "SPEC32_NAN31" cannot be applied to th ...)
+HELD    c  BITS32                        SPEC32_PROGRAM says nothing: refused at line 249 (Illegal application (Non-functional construction): The expression "P" of type "SPEC32_PROGRAM" cannot be applied to ...)
+HELD    c  BITS32                        SPEC32_PROGRAM, line 1 of 2, says nothing: T_floor32 b64 tieee_ops (widen32 (dec32 u)) = widen32 (dec32 (SPEC32 ...: refused at line 254 (The term "conj F1 (conj C1 (conj C2 F3))" has type "(T_floor32 b64 tieee_ops (widen32 (dec32 1075838976)) = widen32 ...)
+HELD    c  BITS32                        SPEC32_PROGRAM, line 2 of 2, says nothing: T_ceil32 b64 tieee_ops (widen32 (dec32 u)) = widen32 (dec32 (SPEC32 ...: refused at line 254 (The term "conj F1 (conj C1 (conj C2 F3))" has type "T_floor32 b64 tieee_ops (widen32 (dec32 1075838976)) = widen32 ( ...)
+HELD    c  BITS32                        SPEC32_STORE says nothing: refused at line 263 (Illegal application (Non-functional construction): The expression "T" of type "SPEC32_STORE" cannot be applied to th ...)
+HELD    c  BITS32                        SPEC32_STORE, line 1 of 2, says nothing: Bits.bits_of_b32 v = SPEC32 false u: refused at line 263 (The term "proj1 (T 1075838976 (dec32 1073741824) (let __sat8 : 0 < 2 -> 0 <= 32 -> 0 < 2 ^ 32 := Z.pow_pos_nonneg 2 ...)
+HELD    c  BITS32                        SPEC32_STORE, line 2 of 2, says nothing: Bits.bits_of_b32 v = SPEC32 true u: refused at line 268 (No primitive equality found.)
+HELD    c  BITS32                        BITS32 says nothing: refused at line 274 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  BITS32                        SPEC32_NAN sets the wrong bit: refused at line 231 (Unable to unify "2143289345" with "2141192193".)
+HELD    d  BITS32                        SPEC32_VALUE takes the floor for the ceiling and the ceiling for the floor: refused at line 145 (Unable to unify "Zfloor ?M1852 = ?M1851" with "Zceil x = n".)
+HELD    d  BITS32                        SPEC32_VALUE leaves the sign of a zero open: refused at line 145 (The term "S" has type "val32 (dec32 (SPEC32 false u)) = 0%R \/ sign32 (dec32 (SPEC32 false u)) = sign32 (dec32 u)" w ...)
+HELD    e  BITS32                        unchanged copy of bits32/BITS32_Statement.v: accepted
+HELD    e  BITS32                        wrong number: the floor of 2.5 is 3: refused at line 275 (The term "conj (widen_says W) (conj (A false 4294967295 (let __sat1 : 0 < 2 -> 0 <= 32 -> 0 < 2 ^ 32 := Z.pow_pos_no ...)
+HELD    f  BITS32                        Coq knows only the types of T_floor32 and T_ceil32: accepted
+HELD    a  CEIL32                        rests on the four axioms and on no other axiom
+HELD    b  CEIL32                        the theorem says: CEIL32 -> the facts
+HELD    c  CEIL32                        CL_EXACT says nothing: refused at line 108 (Illegal application (Non-functional construction): The expression "E" of type "CL_EXACT" cannot be applied to the te ...)
+HELD    c  CEIL32                        CL_EXACT, line 1 of 2, says nothing: g_ceil32 x = IZR (Zceil x): refused at line 110 (Found no subterm matching "g_ceil32 (B2R b) = IZR (Zceil (B2R b))" in the current goal.)
+HELD    c  CEIL32                        CL_EXACT, line 2 of 2, says nothing: format32 (g_ceil32 x): refused at line 122 (The term "conj ?e (conj ?e0 XP)" has type "g_ceil32 (5 / 2) = 3 /\ g_ceil32 (- (5 / 2)) = -2 /\ (format32 (g_ceil32 ...)
+HELD    c  CEIL32                        CL_VALUE says nothing: refused at line 108 (Illegal application (Non-functional construction): The expression "V" of type "CL_VALUE" cannot be applied to the te ...)
+HELD    c  CEIL32                        CL_VALUE, line 1 of 2, says nothing: is_finite (T_ceil32 b64 tieee_ops b) = true: refused at line 109 (The term "A" has type "is_finite (T_ceil32 b64 tieee_ops b) = true \/ True" while it is expected to have type "is_fi ...)
+HELD    c  CEIL32                        CL_VALUE, line 2 of 2, says nothing: B2R (T_ceil32 b64 tieee_ops b) = g_ceil32 (B2R b): refused at line 110 (Found no subterm matching "B2R (T_ceil32 b64 tieee_ops b) = g_ceil32 (B2R b)" in the current goal.)
+HELD    c  CEIL32                        CL_SIGN says nothing: refused at line 109 (Illegal application (Non-functional construction): The expression "S" of type "CL_SIGN" cannot be applied to the ter ...)
+HELD    c  CEIL32                        CL_NONFINITE says nothing: refused at line 177 (Illegal application (Non-functional construction): The expression "N" of type "CL_NONFINITE" cannot be applied to th ...)
+HELD    c  CEIL32                        CL_IEEE says nothing: refused at line 185 (Illegal application (Non-functional construction): The expression "I" of type "CL_IEEE" cannot be applied to the ter ...)
+HELD    c  CEIL32                        CEIL32 says nothing: refused at line 196 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  CEIL32                        CL_EXACT takes the next whole number above, for a whole number too: refused at line 110 (Unable to unify "Zceil ?M1867 = ?M1868" with "(Zfloor (B2R b) + 1)%Z = n".)
+HELD    d  CEIL32                        CL_SIGN loses the minus sign: refused at line 109 (The term "S b Fb Xb" has type "Bsign (T_ceil32 b64 tieee_ops b) = false" while it is expected to have type "Bsign (T ...)
+HELD    d  CEIL32                        CL_IEEE drops the digits after the point instead of rounding up: refused at line 186 (Unable to unify "SpecFloat.S754_finite false 6755399441055744 (-51)" with "SpecFloat.S754_finite false 4503599627370 ...)
+HELD    d  CEIL32                        CL_IEEE rounds to the nearest whole number: refused at line 186 (Unable to unify "SpecFloat.S754_finite false 6755399441055744 (-51)" with "SpecFloat.S754_finite false 4503599627370 ...)
+HELD    e  CEIL32                        unchanged copy of ceil32/CEIL32_Statement.v: accepted
+HELD    e  CEIL32                        wrong number: the ceiling of -2.5 is -3: refused at line 197 (The term "conj (exact_says E) (conj (value_says E V) (conj (sign_says S) (conj (answers E V S) ?y)))" has type "(g_c ...)
+HELD    f  CEIL32                        Coq knows only the types of g_ceil32 and T_ceil32: accepted
+HELD    a  COMPOSE                       rests on the four axioms and on no other axiom
+HELD    b  COMPOSE                       the theorem says: COMPOSE -> the facts
+HELD    c  COMPOSE                       lands32 says nothing: refused at line 160 (The term "H b F A" has type "lands32 (G_narrow b64 ieee_ops b) /\ B2R (G_narrow b64 ieee_ops b) = RN32 (B2R b)" whil ...)
+HELD    c  COMPOSE                       lands32, line 1 of 2, says nothing: is_finite r = true: refused at line 160 (The term "H b F A" has type "lands32 (G_narrow b64 ieee_ops b) /\ B2R (G_narrow b64 ieee_ops b) = RN32 (B2R b)" whil ...)
+HELD    c  COMPOSE                       lands32, line 2 of 2, says nothing: finite32 (B2R r): refused at line 160 (The term "H b F A" has type "lands32 (G_narrow b64 ieee_ops b) /\ B2R (G_narrow b64 ieee_ops b) = RN32 (B2R b)" whil ...)
+HELD    c  COMPOSE                       E2E_NARROW says nothing: refused at line 160 (Illegal application (Non-functional construction): The expression "H" of type "E2E_NARROW" cannot be applied to the ...)
+HELD    c  COMPOSE                       E2E_NARROW, line 1 of 2, says nothing: lands32 (G_narrow b64 ieee_ops b): refused at line 160 (The term "H b F A" has type "(lands32 (G_narrow b64 ieee_ops b) \/ True) /\ B2R (G_narrow b64 ieee_ops b) = RN32 (B2 ...)
+HELD    c  COMPOSE                       E2E_NARROW, line 2 of 2, says nothing: B2R (G_narrow b64 ieee_ops b) = RN32 (B2R b): refused at line 160 (The term "H b F A" has type "lands32 (G_narrow b64 ieee_ops b) /\ (B2R (G_narrow b64 ieee_ops b) = RN32 (B2R b) \/ T ...)
+HELD    c  COMPOSE                       E2E_SQRT32 says nothing: refused at line 163 (Illegal application (Non-functional construction): The expression "H" of type "E2E_SQRT32" cannot be applied to the ...)
+HELD    c  COMPOSE                       E2E_SQRT32, line 1 of 2, says nothing: lands32 (G_sqrt32 b64 ieee_ops b): refused at line 163 (The term "H b F A B C" has type "(lands32 (G_sqrt32 b64 ieee_ops b) \/ True) /\ faithful32 (sqrt (B2R b)) (B2R (G_sq ...)
+HELD    c  COMPOSE                       E2E_SQRT32, line 2 of 2, says nothing: faithful32 (sqrt (B2R b)) (B2R (G_sqrt32 b64 ieee_ops b)): refused at line 163 (The term "H b F A B C" has type "lands32 (G_sqrt32 b64 ieee_ops b) /\ (faithful32 (sqrt (B2R b)) (B2R (G_sqrt32 b64 ...)
+HELD    c  COMPOSE                       E2E_RSQRT32 says nothing: refused at line 166 (Illegal application (Non-functional construction): The expression "H" of type "E2E_RSQRT32" cannot be applied to the ...)
+HELD    c  COMPOSE                       E2E_RSQRT32, line 1 of 2, says nothing: lands32 (G_rsqrt32 b64 ieee_ops b): refused at line 166 (The term "H b F A B C" has type "(lands32 (G_rsqrt32 b64 ieee_ops b) \/ True) /\ faithful32 (/ sqrt (B2R b)) (B2R (G ...)
+HELD    c  COMPOSE                       E2E_RSQRT32, line 2 of 2, says nothing: faithful32 (/ sqrt (B2R b)) (B2R (G_rsqrt32 b64 ieee_ops b)): refused at line 166 (The term "H b F A B C" has type "lands32 (G_rsqrt32 b64 ieee_ops b) /\ (faithful32 (/ sqrt (B2R b)) (B2R (G_rsqrt32 ...)
+HELD    c  COMPOSE                       E2E_HYPOT32 says nothing: refused at line 170 (Illegal application (Non-functional construction): The expression "H" of type "E2E_HYPOT32" cannot be applied to the ...)
+HELD    c  COMPOSE                       E2E_HYPOT32, line 1 of 2, says nothing: lands32 (G_hypot32 b64 ieee_ops b1 b2): refused at line 170 (The term "H b c F G A B C" has type "(lands32 (G_hypot32 b64 ieee_ops b c) \/ True) /\ faithful32 (sqrt (B2R b * B2R ...)
+HELD    c  COMPOSE                       E2E_HYPOT32, line 2 of 2, says nothing: faithful32 (sqrt (B2R b1 * B2R b1 + B2R b2 * B2R b2)) (B2R (G_hypot3 ...: refused at line 170 (The term "H b c F G A B C" has type "lands32 (G_hypot32 b64 ieee_ops b c) /\ (faithful32 (sqrt (B2R b * B2R b + B2R ...)
+HELD    c  COMPOSE                       E2E_EXP32 says nothing: refused at line 173 (Illegal application (Non-functional construction): The expression "H" of type "E2E_EXP32" cannot be applied to the t ...)
+HELD    c  COMPOSE                       E2E_EXP32, line 1 of 2, says nothing: lands32 (G_exp32 b64 ieee_ops b): refused at line 173 (The term "H b F A B" has type "(lands32 (G_exp32 b64 ieee_ops b) \/ True) /\ faithful32 (exp (B2R b)) (B2R (G_exp32 ...)
+HELD    c  COMPOSE                       E2E_EXP32, line 2 of 2, says nothing: faithful32 (exp (B2R b)) (B2R (G_exp32 b64 ieee_ops b)): refused at line 173 (The term "H b F A B" has type "lands32 (G_exp32 b64 ieee_ops b) /\ (faithful32 (exp (B2R b)) (B2R (G_exp32 b64 ieee_ ...)
+HELD    c  COMPOSE                       COMPOSE says nothing: refused at line 178 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  COMPOSE                       E2E_NARROW: one of the two numbers in the place of the nearest one: refused at line 160 (The term "H b F A" has type "lands32 (G_narrow b64 ieee_ops b) /\ faithful32 (B2R b) (B2R (G_narrow b64 ieee_ops b)) ...)
+HELD    d  COMPOSE                       E2E_SQRT32 leaves out the largest number: refused at line 163 (The term "C" has type "B2R b <= FMAX32" while it is expected to have type "B2R b < FMAX32".)
+HELD    d  COMPOSE                       E2E_RSQRT32 leaves out the largest number: refused at line 166 (The term "C" has type "B2R b <= FMAX32" while it is expected to have type "B2R b < FMAX32".)
+HELD    d  COMPOSE                       E2E_HYPOT32 leaves out lengths equal to the largest number: refused at line 170 (The term "C" has type "sqrt (B2R b * B2R b + B2R c * B2R c) <= FMAX32" while it is expected to have type "sqrt (B2R ...)
+HELD    d  COMPOSE                       E2E_EXP32 leaves out the highest input: refused at line 173 (The term "B" has type "B2R b <= XMAX" while it is expected to have type "B2R b < XMAX".)
+HELD    e  COMPOSE                       unchanged copy of compose/COMPOSE_Statement.v: accepted
+HELD    e  COMPOSE                       wrong number: the square root of 4 is 3: refused at line 193 (The term "conj A (own 2 (B2R (G_sqrt32 b64 ieee_ops four64)) ?g V)" has type "fits (G_sqrt32 b64 ieee_ops four64) /\ ...)
+HELD    f  COMPOSE                       Coq knows only the type of ieee_ops: accepted
+HELD    a  COS32                         rests on the four axioms and on no other axiom
+HELD    b  COS32                         the theorem says: COS32_ALL -> the facts
+HELD    c  COS32                         COS32 says nothing: refused at line 110 (Unable to unify "COS32" with "faithful32 (cos 0) (g_cos32 0)".)
+HELD    c  COS32                         COS32_FINITE says nothing: refused at line 122 (Unable to unify "COS32_FINITE" with "finite32 (g_cos32 half_turn)".)
+HELD    c  COS32                         COS32_ALL says nothing: refused at line 106 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  COS32                         COS32 leaves out the two ends: refused at line 111 (Unable to unify "Rabs ?M1942 < CMAX \/ Rabs ?M1942 = CMAX" with "Rabs 0 < CMAX".)
+HELD    d  COS32                         COS32 speaks of angles from 0 up only: refused at line 111 (Unable to unify "Rabs ?M1942 < CMAX \/ Rabs ?M1942 = CMAX" with "0 <= 0 <= CMAX".)
+HELD    e  COS32                         unchanged copy of cos32/COS32_Statement.v: accepted
+HELD    e  COS32                         wrong number: the cosine of 0 is 0: refused at line 110 (Unable to unify "format32 1" with "format32 0".)
+HELD    f  COS32                         Coq knows only the type of narrow: accepted
+HELD    a  CRQL_LIMB                     rests on no axiom
+HELD    b  CRQL_LIMB                     the theorem says: CRQL_LIMB -> the facts
+HELD    c  CRQL_LIMB                     CRQL_LIMB says nothing: refused at line 73 (Unable to unify "CRQL_LIMB" with "crqlc p = Some (crq p)".)
+HELD    d  CRQL_LIMB                     sine and cosine have changed places: refused at line 73 (Unable to unify "CRQL_LIMB" with "crqlc p = Some (crq p)".)
+HELD    d  CRQL_LIMB                     the answer may also be "out of range": refused at line 73 (Unable to unify "CRQL_LIMB" with "crqlc p = Some (crq p)".)
+HELD    e  CRQL_LIMB                     unchanged copy of sincos32c/CRQL_Limb_Statement.v: accepted
+HELD    e  CRQL_LIMB                     wrong number: the sine of half a turn is 1: refused at line 83 (Unable to unify "(1065353216, 3212836864)" with "(0, 3212836864)".)
+HELD    f  CRQL_LIMB                     Coq knows only the type of crqlc: accepted
+HELD    a  CRQ_NOWRAP                    rests on no axiom
+HELD    b  CRQ_NOWRAP                    the theorem says: CRQ_NOWRAP -> the facts
+HELD    c  CRQ_NOWRAP                    CRQ_NOWRAP says nothing: refused at line 73 (Unable to unify "CRQ_NOWRAP" with "crqc p = Some (crq p)".)
+HELD    d  CRQ_NOWRAP                    sine and cosine have changed places: refused at line 73 (Unable to unify "CRQ_NOWRAP" with "crqc p = Some (crq p)".)
+HELD    d  CRQ_NOWRAP                    the answer may also be "out of range": refused at line 73 (Unable to unify "CRQ_NOWRAP" with "crqc p = Some (crq p)".)
+HELD    e  CRQ_NOWRAP                    unchanged copy of sincos32c/CRQ_NoWrap_Statement.v: accepted
+HELD    e  CRQ_NOWRAP                    wrong number: the sine of half a turn is 1: refused at line 83 (Unable to unify "(1065353216, 3212836864)" with "(0, 3212836864)".)
+HELD    f  CRQ_NOWRAP                    Coq knows only the type of crqc: accepted
+HELD    a  CRQ_VALUE_FLOCQ               rests on the four axioms and on no other axiom
+HELD    b  CRQ_VALUE_FLOCQ               the theorem says: CRQ_VALUE_FLOCQ -> the facts
+HELD    c  CRQ_VALUE_FLOCQ               CRQ_VALUE_FLOCQ says nothing: refused at line 58 (Illegal application (Non-functional construction): The expression "H" of type "CRQ_VALUE_FLOCQ" cannot be applied to ...)
+HELD    d  CRQ_VALUE_FLOCQ               every number has the wrong sign: refused at line 58 (Found no subterm matching "(- Binary.B2R 24 128 (Bits.b32_of_bits p))%R" in the current goal.)
+HELD    d  CRQ_VALUE_FLOCQ               0 and the numbers below 2^-126 are left out: refused at line 60 ((in proof by_hand): Attempt to save an incomplete proof (there are remaining open goals).)
+HELD    e  CRQ_VALUE_FLOCQ               unchanged copy of sincos32c/CRQ_Value_Statement.v: accepted
+HELD    e  CRQ_VALUE_FLOCQ               wrong number: the number -2.5 is -3.5: refused at line 67 (Tactic failure: Cannot find witness.)
+HELD    a  CUBESUM7                      rests on no axiom
+HELD    b  CUBESUM7                      the theorem says: CUBESUM7 -> the facts
+HELD    c  CUBESUM7                      CUBESUM7 says nothing: refused at line 43 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  CUBESUM7                      CUBESUM7, line 1 of 2, says nothing: 7 | x * y * z: refused at line 44 (The term "R 1 7 2 eq_refl" has type "(7 | 1 * 7 * 2) \/ True" while it is expected to have type "(7 | 1 * 7 * 2)".)
+HELD    c  CUBESUM7                      CUBESUM7, line 2 of 2, says nothing: 7 | x * y * z: refused at line 48 (The term "E 5 0 5 eq_refl" has type "(7 | 5 * 0 * 5) \/ True" while it is expected to have type "(7 | 5 * 0 * 5)".)
+HELD    d  CUBESUM7                      the first line speaks of equal remainders by 49, not by 7: refused at line 44 (The term "eq_refl" has type "(1 * 1 * 1 + 7 * 7 * 7) mod 49 = (1 * 1 * 1 + 7 * 7 * 7) mod 49" while it is expected t ...)
+HELD    d  CUBESUM7                      the second line speaks of numbers above 0 only: refused at line 48 (The term "E 5 0 5 eq_refl" has type "0 < 0 -> 5 * 5 * 5 + 0 * 0 * 0 = 5 * 5 * 5 -> (7 | 5 * 0 * 5)" while it is expe ...)
+HELD    e  CUBESUM7                      unchanged copy of cubesum7/CUBESUM7_Statement.v: accepted
+HELD    e  CUBESUM7                      wrong number: 7 divides 2 * 14 * 9 + 1: refused at line 45 (The term "R 2 14 9 eq_refl" has type "(7 | 2 * 14 * 9)" while it is expected to have type "(7 | 2 * 14 * 9 + 1)".)
+HELD    a  CUBICACF                      rests on no axiom
+HELD    b  CUBICACF                      the theorem says: CUBICACF -> the facts
+HELD    c  CUBICACF                      CUBICACF says nothing: refused at line 64 (Illegal application (Non-functional construction): The expression "H" of type "CUBICACF" cannot be applied to the te ...)
+HELD    c  CUBICACF                      CUBICACF says nothing where the answer is 1: refused at line 65 (The term "E" has type "True" while it is expected to have type "acf 7 1 1 1 = (1, 0)".)
+HELD    c  CUBICACF                      CUBICACF says nothing where the answer is -2: refused at line 69 (The term "E" has type "True" while it is expected to have type "acf 7 1 1 2 = (-2, 0)".)
+HELD    d  CUBICACF                      the second value is -1 in the place of -2: refused at line 69 (The term "E" has type "acf 7 1 1 2 = (-1, 0)" while it is expected to have type "acf 7 1 1 2 = (-2, 0)".)
+HELD    d  CUBICACF                      the primes stop at 99 in the place of 999: refused at line 74 (Tactic failure: Cannot find witness.)
+HELD    e  CUBICACF                      unchanged copy of cubicacf/CUBICACF_Statement.v: accepted
+HELD    e  CUBICACF                      wrong number: the value at 7 and 2 is -3: refused at line 69 (The term "E" has type "acf 7 1 1 2 = (-2, 0)" while it is expected to have type "acf 7 1 1 2 = (-3, 0)".)
+HELD    f  CUBICACF                      Coq knows only the type of acf: accepted
+HELD    a  CUBICCLASS                    rests on no axiom
+HELD    b  CUBICCLASS                    the theorem says: CUBICCLASS -> the facts
+HELD    c  CUBICCLASS                    rep, a condition, can never be met: refused at line 110 (The term "conj eq_refl eq_refl" has type "?x = ?x /\ ?x0 = ?x0" while it is expected to have type "rep 7 1 1".)
+HELD    c  CUBICCLASS                    CENSUS says nothing: refused at line 106 (The term "CE" has type "CENSUS" while it is expected to have type "?A /\ ?B".)
+HELD    c  CUBICCLASS                    CENSUS, line 1 of 2, says nothing: length A80 = 80%nat: refused at line 106 (The term "proj1 CE" has type "length A80 = 80%nat \/ True" while it is expected to have type "length A80 = 80%nat".)
+HELD    c  CUBICCLASS                    CENSUS, line 2 of 2, says nothing: In n A80 <-> prime n /\ n mod 3 = 1: refused at line 107 (Unable to unify "(In 997 A80 <-> prime 997 /\ 997 mod 3 = 1) \/ True" with "prime 997".)
+HELD    c  CUBICCLASS                    CENSUS, line 2 of 2, holds from left to right only: In n A80 <-> prime n /\ n mod 3 = 1: refused at line 108 (Unable to unify "(In ?M1412 A80 -> prime ?M1412 /\ ?M1412 mod 3 = 1) /\ ((prime ?M1412 /\ ?M1412 mod 3 = 1 -> In ?M1 ...)
+HELD    c  CUBICCLASS                    CENSUS, line 2 of 2, holds from right to left only: In n A80 <-> prime n /\ n mod 3 = 1: refused at line 107 (Unable to unify "((In 997 A80 -> prime 997 /\ 997 mod 3 = 1) \/ True) /\ (prime 997 /\ 997 mod 3 = 1 -> In 997 A80)" ...)
+HELD    c  CUBICCLASS                    COVER says nothing: refused at line 110 (Illegal application (Non-functional construction): The expression "CO" of type "COVER" cannot be applied to the term ...)
+HELD    c  CUBICCLASS                    SHIFT says nothing: refused at line 112 (Illegal application (Non-functional construction): The expression "SH" of type "SHIFT" cannot be applied to the term ...)
+HELD    c  CUBICCLASS                    TB says nothing: refused at line 116 (The term "TB1" has type "TB 999" while it is expected to have type "?A /\ ?B".)
+HELD    c  CUBICCLASS                    TB, line 1 of 11, says nothing: 9 * cnt p L M 1 0 0 = p - 8 + L: refused at line 130 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 2 of 11, says nothing: 18 * cnt p L M 1 0 1 = 2 * p - 4 - L - 9 * M: refused at line 132 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 3 of 11, says nothing: 18 * cnt p L M 1 1 0 = 2 * p - 4 - L - 9 * M: refused at line 136 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 4 of 11, says nothing: 18 * cnt p L M 1 2 2 = 2 * p - 4 - L - 9 * M: refused at line 117 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 5 of 11, says nothing: 18 * cnt p L M 1 0 2 = 2 * p - 4 - L + 9 * M: refused at line 134 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 6 of 11, says nothing: 18 * cnt p L M 1 2 0 = 2 * p - 4 - L + 9 * M: refused at line 142 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 7 of 11, says nothing: 18 * cnt p L M 1 1 1 = 2 * p - 4 - L + 9 * M: refused at line 138 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 8 of 11, says nothing: 9 * cnt p L M 1 1 2 = p + 1 + L: refused at line 126 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 9 of 11, says nothing: 9 * cnt p L M 1 2 1 = p + 1 + L: refused at line 144 (Tactic failure: Cannot find witness.)
+HELD    c  CUBICCLASS                    TB, line 10 of 11, says nothing: cls p L M 2 = 0 <-> Z.even M = true: refused at line 150 (The term "T" has type "(cls 31 4 2 2 = 0 <-> Z.even 2 = true) \/ True" while it is expected to have type "?A /\ ?B".)
+HELD    c  CUBICCLASS                    TB, line 10 of 11, holds from left to right only: cls p L M 2 = 0 <-> Z.even M = true: refused at line 150 (Illegal application (Non-functional construction): The expression "proj2 T" of type "(Z.even 2 = true -> cls 31 4 2 ...)
+HELD    c  CUBICCLASS                    TB, line 10 of 11, holds from right to left only: cls p L M 2 = 0 <-> Z.even M = true: refused at line 152 (Illegal application (Non-functional construction): The expression "proj1 T" of type "(cls 19 7 1 2 = 0 -> Z.even 1 = ...)
+HELD    c  CUBICCLASS                    TB, line 11 of 11, says nothing: rep p L M: refused at line 153 (The term "proj2 TB1 997 p997 (let __arith : 997 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __f ...)
+HELD    c  CUBICCLASS                    CUBICCLASS says nothing: refused at line 103 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  CUBICCLASS                    CUBICCLASS, line 4 of 4, says nothing: TB 999: refused at line 116 (The term "TB1" has type "TB 999 \/ True" while it is expected to have type "?A /\ ?B".)
+HELD    d  CUBICCLASS                    TB: one count loses the sign of M: refused at line 147 (Tactic failure: Cannot find witness.)
+HELD    d  CUBICCLASS                    SHIFT moves the classes the wrong way: refused at line 113 (The term "E" has type "cnt 19 7 1 2 0 0 = cnt 19 7 1 1 ((0 + 1) mod 3) ((0 + 1) mod 3)" while it is expected to have ...)
+HELD    e  CUBICCLASS                    unchanged copy of cubicclass/CUBICCLASS_Statement.v: accepted
+HELD    e  CUBICCLASS                    wrong number: the list has 81 primes: refused at line 106 (The term "proj1 CE" has type "length A80 = 80%nat" while it is expected to have type "length A80 = 81%nat".)
+HELD    f  CUBICCLASS                    Coq knows only the type of cnt: accepted
+HELD    a  CUBICSIGN                     rests on no axiom
+HELD    b  CUBICSIGN                     the theorem says: CUBICSIGN -> the facts; "->" or "forall" stands in the facts: one fact speaks of every u from 1 to 5, as the statement does at p = 7
+HELD    c  CUBICSIGN                     cubic_rel says nothing: refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     cubic_rel, line 1 of 2, says nothing: ~ (p | c): refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     cubic_rel, line 2 of 2, says nothing: p | x - c * c * c * y: refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     thin says nothing: refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     thin, line 1 of 3, says nothing: 1 <= a <= p - 1: refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     thin, line 2 of 3, says nothing: 1 <= b <= p - 1: refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     thin, line 3 of 3, says nothing: ~ (cubic_rel p u a /\ cubic_rel p (u + 1) b): refused at line 77 (The term "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff ...)
+HELD    c  CUBICSIGN                     T says nothing: refused at line 75 (The term "H" has type "CUBICSIGN" while it is expected to have type "?A0 /\ ?B0".)
+HELD    c  CUBICSIGN                     T, line 1 of 4, says nothing: thin p <-> p = 7 \/ p = 13: refused at line 75 (The term "proj1 H 7 p7 (let __arith : 7 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in let __ff := Tau ...)
+HELD    c  CUBICSIGN                     T, line 1 of 4, holds from left to right only: thin p <-> p = 7 \/ p = 13: refused at line 75 (Illegal application (Non-functional construction): The expression "proj2 (proj1 H 7 p7 (let __arith : 7 <= 999 := le ...)
+HELD    c  CUBICSIGN                     T, line 1 of 4, holds from right to left only: thin p <-> p = 7 \/ p = 13: refused at line 78 (Illegal application (Non-functional construction): The expression "proj1 (proj1 H 19 p19 (let __arith : 19 <= 999 := ...)
+HELD    c  CUBICSIGN                     T, line 2 of 4, says nothing: 9 * Z.of_nat (N00 p) = p - 8 + L: refused at line 81 (Not convertible.)
+HELD    c  CUBICSIGN                     T, line 3 of 4, says nothing: 4 * p = L * L + 27 * (M * M): refused at line 88 (The term "proj2 (proj2 H) 997 p997 (let __arith : 997 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in l ...)
+HELD    c  CUBICSIGN                     T, line 4 of 4, says nothing: L mod 3 = 1: refused at line 88 (The term "proj2 (proj2 H) 997 p997 (let __arith : 997 <= 999 := let __wit := [] in let __varmap := VarMap.Empty in l ...)
+HELD    c  CUBICSIGN                     CUBICSIGN says nothing: refused at line 75 (The term "H" has type "CUBICSIGN" while it is expected to have type "?A0 /\ ?B0".)
+HELD    d  CUBICSIGN                     T: the count loses the sign of L: refused at line 83 (Not convertible.)
+HELD    d  CUBICSIGN                     T: 13 is forgotten: refused at line 75 (The term "or_introl eq_refl" has type "?x = ?x \/ ?B" while it is expected to have type "7 = 7".)
+HELD    d  CUBICSIGN                     the primes stop at 99 in the place of 999: refused at line 79 (Tactic failure: Cannot find witness.)
+HELD    e  CUBICSIGN                     unchanged copy of cubicsign/CUBICSIGN_Statement.v: accepted
+HELD    e  CUBICSIGN                     wrong number: the count at 19 is 3: refused at line 85 (Tactic failure: Cannot find witness.)
+HELD    f  CUBICSIGN                     Coq knows only the type of N00: accepted
+HELD    a  DXSQRT32                      rests on the four axioms and on no other axiom
+HELD    b  DXSQRT32                      the theorem says: DXSQRT32 -> the facts
+HELD    c  DXSQRT32                      dx_core, a condition, can never be met: refused at line 147 (Tactic failure: Cannot find witness.)
+HELD    c  DXSQRT32                      dx_answer says nothing: refused at line 112 (Not an inductive goal with 1 constructor.)
+HELD    c  DXSQRT32                      dx_answer, line 1 of 2, says nothing: 0 < r < 2139095040: refused at line 112 (The term "F" has type "0 < r < 2139095040" while it is expected to have type "0 < r < 2139095040 \/ True".)
+HELD    c  DXSQRT32                      dx_answer, line 2 of 2, says nothing: dx_val r = RN32 (sqrt (dx_val b)): refused at line 114 (The relation or is not a declared symmetric relation. Maybe you need to require the Coq.Classes.RelationClasses library)
+HELD    c  DXSQRT32                      DX_INDEPENDENT says nothing: refused at line 178 (Unable to unify "DX_INDEPENDENT" with "sqrt32_k2b 1073741824 0 = sqrt32_k1b 1073741824".)
+HELD    c  DXSQRT32                      DX_K1B_CORRECT says nothing: refused at line 151 (Illegal application (Non-functional construction): The expression "K1B" of type "DX_K1B_CORRECT" cannot be applied t ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_SOUND says nothing: refused at line 160 (Illegal application (Non-functional construction): The expression "SOUND" of type "DX_K2B_DECIDE_SOUND" cannot be ap ...)
+HELD    c  DXSQRT32                      DX_K2B_ANY_PROPOSAL says nothing: refused at line 177 (Illegal application (Non-functional construction): The expression "ANY" of type "DX_K2B_ANY_PROPOSAL" cannot be appl ...)
+HELD    c  DXSQRT32                      DX_DECIDE_OK_BIT says nothing: refused at line 156 (Illegal application (Non-functional construction): The expression "OK" of type "DX_DECIDE_OK_BIT" cannot be applied ...)
+HELD    c  DXSQRT32                      DX_A says nothing: refused at line 146 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  DXSQRT32                      DX_ANSWER_UNIQUE says nothing: refused at line 151 (Illegal application (Non-functional construction): The expression "UNIQ" of type "DX_ANSWER_UNIQUE" cannot be applie ...)
+HELD    c  DXSQRT32                      DX_NORM3_PARTS says nothing: refused at line 148 (Illegal application (Non-functional construction): The expression "N3" of type "DX_NORM3_PARTS" cannot be applied to ...)
+HELD    c  DXSQRT32                      DX_CORE_IN_DEFINED_SUBSET says nothing: refused at line 161 (Illegal application (Non-functional construction): The expression "SUB" of type "DX_CORE_IN_DEFINED_SUBSET" cannot b ...)
+HELD    c  DXSQRT32                      DX_CORE_IN_DEFINED_SUBSET, line 1 of 4, says nothing: dx_n3_m0 b <> 0: refused at line 202 (The term "S1" has type "dx_n3_m0 1 <> 0 \/ True" while it is expected to have type "dx_n3_m0 1 <> 0".)
+HELD    c  DXSQRT32                      DX_CORE_IN_DEFINED_SUBSET, line 2 of 4, says nothing: 0 <= dx_n3_z b <= 31: refused at line 203 (The term "S2" has type "0 <= dx_n3_z 1 <= 31 \/ True" while it is expected to have type "0 <= dx_n3_z 1 <= 31".)
+HELD    c  DXSQRT32                      DX_CORE_IN_DEFINED_SUBSET, line 3 of 4, says nothing: 1 <= sub 2 (band (dx_n3_Eb b) 1) <= 2: refused at line 204 (The term "S3" has type "1 <= sub 2 (band (dx_n3_Eb 1) 1) <= 2 \/ True" while it is expected to have type "1 <= sub 2 ...)
+HELD    c  DXSQRT32                      DX_CORE_IN_DEFINED_SUBSET, line 4 of 4, says nothing: 1 <= add 1 (shr (fst (norm3 b)) 25) <= 2: refused at line 205 (The term "S4" has type "1 <= add 1 (shr (fst (norm3 1)) 25) <= 2 \/ True" while it is expected to have type "1 <= ad ...)
+HELD    c  DXSQRT32                      DX_CANON_EXACT says nothing: refused at line 200 (Illegal application (Non-functional construction): The expression "CAN" of type "DX_CANON_EXACT" cannot be applied t ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS says nothing: refused at line 186 (Illegal application (Non-functional construction): The expression "ACC" of type "DX_K2B_DECIDE_ACCEPTS" cannot be ap ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS, holds from left to right only: snd (k2b_decide (fst (norm3 b)) h) = 1 <-> Z.abs (dx_clampQ h - (r - ...: refused at line 186 (Unable to unify "(Z.abs (dx_clampQ 1258291200 - (1073741824 - snd (norm3 1082130432) * 8388608)) <= 1 -> snd (k2b_de ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS, holds from right to left only: snd (k2b_decide (fst (norm3 b)) h) = 1 <-> Z.abs (dx_clampQ h - (r - ...: refused at line 189 (Unable to apply lemma of type "(snd (k2b_decide (fst (norm3 1082130432)) 2143289344) = 1 -> Z.abs (dx_clampQ 2143289 ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS_IN_WINDOW says nothing: refused at line 153 (Illegal application (Non-functional construction): The expression "WIN" of type "DX_K2B_DECIDE_ACCEPTS_IN_WINDOW" ca ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS_IN_WINDOW, holds from left to right only: snd (k2b_decide (fst (norm3 b)) h) = 1 <-> Z.abs ((h - 1249902592) - ...: refused at line 153 (Unable to unify "(Z.abs (h - 1249902592 - (1068827891 - snd (norm3 1073741824) * 8388608)) <= 1 -> snd (k2b_decide ( ...)
+HELD    c  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS_IN_WINDOW, holds from right to left only: snd (k2b_decide (fst (norm3 b)) h) = 1 <-> Z.abs ((h - 1249902592) - ...: refused at line 157 (Unable to apply lemma of type "(snd (k2b_decide (fst (norm3 1073741824)) h) = 1 -> Z.abs (h - 1249902592 - (10688278 ...)
+HELD    c  DXSQRT32                      DX_K2B_CLAMP_DISCLOSED says nothing: refused at line 161 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  DXSQRT32                      DX_K2B_CLAMP_DISCLOSED, line 1 of 2, says nothing: snd (k2b_decide (fst (norm3 8388607)) 0) = 1: refused at line 193 (The term "CL1" has type "snd (k2b_decide (fst (norm3 8388607)) 0) = 1 \/ True" while it is expected to have type "ve ...)
+HELD    c  DXSQRT32                      DX_K2B_CLAMP_DISCLOSED, line 2 of 2, says nothing: snd (k2b_decide (fst (norm3 1065353216)) 1249902592) = 1: refused at line 194 (The term "CL2" has type "snd (k2b_decide (fst (norm3 1065353216)) 1249902592) = 1 \/ True" while it is expected to h ...)
+HELD    c  DXSQRT32                      DX_POLICY_SPEC says nothing: refused at line 162 (The term "POL" has type "DX_POLICY_SPEC" while it is expected to have type "forall b h : Z, 0 <= b < W -> ~ dx_core ...)
+HELD    c  DXSQRT32                      DX_POLICY_SPEC, line 1 of 2, says nothing: sqrt32_k1b b = out: refused at line 162 (The term "POL" has type "DX_POLICY_SPEC" while it is expected to have type "forall b h : Z, 0 <= b < W -> ~ dx_core ...)
+HELD    c  DXSQRT32                      DX_POLICY_SPEC, line 2 of 2, says nothing: sqrt32_k2b b h = out: refused at line 162 (The term "POL" has type "DX_POLICY_SPEC" while it is expected to have type "forall b h : Z, 0 <= b < W -> ~ dx_core ...)
+HELD    c  DXSQRT32                      DX_EXTRA says nothing: refused at line 146 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  DXSQRT32                      DXSQRT32 says nothing: refused at line 146 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  DXSQRT32                      dx_answer is rounded down instead of to the nearest: refused at line 114 (Unable to unify "RN32 (sqrt (IZR ?M1859 * bpow radix2 (2 * ?M1861))) = (IZR ?M1860 * bpow radix2 ?M1861)%R" with "RD ...)
+HELD    d  DXSQRT32                      DX_K2B_DECIDE_ACCEPTS_IN_WINDOW: a guess may be off by 2: refused at line 158 (Tactic failure: Cannot find witness.)
+HELD    d  DXSQRT32                      DX_POLICY_SPEC gives another NaN: refused at line 162 (The term "POL" has type "DX_POLICY_SPEC" while it is expected to have type "forall b h : Z, 0 <= b < W -> ~ dx_core ...)
+HELD    e  DXSQRT32                      unchanged copy of dxsqrt32/DXSQRT32_Statement.v: accepted
+HELD    e  DXSQRT32                      wrong number: the bits of the square root of 5 are wrong by one: refused at line 173 (The term "root_of_5" has type "dx_answer 1084227584 1074731965" while it is expected to have type "dx_answer 1084227 ...)
+HELD    f  DXSQRT32                      Coq knows only the types of norm3, canon, k2b_decide, sqrt32_k1b and sqrt32_k2b: accepted
+HELD    a  EXP32                         rests on the four axioms and on no other axiom
+HELD    b  EXP32                         the theorem says: EXP32 -> the facts
+HELD    c  EXP32                         EXP32 says nothing: refused at line 65 (Unable to unify "EXP32" with "faithful32 (exp x) (g_exp32 x)".)
+HELD    d  EXP32                         EXP32 leaves out the highest input: refused at line 75 (Unable to unify "?M1991 < ?M1991 \/ ?M1991 = ?M1991" with "highest < XMAX".)
+HELD    d  EXP32                         EXP32 speaks of inputs from 0 up only: refused at line 65 (Tactic failure: Cannot find witness.)
+HELD    d  EXP32                         EXP32 has the wrong sign: e^(-x): refused at line 65 (Unable to unify "EXP32" with "faithful32 (exp x) (g_exp32 x)".)
+HELD    e  EXP32                         unchanged copy of exp32/EXP32_Statement.v: accepted
+HELD    e  EXP32                         wrong number: e^0 is 2: refused at line 69 (Unable to unify "format32 1" with "format32 2".)
+HELD    f  EXP32                         Coq knows only the type of narrow: accepted
+HELD    a  EXP32_ADJ                     rests on the four axioms and on no other axiom
+HELD    b  EXP32_ADJ                     the theorem says: EXP32_ADJ -> the facts
+HELD    c  EXP32_ADJ                     EXP32_ADJ says nothing: refused at line 54 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  EXP32_ADJ                     EXP32_ADJ, line 1 of 5, says nothing: format32 XMAX: refused at line 67 (The term "conj A (conj B (conj C (conj ?y (conj V (conj W (conj Q (conj ?y0 (conj ?y1 ?y2))))))))" has type "(format ...)
+HELD    c  EXP32_ADJ                     EXP32_ADJ, line 2 of 5, says nothing: format32 XNEXT: refused at line 67 (The term "conj A (conj B (conj C (conj ?y (conj V (conj W (conj Q (conj ?y0 (conj ?y1 ?y2))))))))" has type "format3 ...)
+HELD    c  EXP32_ADJ                     EXP32_ADJ, line 3 of 5, says nothing: XMAX < XNEXT: refused at line 67 (The term "conj A (conj B (conj C (conj ?y (conj V (conj W (conj Q (conj ?y0 (conj ?y1 ?y2))))))))" has type "format3 ...)
+HELD    c  EXP32_ADJ                     EXP32_ADJ, line 4 of 5, says nothing: XNEXT <= x: refused at line 68 (Unable to unify "XNEXT <= ?M2056 \/ True" with "XNEXT < halfway \/ XNEXT = halfway".)
+HELD    c  EXP32_ADJ                     EXP32_ADJ, line 5 of 5, says nothing: ~ finite32 v: refused at line 55 (Unable to unify "~ finite32 ?M1834 \/ True" with "finite32 (RD32 (exp xnext)) -> False".)
+HELD    d  EXP32_ADJ                     the next number is wrong by one step: refused at line 55 (Unable to unify "RD32 (exp XNEXT)" with "RD32 (exp xnext)".)
+HELD    d  EXP32_ADJ                     only the nearest number to e^x is too large, not both: refused at line 55 (Not an inductive goal with 2 constructors.)
+HELD    e  EXP32_ADJ                     unchanged copy of exp32a/EXP32_ADJ_Statement.v: accepted
+HELD    e  EXP32_ADJ                     wrong number: e^88 is above the largest number, too: refused at line 70 (Tactic failure: Cannot find witness.)
+HELD    a  EXP32_RANGE                   rests on the four axioms and on no other axiom
+HELD    b  EXP32_RANGE                   the theorem says: EXP32_RANGE -> EXP32_SHARP -> the facts
+HELD    c  EXP32_RANGE                   EXP32_RANGE says nothing: refused at line 59 (Illegal application (Non-functional construction): The expression "R" of type "EXP32_RANGE" cannot be applied to the ...)
+HELD    c  EXP32_RANGE                   EXP32_RANGE, line 1 of 2, says nothing: exp x < FMAX32: refused at line 61 (The term "conj E (conj G (conj H ?y))" has type "(exp xmax < largest \/ True) /\ 0 <= g_exp32 xmax <= largest /\ 0 < ...)
+HELD    c  EXP32_RANGE                   EXP32_RANGE, line 2 of 2, says nothing: 0 <= g_exp32 x <= FMAX32: refused at line 61 (The term "conj E (conj G (conj H ?y))" has type "exp xmax < largest /\ (0 <= g_exp32 xmax <= largest \/ True) /\ (0 ...)
+HELD    c  EXP32_RANGE                   EXP32_SHARP says nothing: refused at line 61 (The term "S" has type "EXP32_SHARP" while it is expected to have type "bpow radix2 128 < exp xnext".)
+HELD    d  EXP32_RANGE                   EXP32_RANGE leaves out the highest input: refused at line 59 (The term "A" has type "xmax <= XMAX" while it is expected to have type "xmax < XMAX".)
+HELD    d  EXP32_RANGE                   EXP32_SHARP: above 2^127 in the place of above 2^128: refused at line 61 (The term "S" has type "EXP32_SHARP" while it is expected to have type "bpow radix2 128 < exp xnext".)
+HELD    e  EXP32_RANGE                   unchanged copy of exp32r/RANGE_Statement.v: accepted
+HELD    e  EXP32_RANGE                   wrong number: the computed value stays above 1: refused at line 61 (The term "conj E (conj G (conj H ?y))" has type "exp xmax < largest /\ 0 <= g_exp32 xmax <= largest /\ 0 <= g_exp32 ...)
+HELD    f  EXP32_RANGE                   Coq knows only the type of narrow: accepted
+HELD    a  F32                           rests on the four axioms and on no other axiom
+HELD    b  F32                           the theorem says: F32_REL -> the facts
+HELD    c  F32                           faithful32 says nothing: refused at line 51 (Found no subterm matching "v = RD32 f" in the current goal.)
+HELD    c  F32                           F32_REL says nothing: refused at line 55 (Unable to unify "F32_REL" with "faithful32 f (RN32 (f * (1 + e)))".)
+HELD    d  F32                           F32_REL allows only half of the error: refused at line 56 (The term "E" has type "Rabs e <= / 134217728" while it is expected to have type "Rabs e <= bpow radix2 (-28)".)
+HELD    d  F32                           F32_REL gives a number beside the rounded y, not beside the exact f: refused at line 55 (Unable to unify "F32_REL" with "faithful32 f (RN32 (f * (1 + e)))".)
+HELD    d  F32                           F32_REL speaks of exact values above 0 only: refused at line 55 (Found no subterm matching "Rabs (?M1842 * ?M1843)" in the current goal.)
+HELD    e  F32                           unchanged copy of f32/F32_Statement.v: accepted
+HELD    e  F32                           wrong number: the number rounded for -3 is -4: refused at line 80 (The term "own (-3) (RN32 (-3 * (1 + / 134217728))) ?g (off_by (-3) (/ 134217728) H A)" has type "RN32 (-3 * (1 + / 1 ...)
+HELD    a  FCLINK                        rests on the four axioms and on no other axiom
+HELD    b  FCLINK                        the theorem says: FCLINK -> the facts
+HELD    c  FCLINK                        FC_TEXT says nothing: refused at line 219 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  FCLINK                        FC_TEXT, line 1 of 2, says nothing: c_fun1 "mk_floor32" (T_floor32 string tprint "x") = floor32_c_text: refused at line 219 (setoid rewrite failed: UNDEFINED EVARS: ?X1763==[F C |- Relation_Definitions.relation Prop] (internal placeholder) { ...)
+HELD    c  FCLINK                        FC_TEXT, line 2 of 2, says nothing: c_fun1 "mk_ceil32" (T_ceil32 string tprint "x") = ceil32_c_text: refused at line 219 (setoid rewrite failed: Could not find an instance for "Morphisms.Proper (Morphisms.respectful or (Basics.flip Basics ...)
+HELD    c  FCLINK                        FC_FIELDS, a condition, can never be met: refused at line 164 (The term "conj ?a (conj ?y (conj ?y0 (conj ?y1 (conj ?y2 (conj ?y3 (conj ?y4 (conj ?y5 (conj ?y6 ?y7))))))))" has ty ...)
+HELD    c  FCLINK                        FC_PARAM says nothing: refused at line 205 (Illegal application (Non-functional construction): The expression "P" of type "FC_PARAM" cannot be applied to the te ...)
+HELD    c  FCLINK                        FC_PARAM, line 1 of 2, says nothing: rel (T_floor32 string tprint "x") (T_floor32 b64 tieee_ops v): refused at line 206 (The term "F" has type "says v (T_floor32 string tprint "x") (T_floor32 b64 tieee_ops v) \/ True" while it is expecte ...)
+HELD    c  FCLINK                        FC_PARAM, line 2 of 2, says nothing: rel (T_ceil32 string tprint "x") (T_ceil32 b64 tieee_ops v): refused at line 206 (The term "C" has type "says v (T_ceil32 string tprint "x") (T_ceil32 b64 tieee_ops v) \/ True" while it is expected ...)
+HELD    c  FCLINK                        FCLINK says nothing: refused at line 259 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  FCLINK                        FCLINK, line 3 of 4, says nothing: FLOOR32: refused at line 259 (The term "F" has type "FLOOR32 \/ True" while it is expected to have type "FLOOR32".)
+HELD    c  FCLINK                        FCLINK, line 4 of 4, says nothing: CEIL32: refused at line 260 (The term "C" has type "CEIL32 \/ True" while it is expected to have type "CEIL32".)
+HELD    d  FCLINK                        FC_PARAM speaks of finite inputs only: refused at line 205 (Tactic failure: Incorrect number of goals (expected 3 tactics).)
+HELD    d  FCLINK                        FC_TEXT gives the text of ceil32 for floor32: refused at line 219 (Unable to unify ""static double mk_floor32(double x) { return (0x10000000000000p-29 <= fabs(x) ? x : (fabs((x < ((x ...)
+HELD    e  FCLINK                        unchanged copy of fclink/FCLINK_Statement.v: accepted
+HELD    e  FCLINK                        wrong number: the floor of 2.5 is 3: refused at line 260 (The term "conj (text_says T) (conj ?a (conj F1 (conj C1 (conj ?y ?y0))))" has type "(let n := "((x + 0x1800000000000 ...)
+HELD    f  FCLINK                        Coq knows only the types of T_floor32 and T_ceil32: accepted
+HELD    a  FLOOR32                       rests on the four axioms and on no other axiom
+HELD    b  FLOOR32                       the theorem says: FLOOR32 -> the facts
+HELD    c  FLOOR32                       FL_EXACT says nothing: refused at line 108 (Illegal application (Non-functional construction): The expression "E" of type "FL_EXACT" cannot be applied to the te ...)
+HELD    c  FLOOR32                       FL_EXACT, line 1 of 2, says nothing: g_floor32 x = IZR (Zfloor x): refused at line 110 (Found no subterm matching "g_floor32 (B2R b) = IZR (Zfloor (B2R b))" in the current goal.)
+HELD    c  FLOOR32                       FL_EXACT, line 2 of 2, says nothing: format32 (g_floor32 x): refused at line 122 (The term "conj ?e (conj ?e0 XP)" has type "g_floor32 (5 / 2) = 2 /\ g_floor32 (- (5 / 2)) = -3 /\ (format32 (g_floor ...)
+HELD    c  FLOOR32                       FL_VALUE says nothing: refused at line 108 (Illegal application (Non-functional construction): The expression "V" of type "FL_VALUE" cannot be applied to the te ...)
+HELD    c  FLOOR32                       FL_VALUE, line 1 of 2, says nothing: is_finite (T_floor32 b64 tieee_ops b) = true: refused at line 109 (The term "A" has type "is_finite (T_floor32 b64 tieee_ops b) = true \/ True" while it is expected to have type "is_f ...)
+HELD    c  FLOOR32                       FL_VALUE, line 2 of 2, says nothing: B2R (T_floor32 b64 tieee_ops b) = g_floor32 (B2R b): refused at line 110 (Found no subterm matching "B2R (T_floor32 b64 tieee_ops b) = g_floor32 (B2R b)" in the current goal.)
+HELD    c  FLOOR32                       FL_SIGN says nothing: refused at line 109 (Illegal application (Non-functional construction): The expression "S" of type "FL_SIGN" cannot be applied to the ter ...)
+HELD    c  FLOOR32                       FL_NONFINITE says nothing: refused at line 177 (Illegal application (Non-functional construction): The expression "N" of type "FL_NONFINITE" cannot be applied to th ...)
+HELD    c  FLOOR32                       FL_IEEE says nothing: refused at line 185 (Illegal application (Non-functional construction): The expression "I" of type "FL_IEEE" cannot be applied to the ter ...)
+HELD    c  FLOOR32                       FLOOR32 says nothing: refused at line 196 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  FLOOR32                       FL_EXACT drops the digits after the point instead of rounding down: refused at line 110 (Unable to unify "Zfloor ?M1867 = ?M1868" with "Ztrunc (B2R b) = n".)
+HELD    d  FLOOR32                       FL_SIGN loses the minus sign: refused at line 109 (The term "S b Fb Xb" has type "Bsign (T_floor32 b64 tieee_ops b) = false" while it is expected to have type "Bsign ( ...)
+HELD    d  FLOOR32                       FL_NONFINITE speaks of NaN only, not of the infinities: refused at line 177 (The term "eq_refl" has type "is_nan plus_inf = is_nan plus_inf" while it is expected to have type "is_nan plus_inf = ...)
+HELD    d  FLOOR32                       FL_IEEE rounds to the nearest whole number: refused at line 186 (Unable to unify "SpecFloat.S754_finite false 4503599627370496 (-51)" with "SpecFloat.S754_finite false 6755399441055 ...)
+HELD    e  FLOOR32                       unchanged copy of floor32/FLOOR32_Statement.v: accepted
+HELD    e  FLOOR32                       wrong number: the floor of -2.5 is -2: refused at line 197 (The term "conj (exact_says E) (conj (value_says E V) (conj (sign_says S) (conj (answers E V S) ?y)))" has type "(g_f ...)
+HELD    f  FLOOR32                       Coq knows only the types of g_floor32 and T_floor32: accepted
+HELD    a  HYPOT32C                      rests on the four axioms and on no other axiom
+HELD    b  HYPOT32C                      the theorem says: HYPOT32C_CR -> the facts
+HELD    a  HYPOT32C_MODEL                rests on the four axioms and on no other axiom
+HELD    b  HYPOT32C_MODEL                the theorem says: HYPOT32C_MODEL -> the facts (HYPOT32C_MODEL is not in the table of THEOREMS.md)
+HELD    c  HYPOT32C                      HYPOT32C_FINITE says nothing: refused at line 160 (Illegal application (Non-functional construction): The expression "F" of type "(forall b1 b2 : b64, is_finite b1 = t ...)
+HELD    c  HYPOT32C                      HYPOT32C_FINITE, line 1 of 5, says nothing: is_finite h = true: refused at line 161 (The term "conj A (conj B C)" has type "(is_finite (G_hypot32c b64 ieee_ops three minus_four) = true \/ True) /\ Bsig ...)
+HELD    c  HYPOT32C                      HYPOT32C_FINITE, line 2 of 5, says nothing: Bsign h = false: refused at line 161 (The term "conj A (conj B C)" has type "is_finite (G_hypot32c b64 ieee_ops three minus_four) = true /\ (Bsign (G_hypo ...)
+HELD    c  HYPOT32C                      HYPOT32C_FINITE, line 3 of 5, says nothing: B2R h = RN32 r: refused at line 161 (The term "conj A (conj B C)" has type "is_finite (G_hypot32c b64 ieee_ops three minus_four) = true /\ Bsign (G_hypot ...)
+HELD    c  HYPOT32C                      HYPOT32C_FINITE, line 4 of 5, says nothing: finite32 (B2R h): refused at line 180 (The term "conj C (L ?r)" has type "B2R (G_hypot32c b64 ieee_ops largest zero) = the_largest /\ (finite32 (B2R (G_hyp ...)
+HELD    c  HYPOT32C                      HYPOT32C_FINITE, line 5 of 5, says nothing: bpow radix2 128 <= B2R h: refused at line 181 (Unable to unify "bpow radix2 128 <= B2R (G_hypot32c b64 ieee_ops largest largest) \/ True" with "bpow radix2 128 <= ...)
+HELD    c  HYPOT32C                      HYPOT32C_INF says nothing: refused at line 184 (Illegal application (Non-functional construction): The expression "I" of type "HYPOT32C_INF" cannot be applied to th ...)
+HELD    c  HYPOT32C                      HYPOT32C_NAN says nothing: refused at line 185 (Illegal application (Non-functional construction): The expression "N" of type "HYPOT32C_NAN" cannot be applied to th ...)
+HELD    c  HYPOT32C                      HYPOT32C_CR says nothing: refused at line 158 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  HYPOT32C                      HYPOT32C_MODEL says nothing: refused at line 191 (Illegal application (Non-functional construction): The expression "H" of type "HYPOT32C_MODEL" cannot be applied to ...)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE: one of the two numbers around the length in the place of the nearest one: refused at line 161 (Found no subterm matching "RN32 (sqrt (3 * 3 + -4 * -4))" in C.)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE: the length is rounded down instead of to the nearest: refused at line 161 (Found no subterm matching "RN32 (sqrt (3 * 3 + -4 * -4))" in C.)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE: the length is rounded up instead of to the nearest: refused at line 161 (Found no subterm matching "RN32 (sqrt (3 * 3 + -4 * -4))" in C.)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE: the answer has the sign of the first number: refused at line 168 (Unable to unify "Bsign zero" with "Bsign minus_zero".)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE leaves out first numbers below 2^-126 in size: refused at line 161 (No such hypothesis: C)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE: a finite answer only for lengths below 2^127: refused at line 180 (Found no subterm matching "OVF32" in the current goal.)
+HELD    d  HYPOT32C                      HYPOT32C_FINITE: at least 2^128 only from a length of 2^129 on: refused at line 182 (Found no subterm matching "OVF32" in the current goal.)
+HELD    d  HYPOT32C                      HYPOT32C_INF: an infinity counts on the left side only: refused at line 184 (Not an inductive goal with 2 constructors.)
+HELD    d  HYPOT32C                      HYPOT32C_INF leaves out an infinity beside a NaN: refused at line 184 (The term "conj (I ?b1 ?b2 ?o) (I ?b10 ?b20 ?o0)" has type "(is_nan ?b1 = false -> is_nan ?b2 = false -> G_hypot32c b ...)
+HELD    d  HYPOT32C                      HYPOT32C_INF: the infinity keeps its sign: refused at line 184 (The term "conj (I minus_inf a_nan ?o) (I ?b1 ?b2 ?o0)" has type "G_hypot32c b64 ieee_ops minus_inf a_nan = B754_infi ...)
+HELD    d  HYPOT32C                      HYPOT32C_NAN: a NaN counts on the left side only: refused at line 185 (Tactic failure: Incorrect number of goals (expected 1 tactic).)
+HELD    d  HYPOT32C                      HYPOT32C_MODEL: one of the two numbers around the length in the place of the nearest one: refused at line 191 (Found no subterm matching "sqrt (3 * 3 + -4 * -4)" in the current goal.)
+HELD    d  HYPOT32C                      HYPOT32C_MODEL: the length is rounded down instead of to the nearest: refused at line 191 (The term "nearest_five" has type "RN32 (sqrt (3 * 3 + -4 * -4)) = 5" while it is expected to have type "RD32 (sqrt ( ...)
+HELD    e  HYPOT32C                      unchanged copy of hypot32c/HYPOT32C_Statement.v: accepted
+HELD    e  HYPOT32C                      wrong number: the lower of the two numbers for the hard pair: refused at line 166 (The term "C" has type "B2R (G_hypot32c b64 ieee_ops hard_x hard_y) = 8388723" while it is expected to have type "B2R ...)
+HELD    e  HYPOT32C                      wrong number: the length for 3 and -4 is 4 in the model on real numbers: refused at line 191 (The term "nearest_five" has type "RN32 (sqrt (3 * 3 + -4 * -4)) = 5" while it is expected to have type "RN32 (sqrt ( ...)
+HELD    f  HYPOT32C                      Coq knows only the types of G_hypot32c_fin and G_hypot32c: accepted
+HELD    a  IEEE64                        rests on the four axioms and on no other axiom
+HELD    b  IEEE64                        the theorem says: IEEE64 -> the facts
+HELD    c  IEEE64                        IEEE_NARROW says nothing: refused at line 196 (Illegal application (Non-functional construction): The expression "H" of type "IEEE_NARROW" cannot be applied to the ...)
+HELD    c  IEEE64                        IEEE_NARROW, line 1 of 2, says nothing: is_finite (G_narrow b64 ieee_ops b) = true: refused at line 196 (The term "H b F A" has type "(is_finite (G_narrow b64 ieee_ops b) = true \/ True) /\ B2R (G_narrow b64 ieee_ops b) = ...)
+HELD    c  IEEE64                        IEEE_NARROW, line 2 of 2, says nothing: B2R (G_narrow b64 ieee_ops b) = narrow (B2R b): refused at line 196 (The term "H b F A" has type "is_finite (G_narrow b64 ieee_ops b) = true /\ (B2R (G_narrow b64 ieee_ops b) = narrow ( ...)
+HELD    c  IEEE64                        IEEE_SQRT32 says nothing: refused at line 199 (Illegal application (Non-functional construction): The expression "H" of type "IEEE_SQRT32" cannot be applied to the ...)
+HELD    c  IEEE64                        IEEE_SQRT32, line 1 of 2, says nothing: is_finite (G_sqrt32 b64 ieee_ops b) = true: refused at line 199 (The term "H b F A B C" has type "(is_finite (G_sqrt32 b64 ieee_ops b) = true \/ True) /\ B2R (G_sqrt32 b64 ieee_ops ...)
+HELD    c  IEEE64                        IEEE_SQRT32, line 2 of 2, says nothing: B2R (G_sqrt32 b64 ieee_ops b) = g_sqrt32 (B2R b): refused at line 199 (The term "H b F A B C" has type "is_finite (G_sqrt32 b64 ieee_ops b) = true /\ (B2R (G_sqrt32 b64 ieee_ops b) = g_sq ...)
+HELD    c  IEEE64                        IEEE_RSQRT32 says nothing: refused at line 202 (Illegal application (Non-functional construction): The expression "H" of type "IEEE_RSQRT32" cannot be applied to th ...)
+HELD    c  IEEE64                        IEEE_RSQRT32, line 1 of 2, says nothing: is_finite (G_rsqrt32 b64 ieee_ops b) = true: refused at line 202 (The term "H b F A B C" has type "(is_finite (G_rsqrt32 b64 ieee_ops b) = true \/ True) /\ B2R (G_rsqrt32 b64 ieee_op ...)
+HELD    c  IEEE64                        IEEE_RSQRT32, line 2 of 2, says nothing: B2R (G_rsqrt32 b64 ieee_ops b) = g_rsqrt32 (B2R b): refused at line 202 (The term "H b F A B C" has type "is_finite (G_rsqrt32 b64 ieee_ops b) = true /\ (B2R (G_rsqrt32 b64 ieee_ops b) = g_ ...)
+HELD    c  IEEE64                        IEEE_HYPOT32 says nothing: refused at line 206 (Illegal application (Non-functional construction): The expression "H" of type "IEEE_HYPOT32" cannot be applied to th ...)
+HELD    c  IEEE64                        IEEE_HYPOT32, line 1 of 2, says nothing: is_finite (G_hypot32 b64 ieee_ops b1 b2) = true: refused at line 206 (The term "H b c F G A B C" has type "(is_finite (G_hypot32 b64 ieee_ops b c) = true \/ True) /\ B2R (G_hypot32 b64 i ...)
+HELD    c  IEEE64                        IEEE_HYPOT32, line 2 of 2, says nothing: B2R (G_hypot32 b64 ieee_ops b1 b2) = g_hypot32 (B2R b1) (B2R b2): refused at line 206 (The term "H b c F G A B C" has type "is_finite (G_hypot32 b64 ieee_ops b c) = true /\ (B2R (G_hypot32 b64 ieee_ops b ...)
+HELD    c  IEEE64                        IEEE_EXP32 says nothing: refused at line 209 (Illegal application (Non-functional construction): The expression "H" of type "IEEE_EXP32" cannot be applied to the ...)
+HELD    c  IEEE64                        IEEE_EXP32, line 1 of 2, says nothing: is_finite (G_exp32 b64 ieee_ops b) = true: refused at line 209 (The term "H b F A B" has type "(is_finite (G_exp32 b64 ieee_ops b) = true \/ True) /\ B2R (G_exp32 b64 ieee_ops b) = ...)
+HELD    c  IEEE64                        IEEE_EXP32, line 2 of 2, says nothing: B2R (G_exp32 b64 ieee_ops b) = g_exp32 (B2R b): refused at line 209 (The term "H b F A B" has type "is_finite (G_exp32 b64 ieee_ops b) = true /\ (B2R (G_exp32 b64 ieee_ops b) = g_exp32 ...)
+HELD    c  IEEE64                        IEEE_CST says nothing: refused at line 255 (Illegal application (Non-functional construction): The expression "C" of type "IEEE_CST" cannot be applied to the te ...)
+HELD    c  IEEE64                        IEEE_CST, line 1 of 2, says nothing: is_finite (o_cst ieee_ops c) = true: refused at line 255 (The term "C C_KK" has type "(is_finite (o_cst ieee_ops C_KK) = true \/ True) /\ B2R (o_cst ieee_ops C_KK) = o_cst mo ...)
+HELD    c  IEEE64                        IEEE_CST, line 2 of 2, says nothing: B2R (o_cst ieee_ops c) = o_cst model_ops c: refused at line 255 (The term "C C_KK" has type "is_finite (o_cst ieee_ops C_KK) = true /\ (B2R (o_cst ieee_ops C_KK) = o_cst model_ops C ...)
+HELD    c  IEEE64                        IEEE64 says nothing: refused at line 214 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  IEEE64                        IEEE_NARROW stops at the largest number: refused at line 196 (The term "A" has type "Rabs (B2R b) < OVF32" while it is expected to have type "Rabs (B2R b) < FMAX32".)
+HELD    d  IEEE64                        IEEE_SQRT32 leaves out 0: refused at line 199 (The term "B" has type "0 <= B2R b" while it is expected to have type "0 < B2R b".)
+HELD    d  IEEE64                        IEEE_SQRT32 has the wrong sign: refused at line 199 (The term "H b F A B C" has type "is_finite (G_sqrt32 b64 ieee_ops b) = true /\ B2R (G_sqrt32 b64 ieee_ops b) = - g_s ...)
+HELD    d  IEEE64                        IEEE_RSQRT32 leaves out the largest number: refused at line 202 (The term "C" has type "B2R b <= FMAX32" while it is expected to have type "B2R b < FMAX32".)
+HELD    d  IEEE64                        IEEE_EXP32 leaves out the highest input: refused at line 209 (The term "B" has type "B2R b <= XMAX" while it is expected to have type "B2R b < XMAX".)
+HELD    e  IEEE64                        unchanged copy of ieee64/IEEE64_Statement.v: accepted
+HELD    e  IEEE64                        wrong number: the length for -3 and 4 is 6: refused at line 244 (Unable to unify "g_hypot32 ?M2082 4 = 5" with "g_hypot32 (-3) 4 = 6".)
+HELD    f  IEEE64                        Coq knows only the type of ieee_ops: accepted
+HELD    a  LOG32                         rests on the four axioms and on no other axiom
+HELD    b  LOG32                         the theorem says: LOG32_ALL -> the facts
+HELD    c  LOG32                         LOG32 says nothing: refused at line 86 (Unable to unify "LOG32" with "faithful32 (ln 1) (g_log32 1)".)
+HELD    c  LOG32                         LOG32_FINITE says nothing: refused at line 96 (Unable to unify "LOG32_FINITE" with "finite32 (g_log32 largest)".)
+HELD    c  LOG32                         LOG32_ALL says nothing: refused at line 82 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  LOG32                         LOG32 leaves out the smallest numbers: refused at line 86 (Tactic failure: Cannot find witness.)
+HELD    d  LOG32                         LOG32 has the wrong sign: refused at line 86 (Unable to unify "LOG32" with "faithful32 (ln 1) (g_log32 1)".)
+HELD    e  LOG32                         unchanged copy of log32/LOG32_Statement.v: accepted
+HELD    e  LOG32                         wrong number: the logarithm of 1 is 1: refused at line 85 (Unable to unify "0 = F2R {| Fnum := Ztrunc (scaled_mantissa ?M1836 ?M1837 0); Fexp := cexp ?M1836 ?M1837 0 |}" with ...)
+HELD    f  LOG32                         Coq knows only the type of narrow: accepted
+HELD    a  ORDER32                       rests on the four axioms and on no other axiom
+HELD    b  ORDER32                       the theorem says: ORDER32 -> the facts
+HELD    c  ORDER32                       FC_TOTAL_ZERO says nothing: refused at line 170 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  ORDER32                       FC_TOTAL_ZERO, line 1 of 2, says nothing: fc_total_nn (@B754_zero 53 1024 true) (@B754_zero 53 1024 false) = true: refused at line 258 (The term "conj (ord_r_says R) (conj (ord_leb_says L) (conj (ord_nan_says N) (conj Z (conj (total_nn_says Z T) ?y)))) ...)
+HELD    c  ORDER32                       FC_TOTAL_ZERO, line 2 of 2, says nothing: fc_total_nn (@B754_zero 53 1024 false) (@B754_zero 53 1024 true) = false: refused at line 170 (Not convertible.)
+HELD    c  ORDER32                       FC_ORD_R says nothing: refused at line 147 (Illegal application (Non-functional construction): The expression "H" of type "FC_ORD_R" cannot be applied to the te ...)
+HELD    c  ORDER32                       FC_ORD_R, line 1 of 2, says nothing: B2R (T_floor32 b64 tieee_ops b) <= B2R b: refused at line 147 (The term "H minus_two_and_half eq_refl minus_two_and_half_format" has type "(B2R (T_floor32 b64 tieee_ops minus_two_ ...)
+HELD    c  ORDER32                       FC_ORD_R, line 2 of 2, says nothing: B2R b <= B2R (T_ceil32 b64 tieee_ops b): refused at line 147 (The term "H minus_two_and_half eq_refl minus_two_and_half_format" has type "B2R (T_floor32 b64 tieee_ops minus_two_a ...)
+HELD    c  ORDER32                       FC_ORD_LEB says nothing: refused at line 154 (Illegal application (Non-functional construction): The expression "H" of type "FC_ORD_LEB" cannot be applied to the ...)
+HELD    c  ORDER32                       FC_ORD_LEB, line 1 of 3, says nothing: Bleb (T_floor32 b64 tieee_ops b) b = true: refused at line 154 (The term "proj1 (H minus_inf (or_introl eq_refl) eq_refl)" has type "Bleb (T_floor32 b64 tieee_ops minus_inf) minus_ ...)
+HELD    c  ORDER32                       FC_ORD_LEB, line 2 of 3, says nothing: Bleb b (T_ceil32 b64 tieee_ops b) = true: refused at line 155 (The term "proj1 (proj2 (H plus_inf (or_introl eq_refl) eq_refl))" has type "Bleb plus_inf (T_ceil32 b64 tieee_ops pl ...)
+HELD    c  ORDER32                       FC_ORD_LEB, line 3 of 3, says nothing: Bleb (T_floor32 b64 tieee_ops b) (T_ceil32 b64 tieee_ops b) = true: refused at line 156 (The term "proj2 (proj2 (H two_and_half (or_intror two_and_half_format) eq_refl))" has type "Bleb (T_floor32 b64 tiee ...)
+HELD    c  ORDER32                       FC_ORD_NAN says nothing: refused at line 162 (Illegal application (Non-functional construction): The expression "H" of type "FC_ORD_NAN" cannot be applied to the ...)
+HELD    c  ORDER32                       FC_ORD_NAN, line 1 of 2, says nothing: Bcompare (T_floor32 b64 tieee_ops b) c = None: refused at line 163 (The term "A" has type "Bcompare (T_floor32 b64 tieee_ops a_nan) plus_zero = None \/ True" while it is expected to ha ...)
+HELD    c  ORDER32                       FC_ORD_NAN, line 2 of 2, says nothing: Bcompare c (T_ceil32 b64 tieee_ops b) = None: refused at line 163 (The term "B" has type "Bcompare plus_zero (T_ceil32 b64 tieee_ops a_nan) = None \/ True" while it is expected to hav ...)
+HELD    c  ORDER32                       FC_TOTAL_NN says nothing: refused at line 171 (Illegal application (Non-functional construction): The expression "H" of type "FC_TOTAL_NN" cannot be applied to the ...)
+HELD    c  ORDER32                       FC_TOTAL_NN, line 1 of 3, says nothing: fc_total_nn (T_floor32 b64 tieee_ops b) b = true: refused at line 172 (No primitive equality found.)
+HELD    c  ORDER32                       FC_TOTAL_NN, line 2 of 3, says nothing: fc_total_nn b (T_ceil32 b64 tieee_ops b) = true: refused at line 174 (No primitive equality found.)
+HELD    c  ORDER32                       FC_TOTAL_NN, line 3 of 3, says nothing: fc_total_nn (T_floor32 b64 tieee_ops b) (T_ceil32 b64 tieee_ops b) = ...: refused at line 175 (The term "proj2 (proj2 (H two_and_half (or_intror two_and_half_format) eq_refl))" has type "fc_total_nn (T_floor32 b ...)
+HELD    c  ORDER32                       FC_DIFF says nothing: refused at line 191 (Illegal application (Non-functional construction): The expression "H" of type "FC_DIFF" cannot be applied to the ter ...)
+HELD    c  ORDER32                       FC_FIX says nothing: refused at line 182 (Illegal application (Non-functional construction): The expression "H" of type "FC_FIX" cannot be applied to the term ...)
+HELD    c  ORDER32                       FC_FIX, line 1 of 2, says nothing: (exists z : Z, B2R b = IZR z) <-> T_floor32 b64 tieee_ops b = b: refused at line 182 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  ORDER32                       FC_FIX, line 1 of 2, holds from left to right only: (exists z : Z, B2R b = IZR z) <-> T_floor32 b64 tieee_ops b = b: refused at line 185 (Illegal application (Non-functional construction): The expression "C" of type "(T_floor32 b64 tieee_ops two_and_half ...)
+HELD    c  ORDER32                       FC_FIX, line 1 of 2, holds from right to left only: (exists z : Z, B2R b = IZR z) <-> T_floor32 b64 tieee_ops b = b: refused at line 185 (Illegal application (Non-functional construction): The expression "A" of type "((exists z : Z, B2R two = IZR z) -> T ...)
+HELD    c  ORDER32                       FC_FIX, line 2 of 2, says nothing: (exists z : Z, B2R b = IZR z) <-> T_ceil32 b64 tieee_ops b = b: refused at line 182 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  ORDER32                       FC_FIX, line 2 of 2, holds from left to right only: (exists z : Z, B2R b = IZR z) <-> T_ceil32 b64 tieee_ops b = b: refused at line 185 (Illegal application (Non-functional construction): The expression "D" of type "(T_ceil32 b64 tieee_ops two_and_half ...)
+HELD    c  ORDER32                       FC_FIX, line 2 of 2, holds from right to left only: (exists z : Z, B2R b = IZR z) <-> T_ceil32 b64 tieee_ops b = b: refused at line 185 (Illegal application (Non-functional construction): The expression "B" of type "((exists z : Z, B2R two = IZR z) -> T ...)
+HELD    c  ORDER32                       FC_EQ_INT says nothing: refused at line 202 (Illegal application (Non-functional construction): The expression "H" of type "FC_EQ_INT" cannot be applied to the t ...)
+HELD    c  ORDER32                       FC_EQ_INT, line 1 of 3, says nothing: T_floor32 b64 tieee_ops b = T_ceil32 b64 tieee_ops b <-> exists z : ...: refused at line 202 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  ORDER32                       FC_EQ_INT, line 1 of 3, holds from left to right only: T_floor32 b64 tieee_ops b = T_ceil32 b64 tieee_ops b <-> exists z : ...: refused at line 206 (Illegal application (Non-functional construction): The expression "B" of type "((exists z : Z, B2R three = IZR z) -> ...)
+HELD    c  ORDER32                       FC_EQ_INT, line 1 of 3, holds from right to left only: T_floor32 b64 tieee_ops b = T_ceil32 b64 tieee_ops b <-> exists z : ...: refused at line 207 (Illegal application (Non-functional construction): The expression "A" of type "(T_floor32 b64 tieee_ops two_and_half ...)
+HELD    c  ORDER32                       FC_EQ_INT, line 2 of 3, says nothing: T_floor32 b64 tieee_ops b = b: refused at line 207 (The term "conj ?n (conj (B T) (conj C1 (conj C2 (conj E1 E2))))" has type "T_floor32 b64 tieee_ops two_and_half <> T ...)
+HELD    c  ORDER32                       FC_EQ_INT, line 3 of 3, says nothing: T_ceil32 b64 tieee_ops b = b: refused at line 207 (The term "conj ?n (conj (B T) (conj C1 (conj C2 (conj E1 E2))))" has type "T_floor32 b64 tieee_ops two_and_half <> T ...)
+HELD    c  ORDER32                       FC_NEG says nothing: refused at line 212 (Illegal application (Non-functional construction): The expression "H" of type "FC_NEG" cannot be applied to the term ...)
+HELD    c  ORDER32                       FC_IDEM says nothing: refused at line 217 (Illegal application (Non-functional construction): The expression "H" of type "FC_IDEM" cannot be applied to the ter ...)
+HELD    c  ORDER32                       FC_IDEM, line 1 of 2, says nothing: T_floor32 b64 tieee_ops (T_floor32 b64 tieee_ops b) = T_floor32 b64 ...: refused at line 217 (The term "H two_and_half (or_intror two_and_half_format)" has type "(T_floor32 b64 tieee_ops (T_floor32 b64 tieee_op ...)
+HELD    c  ORDER32                       FC_IDEM, line 2 of 2, says nothing: T_ceil32 b64 tieee_ops (T_ceil32 b64 tieee_ops b) = T_ceil32 b64 tie ...: refused at line 217 (The term "H two_and_half (or_intror two_and_half_format)" has type "T_floor32 b64 tieee_ops (T_floor32 b64 tieee_ops ...)
+HELD    c  ORDER32                       FC_MONO says nothing: refused at line 226 (Illegal application (Non-functional construction): The expression "H" of type "FC_MONO" cannot be applied to the ter ...)
+HELD    c  ORDER32                       FC_MONO, line 1 of 2, says nothing: Bleb (T_floor32 b64 tieee_ops b1) (T_floor32 b64 tieee_ops b2) = true: refused at line 226 (The term "proj1 (H two two_and_half (or_intror two_format) (or_intror two_and_half_format) eq_refl)" has type "Bleb ...)
+HELD    c  ORDER32                       FC_MONO, line 2 of 2, says nothing: Bleb (T_ceil32 b64 tieee_ops b1) (T_ceil32 b64 tieee_ops b2) = true: refused at line 227 (The term "proj2 (H two_and_half three (or_intror two_and_half_format) (or_intror three_format) eq_refl)" has type "B ...)
+HELD    c  ORDER32                       ORDER32 says nothing: refused at line 257 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  ORDER32                       FC_MONO holds for b1 < b2 only, not for two equal numbers: refused at line 228 (The term "eq_refl" has type "Bltb plus_zero minus_zero = Bltb plus_zero minus_zero" while it is expected to have typ ...)
+HELD    d  ORDER32                       FC_DIFF: the ceiling is 2 above the floor instead of 1: refused at line 191 (The term "O" has type "B2R (T_ceil32 b64 tieee_ops two_and_half) - B2R (T_floor32 b64 tieee_ops two_and_half) = 2" w ...)
+HELD    d  ORDER32                       FC_NEG loses a minus sign: refused at line 212 (The term "H two_and_half (or_intror two_and_half_format)" has type "T_ceil32 b64 tieee_ops two_and_half = T_floor32 ...)
+HELD    e  ORDER32                       unchanged copy of order32/ORDER32_Statement.v: accepted
+HELD    e  ORDER32                       wrong number: the ceiling of 2.5 is 2 above its floor: refused at line 259 (The term "conj (diff_says D R X) (conj (fix_says X) (conj (eq_int_says Q) (conj (neg_says G) ?y)))" has type "B2R (T ...)
+HELD    f  ORDER32                       Coq knows only the types of T_floor32 and T_ceil32: accepted
+HELD    a  P32                           rests on the four axioms and on no other axiom
+HELD    b  P32                           the theorem says: T32 -> SQRT32 -> RSQRT32 -> HYPOT32 -> the facts
+HELD    c  P32                           T32 says nothing: refused at line 88 (Unable to unify "T32" with "narrow x = RN32 x".)
+HELD    c  P32                           SQRT32 says nothing: refused at line 127 (Unable to unify "SQRT32" with "faithful32 (sqrt 4) (g_sqrt32 4)".)
+HELD    c  P32                           RSQRT32 says nothing: refused at line 136 (Unable to unify "RSQRT32" with "faithful32 (/ sqrt 4) (g_rsqrt32 4)".)
+HELD    c  P32                           HYPOT32 says nothing: refused at line 147 (Unable to unify "HYPOT32" with "faithful32 (sqrt (3 * 3 + 4 * 4)) (g_hypot32 3 4)".)
+HELD    d  P32                           T32 rounds down instead of to the nearest: refused at line 88 (Unable to unify "T32" with "narrow x = RN32 x".)
+HELD    d  P32                           SQRT32 leaves out 0: refused at line 128 (Tactic failure: Cannot find witness.)
+HELD    d  P32                           RSQRT32 stops at 2^64: refused at line 145 (Tactic failure: Cannot find witness.)
+HELD    d  P32                           HYPOT32 leaves out a first side below 0: refused at line 147 (Unable to unify "Rabs ?M2527 < bpow radix2 128" with "0 <= 3 < bpow radix2 128".)
+HELD    e  P32                           unchanged copy of p32/P32_Statement.v: accepted
+HELD    e  P32                           wrong number: 16777219 goes to 16777218: refused at line 120 (The term "round_tie2" has type "RN32 16777219 = 16777220" while it is expected to have type "RN32 16777219 = 16777218".)
+HELD    f  P32                           Coq knows only the type of narrow: accepted
+HELD    a  P32R                          rests on the four axioms and on no other axiom
+HELD    b  P32R                          the theorem says: P32R -> the facts
+HELD    c  P32R                          finite32 says nothing: refused at line 66 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  P32R                          finite32, line 1 of 2, says nothing: format32 v: refused at line 66 (The term "conj F B" has type "(format32 v \/ True) /\ Rabs v <= largest" while it is expected to have type "fits32 v".)
+HELD    c  P32R                          finite32, line 2 of 2, says nothing: Rabs v <= FMAX32: refused at line 66 (The term "conj F B" has type "format32 v /\ (Rabs v <= largest \/ True)" while it is expected to have type "fits32 v".)
+HELD    c  P32R                          FAITHFUL_FINITE says nothing: refused at line 83 (Illegal application (Non-functional construction): The expression "H1" of type "FAITHFUL_FINITE" cannot be applied t ...)
+HELD    c  P32R                          NARROW_FINITE says nothing: refused at line 86 (Unable to unify "NARROW_FINITE" with "finite32 (narrow 1)".)
+HELD    c  P32R                          NARROW_SHARP says nothing: refused at line 90 (The term "H3" has type "NARROW_SHARP" while it is expected to have type "narrow OVF32 = bpow radix2 128".)
+HELD    c  P32R                          SQRT32_FINITE says nothing: refused at line 91 (Unable to unify "SQRT32_FINITE" with "finite32 (g_sqrt32 0)".)
+HELD    c  P32R                          RSQRT32_FINITE says nothing: refused at line 94 (Unable to unify "RSQRT32_FINITE" with "finite32 (g_rsqrt32 smallest)".)
+HELD    c  P32R                          HYPOT32_FINITE says nothing: refused at line 98 (Unable to unify "HYPOT32_FINITE" with "finite32 (g_hypot32 3 4)".)
+HELD    c  P32R                          HYPOT32_SHARP says nothing: refused at line 100 (Illegal application (Non-functional construction): The expression "H7" of type "HYPOT32_SHARP" cannot be applied to ...)
+HELD    c  P32R                          P32R says nothing: refused at line 79 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  P32R                          FAITHFUL_FINITE leaves out the largest number: refused at line 85 (Unable to unify "?M1973 < ?M1973 \/ ?M1973 = ?M1973" with "largest < largest".)
+HELD    d  P32R                          NARROW_FINITE stops at the largest number: refused at line 86 (Found no subterm matching "OVF32" in the current goal.)
+HELD    d  P32R                          NARROW_SHARP gives 2^127: refused at line 90 (The term "H3" has type "NARROW_SHARP" while it is expected to have type "narrow OVF32 = bpow radix2 128".)
+HELD    d  P32R                          SQRT32_FINITE leaves out the largest number: refused at line 92 (Unable to unify "4 <= (bpow radix2 24 - 1) * bpow radix2 104" with "4 < FMAX32".)
+HELD    d  P32R                          RSQRT32_FINITE leaves out the largest number: refused at line 96 (Unable to unify "4 <= (bpow radix2 24 - 1) * bpow radix2 104" with "4 < FMAX32".)
+HELD    d  P32R                          HYPOT32_FINITE leaves out lengths equal to the largest number: refused at line 98 (Unable to unify "5 <= (bpow radix2 24 - 1) * bpow radix2 104" with "5 < FMAX32".)
+HELD    e  P32R                          unchanged copy of p32r/P32R_Statement.v: accepted
+HELD    e  P32R                          wrong number: 3 and 4 give a length that is too large: refused at line 98 (Unable to unify "HYPOT32_FINITE" with "~ fits32 (g_hypot32 3 4)".)
+HELD    f  P32R                          Coq knows only the type of narrow: accepted
+HELD    a  RAYLINE7                      rests on no axiom
+HELD    b  RAYLINE7                      the theorem says: RAYLINE7 -> the facts; "->" or "forall" stands in the facts: the arrow stands in the type of the eight points, nat -> Z * Z; it is not a condition
+HELD    c  RAYLINE7                      GP says nothing: refused at line 61 (No product even after head-reduction.)
+HELD    c  RAYLINE7                      realized7 says nothing: refused at line 122 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RAYLINE7                      realized4 says nothing: refused at line 81 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RAYLINE7                      RL7_LIFT says nothing: refused at line 143 (Illegal application (Non-functional construction): The expression "LIFT" of type "RL7_LIFT" cannot be applied to the ...)
+HELD    c  RAYLINE7                      RL7_NINE says nothing: refused at line 147 (Illegal application (Non-functional construction): The expression "NINE" of type "RL7_NINE" cannot be applied to the ...)
+HELD    c  RAYLINE7                      RL7_EIGHT says nothing: refused at line 148 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RAYLINE7                      RL7_EIGHT, line 1 of 2, says nothing: GP 8 chi: refused at line 148 (The term "conj G (conj S (NINE chi))" has type "(GP 8 chi \/ True) /\ realized7 8 chi /\ ~ GP 9 chi" while it is exp ...)
+HELD    c  RAYLINE7                      RL7_EIGHT, line 2 of 2, says nothing: realized7 8 chi: refused at line 148 (The term "conj G (conj S (NINE chi))" has type "GP 8 chi /\ (realized7 8 chi \/ True) /\ ~ GP 9 chi" while it is exp ...)
+HELD    c  RAYLINE7                      RAYLINE7 says nothing: refused at line 142 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  RAYLINE7                      RL7_NINE excludes ten points in the place of nine: refused at line 147 (The term "NINE chi8" has type "~ GP 10 chi8" while it is expected to have type "~ GP 9 chi8" (cannot unify "d < 10" ...)
+HELD    d  RAYLINE7                      RL7_EIGHT gives seven points in the place of eight: refused at line 148 (The term "conj G (conj S (NINE chi))" has type "GP 7 chi /\ realized7 7 chi /\ ~ GP 9 chi" while it is expected to h ...)
+HELD    e  RAYLINE7                      unchanged copy of rayline7/RAYLINE7_Statement.v: accepted
+HELD    e  RAYLINE7                      wrong number: there is no arrangement of eight points: refused at line 147 (The term "NINE chi8" has type "~ GP 9 chi8" while it is expected to have type "~ GP 8 chi8" (cannot unify "d < 9" an ...)
+HELD    a  RAYLINE7S                     rests on no axiom
+HELD    b  RAYLINE7S                     the theorem says: RAYLINE7S -> the facts
+HELD    c  RAYLINE7S                     RL7_SOUND7 says nothing: refused at line 117 (Illegal application (Non-functional construction): The expression "S7" of type "RL7_SOUND7" cannot be applied to the ...)
+HELD    c  RAYLINE7S                     RL7_SOUND4 says nothing: refused at line 118 (Illegal application (Non-functional construction): The expression "S4" of type "RL7_SOUND4" cannot be applied to the ...)
+HELD    c  RAYLINE7S                     RL7_EXACT says nothing: refused at line 119 (Illegal application (Non-functional construction): The expression "EXACT" of type "RL7_EXACT" cannot be applied to t ...)
+HELD    c  RAYLINE7S                     RL7_EXACT, holds from left to right only: GP n chi <-> (realized7 n chi \/ realized4 n chi): refused at line 121 (Illegal application (Non-functional construction): The expression "proj2 (EXACT 4 all_plus)" of type "(realized7 4 a ...)
+HELD    c  RAYLINE7S                     RL7_EXACT, holds from right to left only: GP n chi <-> (realized7 n chi \/ realized4 n chi): refused at line 119 (Unable to unify "forall a b c d : nat, a < b -> b < c -> c < d -> d < ?M1395 -> zero3 (rmul (?M1396 a b) (?M1396 c d ...)
+HELD    c  RAYLINE7S                     RAYLINE7S says nothing: refused at line 116 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  RAYLINE7S                     RL7_SOUND7 speaks of fewer than eight points only: refused at line 117 (The term "points8" has type "realized7 8 chi8" while it is expected to have type "8 < 8".)
+HELD    e  RAYLINE7S                     unchanged copy of rayline7s/RAYLINE7S_Statement.v: accepted
+HELD    e  RAYLINE7S                     wrong number: five points of the list for eight are not allowed: refused at line 118 (The term "S4 5 chi5 points5" has type "GP 5 chi5" while it is expected to have type "~ GP 5 chi5" (cannot unify "GP ...)
+HELD    a  RL7_CODE                      rests on no axiom
+HELD    b  RL7_CODE                      the theorem says: RL7_CODE -> the facts
+HELD    c  RL7_CODE                      RL7W_LIST says nothing: refused at line 75 (The term "LIST" has type "RL7W_LIST" while it is expected to have type "?A /\ ?B".)
+HELD    c  RL7_CODE                      RL7W_LIST, line 1 of 3, says nothing: length CODE = 120: refused at line 75 (The term "proj1 LIST" has type "length CODE = 120 \/ True" while it is expected to have type "length CODE = 120".)
+HELD    c  RL7_CODE                      RL7W_LIST, line 2 of 3, says nothing: NoDup CODE: refused at line 76 (The term "NODUP" has type "NoDup CODE \/ True" while it is expected to have type "NoDup (word1 :: tl CODE)".)
+HELD    c  RL7_CODE                      RL7W_LIST, line 3 of 3, says nothing: Forall (fun w => (w < 3 ^ 20)%N) CODE: refused at line 77 (The term "BELOW" has type "Forall (fun w : N => (w < 3 ^ 20)%N) CODE \/ True" while it is expected to have type "For ...)
+HELD    c  RL7_CODE                      RL7W_TEST says nothing: refused at line 80 (Illegal application (Non-functional construction): The expression "TEST" of type "RL7W_TEST" cannot be applied to th ...)
+HELD    c  RL7_CODE                      RL7W_TEST, holds from left to right only: GP 8 (word_chi w) <-> In w CODE: refused at line 80 (Illegal application (Non-functional construction): The expression "proj2 (TEST word1 eq_refl)" of type "(In word1 CO ...)
+HELD    c  RL7_CODE                      RL7W_TEST, holds from right to left only: GP 8 (word_chi w) <-> In w CODE: refused at line 82 (Illegal application (Non-functional construction): The expression "proj1 (TEST 0%N eq_refl)" of type "(GP 8 (word_ch ...)
+HELD    c  RL7_CODE                      RL7W_POINTS says nothing: refused at line 85 (Illegal application (Non-functional construction): The expression "POINTS" of type "RL7W_POINTS" cannot be applied t ...)
+HELD    c  RL7_CODE                      RL7W_DIST says nothing: refused at line 86 (Illegal application (Non-functional construction): The expression "DIST" of type "RL7W_DIST" cannot be applied to th ...)
+HELD    c  RL7_CODE                      RL7_CODE says nothing: refused at line 73 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  RL7_CODE                      RL7W_LIST: the words may have one digit more: refused at line 79 (Not a discriminable equality.)
+HELD    d  RL7_CODE                      RL7W_DIST: two words may differ in seven places only: refused at line 86 (The term "DIST word1 word2 in1 in2 ((fun H : word1 = word2 => let H0 : False := eq_ind word1 (fun e : N => match e w ...)
+HELD    e  RL7_CODE                      unchanged copy of rayline7w/RL7_CODE_Statement.v: accepted
+HELD    e  RL7_CODE                      wrong number: the list has 121 words: refused at line 75 (The term "proj1 LIST" has type "length CODE = 120" while it is expected to have type "length CODE = 121".)
+HELD    f  RL7_CODE                      Coq knows only the type of GP: accepted
+HELD    a  RTI32                         rests on the four axioms and on no other axiom
+HELD    b  RTI32                         the theorem says: RTI32 -> the facts
+HELD    c  RTI32                         RTI_integral says nothing: refused at line 120 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_DN says nothing: refused at line 120 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_DN, line 1 of 8, says nothing: is_nan r = true: refused at line 171 (The term "proj1 (H a_nan (or_introl eq_refl)) eq_refl" has type "is_nan (T_floor32 b64 tieee_ops a_nan) = true \/ Tr ...)
+HELD    c  RTI32                         RTI_DN, line 2 of 8, says nothing: is_finite r = false: refused at line 146 (The term "A" has type "is_finite r = false \/ True" while it is expected to have type "is_finite r = false".)
+HELD    c  RTI32                         RTI_DN, line 3 of 8, says nothing: is_nan r = false: refused at line 146 (The term "B" has type "is_nan r = false \/ True" while it is expected to have type "is_nan r = false".)
+HELD    c  RTI32                         RTI_DN, line 4 of 8, says nothing: is_finite r = true: refused at line 125 (The term "Fr" has type "is_finite r = true \/ True" while it is expected to have type "is_finite r = true".)
+HELD    c  RTI32                         RTI_DN, line 5 of 8, says nothing: RTI_integral (B2R r): refused at line 120 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_DN, line 6 of 8, says nothing: B2R r <= B2R x: refused at line 124 (Tactic failure: Cannot find witness.)
+HELD    c  RTI32                         RTI_DN, line 7 of 8, says nothing: B2R z <= B2R r: refused at line 121 (Unable to unify "B2R ?M1839 <= B2R r \/ True" with "B2R z < B2R r \/ B2R z = B2R r".)
+HELD    c  RTI32                         RTI_DN, line 8 of 8, says nothing: Bsign r = Bsign x: refused at line 126 (The term "S (finite_not_nan x X)" has type "Bsign r = Bsign x \/ True" while it is expected to have type "Bsign r = ...)
+HELD    c  RTI32                         RTI_UP says nothing: refused at line 131 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_UP, line 1 of 8, says nothing: is_nan r = true: refused at line 192 (The term "proj1 (H a_nan (or_introl eq_refl)) eq_refl" has type "is_nan (T_ceil32 b64 tieee_ops a_nan) = true \/ Tru ...)
+HELD    c  RTI32                         RTI_UP, line 2 of 8, says nothing: is_finite r = false: refused at line 148 (The term "A" has type "is_finite r = false \/ True" while it is expected to have type "is_finite r = false".)
+HELD    c  RTI32                         RTI_UP, line 3 of 8, says nothing: is_nan r = false: refused at line 148 (The term "B" has type "is_nan r = false \/ True" while it is expected to have type "is_nan r = false".)
+HELD    c  RTI32                         RTI_UP, line 4 of 8, says nothing: is_finite r = true: refused at line 136 (The term "Fr" has type "is_finite r = true \/ True" while it is expected to have type "is_finite r = true".)
+HELD    c  RTI32                         RTI_UP, line 5 of 8, says nothing: RTI_integral (B2R r): refused at line 131 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_UP, line 6 of 8, says nothing: B2R x <= B2R r: refused at line 135 (Tactic failure: Cannot find witness.)
+HELD    c  RTI32                         RTI_UP, line 7 of 8, says nothing: B2R r <= B2R z: refused at line 132 (Unable to unify "B2R r <= B2R ?M1839 \/ True" with "B2R r < B2R z \/ B2R r = B2R z".)
+HELD    c  RTI32                         RTI_UP, line 8 of 8, says nothing: Bsign r = Bsign x: refused at line 137 (The term "S (finite_not_nan x X)" has type "Bsign r = Bsign x \/ True" while it is expected to have type "Bsign r = ...)
+HELD    c  RTI32                         RTI_FL says nothing: refused at line 161 (Illegal application (Non-functional construction): The expression "H" of type "RTI_FL" cannot be applied to the term ...)
+HELD    c  RTI32                         RTI_CL says nothing: refused at line 182 (Illegal application (Non-functional construction): The expression "H" of type "RTI_CL" cannot be applied to the term ...)
+HELD    c  RTI32                         RTI_FL32 says nothing: refused at line 199 (Illegal application (Non-functional construction): The expression "H" of type "RTI_FL32" cannot be applied to the te ...)
+HELD    c  RTI32                         RTI_FL32, line 1 of 5, says nothing: is_finite (T_floor32 b64 tieee_ops b) = true: refused at line 200 (The term "conj Fi (conj Fo ?y)" has type "(is_finite (T_floor32 b64 tieee_ops two_and_half) = true \/ True) /\ forma ...)
+HELD    c  RTI32                         RTI_FL32, line 2 of 5, says nothing: format32 (B2R (T_floor32 b64 tieee_ops b)): refused at line 200 (The term "conj Fi (conj Fo ?y)" has type "is_finite (T_floor32 b64 tieee_ops two_and_half) = true /\ (format32 (B2R ...)
+HELD    c  RTI32                         RTI_FL32, line 3 of 5, says nothing: RTI_integral (B2R (T_floor32 b64 tieee_ops b)): refused at line 199 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_FL32, line 4 of 5, says nothing: B2R (T_floor32 b64 tieee_ops b) <= B2R b: refused at line 203 (Tactic failure: Cannot find witness.)
+HELD    c  RTI32                         RTI_FL32, line 5 of 5, says nothing: v <= B2R (T_floor32 b64 tieee_ops b): refused at line 201 (Unable to unify "?M1848 <= B2R (T_floor32 b64 tieee_ops two_and_half) \/ True" with "2 < B2R (T_floor32 b64 tieee_op ...)
+HELD    c  RTI32                         RTI_CL32 says nothing: refused at line 210 (Illegal application (Non-functional construction): The expression "H" of type "RTI_CL32" cannot be applied to the te ...)
+HELD    c  RTI32                         RTI_CL32, line 1 of 5, says nothing: is_finite (T_ceil32 b64 tieee_ops b) = true: refused at line 211 (The term "conj Fi (conj Fo ?y)" has type "(is_finite (T_ceil32 b64 tieee_ops two_and_half) = true \/ True) /\ format ...)
+HELD    c  RTI32                         RTI_CL32, line 2 of 5, says nothing: format32 (B2R (T_ceil32 b64 tieee_ops b)): refused at line 211 (The term "conj Fi (conj Fo ?y)" has type "is_finite (T_ceil32 b64 tieee_ops two_and_half) = true /\ (format32 (B2R ( ...)
+HELD    c  RTI32                         RTI_CL32, line 3 of 5, says nothing: RTI_integral (B2R (T_ceil32 b64 tieee_ops b)): refused at line 210 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  RTI32                         RTI_CL32, line 4 of 5, says nothing: B2R b <= B2R (T_ceil32 b64 tieee_ops b): refused at line 214 (Tactic failure: Cannot find witness.)
+HELD    c  RTI32                         RTI_CL32, line 5 of 5, says nothing: B2R (T_ceil32 b64 tieee_ops b) <= v: refused at line 212 (Unable to unify "B2R (T_ceil32 b64 tieee_ops two_and_half) <= ?M1848 \/ True" with "B2R (T_ceil32 b64 tieee_ops two_ ...)
+HELD    c  RTI32                         RTI_BN says nothing: refused at line 228 (Illegal application (Non-functional construction): The expression "H" of type "RTI_BN" cannot be applied to the term ...)
+HELD    c  RTI32                         RTI_BN, line 1 of 2, says nothing: RTI_DN x r <-> r = @Bnearbyint 53 1024 prec64_lt_emax mode_DN x: refused at line 228 (Unable to unify "((RTI_DN two_and_half two <-> two = Bnearbyint mode_DN two_and_half) \/ True) /\ (RTI_UP two_and_ha ...)
+HELD    c  RTI32                         RTI_BN, line 1 of 2, holds from left to right only: RTI_DN x r <-> r = @Bnearbyint 53 1024 prec64_lt_emax mode_DN x: refused at line 228 (Unable to unify "((RTI_DN two_and_half two -> two = Bnearbyint mode_DN two_and_half) /\ ((two = Bnearbyint mode_DN t ...)
+HELD    c  RTI32                         RTI_BN, line 1 of 2, holds from right to left only: RTI_DN x r <-> r = @Bnearbyint 53 1024 prec64_lt_emax mode_DN x: refused at line 229 (Unable to apply lemma of type "(((RTI_DN two_and_half three -> three = Bnearbyint mode_DN two_and_half) \/ True) /\ ...)
+HELD    c  RTI32                         RTI_BN, line 2 of 2, says nothing: RTI_UP x r <-> r = @Bnearbyint 53 1024 prec64_lt_emax mode_UP x: refused at line 233 (Unable to unify "(RTI_DN two_and_half three <-> three = Bnearbyint mode_DN two_and_half) /\ ((RTI_UP two_and_half th ...)
+HELD    c  RTI32                         RTI_BN, line 2 of 2, holds from left to right only: RTI_UP x r <-> r = @Bnearbyint 53 1024 prec64_lt_emax mode_UP x: refused at line 233 (Unable to unify "(RTI_DN two_and_half three <-> three = Bnearbyint mode_DN two_and_half) /\ (RTI_UP two_and_half thr ...)
+HELD    c  RTI32                         RTI_BN, line 2 of 2, holds from right to left only: RTI_UP x r <-> r = @Bnearbyint 53 1024 prec64_lt_emax mode_UP x: refused at line 234 (Unable to apply lemma of type "(RTI_DN two_and_half two <-> two = Bnearbyint mode_DN two_and_half) /\ ((RTI_UP two_a ...)
+HELD    c  RTI32                         RTI32 says nothing: refused at line 249 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  RTI32                         RTI_BN: rounding toward zero in the place of rounding down: refused at line 230 (Unable to unify "SpecFloat.S754_finite true 4503599627370496 (-51)" with "SpecFloat.S754_finite true 675539944105574 ...)
+HELD    d  RTI32                         RTI_BN: rounding to the nearest in the place of rounding up: refused at line 235 (Unable to unify "SpecFloat.S754_finite true 6755399441055744 (-51)" with "SpecFloat.S754_finite true 450359962737049 ...)
+HELD    d  RTI32                         RTI_UP leaves the sign of a zero open: refused at line 137 (The term "finite_not_nan x X" has type "is_nan x = false" while it is expected to have type "B2R r <> 0".)
+HELD    d  RTI32                         RTI_FL speaks of finite inputs only: refused at line 161 (The term "or_intror two_and_half_format" has type "?A \/ format32 (B2R two_and_half)" while it is expected to have t ...)
+HELD    e  RTI32                         unchanged copy of rti32/RTI32_Statement.v: accepted
+HELD    e  RTI32                         wrong number: the ceiling of 2.5 is 2: refused at line 250 (The term "conj (fl_says FL) (conj (cl_says CL) (conj (fl32_says FL32) (conj (cl32_says CL32) (bn_says BN))))" has ty ...)
+HELD    f  RTI32                         Coq knows only the types of T_floor32 and T_ceil32: accepted
+HELD    a  SIN32                         rests on the four axioms and on no other axiom
+HELD    b  SIN32                         the theorem says: SIN32_ALL -> the facts
+HELD    c  SIN32                         SIN32 says nothing: refused at line 90 (Unable to unify "SIN32" with "faithful32 (sin 0) (g_sin32 0)".)
+HELD    c  SIN32                         SIN32_FINITE says nothing: refused at line 104 (Unable to unify "SIN32_FINITE" with "finite32 (g_sin32 quarter)".)
+HELD    c  SIN32                         SIN32_ALL says nothing: refused at line 87 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  SIN32                         SIN32 leaves out the two ends: refused at line 91 (Unable to unify "Rabs ?M1939 < SMAX \/ Rabs ?M1939 = SMAX" with "Rabs 0 < SMAX".)
+HELD    d  SIN32                         SIN32 speaks of angles from 0 up only: refused at line 91 (Unable to unify "Rabs ?M1939 < SMAX \/ Rabs ?M1939 = SMAX" with "0 <= 0 <= SMAX".)
+HELD    d  SIN32                         SIN32 gives the angle in the place of its sine: refused at line 90 (Unable to unify "SIN32" with "faithful32 (sin 0) (g_sin32 0)".)
+HELD    e  SIN32                         unchanged copy of sin32/SIN32_Statement.v: accepted
+HELD    e  SIN32                         wrong number: the sine of 0 is 1: refused at line 90 (Unable to unify "0 = F2R {| Fnum := Ztrunc (scaled_mantissa ?M1839 ?M1840 0); Fexp := cexp ?M1839 ?M1840 0 |}" with ...)
+HELD    f  SIN32                         Coq knows only the type of narrow: accepted
+HELD    a  SINCOS32                      rests on the four axioms and on no other axiom
+HELD    b  SINCOS32                      the theorem says: SINCOS32_ALL -> the facts
+HELD    c  SINCOS32                      SINTURN32 says nothing: refused at line 173 (Illegal application (Non-functional construction): The expression "S" of type "SINTURN32" cannot be applied to the t ...)
+HELD    c  SINCOS32                      COSTURN32 says nothing: refused at line 177 (Illegal application (Non-functional construction): The expression "C" of type "COSTURN32" cannot be applied to the t ...)
+HELD    c  SINCOS32                      SINTURN32_EXACT says nothing: refused at line 182 (Illegal application (Non-functional construction): The expression "SE" of type "SINTURN32_EXACT" cannot be applied t ...)
+HELD    c  SINCOS32                      SINTURN32_EXACT, line 1 of 3, says nothing: g_sinturn32 x = 0: refused at line 182 (Unable to unify "g_sinturn32 0 = 0 \/ True" with "g_sinturn32 0 = 0".)
+HELD    c  SINCOS32                      SINTURN32_EXACT, line 2 of 3, says nothing: g_sinturn32 x = 1: refused at line 186 (Unable to unify "g_sinturn32 (1 / 4) = 1 \/ True" with "g_sinturn32 (1 / 4) = 1".)
+HELD    c  SINCOS32                      SINTURN32_EXACT, line 3 of 3, says nothing: g_sinturn32 x = -1: refused at line 189 (Unable to unify "g_sinturn32 (3 / 4) = -1 \/ True" with "g_sinturn32 (3 / 4) = -1".)
+HELD    c  SINCOS32                      COSTURN32_EXACT says nothing: refused at line 192 (Illegal application (Non-functional construction): The expression "CE" of type "COSTURN32_EXACT" cannot be applied t ...)
+HELD    c  SINCOS32                      COSTURN32_EXACT, line 1 of 3, says nothing: g_costurn32 x = 1: refused at line 192 (Unable to unify "g_costurn32 0 = 1 \/ True" with "g_costurn32 0 = 1".)
+HELD    c  SINCOS32                      COSTURN32_EXACT, line 2 of 3, says nothing: g_costurn32 x = -1: refused at line 195 (Unable to unify "g_costurn32 (1 / 2) = -1 \/ True" with "g_costurn32 (1 / 2) = -1".)
+HELD    c  SINCOS32                      COSTURN32_EXACT, line 3 of 3, says nothing: g_costurn32 x = 0: refused at line 197 (Unable to unify "g_costurn32 (1 / 4) = 0 \/ True" with "g_costurn32 (1 / 4) = 0".)
+HELD    c  SINCOS32                      SINCOS32_UNIT says nothing: refused at line 201 (Illegal application (Non-functional construction): The expression "U" of type "SINCOS32_UNIT" cannot be applied to t ...)
+HELD    c  SINCOS32                      SINCOS32_UNIT, line 1 of 2, says nothing: Rabs (g_sinturn32 x) <= 1: refused at line 201 (The term "A" has type "Rabs (g_sinturn32 almost_quarter) <= 1 \/ True" while it is expected to have type "Rabs (g_si ...)
+HELD    c  SINCOS32                      SINCOS32_UNIT, line 2 of 2, says nothing: Rabs (g_costurn32 x) <= 1: refused at line 202 (The term "A" has type "Rabs (g_costurn32 tiny) <= 1 \/ True" while it is expected to have type "Rabs (g_costurn32 ti ...)
+HELD    c  SINCOS32                      SINCOS32_FINITE says nothing: refused at line 203 (Illegal application (Non-functional construction): The expression "F" of type "SINCOS32_FINITE" cannot be applied to ...)
+HELD    c  SINCOS32                      SINCOS32_FINITE, line 1 of 2, says nothing: finite32 (g_sinturn32 x): refused at line 203 (The term "A" has type "finite32 (g_sinturn32 largest) \/ True" while it is expected to have type "finite32 (g_sintur ...)
+HELD    c  SINCOS32                      SINCOS32_FINITE, line 2 of 2, says nothing: finite32 (g_costurn32 x): refused at line 204 (The term "A" has type "finite32 (g_costurn32 largest) \/ True" while it is expected to have type "finite32 (g_costur ...)
+HELD    c  SINCOS32                      SINCOS32_ALL says nothing: refused at line 161 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  SINCOS32                      SINTURN32 speaks of one turn only: refused at line 173 (The term "S (1 / 8) F8" has type "Rabs (1 / 8) <= 1 -> faithful32 (sin (2 * PI * (1 / 8))) (g_sinturn32 (1 / 8))" wh ...)
+HELD    d  SINCOS32                      COSTURN32 speaks of one turn only: refused at line 177 (The term "C (1 / 8) F8" has type "Rabs (1 / 8) <= 1 -> faithful32 (cos (2 * PI * (1 / 8))) (g_costurn32 (1 / 8))" wh ...)
+HELD    d  SINCOS32                      SINTURN32_EXACT speaks of one turn only: refused at line 188 (Tactic failure: Cannot find witness.)
+HELD    d  SINCOS32                      SINTURN32_EXACT loses a minus sign: refused at line 189 (Unable to unify "g_sinturn32 (3 / 4) = 1" with "g_sinturn32 (3 / 4) = -1".)
+HELD    e  SINCOS32                      unchanged copy of sincos32/SINCOS32_Statement.v: accepted
+HELD    e  SINCOS32                      wrong number: the cosine of half a turn is 1: refused at line 195 (Unable to unify "g_costurn32 (1 / 2) = -1" with "g_costurn32 (1 / 2) = 1".)
+HELD    f  SINCOS32                      Coq knows only the type of narrow: accepted
+HELD    a  CRQ_CLEAR_sample              a theorem beside the example: rests on ClassicalDedekindReals.sig_forall_dec, ClassicalDedekindReals.sig_not_dec, Classical_Prop.classic, FunctionalExtensionality.functional_extensionality_dep
+HELD    a  SINCOS32_CR_JOINED_OF_CLEAR   rests on the four axioms and on no other axiom
+HELD    b  SINCOS32_CR_JOINED_OF_CLEAR   the theorem says: SINCOS32_CR_JOINED_OF_CLEAR -> CRQ_CLEAR -> the facts (the statement itself is under the condition CRQ_CLEAR)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_VALUE says nothing: refused at line 238 (Illegal application (Non-functional construction): The expression "J" of type "J_VALUE" cannot be applied to the ter ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_VALUE, line 1 of 4, says nothing: @Binary.is_finite 24 128 (sinturn_cr x) = true: refused at line 238 (The term "F" has type "Binary.is_finite 24 128 (sinturn_cr (Bits.b32_of_bits p)) = true \/ True" while it is expecte ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_VALUE, line 2 of 4, says nothing: @Binary.B2R 24 128 (sinturn_cr x) = RN32 (sin (2 * PI * @Binary.B2R ...: refused at line 238 (The term "E" has type "Binary.B2R 24 128 (sinturn_cr (Bits.b32_of_bits p)) = RN32 (sin (2 * PI * Binary.B2R 24 128 ( ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_VALUE, line 3 of 4, says nothing: @Binary.is_finite 24 128 (costurn_cr x) = true: refused at line 242 (The term "F" has type "Binary.is_finite 24 128 (costurn_cr (Bits.b32_of_bits p)) = true \/ True" while it is expecte ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_VALUE, line 4 of 4, says nothing: @Binary.B2R 24 128 (costurn_cr x) = RN32 (cos (2 * PI * @Binary.B2R ...: refused at line 242 (The term "E" has type "Binary.B2R 24 128 (costurn_cr (Bits.b32_of_bits p)) = RN32 (cos (2 * PI * Binary.B2R 24 128 ( ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_ZERO says nothing: refused at line 248 (Illegal application (Non-functional construction): The expression "O" of type "J_ZERO" cannot be applied to the term ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_ZERO, line 1 of 2, says nothing: sinturn_cr x = @Binary.B754_zero 24 128 (@Binary.Bsign 24 128 x): refused at line 248 (Found no subterm matching "sinturn_cr (Bits.b32_of_bits p) = Binary.B754_zero 24 128 (Binary.Bsign 24 128 (Bits.b32_ ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_ZERO, line 2 of 2, says nothing: costurn_cr x = @Binary.B754_zero 24 128 false: refused at line 254 (Found no subterm matching "costurn_cr (Bits.b32_of_bits p) = Binary.B754_zero 24 128 false" in the current goal.)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_NONFINITE says nothing: refused at line 258 (Illegal application (Non-functional construction): The expression "J" of type "J_NONFINITE" cannot be applied to the ...)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_NONFINITE, line 1 of 2, says nothing: sinturn_cr x = Bits.b32_of_bits 2143289344%Z: refused at line 258 (Found no subterm matching "sinturn_cr (Bits.b32_of_bits p) = Bits.b32_of_bits 2143289344" in the current goal.)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   J_NONFINITE, line 2 of 2, says nothing: costurn_cr x = Bits.b32_of_bits 2143289344%Z: refused at line 258 (Found no subterm matching "costurn_cr (Bits.b32_of_bits p) = Bits.b32_of_bits 2143289344" in the current goal.)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   SINCOS32_CR_JOINED says nothing: refused at line 263 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  SINCOS32_CR_JOINED_OF_CLEAR   SINCOS32_CR_JOINED_OF_CLEAR says nothing: refused at line 263 (Illegal application (Non-functional construction): The expression "J" of type "SINCOS32_CR_JOINED_OF_CLEAR" cannot b ...)
+HELD    d  SINCOS32_CR_JOINED_OF_CLEAR   J_VALUE rounds down instead of to the nearest: refused at line 238 (The term "A" has type "RN32 (sin (2 * PI * num p)) = num q" while it is expected to have type "RD32 (sin (2 * PI * B ...)
+HELD    d  SINCOS32_CR_JOINED_OF_CLEAR   J_ZERO loses the minus sign of the sine: refused at line 248 (Unable to unify "minus_zero" with "Bits.bits_of_b32 (Binary.B754_zero 24 128 false)".)
+HELD    e  SINCOS32_CR_JOINED_OF_CLEAR   unchanged copy of sincos32j/SINCOS32_CR_Joined_Statement.v: accepted
+HELD    e  SINCOS32_CR_JOINED_OF_CLEAR   wrong number: the sine of an eighth of a turn is 1: refused at line 268 (Found no subterm matching "num root_half" in the current goal.)
+HELD    f  SINCOS32_CR_JOINED_OF_CLEAR   Coq knows only the type of crq: accepted
+HELD    a  SINCOS32_CR_OF_CLEAR          rests on the four axioms and on no other axiom
+HELD    b  SINCOS32_CR_OF_CLEAR          the theorem says: SINCOS32_CR_OF_CLEAR -> CRQ_CLEAR -> the facts (the statement itself is under the condition CRQ_CLEAR)
+HELD    c  SINCOS32_CR_OF_CLEAR          pattern32, a condition, can never be met: refused at line 98 (Unable to unify "((?M1843 <=? ?M1844) = true -> ?M1843 <= ?M1844) /\ (?M1843 <= ?M1844 -> (?M1843 <=? ?M1844) = true ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          finite_pattern32, a condition, can never be met: refused at line 104 (The term "pattern_at p H1" has type "pattern32 p" while it is expected to have type "pattern32 p /\ biased32 p <> 255".)
+HELD    c  SINCOS32_CR_OF_CLEAR          nearest_rounding32 says nothing: refused at line 194 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  SINCOS32_CR_OF_CLEAR          nearest_rounding32, line 1 of 2, says nothing: finite_pattern32 out: refused at line 195 (The term "F" has type "finite_pattern32 out \/ True" while it is expected to have type "finite_pattern32 out".)
+HELD    c  SINCOS32_CR_OF_CLEAR          nearest_rounding32, line 2 of 2, says nothing: (Rabs (value32 out - exact) < Rabs (value32 q - exact))%R: refused at line 199 (Tactic failure: Cannot find witness.)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_RANGE says nothing: refused at line 372 (Unable to unify "CRQ_RANGE" with "0 <= crq_sin last_pattern < 4294967296 /\ 0 <= crq_cos last_pattern < 4294967296".)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_RANGE, line 1 of 2, says nothing: pattern32 (crq_sin p): refused at line 372 (Unable to unify "CRQ_RANGE" with "0 <= crq_sin last_pattern < 4294967296 /\ 0 <= crq_cos last_pattern < 4294967296".)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_RANGE, line 2 of 2, says nothing: pattern32 (crq_cos p): refused at line 372 (Unable to unify "CRQ_RANGE" with "0 <= crq_sin last_pattern < 4294967296 /\ 0 <= crq_cos last_pattern < 4294967296".)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_NEAREST says nothing: refused at line 346 (Illegal application (Non-functional construction): The expression "Near" of type "CRQ_NEAREST" cannot be applied to ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_NEAREST, line 1 of 2, says nothing: nearest_rounding32 (crq_sin p) (sin (2 * PI * value32 p))%R: refused at line 373 (The term "Sq" has type "nearest_rounding32 (crq_sin quarter_turn) 1 \/ True" while it is expected to have type "near ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_NEAREST, line 2 of 2, says nothing: nearest_rounding32 (crq_cos p) (cos (2 * PI * value32 p))%R: refused at line 373 (The term "Ch" has type "nearest_rounding32 (crq_cos half_turn) (-1) \/ True" while it is expected to have type "near ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_ZERO says nothing: refused at line 333 (Illegal application (Non-functional construction): The expression "Zero" of type "CRQ_ZERO" cannot be applied to the ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_ZERO, line 1 of 2, says nothing: s = negative32 p: refused at line 334 (Found no subterm matching "negative32 (crq_sin p) = negative32 p" in the current goal.)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_ZERO, line 2 of 2, says nothing: s = false: refused at line 339 (Found no subterm matching "negative32 (crq_cos p) = false" in the current goal.)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_NONFINITE says nothing: refused at line 395 (Illegal application (Non-functional construction): The expression "Special" of type "CRQ_NONFINITE" cannot be applie ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_NONFINITE, line 1 of 2, says nothing: crq_sin p = 2143289344: refused at line 398 (The term "conj I1 (conj I2 (conj I3 (conj I4 (conj I5 I6))))" has type "(crq_sin plus_infinity = 2143289344 \/ True) ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          CRQ_NONFINITE, line 2 of 2, says nothing: crq_cos p = 2143289344: refused at line 398 (The term "conj I1 (conj I2 (conj I3 (conj I4 (conj I5 I6))))" has type "crq_sin plus_infinity = 2143289344 /\ (crq_c ...)
+HELD    c  SINCOS32_CR_OF_CLEAR          SINCOS32_CR says nothing: refused at line 345 (Expects a disjunctive pattern with 2 branches.)
+HELD    c  SINCOS32_CR_OF_CLEAR          SINCOS32_CR_OF_CLEAR says nothing: refused at line 345 (Illegal application (Non-functional construction): The expression "H" of type "SINCOS32_CR_OF_CLEAR" cannot be appli ...)
+HELD    d  SINCOS32_CR_OF_CLEAR          CRQ_NEAREST: half a turn in the place of a turn: refused at line 355 (Found no subterm matching "sin (- ?M1868)" in Sn.)
+HELD    d  SINCOS32_CR_OF_CLEAR          CRQ_ZERO loses the minus sign of the sine: refused at line 334 (The term "E" has type "crq_sin p = zero32 false" while it is expected to have type "crq_sin p = zero32 (negative32 p)".)
+HELD    d  SINCOS32_CR_OF_CLEAR          nearest_rounding32 rounds down instead of to the nearest: refused at line 195 (Illegal application (Non-functional construction): The expression "N" of type "(value32 out <= exact)%R /\ (forall q ...)
+HELD    e  SINCOS32_CR_OF_CLEAR          unchanged copy of sincos32c/SINCOS32_CR_Statement.v: accepted
+HELD    e  SINCOS32_CR_OF_CLEAR          wrong number: the sine of 2^-148 turns is six times 2^-149: refused at line 386 (Unable to unify "crq_sin two_smallest = thirteen_smallest" with "crq_sin two_smallest = six_smallest".)
+HELD    f  SINCOS32_CR_OF_CLEAR          Coq knows only the type of crq: accepted
+HELD    a  SINCOS32_IEEE                 rests on the four axioms and on no other axiom
+HELD    b  SINCOS32_IEEE                 the theorem says: SINCOS32_IEEE -> the facts
+HELD    c  SINCOS32_IEEE                 IEEE_SINTURN32 says nothing: refused at line 298 (Illegal application (Non-functional construction): The expression "S" of type "IEEE_SINTURN32" cannot be applied to ...)
+HELD    c  SINCOS32_IEEE                 IEEE_SINTURN32, line 1 of 2, says nothing: is_finite (T_sinturn32 b64 tieee_ops b) = true: refused at line 298 (The term "P" has type "is_finite (T_sinturn32 b64 tieee_ops b) = true \/ True" while it is expected to have type "is ...)
+HELD    c  SINCOS32_IEEE                 IEEE_SINTURN32, line 2 of 2, says nothing: B2R (T_sinturn32 b64 tieee_ops b) = g_sinturn32 (B2R b): refused at line 299 (Found no subterm matching "B2R (T_sinturn32 b64 tieee_ops b) = g_sinturn32 (B2R b)" in the current goal.)
+HELD    c  SINCOS32_IEEE                 IEEE_COSTURN32 says nothing: refused at line 306 (Illegal application (Non-functional construction): The expression "S" of type "IEEE_COSTURN32" cannot be applied to ...)
+HELD    c  SINCOS32_IEEE                 IEEE_COSTURN32, line 1 of 2, says nothing: is_finite (T_costurn32 b64 tieee_ops b) = true: refused at line 306 (The term "P" has type "is_finite (T_costurn32 b64 tieee_ops b) = true \/ True" while it is expected to have type "is ...)
+HELD    c  SINCOS32_IEEE                 IEEE_COSTURN32, line 2 of 2, says nothing: B2R (T_costurn32 b64 tieee_ops b) = g_costurn32 (B2R b): refused at line 307 (Found no subterm matching "B2R (T_costurn32 b64 tieee_ops b) = g_costurn32 (B2R b)" in the current goal.)
+HELD    c  SINCOS32_IEEE                 IEEE_TCST says nothing: refused at line 335 (Illegal application (Non-functional construction): The expression "K" of type "IEEE_TCST" cannot be applied to the t ...)
+HELD    c  SINCOS32_IEEE                 IEEE_TCST, line 1 of 2, says nothing: is_finite (t_cst tieee_ops c) = true: refused at line 335 (The term "K K_PH" has type "(is_finite (t_cst tieee_ops K_PH) = true \/ True) /\ B2R (t_cst tieee_ops K_PH) = t_cst ...)
+HELD    c  SINCOS32_IEEE                 IEEE_TCST, line 2 of 2, says nothing: B2R (t_cst tieee_ops c) = t_cst tmodel_ops c: refused at line 335 (The term "K K_PH" has type "is_finite (t_cst tieee_ops K_PH) = true /\ (B2R (t_cst tieee_ops K_PH) = t_cst tmodel_op ...)
+HELD    c  SINCOS32_IEEE                 SINCOS32_IEEE says nothing: refused at line 317 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  SINCOS32_IEEE                 IEEE_SINTURN32 has the wrong sign: refused at line 300 (The term "H" has type "rel (Some r) (g_sinturn32 (V ((m * 2 ^ k)%Z, e)))" while it is expected to have type "- g_sin ...)
+HELD    d  SINCOS32_IEEE                 IEEE_COSTURN32 speaks of one turn only: refused at line 306 (Tactic failure: Incorrect number of goals (expected 3 tactics).)
+HELD    e  SINCOS32_IEEE                 unchanged copy of sincos32i/SINCOS32_IEEE_Statement.v: accepted
+HELD    e  SINCOS32_IEEE                 wrong number: the sine of 2^-149 turns is seven times 2^-149: refused at line 327 (Tactic failure: Cannot find witness.)
+HELD    f  SINCOS32_IEEE                 Coq knows only the type of tieee_ops: accepted
+HELD    a  SINCOS32_IEEE_ZERO            rests on the four axioms and on no other axiom
+HELD    b  SINCOS32_IEEE_ZERO            the theorem says: SINCOS32_IEEE_ZERO -> the facts
+HELD    c  SINCOS32_IEEE_ZERO            Z_SIN_VALUE says nothing: refused at line 185 (Unable to unify "Z_SIN_VALUE" with "is_finite (Z_sinturn32 b64 tieee_ops quarter) = true /\ B2R (Z_sinturn32 b64 tie ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_SIN_VALUE, line 1 of 2, says nothing: is_finite (Z_sinturn32 b64 tieee_ops b) = true: refused at line 185 (Unable to unify "Z_SIN_VALUE" with "is_finite (Z_sinturn32 b64 tieee_ops quarter) = true /\ B2R (Z_sinturn32 b64 tie ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_SIN_VALUE, line 2 of 2, says nothing: B2R (Z_sinturn32 b64 tieee_ops b) = g_sinturn32 (B2R b): refused at line 185 (Unable to unify "Z_SIN_VALUE" with "is_finite (Z_sinturn32 b64 tieee_ops quarter) = true /\ B2R (Z_sinturn32 b64 tie ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_COS_VALUE says nothing: refused at line 189 (Illegal application (Non-functional construction): The expression "CV" of type "Z_COS_VALUE" cannot be applied to th ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_COS_VALUE, line 1 of 2, says nothing: is_finite (Z_costurn32 b64 tieee_ops b) = true: refused at line 189 (Unable to unify "(is_finite (Z_costurn32 b64 tieee_ops plus_zero) = true \/ True) /\ B2R (Z_costurn32 b64 tieee_ops ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_COS_VALUE, line 2 of 2, says nothing: B2R (Z_costurn32 b64 tieee_ops b) = g_costurn32 (B2R b): refused at line 189 (Unable to unify "is_finite (Z_costurn32 b64 tieee_ops plus_zero) = true /\ (B2R (Z_costurn32 b64 tieee_ops plus_zero ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_SIN_ZERO says nothing: refused at line 151 (Illegal application (Non-functional construction): The expression "SZ" of type "Z_SIN_ZERO" cannot be applied to the ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_COS_ZERO says nothing: refused at line 167 (Illegal application (Non-functional construction): The expression "CZ" of type "Z_COS_ZERO" cannot be applied to the ...)
+HELD    c  SINCOS32_IEEE_ZERO            Z_SIN_NONFINITE says nothing: refused at line 179 (Unable to unify "Z_SIN_NONFINITE" with "is_nan (Z_sinturn32 b64 tieee_ops plus_infinity) = true".)
+HELD    c  SINCOS32_IEEE_ZERO            Z_COS_NONFINITE says nothing: refused at line 182 (Unable to unify "Z_COS_NONFINITE" with "is_nan (Z_costurn32 b64 tieee_ops plus_infinity) = true".)
+HELD    c  SINCOS32_IEEE_ZERO            SINCOS32_IEEE_ZERO says nothing: refused at line 144 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  SINCOS32_IEEE_ZERO            Z_SIN_ZERO loses the minus sign: refused at line 153 (Unable to unify "minus_zero" with "B754_zero false".)
+HELD    d  SINCOS32_IEEE_ZERO            Z_SIN_VALUE speaks of one turn only: refused at line 185 (Tactic failure: Incorrect number of goals (expected 3 tactics).)
+HELD    d  SINCOS32_IEEE_ZERO            Z_COS_ZERO gives the zero with a minus sign: refused at line 167 (Unable to unify "plus_zero" with "B754_zero true".)
+HELD    d  SINCOS32_IEEE_ZERO            Z_SIN_NONFINITE speaks of NaN only, not of the infinities: refused at line 179 (Unable to unify "true" with "is_nan plus_infinity".)
+HELD    e  SINCOS32_IEEE_ZERO            unchanged copy of sincos32z/SINCOS32_IEEE_Zero_Statement.v: accepted
+HELD    e  SINCOS32_IEEE_ZERO            wrong number: the sine of minus half a turn is +0: refused at line 156 (Unable to unify "plus_zero" with "B754_zero (Bsign minus_half)".)
+HELD    f  SINCOS32_IEEE_ZERO            Coq knows only the type of tieee_ops: accepted
+HELD    a  SINCOS32_NONZERO              rests on the four axioms and on no other axiom
+HELD    b  SINCOS32_NONZERO              the theorem says: SINCOS32_NONZERO -> the facts
+HELD    c  SINCOS32_NONZERO              SINTURN32_NONZERO says nothing: refused at line 72 (Unable to unify "SINTURN32_NONZERO" with "g_sinturn32 (1 / 4) <> 0".)
+HELD    c  SINCOS32_NONZERO              COSTURN32_NONZERO says nothing: refused at line 81 (Unable to unify "COSTURN32_NONZERO" with "g_costurn32 0 <> 0".)
+HELD    c  SINCOS32_NONZERO              SINCOS32_NONZERO says nothing: refused at line 70 (Expects a disjunctive pattern with 2 branches.)
+HELD    d  SINCOS32_NONZERO              SINTURN32_NONZERO speaks of one turn only: refused at line 72 (Unable to unify "sin (2 * PI * ?M1842) = 0 -> False" with "Rabs (1 / 4) < 1 \/ Rabs (1 / 4) = 1".)
+HELD    d  SINCOS32_NONZERO              COSTURN32_NONZERO speaks of one turn only: refused at line 81 (Unable to unify "cos (2 * PI * ?M1987) = 0 -> False" with "Rabs 0 < 1 \/ Rabs 0 = 1".)
+HELD    e  SINCOS32_NONZERO              unchanged copy of sincos32n/SINCOS32_NONZERO_Statement.v: accepted
+HELD    e  SINCOS32_NONZERO              wrong number: the computed cosine of 0 is 0: refused at line 81 (Unable to unify "COSTURN32_NONZERO" with "g_costurn32 0 = 0".)
+HELD    f  SINCOS32_NONZERO              Coq knows only the type of narrow: accepted
+HELD    a  SQRT32CR                      rests on the four axioms and on no other axiom
+HELD    b  SQRT32CR                      the theorem says: SQRT32_CR -> the facts
+HELD    c  SQRT32CR                      SQRT32_CR says nothing: refused at line 50 (Cannot find a relation to rewrite.)
+HELD    d  SQRT32CR                      one of the two numbers around the root in the place of the nearest one: refused at line 50 (Cannot find a relation to rewrite.)
+HELD    d  SQRT32CR                      the root is rounded down instead of to the nearest: refused at line 57 (Found no subterm matching "RN32 (sqrt (IZR (2 ^ 47) * bpow radix2 (2 * -23)))" in the current goal.)
+HELD    e  SQRT32CR                      unchanged copy of sqrt32cr/SQRT32CR_Statement.v: accepted
+HELD    e  SQRT32CR                      wrong number: the square root of 4 is 3: refused at line 52 (Unable to unify "3" with "2".)
+HELD    f  SQRT32CR                      Coq knows only the type of narrow: accepted
+Rows: a 38, b 37, c 395, d 112, e 73, f 30
+EXAMPLES HELD: 685 of 685 rows

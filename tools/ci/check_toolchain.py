@@ -6,8 +6,10 @@ ci/mathkernel/EXPECTED-TOOLCHAIN.txt. A key is "sha256 <path>" (its value is the
 "env <NAME>" (two words), or else the line's first word. Rows, each ok or FAIL:
 
   expected toolchain file          it reads as UTF-8; each line that is not blank and not a "#" comment is a key and
-                                   a value of a kind compared here (sha256, coq-version, python-version, opam); no
-                                   key twice; at least one key
+                                   a value of a kind compared here (sha256, coq-version, python-version, opam): 64
+                                   lower-case hex digits for a sha256, for another a value that is not empty and
+                                   not one of the probe's words for a value it could not read (failed, not-found);
+                                   no key twice; at least one key
   observed probe output            it reads as UTF-8, with no byte-order mark; every line is a key and a value, with
                                    no carriage return; no key twice; at least one key
   tool and switch-export hashes    the expected file names the sha256 of /opt/mk-switch.export, coqc, coqchk and
@@ -27,7 +29,7 @@ A row that needs a file that was not read fails. Values are compared exactly: no
 "TOOLCHAIN DIGEST <hex>", the sha256 of the observed lines other than the record-only keys, sorted by their bytes, each
 ended by a newline ("none" when the observed file was not read), and one verdict line: "TOOLCHAIN HELD: n of n rows"
 or "TOOLCHAIN FAILED: k of n rows failed". Exit 0 only when HELD, 1 when FAILED, 2 on a usage error or when the --json
-file cannot be written. On FAILED a REVIEW line goes to standard error. --json OUT writes the rows, the digest, the
+file is one of the two inputs or cannot be written. On FAILED a REVIEW line goes to standard error. --json OUT writes the rows, the digest, the
 compared lines, the recorded values and the sha256 of both inputs (never their paths).
 
 What a pass shows: the image's switch export, coqc, coqchk and python3 are byte for byte (by sha256) the recorded ones,
@@ -41,6 +43,8 @@ or anything about what the probe does not name (other apt packages, the C compil
 import argparse
 import hashlib
 import json
+import os
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -54,6 +58,8 @@ RECORD_KEYS = ("coqc-where", "coqchk-bytecode-default", "env COQPATH", "env COQL
 SWITCH_EXPORT = "/opt/mk-switch.export"
 HASHED_TOOLS = ("coqc", "coqchk", "python3")
 COMPILER_BASE = ("base-bigarray", "base-threads", "base-unix")
+HEX64 = re.compile(r"[0-9a-f]{64}")
+UNREAD = ("", "failed", "not-found")   # no value: what toolchain_probe.sh prints for one it could not read
 ROWS = (
     "expected toolchain file",
     "observed probe output",
@@ -130,6 +136,10 @@ def load(path, expected):
             continue
         if key in pairs:
             problems.append("line %d repeats the key %s" % (number, show(key)))
+            continue
+        # two values that were never read are equal, so the expected file must name real ones
+        if expected and (not HEX64.fullmatch(value) if kind_of(key) == "sha256" else value.strip() in UNREAD):
+            problems.append("line %d: %s is no value of %s" % (number, show(value[:80]), show(key)))
             continue
         pairs[key] = value
         lines.append(line)
@@ -268,9 +278,17 @@ def judge(observed_path, expected_path):
     return rows, digest, compared, records, E, O
 
 
+def same_file(a, b):
+    try:
+        return os.path.samefile(a, b)
+    except (OSError, ValueError):
+        return False
+
+
 def main(argv):
     try:
-        sys.stdout.reconfigure(newline="\n")  # the same output bytes on Windows as on Linux
+        # the same output bytes on Windows as on Linux, whatever the locale
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace", newline="\n")
     except (AttributeError, ValueError):
         pass
     parser = argparse.ArgumentParser(
@@ -280,6 +298,8 @@ def main(argv):
     parser.add_argument("--expected", required=True, help="the expected toolchain file")
     parser.add_argument("--json", help="write the result here as JSON")
     args = parser.parse_args(argv)
+    if args.json and any(same_file(args.json, p) for p in (args.observed, args.expected)):
+        parser.error("--json names an input file, which it would overwrite")
 
     rows, digest, compared, records, E, O = judge(args.observed, args.expected)
     failed = sum(1 for _, ok, _ in rows if not ok)

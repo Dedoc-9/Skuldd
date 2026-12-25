@@ -1,0 +1,39 @@
+# Predictions for tools/ci/tests/test_check_split.py. Written by the assistant on 2026-12-24, before the first run of
+# these cases; no line changes after it (a correction is a new file). One line per case:
+# <case> | <outcome> | <rows that fail, comma-separated, or -> | <what>
+# The outcome is HELD (exit 0), RED (exit 1) or REFUSED (exit 2). "The part" is the part of the family G, "the output"
+# the assembly's Print Assumptions output between its two marker lines.
+H01 | HELD | - | the honest set: 20 parts and the assembly
+H02 | HELD | - | decoy: the part's console with CR LF line ends
+T1 | RED | PA | after the four axioms the lines "Theory:" and "Type hierarchy is collapsed (logic is inconsistent)"
+T2 | RED | PA | after the four axioms a line "... is assumed to be guarded."
+T3 | RED | PA | T2, and a fifth axiom after that line
+T4 | RED | PA | after the four axioms a line "... relies on an unsafe hierarchy."
+T5 | RED | PA | a fifth axiom after the four
+T6 | RED | PA | a block "Section Variables:" with one entry before the axioms
+T7 | RED | PA | the last axiom's line taken out
+T8 | RED | PA | the output is "Closed under the global context"
+V1 | RED | IMAGE | the part's console has no coqc-version line
+V2 | RED | IMAGE | the part's console names another version of coqc
+V3 | RED | IMAGE | the part's console names another image
+V4 | RED | CANARY | the canary "= false" ended with exit 124, its time limit, not with coqc's refusal
+V5 | RED | CANARY | the canary "= false" compiled
+V6 | RED | PROBE | the negative probe ended with exit 137, killed, not with coqc's refusal
+V7 | RED | PROBE | the probe failed
+C01 | RED | ASM, CANARY, END, NDEFS, PA, PROBE | the assembly's console cut before the output
+C02 | RED | END | the assembly's console without its last line
+C03 | RED | END, VO | the part's console without its last three lines
+C04 | RED | SLICES | one slice of the part reached its time cap
+C05 | RED | FILES | the first source failed in the part
+C06 | RED | START | the part started with another first source
+C07 | RED | START | the part started with one source more
+C08 | RED | VO | one uploaded compiled slice has other bytes than its part printed
+C09 | RED | PARTS, VO | the part's folder is not there
+C10 | RED | KEPT | the assembly compiled one slice itself
+C11 | RED | ASM | the assembly's file failed
+C12 | RED | NDEFS | CRQ_NDefs.vo has another sha256 in the part
+R1 | REFUSED | - | --parts names a folder that does not exist
+R2 | REFUSED | - | --assembly names a file that does not exist
+#
+# The script as it was at commit db1956736eb9b95f7963efd1878ee11e259aaf60 (not read by the test): these cases fail.
+mutant | OLD | T1, T2, T3, T4, T6, V1, V4, V6, R1 | check_split.py before the two repairs that came with this test

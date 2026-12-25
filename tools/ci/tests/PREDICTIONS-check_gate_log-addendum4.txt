@@ -1,0 +1,8 @@
+# Addendum 4 to the predictions of tools/ci/tests/test_check_gate_log.py: cases of both modes, read after addendum 3.
+# Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC) for the tree that holds both row 16 (addendum 2) and the
+# cases of addendum 3, before the first run of that tree's test; its sha256 was recorded then, and no line changes
+# after it. In three cases of addendum 3 gate.json is not read, so the folder's planted copies are not known and row 16
+# fails too, as in p31 (addendum 2). The other cases of addendum 3 and of repo-19 keep their rows.
+v12-files-empty | +16 | row 16 says "is not a list of plain .v names"; gate.json is not read, so its copies are not known
+v13-files-an-object | +16 | row 16 says "is not a list of plain .v names"; gate.json is not read, so its copies are not known
+v14-deps-an-object | +16 | row 16 says "is not a list of folder names"; gate.json is not read, so its copies are not known

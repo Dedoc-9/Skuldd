@@ -370,3 +370,20 @@ The frozen files keep their words; this list says where each reference now leads
 - Three frozen plant files repeat their originals' citations of `TRUSTED.md` and `PLANTS.md`:
   `kernel/coq/fclink/plants/CPrint_sub_plus.v:26-29`, `kernel/coq/fclink/plants/FCLINK_Statement_fields_no_mul.v:25-29`
   and `kernel/coq/fclink/plants/FCLINK_Statement_param_floor_ceil.v:25-29`. They lead to the same sections.
+
+## Added on 2026-12-24
+
+Sections 4 and 5 describe 2026-11-22, and the line numbers in this note are those of that day. Later:
+
+- The owner approved FCLINK as stated (2026-11-30; `README.md`).
+- CI ran FCLINK's gate, and the sweep of `sweep_fc2.c` with GCC and clang on x86-64 and arm64; both held
+  (MEASURED; `BOUNDARIES.md`, rows B076 and B064).
+- On one host, a caller of the same C text that widens and narrows with integer operations only gave SPEC32's bits,
+  as written out in C, on all 2^32 patterns of both functions (MEASURED; `BOUNDARIES.md`, row B075).
+- The reading of Coq's bug list, for which section 3.4 cites `LIMITATIONS.md`, stands in
+  `docs/paper/SYSTEM-GUARANTEES.md`, section 5.5.
+- Line 17 says that each run named is one run on the authors' one x86-64 host. The branch run of section 3.4 and the
+  CI runs above are not: they ran on GitHub's runners.
+- Section 4 says, of a premise of FC_FIELDS left out, that the plant `fields-no-mul` shows FC_PARAM to be unprovable.
+  That it is unprovable is ARGUED (`kernel/coq/fclink/gate.json`, at that plant); the refusal shows that the gate
+  rejects the planted file (MEASURED), not more.

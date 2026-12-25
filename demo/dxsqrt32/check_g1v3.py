@@ -10,9 +10,9 @@
 #   - the refusal plant (R12): DXC compiling the demo's k2b.hlsl with the header beside it at -HV 2018 must
 #     refuse with the header's #error message, and at -HV 2021 must compile; a copy of the header without its HLSL
 #     check, at -HV 2018, must not give that message (so the refusal seen is the check's).
-# It refuses a RUN whose console or run folder exists, and runs only when PREDICTIONS-dx-g1v3.txt exists beside it
-# (the sha256 of it and of every PREDICTIONS-dx-g1v3*.txt beside it goes into the console). Its run folder keeps a copy
-# of the script that ran. Rows:
+# It refuses a RUN whose console or run folder exists, and runs only when PREDICTIONS-dx-g1v3.txt exists beside it (not
+# in this tree: write there what you expect before the run; the sha256 of it and of every PREDICTIONS-dx-g1v3*.txt
+# beside it goes into the console). Its run folder keeps a copy of the script that ran. Rows:
 #   R0  each file read is its pin (g1.py, the kernel DXSQRT32_Kernel.v, the header, k2b.hlsl);
 #   R1  g1.py coq is DXSQRT32_Kernel.v byte for byte, and its pin;
 #   R4  both prints are ASCII, LF, lines within 120 (the S1_STEP define line excepted); no private word in the header;
@@ -102,7 +102,7 @@ def asc(s):
 
 
 def module_from(b):
-    """g1.py's pinned bytes, run as a module (read only: R2, R3 and R5 read its description and its table)."""
+    """g1.py's pinned bytes, run as a module (read only: R5 reads its description and its table)."""
     m = types.ModuleType('g1v3_subject'); m.__file__ = G1
     exec(compile(b, G1, 'exec'), m.__dict__)
     return m

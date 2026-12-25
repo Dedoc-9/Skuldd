@@ -18,25 +18,29 @@
 # this mode only: the honest cases of cubicsign, gated in the fifth form), -repo-12.txt (also this mode only:
 # the honest cases of cubesum7, gated in the fifth form), -repo-13.txt (also this mode only: the honest cases
 # of cubicclass and cubicacf, gated in the fifth form), -repo-14.txt (also this mode only: the honest cases
-# of sincos32j, gated in the fourth form) and -repo-15.txt (also this mode only: the honest cases of hypot32c,
-# gated in the fourth form). For each gated folder
+# of sincos32j, gated in the fourth form), -repo-15.txt (also this mode only: the honest cases of hypot32c,
+# gated in the fourth form), -repo-16.txt, -repo-17.txt and -repo-18.txt (also this mode only: t01-t29, t30-t43 and
+# t44-t47, the cases of row 16, the planted copies' printed ends and reasons). For each gated folder
 # the test writes the console
 # gate4.py prints for a --recheck run that holds, in its exact form: the header with the sha256 of the tree's
 # kernel/coq/gate/gate4.py, the anchor (the sha256 of the folder's FROZEN4.txt), every row gate4.py prints for that
 # folder (its freeze-list rows, its generated files, its and its deps' compile and coqchk rows, the identity row with
 # the axiom count of the tier's expected-pa file, its plants), and one "checked in this run" line for every library of
-# kernel/coq/EXPECTED-CI-LIBRARIES.txt with its sha256. Then the same plants as the saved-log mode (p01-p30, q01-q10),
+# kernel/coq/EXPECTED-CI-LIBRARIES.txt with its sha256. A planted copy's row holds the printed end that
+# kernel/coq/PLANT-REASONS.tsv gives, with a made-up random folder name in place of the * (a folder's two honest cases
+# use two names). Then the same plants as the saved-log mode (p01-p30, q01-q10),
 # four of its own (s01-s04), r01-r10 (r09 runs a copy of the checker with one judge constant planted, the only case
-# that does) and the usage errors. What this mode does not show: that a real gate prints
-# these lines (the saved-log mode and every CI gate job show that); rows 11, 12, 14 and 15 hold on its honest
-# consoles by construction (the test writes the libraries, the axiom count and Closure.out from the files the checker
-# compares them with), so there only the plants show those rows can fail.
+# that does), t01-t47 and the usage errors. What this mode does not show: that a real gate prints
+# these lines (the saved-log mode and every CI gate job show that); rows 11, 12, 14, 15 and 16 hold on its honest
+# consoles by construction (the test writes the libraries, the axiom count, Closure.out and the printed ends from the
+# files the checker compares them with), so there only the plants show those rows can fail.
 #
 # --ci-logs (the saved-log mode, run where saved logs exist) holds tools/ci/tests/PREDICTIONS-check_gate_log.txt and
 # PREDICTIONS-check_gate_log-2.txt (read in this mode only: the honest cases of the folders gated after the first file
 # was frozen; run 44223174587 holds no job log of them, so with that run those cases are not built and fail).
 # Both modes also hold the cases of tools/ci/tests/PREDICTIONS-check_gate_log-addendum1.txt (a later round: a gate.json
-# whose "deps" names a folder in capitals, and --folder in capitals or starting with a digit).
+# whose "deps" names a folder in capitals, and --folder in capitals or starting with a digit) and hold to
+# PREDICTIONS-check_gate_log-addendum2.txt, which names row 16 and adds it to the rows of three earlier cases.
 # --ci-logs holds saved CI job logs named run<ID>-attempt<k>-gate-<folder>-job<j>.log, one per gated folder of this
 # tree (every kernel/coq/<folder>/gate.json), with GitHub's timestamp on each line; --ci-run picks the run (default
 # 44223174587, whose 13 gate jobs held). The local group names a gate4 tree outside CI (T/gate/, T/<F>/ with gate.json,
@@ -48,9 +52,10 @@
 # and as the job log was downloaded; CR LF; --json; 40 plants on the f32 case (p27 on p32): p01-p30, and q01-q10,
 # predicted after run 1 for conditions no earlier plant isolated; four local cases; three usage errors (that is the
 # base set; addendum 1 adds p31, on p32's console, and the usage errors u04 and u05). A case holds
-# when the checker's exit code, its failed rows (exactly the predicted set) and its verdict line are as predicted, and
-# every run prints the 15 row names of the predictions file in order. A plant that does not apply (its target text is
-# not there exactly once) fails its case: no plant can pass by changing nothing.
+# when the checker's exit code, its failed rows (exactly the predicted set) and its verdict line are as predicted,
+# every run prints the 16 row names of the predictions files in order, and a row holds the words that the case's line
+# says it holds. A case in which a row fails that was not predicted to prints what the first such row says. A plant that
+# does not apply (its target text is not there exactly once) fails its case: no plant can pass by changing nothing.
 #
 # What a pass shows: the checker holds every honest log it was given and refuses each plant with the predicted rows.
 # What it does not show: for the CI twins, rows 14 and 15 are held by construction (the test builds Closure.out from
@@ -59,7 +64,7 @@
 #
 # Prints one line per case, then TEST check_gate_log HELD: n of n cases (exit 0) or TEST check_gate_log FAILED: k of
 # n cases failed (exit 1). Exit 2 on a usage error. Writes only in a temporary folder it removes.
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged). A
 # folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
 # list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
 # such a folder in that form, kernel/coq/gate/gate5.py's console (its reader rows, the closed-line identity row)
@@ -84,7 +89,10 @@ CHECKER = os.path.normpath(os.path.join(HERE, '..', 'check_gate_log.py'))
 PRED_SAVED = os.path.join(HERE, 'PREDICTIONS-check_gate_log.txt')
 PRED_REPO = os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo.txt')
 # Cases added later, in both modes; a later round adds a file, never edits one.
-PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),)
+PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),
+                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum2.txt'),
+                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum3.txt'),
+                os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum4.txt'))
 # Cases added later in the --repo-data mode only: repo-2, the honest cases of the folders gated after PRED_REPO was
 # frozen; repo-3 to repo-6, the cases of ruling RD-2 (a) (row 14's list of modules allowed outside the closure, and
 # its rule for the identity's module); repo-7, the honest cases of dxsqrt32 and the case of ruling NP-3 (a)
@@ -93,7 +101,8 @@ PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),)
 # honest cases of sincos32c; repo-10, the honest cases of rayline7, rayline7s and rayline7w (the fifth gate form);
 # repo-11, the honest cases of cubicsign (the fifth gate form); repo-12, the honest cases of cubesum7 (the fifth
 # gate form); repo-13, the honest cases of cubicclass and cubicacf (the fifth gate form); repo-14, the honest
-# cases of sincos32j; repo-15, the honest cases of hypot32c.
+# cases of sincos32j; repo-15, the honest cases of hypot32c; repo-16, repo-17 and repo-18, the cases of row 16 (the
+# printed ends and the reasons of the planted copies' refusals, kernel/coq/PLANT-REASONS.tsv).
 PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-3.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'),
@@ -107,10 +116,18 @@ PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt')
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-12.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-13.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-14.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-15.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-15.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-16.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-17.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-18.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-19.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')
+REASONS = 'PLANT-REASONS.tsv'   # kernel/coq/PLANT-REASONS.tsv: row 16's list
+# Made-up random folder names (a gate's own is eight characters of a-z, 0-9 and _): the honest consoles' two, t01's.
+NAMES8 = ('k3_x90qa', '0v_7tt2m')
+NAME_T01 = '_0_9_z_a'
 FROZEN_LINE = re.compile(r'([0-9a-f]{64})  (\S+)')
 EXPECTED_LINE = re.compile(r'([A-Za-z_][\w.]*) ([0-9a-f]{64})')
 ENV = dict(os.environ, PYTHONHASHSEED='0', PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
@@ -163,10 +180,14 @@ def flip(h):
     return h[:-1] + ('1' if h[-1] != '1' else '2')
 
 
+SAYS = re.compile(r'row (\d+) says "([^"]+)"; ')
+
+
 def read_predictions(pred, addenda=()):
-    """(row names, {case: predicted rows}) from the mode's file and each addendum (cases only; rows are the mode's)."""
+    """(row names, {case: predicted rows}, {case: (row, words)}) from the mode's file and each addendum. An addendum's
+    row line goes on after the rows before it; "<case> | +<row> | ..." adds a row to those an earlier line predicts."""
     text = '\n'.join(rb(p).decode('utf-8') for p in (pred,) + tuple(addenda))
-    legend, preds = [], {}
+    legend, preds, says = [], {}, {}
     for line in text.split('\n'):
         if not line or line.startswith('#'):
             continue
@@ -176,11 +197,20 @@ def read_predictions(pred, addenda=()):
                 raise SystemExit('PREDICTIONS: row %s out of order' % parts[0])
             legend.append(parts[1])
             continue
+        m = SAYS.match(parts[2]) if len(parts) == 3 else None
+        if m:
+            says[parts[0]] = (int(m.group(1)), m.group(2))
+        if len(parts) == 3 and parts[1].startswith('+'):
+            before, k = preds.get(parts[0]), int(parts[1][1:])
+            if not isinstance(before, frozenset) or k in before:
+                raise SystemExit('PREDICTIONS: no earlier line for %r to add a row to' % line[:80])
+            preds[parts[0]] = before | {k}
+            continue
         if len(parts) != 3 or parts[0] in preds:
             raise SystemExit('PREDICTIONS: cannot read %r' % line[:80])
         p = parts[1]
         preds[parts[0]] = p if p in ('none', 'usage') else frozenset(int(k) for k in p.split(','))
-    return legend, preds
+    return legend, preds, says
 
 
 def section(path, fm=None):
@@ -220,16 +250,40 @@ def form_of(cfg):
     return FORMS[5 if isinstance(cfg, dict) and cfg.get('tier') == TIER5 else 4]
 
 
+def listed_ends(cache={}):
+    """{(folder, copy): printed end} of kernel/coq/PLANT-REASONS.tsv, read once. A line in another form is left out
+    here: the checker's row 16 is what refuses it."""
+    if not cache:
+        for x in rb(os.path.join(COQ, REASONS)).decode('utf-8', 'replace').split('\n'):
+            f = x.split('\t')
+            if len(f) == 4 and not x.startswith('#'):
+                cache[f[0], f[1]] = f[2]
+    return cache
+
+
+def printed_end(folder, copy, name):
+    """The printed end of a copy as a gate whose random folder name is name prints it: the * directly before
+    /plant/<copy>/ are the last characters of that name."""
+    if (folder, copy) not in listed_ends():
+        raise PlantMiss('kernel/coq/%s has no line for %s/%s' % (REASONS, folder, copy))
+    return re.sub(r'\*+(?=/plant/%s/)' % re.escape(copy), lambda m: name[-len(m.group(0)):],
+                  listed_ends()[folder, copy])
+
+
 def make_tree(dst, src_coq, folder, closure):
     """A --root holding what the checker reads: kernel/coq/<folder>/{gate.json, FROZEN4.txt, out4/Closure.out} and
     kernel/coq/gate/{gate4.py, expected-pa-<tier>.txt}, copied byte for byte from src_coq (FROZEN5.txt, out5 and
-    gate5.py for a folder of the fifth form)."""
+    gate5.py for a folder of the fifth form); and this tree's kernel/coq/PLANT-REASONS.tsv, with the gate.json of every
+    other folder it names (row 16 asks whether each is a gated folder)."""
     cfg = json.loads(rb(os.path.join(src_coq, folder, 'gate.json')).decode('utf-8'))
     fm = form_of(cfg)
     coq = os.path.join(dst, 'kernel', 'coq')
     for rel in ('%s/gate.json' % folder, '%s/%s' % (folder, fm['frozen']), 'gate/' + fm['gate'],
                 'gate/expected-pa-%s.txt' % cfg['tier']):
         wb(os.path.join(coq, *rel.split('/')), rb(os.path.join(src_coq, *rel.split('/'))))
+    for rel in [REASONS] + ['%s/gate.json' % f for f in sorted(set(k[0] for k in listed_ends()) - {folder})]:
+        if os.path.isfile(os.path.join(COQ, *rel.split('/'))):
+            wb(os.path.join(coq, *rel.split('/')), rb(os.path.join(COQ, *rel.split('/'))))
     if closure is not None:
         wb(os.path.join(coq, folder, fm['out'], 'Closure.out'), closure)
     return dst
@@ -254,8 +308,8 @@ def legend5(legend):
     return out
 
 
-def judge(pred, legend, rc, out):
-    """(ok, detail) of one checker run against its prediction."""
+def judge(pred, legend, rc, out, says=None):
+    """(ok, detail) of one checker run against its prediction; says: (row, words) that the row's detail must hold."""
     lines = [x for x in out.split('\n') if x != '']
     rows = [m for m in (OUTROW.fullmatch(x) for x in lines) if m]
     names = [m.group(1).rstrip() for m in rows]
@@ -281,11 +335,16 @@ def judge(pred, legend, rc, out):
         bad.append('exit %d' % rc)
     if failed != want_f:
         bad.append('failed rows %s, predicted %s' % (sorted(failed) or 'none', sorted(want_f) or 'none'))
+        bad += ['row %d says "%s"' % (k, rows[k - 1].group(3)[:200]) for k in sorted(failed - want_f)[:1]]
     if verdicts and verdicts[0] != want_v:
         bad.append('verdict "%s"' % verdicts[0])
+    if says and (len(rows) < says[0] or says[1] not in rows[says[0] - 1].group(3)):
+        bad.append('row %d does not say "%s"%s' % (says + ('' if len(rows) < says[0] else
+                                                           ': "%s"' % rows[says[0] - 1].group(3)[:200],)))
     if bad:
         return False, '; '.join(bad)
-    return True, 'exit %d, failed rows %s' % (rc, ','.join(str(k) for k in sorted(failed)) or 'none')
+    return True, 'exit %d, failed rows %s%s' % (rc, ','.join(str(k) for k in sorted(failed)) or 'none',
+                                                ', row %d says "%s"' % says if says else '')
 
 
 class Ctx:
@@ -299,8 +358,8 @@ class Ctx:
     def log_path(self, folder):
         if self.repo:
             path = os.path.join(self.tmp, 'job-%s.log' % folder)
-            if not os.path.exists(path):
-                wb(path, job_log(self.section(folder), folder, form_of(self.cfg(folder))))
+            if not os.path.exists(path):   # another random folder name than the console's
+                wb(path, job_log(synthetic(self, folder, NAMES8[1]), folder, form_of(self.cfg(folder))))
             return path
         found = glob.glob(os.path.join(self.a.ci_logs, 'run%s-attempt*-gate-%s-job*.log' % (self.a.ci_run, folder)))
         if len(found) != 1:
@@ -340,10 +399,11 @@ def tree_file_count(out='out4'):
     return n
 
 
-def synthetic(ctx, folder):
+def synthetic(ctx, folder, name=NAMES8[0]):
     """The console gate4.py prints for a --recheck run of the folder in which every row holds, written from the
     tree's files only: its lines from the header to the verdict, in gate4.py's order and form (for a folder of the
-    fifth form, gate5.py's: its reader rows after the header, and the closed-line identity row)."""
+    fifth form, gate5.py's: its reader rows after the header, and the closed-line identity row). name: the random
+    name of the gate's folder in this run."""
     cfg = ctx.cfg(folder)
     fm = form_of(cfg)
     five = fm is FORMS[5]
@@ -420,14 +480,8 @@ def synthetic(ctx, folder):
         out.append('  checked in this run: %s %s exit 0 clean' % (lib, h))
     row('closure: every outside library passed coqchk -norec, unsafe <none>',
         '%d libraries by the sha256 of their files: 0 from the log, %d checked in this run' % (len(libs), len(libs)))
-    for pname, pl in sorted(cfg.get('plants', {}).items()):
-        if 'generated' in pl:
-            det = 'the planted file is not the generator\'s output'
-        elif 'fails' in pl:
-            det = '%s exit 1: Error: %s' % (pl['fails'], pl['text'])
-        else:
-            det = 'compiled; PA: unexpected line: %s' % pl.get('reader', '')
-        row('plant %s refused' % pname, det)
+    for pname in sorted(cfg.get('plants', {})):
+        row('plant %s refused' % pname, printed_end(folder, pname, name))
     row('nothing written to the tree outside %s and the library log' % fm['out'],
         '%d files as they were' % tree_file_count(fm['out']))
     out.append('%s %s HELD: %d of %d  [anchor %s]' % (cfg['name'], fm['word'], n[0], n[0], anchor[:16]))
@@ -725,6 +779,156 @@ def identity_out_of_files(coq):
         rb(fz)))
 
 
+def on_list(folder, copy, fn):
+    """A change of the tree's PLANT-REASONS.tsv: the one line of the copy replaced by the lines that fn gives for it."""
+    def edit(b):
+        lines = b.split(b'\n')
+        i = at(lines, lambda x: x.startswith(('%s\t%s\t' % (folder, copy)).encode('ascii')),
+               'the line of %s/%s' % (folder, copy))
+        new = fn(lines[i])
+        if new == [lines[i]]:
+            raise PlantMiss('the plant changed nothing in the line of %s/%s' % (folder, copy))
+        return b'\n'.join(lines[:i] + new + lines[i + 1:])
+    return edit_file(REASONS, edit)
+
+
+def with_reason(text):
+    """fn for on_list: the line with this reason."""
+    return lambda x: [x.rsplit(b'\t', 1)[0] + b'\t' + text]
+
+
+def list_swap(folder, copy, following):
+    """A change of the tree's PLANT-REASONS.tsv: the line of the copy and the next one, of the copy following, change
+    places."""
+    def edit(b):
+        lines = b.split(b'\n')
+        i = at(lines, lambda x: x.startswith(('%s\t%s\t' % (folder, copy)).encode('ascii')),
+               'the line of %s/%s' % (folder, copy))
+        if not lines[i + 1].startswith(('%s\t%s\t' % (folder, following)).encode('ascii')):
+            raise PlantMiss('the line after %s/%s is not the line of %s' % (folder, copy, following))
+        lines[i], lines[i + 1] = lines[i + 1], lines[i]
+        return b'\n'.join(lines)
+    return edit_file(REASONS, edit)
+
+
+def list_line(new):
+    """A change of the tree's PLANT-REASONS.tsv: one more line, in its place in the order."""
+    def edit(b):
+        lines = b.split(b'\n')
+        after = [i for i, x in enumerate(lines)
+                 if x and not x.startswith(b'#') and x.split(b'\t')[:2] > new.split(b'\t')[:2]]
+        if not after:
+            raise PlantMiss('no line of the list comes after the new one')
+        return b'\n'.join(lines[:after[0]] + [new] + lines[after[0]:])
+    return edit_file(REASONS, edit)
+
+
+def in_turn(*changes):
+    """Several changes of the tree, one after the other."""
+    def tree(coq):
+        for change in changes:
+            change(coq)
+    return tree
+
+
+def plant_row(copy, fn):
+    """A change of the log: the row of the copy, changed by fn."""
+    return on_line(lambda x: x.startswith('  plant %s refused ' % copy), 'the %s row' % copy, fn)
+
+
+def plant_rows(k, fn):
+    """A change of the log: the row of guard replaced by the rows fn gives for it, the verdict's two counts moved by
+    k, so that no other row of the checker sees it."""
+    def plant(lines):
+        i = at(lines, lambda x: x.startswith('  plant guard refused '), 'the guard row')
+        lines = lines[:i] + fn(lines[i]) + lines[i + 1:]
+        return on_line(is_verdict, 'the verdict', lambda x: re.sub(
+            r'HELD: (\d+) of (\d+)', lambda m: 'HELD: %d of %d' % (int(m.group(1)) + k, int(m.group(2)) + k), x))(lines)
+    return plant
+
+
+def row16_cases(ctx):
+    """t01-t29 (PREDICTIONS-check_gate_log-repo-16.txt), t30-t43 (-repo-17.txt) and t44-t47 (-repo-18.txt): {case:
+    (folder, the change of the honest twin)}."""
+    name, tail = NAMES8[0], '/plant/shadow/'
+
+    def curly(x):   # one more sentence for the reason, with U+2019 in it
+        return [x + ' The copy\u2019s own words.'.encode('utf-8')]
+
+    def guard(reason):
+        return dict(tree=on_list('f32', 'guard', with_reason(reason)))
+    ellipsis = plant_row('guard', lambda x: one(x, ' F32.loop is ', ' F32.loop\u2026 is '))
+    out = {
+        't01-other-random-name': dict(log=lambda lines: synthetic(ctx, 'f32', NAME_T01)),
+        't02-line-missing': dict(tree=on_list('f32', 'guard', lambda x: [])),
+        't03-line-without-copy': dict(tree=on_list('f32', 'loose-constant', lambda x: [
+            x, b'f32\tnosuch\tcompiled; PA: planted\ta planted line of the test'])),
+        't04-line-of-no-folder': dict(tree=edit_file(REASONS, lambda b: appended(
+            b, b'zz32\tx\tcompiled; PA: planted\ta planted line of the test\n'))),
+        't05-listed-end-other': dict(tree=on_list('f32', 'loose-constant', lambda x: [
+            bone(b', line 38, ', b', line 39, ')(x)])),
+        't06-reason-empty': dict(tree=on_list('f32', 'guard', with_reason(b''))),
+        't07-reason-blank': dict(tree=on_list('f32', 'guard', with_reason(b' '))),
+        't08-reason-pending': dict(tree=on_list('f32', 'guard', with_reason(b'PENDING'))),
+        't09-line-twice': dict(tree=on_list('f32', 'guard', lambda x: [x, x])),
+        't10-line-out-of-order': dict(tree=list_swap('f32', 'guard', 'loose-constant')),
+        't11-other-folder-order': dict(tree=list_swap('p32', 'admitted', 'guard')),
+        't12-three-fields': dict(tree=on_list('p32', 'admitted', lambda x: [x.rsplit(b'\t', 1)[0]])),
+        't13-five-fields': dict(tree=on_list('p32', 'admitted', lambda x: [x + b'\t'])),
+        't14-list-crlf': dict(tree=edit_file(REASONS, lambda b: b.replace(b'\n', b'\r\n'))),
+        't15-list-not-ascii': dict(tree=on_list('f32', 'guard', lambda x: [x + b'\xc2\xa0'])),
+        't16-list-absent': dict(tree=lambda coq: os.remove(os.path.join(coq, REASONS))),
+        't17-list-without-lines': dict(tree=edit_file(REASONS, lambda b: b''.join(
+            x for x in b.splitlines(True) if x.startswith(b'#')))),
+        't18-log-other-line': dict(log=plant_row('loose-constant', lambda x: one(x, ', line 38, ', ', line 39, '))),
+        't19-log-reader-other': dict(log=plant_row('guard', lambda x: one(x, ' F32.loop is ', ' F32.other is '))),
+        't20-log-other-exit': dict(log=plant_row('shadow', lambda x: one(x, 'Identity exit 1: ',
+                                                                         'Identity exit 129: '))),
+        't21-row-missing': dict(log=plant_rows(-1, lambda x: [])),
+        't22-row-extra': dict(log=plant_rows(1, lambda x: [x, '  %-62s ok  compiled; PA: planted'
+                                                           % 'plant nosuch refused'])),
+        't23-row-twice': dict(log=plant_rows(1, lambda x: [x, x])),
+        't24-name-with-capital': dict(log=plant_row('loose-constant', lambda x: one(
+            x, '/tmp/gate4-%s/' % name, '/tmp/gate4-%s/' % (name[0].upper() + name[1:])))),
+        't25-name-of-nine': dict(log=plant_row('loose-constant', lambda x: one(
+            x, '/tmp/gate4-%s/' % name, '/tmp/gate4-%sb/' % name))),
+        't26-cut-name-longer': dict(log=plant_row('shadow', lambda x: one(x, ' ' + name[-2:] + tail,
+                                                                          ' ' + name[-3:] + tail))),
+        't27-cut-name-capital': dict(log=plant_row('shadow', lambda x: one(x, ' ' + name[-2:] + tail,
+                                                                           ' ' + name[-2:].upper() + tail))),
+        't29-plants-not-an-object': dict(tree=edit_file('f32/gate.json', lambda b: json.dumps(
+            dict(json.loads(b.decode('utf-8')), plants=[])).encode('ascii'))),
+        't30-reason-pending-small': guard(b'pending: the author of the copy is asked for it'),
+        't31-reason-spending': guard(b'The loop never ends, so SPENDING time on it shows nothing.'),
+        't32-reason-todo': guard(b'todo: say why the proof stops here'),
+        't33-reason-one-word': guard(b'?'),
+        't34-reason-four-words': guard(b'see the copy above'),
+        't35-reason-five-words': guard(b'Its loop does not end.'),
+        't36-two-lines-not-ascii': dict(tree=in_turn(on_list('f32', 'guard', curly),
+                                                     on_list('p32', 'admitted', curly))),
+        't37-not-ascii-and-pending': dict(tree=in_turn(on_list('p32', 'admitted', curly), guard(b'PENDING')['tree'])),
+        't38-list-utf16': dict(tree=edit_file(REASONS, lambda b: (
+            b'\xff\xfe' + b.decode('latin-1').encode('utf-16-le')))),
+        't39-end-not-ascii': dict(log=ellipsis),
+        't40-end-not-ascii-listed': dict(log=ellipsis, tree=on_list('f32', 'guard', lambda x: [
+            bone(b' F32.loop is ', b' F32.loop\\u2026 is ')(x)])),
+        't41-fields-name-the-copy': dict(tree=on_list('p32', 'admitted', lambda x: [
+            x.rsplit(b'\t', 1)[0] + b'\t' + x.rsplit(b'\t', 1)[1].replace(b' ', b'\t', 1)])),
+        't42-line-empty': dict(tree=edit_file(REASONS, lambda b: b + b'\n')),
+        't43-folder-not-a-name': dict(tree=list_line(
+            b'gate/../p32\tx\tcompiled; PA: planted\ta planted line of the test')),
+        't44-reason-pending-proofs': guard(
+            b'The file ends inside a proof, so coqc says that there are pending proofs.'),
+        't45-mark-in-a-sentence': guard(b'The reason is PENDING until its author answers.'),
+        't46-mark-in-brackets': guard(b'(tbd) the words of the author come here'),
+        't47-mark-fixme': guard(b'Fixme: this copy fails at another place now.'),
+    }
+    out = {cid: ('f32', kw) for cid, kw in out.items()}
+    out['t28-fifth-form-end-other'] = ('rayline7', dict(tree=on_list('rayline7', 'lift-no-f4', lambda x: [
+        bone(b', line 421, ', b', line 422, ')(x)])))
+    return out
+
+
 ROW14_LINE = (b"ROW14_OUTSIDE = {'ieee64': frozenset({'P32_IEEE_Check', 'EXP32_IEEE_Check'}),\n"
               b"                 'dxsqrt32': frozenset({'DXSQRT32_ModelCheck'})}")
 
@@ -735,6 +939,69 @@ def planted_checker(ctx, cid):
     p = os.path.join(ctx.tmp, cid, 'check_gate_log_planted.py')
     wb(p, bone(ROW14_LINE, ROW14_LINE[:-1] + b", 'f32': frozenset({'Identity'})}")(rb(CHECKER)))
     return p
+
+
+def without(rel):
+    return lambda coq: os.remove(os.path.join(coq, *rel.split('/')))
+
+
+def rsub(pattern, new):
+    def fn(x):
+        out, k = re.subn(pattern, lambda m: new, x)
+        if k != 1:
+            raise PlantMiss('%r matches %d times' % (pattern[:60], k))
+        return out
+    return fn
+
+
+def cases_v(ctx):
+    """{case id: (folder, what ci_args is given)}: PREDICTIONS-check_gate_log-addendum3.txt and -repo-19.txt."""
+    def ident(x):
+        return x.startswith('  identity: ')
+    first = libs_of(ctx.section('f32'))[0].encode('ascii')
+    many = '9' * 5000
+    out = {
+        'v01-library-exit-1-clean': dict(log=p_library_end(' exit 1 clean')),
+        'v02-library-exit-0-notclean': dict(log=p_library_end(' exit 0 notclean')),
+        'v03-no-gate4': dict(tree=without('gate/gate4.py')),
+        'v04-no-freeze-list': dict(tree=without('f32/FROZEN4.txt')),
+        'v05-no-expected-axioms': dict(tree=without('gate/expected-pa-flocq4.txt')),
+        'v06-header-other-form': dict(log=on_line(lambda x: x.startswith('gate4.py '), 'the header', lambda x: one(
+            x, 'f32.Identity; sources', 'f32.Identity, sources'))),
+        'v07-anchored-row-other': dict(log=on_line(lambda x: x.startswith('  freeze list is the anchored one '),
+                                                   'the anchored row', flip)),
+        'v08-verdict-0-of-0': dict(log=on_line(is_verdict, 'the verdict', rsub(r'HELD: \d+ of \d+', 'HELD: 0 of 0'))),
+        'v09-verdict-long-counts': dict(log=on_line(is_verdict, 'the verdict', rsub(
+            r'HELD: \d+ of \d+', 'HELD: %s of %s' % (many, many)))),
+        'v10-closure-long-counts': dict(log=on_line(is_closure_row, 'the closure row', lambda x: rsub(
+            r'\d+ checked in this run$', many + ' checked in this run')(rsub(
+                r'ok  \d+ libraries', 'ok  %s libraries' % many)(x)))),
+        'v11-axioms-long-count': dict(log=on_line(ident, 'the identity row', rsub(r'\d+ axioms$', many + ' axioms'))),
+        'v12-files-empty': dict(tree=edit_file('f32/gate.json', bone(
+            b'["F32_Statement.v", "F32.v", "Identity.v"]', b'[]'))),
+        'v13-files-an-object': dict(tree=edit_file('f32/gate.json', bone(
+            b'["F32_Statement.v", "F32.v", "Identity.v"]', b'{"F32_Statement.v": 0, "F32.v": 0, "Identity.v": 0}'))),
+        'v15-expected-crlf': dict(expected=lambda b: b.replace(b'\n', b'\r\n')),
+        'v16-expected-short-sha256': dict(expected=lambda b: re.sub(
+            rb'(?m)^(' + re.escape(first) + rb' [0-9a-f]{63})[0-9a-f]$', rb'\1', b)),
+    }
+    out = {k: ('f32', v) for k, v in out.items()}
+    out['v14-deps-an-object'] = ('p32', dict(tree=edit_file('p32/gate.json', bone(b'"deps": ["f32"]', b'"deps": {}'))))
+    if ctx.repo:
+        out['v17-closed-line-other'] = ('cubesum7', dict(log=on_line(ident, 'the identity row', lambda x: one(
+            x, 'ok  Closed under the global context', 'ok  Axioms:'))))
+        out['v18-fifth-list-holds-an-axiom'] = ('cubesum7', dict(tree=edit_file(
+            'gate/expected-pa-noaxiom.txt', lambda b: appended(b, b'Planted.extra_axiom : False\n'))))
+    return out
+
+
+def p_library_end(end):
+    def plant(lines):
+        lines = list(lines)
+        i = first_lib(lines)
+        lines[i] = one(lines[i], ' exit 0 clean', end)
+        return lines
+    return plant
 
 
 def ci_cases(ctx):
@@ -867,6 +1134,10 @@ def ci_cases(ctx):
         out.append(('r10-dxsqrt32-modelcheck-outside', lambda: ci_args(
             ctx, 'r10-dxsqrt32-modelcheck-outside', 'dxsqrt32',
             closure=lambda c: one(c, '  MKF.dxsqrt32.DXSQRT32_ModelCheck\n', '')), None))
+        # PREDICTIONS-check_gate_log-repo-16.txt, -repo-17.txt and -repo-18.txt: row 16, the printed ends of the
+        # planted copies' refusals and their reasons
+        for cid, (f, kw) in sorted(row16_cases(ctx).items()):
+            out.append((cid, lambda cid=cid, f=f, kw=kw: ci_args(ctx, cid, f, **kw), None))
     # PREDICTIONS-check_gate_log-addendum1.txt (both modes)
     out.append(('p31-deps-not-a-folder-name', lambda: ci_args(ctx, 'p31-deps-not-a-folder-name', 'p32', tree=edit_file(
         'p32/gate.json', bone(b'"deps": ["f32"]', b'"deps": ["F32"]'))), None))
@@ -874,6 +1145,20 @@ def ci_cases(ctx):
                        ('u03-folder-dotdot', ['--folder', '../f32']), ('u04-folder-upper', ['--folder', 'F32']),
                        ('u05-folder-digit', ['--folder', '9f32'])):
         out.append((cid, lambda cid=cid, extra=extra: usage_args(ctx, cid, extra), None))
+    for cid, (f, kw) in cases_v(ctx).items():
+        out.append((cid, lambda cid=cid, f=f, kw=kw: ci_args(ctx, cid, f, **kw), None))
+
+    def json_onto(cid, key):   # --json naming an input; the expected file is a copy, never the tree's own
+        args = ci_args(ctx, cid, 'f32', expected=lambda b: b)
+        return args + ['--json', args[args.index(key) + 1]]
+
+    def inputs_kept(args, out):
+        ok = (rb(args[args.index('--log') + 1]).startswith(b'gate4.py ')
+              and rb(args[args.index('--expected-libs') + 1]) == rb(EXPECTED))
+        return ok, 'both inputs keep their bytes' if ok else 'an input file was written over'
+    out.append(('u06-json-is-the-log', lambda: json_onto('u06-json-is-the-log', '--log'), inputs_kept))
+    out.append(('u07-json-is-expected-libs', lambda: json_onto('u07-json-is-expected-libs', '--expected-libs'),
+                inputs_kept))
     return out
 
 
@@ -905,7 +1190,7 @@ def check_json(args, out):
             bad.append('%s is %r' % (k, str(obj.get(k))[:40]))
     if printed != [own]:
         bad.append('printed digest %s, the test computes %s' % (printed, own[:16]))
-    if len(obj.get('rows', [])) != 15:
+    if len(obj.get('rows', [])) != 16:
         bad.append('%d rows in the record' % len(obj.get('rows', [])))
     return not bad, '; '.join(bad) if bad else 'record agrees, digest %s' % own[:16]
 
@@ -984,7 +1269,7 @@ def main():
         ap.error('--ci-logs is not a folder')
     pred = PRED_REPO if a.repo_data else PRED_SAVED
     addenda = PRED_ADDENDA + (PRED_REPO_ADDENDA if a.repo_data else PRED_SAVED_ADDENDA)
-    legend, preds = read_predictions(pred, addenda)
+    legend, preds, says = read_predictions(pred, addenda)
     print('mode %s; predictions %s (%s, %d cases with %s)' % (
         'repo-data' if a.repo_data else 'saved CI logs', sha(rb(pred)), os.path.basename(pred), len(preds),
         ', '.join('%s %s' % (os.path.basename(p), sha(rb(p))[:16]) for p in addenda)))
@@ -1018,10 +1303,10 @@ def main():
                 results.append((cid, False, 'the case could not be built: %s' % e))
                 continue
             rc, out = run_checker(*args) if isinstance(args, tuple) else run_checker(args)
-            f = (cid[len(ctx.raw):] if cid.startswith(ctx.raw)
-                 else cid[len(ctx.honest):] if cid.startswith(ctx.honest) else None)
+            given = args[0] if isinstance(args, tuple) else args
+            f = given[given.index('--folder') + 1]
             five = f in ctx.folders and form_of(ctx.cfg(f)) is FORMS[5]
-            ok, det = judge(preds[cid], legend5(legend) if five else legend, rc, out)
+            ok, det = judge(preds[cid], legend5(legend) if five else legend, rc, out, says.get(cid))
             if ok and extra_check:
                 ok, det2 = extra_check(args, out)
                 det = '%s; %s' % (det, det2)

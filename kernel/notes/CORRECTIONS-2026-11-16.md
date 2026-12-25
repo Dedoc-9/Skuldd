@@ -53,3 +53,12 @@ audit agent, not re-checked. [Added after the import into this tree: the paths b
     (MEASURED this turn, `harden-probes\runs\prim5-console.txt`); three independent derivations (ARGUED) say there
     is none for any finite input. Not proved.
 13. The 2^23 result of Turn 226 was REPORTED (agent A, the reviewer agent), not read by the main session.
+
+## Added on 2026-12-24
+
+- Item 2: `sincos32n` proves it for the graphs (SINCOS32_NONZERO). For the IEEE-level functions it follows with
+  Z_SIN_VALUE and Z_COS_VALUE (ARGUED; `BOUNDARIES.md`, row B041).
+- Items 3 and 4: the owner approved both statements as stated on 2026-11-30 (`README.md`).
+- Item 7: other proof files of the tier open with the same words; the same correction holds there.
+- Item 10: counted from the `gate.json` files, the split is 124 of the 290 rows and 172 of the 288 (MEASURED).
+- Item 11: `kernel/hardening/plants/PLANT-LABELS.md` labels each of the 59 plants.

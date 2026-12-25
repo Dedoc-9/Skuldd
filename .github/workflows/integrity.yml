@@ -10,14 +10,14 @@
 #   - feature rows 3 and 4 on every freeze list the inventory finds: each gated folder's and each of Verdandi's copies;
 #     a gated folder of the fifth gate form (its inventory entry holds frozen5_sha256: its gate.json names the tier
 #     noaxiom) is read on its FROZEN5.txt, every other one on its FROZEN4.txt, as before (2026-12-14, the ray
-#     line's CJ-1 (a) work, in scratch; a proposal until it is reviewed and the owner sets MK_ANCHOR_CI);
+#     line's CJ-1 (a) work, on main since its pull request, #12, merged);
 #   - the tests of tools/ci (tools/ci/tests/run_all.py): each checker held on honest inputs and seen to fail on each
 #     of its plants. Every test runs every case here: a test that needs saved CI logs builds its inputs from the
 #     tree's own records instead (each test's header says what that does not show), PYTHONSAFEPATH (below) is
 #     seen to stop a module planted beside a checker, and the guards this workflow and mathkernel-linux.yml run
 #     inline are cut from their text by step name and seen to pass honest inputs and refuse plants
-#     (tools/ci/tests/test_workflow_guards.py: every step with an inline check, eighteen; drift.yml, the third
-#     workflow, holds none);
+#     (tools/ci/tests/test_workflow_guards.py: every step of these two with an inline check but the dxmc job's,
+#     twenty; drift.yml holds none, and those of longgate-sincos32c.yml are not run);
 #   - the same tests and feature rows again under an audit hook (tools/ci/read_audit.py): every file their Python
 #     processes read inside the checkout, by a path its event names, is a judge file, in a freeze list the inventory
 #     found, in an import manifest, or named in CHANGES-AFTER-IMPORT.md on a line with the sha256 of its bytes (ruling
@@ -56,12 +56,12 @@ jobs:
   integrity:
     name: Integrity (no Coq)
     runs-on: ubuntu-24.04
-    # 150 minutes: the tests run twice, once alone and once under the read audit's hook with the 54 feature rows (27
-    # freeze lists), one after the other. On one Windows host, on the tree of Push A's batch (2026-11-22), the tests
-    # alone took about 26 minutes, and the tests and feature rows under the hook about 32 (the slowest test,
-    # test_inventory, about 21 beside other runs), and under heavy outside load far longer; GitHub's runner is not
-    # measured (its first run's step times are). A limit that stops an honest run cancels the job, a check that does
-    # not pass, with no defect in the tree, so it stands at about two and a half times their sum
+    # 150 minutes: the tests run twice, once alone and once under the read audit's hook with the feature rows of every
+    # freeze list, one after the other. On one Windows host, on the tree of Push A's batch (2026-11-22; 27 freeze lists,
+    # 54 feature rows), the tests alone took about 26 minutes, and the tests and feature rows under the hook about 32
+    # (the slowest test, test_inventory, about 21 beside other runs), and under heavy outside load far longer; GitHub's
+    # runner is not measured (its first run's step times are). A limit that stops an honest run cancels the job, a check
+    # that does not pass, with no defect in the tree, so it stands at about two and a half times their sum
     timeout-minutes: 150
     env:
       MK_ANCHOR_CI: ${{ vars.MK_ANCHOR_CI }}
@@ -142,7 +142,8 @@ jobs:
       # this runner's CPython 3.12 the hook judges the same starts and reads, some through other events, but not a
       # read relative to a folder's descriptor (os.open with dir_fd, which shutil.rmtree does here for every folder it
       # removes), whose event names no folder (ARGUED from the documentation of sys.addaudithook and of the audit
-      # events; measured on Windows with CPython 3.14 only, not run on GitHub).
+      # events; measured on Windows with CPython 3.14; on GitHub the step has since run and held,
+      # docs/engineering/MATHKERNEL-LINUX-CI.md).
       - name: The tests and the feature rows read only bound files (judge, freeze list, manifest, CHANGES-AFTER-IMPORT)
         if: ${{ !cancelled() }}
         run: python3 -B tools/ci/read_audit.py --root "$GITHUB_WORKSPACE" --inventory-json "$RUNNER_TEMP/inventory.json"

@@ -1,0 +1,7 @@
+# Predictions for tools/ci/tests/test_drift.py, third file. Written by the assistant on 2026-12-24, after the first run
+# of the second file's cases and before the first run of these. All 37 cases of that file came out as predicted; its
+# line on the old drift.py did not: E09 holds there too (the old script took no heading there, so the section before it
+# went on), and the row "grammar" fails there. E11 is the case that E09 was meant to be; the line is given anew below.
+E11 | 1 | D5 | FAILED | names other bytes | - | E09 with a section of another name between the two
+E12 | 1 | D1 | FAILED | is no note of the form | - | a re-pin note as a list item, a dash before it
+mutant | OLD | E01, E02, E03, E04, E05, E06, E07, E08, E10, E11, E12, F01, grammar, paths | drift.py as at db1956736eb9

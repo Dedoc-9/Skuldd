@@ -20,25 +20,27 @@ Require exactly these two checks, by these names:
   and 4 on every freeze list, the tests of `tools/ci`, and the same tests and feature rows again under the read audit
   (`tools/ci/read_audit.py`).
 
-A third workflow, `.github/workflows/drift.yml` (the drift of the copies `orlog/` and `verdandi/` from their
-originals, rulings SY-1 and SY-2), is a report and is not one of these checks: it turns red also when an original's
-main has moved since its pin, until a re-pin, and the MathKernel verdict does not read it. Where this page says "both
-workflows", it means `mathkernel-linux.yml` and `integrity.yml`.
+Do not require the jobs of `.github/workflows/drift.yml` (the drift of the copies `orlog/` and `verdandi/` from their
+originals). They are a report: they turn red also when an original's main has moved since its pin, until a re-pin, and
+the MathKernel verdict does not read them. Do not require the jobs of `longgate-sincos32c.yml` either: it runs only
+when it is started by hand on `main`.
 
 Do not require the `Gate <folder>` jobs one by one. Their set is the inventory's and grows with it, and a required check
-that never reports blocks every merge; the verdict job already fails unless each of them succeeded. Both workflows run
-on every push and pull request, whatever it touches, so a required check is never left pending for want of a path.
+that never reports blocks every merge; the verdict job already fails unless each of them succeeded.
+
+`mathkernel-linux.yml` and `integrity.yml` run on every push and pull request, whatever it touches, so a required check
+is never left pending for want of a path.
 GitHub starts no run for a push or pull request whose head commit message holds `[skip ci]`, `[ci skip]`, `[no ci]`,
 `[skip actions]` or `[actions skip]`, or that ends with the trailer `skip-checks: true` (or `skip-checks:true`) after
-two blank lines, nor for a pull request with a merge conflict: a required check then stays
-pending and blocks the merge, and such a commit has no run. A pushed tag starts both workflows on the tagged commit (a
-push of more than three tags at once starts none). The run is judged against the current `MK_ANCHOR_CI`, so a tag on
-a commit made before the last change to the CI judge runs red.
+two blank lines, and no pull-request run while the pull request has a merge conflict: a required check that no run
+reports stays pending and blocks the merge. A pushed tag starts these workflows on the tagged commit (a push of more
+than three tags at once starts none). The run is judged against the current `MK_ANCHOR_CI`, so a tag on a commit made
+before the last change to the CI judge runs red.
 
 A push to a branch with an open pull request starts two runs of each workflow, one on the head commit and one on
 GitHub's merge commit, and both report these names on the head commit; with the branch up to date with `main` they
-judge the same tree. The verdict job also waits for the fpenv job's arm64 leg (`ubuntu-24.04-arm`): where GitHub does
-not offer that runner, the verdict does not report while that leg waits, and a required verdict blocks every merge.
+judge the same tree. The verdict job also waits for the arm64 legs (`ubuntu-24.04-arm`) of the fpenv, sweep and dxmc
+jobs: where GitHub does not offer that runner, the verdict does not report, and a required verdict blocks every merge.
 
 ## The rule for `main`
 
@@ -52,7 +54,7 @@ A branch protection rule, or a ruleset, that targets `main`:
 4. Decide whether the rule binds the owner too (classic rule: "Do not allow bypassing the above settings"; ruleset: no
    bypass actor). Binding the owner means a red check blocks even the owner's merge, which is the point of requiring
    it; leaving a bypass keeps a way to merge a repair of CI itself. Either way a bypass is visible in the pull request.
-5. Do not turn on a merge queue for `main`: neither workflow has a `merge_group` trigger, so the two checks would never
+5. Do not turn on a merge queue for `main`: no workflow has a `merge_group` trigger, so the two checks would never
    report for a queued merge.
 
 ## The self-approval caveat
@@ -65,20 +67,19 @@ GitHub does not let the author of a pull request approve it. With one maintainer
   being their only code owner, cannot meet it on their own pull request.
 
 So in this repository the barrier against a change to the CI judge is the owner's own reading of the diff, which
-`.github/CODEOWNERS` marks, and `MK_ANCHOR_CI`, which turns both workflows red after any change to a judge file until
-the owner sets the new digest (while the workflows that run still call the judge and the judge that runs,
-`tools/ci/judge_digest.py`, is the reviewed one: both come from the commit being judged, so a change that also edits
-them can print any digest; see What these settings do not close). A required review becomes a barrier only when a
-second person with write access reviews.
+`.github/CODEOWNERS` marks, and `MK_ANCHOR_CI`, which turns the two required checks red after any change to a judge file
+until the owner sets the new digest. A change that also edits the judge's script or the call to it can get past
+`MK_ANCHOR_CI` (see What these settings do not close). A required review becomes a barrier only when a second person
+with write access reviews.
 
 ## CODEOWNERS
 
 `.github/CODEOWNERS` names the repository owner, by the owner's public GitHub handle (the one the repository's address
 holds), for the CI judge's files: the workflows, `.github/CODEOWNERS`, `.github/actions/`, `tools/ci/`,
 `tools/check_manifests.py`, `ci/mathkernel/`, `kernel/coq/gate/`, `kernel/coq/EXPECTED-CI-LIBRARIES.txt`,
-`kernel/coq/ANCHORS.md`, `THEOREMS.md`, the two feature rows, feature row 4's predictions file and its `plants4/`
-folder, `kernel/runtime/check_fpenv.py`, `kernel/runtime/test_fpenv.c`, `BOUNDARIES.md`, each
-`kernel/coq/<folder>/FROZEN.txt` (both judge files since ruling S282-3 (b)) and any `*.py` file at the repository's
+`kernel/coq/PLANT-REASONS.tsv`, `kernel/coq/ANCHORS.md`, `THEOREMS.md`, the two feature rows, feature row 4's
+predictions file and its `plants4/` folder, `kernel/runtime/check_fpenv.py`, `kernel/runtime/test_fpenv.c`,
+`BOUNDARIES.md`, each `kernel/coq/<folder>/FROZEN.txt`, `kernel/longgate/` and any `*.py` file at the repository's
 top.
 Without the review requirement, on a pull request someone else opens it requests the owner's review; on the owner's
 own pull request it only marks these files. It blocks nothing. It is itself a judge file, so a change to it also
@@ -95,16 +96,12 @@ moves `MK_ANCHOR_CI`.
   a workflow whose `uses:` line names an action by a tag or a branch fails to run.
 - Workflows from forks: require approval before an outside contributor's workflow runs ("Require approval for all
   external contributors"). This repository accepts no outside contribution until the owner sets contribution terms
-  (`LICENSING.txt`).
-- The integrity job's check was named `Manifests and feature rows (no Coq)` before the hardened workflows; a rule that
-  still requires that name waits forever. Require `Integrity (no Coq)` instead.
+  (`LICENSING.txt`). The workflows name no secret. Where GitHub gives a fork's run no repository variables, the CI
+  judge refuses and the two required checks are red (ARGUED from the workflows; NOT MEASURED).
+- A rule that still requires `Manifests and feature rows (no Coq)`, the integrity check's old name, waits forever.
 - Variables: the anchors (`MK_ANCHOR_<FOLDER>` for each gated folder, and `MK_ANCHOR_CI`) are repository
   Actions variables. Whoever administers the repository can change them, and a change shows in no pull request: set
-  them only after review, and keep `kernel/coq/ANCHORS.md` as the ledger of the folder values. In a repository owned
-  by an organization, an organization variable of the same name stands in for a missing repository variable, so its
-  administrators could set an anchor too; this repository belongs to a personal account, which has no organization
-  variables (the precedence READ in GitHub's documentation of variables by a review of this page; that the account
-  is a personal one: not checked on GitHub).
+  them only after review, and keep `kernel/coq/ANCHORS.md` as the ledger of the folder values.
 
 ## What these settings do not close
 

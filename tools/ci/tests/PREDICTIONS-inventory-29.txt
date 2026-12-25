@@ -1,0 +1,12 @@
+# Predictions for tools/ci/tests/test_inventory.py, twenty-ninth file: two decoys for the row on the FROZEN.txt files of
+# PREDICTIONS-inventory-25.txt. Written by the skeptic of those rows (the assistant, Opus 5.6) on 2026-12-24 (UTC),
+# scratch. Form as in PREDICTIONS-inventory.txt. This file names no earlier case and is not in SUPERSEDING.
+# Why: the rows on the mirrors ask that a copied folder follow its kernel twin. The older lists of the five copies that
+# hold one also name gate files and plants, so before the repair these two honest changes failed that row, and only it,
+# until five or four old records had been written anew.
+# Not blind: both changes had been tried on a copy, outside the test, with the rows as they were before the repair. Its
+# sha256 was recorded outside the tree before these two first ran.
+E37 strict-reader-remark: gate/strict_read.py gains a remark in the kernel and in the copy; the newer lists renewed
+  HELD
+E38 one-more-plant-in-a-copied-folder: f32 gains a plant in the kernel and in the copy, its Gate cell now 21 of 21
+  HELD

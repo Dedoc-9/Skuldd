@@ -1,0 +1,75 @@
+# Predictions for tools/ci/tests/test_check_examples.py. Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC),
+# before any run of these cases; the sha256 of this file was recorded then, and no line changes after it: a correction
+# is a new file.
+# One line per case: case | exit code | the rows that fail, no more and no fewer, in the order they are printed, or "-"
+# | what is planted. "Listed" means that the list holds the changed file's sha256, so that only a check of what the file
+# holds can see the fault.
+m01 | 0 | - | the small tree as it is
+m02 | 1 | sums: its files are the listed bytes | one more line feed in a listed file
+m03 | 1 | every .v file is compiled here or named with a reason | a new .v file beside a listed one
+m04 | 1 | every .v file is compiled here or named with a reason | a new .v file in a folder that the list does not name
+m05 | 1 | sums: its Examples and Theorems are on the list | one more Theorem in a file, the file listed, its name not
+m06 | 1 | sums: THEOREMS.md counts it so | THEOREMS.md counts 4 examples
+m07 | 1 | sums: THEOREMS.md counts it so ; plants: THEOREMS.md counts it so ; probe: THEOREMS.md counts it so | THEOREMS.md holds each count twice
+m08 | 1 | sums: THEOREMS.md counts it so | the list says 4 results of a set that holds 3
+m09 | 1 | plants: its planted files are the gates' | one word of a planted file changed, listed
+m10 | 1 | plants: its planted files are the gates' | a planted file that is the gate's whole one where the list says its first part, listed
+m11 | 1 | plants: its planted files are the gates' | the gate's planted file and its copy changed alike, the freeze list as it was
+m12 | 1 | the files of kernel/coq that they use are on the freeze lists | a used file of kernel/coq changed, the freeze list as it was
+m13 | 0 | - | a file of kernel/coq that no example uses changed: the gates' matter, not this script's
+m14 | 1 | the files of kernel/coq that they use are on the freeze lists | a used file of kernel/coq gone
+m15 | 1 | the files of kernel/coq that they use compile | Coq refuses a used file of kernel/coq; no set is judged
+m16 | 1 | sums: every file compiles | Coq refuses an example; coqchk is not run
+m17 | 1 | plants: every file compiles | a file that another one needs runs into the time limit; coqchk is not run
+m18 | 1 | sums: every result proved, on the listed axioms | a result listed under "four" rests on a fifth axiom too
+m19 | 1 | sums: every result proved, on the listed axioms | a result listed under "closed" rests on the four
+m20 | 1 | sums: every result proved, on the listed axioms | a result listed under "four" rests on none
+m21 | 1 | sums: every result proved, on the listed axioms | a result listed under "four" rests on two of them
+m22 | 1 | sums: every result proved, on the listed axioms | Coq prints nothing for a result
+m23 | 1 | sums: every result proved, on the listed axioms | the closed line twice for one result
+m24 | 0 | - | a result listed under "within" rests on none
+m25 | 0 | - | a result listed under "within" rests on two of the four
+m26 | 1 | probe: every result proved, on the listed axioms | a result listed under "within" rests on a fifth axiom too
+m27 | 1 | plants: every result proved, on the listed axioms | a refutation that does not prove the negation of its claim
+m28 | 1 | sums: every result proved, on the listed axioms | a theorem that does not prove its claim
+m29 | 1 | sums: every result proved, on the listed axioms | Coq accepts the file that uses the results and prints a warning
+m30 | 1 | probe: the refused command is refused for its reason | the command after Fail is accepted without that word
+m31 | 1 | probe: the refused command is refused for its reason | it is refused at its line for another reason
+m32 | 1 | probe: the refused command is refused for its reason | the reason is right and the line is another one
+m33 | 1 | probe: the refused command is refused for its reason | two commands after Fail in one file, listed
+m34 | 1 | coqchk accepts them all | coqchk exits 1
+m35 | 1 | coqchk accepts them all | coqchk names a fifth axiom
+m36 | 1 | coqchk accepts them all | coqchk names a recursion with its check switched off
+m37 | 1 | coqchk accepts them all | coqchk's summary is cut short
+m38 | 1 | planted fault refused: a proof left out | Coq accepts one of the script's own faults
+m39 | 1 | planted fault refused: a wrong number | coqc cannot be started for one of them: refused, for another reason
+m40 | 1 | - | --only with one set: every row holds and the verdict is PARTIAL
+m41 | 2 | - | --only with a set that is not there
+m42 | 2 | - | an option that is not there
+m43 | 2 | - | --jobs 0
+m44 | 1 | the list can be read | no list in the tree
+m45 | 1 | every .v file is compiled here or named with a reason | a skip line for a folder without a .v file
+m46 | 1 | every .v file is compiled here or named with a reason | a skip line above a listed folder
+m47 | 1 | the files of kernel/coq that they use are on the freeze lists ; sums: every result proved, on the listed axioms ; plants: every result proved, on the listed axioms | the tier's file of expected axioms names a fifth
+l01 | 1 | the list can be read | a word that starts no line
+l02 | 1 | the list can be read | a result before any set
+l03 | 1 | the list can be read | a file before any set
+l04 | 1 | the list can be read | a result twice in one line
+l05 | 1 | the list can be read | a result twice, under two rules
+l06 | 1 | the list can be read | a file twice
+l07 | 1 | the list can be read | a set's name twice
+l08 | 1 | the list can be read | a logical root twice
+l09 | 1 | the list can be read | a logical root below MKF
+l10 | 1 | the list can be read | a folder's path with ".."
+l11 | 1 | the list can be read | a sha256 in capitals
+l12 | 1 | the list can be read | a tab for a blank
+l13 | 1 | the list can be read | a line ended by CR LF
+l14 | 1 | the list can be read | two plant lines for one file
+l15 | 1 | the list can be read | two fails lines for one file
+l16 | 1 | the list can be read | a skip line without a reason
+l17 | 1 | the list can be read | a set without a file
+l18 | 1 | the list can be read | a claim that starts with two ~
+l19 | 1 | the list can be read | a says line without a number
+t01 | 0 | - | this tree and its list, the stand-in saying yes to everything
+t02 | 0 | - | the refutations of the list are the 45 labelled ones, with the same planted files
+t03 | 0 | - | --lines gives big106's lines as the list has them

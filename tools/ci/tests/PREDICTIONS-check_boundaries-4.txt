@@ -1,0 +1,27 @@
+# Predictions for tools/ci/tests/test_check_boundaries.py, fourth file: headings that a reader sees and the check did
+# not read (P54 to P58, H09), paths that one system takes for another's (P59, P60), and faults that no earlier case
+# had (P61 to P70). Written by the assistant on 2026-12-24, before the first run of these cases; no line changes after
+# it (a correction is a new file). The test reads it after the first three, whose lines stand as they are; the format
+# is theirs. From here on the test also holds the value that check() returns to the outcome.
+P54 | FAILED | rows | after the heading of section 2 a row B098 of a false kind, one blank before its "###"
+P55 | FAILED | rows | the same with three blanks before "###"
+P56 | FAILED | rows | the same as a quotation ("> ### B098 planted")
+P57 | FAILED | rows | the same as a list item ("1. ### B098 planted")
+P58 | FAILED | rows | row B001 with a line "#x" after its last field, then a second Grade, "PROVEN"
+H09 | HELD | - | the heading of section 2 with one blank before it: it still ends row B004
+P59 | FAILED | paths | B003 names `docs/X.md`; the tree has docs/x.md
+P60 | FAILED | paths | B003 names `docs/x.md.`, a dot after the name
+P61 | FAILED | paths | B003 names `docs\x.md`
+P62 | FAILED | paths | B003 names `docs/./x.md`
+P63 | FAILED | input | an HTML comment inside the line of B001's Stop
+P64 | FAILED | stages | B002's Proof again starts "not now: "
+P65 | FAILED | evidence | B002 graded ARGUED alone, its Covers beyond names no file
+P66 | FAILED | evidence | B003, graded DECLARED, without the sha256 of its record
+P67 | FAILED | input | THEOREMS.md's proved table without the delimiter row under its header
+P68 | FAILED | input | the proved table with a last row of one cell
+P69 | FAILED | input | the proved table with its header and delimiter row only
+P70 | FAILED | rows | words, two blanks before them, between B001's heading and its first field
+#
+# Mutants, each a copy of tools/ci with one change, the test run on the copy (not read by the test):
+mutant | OLD | P54, P55, P56, P57, P58, H09, P59, P60 | check_boundaries.py as at commit db1956736eb9, on Windows; on a system that tells the case of letters P59 and P60 hold
+mutant | M13 | P36, P37, P38, P39, P40, P41, P42, P43, P44, P45, P49, P50, P51, P52, P53, P63, P67, P68, P69 | check() returns True where the input cannot be read (exit 0 beside the word FAILED)

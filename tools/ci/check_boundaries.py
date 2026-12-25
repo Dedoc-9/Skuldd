@@ -7,9 +7,11 @@
 #
 # The map. A row is a level-3 heading "### B<three digits> <title>" followed by its seven fields, in this order, each a
 # list item "- <Field>: <value>" whose value may go on over lines that start with two blanks; blank lines may stand
-# between them, and nothing else may (the row ends at the next heading). The fields: Claim, Claimed in, Stop, Kind,
-# Covers beyond, Grade, Proof again. Every level-3 heading of the file is a row's. Prose and level-2 headings may stand
-# between rows. In the Claim field every backtick span is a statement's name: "<folder>.<Module>.<NAME>" (with or
+# between them, and nothing else may (the row ends at the next heading, read as GitHub reads one: up to three blanks,
+# the marks, then a blank or the line's end). The fields: Claim, Claimed in, Stop, Kind, Covers beyond, Grade, Proof
+# again. Every level-3 heading of the file is a row's and starts its line; "###" after blanks or after the marks of a
+# list or a quotation is a fault, since a reader sees a heading there. Prose and level-2 headings may stand between
+# rows. In the Claim field every backtick span is a statement's name: "<folder>.<Module>.<NAME>" (with or
 # without "MKF.") or a bare name that continues the module of the name before it, as in THEOREMS.md's proved table;
 # a Claim that starts with "PENDING " or "STATED " names statements that the proved table does not hold (a statement
 # gated outside this tree, or stated and not proven in it).
@@ -35,7 +37,8 @@
 #             there, in backticks, a statement of the proved table
 #   paths     every backtick span of Claimed in and Covers beyond that reads as a path (no blank, and a "/" or a file
 #             extension of the list EXTENSIONS) is relative, holds no "..", backslash, colon or pattern mark (<, >, *,
-#             ?), and exists under ROOT
+#             ?), and exists under ROOT, each part spelled as its folder lists it (a system that takes "X.md" or "x.md."
+#             for "x.md" gives the same answer as one that does not)
 #   claims    a Claim names only statements of the proved table; a PENDING or STATED Claim names at least one statement
 #             and none that the proved table holds (when a pending statement lands, its row must say what it covers)
 #   coverage  every statement of the proved table is named by the Claim of a row that is not PENDING or STATED
@@ -69,6 +72,8 @@ EXTENSIONS = ('md', 'v', 'py', 'txt', 'c', 'h', 'yml', 'yaml', 'json', 'sh', 'hl
 NON_ASCII = ''.join(map(chr, (0xD8, 0x1EB, 0xF0)))
 ROW_NAMES = ('input', 'rows', 'kinds', 'grades', 'evidence', 'paths', 'claims', 'coverage', 'stages')
 ROW_HEAD = re.compile(r'### (B[0-9]{3}) (\S.*)$')
+HEADING = re.compile(r' {0,3}#{1,2}(?: |$)')     # a heading of level 1 or 2
+BEFORE = ' >*+-0123456789.)'                     # blanks, and the marks of a quotation or a list
 ITEM = re.compile(r'- ([A-Za-z][A-Za-z ]*):(?: (.*))?$')
 CONT = re.compile(r'  (\S.*)$')
 SPAN = re.compile(r'`([^`]*)`')
@@ -162,15 +167,17 @@ def parse_map(text):
     lines = text.split('\n')
     cur = None
     for n, x in enumerate(lines, 1):
-        if x.startswith('#'):
+        if HEADING.match(x):
             cur = None
-            if x.startswith('###'):
-                m = ROW_HEAD.match(x)
-                if not m:
-                    bad.append('line %d: a level-3 heading that is not a row ("### B<nnn> <title>")' % n)
-                    continue
-                cur = {'id': m.group(1), 'title': m.group(2), 'line': n, 'items': [], 'stray': []}
-                rows.append(cur)
+            continue
+        if x.lstrip(BEFORE).startswith('###'):
+            cur = None
+            m = ROW_HEAD.match(x)
+            if not m:
+                bad.append('line %d: a level-3 heading that is not a row ("### B<nnn> <title>")' % n)
+                continue
+            cur = {'id': m.group(1), 'title': m.group(2), 'line': n, 'items': [], 'stray': []}
+            rows.append(cur)
             continue
         if cur is None or not x.strip():
             continue
@@ -268,9 +275,12 @@ def path_problem(root, s):
     parts = [p for p in s.split('/') if p]
     if '..' in parts or '.' in parts:
         return 'holds "." or ".."'
-    if not os.path.exists(os.path.join(root, *parts)):
-        return 'is not in this tree'
-    return None
+    folder = root
+    for part in parts:
+        if not os.path.isdir(folder) or part not in os.listdir(folder):
+            return 'is not in this tree'
+        folder = os.path.join(folder, part)
+    return None if os.path.exists(folder) else 'is not in this tree'      # a link that leads nowhere is listed
 
 
 def check_evidence(ctx):

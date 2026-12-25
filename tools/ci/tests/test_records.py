@@ -19,11 +19,13 @@
 # case run must be predicted. One more case, "gate log rows", holds three counts to one number: the rows
 # tools/ci/check_gate_log.py prints (run on an empty log against this tree), verify_records.py's GATE_LOG_ROWS (the
 # count it requires of every log check verdict) and this test's CHECK_ROWS (the count of the log checks it writes).
+# Two more, "keys once", call each script's reader of a JSON object itself: a key given twice is refused, and an
+# object of many keys does not cost their number squared.
 # What a pass shows: the two scripts hold on honest inputs and turn red, on the named rows, on every plant listed.
 # What it does not show: that the other scripts write the JSON this test writes (their tests and the CI run show that);
 # anything about GitHub's runners beyond the environment values set here; a plant not listed.
 # Last line: "TEST records HELD: n of n cases" (exit 0) or "TEST records FAILED: k of n cases failed" (exit 1).
-# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, in scratch; a proposal until it is reviewed). A
+# THE TWO GATE FORMS (2026-12-14, the ray line's CJ-1 (a) work, on main since its pull request, #12, merged). A
 # folder whose gate.json names the tier "noaxiom" is gated in the fifth form (kernel/coq/gate/gate5.py, its freeze
 # list FROZEN5.txt, its inventory key frozen5_sha256, its outputs out5/, its verdict word GATE5); this test reads
 # such a folder in that form, gate5.py and its FROZEN5.txt in the fixture, its log, inventory entry and record in
@@ -67,7 +69,7 @@ REF = 'refs/heads/main'
 WREF = '%s/%s@%s' % (REPO, WORKFLOW, REF)
 RUN_ID = '1000000001'
 STAMP = '2026-11-18T02:36:44.1360963Z '
-CHECK_ROWS = 15  # the rows tools/ci/check_gate_log.py prints; the case "gate log rows" holds the two scripts to it
+CHECK_ROWS = 16  # the rows tools/ci/check_gate_log.py prints; the case "gate log rows" holds the two scripts to it
 CHECK_VERDICT = 'GATE LOG HELD: %d of %d rows' % (CHECK_ROWS, CHECK_ROWS)
 WIDTH = 58  # the scripts print '  %-58s %s  %s'
 ARGS = ('folder', 'anchor', 'root', 'gate_log', 'gate_check_json', 'toolchain_json', 'inventory_json', 'judge_json',
@@ -395,6 +397,32 @@ def gate_log_rows(fx):
     ok = printed is not None and printed == want == CHECK_ROWS
     return ('gate log rows', ok, 'check_gate_log.py prints %s rows; verify_records.GATE_LOG_ROWS is %s; the fixture '
             'counts %d' % (printed, want, CHECK_ROWS))
+
+
+def keys_once(script):
+    """The case "keys once": the script's reader of a JSON object finds a key given twice, and compares two keys at most
+    ten times for each key on an object of 2000 (with each key compared with every other, one of 60000 keys, in a file
+    under the size limit, took most of a minute)."""
+    class Key(str):
+        compared = 0
+        __hash__ = str.__hash__
+
+        def __eq__(self, other):
+            Key.compared += 1
+            return str.__eq__(self, other)
+    spec = importlib.util.spec_from_file_location('%s_keys_once' % os.path.basename(script)[:-3], script)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    n = 2000
+    got = mod.no_duplicates([(Key('k%d' % i), i) for i in range(n)])
+    count = Key.compared
+    try:
+        mod.no_duplicates([('b', 1), ('a', 2), ('b', 3), ('a', 4), ('c', 5)])
+        said = 'nothing'
+    except ValueError as e:
+        said = str(e)
+    ok = len(got) == n and got['k7'] == 7 and count <= 10 * n and said == 'a key is given twice: a, b'
+    return ('keys once', ok, '%s: %d comparisons for %d keys; a, b twice: %s' % (os.path.basename(script), count, n, said))
 
 
 def edit_record(path, **changes):
@@ -765,6 +793,7 @@ def main():
 
         # Addendum 5: a log check verdict must count exactly check_gate_log.py's rows (verify_records.GATE_LOG_ROWS).
         results.append(gate_log_rows(fx))
+        results += [keys_once(RUN_RECORD), keys_once(VERIFY)]
         d = planted('V42')
         edit_record(rec(d, F), gate_check_verdict='GATE LOG HELD: %d of %d rows' % (CHECK_ROWS - 1, CHECK_ROWS - 1))
         vr('V42', d)
@@ -822,6 +851,54 @@ def main():
                 vr('V49', d)
             finally:
                 os.chmod(bad, 0o700)
+
+        # Addendum 11: run_record.py's clean row on changes that git diff does not list (each asks that it lists none).
+        rel = 'kernel/coq/%s/gate.json' % G
+
+        def hidden(cid, setting, change):
+            r = os.path.join(tmp, cid.lower())
+            shutil.copytree(fx.repo, r)
+            fx.git('update-index', '-q', '--refresh', cwd=r)
+            fx.git(*setting, cwd=r)
+            change(os.path.join(r, *rel.split('/')))
+            shown = fx.git('diff', '--name-only', 'HEAD', '--', cwd=r)
+            out = os.path.join(outs, cid + '.json')
+            case(cid, 'run_record', fx.rr_args(F, out, root=r), fx.env(), lambda code: (
+                ['git diff lists the change: %s' % shown[:80]] if shown else [])
+                + (['a record was written'] if os.path.lexists(out) else []))
+        hidden('R38', ('update-index', '--assume-unchanged', rel), lambda p: write(p, read(p) + b' '))
+        hidden('R39', ('update-index', '--skip-worktree', rel), lambda p: write(p, read(p) + b' '))
+        hidden('R40', ('update-index', '--skip-worktree', rel), os.remove)
+        hidden('R41', ('config', 'core.autocrlf', 'true'), lambda p: write(p, read(p).replace(b'\n', b'\r\n')))
+
+        # Addendum 12: verify_records.py's shared values, GITHUB_ values and conditions, each changed alone.
+        def edited(cid, folders, changes, **over):
+            d = planted(cid)
+            for f in folders:
+                edit_record(rec(d, f), **changes)
+            vr(cid, d, **over)
+        for cid, key, value in (('V50', 'tree', '0' * 40), ('V51', 'kernel_tree', '0' * 40),
+                                ('V52', 'workflow_blob', '0' * 40),
+                                ('V53', 'base_image', BASE.split('@')[0] + '@sha256:' + '0' * 64)):
+            edited(cid, [F], {key: value})
+        edited('V54', fx.folders, {'repository': 'other/repository'})
+        edited('V55', fx.folders, {'ref': 'refs/heads/other'})
+        for cid, name, honest_json in (('V56', 'judge_json', fx.judge), ('V59', 'inventory_json', fx.inventory),
+                                       ('V62', 'toolchain_json', fx.toolchain)):
+            obj = json.loads(read(honest_json).decode('utf-8'))
+            for k, change in enumerate(({'schema': obj['schema'][:-1] + '2'}, {'held': False},
+                                        {'verdict': obj['verdict'].replace(' HELD: ', ' FAILED: ')})):
+                c = 'V%d' % (int(cid[1:]) + k)
+                vr(c, recs, **{name: fx.put('%s/changed.json' % c, json_bytes(dict(obj, **change)))})
+        j65 = fx.judge_obj(fx.inv_digest, files=[(WORKFLOW, fx.workflow_sha)] + [(GATE4, fx.gate4_sha)] * 2)
+        edited('V65', fx.folders, {'judge_digest': j65['digest']},
+               judge_json=fx.put('V65/judge.json', json_bytes(j65)))
+        edited('V66', [F], {'gate_verdict_line': '%s GATE4 HELD: 0 of 0  [anchor %s]' % (fx.name[F],
+                                                                                    fx.frozen[F][:16])})
+        edited('V67', [F], {'gate_check_verdict': 'GATE LOG HELD: %d of %d rows' % (CHECK_ROWS + 1, CHECK_ROWS)})
+        d = planted('V68')
+        write(rec(d, F), read(rec(d, F)).ljust((1 << 20) + 1))
+        vr('V68', d)
 
         # Addendum 7: --out inside --dir spelled as Windows' volume GUID path (a leading "//" on POSIX).
         d = planted('V46')

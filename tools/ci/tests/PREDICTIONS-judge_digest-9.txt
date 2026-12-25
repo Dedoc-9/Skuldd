@@ -1,0 +1,16 @@
+# Predictions for tools/ci/tests/test_judge_digest.py, ninth round: cases W01-W03.
+# Written by an agent (Claude Opus 5.6) on 2026-12-24 (UTC), before any run of these cases; its sha256 was recorded
+# outside the tree then, and no prediction changes after it. The format and the outcomes are those of
+# PREDICTIONS-judge_digest.txt.
+# Why a ninth round: the judge gains the required group plant-reasons, kernel/coq/PLANT-REASONS.tsv, the list that row
+# 16 of tools/ci/check_gate_log.py holds the printed end of each planted copy's refusal to. A change to the list
+# changes what a gate job's log must say, so it moves the digest as a change to EXPECTED-CI-LIBRARIES.txt does.
+# C01 and C02: with nineteen groups the judge prints 22 rows without --expect and 23 with it; the test counts them from
+# its own table of the groups (SINGLE holds the new path). Its own listing of the judge files (C01, C03, C05) takes the
+# list too.
+# W01: the expected-digest row must name a new digest.
+# A mutant, the judge without the group's one line in GROUPS, is predicted to fail C01, C02, C03, C05 and W01-W03 and
+# no other case (a comment: the test does not read it).
+W01 | FAILED expected digest | one byte of kernel/coq/PLANT-REASONS.tsv changed
+W02 | FAILED group plant-reasons | kernel/coq/PLANT-REASONS.tsv removed
+W03 | USAGE | --json kernel/coq/PLANT-REASONS.tsv of a fresh copy: exit 2, no verdict line, its bytes as they were

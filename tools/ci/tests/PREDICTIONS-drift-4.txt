@@ -1,0 +1,9 @@
+# Predictions for tools/ci/tests/test_drift.py, fourth file. Written by an agent (Claude Opus 5.6) on 2026-12-25
+# (UTC), each line before its case first ran in this test; no line changes after that run. Readers of the script's
+# last change had tried such forms by hand, on the script as it was and with a repair, so the outcomes were known.
+# The form and the fixture are the first two files'. The script as it was gives another outcome for each case.
+E13 | 0 | - | HELD | DRIFT LINE verdandi | - | H01 with a sentence that holds an arrow (-->) in the list of changes
+E14 | 1 | D1 | FAILED | is no note of the form | - | a re-pin note in a numbered list, its commit not in the origin
+E15 | 1 | D1 | FAILED | is no note of the form | - | the same note in italics, an underscore before it
+# The fixture gains a copy of the origin, "grafted", whose info/grafts gives c0 the side branch's commit as a parent.
+E16 | 1 | D4 | FAILED | 1 commit(s) the branch lacks | - | P11 against the clone "grafted"

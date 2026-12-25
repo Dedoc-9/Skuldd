@@ -1,0 +1,9 @@
+# Predictions for tools/ci/tests/test_inventory.py, thirty-fourth file: no new case. Written by an agent (Claude Opus
+# 5.6) on 2026-12-24 (UTC) for the tree that holds two changes of that day: the rows of PREDICTIONS-inventory-25.txt
+# and those of PREDICTIONS-inventory-30.txt. Form as in PREDICTIONS-inventory.txt.
+# test_inventory.py lists this file in SUPERSEDING. R35's new folder says "generatd" for "generated", so its script
+# nw32/gen.py is one that no gate.json names, and the row on generated files refuses that too. Written before R35 had
+# run with that row. Every other case of the two changes is predicted as its own file says.
+R35 gate-json-generated-misspelt: as in PREDICTIONS-inventory-25.txt, with the row on generated files
+  FAIL gate.json files: every key is a known word
+  FAIL generated files: a gate.json names each one, and each script

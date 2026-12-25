@@ -1,0 +1,13 @@
+# Predictions for tools/ci/tests/test_check_manifests.py, third file. Written by an agent (Claude Opus 5.6) on
+# 2026-12-25 (UTC), each line before its case first ran in this test; no line changes after that run. Readers of the
+# script's last change had tried such trees by hand, on the script as it was and with a repair, so the outcomes were
+# known. The form is the first file's. The script as it was gives another outcome for each case, but where a line
+# above the case says otherwise.
+H19 | HELD | - | - | - | H01 with a table row that gives PROVENANCE.md, which needs none, other bytes
+H20 | HELD | - | 1 changed and listed | - | H13, words in round brackets after the path in its second row
+H21 | HELD | - | - | - | an added file, its row giving its sha256 in backticks
+S11 | RED | M5 | its last table row | - | H02 and a later row, words in brackets after its path, giving other bytes
+S12 | RED | M5 | its last table row | - | a row that gives other bytes, the right ones in a comment on its line
+H22 | HELD | - | - | - | H01 with a sentence that holds an arrow (-->)
+# L08 fails on the script as it was too: no earlier case had a fence of tildes, so nothing noticed that form gone.
+L08 | RED | M4 | hides rows from a reader | - | H03, its reason row inside a fence of tildes

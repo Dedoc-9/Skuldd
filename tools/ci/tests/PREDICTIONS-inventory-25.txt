@@ -1,0 +1,53 @@
+# Predictions for tools/ci/tests/test_inventory.py, twenty-fifth file: the four rows on the gate.json files' keys and
+# plants, the FROZEN.txt files and the counts THEOREMS.md gives. Written by the builder (the assistant, Opus 5.6) on
+# 2026-12-24 (UTC), scratch, before any of these cases first ran; its sha256 was recorded outside the tree before that
+# run. Form as in PREDICTIONS-inventory.txt.
+# Why: a reading of the gate's scripts on 2026-12-24 found four faults that stopped nobody: a gate.json key that no
+# script reads (a misspelt "generated"), a folder with no plant, a FROZEN.txt that no longer fits its files, and a
+# number of gate rows or plants in THEOREMS.md that is not the one gate.json gives.
+# This file names no earlier case and is not in SUPERSEDING: every earlier case is predicted to fail the rows its own
+# file names and no other, though the inventory prints four rows more.
+# "The new folder" is nw32, which the test makes: three .v files, one of them generated, two plants, the deps f32 and
+# p32, a FROZEN.txt, and its rows in ANCHORS.md and THEOREMS.md. Its gate would count 38 rows. All of it is true, and
+# its lists are made after the change, but for what the case's line says.
+
+R34 gate-json-unknown-key: kernel/coq/f32/gate.json gains the key "comment"; every list that names it renewed
+  FAIL gate.json files: every key is a known word
+R35 gate-json-generated-misspelt: the new folder's gate.json says "generatd"; its Gate cell 37 of 37, as its gate says
+  FAIL gate.json files: every key is a known word
+R36 gate-json-plant-key-misspelt: one plant of the new folder has the key "test" for "text"
+  FAIL gate.json files: every key is a known word
+R37 gate-json-no-plants: the new folder's gate.json has no "plants", the folder no plant file; its Gate cell 36 of 36
+  FAIL gate.json files: every one names a plant
+R38 gate-json-plants-empty: the new folder's gate.json has "plants" {}, the folder no plant file; Gate cell 36 of 36
+  FAIL gate.json files: every one names a plant
+R39 statement-changed-after-freeze: rti32/RTI32_Statement.v gains a comment; every FROZEN4.txt and anchor renewed
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R40 mirrored-statement-changed: the same for f32/F32_Statement.v and its copy; only Verdandi's FROZEN.txt files list it
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R41 frozen-txt-one-digit: the last digit of the sha256 in the new folder's FROZEN.txt is another
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R42 frozen-txt-one-blank: one blank, not two, between the sha256 and the path in the new folder's FROZEN.txt
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R43 frozen-txt-line-lost: the new folder's FROZEN.txt holds its comment and no line for the statement file
+  FAIL FROZEN.txt files: every listed file holds its sha256
+R44 gate-cell-without-count: f32's Gate cell in THEOREMS.md says "held"
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R45 gate-cell-off-by-one: the new folder's Gate cell says 37 of 37, the count of a run given no anchor
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R46 plant-taken-out: the new folder's gate.json names one plant, not two; its Gate cell still says 38 of 38
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R47 count-item-off-by-one: at the end of THEOREMS.md the item "- `f32`, 20 of 21: its gate."
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R48 count-text-rows-off-by-one: there, "For `f32`, none of the 21 counted rows is for another folder."
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R49 count-text-plants-off-by-one: there, "For `f32`, none of its 5 plants is labelled.", broken over two lines
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R50 count-table-rows-off-by-one: there, a table Folder, Counted rows, Plants with f32's 21 and 4
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+R51 count-table-plants-off-by-one: the same table with f32's 20 and 5
+  FAIL THEOREMS.md: gate rows and plants as gate.json counts them
+E35 new-folder: the new folder, all of it true
+  HELD
+E36 true-counts-in-every-form: at the end of THEOREMS.md, f32's 20 rows and 4 plants as an item, a text and a table
+  HELD
