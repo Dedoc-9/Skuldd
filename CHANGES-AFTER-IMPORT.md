@@ -3464,3 +3464,100 @@ with its sha256.
 | `tools/ci/inventory.py` | a96baf5b76e9bd3932f3382908556656a32363f23807edf5256b6b7b88078643 | 85f3de26ec6704181968f14e4ff464625156b6d10e84b71d89411b729a4eaec1 |
 | `tools/ci/tests/test_check_gate_log.py` | 2d37f735b8709402f43527956a94d66e9e213f43343482dbb8d9642de78db3b7 | 065afef78cda2fbbf62c19c0245a435235f7b3b5c9733c0c67526aebacd72224 |
 | `tools/ci/tests/test_inventory.py` | 6c252363a24a368860d8ac588e8b6f52afcb38ef19751150dcc00e4acfddebd7 | 37e9ff09c11c608394a6e77dc926e48978171cfc9bb1435730b84a354aebe727 |
+
+## Corrected forms of exp32, log32, sin32 and cos32: the folder `kernel/coq/raise32` (2026-12-25)
+
+Under the owner's rulings RL-4 (a) and NM-2 (a) of 2026-12-24. Adds the gated folder `kernel/coq/raise32/` (tier
+flocq4). No statement or frozen file changes: the four published functions and their statements keep their bytes.
+
+- `Steps.v`: the expressions `exp32d`, `log32c`, `sin32c` and `cos32c`; `RAISE32_Statement.v`: RAISE32, about these
+  expressions computed with Flocq's IEEE 754 binary64 operations. On the stated ranges of binary32 x each result is a
+  finite binary32 number beside the true value, and it is the nearest one wherever the true value is clear of the
+  points halfway between two binary32 numbers. If every input of the ranges is clear, every result is the nearest
+  number; that every input is clear is measured outside this tree, not proved. `FROZEN.txt` carries the sha256 of both
+  files, computed by the owner before the parts that version 2 adds were proved;
+- the other files of the folder: the proof, the identity check, the gate's configuration, the freeze list, and sixteen
+  plants with their generator;
+- `docs/engineering/RAISE32.md`: what is proved, how, what it does not show, how many inputs the published four get
+  wrong, and earlier work;
+- `THEOREMS.md`: the folder's rows; `kernel/coq/ANCHORS.md`: its row; `BOUNDARIES.md`: five new rows, and two older rows
+  that said of the published four that nothing was known; and the places in the other documents that name the function
+  to use where the nearest number is wanted;
+- `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the sixteen plants, and why each is refused;
+- `tools/ci/tests/`: the predictions for the tree with this folder, and the two test files that list them. In
+  `test_inventory.py` the plants that append a sentence to log32's statement file now renew every freeze list that names
+  that file; until now only log32's own list did, and this folder's list is the first other one.
+
+What ran, on one host: the folder's gate with `--recheck`, against the owner's sha256 of `FROZEN4.txt`, held 241 of 241
+(MEASURED). A run before it had failed one row of 240: one plant was refused at another line than `gate.json` named,
+since the proof left a bound to be inferred; the bound is written out now. `THEOREMS.md`, `BOUNDARIES.md`,
+`kernel/coq/ANCHORS.md`, `kernel/coq/PLANT-REASONS.tsv`, the folder's `FROZEN.txt` and the four files of
+`tools/ci/tests/` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+before the push. The tables list each new or changed file with its sha256.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/RAISE32.md` | b219c7c85be07f9d888733f8acb1862ea5126d8eac0bb5be84961622366eef1b |
+| `kernel/coq/raise32/CosGoals.v` | f70dd4add210ec6d5ad91e3f1c37bc1b84d0b69741689b47468f8c32fe5b471a |
+| `kernel/coq/raise32/CosProof.v` | f93731753d5bd17bff412dab6a814387e692e1e26a355eb223f6ca5bffd8469d |
+| `kernel/coq/raise32/ExpBound.v` | e8b33866b5e85bf026ca4682eebd69eb8c7a260d4847d40e39bd817d89e55c2b |
+| `kernel/coq/raise32/ExpGoals.v` | eb189e3023a5b0e2a980c843a2df5384e9b8be1f7c6ab74456c1c2ca3f851d8e |
+| `kernel/coq/raise32/ExpProof.v` | 604d83e99d51a029dedb1a2b6de6997854599f440f1701ec56e0aa9a788e1a62 |
+| `kernel/coq/raise32/ExpReduce.v` | c4fcb6148bb85fb8e1e6e30b894986c2734776034a9734114e65f571cd3ddbd3 |
+| `kernel/coq/raise32/ExpSums.v` | a133ce0b8ee57797204bf892f673b470834857e78d73c8b94c0116c05fe70d25 |
+| `kernel/coq/raise32/FROZEN.txt` | 688a3e61f2777f1bb4a8f98574cbf08a9220ab01f88a8e4e4174f2ef7127c835 |
+| `kernel/coq/raise32/FROZEN4.txt` | 81757760b41ea0939de8c8cbc8faabab833bc137105e9d16905f7fca040d89ed |
+| `kernel/coq/raise32/Final.v` | 362726d66b4548fcd8ffe1ba2f8b585912d906dd0f061780ec5c08fa8aa44c4e |
+| `kernel/coq/raise32/Identity.v` | 457c29df8b86e42bcc86b4fddba9f55afcee09ae6e6c95d688de5951443633b9 |
+| `kernel/coq/raise32/Lands.v` | a25d3bf4a1237f3c9ebbdb1157bddae70bf4772ea778e87bede5a173ded45709 |
+| `kernel/coq/raise32/Link.v` | 6d950b9c709c4c338b902ef3420a521b43ac3d210bee07cebfb6b2609a696a57 |
+| `kernel/coq/raise32/LogErr.v` | 552a01d13e5e343aa0b61114908bd4988f83586f1324272ac2915036e06046a6 |
+| `kernel/coq/raise32/LogGoals.v` | 7a330717a965ce5665cd4f4fba649ae8a70e81f945fbf60c357a4ea2e06d3b71 |
+| `kernel/coq/raise32/LogParts.v` | d5ad82fef0f877a980bbb3ad3650e3b6a8eb4ffac14f562e939d0f2fa5f901d9 |
+| `kernel/coq/raise32/LogProof.v` | 063e414e8c5d60c967dcba00cbabca53a8d91a82af03006077cefb9a982ec866 |
+| `kernel/coq/raise32/LogSums.v` | f9a6213b3347893bc476c9c0e2683c5905fc16a90ae83cb41a22902dcf4a2c26 |
+| `kernel/coq/raise32/OneRound.v` | de4d8c96472fa3f2a7bf9e3ebffe6545cee3c8ebd81fd84c3eab12de46f1c64f |
+| `kernel/coq/raise32/RAISE32_Statement.v` | fc956eed16c2b363c10eae264a30941486e791364561d1ee934d478eb06e6fc0 |
+| `kernel/coq/raise32/Round64.v` | 2d6409421bace8deff20a92745d539bddbd6d82bff0b4c0f330b7c362f80e7f0 |
+| `kernel/coq/raise32/SinGoals.v` | 1b83ac2120cfac1a2ffa64cbb7c36a571e8a836f530120f826d5eae123eb3d9a |
+| `kernel/coq/raise32/SinProof.v` | 524ab53df7e21e081fc03d6f03e3dea87ccb7f8298453c7b779efc22f5c69e3a |
+| `kernel/coq/raise32/Steps.v` | e1d2f687f98924145759d096f7e59aee34804f2f41a8783dd82c8e65a13e550f |
+| `kernel/coq/raise32/Sums.v` | c518c1a062cc7486fa0b23487b7c6491c698a2b4057d59541e7b476227399611 |
+| `kernel/coq/raise32/TrigCore.v` | 7f979327e12171a5cb6b7e14324882d8faeff0ca862792b7581e3c9194c635d9 |
+| `kernel/coq/raise32/TrigPoly.v` | c7d532dab0a4aec8141d0f1c4d58bf090581db79a6a62d6b9c01b800635094e8 |
+| `kernel/coq/raise32/TrigSums.v` | a18aed16299004ed61e0fe33ee52fd5a7a5985231508743a7ab1b9378feb87d4 |
+| `kernel/coq/raise32/Walk.v` | 89dbb7223b77dd79d4c49aee9764814e954731457791ed24d7f419d2ba8bd580 |
+| `kernel/coq/raise32/gate.json` | ee4deff41e9bd2aaf0061fdf640d8610a0192cfae1ed799b1c8538232474183c |
+| `kernel/coq/raise32/plants/Final_admitted_top.v` | 026318691ab9b8c73297b7d7b03fe2451f4e11cc86dce32d4e528b0056d2c75c |
+| `kernel/coq/raise32/plants/Final_guard.v` | d2359ffb3b38ba1939d98e2a59b90216a406f232a67c544d308978e726353202 |
+| `kernel/coq/raise32/plants/Final_other_statement.v` | ec873ebb98f4b3c1a9ede49bcf708c0ff06f73b40dafd70d87bd719c75a2a94a |
+| `kernel/coq/raise32/plants/LogProof_axiom_bound.v` | 767c412d476bbd9627831de17dcfff52d5f9db955f78ce0a212634405b9449f2 |
+| `kernel/coq/raise32/plants/LogSums_no_step.v` | 3fca37db29c91209c8dcf0f969e09a711de9f7d09118f94d9069129647fc36e9 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_any_input.v` | 02fce563abc56c85e547a135f7bfa5bb282b6358190b58b91f0cdbebba615638 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_clear_three.v` | 20c16694ce7ab7a499e65fb465f73e26519cad98ef1639b0fdfc17643a618ce4 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_ends_early.v` | 4628d2dd635f331b85a43678cdc5b2b15d74514b9ad8c8a95e755c37bafa55b8 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_lands_half.v` | 9a6f8038c0a9b704dc31caebc4e35385c16873e037170983a65f5489e8e84957 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_no_clear.v` | edead678c9d63a425d7519dc0044b095551c565e9d350d20eab1002d5b10674a |
+| `kernel/coq/raise32/plants/RAISE32_Statement_round_down.v` | 6e935089eaa8e839ad2dc5ed9f70244fabe232d5bb090d54418991036b69728e |
+| `kernel/coq/raise32/plants/RAISE32_Statement_small_wide.v` | 8920bb51562cf22998605b4769c6775e8686cfc36ae33202734358c64c70f523 |
+| `kernel/coq/raise32/plants/Steps_exp_list.v` | c8f43f98b19b87a6b3d9fa0e2c40200e6b8011410d2cf5337cf4a3837d3ae00a |
+| `kernel/coq/raise32/plants/Steps_log_list.v` | ad3a4b0aa3d2f934bdd8230e1c8508cd451c43ffb203c025e7f93bda64a85ea7 |
+| `kernel/coq/raise32/plants/Steps_sine_sign.v` | 5fb989fced4e78493560edfde7728bb65acb4a200be60d6a16edaf33837588b9 |
+| `kernel/coq/raise32/plants/Sums_root_down.v` | 188abb495b95eef58020315511b7cfec7097e24ab9f36f504d4a471db9eea701 |
+| `kernel/coq/raise32/plants/make_plants.py` | 57058babb4a27812c24b133f33b502cb5d52ac402c08b06030ee0107b09bd23a |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-21.txt` | 8cefb3ae6b6c8859267fe349442c2c029b53855260f41fee3838367b771c3a6e |
+| `tools/ci/tests/PREDICTIONS-inventory-38.txt` | 4ac8501e24c5ad6c4170ff630d26537d7833d8bb437481b80e04793d2e480cd2 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | cc766da8a41ae0200009872e485804dda3583a375b66126030c1363b8d3b29bc | b4fb0b00308e3a2db2d3776b8720b6a94d16d2d04ae1ccc9c2e3d42438807766 |
+| `README.md` | 63e88e69e9ef31d27e78eb9f121985e9960ca01b4550bf3dfa91032e98e113cb | b7b62142cb48dc1e9bbc7adcd72b33799da4f40b40b45b14db1189039ec41ce4 |
+| `THEOREMS.md` | 5d5e5c06dc9143b04245c79d9c6dda5f181878b5fa6e46477972fca81b806c47 | 70036cfc133ba2dbecc708500488a32e17bd1e5283391414b18a8726c876e86b |
+| `docs/GUARANTEES-LEDGER.md` | 923c1afc8425327b4c9bd8ee1fe030233d9dc33b7e5a877bb3fbfc1c3dee2ad2 | a36fe1380056e27f4c81faa8ff1f72fd4be1ab79de9fa076522d060b3b94501a |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 777524ba6a618ef92f54f9392c179ba18d3b21aedf5458edf6e483935c6e7f11 | e4d3cc3aeb324ed2da1fe7e82ff8d220f5109f36259c543163aface2d6b18353 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 35f2870dd5c5b0a28448279eed570839dcdc3ef80fa27067b8a00efa146951f2 | 1be9b585ea9fb319552cc96c325fdc5b9b524ea8c73646865e526e30945d76bd |
+| `kernel/coq/ANCHORS.md` | c6e89940c4b7e05d12c7cb2ebd0729763f15dfc0c3d26f6aab619ab02013d17c | a6efcf42c9f8d4d4461c5d85eb6f7edf5ccde1822914fb7f7fb1584fba81b85a |
+| `kernel/coq/PLANT-REASONS.tsv` | b549e3b3040c74da5e1cd4888f0c28bc18182ad47c2c9d6cfd9664969fa6a078 | 86ab6f594e96629b5f4451181eac2a50f9295514356d087210e15850c2127006 |
+| `kernel/notes/LIMITATIONS.md` | 1d8678bd872db2bbc0c60e639a0989acc3c846032d59da0d7be30c07caea571d | 0fe69174ed52b9e98fb1380a8a243a10a3f99d83b54416599a073d0d3b0c805d |
+| `tools/ci/tests/test_check_gate_log.py` | 065afef78cda2fbbf62c19c0245a435235f7b3b5c9733c0c67526aebacd72224 | 6c0baec07aa9acac7639c3c97b7c4a90f6da1c690804f3a177ae4b99bff62db0 |
+| `tools/ci/tests/test_inventory.py` | 37e9ff09c11c608394a6e77dc926e48978171cfc9bb1435730b84a354aebe727 | b4be4e77da0362b0d1c16b459c4a1661f36592fec1a82baa2f8f788e20f86d6c |

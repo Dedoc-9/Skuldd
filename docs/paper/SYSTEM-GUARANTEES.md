@@ -358,14 +358,15 @@ copied.
   binary32 functions exhaustively (bivariate ones on known hard cases), and has functions in GNU libc
   (core-math.gitlabpages.inria.fr). Its page lists proofs on paper for ten of its binary64 functions, and parts of two
   are being proved in Coq (P. Zimmermann and W. Lee, talk of August 2026). RLIBM approximates the correctly rounded
-  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials and,
-  by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc aims at
-  correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision function, in
-  four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the functions here that
-  are proved faithful only; `sqrt32` (`sqrt32cr`), `rsqrt32` (`rsqrt32cr`), `dxsqrt32`, `hypot32c` and, given the finite
-  check CRQ_CLEAR, `sincos32c` are proved nearest, ties to even. This kernel's bit-level rules for NaN, zero signs and
-  intermediates, for the turns kernel, are a law that is stated and measured, withheld from this tree and not proved in
-  it.
+  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials
+  and, by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc
+  aims at correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision
+  function, in four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the
+  functions here that are proved faithful only; `sqrt32` (`sqrt32cr`), `rsqrt32` (`rsqrt32cr`), `dxsqrt32`, `hypot32c`
+  and, given the finite check CRQ_CLEAR, `sincos32c` are proved nearest, ties to even; the four functions of `raise32`
+  only where the true value is clear of a halfway point, which is measured, not proved, of every input. This kernel's
+  bit-level rules for NaN, zero signs and intermediates, for the turns kernel, are a law that is stated and measured,
+  withheld from this tree and not proved in it.
 - **Rounding proved by machine.** Others go further than this kernel. Every function that is proved faithful only here
   (`exp32`, `log32`, `sin32`, `cos32`) is proved correctly rounded in Lean 4 by Mathri (github.com/lifthrasiir/mathri:
   four rounding modes; C is printed from the proved programs; lists of hard cases are assumed, and an optional build

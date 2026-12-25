@@ -315,7 +315,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Stop: SIN32 covers |x| <= SMAX and COS32 |x| <= CMAX, in radians, with no reduction of the argument; LOG32 covers
   0 < x < 2^128; each result is a faithful rounding, and which of the two neighbours comes back is not stated
 - Kind: input class
-- Covers beyond: no native program, exhaustive sweep or backend of these functions exists
+- Covers beyond: this tree holds no native program, exhaustive sweep or backend of these functions
   (`kernel/notes/LIMITATIONS.md`); outside the domains their graphs can be far off: at x = 8 sin32's gives about -4.3
   (sin 8 is about 0.99) and cos32's about -0.008 (cos 8 is about -0.146), and log32's gives about -13731 at 0; inside
   the domains each misses the nearest binary32 number at some input (MEASURED, `kernel/coq/sin32/gate.json`,
@@ -329,8 +329,9 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Claimed in: `THEOREMS.md`, `kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md`
 - Stop: proved about Coq graphs only: no IEEE-level statement, native program, exhaustive sweep or backend
 - Kind: layer
-- Covers beyond: nothing (`kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md` section 1)
-- Grade: NOT_MEASURED
+- Covers beyond: in this tree nothing (`kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md` section 1); outside it
+  a sweep of every input of the ranges found where they miss the nearest number (MEASURED, row B162)
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: later: IEEE correspondences for the three are proposed in the ledger, none drafted
 
 ### B032 sin32, cos32 and log32: the model
@@ -1874,3 +1875,65 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99)
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B158 RAISE32: the nearest number only where the value is clear
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/RAISE32.md`
+- Stop: that every input of the four ranges is clear is a condition of the statement's last part, RAISE32_CLEAR, not a
+  theorem; without it each result is one of the two binary32 numbers beside the true value
+- Kind: input class
+- Covers beyond: two programs with whole-number arithmetic measured how far the true value lies from the nearest halfway
+  point, on every input of the ranges but the smallest ones and x = 1 for ln, where an argument stands in: each is clear
+  (MEASURED outside this tree, 2026-12-23, and ARGUED, `docs/engineering/RAISE32.md`, which gives the four closest)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a theorem for every input needs a walk over the numbers halfway; none is drafted for these four
+
+### B159 RAISE32: inputs outside the ranges
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/RAISE32.md`
+- Stop: nothing is stated of the four functions for inputs outside the ranges, infinities or NaN, nor of the sign of a
+  zero result; the expressions test no range, and outside it the result can be wrong
+- Kind: input class
+- Covers beyond: for exp, every binary32 number above the range has its true value past the overflow threshold and every
+  one below it under half of the smallest binary32 number, so the nearest answers are an infinity and 0 (GATED,
+  `raise32.RAISE32_Statement.RAISE32`, its part RAISE32_ENDS); that `exp32d` gives them is not stated
+- Grade: GATED
+- Proof again: later: a statement on 32-bit patterns, with a range test, is not drafted
+
+### B160 RAISE32: from the IEEE operations to a program's text
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAISE32.md`
+- Stop: no statement says that a program's text performs these operations, in this order, on these constants
+- Kind: layer
+- Covers beyond: no theorem, and no program text of the four functions in this tree; the authors ran texts of them
+  through C99 and Rust outside it (NOT_MEASURED here)
+- Grade: NOT_MEASURED
+- Proof again: later: the printers of row B015
+
+### B161 RAISE32: trust in computations
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAISE32.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001); the lists of constants and the polynomials' errors are proved by
+  computations in whole numbers, run by vm_compute when the proof is compiled and checked again by coqchk
+- Kind: trust
+- Covers beyond: the folder's gate rechecks every module with coqchk and refuses sixteen plants, two of them with one
+  number of a list changed (MEASURED on 2026-12-24, one console kept outside this tree, sha256
+  74295097edb868d42900cde8837c40f897b380ce6c38cb1c36953ee3e1853d92)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B162 The published exp32, log32, sin32 and cos32: faithful, not always the nearest number
+- Claim: on their ranges exp32 misses the nearest binary32 number on 1,714 inputs, log32 on 383, sin32 on 144 and cos32
+  on 15,688, and on no others
+- Claimed in: `kernel/notes/LIMITATIONS.md`, `docs/engineering/RAISE32.md`
+- Stop: no statement says it; programs of the authors, which are not in this tree, compared the functions with two
+  integer judges on every input of the ranges
+- Kind: trust
+- Covers beyond: the counts (MEASURED on 2026-12-23; four consoles of that day and the next, kept outside this tree,
+  sha256 392754855182d4052be55e85e2722843b95cc014d9306d03f3bbf51d6cf56828,
+  f99b78fa0c9ebb6f8007d7787c9069e5e3b87e42d9a5d19e9e1c9c89a4b10db2,
+  a395eb6d2846998dd27c9f201616432016d137feeea0d068c0e7b6415205c437 and
+  ec8546d0cf4484333959dc783a77eda0a56d1b4cb9e51dda02032991522327b3); that the judges' bounds on
+  their own errors are right (ARGUED outside this tree)
+- Grade: MEASURED, ARGUED
+- Proof again: never: correct rounding is not claimed of these four; the functions of raise32 stand beside them

@@ -82,6 +82,7 @@ folder's file that the closing theorem does not load says nothing about that the
 |`sincos32j`|101|74|14|19|8|0|9|10|
 |`hypot32c`|139|100|42|72|8|11|10|10|
 |`rsqrt32cr`|78|19|1|10|28|11|10|10|
+|`raise32`|241|144|68|96|54|17|16|10|
 |`rayline7`|28|0|0|0|8|0|3|17|
 |`rayline7s`|34|8|0|4|8|0|1|17|
 |`rayline7w`|36|8|0|4|8|0|3|17|
@@ -135,6 +136,7 @@ is not in this tree is named by its sha256 where one is recorded.
 | 2026-12-18 | `sincos32j` | not in this tree: `43f40b309ae792ad8611e790f3faa5e7a9b832a9895a7c8eab57ed3a10989b44` |
 | 2026-12-24 | `hypot32c` | not in this tree: `2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a` |
 | 2026-12-25 | `rsqrt32cr` | not in this tree: `8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99` |
+| 2026-12-24 | `raise32` | not in this tree: `74295097edb868d42900cde8837c40f897b380ce6c38cb1c36953ee3e1853d92` |
 | 2026-12-14 | `rayline7`, `rayline7s`, `rayline7w` | `kernel/records/rayline7/consoles/s12-g5-run1.txt` |
 | 2026-12-15 | `cubicsign` | not in this tree: `c9ab8db47969fab1fb838e706dbf34dec7da71561a6d4d6f09515faeb865fa66` |
 | 2026-12-16 | `cubesum7` | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
@@ -177,6 +179,7 @@ that differed from this tree only in files those gates do not judge. `kernel/rec
 | `sincos32j` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | `sincos32j/SINCOS32_CR_Joined_Statement.v` | `sincos32j.Closed.sincos32_cr_joined_of_clear_holds` | 101 of 101 |
 | `hypot32c` | `hypot32c.HYPOT32C_Statement.HYPOT32C_CR` | `hypot32c/HYPOT32C_Statement.v` | `hypot32c.IEEE.HYPOT32C_CR_proved` | 139 of 139 |
 | `rsqrt32cr` | `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR` | `rsqrt32cr/RSQRT32CR_Statement.v` | `rsqrt32cr.Final.RSQRT32_CR_proved` | 78 of 78 |
+| `raise32` | `raise32.RAISE32_Statement.RAISE32` | `raise32/RAISE32_Statement.v` | `raise32.Final.RAISE32_proved` | 241 of 241 |
 | `rayline7` | `rayline7.RAYLINE7_Statement.RAYLINE7` | `rayline7/RAYLINE7_Statement.v` | `rayline7.Closed.rayline7_holds` | 28 of 28 |
 | `rayline7s` | `rayline7s.RAYLINE7S_Statement.RAYLINE7S` | `rayline7s/RAYLINE7S_Statement.v` | `rayline7s.ClosedS.rayline7s_holds` | 34 of 34 |
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
