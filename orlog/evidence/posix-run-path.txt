@@ -1,0 +1,100 @@
+# command: part 1, from each tree's root: `python3 -B orl.py run LAW --backends LIST --workdir W`; each row
+#   prints the exit, then the first PermissionError or FileNotFoundError, or else the run's last three
+#   non-empty lines, each cut at 200 characters. sqrt-base names python and c99 only: on main the c99
+#   build fails, then the rust program's start raises PermissionError out of orl.py and no verdict is
+#   printed; without rust the verdict shows the c99 build's failure. On the fix, test-umask0177 runs
+#   under umask 0177, and test-noexec-tmp with TMPDIR on a noexec tmpfs at /nx (the run script mounts
+#   it; the line /nx: prints its options), the work folder under /tmp.
+#   Part 2: a scratch probe (probe_m1.py, not in the repository; sha256 printed below) that generates LAW's
+#   c99 program, builds it with Arbiter(HOME).build into a home kept across builds, prints how it was built
+#   (or each undefined reference of a failed link), the program's mode and inode, and starts it; each line
+#   cut at 220 characters. test-strip-bit then takes the execute bits off the cached program, as a build
+#   before this change left one, and builds again. The self-test's program_rows hold the same behaviour.
+#   Part 3: the shared libraries the fix's c99 program of collatz names (readelf -d, NEEDED).
+#   Parts 1 to 3 run as the container's user, root (uid 0, printed on the environment line). Part 4:
+#   `orl.py run` as a user who is not root (uid 65534, by setpriv; the uid printed on each row), under
+#   umask 0177 on main and on the fix, and under umask 022 on the fix; each run makes its own work folder,
+#   and each error is printed with the path it names.
+# trees: base (/tmp/b), main: d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6, git tree 91455337f602369b0324b9374e6cd1ff3610dda8;
+#   test (/tmp/t), this pull request's second commit: 3cbfeb27a25bf17c4b557cadb13e03cd6ba2c78a, git tree 4ab11d0e4055a18f0d706627127984708c191559.
+#   The evidence commit adds only files under evidence/. The run script's own lines:
+#     om0: commit d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 tree 91455337f602369b0324b9374e6cd1ff3610dda8
+#     om12: commit 3cbfeb27a25bf17c4b557cadb13e03cd6ba2c78a tree 4ab11d0e4055a18f0d706627127984708c191559
+# host: a Debian 13 container (the consumer image) under the WSL2 kernel printed below; no network
+#   (the run script's --network none, which the output does not show); the umask is printed;
+#   PYTHONHASHSEED=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1. Each tree is a fresh copy with no
+#   build/ folder. The scripts that ran are scratch, not in the repository.
+# laws: examples/collatz.orl, and sqrt-runtime.orl (not in the repository; sha256 printed below), whose six
+#   lines are:
+#     §1 Decimals are floats.
+#     §2 Let x be 0.1234567.
+#     §3 For each n from 1 to 3000, do the following.
+#     §3.1 Set x to x times x minus 2.0.
+#     §4 Let y be x plus 2.0.
+#     §5 Say the square root of y.
+base src/orlog/arbiter.py sha256 fbf942c049410174f80a7bf37131aa4a6066ad2e21fdebd05559a4c3b50f89f3
+test src/orlog/arbiter.py sha256 a13479df2582e5bcc373696b1d692dfe37a052d1c92652ff5acca581aaea84ce
+examples/collatz.orl sha256 592bc3e4123d8b9cb01ccd8372a57ac98a0e5079d135577229c5d11ef33eb976
+sqrt-runtime.orl sha256 87f0f0daedee9a3da57f1b4a5da78a4c3eac6fac9451b383d25cb823ad7b1520
+probe_m1.py sha256 b58c6d866adf832ec11833f45aca62cefa6c070f5389c1894963aab881489457
+Debian GNU/Linux 13 (trixie); kernel 6.6.114.1-microsoft-standard-WSL2; Python 3.13.5; Debian clang version 19.1.7 (3+b1); rustc 1.85.1; umask 0022; uid 0
+== part 1: orl.py run
+base-absolute (/tmp/b, examples/collatz.orl, --backends python,c99,rust --workdir /tmp/w1): exit 1
+  PermissionError: [Errno 13] Permission denied
+base-relative (/tmp/b, examples/collatz.orl, --backends python,c99,rust --workdir w): exit 1
+  PermissionError: [Errno 13] Permission denied
+test-absolute (/tmp/t, examples/collatz.orl, --backends python,c99,rust --workdir /tmp/w2): exit 0
+  | collatz            law barap-futug-zojul-vuzup  ref COMPLETED  agree [c99,python,rust]  dissent [] NONE
+test-relative (/tmp/t, examples/collatz.orl, --backends python,c99,rust --workdir w): exit 0
+  | collatz            law barap-futug-zojul-vuzup  ref COMPLETED  agree [c99,python,rust]  dissent [] NONE
+test-umask077 (/tmp/t, examples/collatz.orl, --backends python,c99,rust --workdir /tmp/w3): exit 0
+  | collatz            law barap-futug-zojul-vuzup  ref COMPLETED  agree [c99,python,rust]  dissent [] NONE
+sqrt-base (/tmp/b, /tmp/sqrt.orl, --backends python,c99 --workdir /tmp/w4): exit 2
+  | sqrt               law lodom-jobof-navub-vuriv  ref COMPLETED  agree [python]  dissent [] BUILD-FAILED  did not build [c99]
+  |     NOTE {"backend": "c99", "detail": "RuntimeError: c99 build failed:\n/usr/bin/ld: /tmp/orlog-run-94xx3318/c99/c99-a487c898d17890220a22b0cd-b10879.o: in function `main':\nc99-a487c898d17890220a22b0c
+sqrt-test (/tmp/t, /tmp/sqrt.orl, --backends python,c99,rust --workdir /tmp/w5): exit 0
+  | sqrt               law lodom-jobof-navub-vuriv  ref COMPLETED  agree [c99,python,rust]  dissent [] NONE
+test-umask0177 (/tmp/t, examples/collatz.orl, --backends python,c99 --workdir /tmp/w6): exit 2
+  | collatz            law barap-futug-zojul-vuzup  ref COMPLETED  agree [python]  dissent [] BUILD-FAILED  did not build [c99]
+  |     NOTE {"backend": "c99", "detail": "RuntimeError: c99: the compiler made c99-1e36b0998da141745f1ca7b6.exe with no execute bit for its owner (mode 600: the umask)", "kind": "BUILD-FAILED"}
+/nx: rw,nosuid,nodev,noexec,relatime
+test-noexec-tmp (/tmp/t, examples/collatz.orl, --backends python,c99,rust --workdir /tmp/w7): exit 0
+  | collatz            law barap-futug-zojul-vuzup  ref COMPLETED  agree [c99,python,rust]  dissent [] NONE
+== part 2: the build, into a home kept across builds
+base: tree /tmp/b, law collatz.orl, home /tmp/h1, umask 022
+  base: build raised RuntimeError: c99 build failed:
+  base: undefined reference to `fegetround'
+test: tree /tmp/t, law collatz.orl, home /tmp/h2, umask 022
+  test: build built
+  test: program c99-1e36b099...: -rwxr-xr-x inode 351446
+  test: started; exit 0
+test-umask077: tree /tmp/t, law collatz.orl, home /tmp/h3, umask 077
+  test-umask077: build built
+  test-umask077: program c99-1e36b099...: -rwx------ inode 351453
+  test-umask077: started; exit 0
+test-strip-bit: tree /tmp/t, law collatz.orl, home /tmp/h4, umask 022
+  test-strip-bit: build built
+  test-strip-bit: program c99-1e36b099...: -rwxr-xr-x inode 351460
+  test-strip-bit: started; exit 0
+  bits taken off: program c99-1e36b099...: -rw-r--r-- inode 351460
+  test-strip-bit, again: build built again (the cached program had no execute bit)
+  test-strip-bit, again: program c99-1e36b099...: -rwxr-xr-x inode 351464
+  test-strip-bit, again: started; exit 0
+base-sqrt: tree /tmp/b, law sqrt.orl, home /tmp/h5, umask 022
+  base-sqrt: build raised RuntimeError: c99 build failed:
+  base-sqrt: undefined reference to `fegetround'
+  base-sqrt: undefined reference to `sqrt'
+test-sqrt: tree /tmp/t, law sqrt.orl, home /tmp/h6, umask 022
+  test-sqrt: build built
+  test-sqrt: program c99-1b0dea28...: -rwxr-xr-x inode 351470
+  test-sqrt: started; exit 0
+== part 3: the libraries the fix's c99 program names
+c99-1e36b099...: [libm.so.6] [libc.so.6] 
+== part 4: orl.py run as a user who is not root (uid 65534), work folders made by the run itself
+base-user-umask0177 (uid 65534, umask 0177, /tmp/b, examples/collatz.orl, --backends python,c99 --workdir /tmp/n1): exit 1
+  PermissionError: [Errno 13] Permission denied: '/tmp/n1/arb-bicut988'
+test-user-umask0177 (uid 65534, umask 0177, /tmp/t, examples/collatz.orl, --backends python,c99 --workdir /tmp/n2): exit 1
+  PermissionError: [Errno 13] Permission denied: '/tmp/n2/arb-aex2n_2q'
+test-user-umask022 (uid 65534, umask 022, /tmp/t, examples/collatz.orl, --backends python,c99 --workdir /tmp/n3): exit 0
+  | collatz            law barap-futug-zojul-vuzup  ref COMPLETED  agree [c99,python]  dissent [] NONE
+M1 POSIX5 DONE

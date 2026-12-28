@@ -165,13 +165,21 @@ above names.
 | 49961931942 | cc98e14c, on main | 2026-12-17 | 31 of 31 | `cubicclass`, `cubicacf` |
 | 50431905892 | 961b730b, on main | 2026-12-19 | 32 of 32 | `sincos32j` |
 | 51656678172 | 1cc0f831, on main | 2026-12-24 | 33 of 33 | `hypot32c` |
-| none cited | | | | no folder |
+| 51771190366 | 6733816c, head of pull request #23 | 2026-12-25 | 33 of 33 | none |
+| none cited | | | | no folder, `rsqrt32cr`, `raise32` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
 held there, the tests of `tools/ci` and the read audit among them, and so did three more jobs, each with GCC and clang
 on x86-64 and arm64: the floating-point state guard, the sweep of `floor32` and `ceil32` over every input, and the C
 step of `dxsqrt32`'s model check.
+
+At 6733816c some things ran on GitHub for the first time, and held: the job `examples`, 39 of 39 rows, over the files of
+`kernel/hardening/` and the plain examples of 36 statement files; the check of `docs/USING-CRQL.md` in the job `dxmc`,
+12 of 12 rows on x86-64 and on arm64, each with GCC 13.3.0 and clang 18.1.3; the floating-point guard in its version of
+that day, 41 of 41 rows on x86-64 and 31 of 31 on arm64 with the same compilers, beside rows that it skips where a
+processor has no such state; the inventory's 337 rows and the judge's 24; and the drift check on `verdandi/` at the pin
+5dead7f, 6 of 6. The pull request's own run of the same commit, 51771195292, held too.
 
 A run speaks only for its own commit. When the long gate ran: `kernel/longgate/sincos32c/README.md`.
 

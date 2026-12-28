@@ -1,0 +1,97 @@
+# command: `python -B tests/selftest.py` from the tree's root, then the count of `git status --porcelain`
+#   lines. Section 1 (main) was printed by a first script, with no race: the summary, the exit, the lines
+#   of four names it searched for (two print: the square-root row and the libm plant exist only on this
+#   branch), the count of PASS lines and every other line (at most 25). Section 2 by a later script: every
+#   line of the rows and plants this pull request touches (each cut at 230 characters), the output's last
+#   three lines, then three runs of `python -B tests/race_arbiter.py` (48 and 16; each prints its count
+#   of starts tried again) and one of `python -B tests/e21_list_leak.py`. The touched rows and plants:
+#   the square-root row and the libm plant; the six rows and seven plants of program_rows (the compiler's output
+#   without its bit, compiler-output-bit-unchecked, publish-without-mode, and the busy start,
+#   busy-start-not-tried-again, among them); the memory row and its plant; every DH-4 and fpenv line; finding 7's
+#   stand-in compiler row and the plant cache-ignores-toolchain; the plant c99-explicit-fma; red team E7, E8 and E11
+#   and the plant arbiter-lenient-receipts.
+# trees: om0, main: d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6, git tree 91455337f602369b0324b9374e6cd1ff3610dda8;
+#   om12, this pull request's second commit: 3cbfeb27a25bf17c4b557cadb13e03cd6ba2c78a, git tree 4ab11d0e4055a18f0d706627127984708c191559.
+#   The evidence commit adds only files under evidence/, which the self-test does not read.
+# host: a Windows host (the square-root row names no library and the libm plant reads EQUIVALENT);
+#   its operating system's version is not printed, the tool versions are;
+#   PYTHONHASHSEED=0 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1. om0 and om12 are the names of two fresh
+#   clones, each with no build/ folder before its run. The scripts that ran are scratch.
+== 1. main
+test tree: om0 commit d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6 tree 91455337f602369b0324b9374e6cd1ff3610dda8
+Python 3.14.5; clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1); rustc 1.96.1
+build folder before the run: absent
+ORLOG SELFTEST 316/316  (backends: python,c99,rust)
+selftest exit 0
+[PASS] plant c99-temporaries-never-released: CAUGHT -- with the temporaries never released, as before the repair, the text run's peak grows from 33 to 145 MiB and the list run's from 54 to 268 MiB
+[PASS] plant c99-explicit-fma (x*x-2 fused by fma()): CAUGHT -- first divergent event 5, an assignment at §3.1: the fused and the twice-rounded x part there
+PASS lines: 316
+  | 
+porcelain lines after the runs: 0
+M1 HOST DONE
+
+== 2. the second commit
+test tree: om12 commit 3cbfeb27a25bf17c4b557cadb13e03cd6ba2c78a tree 4ab11d0e4055a18f0d706627127984708c191559
+Python 3.14.5; clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1); rustc 1.96.1
+build folder before the run: absent
+ORLOG SELFTEST 331/331  (backends: python,c99,rust)
+selftest exit 0
+[PASS] arbiter: receipts agree byte for byte without their second line, and only that line: a renamed backend agrees; a CR LF receipt, one without its final LF and one with an extra line do not (red team E7) -- [True, True, True, 
+[PASS] arbiter: with the reference planted wrong and the Rust source planted not to compile, the kind stays REFERENCE-DISSENT and build_failed names rust (red team E8) -- REFERENCE-DISSENT ['rust']
+[PASS] arbiter: a work folder named selftest-ØRLǪG changes nothing: the reference and [c99,python,rust] agree (red team E11)
+[PASS] arbiter (DH-4): a C program that finds rounding set upward at its entry refuses FPENV-BROKEN ROUNDING, exits 4 and writes no output or receipt; the arbiter reports it for c99 alone, neither agreeing nor dissenting, every cl
+[PASS] arbiter (DH-4): a program that exits 4 without the FPENV-BROKEN line is a dissent, never FPENV-BROKEN -- BACKEND-DISSENT dissenting ['c99'] fpenv []
+[PASS] plant fpenv-read-as-dissent: CAUGHT -- with the FPENV-BROKEN reading removed from the arbiter, the refusing program is a dissent and the row's reading is absent: BACKEND-DISSENT [] [] exit 4 ['CONTESTED']
+[PASS] plant fpenv-read-from-status-alone: CAUGHT -- with FPENV-BROKEN read from the exit status alone, a program that exits 4 and prints nothing is reported FPENV-BROKEN instead of dissenting: FPENV-BROKEN dissenting [] fpenv ['c
+[PASS] runtime (DH-4): a C program refuses FPENV-BROKEN at its entry, exit 4, no output, receipt or trace written, for each condition set alone (MXCSR rounding upward, FZ, DAZ, the inexact exception unmasked; -mfma -ffp-contract=f
+[PASS] plant fpenv-check-not-called-c: CAUGHT -- with orl_init's call to the check removed, 6 of the 6 register cases are not refused
+[PASS] plant fpenv-probes-unmasked: CAUGHT -- with the probes run under the exceptions as found (no masking, the order the check was taken from), the TRAPS case is not a refusal: TRAPS: exit 3221225615, '', 0 file(s)
+[PASS] runtime (DH-4): a Rust program refuses FPENV-BROKEN at its entry, exit 4, nothing written, for each register condition set alone, naming exactly that bit; FTZ+DAZ, ROUNDING+TRAPS and all four name each; the admitted state r
+[PASS] plant fpenv-check-not-called-rust: CAUGHT -- with Rt::init's call to the check removed, 7 of the 7 register cases are not refused
+[PASS] plant arbiter-lenient-receipts (in the verdict): CAUGHT -- with the pre-E7 comparison (lines split on any line end, every backend line dropped) put back in the verdict, 3 of the 3 framing mutants read NONE, so their rows fa
+[PASS] arbiter: with a stand-in compiler first on PATH that builds nothing, a warm cache does not answer for it: BUILD-FAILED, as from an empty folder, and a build into a cache found warm in the backend's folder fails too (finding
+[PASS] plant cache-ignores-toolchain: CAUGHT -- with the toolchain out of the key and the record, the binary another compiler built answers for the stand-in from the warm cache (the build reads cached), so the row fails
+[PASS] memory: the C backend's peak is flat as a run rebuilds a 4 MiB text 4 and then 32 times (16 and 16 MiB) and stores a 1,000,000-item list 4 and then 32 times (23 and 23 MiB); red team E21 and rt_c finding 8: it grew by every
+[PASS] plant c99-temporaries-never-released: CAUGHT -- with the temporaries never released, as before the repair, the text run's peak grows from 33 to 145 MiB and the list run's from 54 to 268 MiB
+[PASS] fma measured: Orlog's generated C for chaos.orl has 0 FMA instructions under the same flags with the runtime's contraction canary planted out, and 1 with it (the canary, DH-4, fuses there by design); each rounded intermedia
+[PASS] plant c99-explicit-fma (x*x-2 fused by fma()): CAUGHT -- first divergent event 5, an assignment at §3.1: the fused and the twice-rounded x part there
+[PASS] c99: the square root of a run-time Float builds and agrees with the reference (the link names no library) -- NONE agreeing ['c99'] build_failed []
+[PASS] plant c99-link-without-libm: EQUIVALENT, as declared -- linked without libm, the run reads NONE with build_failed []; a probe calling fegetround and sqrt linked with no library named here
+[PASS] arbiter: a cached program whose execute bits were taken off starts: built again with its bit where the mode holds one, cached where it holds none (Windows) -- cached; exit 0
+[PASS] plant cached-program-served-without-bit: EQUIVALENT, as declared -- with a matching record served as cached whatever its bits, the build reads cached and the start exit 0
+[PASS] plant publish-without-mode: EQUIVALENT, as declared -- with no mode set by publish, the build reads cached and the start exit 0
+[PASS] arbiter: a compiler's output with no execute bit for its owner (mode 600) fails the build, which names the umask; where a mode keeps the bit whatever chmod does (Windows) the program builds and starts -- built; exit 0
+[PASS] plant compiler-output-bit-unchecked: EQUIVALENT, as declared -- with no check of the compiler's output, the build reads built; the start exit 0
+[PASS] arbiter: when the rename is refused and a copy without its execute bit stays in place, the build fails (the arbitration reads a failed build as BUILD-FAILED), and nothing is started; where the mode holds no execute bit (Win
+[PASS] plant kept-copy-without-bit-unchecked: EQUIVALENT, as declared -- with no check after the copy is put in place, the build reads cached and the start exit 0
+[PASS] arbiter: a program built into a relative folder and run there starts (its path is given absolute) -- work folder build\selftest\prog-rel-home; exit 0
+[PASS] plant program-path-relative: EQUIVALENT, as declared -- with the program's path joined to the relative folder, as on main, the start exit 0
+[PASS] arbiter: the busy-start row holds nothing here: this host reports EACCES, not ETXTBSY, for a program open for writing; the program starts -- exit 0
+[PASS] plant busy-start-not-tried-again: EQUIVALENT, as declared -- with one try, under the row's hold, the start exit 0 (starts tried again: 0)
+[PASS] memory: the peak instrument reads collatz under 32 MiB, started while this process held 128 MiB more (0.7 MiB: the program's peak, or on POSIX the starter's own size if larger) -- exit 0
+[PASS] plant peak-read-from-the-parent: EQUIVALENT, as declared -- with main's reading planted (the children's peak after a start from this process, which also holds every earlier child's peak) the same program reads 0.7 MiB
+PASS lines: 331
+  | 
+the output's last three lines:
+  : [PASS] plant verifier-trace-byte-changed: CAUGHT -- one byte of a trace line's payload changed: BROKEN reference plant trace line 1475: its head is not the chain of the bytes before it
+  : [PASS] plant verifier-head-changed: CAUGHT -- a trace line's head changed (BROKEN reference plant trace line 1475: its head is not the chain of the bytes b) and the receipt's head changed (BROKEN reference plant the receipt's head
+  : ORLOG SELFTEST 331/331  (backends: python,c99,rust)
+48 concurrent arbitrations (16 threads) in one work folder: {'NONE': 48}
+starts tried again because the program was busy (ETXTBSY): 0
+run folders left behind: 0
+race 1 exit 0
+48 concurrent arbitrations (16 threads) in one work folder: {'NONE': 48}
+starts tried again because the program was busy (ETXTBSY): 0
+run folders left behind: 0
+race 2 exit 0
+48 concurrent arbitrations (16 threads) in one work folder: {'NONE': 48}
+starts tried again because the program was busy (ETXTBSY): 0
+run folders left behind: 0
+race 3 exit 0
+== tests/e21_list_leak.py
+lists: N=4   exit 0  c99 peak commit   46 MiB
+lists: N=32  exit 0  c99 peak commit   46 MiB
+e21_list_leak exit 0
+porcelain lines after the runs: 0
+M1 HOST DONE
+

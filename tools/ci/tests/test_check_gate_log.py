@@ -20,7 +20,9 @@
 # of cubicclass and cubicacf, gated in the fifth form), -repo-14.txt (also this mode only: the honest cases
 # of sincos32j, gated in the fourth form), -repo-15.txt (also this mode only: the honest cases of hypot32c,
 # gated in the fourth form), -repo-16.txt, -repo-17.txt and -repo-18.txt (also this mode only: t01-t29, t30-t43 and
-# t44-t47, the cases of row 16, the planted copies' printed ends and reasons). For each gated folder
+# t44-t47, the cases of row 16, the planted copies' printed ends and reasons);
+# -repo-20.txt (also this mode only: the honest cases of rsqrt32cr, gated in the fourth form);
+# -repo-21.txt (also this mode only: the honest cases of raise32, gated in the fourth form). For each gated folder
 # the test writes the console
 # gate4.py prints for a --recheck run that holds, in its exact form: the header with the sha256 of the tree's
 # kernel/coq/gate/gate4.py, the anchor (the sha256 of the folder's FROZEN4.txt), every row gate4.py prints for that
@@ -102,7 +104,9 @@ PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),
 # repo-11, the honest cases of cubicsign (the fifth gate form); repo-12, the honest cases of cubesum7 (the fifth
 # gate form); repo-13, the honest cases of cubicclass and cubicacf (the fifth gate form); repo-14, the honest
 # cases of sincos32j; repo-15, the honest cases of hypot32c; repo-16, repo-17 and repo-18, the cases of row 16 (the
-# printed ends and the reasons of the planted copies' refusals, kernel/coq/PLANT-REASONS.tsv).
+# printed ends and the reasons of the planted copies' refusals, kernel/coq/PLANT-REASONS.tsv);
+# repo-20, the honest cases of rsqrt32cr;
+# repo-21, the honest cases of raise32.
 PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-3.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'),
@@ -120,7 +124,9 @@ PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt')
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-16.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-17.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-18.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-19.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-19.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-20.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-21.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')

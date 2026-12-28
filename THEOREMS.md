@@ -81,6 +81,8 @@ folder's file that the closing theorem does not load says nothing about that the
 |`sincos32c`|88|0|0|0|54|14|10|10|
 |`sincos32j`|101|74|14|19|8|0|9|10|
 |`hypot32c`|139|100|42|72|8|11|10|10|
+|`rsqrt32cr`|78|19|1|10|28|11|10|10|
+|`raise32`|241|144|68|96|54|17|16|10|
 |`rayline7`|28|0|0|0|8|0|3|17|
 |`rayline7s`|34|8|0|4|8|0|1|17|
 |`rayline7w`|36|8|0|4|8|0|3|17|
@@ -133,6 +135,8 @@ is not in this tree is named by its sha256 where one is recorded.
 | 2026-12-07 | `sincos32c` | `kernel/records/sincos32c/gate1-console.txt` |
 | 2026-12-18 | `sincos32j` | not in this tree: `43f40b309ae792ad8611e790f3faa5e7a9b832a9895a7c8eab57ed3a10989b44` |
 | 2026-12-24 | `hypot32c` | not in this tree: `2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a` |
+| 2026-12-25 | `rsqrt32cr` | not in this tree: `8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99` |
+| 2026-12-24 | `raise32` | not in this tree: `74295097edb868d42900cde8837c40f897b380ce6c38cb1c36953ee3e1853d92` |
 | 2026-12-14 | `rayline7`, `rayline7s`, `rayline7w` | `kernel/records/rayline7/consoles/s12-g5-run1.txt` |
 | 2026-12-15 | `cubicsign` | not in this tree: `c9ab8db47969fab1fb838e706dbf34dec7da71561a6d4d6f09515faeb865fa66` |
 | 2026-12-16 | `cubesum7` | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
@@ -174,6 +178,8 @@ that differed from this tree only in files those gates do not judge. `kernel/rec
 | `sincos32c` | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR`, `sincos32c.CRQ_NoWrap_Statement.CRQ_NOWRAP`, `sincos32c.CRQL_Limb_Statement.CRQL_LIMB`, `sincos32c.CRQ_Value_Statement.CRQ_VALUE_FLOCQ` | `sincos32c/SINCOS32_CR_Statement.v`, `sincos32c/CRQ_NoWrap_Statement.v`, `sincos32c/CRQL_Limb_Statement.v`, `sincos32c/CRQ_Value_Statement.v` | `sincos32c.Closed.sincos32_cr_of_clear_holds`, `sincos32c.Closed.crq_nowrap_holds`, `sincos32c.Closed.crql_limb_holds`, `sincos32c.Closed.crq_value_flocq_holds` | 88 of 88 |
 | `sincos32j` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | `sincos32j/SINCOS32_CR_Joined_Statement.v` | `sincos32j.Closed.sincos32_cr_joined_of_clear_holds` | 101 of 101 |
 | `hypot32c` | `hypot32c.HYPOT32C_Statement.HYPOT32C_CR` | `hypot32c/HYPOT32C_Statement.v` | `hypot32c.IEEE.HYPOT32C_CR_proved` | 139 of 139 |
+| `rsqrt32cr` | `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR` | `rsqrt32cr/RSQRT32CR_Statement.v` | `rsqrt32cr.Final.RSQRT32_CR_proved` | 78 of 78 |
+| `raise32` | `raise32.RAISE32_Statement.RAISE32` | `raise32/RAISE32_Statement.v` | `raise32.Final.RAISE32_proved` | 241 of 241 |
 | `rayline7` | `rayline7.RAYLINE7_Statement.RAYLINE7` | `rayline7/RAYLINE7_Statement.v` | `rayline7.Closed.rayline7_holds` | 28 of 28 |
 | `rayline7s` | `rayline7s.RAYLINE7S_Statement.RAYLINE7S` | `rayline7s/RAYLINE7S_Statement.v` | `rayline7s.ClosedS.rayline7s_holds` | 34 of 34 |
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
@@ -192,8 +198,8 @@ Coq has also checked the following. None of it is a statement of the table above
   of the Direct3D square-root kernels gives the tuples' values. That the core header, compiled as C, printed those
   tuples is measured, not checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2).
 - `kernel/records/examples/`: from each statement file of the table above, plain facts, such as the computed square root
-  of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them in words). 36 files,
-  582 facts; those of two statements hold only given CRQ_CLEAR.
+  of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them in words). 38 files,
+  610 facts; those of two statements hold only given CRQ_CLEAR, and four facts of RAISE32 only given RAISE32_CLEAR.
 - `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds, on the same four axioms. Only a run of the long gate compiles
   this proof (`kernel/longgate/sincos32c/README.md`).
 - Five functions of `kernel/coq/rayline7/Rayline7.v` equal those of its first version, on no axiom
@@ -222,6 +228,7 @@ successor, in the authors' time zone.
 | `exp32.EXP32_Statement.EXP32` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `exp32r.RANGE_Statement.EXP32_RANGE` | `exp32a.EXP32_ADJ_Statement.EXP32_ADJ` | adds | binary32 inputs above XNEXT (11629080 / 131072, the binary32 number after XMAX); the graph g_exp32 at XNEXT or above, or what an IEEE implementation returns there, such as an infinity or a flag; by how much exp XNEXT exceeds the finite range; a program, a compiler, a machine or the floating-point control state | 2026-11-22 |
 | `p32.P32_Statement.SQRT32` | `sqrt32cr.SQRT32CR_Statement.SQRT32_CR` | adds | negative inputs, where Coq's square root is 0 and a machine's is NaN; infinite and NaN inputs; the sign of a zero result; the IEEE binary64 layer as a theorem (BOUNDARIES.md row B116); a program, a compiler, a machine or the floating-point control state | 2026-12-05 |
+| `p32.P32_Statement.RSQRT32` | `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR` | adds | inputs at or below 0, infinite and NaN inputs; the IEEE binary64 layer as a theorem (BOUNDARIES.md row B155); a program, a compiler, a machine or the floating-point control state | 2026-12-25 |
 | `cubicsign.CUBICSIGN_Statement.CUBICSIGN` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | adds | for which primes the classes are thin, which only CUBICSIGN states; that label 0 falls exactly on the cubes; the nine counts, when 2 is labelled 0, and that such L and M exist, for primes above 999; a program or a machine | 2026-12-16 |
 | `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR` | `sincos32j.SINCOS32_CR_Joined_Statement.SINCOS32_CR_JOINED_OF_CLEAR` | adds | that CRQ_CLEAR holds; a rounding mode other than ties to even, and exception flags; the faithful kernel of `sincos32`, which is not raised; a program, a compiler, a machine or the floating-point control state | 2026-12-18 |
 

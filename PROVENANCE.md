@@ -84,3 +84,10 @@ of `README.md`, which now points to it. `verdandi/THIRD-PARTY.md` is its blob at
 `verdandi/README.md` takes the changed line and keeps the words that this tree had replaced in it before. Both are
 listed with their sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of `verdandi/` changes with this
 re-pin.
+
+Re-pin 2026-12-25: `orlog/` pinned at commit 13790fc7858395495431e64308388c6f7b1764b2, tree 9923878ff9b283e2ececa93e48e459a63317b020.
+Ørlǫg's commit 13790fc is the merge of its pull request #18 (on Linux and other POSIX systems a program that the
+arbiter has built keeps its execute bit, a start that finds the file busy is tried again, and the C link names libm)
+into its main, whose first parent is the previous pin d1cf4aa. Since d1cf4aa it changes 4 files and adds 3, none
+removed. Each is now its blob at 13790fc, byte for byte, listed with its sha256 before and after in
+`CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.

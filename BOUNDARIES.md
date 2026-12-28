@@ -315,7 +315,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Stop: SIN32 covers |x| <= SMAX and COS32 |x| <= CMAX, in radians, with no reduction of the argument; LOG32 covers
   0 < x < 2^128; each result is a faithful rounding, and which of the two neighbours comes back is not stated
 - Kind: input class
-- Covers beyond: no native program, exhaustive sweep or backend of these functions exists
+- Covers beyond: this tree holds no native program, exhaustive sweep or backend of these functions
   (`kernel/notes/LIMITATIONS.md`); outside the domains their graphs can be far off: at x = 8 sin32's gives about -4.3
   (sin 8 is about 0.99) and cos32's about -0.008 (cos 8 is about -0.146), and log32's gives about -13731 at 0; inside
   the domains each misses the nearest binary32 number at some input (MEASURED, `kernel/coq/sin32/gate.json`,
@@ -329,8 +329,9 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Claimed in: `THEOREMS.md`, `kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md`
 - Stop: proved about Coq graphs only: no IEEE-level statement, native program, exhaustive sweep or backend
 - Kind: layer
-- Covers beyond: nothing (`kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md` section 1)
-- Grade: NOT_MEASURED
+- Covers beyond: in this tree nothing (`kernel/notes/LIMITATIONS.md`, `docs/GUARANTEES-LEDGER.md` section 1); outside it
+  a sweep of every input of the ranges found where they miss the nearest number (MEASURED, row B162)
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: later: IEEE correspondences for the three are proposed in the ledger, none drafted
 
 ### B032 sin32, cos32 and log32: the model
@@ -1157,7 +1158,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   measured ranges
 - Kind: layer
 - Covers beyond: the prototype check, which reads the register first, held its rows on one Windows host, the exception
-  plants among them, and, in its version of 2026-12-04, on GitHub's x86-64 and arm64 runners (MEASURED,
+  plants among them, and, in its version of 2026-12-25, on GitHub's x86-64 and arm64 runners (MEASURED,
   `kernel/runtime/README.md` and `docs/engineering/MATHKERNEL-LINUX-CI.md`; arm64's exception plants: row B092); the
   DirectX host runner `demo/dxsqrt32/s1gpu3.c` calls it first and, as first written, refused with exit 4 each of the
   five conditions and one pair planted on its CPU side on one Windows host (MEASURED once, sixteen rows with
@@ -1178,8 +1179,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: input class
 - Covers beyond: what clang announces for each target (MEASURED, `docs/GUARANTEES-LEDGER.md` section 3); an unmasked
   inexact, underflow or denormal exception reported as traps alone, the register left as planted, since the check
-  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`, and, in
-  the version of 2026-12-04, on GitHub's x86-64 runners, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+  reads the register first and runs its probes masked (MEASURED on one Windows host, `kernel/runtime/README.md`, and on
+  GitHub's x86-64 runners, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
 - Grade: MEASURED
 - Proof again: never: a check of a running program's state cannot see code compiled elsewhere
 
@@ -1222,11 +1223,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Covers beyond: their consoles (MEASURED, `kernel/hardening/big106/runs/big1-console.txt`,
   `kernel/hardening/examples/runs/ex2-console.txt`, `kernel/hardening/plants/runs/refute4-console.txt`,
   `kernel/hardening/r7-probes/narrow1-console.txt`); all of them compiled again, each held to its claim and its axioms
-  (MEASURED on one host, 35 of 35 rows, `kernel/hardening/runs/check_examples-run2-console.txt`); the CI job that does
-  this on every push, which has not run on GitHub yet (NOT_MEASURED); that +2^106 is the only input of size 2^23 or
+  (MEASURED on one host, 35 of 35 rows, `kernel/hardening/runs/check_examples-run2-console.txt`), and by the CI job that
+  does this on every push, on GitHub at 6733816c (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`); that +2^106 is the only input of size 2^23 or
   more that the kernel's rounding to a whole number changes (MEASURED by the exhaustive run,
   `docs/paper/SYSTEM-GUARANTEES.md` section 5.4)
-- Grade: MEASURED, NOT_MEASURED
+- Grade: MEASURED
 - Proof again: Push B or later: the general lemma comes with the law's proof (row B050)
 
 ### B096 Plant labels
@@ -1366,9 +1368,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   (2026-11-10), as that clone last fetched it at 2026-11-22T00:00:50Z: 1,288 files the same, none changed on
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
-  re-pins since are the dated notes in `PROVENANCE.md`; on the present pin the drift check held on GitHub at adb87cec
-  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`)
-- Grade: MEASURED
+  re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
+  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 13790fc, it held on the
+  computer on which this change was made (MEASURED, console sha256
+  7aa0942023c77d413aac22125c0208dc622e354dc629d32b4477165c988c8183, not in this tree) and has not run on GitHub yet
+  (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -1383,11 +1388,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, each with its classification row, none ahead on the original's (MEASURED, `tools/ci/drift.py`,
   console sha256 9f6e166cacbd165caa08cc30f0cb45ab9518cc0b400d35bf6617d097b57eee01); that measurement is of that
   pin, and the re-pins since are the dated notes in `PROVENANCE.md`; on the pin 1e25935 the drift check held on GitHub
-  at adb87cec and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 5dead7f, it
-  held on the computer on which this change was made (MEASURED, console sha256
-  02481704a1dcdb87e9fece8b5f18743b3292d163d0fdbdf0111660f1d20abb3d, not in this tree) and has not run on GitHub yet
-  (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  at adb87cec and at cc98e14c, and on the present pin, 5dead7f, at 6733816c (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -1501,7 +1504,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: RL7_CODE proves the 120 words in Coq (GATED, `rayline7w.RL7_CODE_Statement.RL7_CODE`); the
   law's 120 words equal the sweep's list and the model's, and its 128 lines equal the model's, on Python,
-  C99 and Rust at the pinned commit (MEASURED,
+  C99 and Rust at Ørlǫg's commit d1cf4aa, the pin of `orlog/` until 2026-12-25 (MEASURED,
   `kernel/records/rayline7/`); of the counts per number of things, RL7_CODE states the 120 on eight things and RAYLINE7
   the 0 on nine; those on four to seven things are computed inside the proof of RAYLINE7 but not stated in Coq
 - Grade: GATED, MEASURED, ARGUED
@@ -1787,20 +1790,24 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 
 ### B152 The plain examples of the statements
 - Claim: from each statement file of the proved table, with the definitions that it imports, and not from its proof,
-  Coq derives the facts of its example file, 582 facts in 36 files; where a part of the statement is made to say nothing
+  Coq derives the facts of its example file, 610 facts in 38 files; where a part of the statement is made to say nothing
   (a part that is only a condition: impossible), or is changed in one of the ways that the record's list of plants
   names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
 - Stop: a few numbers for each statement; no program compares the words of `EXAMPLES.md` with the facts; a refusal is
-  about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR (row B119); in four files
+  about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR
+  (row B119), and four facts of RAISE32 only given RAISE32_CLEAR; in four files
   (IEEE64, SINCOS32_IEEE, CRQ_NOWRAP, CRQL_LIMB) Coq also works out one of the two functions that the statement
   compares, and six files have no run that hides a function from Coq
 - Kind: input class
-- Covers beyond: the record's own check, with its planted faults, in one run on one host, 685 rows (MEASURED,
-  `kernel/records/examples/console-1.txt`, its plants in `kernel/records/examples/plants.json`); the files compiled
+- Covers beyond: the record's own check, with its planted faults, in one run on one host, 764 rows (MEASURED,
+  `kernel/records/examples/console-2.txt`, its plants in
+  `kernel/records/examples/plants.json`;
+  `kernel/records/examples/console-1.txt` is an earlier run, without the two newest files); the files compiled
   again with those of row B095, each held to its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
-  `kernel/hardening/runs/check_examples-run3-console.txt`); the CI job that does this second check on every push, which
-  has not run on GitHub with these files yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
+  `kernel/hardening/runs/check_examples-run4-console.txt`); the CI job that does this second check on every push held on
+  GitHub at 6733816c with 36 of the 38 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`) and has not run
+  there with the two newest yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's
 
@@ -1816,16 +1823,123 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Covers beyond: clang 22.1.8 on one Windows host and GCC 14.2.0 under Linux on the same one (MEASURED on 2026-12-25,
   consoles sha256 af90eabdf3d3c97e10b8588e752aa46d9b6ad54da245d09d2057fc575acd7517 and
   713e0aabcb062506ca79963b83a2704d4bf8a4058e5c0a2a9c33078b894f0da7, not in this tree); the job dxmc, which repeats it
-  with GCC and clang on x86-64 and arm64 at every change (`demo/sincos32c/check_page.py`) and has not run on GitHub with
-  these files yet (NOT_MEASURED); of thirteen faults planted in the constants and the text the check sum saw twelve, the
-  three blocks saw four, and the thirteenth changed no answer that was tried (MEASURED on that host, console sha256
-  2d8d206c410970b620d5ea971ec9e730c777b4a3c058965711ba7994ed108417, not in this tree); what the page says of a C
-  library's sine and cosine (console sha256 a0ed9dd50a52f7f9ae48b5f39712c198beee09069334727c2feb5fb54503790d), of its
-  floor and ceiling where tiny numbers are read as zero (console sha256
-  6305e79c77fdd41d388e4775bc59d6b96358ff6262afa38c539ef5fe05e088b5), of the compiler's options and the time of a call
-  (consoles sha256 59039703d6f7621531f181f781e0a80124cc928481527d6c71aef56485b77ec6 and
+  with GCC and clang on x86-64 and arm64 at every change (`demo/sincos32c/check_page.py`) and held on GitHub at 6733816c
+  (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); of thirteen faults planted in the constants and the text the
+  check sum saw twelve, the three blocks saw four, and the thirteenth changed no answer that was tried (MEASURED on that
+  host, console sha256 2d8d206c410970b620d5ea971ec9e730c777b4a3c058965711ba7994ed108417, not in this tree); what the
+  page says of a C library's sine and cosine (console sha256
+  a0ed9dd50a52f7f9ae48b5f39712c198beee09069334727c2feb5fb54503790d), of its floor and ceiling where tiny numbers are
+  read as zero (console sha256 6305e79c77fdd41d388e4775bc59d6b96358ff6262afa38c539ef5fe05e088b5), of the compiler's
+  options and the time of a call (consoles sha256 59039703d6f7621531f181f781e0a80124cc928481527d6c71aef56485b77ec6 and
   6b448b4ae34c4c9b507284e0719681b55ddaff59f5a78cab6cd6902478add85b) and of an `int` of 16 bits (no console is named) is
   MEASURED on that computer only, outside this tree; the other 509 blocks with GCC or on arm64, and any other compiler
   or processor (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a compiler and a device are measured, not proved, inside the project (row B006)
+
+### B154 RSQRT32_CR: the model without overflow
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md`,
+  `docs/engineering/RSQRT32CR.md`
+- Stop: p32's rsqrt32 graph over Flocq's FLT model of binary64, in which nothing overflows
+- Kind: model
+- Covers beyond: the graph and its inputs are RSQRT32's, so what row B011 cites holds of it as it stands: on every input
+  of the statement the result is a finite binary32 number (`p32r.P32R_Statement.P32R`, its part RSQRT32_FINITE)
+- Grade: GATED
+- Proof again: now: that statement is gated in this tree
+
+### B155 RSQRT32_CR: the IEEE binary64 layer
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RSQRT32CR.md`
+- Stop: the statement speaks of the graph, not of IEEE binary64 arithmetic or of a program's text
+- Kind: layer
+- Covers beyond: Flocq's IEEE binary64 operations, in the graph's order, return a finite value that denotes the
+  graph's on every input of RSQRT32_CR (`ieee64.IEEE64_Statement.IEEE64`, its part IEEE_RSQRT32), so that value is the
+  nearest number, by an argument that no theorem of this tree states (ARGUED, `docs/engineering/RSQRT32CR.md`); from the
+  IEEE operations to a program's text: row B015
+- Grade: GATED, ARGUED
+- Proof again: later: a statement that joins IEEE64's rsqrt32 part and RSQRT32_CR is not drafted
+
+### B156 RSQRT32_CR: inputs outside the premises
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RSQRT32CR.md`
+- Stop: nothing is stated for 0, negative, infinite and NaN inputs
+- Kind: input class
+- Covers beyond: as for RSQRT32, nothing is recorded (row B013)
+- Grade: NOT_MEASURED
+- Proof again: later: no statement of the results outside the premises is drafted
+
+### B157 RSQRT32_CR: trust in a computation
+- Claim: `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RSQRT32CR.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001); that no point halfway between two binary32 numbers lies too close to
+  1/sqrt x is proved by a computation over the 2^23 odd numbers between 2^24 and 2^25, in eight parts, run by
+  vm_compute when the proof is compiled and checked again by coqchk
+- Kind: trust
+- Covers beyond: the folder's gate rechecks every module with coqchk and refuses three plants on the walk: one that
+  asks for twice the distance, one part that stops a number early, and a wrong step (MEASURED on 2026-12-25, one console
+  kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B158 RAISE32: the nearest number only where the value is clear
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/RAISE32.md`
+- Stop: that every input of the four ranges is clear is a condition of the statement's last part, RAISE32_CLEAR, not a
+  theorem; without it each result is one of the two binary32 numbers beside the true value
+- Kind: input class
+- Covers beyond: two programs with whole-number arithmetic measured how far the true value lies from the nearest halfway
+  point, on every input of the ranges but the smallest ones and x = 1 for ln, where an argument stands in: each is clear
+  (MEASURED outside this tree, 2026-12-23, and ARGUED, `docs/engineering/RAISE32.md`, which gives the four closest)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a theorem for every input needs a walk over the numbers halfway; none is drafted for these four
+
+### B159 RAISE32: inputs outside the ranges
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/RAISE32.md`
+- Stop: nothing is stated of the four functions for inputs outside the ranges, infinities or NaN, nor of the sign of a
+  zero result; the expressions test no range, and outside it the result can be wrong
+- Kind: input class
+- Covers beyond: for exp, every binary32 number above the range has its true value past the overflow threshold and every
+  one below it under half of the smallest binary32 number, so the nearest answers are an infinity and 0 (GATED,
+  `raise32.RAISE32_Statement.RAISE32`, its part RAISE32_ENDS); that `exp32d` gives them is not stated
+- Grade: GATED
+- Proof again: later: a statement on 32-bit patterns, with a range test, is not drafted
+
+### B160 RAISE32: from the IEEE operations to a program's text
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAISE32.md`
+- Stop: no statement says that a program's text performs these operations, in this order, on these constants
+- Kind: layer
+- Covers beyond: no theorem, and no program text of the four functions in this tree; the authors ran texts of them
+  through C99 and Rust outside it (NOT_MEASURED here)
+- Grade: NOT_MEASURED
+- Proof again: later: the printers of row B015
+
+### B161 RAISE32: trust in computations
+- Claim: `raise32.RAISE32_Statement.RAISE32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/RAISE32.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001); the lists of constants and the polynomials' errors are proved by
+  computations in whole numbers, run by vm_compute when the proof is compiled and checked again by coqchk
+- Kind: trust
+- Covers beyond: the folder's gate rechecks every module with coqchk and refuses sixteen plants, two of them with one
+  number of a list changed (MEASURED on 2026-12-24, one console kept outside this tree, sha256
+  74295097edb868d42900cde8837c40f897b380ce6c38cb1c36953ee3e1853d92)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B162 The published exp32, log32, sin32 and cos32: faithful, not always the nearest number
+- Claim: on their ranges exp32 misses the nearest binary32 number on 1,714 inputs, log32 on 383, sin32 on 144 and cos32
+  on 15,688, and on no others
+- Claimed in: `kernel/notes/LIMITATIONS.md`, `docs/engineering/RAISE32.md`
+- Stop: no statement says it; programs of the authors, which are not in this tree, compared the functions with two
+  integer judges on every input of the ranges
+- Kind: trust
+- Covers beyond: the counts (MEASURED on 2026-12-23; four consoles of that day and the next, kept outside this tree,
+  sha256 392754855182d4052be55e85e2722843b95cc014d9306d03f3bbf51d6cf56828,
+  f99b78fa0c9ebb6f8007d7787c9069e5e3b87e42d9a5d19e9e1c9c89a4b10db2,
+  a395eb6d2846998dd27c9f201616432016d137feeea0d068c0e7b6415205c437 and
+  ec8546d0cf4484333959dc783a77eda0a56d1b4cb9e51dda02032991522327b3); that the judges' bounds on
+  their own errors are right (ARGUED outside this tree)
+- Grade: MEASURED, ARGUED
+- Proof again: never: correct rounding is not claimed of these four; the functions of raise32 stand beside them

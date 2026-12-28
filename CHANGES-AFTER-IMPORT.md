@@ -3386,3 +3386,279 @@ rows of `verdandi/` stand as they are: their files are the same at 5dead7f as at
 | `verdandi/THIRD-PARTY.md` | absent | 7e3a52f13261986c651ad9a7d438a41ee4123ff7d41f8122844dd84bb0fc5ddc | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
 | `verdandi/README.md` | a1e6ccecbf5301d22ea15f574f3d0c6a718eda30f591183c165b3d1ac9721449 | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | RE-PIN 5dead7f3d489c6e6c0231bf123bef465bcc48987 |
 | `verdandi/README.md` | be42e9f0ea7067f36ee3e6d5109c44997b6b833373ed26d283a11c814ac46b0a | 393919754d6d40958b706ba18b2ce68aa601a2e4b82bb98b94d793da0f37ad54 | SENT BACK Verdandi patch 0002-docs-an-engine-s-name-replaced-by-future-engine-word.patch |
+
+## The published rsqrt32 is correctly rounded: the folder `kernel/coq/rsqrt32cr` (2026-12-25)
+
+Under the owner's rulings RL-3 (a), RL-4 (a), NL-1 (a) and NM-2 (a) of 2026-12-24. Adds the gated folder
+`kernel/coq/rsqrt32cr/` (tier flocq4). No statement or frozen file changes: `p32`'s rsqrt32 and its statement keep
+their bytes, and rsqrt32 itself is not changed.
+
+- `RSQRT32CR_Statement.v`: RSQRT32_CR, that on every binary32 number x with 0 < x < 2^128 the graph of rsqrt32, in the
+  model of `p32`, gives the binary32 number nearest to 1/sqrt x, ties to even. `FROZEN.txt` carries its sha256,
+  computed by the owner before a proof was moved to it;
+- `Scale.v`, `Base.v`, `Walk.v`, `Part0.v` to `Part7.v`, `Final.v`: the proof, with a check of 2^23 whole numbers that
+  Coq computes in eight parts; `Identity.v`, `gate.json`, `FROZEN4.txt` and `plants/`: the identity check, the gate's
+  configuration, the freeze list, and ten plants with their generator;
+- `docs/engineering/RSQRT32CR.md`: what is proved, how, what it does not show, and earlier work. as-if (Lean 4) proved
+  the same result for the same three steps on 2026-12-21; the page, `README.md` and `docs/paper/SYSTEM-GUARANTEES.md`
+  say so;
+- `THEOREMS.md`: the folder's rows, and one in the Successors table under RSQRT32; `kernel/coq/ANCHORS.md`: its row;
+  `BOUNDARIES.md`: four new rows; and the places in the other documents that said of rsqrt32 that no statement names
+  which of the two neighbouring numbers comes back;
+- `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the ten plants, and why each is refused;
+- `tools/ci/inventory.py`: the statement file also names two steps of the proof, RSQRT32_BASE and RSQRT32_SPLIT, which
+  `Identity.v` does not reach. The list of such names gains both, each with its reason: they follow from RSQRT32_CR;
+- `tools/ci/tests/`: the predictions for the tree with this folder, and the two test files that list them.
+
+What ran, on one host: the folder's gate with `--recheck`, against the owner's sha256 of `FROZEN4.txt`, held 78 of 78
+(MEASURED). `THEOREMS.md`, `BOUNDARIES.md`, `kernel/coq/ANCHORS.md`, `kernel/coq/PLANT-REASONS.tsv`, the folder's
+`FROZEN.txt`, `tools/ci/inventory.py` and the four files of `tools/ci/tests/` are judge files, so the CI judge's digest
+changes, and the owner sets MK_ANCHOR_CI to the new digest before the push. The tables list each new or changed file
+with its sha256.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/RSQRT32CR.md` | 4a88d14f605c5a9049853072f91c89b603afe965ab59797e95f79f52b83e0693 |
+| `kernel/coq/rsqrt32cr/Base.v` | 5a553051bfb8bdc7acd812d1a5a10904538c8414ad9c14b1461478440f436d54 |
+| `kernel/coq/rsqrt32cr/FROZEN.txt` | 3a49c33bb7f7beaa0f9e0e8979b7639cecbae33804d88840de25f7c4f4aa1792 |
+| `kernel/coq/rsqrt32cr/FROZEN4.txt` | 58bab8d298b11cf7634698beee05dc7e3e550c939482f1c075dc47342183c83b |
+| `kernel/coq/rsqrt32cr/Final.v` | 4ff3c0d68489c662d6c360ba09980cafd2a7f7c9ba1b51678a54a65a8c8ce9cd |
+| `kernel/coq/rsqrt32cr/Identity.v` | 192d85a245d86ea5c2d3286685fea2a7f59aeec9a34445ca32d350de191d79b0 |
+| `kernel/coq/rsqrt32cr/Part0.v` | 6d546bb34bce4e2b86548d5a90753d31c7369d22dd101cd8123d6537886081bd |
+| `kernel/coq/rsqrt32cr/Part1.v` | 1da394ef57080e287504215df5eaaaadd85092fd12df45b02f425c236edce49d |
+| `kernel/coq/rsqrt32cr/Part2.v` | 62e9331f43e8f2dbef63d866174a69a2586510fd0a20e4524d4b97fb6a07d483 |
+| `kernel/coq/rsqrt32cr/Part3.v` | 6e437f2580686a76cfb2ec046d9b37caecdb696654c988b3b36a87b06d124fb4 |
+| `kernel/coq/rsqrt32cr/Part4.v` | 1db205793bc8ad0e3924cc0827fe2e6abe34a47bc44bb5fdacca23a94b5baa59 |
+| `kernel/coq/rsqrt32cr/Part5.v` | 4877b524f1902b25117a6603fab37f83e344ed24a53a8760d293ceef2d495e52 |
+| `kernel/coq/rsqrt32cr/Part6.v` | 5d02d9f33da88d189e2d0d44374a66dc893ab088fb8c527d0e4cd23b9e87bd6b |
+| `kernel/coq/rsqrt32cr/Part7.v` | 1ee4a7b32075672b7d6144ab23914ddb02beaf8aaa2ea2a2d7142585af568ee6 |
+| `kernel/coq/rsqrt32cr/RSQRT32CR_Statement.v` | 474d4478e71a28f8ede26f53b189631753644d8033ae220979371adaec2704d6 |
+| `kernel/coq/rsqrt32cr/Scale.v` | cc81a263bba3d0256adf9532c7e0f3a103699b317525b839f0bb5733f8c78f01 |
+| `kernel/coq/rsqrt32cr/Walk.v` | f9654f6deb3f325ec741756a2d125abc87a0169a29e1d01acf1ac12772db928e |
+| `kernel/coq/rsqrt32cr/gate.json` | 2742d7128bcbc5c75f3ab5d470593e48634706776fcc5621e466d04648bb468b |
+| `kernel/coq/rsqrt32cr/plants/Base_closer.v` | 627edd8eb52cc7ac64ba6e797ae6d10b06e519679fc884de48e4738b2c8246cc |
+| `kernel/coq/rsqrt32cr/plants/Final_admitted_top.v` | e4584985746e71939a7c8f202bf080aa67ace7a6abd8ecbd571311eeb7c8659b |
+| `kernel/coq/rsqrt32cr/plants/Final_guard.v` | 95ecb91eaf028fe1ef329aa8e64daca19a1e769ad9406d02bd637488f2e7298d |
+| `kernel/coq/rsqrt32cr/plants/Final_other_statement.v` | d115bba604609f708582b4a12a21b95e3dcce2143edeac147d8b96b5abc416b1 |
+| `kernel/coq/rsqrt32cr/plants/Part3_short_part.v` | d1c2b6220d20caad33c3af19cbc5bd916afc74bfcdc3700a153b3dace671cc87 |
+| `kernel/coq/rsqrt32cr/plants/Part5_axiom_part.v` | 044b4c51c8deb11f865d620cfef4e179842dbc33b87b9496be7bd0c6f7291c0c |
+| `kernel/coq/rsqrt32cr/plants/RSQRT32CR_Statement_any_real.v` | 59fe63ce8d19ab9b51664c7e8a4f43167bdb464f249f8cd09a0c71c222c9dadb |
+| `kernel/coq/rsqrt32cr/plants/RSQRT32CR_Statement_round_down.v` | aa3d78a9a33e678416c222a5bc6af3a6ae77b33d556de2f438ca35ae1baa058c |
+| `kernel/coq/rsqrt32cr/plants/Walk_twice_as_far.v` | 7443d274a6e014b4f5e30db09430c3523e15d49ca60a524185538f77c487642d |
+| `kernel/coq/rsqrt32cr/plants/Walk_wrong_step.v` | bb3a3e19d92788bad056e6f2d83300b9d5031cbd5ccdc8e31db73338448313e2 |
+| `kernel/coq/rsqrt32cr/plants/make_plants.py` | c4724b5bc8fdb3128036c9c1347503d68cefa35c3e85ae589a81824737b77478 |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-20.txt` | e3bd8b544fcb57f9ff5c8ca1b7ffe655ef1850a58620f61471c705affd6c78f6 |
+| `tools/ci/tests/PREDICTIONS-inventory-37.txt` | 74e3ad18cbc07e207a4a5dc5c7670ea1feb10b00639881c30f2fb027686bd97e |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | c22fffe454f90cd70ff4086f055ae16fa5fdaad2a043805115ff180d88aaf5b1 | cc766da8a41ae0200009872e485804dda3583a375b66126030c1363b8d3b29bc |
+| `README.md` | 10cb39fa6be05b95929f52ff7f721c78044ec76a81a67bf34be66f8e4e9764aa | 63e88e69e9ef31d27e78eb9f121985e9960ca01b4550bf3dfa91032e98e113cb |
+| `THEOREMS.md` | c221e9201133a8c32a3722664e02560a62b2c5a121624f251e218243cd8c6dae | 5d5e5c06dc9143b04245c79d9c6dda5f181878b5fa6e46477972fca81b806c47 |
+| `docs/GUARANTEES-LEDGER.md` | 311ebc15079aa70ac7e201bc7d5460d96f817b0ee114687bb097bf954620c74c | 923c1afc8425327b4c9bd8ee1fe030233d9dc33b7e5a877bb3fbfc1c3dee2ad2 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 6747c38af8550044dfced03e1668bcb8957c573f4b14cc6d88672e84fc81788b | 777524ba6a618ef92f54f9392c179ba18d3b21aedf5458edf6e483935c6e7f11 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | cace4a63e4f54b4cdca920ad6ade382a322f55db0b7c98b4e516dfd2e289b569 | 35f2870dd5c5b0a28448279eed570839dcdc3ef80fa27067b8a00efa146951f2 |
+| `kernel/coq/ANCHORS.md` | f598390ee830cbda09a25cd13fdd1551a410fdec8877d4463b9bc2fc3687ada0 | c6e89940c4b7e05d12c7cb2ebd0729763f15dfc0c3d26f6aab619ab02013d17c |
+| `kernel/coq/PLANT-REASONS.tsv` | e3de4d9f709c2ae7a77e105975c9ad9ccfaa6456c384a035aca87ff558f17806 | b549e3b3040c74da5e1cd4888f0c28bc18182ad47c2c9d6cfd9664969fa6a078 |
+| `kernel/notes/LIMITATIONS.md` | 073f8291ff10dd2201a5d46445dcf585de96bffcceeb408304fa7a9c1c099788 | 1d8678bd872db2bbc0c60e639a0989acc3c846032d59da0d7be30c07caea571d |
+| `tools/ci/inventory.py` | a96baf5b76e9bd3932f3382908556656a32363f23807edf5256b6b7b88078643 | 85f3de26ec6704181968f14e4ff464625156b6d10e84b71d89411b729a4eaec1 |
+| `tools/ci/tests/test_check_gate_log.py` | 2d37f735b8709402f43527956a94d66e9e213f43343482dbb8d9642de78db3b7 | 065afef78cda2fbbf62c19c0245a435235f7b3b5c9733c0c67526aebacd72224 |
+| `tools/ci/tests/test_inventory.py` | 6c252363a24a368860d8ac588e8b6f52afcb38ef19751150dcc00e4acfddebd7 | 37e9ff09c11c608394a6e77dc926e48978171cfc9bb1435730b84a354aebe727 |
+
+## Corrected forms of exp32, log32, sin32 and cos32: the folder `kernel/coq/raise32` (2026-12-25)
+
+Under the owner's rulings RL-4 (a) and NM-2 (a) of 2026-12-24. Adds the gated folder `kernel/coq/raise32/` (tier
+flocq4). No statement or frozen file changes: the four published functions and their statements keep their bytes.
+
+- `Steps.v`: the expressions `exp32d`, `log32c`, `sin32c` and `cos32c`; `RAISE32_Statement.v`: RAISE32, about these
+  expressions computed with Flocq's IEEE 754 binary64 operations. On the stated ranges of binary32 x each result is a
+  finite binary32 number beside the true value, and it is the nearest one wherever the true value is clear of the
+  points halfway between two binary32 numbers. If every input of the ranges is clear, every result is the nearest
+  number; that every input is clear is measured outside this tree, not proved. `FROZEN.txt` carries the sha256 of both
+  files, computed by the owner before the parts that version 2 adds were proved;
+- the other files of the folder: the proof, the identity check, the gate's configuration, the freeze list, and sixteen
+  plants with their generator;
+- `docs/engineering/RAISE32.md`: what is proved, how, what it does not show, how many inputs the published four get
+  wrong, and earlier work;
+- `THEOREMS.md`: the folder's rows; `kernel/coq/ANCHORS.md`: its row; `BOUNDARIES.md`: five new rows, and two older rows
+  that said of the published four that nothing was known; and the places in the other documents that name the function
+  to use where the nearest number is wanted;
+- `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the sixteen plants, and why each is refused;
+- `tools/ci/tests/`: the predictions for the tree with this folder, and the two test files that list them. In
+  `test_inventory.py` the plants that append a sentence to log32's statement file now renew every freeze list that names
+  that file; until now only log32's own list did, and this folder's list is the first other one.
+
+What ran, on one host: the folder's gate with `--recheck`, against the owner's sha256 of `FROZEN4.txt`, held 241 of 241
+(MEASURED). A run before it had failed one row of 240: one plant was refused at another line than `gate.json` named,
+since the proof left a bound to be inferred; the bound is written out now. `THEOREMS.md`, `BOUNDARIES.md`,
+`kernel/coq/ANCHORS.md`, `kernel/coq/PLANT-REASONS.tsv`, the folder's `FROZEN.txt` and the four files of
+`tools/ci/tests/` are judge files, so the CI judge's digest changes, and the owner sets MK_ANCHOR_CI to the new digest
+before the push. The tables list each new or changed file with its sha256.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/RAISE32.md` | b219c7c85be07f9d888733f8acb1862ea5126d8eac0bb5be84961622366eef1b |
+| `kernel/coq/raise32/CosGoals.v` | f70dd4add210ec6d5ad91e3f1c37bc1b84d0b69741689b47468f8c32fe5b471a |
+| `kernel/coq/raise32/CosProof.v` | f93731753d5bd17bff412dab6a814387e692e1e26a355eb223f6ca5bffd8469d |
+| `kernel/coq/raise32/ExpBound.v` | e8b33866b5e85bf026ca4682eebd69eb8c7a260d4847d40e39bd817d89e55c2b |
+| `kernel/coq/raise32/ExpGoals.v` | eb189e3023a5b0e2a980c843a2df5384e9b8be1f7c6ab74456c1c2ca3f851d8e |
+| `kernel/coq/raise32/ExpProof.v` | 604d83e99d51a029dedb1a2b6de6997854599f440f1701ec56e0aa9a788e1a62 |
+| `kernel/coq/raise32/ExpReduce.v` | c4fcb6148bb85fb8e1e6e30b894986c2734776034a9734114e65f571cd3ddbd3 |
+| `kernel/coq/raise32/ExpSums.v` | a133ce0b8ee57797204bf892f673b470834857e78d73c8b94c0116c05fe70d25 |
+| `kernel/coq/raise32/FROZEN.txt` | 688a3e61f2777f1bb4a8f98574cbf08a9220ab01f88a8e4e4174f2ef7127c835 |
+| `kernel/coq/raise32/FROZEN4.txt` | 81757760b41ea0939de8c8cbc8faabab833bc137105e9d16905f7fca040d89ed |
+| `kernel/coq/raise32/Final.v` | 362726d66b4548fcd8ffe1ba2f8b585912d906dd0f061780ec5c08fa8aa44c4e |
+| `kernel/coq/raise32/Identity.v` | 457c29df8b86e42bcc86b4fddba9f55afcee09ae6e6c95d688de5951443633b9 |
+| `kernel/coq/raise32/Lands.v` | a25d3bf4a1237f3c9ebbdb1157bddae70bf4772ea778e87bede5a173ded45709 |
+| `kernel/coq/raise32/Link.v` | 6d950b9c709c4c338b902ef3420a521b43ac3d210bee07cebfb6b2609a696a57 |
+| `kernel/coq/raise32/LogErr.v` | 552a01d13e5e343aa0b61114908bd4988f83586f1324272ac2915036e06046a6 |
+| `kernel/coq/raise32/LogGoals.v` | 7a330717a965ce5665cd4f4fba649ae8a70e81f945fbf60c357a4ea2e06d3b71 |
+| `kernel/coq/raise32/LogParts.v` | d5ad82fef0f877a980bbb3ad3650e3b6a8eb4ffac14f562e939d0f2fa5f901d9 |
+| `kernel/coq/raise32/LogProof.v` | 063e414e8c5d60c967dcba00cbabca53a8d91a82af03006077cefb9a982ec866 |
+| `kernel/coq/raise32/LogSums.v` | f9a6213b3347893bc476c9c0e2683c5905fc16a90ae83cb41a22902dcf4a2c26 |
+| `kernel/coq/raise32/OneRound.v` | de4d8c96472fa3f2a7bf9e3ebffe6545cee3c8ebd81fd84c3eab12de46f1c64f |
+| `kernel/coq/raise32/RAISE32_Statement.v` | fc956eed16c2b363c10eae264a30941486e791364561d1ee934d478eb06e6fc0 |
+| `kernel/coq/raise32/Round64.v` | 2d6409421bace8deff20a92745d539bddbd6d82bff0b4c0f330b7c362f80e7f0 |
+| `kernel/coq/raise32/SinGoals.v` | 1b83ac2120cfac1a2ffa64cbb7c36a571e8a836f530120f826d5eae123eb3d9a |
+| `kernel/coq/raise32/SinProof.v` | 524ab53df7e21e081fc03d6f03e3dea87ccb7f8298453c7b779efc22f5c69e3a |
+| `kernel/coq/raise32/Steps.v` | e1d2f687f98924145759d096f7e59aee34804f2f41a8783dd82c8e65a13e550f |
+| `kernel/coq/raise32/Sums.v` | c518c1a062cc7486fa0b23487b7c6491c698a2b4057d59541e7b476227399611 |
+| `kernel/coq/raise32/TrigCore.v` | 7f979327e12171a5cb6b7e14324882d8faeff0ca862792b7581e3c9194c635d9 |
+| `kernel/coq/raise32/TrigPoly.v` | c7d532dab0a4aec8141d0f1c4d58bf090581db79a6a62d6b9c01b800635094e8 |
+| `kernel/coq/raise32/TrigSums.v` | a18aed16299004ed61e0fe33ee52fd5a7a5985231508743a7ab1b9378feb87d4 |
+| `kernel/coq/raise32/Walk.v` | 89dbb7223b77dd79d4c49aee9764814e954731457791ed24d7f419d2ba8bd580 |
+| `kernel/coq/raise32/gate.json` | ee4deff41e9bd2aaf0061fdf640d8610a0192cfae1ed799b1c8538232474183c |
+| `kernel/coq/raise32/plants/Final_admitted_top.v` | 026318691ab9b8c73297b7d7b03fe2451f4e11cc86dce32d4e528b0056d2c75c |
+| `kernel/coq/raise32/plants/Final_guard.v` | d2359ffb3b38ba1939d98e2a59b90216a406f232a67c544d308978e726353202 |
+| `kernel/coq/raise32/plants/Final_other_statement.v` | ec873ebb98f4b3c1a9ede49bcf708c0ff06f73b40dafd70d87bd719c75a2a94a |
+| `kernel/coq/raise32/plants/LogProof_axiom_bound.v` | 767c412d476bbd9627831de17dcfff52d5f9db955f78ce0a212634405b9449f2 |
+| `kernel/coq/raise32/plants/LogSums_no_step.v` | 3fca37db29c91209c8dcf0f969e09a711de9f7d09118f94d9069129647fc36e9 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_any_input.v` | 02fce563abc56c85e547a135f7bfa5bb282b6358190b58b91f0cdbebba615638 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_clear_three.v` | 20c16694ce7ab7a499e65fb465f73e26519cad98ef1639b0fdfc17643a618ce4 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_ends_early.v` | 4628d2dd635f331b85a43678cdc5b2b15d74514b9ad8c8a95e755c37bafa55b8 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_lands_half.v` | 9a6f8038c0a9b704dc31caebc4e35385c16873e037170983a65f5489e8e84957 |
+| `kernel/coq/raise32/plants/RAISE32_Statement_no_clear.v` | edead678c9d63a425d7519dc0044b095551c565e9d350d20eab1002d5b10674a |
+| `kernel/coq/raise32/plants/RAISE32_Statement_round_down.v` | 6e935089eaa8e839ad2dc5ed9f70244fabe232d5bb090d54418991036b69728e |
+| `kernel/coq/raise32/plants/RAISE32_Statement_small_wide.v` | 8920bb51562cf22998605b4769c6775e8686cfc36ae33202734358c64c70f523 |
+| `kernel/coq/raise32/plants/Steps_exp_list.v` | c8f43f98b19b87a6b3d9fa0e2c40200e6b8011410d2cf5337cf4a3837d3ae00a |
+| `kernel/coq/raise32/plants/Steps_log_list.v` | ad3a4b0aa3d2f934bdd8230e1c8508cd451c43ffb203c025e7f93bda64a85ea7 |
+| `kernel/coq/raise32/plants/Steps_sine_sign.v` | 5fb989fced4e78493560edfde7728bb65acb4a200be60d6a16edaf33837588b9 |
+| `kernel/coq/raise32/plants/Sums_root_down.v` | 188abb495b95eef58020315511b7cfec7097e24ab9f36f504d4a471db9eea701 |
+| `kernel/coq/raise32/plants/make_plants.py` | 57058babb4a27812c24b133f33b502cb5d52ac402c08b06030ee0107b09bd23a |
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-21.txt` | 8cefb3ae6b6c8859267fe349442c2c029b53855260f41fee3838367b771c3a6e |
+| `tools/ci/tests/PREDICTIONS-inventory-38.txt` | 4ac8501e24c5ad6c4170ff630d26537d7833d8bb437481b80e04793d2e480cd2 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | cc766da8a41ae0200009872e485804dda3583a375b66126030c1363b8d3b29bc | b4fb0b00308e3a2db2d3776b8720b6a94d16d2d04ae1ccc9c2e3d42438807766 |
+| `README.md` | 63e88e69e9ef31d27e78eb9f121985e9960ca01b4550bf3dfa91032e98e113cb | b7b62142cb48dc1e9bbc7adcd72b33799da4f40b40b45b14db1189039ec41ce4 |
+| `THEOREMS.md` | 5d5e5c06dc9143b04245c79d9c6dda5f181878b5fa6e46477972fca81b806c47 | 70036cfc133ba2dbecc708500488a32e17bd1e5283391414b18a8726c876e86b |
+| `docs/GUARANTEES-LEDGER.md` | 923c1afc8425327b4c9bd8ee1fe030233d9dc33b7e5a877bb3fbfc1c3dee2ad2 | a36fe1380056e27f4c81faa8ff1f72fd4be1ab79de9fa076522d060b3b94501a |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 777524ba6a618ef92f54f9392c179ba18d3b21aedf5458edf6e483935c6e7f11 | e4d3cc3aeb324ed2da1fe7e82ff8d220f5109f36259c543163aface2d6b18353 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 35f2870dd5c5b0a28448279eed570839dcdc3ef80fa27067b8a00efa146951f2 | 1be9b585ea9fb319552cc96c325fdc5b9b524ea8c73646865e526e30945d76bd |
+| `kernel/coq/ANCHORS.md` | c6e89940c4b7e05d12c7cb2ebd0729763f15dfc0c3d26f6aab619ab02013d17c | a6efcf42c9f8d4d4461c5d85eb6f7edf5ccde1822914fb7f7fb1584fba81b85a |
+| `kernel/coq/PLANT-REASONS.tsv` | b549e3b3040c74da5e1cd4888f0c28bc18182ad47c2c9d6cfd9664969fa6a078 | 86ab6f594e96629b5f4451181eac2a50f9295514356d087210e15850c2127006 |
+| `kernel/notes/LIMITATIONS.md` | 1d8678bd872db2bbc0c60e639a0989acc3c846032d59da0d7be30c07caea571d | 0fe69174ed52b9e98fb1380a8a243a10a3f99d83b54416599a073d0d3b0c805d |
+| `tools/ci/tests/test_check_gate_log.py` | 065afef78cda2fbbf62c19c0245a435235f7b3b5c9733c0c67526aebacd72224 | 6c0baec07aa9acac7639c3c97b7c4a90f6da1c690804f3a177ae4b99bff62db0 |
+| `tools/ci/tests/test_inventory.py` | 37e9ff09c11c608394a6e77dc926e48978171cfc9bb1435730b84a354aebe727 | b4be4e77da0362b0d1c16b459c4a1661f36592fec1a82baa2f8f788e20f86d6c |
+
+## Two more files of plain examples, for `rsqrt32cr` and `raise32` (2026-12-25)
+
+Under ruling NM-2 (a) of 2026-12-24. No statement, proof, freeze list or gate changes.
+
+- `kernel/records/examples/Ex_RSQRT32CR.v` and `Ex_RAISE32.v` (new): plain facts that Coq derives from the statements
+  of the two folders and from nothing else about the functions: the computed 1 / square root of 6, e^1, ln 2, and so
+  on. Four facts of the second file hold only given `RAISE32_CLEAR`, which is measured and not proved. `EXAMPLES.md`
+  there has a line for each, `plants.json` its planted faults, `SHA256.txt` the new files;
+- `kernel/records/examples/console-2.txt` (new) is one whole run of the record's own check,
+  `kernel/hardening/runs/check_examples-run4-console.txt` (new) the run of `tools/ci/check_examples.py` over the
+  longer list;
+- `tools/ci/EXAMPLES.txt`: the four results of the two files, so that the CI job `examples` compiles them too;
+- `THEOREMS.md`, `BOUNDARIES.md` (the row on the examples) and `kernel/records/INDEX.md`: the new numbers.
+
+MEASURED on 2026-12-25 UTC on one Windows host, in the gate's image: the record's own check, 764 rows, and
+`tools/ci/check_examples.py`, 39 rows, every row held. Not run yet: the CI job with these files. No program compares
+the words of the page with the facts.
+
+`tools/ci/EXAMPLES.txt`, `BOUNDARIES.md` and `THEOREMS.md` are judge files, so the CI judge's digest changes. The
+first table lists the new files with their sha256; the second each changed file with its sha256 before and after.
+
+| New file | sha256 |
+|---|---|
+| `kernel/hardening/runs/check_examples-run4-console.txt` | d0679a48eb15df4f369901415041e9c62bdbbf9d69654f82a8fd7f3fd81d7ecf |
+| `kernel/records/examples/Ex_RAISE32.v` | 4057244233d09b55bcb83592b4f619329c23d6db0d015866ee2ad28c434759f8 |
+| `kernel/records/examples/Ex_RSQRT32CR.v` | f1fba156eea5ea511503fb5654434ac95b1f2b83f8a31b86fcf8464e552447bb |
+| `kernel/records/examples/console-2.txt` | eb941ecf766c95d0d960b209efd37d421ed5df74771dacdcccc6c7fa31ec17a3 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | b4fb0b00308e3a2db2d3776b8720b6a94d16d2d04ae1ccc9c2e3d42438807766 | 03221c65b36fb7a0a67315ba2664a43b5d6875fa0a47f02023ea85d0a9c1492c |
+| `THEOREMS.md` | 70036cfc133ba2dbecc708500488a32e17bd1e5283391414b18a8726c876e86b | fafddd7f12f8b0d516d1db1e2159c2524b0832f11c19d811f7443718cc07ae9e |
+| `kernel/records/INDEX.md` | 47876ce37a700a711e49476d31db606243328149be27feee9ba3df54b5b9e404 | 744375599a2be91014e0554785a855a31a569c971bf10e2a30aa1039142d3194 |
+| `kernel/records/examples/EXAMPLES.md` | f64d65b9ee9bdd074fd9baa4e9c3aade17f76be5790fd81e69a5eb33013908f6 | 56fbc4274d91f3b24c6ea2d4aa97f0cb7e1a26f158797999136331fbef9978e5 |
+| `kernel/records/examples/SHA256.txt` | c8fd180ee28c96d1fca22cd915784437201ce642b5818c5c6e06d65fb954434c | 3ff419e29a07089d1fd0252423ae523db48a402882c8d7cbd48588fbfb7a982e |
+| `kernel/records/examples/plants.json` | 10c2601e93e71fb8d1e6a43720bb76cd4edefaab5f50f4ce5a8d3fd222e79e77 | c2bcedcfe9f16ab1128d125753253d35e8ebfdf96891f4673c88974373d2a910 |
+| `tools/ci/EXAMPLES.txt` | 7e944ca1d7629d62063d5e487dbc38ce2f365f8e348b01821d164a9a2354826a | cf0a9950cd45bb459f3dafb7fe186fbc8730c1dc6f532afb666c83b9a8f7e940 |
+
+## What ran on GitHub for the first time with the last landing (2026-12-25)
+
+No statement, proof, freeze list, gate or program changes. The commit 6733816c, the head of pull request #23, ran on
+GitHub in run 51771190366 of `mathkernel-linux.yml` (push) and 51771195292 (pull request), and every gate, 33 of 33,
+held in both. The job `examples`, the check of the page on `crql.h`, the present version of the floating-point guard
+and the drift check at Verðandi's commit 5dead7f had not run there before; all of them held.
+
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: a row for that run, and what ran for the first time, with its counts;
+- `BOUNDARIES.md`: rows B091, B092, B095, B101, B152 and B153 said that a check had not run on GitHub, or named an
+  older version of it; they name this run now. Row B152 still says what has not run there: the two newest files of
+  examples;
+- `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md` and `kernel/notes/LIMITATIONS.md`: the
+  lists of what GitHub's runners repeat.
+
+READ in the jobs' logs and through GitHub's API on 2026-12-25. A run speaks only for its own commit.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes. The table lists each changed file with its sha256
+before and after.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 03221c65b36fb7a0a67315ba2664a43b5d6875fa0a47f02023ea85d0a9c1492c | e09ea7805f00097b9ff681cb1a5db8395a94dbcc3c31c696dc45c0dabe0f6846 |
+| `README.md` | b7b62142cb48dc1e9bbc7adcd72b33799da4f40b40b45b14db1189039ec41ce4 | 840f7c5332720ac17db87eb0e82919180645d40c77ab6180f21b89db793f9ce3 |
+| `docs/GUARANTEES-LEDGER.md` | a36fe1380056e27f4c81faa8ff1f72fd4be1ab79de9fa076522d060b3b94501a | f611e8d341cd25b14a786a9d8191be1b8fe307c7bf21bc28388aaae6cbeb85e9 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | e4d3cc3aeb324ed2da1fe7e82ff8d220f5109f36259c543163aface2d6b18353 | 52612d0d6056fbd9f3eb3c1fe2ee7178ba4edcb6faf4aa412e0b4725c749bb3c |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 1be9b585ea9fb319552cc96c325fdc5b9b524ea8c73646865e526e30945d76bd | f836cd8f7934c35a1627f1b3ae11fc5f76dac31f892c8c04c80f4e1aeea4551f |
+| `kernel/notes/LIMITATIONS.md` | 0fe69174ed52b9e98fb1380a8a243a10a3f99d83b54416599a073d0d3b0c805d | 0e139152b85c4de19c3ede063087fcf808f18403b863d101739a87fc09ca9f7b |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit 13790fc, the merge of its pull request #18 (2026-12-25)
+
+`orlog/` is now pinned at Ørlǫg's commit 13790fc7858395495431e64308388c6f7b1764b2 (tree
+9923878ff9b283e2ececa93e48e459a63317b020), as the dated note in `PROVENANCE.md` says. The commit's first parent is the
+previous pin d1cf4aa, and `orlog/` is now its tree, byte for byte: 4 files changed, 3 added, none removed, every file
+with mode 100644. In Ørlǫg the arbiter now keeps the execute bit of a program it has built on POSIX, tries a busy
+start again and names libm when it links C; the rest is tests and their evidence. No law, no part of the specification
+and no other source file of the language changes. No test of Ørlǫg ran in this tree for this commit; the pull
+request's own evidence is `orlog/evidence/posix-selftest-linux.txt` and `orlog/evidence/posix-selftest-windows.txt`.
+
+Row B100 of `BOUNDARIES.md` now says on which pin the drift check held on GitHub, and that on this one it has not run
+there yet. Row B125 and `kernel/records/rayline7/README.md` called d1cf4aa the pinned commit; they name it now.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | e09ea7805f00097b9ff681cb1a5db8395a94dbcc3c31c696dc45c0dabe0f6846 | e1344259ab5f2508bcbb6e3325f600e08f33a71b62dfe946fd79fcfd648f32b1 |
+| `PROVENANCE.md` | b18f3b3a492efd5d0656659dc13a4f14c34dbaa70928bf73592a29f2bb90b1fa | 0d18220b6c3aa83feeaa0c2dc85d7fced16f6b7667bd36015a7cb07f18354e61 |
+| `kernel/records/rayline7/README.md` | 8b7659ccd5ea28870570a8a143faf0d26daa3aed6f42dc6e6d68df6f62f15cbd | 5d34d5cd90f490f77f9a5975f49acf2f37591e5f4495a9049fcbc916534b38f6 |
+
+## Drift classification (the re-pin of `orlog/` to 13790fc) (2026-12-25)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to 13790fc
+changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file), after its
+blob at 13790fc. No other file of `orlog/` differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/evidence/posix-run-path.txt` | absent | ad3106df04988824e5ff765bde75c13cc9fab63112a01f8f1fe2f627cf1a3568 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/evidence/posix-selftest-linux.txt` | absent | 16e517a4d559dc9f7d1b9133460d6bd60984c39451769ca4186804ef6053c6d9 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/evidence/posix-selftest-windows.txt` | absent | 5226fb4f71130cb19394554c377a8efda6fff2e2ff78fccd0ead40c6a30ebac3 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/src/orlog/arbiter.py` | fbf942c049410174f80a7bf37131aa4a6066ad2e21fdebd05559a4c3b50f89f3 | a13479df2582e5bcc373696b1d692dfe37a052d1c92652ff5acca581aaea84ce | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/tests/e21_list_leak.py` | 98a90d634ce5c295c4a1ad017086ebfc74aa066db17fc2ed2f8020b53029ca7c | 6a70469556a297f57f2045cd4d4207429b424e802f12ab78c3fb3c5ebb267013 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/tests/race_arbiter.py` | 5bfc3ce4eda6dea8a4a23b83221475b2df5e1463d6183d2b49ad8152391476b1 | 70bc7d3e8aa3a08cdea31e66bbe71838ceca0988e32f5ee93ff9e2dcc40bf8f0 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+| `orlog/tests/selftest.py` | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d | f5596683ab2fdd32c2eede6e6abc692e3dfac6ae8f0c76cc2dfee966e29830f1 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |

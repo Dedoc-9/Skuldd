@@ -1555,7 +1555,11 @@ STRING_NOTATIONS = {'sincos32c/CRQ_Guard.v': '"\'do\' x <- o ; f"'}
 # The propositions of a statement file that its folder's Identity.v does not reach, each with the reason.
 UNREACHED = {
     'hypot32c/HYPOT32C_Statement.v HYPOT32C_MODEL': 'an optional statement, proved beside the closing theorem '
-                                                    '(Model.v, HYPOT32C_MODEL_proved); no document claims it'}
+                                                    '(Model.v, HYPOT32C_MODEL_proved); no document claims it',
+    'rsqrt32cr/RSQRT32CR_Statement.v RSQRT32_BASE': 'the same on [1, 4) alone; it follows at once from RSQRT32_CR, '
+                                                    'which is proved; no document claims it',
+    'rsqrt32cr/RSQRT32CR_Statement.v RSQRT32_SPLIT': 'from [1, 4) to every input; it follows at once from RSQRT32_CR, '
+                                                     'which is proved; no document claims it'}
 REQUIRES = re.compile(r'(?:From (%s) )?Require (?:(?:Import|Export) )?(%s(?: %s)*)' % ((QIDENT.pattern,) * 3))
 DEFINES = ONE_NAME + INDUCTIVE + RECORD + ASSUMPTION
 

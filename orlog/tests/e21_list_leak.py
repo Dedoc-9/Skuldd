@@ -33,7 +33,10 @@ for n in (4, 32):
     try:
         with open(os.path.join(tmp, "p.c"), "wb") as fh:
             fh.write(src.encode("utf-8"))
-        subprocess.run(["clang"] + selftest.C_FLAGS + ["p.c", "-o", "p.exe"], cwd=tmp, capture_output=True)
+        b = subprocess.run(["clang"] + selftest.C_FLAGS + ["p.c", "-o", "p.exe"] + selftest.C_LIBS, cwd=tmp,
+                           capture_output=True, text=True)
+        if b.returncode != 0:
+            sys.exit("lists: N=%d: the build failed, nothing measured:\n%s" % (n, (b.stdout + b.stderr)[-1500:]))
         rc, pk = selftest.child_peak([os.path.join(tmp, "p.exe"), "out.bin", "receipt.txt"], tmp)
         print("lists: N=%-3d exit %d  c99 peak commit %4d MiB" % (n, rc, pk // MB))
     finally:

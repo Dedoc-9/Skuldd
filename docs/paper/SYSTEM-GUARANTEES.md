@@ -358,24 +358,26 @@ copied.
   binary32 functions exhaustively (bivariate ones on known hard cases), and has functions in GNU libc
   (core-math.gitlabpages.inria.fr). Its page lists proofs on paper for ten of its binary64 functions, and parts of two
   are being proved in Coq (P. Zimmermann and W. Lee, talk of August 2026). RLIBM approximates the correctly rounded
-  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials and,
-  by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc aims at
-  correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision function, in
-  four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the functions here that
-  are proved faithful only; `sqrt32` (`sqrt32cr`), `dxsqrt32`, `hypot32c` and, given the finite check CRQ_CLEAR,
-  `sincos32c` are proved nearest, ties to even. This kernel's bit-level rules for NaN, zero signs and intermediates,
-  for the turns kernel, are a law that is stated and measured, withheld from this tree and not proved in it.
+  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials
+  and, by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc
+  aims at correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision
+  function, in four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the
+  functions here that are proved faithful only; `sqrt32` (`sqrt32cr`), `rsqrt32` (`rsqrt32cr`), `dxsqrt32`, `hypot32c`
+  and, given the finite check CRQ_CLEAR, `sincos32c` are proved nearest, ties to even; the four functions of `raise32`
+  only where the true value is clear of a halfway point, which is measured, not proved, of every input. This kernel's
+  bit-level rules for NaN, zero signs and intermediates, for the turns kernel, are a law that is stated and measured,
+  withheld from this tree and not proved in it.
 - **Rounding proved by machine.** Others go further than this kernel. Every function that is proved faithful only here
-  (`exp32`, `log32`, `sin32`, `cos32`, `rsqrt32`) is proved correctly rounded in Lean 4 by Mathri
-  (github.com/lifthrasiir/mathri: four rounding modes; C is printed from the proved programs; lists of hard cases are
-  assumed, and an optional build proves those of the binary32 exp, log, sin and cos), as-if (github.com/phongndo/as-if:
-  to nearest, on definitions made from C and, by 25 December 2026, on the machine code of two builds, over models of the
-  instructions written by hand), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and Azurite
-  (github.com/mhogrefe/azurite: any precision, no limit on the exponent). as-if also proves that the three steps of
-  `rsqrt32` give the nearest result, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2 + 2^-15 ulp for an
-  exponential and a logarithm built like `exp32` and `log32`. rattle (github.com/anthropics/rattle), with a proof
-  assistant of its own, has all of them but 1/sqrt, sine and cosine up to 6.5 in size, and carries its theorems to
-  machine code.
+  (`exp32`, `log32`, `sin32`, `cos32`) is proved correctly rounded in Lean 4 by Mathri (github.com/lifthrasiir/mathri:
+  four rounding modes; C is printed from the proved programs; lists of hard cases are assumed, and an optional build
+  proves those of the binary32 exp, log, sin and cos), as-if (github.com/phongndo/as-if: to nearest, on definitions
+  made from C and, by 25 December 2026, on the machine code of two builds, over models of the instructions written by
+  hand), FloatLib (arXiv:2609.19352: every binary format and rounding mode) and Azurite (github.com/mhogrefe/azurite:
+  any precision, no limit on the exponent). as-if also proves that the three steps of `rsqrt32` give the nearest
+  result (2026-12-21), as `rsqrt32cr` does here since, and Acorn (github.com/rbeauchamp/acorn) an error of at most 1/2
+  + 2^-15 ulp for an exponential and a logarithm built like `exp32` and `log32`. rattle
+  (github.com/anthropics/rattle), with a proof assistant of its own, has these four, sine and cosine up to 6.5 in
+  size, and carries its theorems to machine code.
 - **In Coq, and earlier.** OpenSeCura (github.com/OpenSeCura/Library) proves the conversions, square root and rounding
   to whole numbers of a RISC-V unit equal to Flocq's, for every word, mode and flag. For binary64: MorphIQ Numerics
   (github.com/MorphIQ-Labs/morphiq-numerics) proves models of its exp and log correctly rounded, given published hard
@@ -451,17 +453,18 @@ plants it is mutation testing (`docs/engineering/DXSQRT32.md`, rows C3 and C4).
 
 ## 9 Limitations and threats to validity
 
-One host ran everything that section 5 reports. On every push and pull request GitHub-hosted runners also run the
-folder gates against the owner's anchors, the source rows, the manifest check and, on x86-64 and arm64, the
-floating-point guard, the floor32/ceil32 sweep and the C step of `dxsqrt32`'s model check; the long gate of `sincos32c`
-runs there when it is started by hand. `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held (MEASURED). They
-add other machines and a second build of the same releases, not a second Coq release. One model family wrote and checked
-the statements, the proofs and the checks, and agreement within one family is corroboration, not proof. Coq's kernel and
-checker share one code base. MPFR, the compilers, the meaning in C of the text FCLINK's printer prints, and the printers
-to come are trusted. No reading of the statements by a human third party is on record, nor a secondary verification with
-acceptance by one, which would be useful further support. This tree holds no proof of the law of section 3. The benefits
-of section 6 are not measured. No GPU result is part of this guarantee; `docs/engineering/GPU-BIT-EXACTNESS.md` says how
-a GPU kernel can stay outside Direct3D's 32-bit floating-point latitude, and what one device measured.
+One host ran everything that section 5 reports. On every push and pull request GitHub-hosted runners also run the folder
+gates against the owner's anchors, the source rows, the manifest check, the examples and, on x86-64 and arm64, the
+floating-point guard, the floor32/ceil32 sweep, the C step of `dxsqrt32`'s model check and the check of the page on
+`crql.h`; the long gate of `sincos32c` runs there when it is started by hand. `docs/engineering/MATHKERNEL-LINUX-CI.md`
+lists runs that held (MEASURED). They add other machines and a second build of the same releases, not a second Coq
+release. One model family wrote and checked the statements, the proofs and the checks, and agreement within one family
+is corroboration, not proof. Coq's kernel and checker share one code base. MPFR, the compilers, the meaning in C of the
+text FCLINK's printer prints, and the printers to come are trusted. No reading of the statements by a human third party
+is on record, nor a secondary verification with acceptance by one, which would be useful further support. This tree
+holds no proof of the law of section 3. The benefits of section 6 are not measured. No GPU result is part of this
+guarantee; `docs/engineering/GPU-BIT-EXACTNESS.md` says how a GPU kernel can stay outside Direct3D's 32-bit
+floating-point latitude, and what one device measured.
 
 ## 10 Conclusion
 
