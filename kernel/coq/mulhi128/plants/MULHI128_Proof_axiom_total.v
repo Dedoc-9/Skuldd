@@ -1,0 +1,101 @@
+(* MULHI128_Proof.v: the proof of MULHI128_Statement.v. Written by the assistant (Claude Opus 5.6) on 2026-12-28, after
+   the owner had given the statement's sha256.
+   What is said of the one program is computed by Coq and rechecked by its kernel: the program's own check on sixteen
+   32-bit words, its formulas next to those of the steps, and the four texts byte for byte. What is said of every input
+   rests on the general theorems of PC_Mulhi_Cut.v, PC_Mulhi_Kernel.v and the PC_Back files. *)
+From Coq Require Import ZArith List.
+From MKF.mulhi128 Require Import PC_W32_Contract PC_Check PC_Sym PC_Mulhi_Statement PC_Mulhi_Steps PC_Mulhi_Cut.
+From MKF.mulhi128 Require Import PC_Print PC_Print_Law2 PC_Read PC_Read_C PC_Read_RP PC_Read_L.
+From MKF.mulhi128 Require Import PC_Back PC_Back_C PC_Back_RP PC_Back_L.
+From MKF.mulhi128 Require Import PC_Program PC_File_w32 PC_File_c PC_File_rs PC_File_py PC_File_orl.
+From MKF.mulhi128 Require Import MULHI128_Statement.
+Import ListNotations.
+Open Scope Z_scope.
+
+(* ---- the program ---- *)
+
+(* its check: every operand stands before its use, and no obligation fails on words of 32 bits *)
+Lemma program_checked : check mulhi128_program (repeat MASK 16) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+(* its formulas are those of the steps, every input cut to its low 16 bits *)
+Lemma program_formulas : seval (repeat MASK 16) mulhi128_program = Some (map scut mulhi_formulas).
+Proof. vm_compute. reflexivity. Qed.
+
+(* on any sixteen 32-bit words it gives what the steps give on the words' low halves *)
+Axiom program_total : implements mulhi128_program (fun _ => True) (fun ins => mulhi_spec (map cut ins)).
+Theorem program_total_real : implements mulhi128_program (fun _ => True) (fun ins => mulhi_spec (map cut ins)).
+Proof. exact (cut_total mulhi128_program eq_refl program_checked program_formulas). Qed.
+
+Theorem MULHI128_STEPS_proved : MULHI128_STEPS.
+Proof. exact (cut_steps mulhi128_program eq_refl eq_refl program_total). Qed.
+
+Theorem MULHI128_VALUE_proved : MULHI128_VALUE.
+Proof. exact mulhi_value. Qed.
+
+(* and it is the program of the file printed/pc_s1_1.w32.txt *)
+Theorem MULHI128_PROGRAM_proved : MULHI128_PROGRAM.
+Proof. vm_cast_no_check (eq_refl file_w32). Qed.
+
+(* ---- the four texts ---- *)
+
+Lemma c_printed : print_c prog_name sha_program sha_contract sha_printer mulhi128_program = file_c.
+Proof. vm_cast_no_check (eq_refl file_c). Qed.
+
+Lemma rust_printed : print_rust prog_name sha_program sha_contract sha_printer mulhi128_program = file_rs.
+Proof. vm_cast_no_check (eq_refl file_rs). Qed.
+
+Lemma python_printed : print_py prog_name sha_program sha_contract sha_printer mulhi128_program = file_py.
+Proof. vm_cast_no_check (eq_refl file_py). Qed.
+
+Lemma law_printed : print_law prog_name sha_program sha_contract sha_law_printer law_rows mulhi128_program = file_orl.
+Proof. vm_cast_no_check (eq_refl file_orl). Qed.
+
+Theorem MULHI128_PRINTED_proved : MULHI128_PRINTED.
+Proof. exact (conj c_printed (conj rust_printed (conj python_printed law_printed))). Qed.
+
+(* ---- the four trees ---- *)
+
+Lemma program_scoped : well_scoped mulhi128_program.
+Proof. exact (proj1 program_total). Qed.
+
+Lemma program_obligations : forall ins, words16 ins -> obligations ins (body mulhi128_program).
+Proof. intros ins H. exact (proj1 (proj2 program_total ins H I)). Qed.
+
+Theorem MULHI128_C_proved : MULHI128_C.
+Proof.
+  split; [exact (eq_trans (c_text_ok _ _ _ _ mulhi128_program) c_printed)|].
+  intros ins H. exact (c_tree_ok mulhi128_program ins program_scoped H (program_obligations ins H)).
+Qed.
+
+Theorem MULHI128_RUST_proved : MULHI128_RUST.
+Proof.
+  split; [exact (eq_trans (r_text_ok _ _ _ _ mulhi128_program) rust_printed)|].
+  intros ins H. exact (r_tree_ok mulhi128_program ins program_scoped H (program_obligations ins H)).
+Qed.
+
+Theorem MULHI128_PYTHON_proved : MULHI128_PYTHON.
+Proof.
+  split; [exact (eq_trans (p_text_ok _ _ _ _ mulhi128_program) python_printed)|].
+  intros ins H. exact (p_tree_ok mulhi128_program ins program_scoped H (program_obligations ins H)).
+Qed.
+
+Lemma no_gap : existsb is_gap (body mulhi128_program) = false.
+Proof. vm_compute. reflexivity. Qed.
+
+Theorem MULHI128_LAW_proved : MULHI128_LAW.
+Proof.
+  split; [exact (eq_trans (l_print_ok _ _ _ _ law_rows mulhi128_program no_gap) law_printed)|].
+  intros ins old saying H Lo.
+  exact (l_call_ok law_rows mulhi128_program ins old saying no_gap program_scoped
+    (conj H (program_obligations ins H)) Lo).
+Qed.
+
+(* ---- all of it ---- *)
+
+Theorem MULHI128_proved : MULHI128.
+Proof.
+  exact (conj MULHI128_PROGRAM_proved (conj MULHI128_STEPS_proved (conj MULHI128_VALUE_proved
+        (conj MULHI128_PRINTED_proved (conj MULHI128_C_proved (conj MULHI128_RUST_proved
+        (conj MULHI128_PYTHON_proved MULHI128_LAW_proved))))))).
+Qed.

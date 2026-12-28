@@ -3830,3 +3830,87 @@ run of its gate job is expected to fail at that one library; the next section sa
 
 | File | sha256 before | sha256 after |
 |---|---|---|
+
+## A 128-bit product's upper half, printed in four languages: the folder `kernel/coq/mulhi128` (2026-12-28)
+
+Under the owner's rulings OW-2 (a), PF-6 (a), SV-2 (a) and SV-4 (a). Adds one gated folder (tier noaxiom).
+
+- a small language of programs on 32-bit words (`PC_W32_Contract.v`), with printers in Coq that write a program as C,
+  Rust, Python and Ørlǫg, and meanings of the four languages, written down as far as the printed texts use them;
+- one program of 376 instructions and its four texts (`printed/`); `MULHI128_Statement.v`: the program does the steps
+  of the function `crql_mulhi` of `kernel/coq/sincos32c/crql.h`, as a model in Coq has them; the steps give the upper
+  half of the product of two 128-bit numbers; the printers give the four files, byte for byte; and each text
+  (of the Ørlǫg text, its procedure), by its meaning, gives on every sixteen 32-bit words what the program gives;
+- the proofs, the identity check, the gate's configuration, the freeze list `FROZEN5.txt` and fifteen plants;
+  `docs/engineering/MULHI128.md`: what is proved, how, what it does not show, and earlier work.
+
+What ran, on one host: the folder's gate with `--recheck` held 110 of 110 (MEASURED). A run before it held as well, but
+two of its plants were then found to change nothing that the program gives, by running them; they were replaced by two
+that do, and the gate ran again. No statement and no proof changed. The comments of `PC_Mulhi_Statement.v` still say
+"draft 2" and "Scratch": they keep their words, because the owner's sha256 is of the whole file.
+
+The folder loads one library of Coq, `Coq.Vectors.Fin`, that no folder of this tree loaded before, as `sf64c` does with
+`Coq.Numbers.DecimalString`. The sha256 of a library as CI's image builds it can only be read from a CI run, so neither
+is in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` yet: the first run of these two folders' gate jobs is expected to fail,
+each at its one library, and the two lines are added in a commit of their own (rulings SV-6 (a) and SV-7 (a), as LS-3
+(a) of 2026-12-05 did it before).
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/MULHI128.md` | 850a6729bc81ea0847e87fe4f682de0c4e4e23eb0c18ba7732443ae656c359c4 |
+| `kernel/coq/mulhi128/FROZEN5.txt` | 8c4211fa59463acc12c47781f287e12785c37b731b97cfbd1a2113729e5ca82c |
+| `kernel/coq/mulhi128/Identity.v` | 323acfcb6cdf39893d82fa9d8f93ce5215f9d320f5900281f2dd8719b2dc80ef |
+| `kernel/coq/mulhi128/MULHI128_Proof.v` | 5e207a4a6675d7555fd7cdb771d14b81a2d467dc9e88c72df6470f1e5894bd75 |
+| `kernel/coq/mulhi128/MULHI128_Statement.v` | e3f79ad0a6369b00e9714afe6848afda266db63c16b89963d0a18dec5675155d |
+| `kernel/coq/mulhi128/PC_Back.v` | f90d348717204013173b03eb97b65d242fac21e87578699a9ea92d56f2e67b0f |
+| `kernel/coq/mulhi128/PC_Back_C.v` | 0d2c2e20aa2a9c2037b531100ceeaf31e51a1e4176fec3b90a077cb48e181083 |
+| `kernel/coq/mulhi128/PC_Back_L.v` | 5e6d2b523d19f5a46e2efcfbfa0cbfe16f329b1b5e4698dd965738a49c5c32b6 |
+| `kernel/coq/mulhi128/PC_Back_RP.v` | 15eec54d16cacfa3ba4d81394456d4610ec36f37555332307a8e754c21b46fa0 |
+| `kernel/coq/mulhi128/PC_Check.v` | 8bc759079bf5720de243e9b7e1910cd17ac30f65a91ae14af1255e4ff36a029e |
+| `kernel/coq/mulhi128/PC_File_c.v` | 48a17f2daa0fe671d8bcddac3d25df617c277d5708176168add276b7883909f7 |
+| `kernel/coq/mulhi128/PC_File_orl.v` | 3d71f3b96d6eb15c3e1f612587496e87173016fa9decc8b01381ab7226773e6c |
+| `kernel/coq/mulhi128/PC_File_py.v` | 43e7ecd399135f34d657e13561d5445b23644772d6490da18799320ad5087e9a |
+| `kernel/coq/mulhi128/PC_File_rs.v` | 7613ba764f8e741d4911c19d70a661f10c090bc2d189e03d8a17bb2b93390251 |
+| `kernel/coq/mulhi128/PC_File_w32.v` | 71b72cf3ae3bbc5bbe511b2444dadf1c8e9aef11698943b9b158d2e8e57f43fe |
+| `kernel/coq/mulhi128/PC_Mulhi_Cut.v` | 994b1361834970a3e1799709ce811000701b48c9a62d66e91763d6bb8e8948a6 |
+| `kernel/coq/mulhi128/PC_Mulhi_Kernel.v` | 9fb54d499d756df3698246dbc1bc8efa036b9fa5f5e7cbe8dabf3566acecb640 |
+| `kernel/coq/mulhi128/PC_Mulhi_Statement.v` | 228775ba5727abc39e1814ee5305b773b0d39002e64351e9ba9c987d1cc3c5f0 |
+| `kernel/coq/mulhi128/PC_Mulhi_Steps.v` | 2fd1471f1aa1e676e83e4a7dc875f497696b7dcdf2eea18ac2cbe48678749fd0 |
+| `kernel/coq/mulhi128/PC_Print.v` | 665d158a368bed03030ff624cf2ff996c2dedaaf40b1401208622b9d59eab3b4 |
+| `kernel/coq/mulhi128/PC_Print_Law2.v` | c2ca64cdc5201f10aad0b2675ca8f29163cfdc9190fb56f150a90d07e3f32e08 |
+| `kernel/coq/mulhi128/PC_Program.v` | f853b87a250f25474a0504b190f54582c4bc06790f1883197c7a87f2b3e401ce |
+| `kernel/coq/mulhi128/PC_Read.v` | c98b37fa056a96626734523eefa1dde1fbda79139e37fe2cf6be7e4c3df6e00d |
+| `kernel/coq/mulhi128/PC_Read_C.v` | ed77f804bc5178fdfaac686a43232383bb252b51321a7d1303bb4af081c3013e |
+| `kernel/coq/mulhi128/PC_Read_L.v` | 97467b553f2c6cd6eaf6ef60c6473cdc71e67af763e5a729a049512bc3d02255 |
+| `kernel/coq/mulhi128/PC_Read_RP.v` | c253a22c3a7efc3fd10200c23b588a0565d6b0c1446f5aac6e867f0a71189a06 |
+| `kernel/coq/mulhi128/PC_Sym.v` | 77da303e809be35ff2dbcc31c04577a334f6de2857390ed5fa2729941fce9e12 |
+| `kernel/coq/mulhi128/PC_W32_Contract.v` | c1ec02e3ac56427f772606a91f3424c4bc41f4840cce05b49eb62d5744bb6830 |
+| `kernel/coq/mulhi128/PC_W32_Unfold.v` | 90c30eea76af9468f5a4c5bf93b81f0eb0f852870f98883a156cf680544165a5 |
+| `kernel/coq/mulhi128/PC_W32_Words.v` | 1dac48a3c297a441263974baf2644f52a84f45979631d9f4fc88ae11affb0987 |
+| `kernel/coq/mulhi128/gate.json` | 29d024dd213ce6bdf53405298ecfd10c89baf61845d793f3222e0f925394b9e7 |
+| `kernel/coq/mulhi128/gen/texts.py` | a0ff1ee7d465bd0bb7742efa2f6b87aff54b5c47787b956802e13dca7f1dbf3e |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | 56e9ab849e20fcb023ba7365324686f5d5080e0674ca595321b9ebc263c9d616 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | ef2b18de3ec0fbe63263f1771231bf193bcd931165db01aa1d9b3fe1aa254553 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 8e936257e6a1eecd3b3c7b6f0dacd09fbfd720df253d890c9892b41a92bf9266 |
+| `kernel/coq/mulhi128/plants/MULHI128_Statement_any_words.v` | bd4bfeef645d0ce85ca27f37e643a3846a761eaafc7196bf8777b6cf6e94b7c0 |
+| `kernel/coq/mulhi128/plants/PC_File_rs_file_byte.v` | bf8ece74f3957f9cdbbf0018dc8481496c6931494ecd839b775d37500e845c1a |
+| `kernel/coq/mulhi128/plants/PC_Mulhi_Cut_no_step.v` | bb8d9bafba472cf221b4b9539c25c5d5c2cc57ca63fddf7db961f3a0d55db254 |
+| `kernel/coq/mulhi128/plants/PC_Mulhi_Statement_half_too_low.v` | 097ec960e2d8d220a55e9b26348c5d683fb6c1f5679bb13885bf1a6592904af6 |
+| `kernel/coq/mulhi128/plants/PC_Mulhi_Steps_guard.v` | 38d44679a510d06baa16812056b6afa5a9b42dc16afcbcbf478b2a6faae41d27 |
+| `kernel/coq/mulhi128/plants/PC_Print_minus_printed.v` | 667deb5fd4c7515b5fb3878515c713516e141a26b35456627757340f794281e5 |
+| `kernel/coq/mulhi128/plants/PC_Program_half_kept.v` | b17e967bb2123a478cbf0aaa5aa56c11768ad0e8d7b3f13e4b29468c88ea5f8b |
+| `kernel/coq/mulhi128/plants/PC_Program_head_digit.v` | 89114259bafa52153cda68b4ff684ed4fe4672ab1ee12a82891b9b92137eef8d |
+| `kernel/coq/mulhi128/plants/PC_Program_shift_less.v` | 649b092612db8855453aef80f60061d40107839eaa34052234a0260d8988980a |
+| `kernel/coq/mulhi128/plants/PC_Program_sum_place.v` | fe471167d2aad18ef4b4eb219f92e7fe2d7751ecc746e7661d5b2455cbba0cde |
+| `kernel/coq/mulhi128/plants/PC_Read_C_shift_meant.v` | c2b2e5f39a31e45a08891ab0e84c325f537ecbfe4d62cca966d5fd753da96bc9 |
+| `kernel/coq/mulhi128/plants/PC_Read_L_product_meant.v` | 4699b2d10c74ca3287484124e739a3e8131b56879d7972d8cfd48e6cd672b98d |
+| `kernel/coq/mulhi128/plants/make_plants.py` | eaa17103ecdc5c4fde2dee8365ea71057ea42e98f505370ae9881438b788d62f |
+| `kernel/coq/mulhi128/printed/pc_s1_1.c.txt` | dacd181f745132c75020305430730354af444699dfd5aa59218f95f4ebdd4452 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.orl.txt` | 7ec4f313874e8e80972d6ee21b620fc70135d1cfedf284a54954af5425933b10 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.py.txt` | 5bc32034763c285936ce04c4cf292e39480cf936a0236a07658030bfe108d733 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.rs.txt` | 8b86b56fa3c275fa99c196f00bf84951676645d8cee84ae6b41fada7dd2b6847 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.w32.txt` | 848b3a4dadb27817f9a6cb43ea1ce7005f3bcfaf52658d30d29f3af2084b6068 |
+| `kernel/coq/mulhi128/printed/rows.txt` | 3667aa34f55bcaae8947a4ef90aaa35e362fe8fad9c0cc275ce306cdf28b5aaf |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
