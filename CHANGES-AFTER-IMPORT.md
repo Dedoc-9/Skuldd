@@ -4161,3 +4161,32 @@ blob at 8e41c08. No other file of `orlog/` differs from its pin.
 | `orlog/twin/probes4/expected.json` | absent | eda183923a3b5f48950787b2a665d46c22a41026baa7eb7fa237636558334d65 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
 | `orlog/twin/probes4/manifest.json` | absent | 4bde6f6091045c40f3cbfa062d8f816dbb7c58a3597886558e595b8321cad18c | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
 | `orlog/twin/twin.py` | bc796c1021934325d5823ddf18ee7a5111f428cc123555e1b3b6f7d08cb28541 | f88d9efa54b7bdfca65836fbece356b10161b8a002f5d1eb46f038226e3c9a82 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+
+## 2026-12-28: `mulhi128`, the printed law in shorter strings
+
+Under the owner's ruling SV-9 (a), adopted by the owner's representation. On the first CI runs of the pull request Coq
+overflowed its stack on `PC_File_orl.v`, which held the printed law of 175,985 bytes as one string.
+`kernel/coq/mulhi128/gen/texts.py` now writes a text of more than 16,000 characters as strings of at most 4,000, cut
+at line ends and joined; the other four files that it writes this way keep their bytes, and so do the printed files
+and every statement. In `MULHI128_Proof.v` the lemma `law_printed` rests on a test that compares two texts byte by
+byte, proved to mean equality. The three planted copies of that file, `gate.json`, the plant script and the freeze
+list are made again; the folder's anchor changes with them, and `ANCHORS.md`, `THEOREMS.md`, row B169 and the printed
+ends in `PLANT-REASONS.tsv` follow. A dated note in `docs/engineering/MATHKERNEL-LINUX-CI.md` says what the runs
+showed.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 60ee03e98d851f1936b1085b4e8a0594722935d1657300f1a1625d4f6e906b82 | 0519cbf1df8d8d8c24052114f22aa09f68c028774810641bb56848a8f76f6cf2 |
+| `THEOREMS.md` | b5e4fe136871fcafada247c08f7a1e8b2aa22b479c62484a4af38def19d31000 | 92afb565c4c4b77ccc4540e4305cdf12a8a41fdbdefa1505ca359d5a4e7f5d5a |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | c66771768f398a94037e6998f063ed30431b353618affde33ed99f82c4640b99 | 68dbee0adc820555eac2743c46ec772e2497e42a03267cec416a162b2429c931 |
+| `kernel/coq/ANCHORS.md` | a571c152a290afbae3255e35efc5489ffd4a5d19ada6966cb2b415173cbb7528 | 35fef29dd80ca8c7f21e9bc5c2e91bbcfca465f56405ef91d9fbeb15066bb7e1 |
+| `kernel/coq/PLANT-REASONS.tsv` | 85248825c8ab2366f9df5806f230dfc12425d31cc521df63bfe4d7377bf6c012 | a21827d023bf6f56ad48ca039baa907ae08bd070e10e07bf2f227b9b5e1dc6bd |
+| `kernel/coq/mulhi128/FROZEN5.txt` | 8c4211fa59463acc12c47781f287e12785c37b731b97cfbd1a2113729e5ca82c | 515312df9dd8ece8a1673c3295b4072fbb78df987ae984da03de17d8c61e2975 |
+| `kernel/coq/mulhi128/MULHI128_Proof.v` | 5e207a4a6675d7555fd7cdb771d14b81a2d467dc9e88c72df6470f1e5894bd75 | 19009df92e7776ba7bfb023a27e6053b5cd8615ee08b70630d4923035ab13075 |
+| `kernel/coq/mulhi128/PC_File_orl.v` | 3d71f3b96d6eb15c3e1f612587496e87173016fa9decc8b01381ab7226773e6c | 700b5457007206e501a149beb73f6f630f16bb1e4e5ba31aaf61579788aa3ff7 |
+| `kernel/coq/mulhi128/gate.json` | 29d024dd213ce6bdf53405298ecfd10c89baf61845d793f3222e0f925394b9e7 | 988b35071b25b403cbd1fb5135678f52be08211010e757bfa900277a5221695a |
+| `kernel/coq/mulhi128/gen/texts.py` | a0ff1ee7d465bd0bb7742efa2f6b87aff54b5c47787b956802e13dca7f1dbf3e | 8bc99d97f795b4d5b13e1b1e2200d886db2623851beec65866c00757a10c96ba |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | 56e9ab849e20fcb023ba7365324686f5d5080e0674ca595321b9ebc263c9d616 | c18720bbc3309bdbda846ede7e03c26ad8e3ba4533591d8a3bd0b14bb6048fa1 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | ef2b18de3ec0fbe63263f1771231bf193bcd931165db01aa1d9b3fe1aa254553 | 74865fc7b535637cc3a59b745df376e6ed20574ff9bfe928047692e69b0d9379 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 8e936257e6a1eecd3b3c7b6f0dacd09fbfd720df253d890c9892b41a92bf9266 | 45d755f0824c7f8a95f518e419068344e31f81ffc2af5d309ec46fe29ed06bd3 |
+| `kernel/coq/mulhi128/plants/make_plants.py` | eaa17103ecdc5c4fde2dee8365ea71057ea42e98f505370ae9881438b788d62f | 8994456e3ab33384f210994a67bd5e4d903d62379d621e5ddf3f684737def969 |

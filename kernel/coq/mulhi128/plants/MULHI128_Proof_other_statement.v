@@ -47,8 +47,38 @@ Proof. vm_cast_no_check (eq_refl file_rs). Qed.
 Lemma python_printed : print_py prog_name sha_program sha_contract sha_printer mulhi128_program = file_py.
 Proof. vm_cast_no_check (eq_refl file_py). Qed.
 
+(* The law's text has 175,985 bytes. On the direct comparison of two lists of that length a Rocq 9.3.0 built with OCaml
+   4.14.2, the OCaml of the Linux CI, crashed on a stack of 8 MB. So Coq computes a test that goes through both lists,
+   byte by byte, and then compares two truth values. *)
+Definition same_byte (a b : Byte.byte) : bool :=
+  let '(a0, (a1, (a2, (a3, (a4, (a5, (a6, a7))))))) := Byte.to_bits a in
+  let '(b0, (b1, (b2, (b3, (b4, (b5, (b6, b7))))))) := Byte.to_bits b in
+  (Bool.eqb a0 b0 && Bool.eqb a1 b1 && Bool.eqb a2 b2 && Bool.eqb a3 b3 &&
+   Bool.eqb a4 b4 && Bool.eqb a5 b5 && Bool.eqb a6 b6 && Bool.eqb a7 b7)%bool.
+
+Definition same_text : list Byte.byte -> list Byte.byte -> bool :=
+  list_rect (fun _ => list Byte.byte -> bool) (fun l => match l with [] => true | _ :: _ => false end)
+    (fun a _ r l => match l with [] => false | b :: m => if same_byte a b then r m else false end).
+
+Lemma byte_same a b : same_byte a b = true -> a = b.
+Proof.
+  intro H. rewrite <- (Byte.of_bits_to_bits a), <- (Byte.of_bits_to_bits b). f_equal. unfold same_byte in H.
+  destruct (Byte.to_bits a) as (a0 & a1 & a2 & a3 & a4 & a5 & a6 & a7).
+  destruct (Byte.to_bits b) as (b0 & b1 & b2 & b3 & b4 & b5 & b6 & b7).
+  repeat match type of H with
+         | (_ && _)%bool = true => let A := fresh "A" in apply andb_prop in H; destruct H as [H A]; apply Bool.eqb_prop in A; subst
+         end.
+  apply Bool.eqb_prop in H. subst. reflexivity.
+Qed.
+
+Lemma text_same a b : same_text a b = true -> a = b.
+Proof.
+  revert b. induction a as [|x a IH]; intros [|y b] H; cbn [same_text list_rect] in H; try discriminate; [reflexivity|].
+  destruct (same_byte x y) eqn:E; [|discriminate]. rewrite (byte_same x y E). f_equal. apply IH. exact H.
+Qed.
+
 Lemma law_printed : print_law prog_name sha_program sha_contract sha_law_printer law_rows mulhi128_program = file_orl.
-Proof. vm_cast_no_check (eq_refl file_orl). Qed.
+Proof. apply text_same. vm_cast_no_check (eq_refl true). Qed.
 
 Theorem MULHI128_PRINTED_proved : MULHI128_PRINTED.
 Proof. exact (conj c_printed (conj rust_printed (conj python_printed law_printed))). Qed.

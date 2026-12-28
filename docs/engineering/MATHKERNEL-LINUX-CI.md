@@ -149,6 +149,15 @@ commit succeeded, 43 of 43 (run 49961931942 of `mathkernel-linux.yml`, with run 
 and run 49961931903 of `drift.yml`), the 31 gate jobs among them (MEASURED: the commit's check runs, read
 through GitHub's API on 2026-12-17 UTC). The note of 2026-12-16 above stays as written.
 
+Note of 2026-12-28 on the first runs of `mulhi128`: on commit 89b32556 the job Gate mulhi128 and the job that compiles
+the examples, both in the branch run 52388541321 and in the pull request's run 52388547548, stopped at `PC_File_orl.v`
+with Coq's "Stack overflow" (MEASURED, read in the jobs' logs). The file held the printed law, 175,985 bytes, as one
+string. The CI image's Coq 8.20.1 is built with OCaml 4.14.2, the authors' with OCaml 5.3, whose stack is larger, and
+no gate had been run there with a small one. Under ruling SV-9 (a) the law now stands as 45 strings that are joined,
+and the proof compares it with the printer's text byte by byte. The folder's gate held 110 of 110 rows on the authors'
+host with OCaml's stack capped at 8 MB; without the repair two of the folder's files overflow there (MEASURED). No CI
+run has judged the repaired folder yet (NOT_MEASURED).
+
 </details>
 
 ## What has run on GitHub

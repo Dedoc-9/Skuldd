@@ -2052,7 +2052,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   checked again by coqchk
 - Kind: trust
 - Covers beyond: the folder's gate finds no axiom, rechecks every module with coqchk and refuses fifteen planted
-  copies (MEASURED on 2026-12-28, one console kept outside this tree, sha256
-  83d37fe0c6c36c40adfb4a73f797b8e3e8d5eed9d9137088acb3ff9be94ae14e)
+  copies (MEASURED on 2026-12-28 with OCaml's stack capped at 8 MB, one console kept outside this tree, sha256
+  faa61e12563a2ea44ab10ac373df05518cf84b3976fd2b5b8caf9c60b15cb53f)
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)

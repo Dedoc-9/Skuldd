@@ -1,10 +1,13 @@
 (* PC_File_orl.v: the printed Orlog law, printed/pc_s1_1.orl.txt, sha256
    7ec4f313874e8e80972d6ee21b620fc70135d1cfedf284a54954af5425933b10,
-   as one string. gen/texts.py writes this file; the gate compares it with what that script prints. *)
+   as 45 strings, cut at line ends and joined. gen/texts.py writes this file; the gate compares it with what
+   that script prints. *)
+From Coq Require Import List.
 From MKF.mulhi128 Require Import PC_W32_Contract.
+Import ListNotations.
 Open Scope Z_scope.
 
-Definition file_orl : list Byte.byte := to_lb "Title: pc-law pc_s1_1 1
+Definition file_orl_1 : list Byte.byte := to_lb "Title: pc-law pc_s1_1 1
 Note: pc-print law 1
 Note: program 848b3a4dadb27817f9a6cb43ea1ce7005f3bcfaf52658d30d29f3af2084b6068
 Note: contract c1ec02e3ac56427f772606a91f3424c4bc41f4840cce05b49eb62d5744bb6830
@@ -88,7 +91,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 25.49. Let v45 be (v42 plus v44) modulo 4294967296.
 25.50. Let v46 be the quotient of v43 by 65536.
 25.51. Let v47 be (v32 plus v46) modulo 4294967296.
-25.52. It must hold that v16 is less than 65536 and v27 is less than 65536.
+"%bytes.
+Definition file_orl_2 : list Byte.byte := to_lb "25.52. It must hold that v16 is less than 65536 and v27 is less than 65536.
 25.53. Let v48 be v16 times v27.
 25.54. Let v49 be v48 modulo 65536.
 25.55. Let v50 be (v47 plus v49) modulo 4294967296.
@@ -167,7 +171,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 25.128. Let v111 be the quotient of v108 by 65536.
 25.129. Let v112 be (v32 plus v111) modulo 4294967296.
 25.130. It must hold that v18 is less than 65536 and v24 is less than 65536.
-25.131. Let v113 be v18 times v24.
+"%bytes.
+Definition file_orl_3 : list Byte.byte := to_lb "25.131. Let v113 be v18 times v24.
 25.132. Let v114 be v113 modulo 65536.
 25.133. Let v115 be (v80 plus v114) modulo 4294967296.
 25.134. Let v116 be the quotient of v113 by 65536.
@@ -244,7 +249,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 25.205. Let v175 be (v172 plus v174) modulo 4294967296.
 25.206. Let v176 be the quotient of v173 by 65536.
 25.207. Let v177 be (v145 plus v176) modulo 4294967296.
-25.208. It must hold that v19 is less than 65536 and v29 is less than 65536.
+"%bytes.
+Definition file_orl_4 : list Byte.byte := to_lb "25.208. It must hold that v19 is less than 65536 and v29 is less than 65536.
 25.209. Let v178 be v19 times v29.
 25.210. Let v179 be v178 modulo 65536.
 25.211. Let v180 be (v177 plus v179) modulo 4294967296.
@@ -320,7 +326,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 25.281. Let v238 be v21 times v25.
 25.282. Let v239 be v238 modulo 65536.
 25.283. Let v240 be (v237 plus v239) modulo 4294967296.
-25.284. Let v241 be the quotient of v238 by 65536.
+"%bytes.
+Definition file_orl_5 : list Byte.byte := to_lb "25.284. Let v241 be the quotient of v238 by 65536.
 25.285. Let v242 be (v210 plus v241) modulo 4294967296.
 25.286. It must hold that v21 is less than 65536 and v26 is less than 65536.
 25.287. Let v243 be v21 times v26.
@@ -396,7 +403,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 25.357. Let v302 be (v270 plus v301) modulo 4294967296.
 25.358. It must hold that v22 is less than 65536 and v30 is less than 65536.
 25.359. Let v303 be v22 times v30.
-25.360. Let v304 be v303 modulo 65536.
+"%bytes.
+Definition file_orl_6 : list Byte.byte := to_lb "25.360. Let v304 be v303 modulo 65536.
 25.361. Let v305 be (v302 plus v304) modulo 4294967296.
 25.362. Let v306 be the quotient of v303 by 65536.
 25.363. Let v307 be (v272 plus v306) modulo 4294967296.
@@ -472,7 +480,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 25.433. Let v368 be the quotient of v367 by 65536.
 25.434. Let v369 be (v320 plus v368) modulo 4294967296.
 25.435. Let v370 be v369 modulo 65536.
-25.436. Let v371 be the quotient of v369 by 65536.
+"%bytes.
+Definition file_orl_7 : list Byte.byte := to_lb "25.436. Let v371 be the quotient of v369 by 65536.
 25.437. Let v372 be (v325 plus v371) modulo 4294967296.
 25.438. Let v373 be v372 modulo 65536.
 25.439. Let v374 be the quotient of v372 by 65536.
@@ -621,7 +630,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 135. Set v10 to 0.
 136. Set v11 to 0.
 137. Set v12 to 0.
-138. Set v13 to 0.
+"%bytes.
+Definition file_orl_8 : list Byte.byte := to_lb "138. Set v13 to 0.
 139. Set v14 to 0.
 140. Set v15 to 0.
 141. Perform compute pc_s1_1.
@@ -810,7 +820,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 324. Set v1 to 0.
 325. Set v2 to 0.
 326. Set v3 to 0.
-327. Set v4 to 0.
+"%bytes.
+Definition file_orl_9 : list Byte.byte := to_lb "327. Set v4 to 0.
 328. Set v5 to 0.
 329. Set v6 to 0.
 330. Set v7 to 0.
@@ -1002,7 +1013,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 516. We claim that o3 equals 0.
 517. We claim that o4 equals 0.
 518. We claim that o5 equals 0.
-519. We claim that o6 equals 0.
+"%bytes.
+Definition file_orl_10 : list Byte.byte := to_lb "519. We claim that o6 equals 0.
 520. We claim that o7 equals 0.
 521. Set v0 to 0.
 522. Set v1 to 65536.
@@ -1195,7 +1207,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 709. Say o6.
 710. Say o7.
 711. We claim that o0 equals 0.
-712. We claim that o1 equals 0.
+"%bytes.
+Definition file_orl_11 : list Byte.byte := to_lb "712. We claim that o1 equals 0.
 713. We claim that o2 equals 0.
 714. We claim that o3 equals 0.
 715. We claim that o4 equals 0.
@@ -1384,7 +1397,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 898. Set v14 to 0.
 899. Set v15 to 0.
 900. Perform compute pc_s1_1.
-901. Say o0.
+"%bytes.
+Definition file_orl_12 : list Byte.byte := to_lb "901. Say o0.
 902. Say o1.
 903. Say o2.
 904. Say o3.
@@ -1570,7 +1584,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 1084. Set v2 to 0.
 1085. Set v3 to 32767.
 1086. Set v4 to 0.
-1087. Set v5 to 0.
+"%bytes.
+Definition file_orl_13 : list Byte.byte := to_lb "1087. Set v5 to 0.
 1088. Set v6 to 0.
 1089. Set v7 to 0.
 1090. Set v8 to 0.
@@ -1755,7 +1770,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 1269. Say o5.
 1270. Say o6.
 1271. Say o7.
-1272. We claim that o0 equals 0.
+"%bytes.
+Definition file_orl_14 : list Byte.byte := to_lb "1272. We claim that o0 equals 0.
 1273. We claim that o1 equals 0.
 1274. We claim that o2 equals 0.
 1275. We claim that o3 equals 0.
@@ -1934,7 +1950,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 1448. Set v3 to 0.
 1449. Set v4 to 32768.
 1450. Set v5 to 0.
-1451. Set v6 to 0.
+"%bytes.
+Definition file_orl_15 : list Byte.byte := to_lb "1451. Set v6 to 0.
 1452. Set v7 to 0.
 1453. Set v8 to 0.
 1454. Set v9 to 0.
@@ -2119,7 +2136,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 1633. Say o6.
 1634. Say o7.
 1635. We claim that o0 equals 0.
-1636. We claim that o1 equals 0.
+"%bytes.
+Definition file_orl_16 : list Byte.byte := to_lb "1636. We claim that o1 equals 0.
 1637. We claim that o2 equals 0.
 1638. We claim that o3 equals 0.
 1639. We claim that o4 equals 0.
@@ -2299,7 +2317,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 1813. Set v5 to 65535.
 1814. Set v6 to 0.
 1815. Set v7 to 0.
-1816. Set v8 to 0.
+"%bytes.
+Definition file_orl_17 : list Byte.byte := to_lb "1816. Set v8 to 0.
 1817. Set v9 to 0.
 1818. Set v10 to 0.
 1819. Set v11 to 0.
@@ -2483,7 +2502,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 1997. Say o7.
 1998. We claim that o0 equals 0.
 1999. We claim that o1 equals 0.
-2000. We claim that o2 equals 0.
+"%bytes.
+Definition file_orl_18 : list Byte.byte := to_lb "2000. We claim that o2 equals 0.
 2001. We claim that o3 equals 0.
 2002. We claim that o4 equals 0.
 2003. We claim that o5 equals 0.
@@ -2664,7 +2684,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 2178. Set v7 to 0.
 2179. Set v8 to 0.
 2180. Set v9 to 0.
-2181. Set v10 to 0.
+"%bytes.
+Definition file_orl_19 : list Byte.byte := to_lb "2181. Set v10 to 0.
 2182. Set v11 to 0.
 2183. Set v12 to 0.
 2184. Set v13 to 0.
@@ -2847,7 +2868,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 2361. We claim that o0 equals 0.
 2362. We claim that o1 equals 0.
 2363. We claim that o2 equals 0.
-2364. We claim that o3 equals 0.
+"%bytes.
+Definition file_orl_20 : list Byte.byte := to_lb "2364. We claim that o3 equals 0.
 2365. We claim that o4 equals 0.
 2366. We claim that o5 equals 0.
 2367. We claim that o6 equals 0.
@@ -3028,7 +3050,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 2542. Set v8 to 0.
 2543. Set v9 to 0.
 2544. Set v10 to 0.
-2545. Set v11 to 0.
+"%bytes.
+Definition file_orl_21 : list Byte.byte := to_lb "2545. Set v11 to 0.
 2546. Set v12 to 0.
 2547. Set v13 to 0.
 2548. Set v14 to 0.
@@ -3211,7 +3234,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 2725. We claim that o1 equals 0.
 2726. We claim that o2 equals 0.
 2727. We claim that o3 equals 0.
-2728. We claim that o4 equals 0.
+"%bytes.
+Definition file_orl_22 : list Byte.byte := to_lb "2728. We claim that o4 equals 0.
 2729. We claim that o5 equals 0.
 2730. We claim that o6 equals 0.
 2731. We claim that o7 equals 0.
@@ -3392,7 +3416,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 2906. Set v9 to 0.
 2907. Set v10 to 0.
 2908. Set v11 to 0.
-2909. Set v12 to 0.
+"%bytes.
+Definition file_orl_23 : list Byte.byte := to_lb "2909. Set v12 to 0.
 2910. Set v13 to 0.
 2911. Set v14 to 0.
 2912. Set v15 to 0.
@@ -3574,7 +3599,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 3088. We claim that o1 equals 0.
 3089. We claim that o2 equals 0.
 3090. We claim that o3 equals 0.
-3091. We claim that o4 equals 0.
+"%bytes.
+Definition file_orl_24 : list Byte.byte := to_lb "3091. We claim that o4 equals 0.
 3092. We claim that o5 equals 0.
 3093. We claim that o6 equals 0.
 3094. We claim that o7 equals 0.
@@ -3755,7 +3781,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 3269. Set v9 to 2147483648.
 3270. Set v10 to 0.
 3271. Set v11 to 0.
-3272. Set v12 to 0.
+"%bytes.
+Definition file_orl_25 : list Byte.byte := to_lb "3272. Set v12 to 0.
 3273. Set v13 to 0.
 3274. Set v14 to 0.
 3275. Set v15 to 0.
@@ -3938,7 +3965,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 3452. We claim that o2 equals 0.
 3453. We claim that o3 equals 0.
 3454. We claim that o4 equals 0.
-3455. We claim that o5 equals 0.
+"%bytes.
+Definition file_orl_26 : list Byte.byte := to_lb "3455. We claim that o5 equals 0.
 3456. We claim that o6 equals 0.
 3457. We claim that o7 equals 0.
 3458. Set v0 to 0.
@@ -4120,7 +4148,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 3634. Set v11 to 0.
 3635. Set v12 to 0.
 3636. Set v13 to 0.
-3637. Set v14 to 0.
+"%bytes.
+Definition file_orl_27 : list Byte.byte := to_lb "3637. Set v14 to 0.
 3638. Set v15 to 0.
 3639. Perform compute pc_s1_1.
 3640. Say o0.
@@ -4302,7 +4331,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 3816. We claim that o3 equals 0.
 3817. We claim that o4 equals 0.
 3818. We claim that o5 equals 0.
-3819. We claim that o6 equals 0.
+"%bytes.
+Definition file_orl_28 : list Byte.byte := to_lb "3819. We claim that o6 equals 0.
 3820. We claim that o7 equals 0.
 3821. Set v0 to 0.
 3822. Set v1 to 0.
@@ -4484,7 +4514,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 3998. Set v12 to 0.
 3999. Set v13 to 0.
 4000. Set v14 to 0.
-4001. Set v15 to 0.
+"%bytes.
+Definition file_orl_29 : list Byte.byte := to_lb "4001. Set v15 to 0.
 4002. Perform compute pc_s1_1.
 4003. Say o0.
 4004. Say o1.
@@ -4666,7 +4697,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 4180. We claim that o4 equals 0.
 4181. We claim that o5 equals 0.
 4182. We claim that o6 equals 0.
-4183. We claim that o7 equals 0.
+"%bytes.
+Definition file_orl_30 : list Byte.byte := to_lb "4183. We claim that o7 equals 0.
 4184. Set v0 to 0.
 4185. Set v1 to 0.
 4186. Set v2 to 0.
@@ -4848,7 +4880,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 4362. Set v13 to 1.
 4363. Set v14 to 0.
 4364. Set v15 to 0.
-4365. Perform compute pc_s1_1.
+"%bytes.
+Definition file_orl_31 : list Byte.byte := to_lb "4365. Perform compute pc_s1_1.
 4366. Say o0.
 4367. Say o1.
 4368. Say o2.
@@ -5029,7 +5062,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 4543. We claim that o4 equals 0.
 4544. We claim that o5 equals 0.
 4545. We claim that o6 equals 0.
-4546. We claim that o7 equals 0.
+"%bytes.
+Definition file_orl_32 : list Byte.byte := to_lb "4546. We claim that o7 equals 0.
 4547. Set v0 to 0.
 4548. Set v1 to 0.
 4549. Set v2 to 0.
@@ -5212,7 +5246,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 4726. Set v14 to 32767.
 4727. Set v15 to 0.
 4728. Perform compute pc_s1_1.
-4729. Say o0.
+"%bytes.
+Definition file_orl_33 : list Byte.byte := to_lb "4729. Say o0.
 4730. Say o1.
 4731. Say o2.
 4732. Say o3.
@@ -5393,7 +5428,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 4907. We claim that o5 equals 0.
 4908. We claim that o6 equals 0.
 4909. We claim that o7 equals 0.
-4910. Set v0 to 0.
+"%bytes.
+Definition file_orl_34 : list Byte.byte := to_lb "4910. Set v0 to 0.
 4911. Set v1 to 0.
 4912. Set v2 to 0.
 4913. Set v3 to 0.
@@ -5577,7 +5613,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 5091. Perform compute pc_s1_1.
 5092. Say o0.
 5093. Say o1.
-5094. Say o2.
+"%bytes.
+Definition file_orl_35 : list Byte.byte := to_lb "5094. Say o2.
 5095. Say o3.
 5096. Say o4.
 5097. Say o5.
@@ -5757,7 +5794,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 5271. We claim that o6 equals 0.
 5272. We claim that o7 equals 0.
 5273. Set v0 to 0.
-5274. Set v1 to 0.
+"%bytes.
+Definition file_orl_36 : list Byte.byte := to_lb "5274. Set v1 to 0.
 5275. Set v2 to 0.
 5276. Set v3 to 0.
 5277. Set v4 to 0.
@@ -5943,7 +5981,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 5457. Say o2.
 5458. Say o3.
 5459. Say o4.
-5460. Say o5.
+"%bytes.
+Definition file_orl_37 : list Byte.byte := to_lb "5460. Say o5.
 5461. Say o6.
 5462. Say o7.
 5463. We claim that o0 equals 0.
@@ -6119,7 +6158,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 5633. We claim that o5 equals 65535.
 5634. We claim that o6 equals 65535.
 5635. We claim that o7 equals 65535.
-5636. Set v0 to 1270053894.
+"%bytes.
+Definition file_orl_38 : list Byte.byte := to_lb "5636. Set v0 to 1270053894.
 5637. Set v1 to 4233539539.
 5638. Set v2 to 682271022.
 5639. Set v3 to 1422729377.
@@ -6267,7 +6307,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 5781. Set v13 to 910428296.
 5782. Set v14 to 4149148261.
 5783. Set v15 to 3003210083.
-5784. Perform compute pc_s1_1.
+"%bytes.
+Definition file_orl_39 : list Byte.byte := to_lb "5784. Perform compute pc_s1_1.
 5785. Say o0.
 5786. Say o1.
 5787. Say o2.
@@ -6416,7 +6457,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 5930. We claim that o5 equals 38230.
 5931. We claim that o6 equals 57405.
 5932. We claim that o7 equals 7160.
-5933. Set v0 to 1056308480.
+"%bytes.
+Definition file_orl_40 : list Byte.byte := to_lb "5933. Set v0 to 1056308480.
 5934. Set v1 to 2058193712.
 5935. Set v2 to 2712237002.
 5936. Set v3 to 3885296137.
@@ -6564,7 +6606,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 6078. Set v13 to 1426874632.
 6079. Set v14 to 3245013081.
 6080. Set v15 to 2524357969.
-6081. Perform compute pc_s1_1.
+"%bytes.
+Definition file_orl_41 : list Byte.byte := to_lb "6081. Perform compute pc_s1_1.
 6082. Say o0.
 6083. Say o1.
 6084. Say o2.
@@ -6713,7 +6756,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 6227. We claim that o5 equals 36119.
 6228. We claim that o6 equals 64706.
 6229. We claim that o7 equals 10707.
-6230. Set v0 to 976803832.
+"%bytes.
+Definition file_orl_42 : list Byte.byte := to_lb "6230. Set v0 to 976803832.
 6231. Set v1 to 1903380395.
 6232. Set v2 to 555645842.
 6233. Set v3 to 2761067760.
@@ -6861,7 +6905,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 6375. Set v13 to 488141986.
 6376. Set v14 to 3567146273.
 6377. Set v15 to 3718316391.
-6378. Perform compute pc_s1_1.
+"%bytes.
+Definition file_orl_43 : list Byte.byte := to_lb "6378. Perform compute pc_s1_1.
 6379. Say o0.
 6380. Say o1.
 6381. Say o2.
@@ -7010,7 +7055,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 6524. We claim that o5 equals 65018.
 6525. We claim that o6 equals 29838.
 6526. We claim that o7 equals 12817.
-6527. Set v0 to 3881489486.
+"%bytes.
+Definition file_orl_44 : list Byte.byte := to_lb "6527. Set v0 to 3881489486.
 6528. Set v1 to 1407983589.
 6529. Set v2 to 1751720947.
 6530. Set v3 to 1985053724.
@@ -7157,7 +7203,8 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 6671. Set v12 to 4162776202.
 6672. Set v13 to 565940790.
 6673. Set v14 to 1958957565.
-6674. Set v15 to 1140118586.
+"%bytes.
+Definition file_orl_45 : list Byte.byte := to_lb "6674. Set v15 to 1140118586.
 6675. Perform compute pc_s1_1.
 6676. Say o0.
 6677. Say o1.
@@ -7176,3 +7223,12 @@ Note: limits: each line below is its instruction's contract meaning in Orlog's 6
 6690. We claim that o6 equals 34717.
 6691. We claim that o7 equals 37309.
 "%bytes.
+
+Definition file_orl : list Byte.byte :=
+  (file_orl_1 ++ file_orl_2 ++ file_orl_3 ++ file_orl_4 ++ file_orl_5 ++ file_orl_6 ++ file_orl_7 ++ file_orl_8 ++
+   file_orl_9 ++ file_orl_10 ++ file_orl_11 ++ file_orl_12 ++ file_orl_13 ++ file_orl_14 ++ file_orl_15 ++
+   file_orl_16 ++ file_orl_17 ++ file_orl_18 ++ file_orl_19 ++ file_orl_20 ++ file_orl_21 ++ file_orl_22 ++
+   file_orl_23 ++ file_orl_24 ++ file_orl_25 ++ file_orl_26 ++ file_orl_27 ++ file_orl_28 ++ file_orl_29 ++
+   file_orl_30 ++ file_orl_31 ++ file_orl_32 ++ file_orl_33 ++ file_orl_34 ++ file_orl_35 ++ file_orl_36 ++
+   file_orl_37 ++ file_orl_38 ++ file_orl_39 ++ file_orl_40 ++ file_orl_41 ++ file_orl_42 ++ file_orl_43 ++
+   file_orl_44 ++ file_orl_45)%list.

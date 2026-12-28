@@ -148,7 +148,7 @@ is not in this tree is named by its sha256 where one is recorded.
 | 2026-12-15 | `cubicsign` | not in this tree: `c9ab8db47969fab1fb838e706dbf34dec7da71561a6d4d6f09515faeb865fa66` |
 | 2026-12-16 | `cubesum7` | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
 | 2026-12-16 to 2026-12-17 | `cubicclass`, `cubicacf` | not in this tree: `0001d18b5c5a310a56f08b38ed16acf04a0117ccea0df67418ccca8a975e046d` |
-| 2026-12-28 | `mulhi128` | not in this tree: `83d37fe0c6c36c40adfb4a73f797b8e3e8d5eed9d9137088acb3ff9be94ae14e` |
+| 2026-12-28 | `mulhi128` | not in this tree: `faa61e12563a2ea44ab10ac373df05518cf84b3976fd2b5b8caf9c60b15cb53f` |
 
 Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for the first
 thirteen folders the authors had computed it, not the owner, who computed those of `sincos32i` and `sincos32z` after
