@@ -169,6 +169,18 @@ the authors' host with OCaml's stack capped at 8 MB, and `tools/ci/check_gate_lo
 output with that host's library hashes, held 16 of 16 rows (MEASURED). No CI run has judged this form yet
 (NOT_MEASURED).
 
+Note of 2026-12-28 on `sf64c` and `mulhi128`: in the runs 52388541321 and 52388547548 of commit 89b32556, the first
+push of pull request #25, the gates of `sf64` (105 of 105 rows), `sf64f` (381 of 381) and `sf64c` (153 of 153) held;
+in the runs 52401997149 and 52402006093 of commit 380d6489, the second push, that of `mulhi128` (110 of 110) held
+(MEASURED, read in the jobs' logs). There the gate-log check of `sf64c` and of `mulhi128` failed the row "every
+library logged is expected, with the expected hash", each for its one library, `Coq.Numbers.DecimalString` and
+`Coq.Vectors.Fin`, which the list did not hold, as the pull request said it would. In `mulhi128` it failed a second
+row, which the note before this one explains. Rulings SV-6 (a) and SV-7 (a) added the two hashes that those jobs
+logged, each equal in two runs, all four runs with one image, to `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (318
+libraries; `BOUNDARIES.md`, row B170), so that row no longer refuses the two jobs (ARGUED from
+`tools/ci/check_gate_log.py` and a run of it on one Windows host on the saved logs; no CI run has judged them since:
+NOT MEASURED).
+
 </details>
 
 ## What has run on GitHub
@@ -413,7 +425,7 @@ Each script's header says in full what it checks and what a pass does not show.
   `<NAME> GATE4 HELD: n of n` (`GATE5` in the `noaxiom` tier). **CI confirms 0**: the closure row says
   `0 from the log, N checked in this run`, and the console holds exactly N library lines, each `exit 0 clean`, so no
   library is believed from an earlier run's log. **Compatibility**: each library's sha256 equals its line in
-  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (316 libraries: 309 recorded from four CI image builds that agreed, each of
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (318 libraries: 309 recorded from four CI image builds that agreed, each of
   the others from one build; the file's head names the runs), every difference listed. The identity row reports as
   many axioms as the folder's expected list (`kernel/coq/gate/expected-pa-<tier>.txt`) holds. **Completeness**: every
   file of the folder's `gate.json`, `Identity` included, is a module of the gate's `Closure.out`, except the modules a

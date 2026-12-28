@@ -4212,3 +4212,18 @@ and row B169 follow. No statement, no printed file and no script changes. A date
 | `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | c18720bbc3309bdbda846ede7e03c26ad8e3ba4533591d8a3bd0b14bb6048fa1 | 92e913d22d6b1f09f52f27bd08633bc208d0a39944d153c77beed82d9a1e89bf |
 | `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | 74865fc7b535637cc3a59b745df376e6ed20574ff9bfe928047692e69b0d9379 | 1d1016f549d0196a433857b114d0cff70ab4061be84f659496360f8fa934d90c |
 | `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 45d755f0824c7f8a95f518e419068344e31f81ffc2af5d309ec46fe29ed06bd3 | 4130b02b0847c0095eee4418b6519a80694d9578876d773f510bbd6dcfe67059 |
+
+## 2026-12-28: CI's list holds the two libraries of `sf64c` and `mulhi128`
+
+Under the owner's rulings SV-6 (a) and SV-7 (a), adopted by the owner's representation. This commit adds to
+`kernel/coq/EXPECTED-CI-LIBRARIES.txt` the two libraries that the jobs Gate sf64c and Gate mulhi128 of the CI runs
+logged and the list did not hold, `Coq.Numbers.DecimalString` and `Coq.Vectors.Fin`, each where sorted order puts it,
+with a dated line in the file's head that names their source; the map's row B170, which says where the two lines come
+from, and its number in row B003; and a dated note and the count in `docs/engineering/MATHKERNEL-LINUX-CI.md`. No
+statement, proof, freeze list or script changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 078170f110f160f515d6df2cd06add9238d1cf79a0823c2f0e8e5cbb663a8f67 | be1521643745212ae7ca1a1e5a627c97267460bb887672ee43facf6f868e936b |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 2a245dff4be49329655657a5ad444dbfa1cb26ece8b251a04c2aad52e334fc5c | 3fc4c47ac251710c099e7cc1bee747d0ed67a9255eeb83f9b7c5b5a1d4cd00a4 |
+| `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | 2b227da089bc411a7d0073909ddd0b52612985c8faefd3f16ae39018e3c7390d | a8ff9d53cb4d25b2b86814fc450972b6a856581d76e51f62f0e555756884060a |

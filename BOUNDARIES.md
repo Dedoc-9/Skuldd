@@ -98,11 +98,12 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Stop: Coq 8.20.1 and Flocq 4.2.1 as built in the pinned container image, and on GitHub's runners as built from opam
 - Kind: trust
 - Covers beyond: a gate run with `--recheck` rechecks with coqchk every outside library that the folder's proofs load,
-  each named by the sha256 of its file (MEASURED, for example `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`); in
-  CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078 and B118); the Linux
-  CI, a second build of the same releases, runs every folder's gate on every push and pull request, unless GitHub skips
-  the run, an earlier job fails or a newer push stops it, and `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that
-  held, and the folders for which none is cited (MEASURED); no second Coq release has run any gate (NOT_MEASURED)
+  each named by the sha256 of its file (MEASURED, for example `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`);
+  in CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078, B118 and
+  B170); the Linux CI, a second build of the same releases, runs every folder's gate on every push and pull request,
+  unless GitHub skips the run, an earlier job fails or a newer push stops it, and
+  `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the folders for which none is cited (MEASURED);
+  no second Coq release has run any gate (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
@@ -2056,3 +2057,23 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   6a85ce99321ac30fcad2f672d303853a1754e2e40900ccd0e3181d78109a7ca6)
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B170 SFX_IEEE and MULHI128: two libraries, each pinned from two CI runs of one image
+- Claim: `sf64c.SFX_IEEE_Statement.SFX_IEEE`, `mulhi128.MULHI128_Statement.MULHI128`
+- Claimed in: `THEOREMS.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
+- Stop: their closures hold one library each, Coq's Numbers.DecimalString and Vectors.Fin, whose line in
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` comes from two runs of one commit on one image, not from four image builds
+  that agreed, as 309 others do
+- Kind: trust
+- Covers beyond: the local gate runs rechecked them with coqchk, each clean (MEASURED on 2026-12-28, two consoles kept
+  outside this tree, rows B166 and B169), under the local image's hashes, which are others; the lines are the hashes
+  that the jobs Gate sf64c and Gate mulhi128 logged, each checked there with coqchk and equal in both runs (MEASURED;
+  `sf64c`: runs 52388541321 and 52388547548, saved job logs sha256
+  5fd4e13f30f70a73deb26737b2cd4362a8cfab73c94aceb00abcc3b8e3ea6255 and
+  89564e13aee7f05e9a8c6e6b7ad2e3814697fca12143aa9aafd6002571f833bc; `mulhi128`: runs 52401997149 and 52402006093,
+  saved job logs sha256 7e6db7add1a4068a766e7952bc3341e93cb7dfd908b4549d36775cea6b90044d and
+  02fa32155c4ba9af0f58a2ee12f7f7ada683ecfa6f509c53923bce8e2518559c; one image; rulings SV-6 (a) and SV-7 (a));
+  `mulhi128` ran there in its form before ruling SV-10 (a), whose closure has the same outside libraries; no second
+  image build has logged them (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a library is rechecked and pinned by its hash, not proved
