@@ -4190,3 +4190,25 @@ showed.
 | `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | ef2b18de3ec0fbe63263f1771231bf193bcd931165db01aa1d9b3fe1aa254553 | 74865fc7b535637cc3a59b745df376e6ed20574ff9bfe928047692e69b0d9379 |
 | `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 8e936257e6a1eecd3b3c7b6f0dacd09fbfd720df253d890c9892b41a92bf9266 | 45d755f0824c7f8a95f518e419068344e31f81ffc2af5d309ec46fe29ed06bd3 |
 | `kernel/coq/mulhi128/plants/make_plants.py` | eaa17103ecdc5c4fde2dee8365ea71057ea42e98f505370ae9881438b788d62f | 8994456e3ab33384f210994a67bd5e4d903d62379d621e5ddf3f684737def969 |
+
+## 2026-12-28: `mulhi128`, the closing proof loads every file
+
+Under the owner's ruling SV-10 (a), adopted by the owner's representation. The CI's check of the gate log wants every
+Coq file of a folder in the closure of its `Identity.v`; `PC_Mulhi_Kernel.v` was loaded by none. `MULHI128_Proof.v`
+now loads it, as its head already said, and has one more theorem, `program_high_half`, which follows from it: on the
+limbs of two numbers below 2^128 the program gives the limbs of the upper half of their product. The three planted
+copies of that file and the freeze list are made again; the folder's anchor changes, and `ANCHORS.md`, `THEOREMS.md`
+and row B169 follow. No statement, no printed file and no script changes. A dated note in
+`docs/engineering/MATHKERNEL-LINUX-CI.md` says what the runs showed.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 0519cbf1df8d8d8c24052114f22aa09f68c028774810641bb56848a8f76f6cf2 | 078170f110f160f515d6df2cd06add9238d1cf79a0823c2f0e8e5cbb663a8f67 |
+| `THEOREMS.md` | 92afb565c4c4b77ccc4540e4305cdf12a8a41fdbdefa1505ca359d5a4e7f5d5a | 86d6a88843f30b92ad9d19465344a0dbc3d25f3d54d9f9457de1c784dd1e7080 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 68dbee0adc820555eac2743c46ec772e2497e42a03267cec416a162b2429c931 | 2a245dff4be49329655657a5ad444dbfa1cb26ece8b251a04c2aad52e334fc5c |
+| `kernel/coq/ANCHORS.md` | 35fef29dd80ca8c7f21e9bc5c2e91bbcfca465f56405ef91d9fbeb15066bb7e1 | 6e64a4cf463a53aa926be9289ca5630815ca942e13acb498c4f024e477333edf |
+| `kernel/coq/mulhi128/FROZEN5.txt` | 515312df9dd8ece8a1673c3295b4072fbb78df987ae984da03de17d8c61e2975 | d6f0323427dd7f2c69bf4b6b8da9df17e4a42de9ae659ab17e5d431df8297de5 |
+| `kernel/coq/mulhi128/MULHI128_Proof.v` | 19009df92e7776ba7bfb023a27e6053b5cd8615ee08b70630d4923035ab13075 | 07cb9e241136416a07cde27b8f1de45dd9c0c97fdb954deee13c5db2e2c659ff |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | c18720bbc3309bdbda846ede7e03c26ad8e3ba4533591d8a3bd0b14bb6048fa1 | 92e913d22d6b1f09f52f27bd08633bc208d0a39944d153c77beed82d9a1e89bf |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | 74865fc7b535637cc3a59b745df376e6ed20574ff9bfe928047692e69b0d9379 | 1d1016f549d0196a433857b114d0cff70ab4061be84f659496360f8fa934d90c |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 45d755f0824c7f8a95f518e419068344e31f81ffc2af5d309ec46fe29ed06bd3 | 4130b02b0847c0095eee4418b6519a80694d9578876d773f510bbd6dcfe67059 |

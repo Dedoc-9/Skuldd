@@ -5,7 +5,7 @@
    rests on the general theorems of PC_Mulhi_Cut.v, PC_Mulhi_Kernel.v and the PC_Back files. *)
 From Coq Require Import ZArith List.
 From MKF.mulhi128 Require Import PC_W32_Contract PC_Check PC_Sym PC_Mulhi_Statement PC_Mulhi_Steps PC_Mulhi_Cut.
-From MKF.mulhi128 Require Import PC_Print PC_Print_Law2 PC_Read PC_Read_C PC_Read_RP PC_Read_L.
+From MKF.mulhi128 Require Import PC_Mulhi_Kernel PC_Print PC_Print_Law2 PC_Read PC_Read_C PC_Read_RP PC_Read_L.
 From MKF.mulhi128 Require Import PC_Back PC_Back_C PC_Back_RP PC_Back_L.
 From MKF.mulhi128 Require Import PC_Program PC_File_w32 PC_File_c PC_File_rs PC_File_py PC_File_orl.
 From MKF.mulhi128 Require Import MULHI128_Statement.
@@ -128,3 +128,10 @@ Proof.
         (conj MULHI128_PRINTED_proved (conj MULHI128_C_proved (conj MULHI128_RUST_proved
         (conj MULHI128_PYTHON_proved MULHI128_LAW_proved))))))).
 Qed.
+
+(* ---- what the program and the value of its steps give together ---- *)
+
+(* on the limbs of two numbers below 2^128 its eight outputs are the limbs of the upper half of their product *)
+Theorem program_high_half : forall a b, Forall lim a -> Forall lim b -> length a = 8%nat -> length b = 8%nat ->
+  eval mulhi128_program (a ++ b) = limbsn 8 (val a * val b / 2 ^ 128).
+Proof. exact (kernel_value mulhi128_program MULHI128_STEPS_proved). Qed.

@@ -158,6 +158,17 @@ and the proof compares it with the printer's text byte by byte. The folder's gat
 host with OCaml's stack capped at 8 MB; without the repair two of the folder's files overflow there (MEASURED). No CI
 run has judged the repaired folder yet (NOT_MEASURED).
 
+Note of 2026-12-28 on the second runs of `mulhi128`: on commit 380d6489 the folder's gate held 110 of 110 rows in the
+branch run 52401997149 and in the pull request's run 52402006093, and the job that compiles the examples was green in
+both (MEASURED, read in the jobs' logs and states). The check of the gate's log then failed two rows of 16. One was
+expected: `Coq.Vectors.Fin` is not in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` on that commit. The other was not:
+`PC_Mulhi_Kernel.v` was loaded by no file of the folder, so the closure of `Identity.v` did not hold it. Under ruling
+SV-10 (a) `MULHI128_Proof.v` loads it and takes from it the theorem `program_high_half`: on the limbs of two numbers
+below 2^128 the program gives the limbs of the upper half of their product. The folder's gate held 110 of 110 rows on
+the authors' host with OCaml's stack capped at 8 MB, and `tools/ci/check_gate_log.py`, run there on the gate's own
+output with that host's library hashes, held 16 of 16 rows (MEASURED). No CI run has judged this form yet
+(NOT_MEASURED).
+
 </details>
 
 ## What has run on GitHub
