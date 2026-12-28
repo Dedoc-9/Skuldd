@@ -3691,3 +3691,142 @@ CI judge's digest changes, and the owner sets MK_ANCHOR_CI before the push.
 |---|---|---|
 | `tools/ci/inventory.py` | 85f3de26ec6704181968f14e4ff464625156b6d10e84b71d89411b729a4eaec1 | 47ff965458d0f37a8640036002a7d45fa7f4c27902f796cf4281803b382e80ce |
 | `tools/ci/tests/test_inventory.py` | b4be4e77da0362b0d1c16b459c4a1661f36592fec1a82baa2f8f788e20f86d6c | 9920ebd1b3797614e15ee26661fb2aa421698113d1bd9b7bf8bb3fd69bba3d46 |
+
+## 64-bit floating-point arithmetic in 32-bit steps: the folders `sf64`, `sf64f` and `sf64c` (2026-12-28)
+
+Under the owner's rulings OW-2 (a), SV-1 (a), SV-2 (a) and SV-5 (a) of 2026-12-28. Adds three gated folders under
+`kernel/coq/` (tier flocq4). No statement or frozen file of another folder changes.
+
+- `sf64`: models of IEEE 754's add, subtract, multiply, divide, square root, comparison, sign change, absolute value
+  and format conversion, in steps on 32-bit words, and 23 statements about them: on every pattern the steps give what
+  Flocq's operations give, rounded to nearest, ties to even. A NaN that arithmetic, a square root or a conversion
+  gives is one quiet NaN; which NaN a sign change or an absolute value of a NaN gives is not stated;
+- `sf64f`: seven statements; nine published functions, run on those steps, give the same results as on Flocq's
+  operations;
+- `sf64c`: a program of such steps, its text in C, `printed/sfx64.inc`, and three statements: the text is what a
+  printer in Coq gives for the program, byte for byte (SFX_PRINTED); by a meaning of C written down in `SFX_C.v` the
+  program does what the models do (SFX_ALL), and so gives Flocq's results on every 64-bit pattern (SFX_IEEE);
+- in each folder the proofs, the identity check, the gate's configuration, the freeze list and the plants (14, 10 and
+  14); `docs/engineering/SF64.md`: what is proved, how, what it does not show, and earlier work.
+
+The comments of the statement files were written while the work was still private, and some say so ("draft", "Scratch,
+private"). They keep their words, because the owner's sha256 is of the whole file. They also name a header, `sf64.h`,
+written by hand: it is not in this tree, and no statement is about it.
+
+What ran, on one host: the gates of the three folders with `--recheck` held 105 of 105, 381 of 381 and 153 of 153
+(MEASURED). A run before that of `sf64f` had failed one row of 381, because one plant's expected text was wrong; the
+text was corrected and no proof changed. The owner gives the sha256 of each statement file and of each freeze list.
+
+`sf64c` loads one library of Coq, `Coq.Numbers.DecimalString`, that no folder of this tree loaded before, so the first
+run of its gate job is expected to fail at that one library; the next section says why, and what follows.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/SF64.md` | 1081d6207457f61a1b771463cd0b3d1be2c5ac72c225efbe9d2fc2b4f0647d25 |
+| `kernel/coq/sf64/FROZEN4.txt` | 483dd4eca7df952667d31803ad9f46e6bb12b717e85ee8af982e508e7540d4ed |
+| `kernel/coq/sf64/Identity.v` | 70a0a60ff212005ce3dbce4ea01bab83e1eb8f87cbc5c2cab49c258a4b4dedf8 |
+| `kernel/coq/sf64/SFA_Fin.v` | c5980d017b3ccd3d5ded802dcca0c1f8a4eeec58c30bfa98f2bb07c7b50caef3 |
+| `kernel/coq/sf64/SFA_Flocq.v` | b4db30a915517f5c1a9942d6a4e5de068b8fc20439166e7f8cbe262c9d264d4e |
+| `kernel/coq/sf64/SFA_Main.v` | 4886ace1f7f934de216183094a11684efd2438a5d215ec21a86ef72f50a70e7a |
+| `kernel/coq/sf64/SFA_Pack.v` | d5fcfffa048a7a5b624602a17e3a51a79d7778d878a98ac3255c5f2390991d3c |
+| `kernel/coq/sf64/SFA_Pairs.v` | 11b6571dd96e7fbf7dd5629614643b269a606b41fe6f315ffc1a7d565a4f28f2 |
+| `kernel/coq/sf64/SFA_Round.v` | 636a844d4185e402e7ac55d4dce5aa47a573b42bcc927f8341afd3c207d79ac2 |
+| `kernel/coq/sf64/SFA_Sum.v` | 2a0cea0067c841017b4a050b6ece5f23cb33b976994a9924dc7b08ac354034f2 |
+| `kernel/coq/sf64/SFA_Unp.v` | 3465c2e449e8ad35fdd35a5db3553f9b1877d1e7cc10ae88d03e2f54b6b8c7e9 |
+| `kernel/coq/sf64/SFM_Model.v` | d0b9d832220fef6ca76d659b630634bdebae226e9c402e2d4500d294d0a255da |
+| `kernel/coq/sf64/SFM_Proof.v` | ea005d68abcf95bf6b9ce01761ad9081ce7c3480cff6a648e1a34219d717dfb2 |
+| `kernel/coq/sf64/SFM_Statement.v` | e6e6ad27f1e05ab1d4a33290b2e749d2fde525f57400eca542af37173329bc37 |
+| `kernel/coq/sf64/SFM_Words.v` | b918e17cefc2a0a26ad180a4ca3b1ee004c34019f6f53f6f463a6a63d4c78309 |
+| `kernel/coq/sf64/SFP_Proof.v` | c3f0b9ab57370f461f0d6b05b6dc7830f85f272a0f07770a82f8d4ebbfd94691 |
+| `kernel/coq/sf64/SFQ_Div.v` | 3608893b1f4a775b7ecb9abd93521e0a6281d2061d5a7c9f792b4f416477c9dd |
+| `kernel/coq/sf64/SFQ_Model.v` | 5a4c8cf43448958a2b983e65eedf0a35684efff3e8842e3b5f99967dce6e92b1 |
+| `kernel/coq/sf64/SFQ_Out.v` | b9a86ec28439370eaeef835a05ae501140b06815e05acf165cd7e09b987a6814 |
+| `kernel/coq/sf64/SFQ_Proof.v` | 7b9a2fc26a36f64e346d21cc246ff13a942086a8cacee68c2cd29cf0ef107236 |
+| `kernel/coq/sf64/SFQ_Root.v` | b9a6b81b955d40a17e1b1194b918d6a7392daeb362d8d51e30cbb6ef6fef58ff |
+| `kernel/coq/sf64/SFQ_Statement.v` | 8f4d0dd4e189cb1568cc497edf5081a847333b3ca1d5a3d91bb6976c678211c7 |
+| `kernel/coq/sf64/SFQ_Steps.v` | 0a930f4972f6a9423a48a515b8ec492c65b77cde9ccfd15ecbf1521aafb6fa1e |
+| `kernel/coq/sf64/SFR_Real.v` | 94784ddab5f80362fff658854d22446c6693e35e41146cff3c9e5a40d1e3711c |
+| `kernel/coq/sf64/SFR_Two.v` | 3a9552927d640d2b03fa0a08e85144daf4d104b0f3a2ff2ac3f66ee8fa9c0d61 |
+| `kernel/coq/sf64/SFS_Conv.v` | 4200d8c6722c33748db3a8bd1dad5629853ced43c181406b01a6b65dbf7d847e |
+| `kernel/coq/sf64/SFS_Main.v` | c10b0dd17edc26366494e6c15fcbf8a2de292eb18b4521cbdc3f4d1f331cb119 |
+| `kernel/coq/sf64/SFS_Model.v` | c0134f3dd4ad89b31a4bd784d637750e8f0ac8adcb1e18fcbbf6acddaede0bc1 |
+| `kernel/coq/sf64/SFS_Norm.v` | 089fbb099e3c5dbf59656cc8fa469540f04932186bdf203441e65a77d4f4fd44 |
+| `kernel/coq/sf64/SFS_Range.v` | 0833b3417d7e73c5d41366cea7752215127e52e584b253252e93cc150d8b8290 |
+| `kernel/coq/sf64/SFS_Statement.v` | 0b3daf5610b8f4fbe257adb4315de00aba341e28b01c582b959a96ebe7f6d83c |
+| `kernel/coq/sf64/SFS_Vals.v` | 8c99615fb8ac2d09e966a82b2c2047b801188dbde9606a6e6765a26084d21c5e |
+| `kernel/coq/sf64/SFW_Join_Statement.v` | 5cefd290fba188486ac37b27e121277c41cc6e8ea0f56891c521c98410e0a91d |
+| `kernel/coq/sf64/SFW_Model.v` | 58f53a2c8f9f8da72a3a7a7090d95ed8e8ba0e2c66c394bb80312088b5e1d4eb |
+| `kernel/coq/sf64/SFW_Statement.v` | 2d8c0df1c8fbf56cc28ba945152e91096b9e7bd8b18625aeaf1ce2c91f01e5b4 |
+| `kernel/coq/sf64/gate.json` | 9d2423ac15cd0d12fe42c61f161f129fd3e5865abb930f7654d1b8f4f9de1197 |
+| `kernel/coq/sf64/plants/SFA_Main_admitted_64.v` | bf3b66f74d743ccaa6f1f9f8ce9b7a079c0f206009584a54158b1589ed1112cb |
+| `kernel/coq/sf64/plants/SFM_Model_carry_lost.v` | e403d173188bce1aa7e387d3646d732046a246a670f946e7534bc2274d970dfa |
+| `kernel/coq/sf64/plants/SFM_Proof_other_statement.v` | a1e3e5a9432bd043665d1918a0e3442b9b0360aa282483148eacf75acbc911db |
+| `kernel/coq/sf64/plants/SFM_Words_no_step.v` | b278ef7a752e2b2069615e6f1d4fb2a9aae6fbdf8a719005ccb617d34f175353 |
+| `kernel/coq/sf64/plants/SFP_Proof_axiom_count.v` | 4a000f63cbabb571f3f52f774da827032bfc2f5eb2e546fdec5665390fd21ec8 |
+| `kernel/coq/sf64/plants/SFQ_Model_root_place.v` | 740a6ef872a3d13d709266ec9fd682182f002da2d7d21e9a46b43aea00da7b70 |
+| `kernel/coq/sf64/plants/SFQ_Model_turn_less.v` | 61f41435c31ee9fc077eda1b8cbfb8f93c59d43e2602140e073461976061625c |
+| `kernel/coq/sf64/plants/SFQ_Proof_guard.v` | 24780153e81a0350a0fc30bade1cd8cae1cd4e56f314875a7d1747afeaf1ec66 |
+| `kernel/coq/sf64/plants/SFS_Model_order_turned.v` | bedfdbe9a2b0ec4472ddfcf1d97012df12ea45eff72c899070b1d1645b5a5f46 |
+| `kernel/coq/sf64/plants/SFS_Model_sign_set.v` | 68c4c43a1d86203cbd9be9d005c144a04b515b8e96ea9eded184b9984586c86a |
+| `kernel/coq/sf64/plants/SFS_Statement_narrow_any.v` | eeac9ba39023ec91a1d92d2146e27b74fcd44d76cbd3ee38e4d75ae122656979 |
+| `kernel/coq/sf64/plants/SFS_Statement_no_fourth_answer.v` | 94f81af6d592356f9dd7da9778592757b0df201fc0ccfc13347d58ea403e4b8e |
+| `kernel/coq/sf64/plants/SFW_Model_add_no_mark.v` | 8691a4d03fc62f53b739f2ae17174f406edf158bb3d8ef28b50ed6e33d56a203 |
+| `kernel/coq/sf64/plants/SFW_Statement_ties_away.v` | 0cda2e0bcbe10250507d7d94c41332880fafb9c2fbb8b67d328ee15d328ddbab |
+| `kernel/coq/sf64/plants/make_plants.py` | da232abff809db33eb5eed3f15fc7a8d4bee85f30c284cbb43dabfd120ebbd6e |
+| `kernel/coq/sf64c/FROZEN4.txt` | bb0c434ba4be0ec64c027881b0b3b5e11fb4ef6663fc1464269d44489d505ba0 |
+| `kernel/coq/sf64c/Identity.v` | 4ebf69c3150b5210c39344c57bf69563cc72ee7b473e17870abe9c69e0576fec |
+| `kernel/coq/sf64c/SFX_Add.v` | 08833de3e78ac2488f0b6e1d87eedc9430b718338a6b37e3d2e236b5bb28e716 |
+| `kernel/coq/sf64c/SFX_C.v` | c36237ccb657af5189b2bff94f007c1786a32d318e1abc348b8c57153e371d6e |
+| `kernel/coq/sf64c/SFX_File.v` | e94bfa6c4bd15311495ea9d040192bd6f3519d27f603247169950b4cae4fd68c |
+| `kernel/coq/sf64c/SFX_IEEE.v` | ef0bfc2da5c4cfeb3a4ee5b0037786a0cbd57d78c4478355d937b586c230d837 |
+| `kernel/coq/sf64c/SFX_IEEE_Statement.v` | ead65ebcfff658832e25cdb2918a7d328fba71d093e0df9701329c1f1999d6b9 |
+| `kernel/coq/sf64c/SFX_Loops.v` | 0afcef64659d78f6d249165d470d3819ffc9fe4c044e79e97cc3be7a6d4f00d2 |
+| `kernel/coq/sf64c/SFX_Low.v` | 4db635a21a487291ed37167e547feab49b21500aa7392cda8684ea084475af50 |
+| `kernel/coq/sf64c/SFX_Mid.v` | 6ef169d7c0f1aadb6bde0c281440f25e3c5a8088381dea3b9da0a7e2d2f5fa2f |
+| `kernel/coq/sf64c/SFX_Mul.v` | 28edc939257329b00789865f129f1267ddfdaed802712a8356b79b4f12dc3fd3 |
+| `kernel/coq/sf64c/SFX_Pack.v` | d7078bb70f082b2016a5331fa09124dad14a94ddf126589c04ed675b3cbb024f |
+| `kernel/coq/sf64c/SFX_Proof.v` | 9c74013ba95ee69aa3e0ef83661f2e2466ce9d11dc12b3309468ed18b0f6d153 |
+| `kernel/coq/sf64c/SFX_Sem.v` | bafb00ca8906edd46e1e376e7a42e90373b253562c924d12013d484a73c88465 |
+| `kernel/coq/sf64c/SFX_Statement.v` | f620361c9b481fed120cb3c104a0691d2cb85cadb7100e3f7b60bff1a46bca9e |
+| `kernel/coq/sf64c/SFX_Steps.v` | d4ecdce0a1e9958984d24a0d75428e6e41ac9f205eadeeb82f62d7a91bed5e76 |
+| `kernel/coq/sf64c/SFX_Sum.v` | 82a9db825bd4d2187e7d283eddbf34b860855dcbb191c32a00d26b3f4a223a4a |
+| `kernel/coq/sf64c/gate.json` | bef2ca6fa2fbcf5bc1c39b6902070328a6dd694c3104b0fe0dc6a9928ba7d61a |
+| `kernel/coq/sf64c/gen/text.py` | 5850bbdc4a243d283bc7fabd83cd68a70fec58815129db4af40ba5d835bf2150 |
+| `kernel/coq/sf64c/plants/SFX_Add_borrow_lost.v` | d69119c88dec0afbce38d2f1146ff41e59dde153c95620eb21a84085aee8f2c6 |
+| `kernel/coq/sf64c/plants/SFX_C_minus_printed.v` | 21c4d844792e43398d516bb2aebfd5fe38b49c86dcd3fd2bb59a8baa4c75916b |
+| `kernel/coq/sf64c/plants/SFX_C_shift_meant.v` | 07ad697c26d0f98ccb475817207ff89bcfa1132d23e31e622acb6da08897b654 |
+| `kernel/coq/sf64c/plants/SFX_File_file_byte.v` | 16e017438ad64c43527b8b7ef7cada941a0826e5ebb374f644796de1c1126005 |
+| `kernel/coq/sf64c/plants/SFX_IEEE_Statement_high_word_first.v` | bbd0f15ccd025aa5193ba96f1966afb69a26127c73759c8ec6cda10df12145d5 |
+| `kernel/coq/sf64c/plants/SFX_IEEE_Statement_sum_for_less.v` | 2d11783932216be09958fdfd217b3c482dc59d64ba873d63d118140ec171195c |
+| `kernel/coq/sf64c/plants/SFX_IEEE_axiom_words.v` | 13976e6455d84e6d100449f70da20cb0129470d8969bc4e5140cde123b43c488 |
+| `kernel/coq/sf64c/plants/SFX_IEEE_other_statement.v` | 2658d7b9e833156dd875af04d6e63e09ef4c3911b147b795cdd113b073b043bb |
+| `kernel/coq/sf64c/plants/SFX_Loops_no_step.v` | 9f0ed237f69f48ba89fb0c913d02019f4fa0ae25088388df1a77a0613ed19acf |
+| `kernel/coq/sf64c/plants/SFX_Proof_admitted_all.v` | 08f51a95976ffc04298db34c1e0f7a80e582e52914e99ad0de0733c8160f2d68 |
+| `kernel/coq/sf64c/plants/SFX_Proof_guard.v` | 3b549cb5db02b0d6ce522f19c4cab5535c3a1f95dc416f2ee645256c00acb7d6 |
+| `kernel/coq/sf64c/plants/SFX_Statement_any_low_word.v` | 9a8a9102d04d011566cd3589c37f28b0a8e4351171bf375c48725f558a719416 |
+| `kernel/coq/sf64c/plants/SFX_Steps_sign_set.v` | 579e5a1487da8d254a90554446be79a2fbb22b1c1fa31b150e5137c46ced946d |
+| `kernel/coq/sf64c/plants/SFX_Steps_turn_less.v` | 8c311ae0946cd98bb42c0e567f22b2026b9fae11dd186cf58feb61b872a8386f |
+| `kernel/coq/sf64c/plants/make_plants.py` | fdc30e957573ab3ffdf7f333394d0447946fc03c9fb0a9b11ad5ba863735ca7e |
+| `kernel/coq/sf64c/printed/sfx64.inc` | e3e9e0520cba18f12357e524f91ddb829eb104863759135f825c7461e2d9d257 |
+| `kernel/coq/sf64f/FROZEN4.txt` | 8ab95384d725590685ae5e5b2966c9ac6f319719da23925e40b95f248c0d117e |
+| `kernel/coq/sf64f/Identity.v` | 95e37869944cf45cec8f0c525adc827df7f4c367fc629f242b8bb03ef4e29c44 |
+| `kernel/coq/sf64f/SFC_Carry.v` | 8d0e89c48f9af5ac880f58301a66eac3993b28587758f3a90ea8089a7a49eb5f |
+| `kernel/coq/sf64f/SFC_Model.v` | 4f711e1884d69ab35aca6f71e259649ec41b9d74bc501fcd94809aad6999f956 |
+| `kernel/coq/sf64f/SFC_Proof.v` | 8ebeaea3a9601c6d69f2dbe863b53ac6d1e3c4ef0071d2aa435156ef0dbfb800 |
+| `kernel/coq/sf64f/SFC_Round.v` | d2d108f91b632837887211f546360af69e8b2cd4f391c38771df9c87ef4410dc |
+| `kernel/coq/sf64f/SFC_Statement.v` | f37c57eef3a7bf412ba1b39a67aa7554bde93f56915a54e20312f2f65be6f315 |
+| `kernel/coq/sf64f/gate.json` | 234465ea1ceff56b7755bbdcb3e16469e4711c6b417444dfce3522ea4defae36 |
+| `kernel/coq/sf64f/plants/SFC_Carry_eleven_squares.v` | 08c9fc8dcc2929893cd016ecadd9666fa87426d7607962f1a1757283d3b5221c |
+| `kernel/coq/sf64f/plants/SFC_Carry_other_statement.v` | 1b4bc3515fc4bdfc5584faebf7f21caadcad04e52d84abcaa19cdedaa6007635 |
+| `kernel/coq/sf64f/plants/SFC_Model_at_most.v` | 21a5dd84a1723cc4fe84ef47151542879c409a400f46a4f8bc3211b85d23f275 |
+| `kernel/coq/sf64f/plants/SFC_Model_ends_cut.v` | 201b62afedea64c907e0bc39813fbb2b40c6cf1fb0cd03e9d15d534fec7944f6 |
+| `kernel/coq/sf64f/plants/SFC_Model_sign_lost.v` | a398b9f6f54a602055ad9f64d497ba944d670cb9a5e9ec3e576a7354e3183edb |
+| `kernel/coq/sf64f/plants/SFC_Proof_admitted_path.v` | 1456d895a3a5ab1a0570c85a52a306467c9134de05eb822fe76d9c9cd486d285 |
+| `kernel/coq/sf64f/plants/SFC_Proof_axiom_match.v` | 3795049d9cb46e2173c15d15edd3a4beb605083731c0f978974304ae6e590007 |
+| `kernel/coq/sf64f/plants/SFC_Proof_guard.v` | a262903e51ede8fedc2d726035e4bf505ebab8120d35a84601ddb7212925a245 |
+| `kernel/coq/sf64f/plants/SFC_Statement_any_record.v` | 53d73916d8538684a47bd3caa79b354415255c249577b904a0353f25f0a7b42e |
+| `kernel/coq/sf64f/plants/SFC_Statement_round_turned.v` | 8c675dc0d79614ff1062c0eaeee200a5ffa43631951a6d32c79c389775af8317 |
+| `kernel/coq/sf64f/plants/make_plants.py` | e82284b7ecd16605df140b378f3687c7297d87d9a7aa7289718becfdf6ed41d4 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|

@@ -1,0 +1,30 @@
+{"name": "SF64F", "tier": "flocq4", "deps": ["f32", "p32", "p32r", "exp32", "exp32r", "ieee64", "sin32", "cos32", "sincos32", "sincos32i", "floor32", "ceil32", "sf64"],
+ "files": ["SFC_Model.v", "SFC_Statement.v", "SFC_Carry.v", "SFC_Round.v", "SFC_Proof.v", "Identity.v"],
+ "identity": "Identity",
+ "statements": [{"file": "SFC_Model.v", "sha256": "4f711e1884d69ab35aca6f71e259649ec41b9d74bc501fcd94809aad6999f956"},
+  {"file": "SFC_Statement.v", "sha256": "f37c57eef3a7bf412ba1b39a67aa7554bde93f56915a54e20312f2f65be6f315"}],
+ "generated": {
+  "sf64f/gate.json": ["sf64f/plants/make_plants.py", "json"],
+  "sf64f/plants/SFC_Model_at_most.v": ["sf64f/plants/make_plants.py", "plant", "at-most"],
+  "sf64f/plants/SFC_Model_sign_lost.v": ["sf64f/plants/make_plants.py", "plant", "sign-lost"],
+  "sf64f/plants/SFC_Model_ends_cut.v": ["sf64f/plants/make_plants.py", "plant", "ends-cut"],
+  "sf64f/plants/SFC_Statement_round_turned.v": ["sf64f/plants/make_plants.py", "plant", "round-turned"],
+  "sf64f/plants/SFC_Statement_any_record.v": ["sf64f/plants/make_plants.py", "plant", "any-record"],
+  "sf64f/plants/SFC_Carry_eleven_squares.v": ["sf64f/plants/make_plants.py", "plant", "eleven-squares"],
+  "sf64f/plants/SFC_Proof_admitted_path.v": ["sf64f/plants/make_plants.py", "plant", "admitted-path"],
+  "sf64f/plants/SFC_Proof_axiom_match.v": ["sf64f/plants/make_plants.py", "plant", "axiom-match"],
+  "sf64f/plants/SFC_Carry_other_statement.v": ["sf64f/plants/make_plants.py", "plant", "other-statement"],
+  "sf64f/plants/SFC_Proof_guard.v": ["sf64f/plants/make_plants.py", "plant", "guard"]
+ },
+ "plants": {
+  "at-most": {"replace": {"SFC_Model.v": "plants/SFC_Model_at_most.v"}, "fails": "SFC_Proof", "text": "sf64f/SFC_Proof.v\", line 122, characters", "class": "a function", "what": "a record whose second choice asks \"at most\" instead of \"less\". Known wrong: on two equal numbers it takes the other value"},
+  "sign-lost": {"replace": {"SFC_Model.v": "plants/SFC_Model_sign_lost.v"}, "fails": "SFC_Proof", "text": "sf64f/SFC_Proof.v\", line 134, characters", "class": "a function", "what": "a record whose change of sign is the absolute value. Known wrong at 1"},
+  "ends-cut": {"replace": {"SFC_Model.v": "plants/SFC_Model_ends_cut.v"}, "fails": "SFC_Proof", "text": "sf64f/SFC_Proof.v\", line 153, characters", "class": "a function", "what": "a last conversion whose rounding never looks at the bits below. Not said to be wrong on a named input; refused where the conversion is taken over"},
+  "round-turned": {"replace": {"SFC_Statement.v": "plants/SFC_Statement_round_turned.v"}, "fails": "SFC_Proof", "text": "sf64f/SFC_Proof.v\", line 31, characters", "class": "b conclusion", "what": "a pattern asked to stand for the number of the other sign. Known false at 1"},
+  "any-record": {"replace": {"SFC_Statement.v": "plants/SFC_Statement_any_record.v"}, "fails": "SFC_Carry", "text": "sf64f/SFC_Carry.v\", line 162, characters", "class": "c premise", "what": "any text over any record, without the premise that the record's steps match. Known false: take a record whose sum is always its first number"},
+  "eleven-squares": {"replace": {"SFC_Carry.v": "plants/SFC_Carry_eleven_squares.v"}, "fails": "SFC_Carry", "text": "sf64f/SFC_Carry.v\", line 45, characters", "class": "d step", "what": "the proof carries eleven of exp32's twelve squarings"},
+  "admitted-path": {"replace": {"SFC_Proof.v": "plants/SFC_Proof_admitted_path.v"}, "reader": "SFC_Proof.SFC_PATH_proved :", "words": ["Admitted"], "class": "e proof", "what": "the theorem on 32-bit patterns ends with Admitted"},
+  "axiom-match": {"replace": {"SFC_Proof.v": "plants/SFC_Proof_axiom_match.v"}, "reader": "SFC_Proof.SFC_MATCH_proved :", "words": ["Axiom"], "class": "f axiom", "what": "that the first record matches is an Axiom of the same statement, used by the rest. True (the real file proves it): refused as an assumption, not as a falsehood"},
+  "other-statement": {"replace": {"SFC_Carry.v": "plants/SFC_Carry_other_statement.v"}, "fails": "Identity", "text": "SFC_Carry.SFC_CARRY /\\", "class": "g identity", "what": "SFC_Carry.v states, under the name SFC_CARRY, the proposition True and proves that"},
+  "guard": {"replace": {"SFC_Proof.v": "plants/SFC_Proof_guard.v"}, "reader": "is assumed to be guarded", "words": ["bypass_check"], "class": "h guard", "what": "SFC_ROUND from False, by a recursion whose termination check is switched off"}
+ }}
