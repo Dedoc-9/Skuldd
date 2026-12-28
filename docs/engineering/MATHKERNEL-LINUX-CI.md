@@ -166,7 +166,8 @@ above names.
 | 50431905892 | 961b730b, on main | 2026-12-19 | 32 of 32 | `sincos32j` |
 | 51656678172 | 1cc0f831, on main | 2026-12-24 | 33 of 33 | `hypot32c` |
 | 51771190366 | 6733816c, head of pull request #23 | 2026-12-25 | 33 of 33 | none |
-| none cited | | | | no folder, `rsqrt32cr`, `raise32` |
+| 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
+| none cited | | | | no folder, `sf64`, `sf64f`, `sf64c`, `mulhi128` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
@@ -180,6 +181,10 @@ At 6733816c some things ran on GitHub for the first time, and held: the job `exa
 that day, 41 of 41 rows on x86-64 and 31 of 31 on arm64 with the same compilers, beside rows that it skips where a
 processor has no such state; the inventory's 337 rows and the judge's 24; and the drift check on `verdandi/` at the pin
 5dead7f, 6 of 6. The pull request's own run of the same commit, 51771195292, held too.
+
+At 7329ddcb the gates of `rsqrt32cr` (78 of 78 rows) and `raise32` (241 of 241) held, and the job `examples` held with
+the plain examples of these two folders, 39 of 39 rows. So did the pull request's own run of that landing, 52183530267,
+at 6cccf6ca, where all three ran on GitHub for the first time.
 
 A run speaks only for its own commit. When the long gate ran: `kernel/longgate/sincos32c/README.md`.
 
@@ -211,15 +216,15 @@ earlier one failed, so one run shows every failure:
 4. `tools/ci/judge_digest.py`, given `MK_ANCHOR_CI`;
 5. `feature_row3.py` and `feature_row4.py` on every freeze list the inventory finds: each gated folder's and each of
    Verðandi's copies under `verdandi/mathkernel/F32/`;
-6. `tools/ci/tests/run_all.py`: every test of `tools/ci`, each checker held on honest inputs and seen to fail on each
-   of its plants, every case of each test run. `test_check_gate_log.py` and `test_check_toolchain.py` build their
-   inputs from the tree's own records, since the saved CI logs are not in the tree. That does not show that a real
-   gate prints such lines; the check of every gate job's own log does. `test_feature_row4.py` holds feature row 4 to
-   predictions written before the first run of its plants. `test_safepath.py` shows `PYTHONSAFEPATH` stopping a module
-   planted beside a checker or in a step's current folder, with a control in which the planted module takes effect.
-   `test_workflow_guards.py` takes the guards that are written inline in these workflows and runs each under bash,
-   with stand-ins for `docker`, `git`, the compilers and some `python3` calls, on honest inputs and on plants. It tests
-   the guards' shell and Python, not how GitHub reads the YAML; it leaves out the dxmc job's two steps, and it runs the
+6. `tools/ci/tests/run_all.py`: every test of `tools/ci`, each checker held on honest inputs and seen to fail on each of
+   its plants, every case of each test run. `test_check_gate_log.py` and `test_check_toolchain.py` build their inputs
+   from the tree's own records, since the saved CI logs are not in the tree. That does not show that a real gate prints
+   such lines; the check of every gate job's own log does. `test_feature_row4.py` holds feature row 4 to predictions
+   written before the first run of its plants. `test_safepath.py` shows `PYTHONSAFEPATH` stopping a module planted
+   beside a checker or in a step's current folder, with a control in which the planted module takes effect.
+   `test_workflow_guards.py` takes the guards that are written inline in these workflows and runs each under bash, with
+   stand-ins for `docker`, `git`, the compilers and some `python3` calls, on honest inputs and on plants. It tests the
+   guards' shell and Python, not how GitHub reads the YAML; it leaves out the dxmc job's three steps, and it runs the
    gate job's steps with `gate4.py` only. Some of its cases plant a value that ends in a carriage return. Git Bash drops
    that character, so there `run_all.py` fails on them, or prints NOT RUN when it is given saved CI logs; bash on Linux
    keeps it.
@@ -244,12 +249,14 @@ earlier one failed, so one run shows every failure:
    each build on all 2^32 inputs of each function, against the C library's `floorf` and `ceilf` and an integer
    reference. A leg that held keeps its verdict as `sweep-<runner>-attempt<N>`; every leg keeps its console as
    `sweep-console-<runner>-attempt<N>`.
-4. **dxmc** ("C steps of dxsqrt32 and of crql.h's page"), on the same two runners: `kernel/coq/dxsqrt32/mc_ci.sh`, with
-   GCC and then with clang, compiles the header `dxsqrt32_core.h` as C, prints the case file `DXSQRT32_ModelCheck.v`
-   from it and compares that with the tree's, byte for byte. Then `demo/sincos32c/check_page.py`, which is no judge
-   file and whose sha256 the step holds, builds the example of `docs/USING-CRQL.md` with both compilers and compares
-   what it prints with the page, and three blocks of inputs, in which every answer is 0, 1, -1 or a NaN, with the stored
-   list (12 rows). It keeps no artifact.
+4. **dxmc** ("C steps of dxsqrt32, of crql.h's page and of the printed texts"), on the same two runners:
+   `kernel/coq/dxsqrt32/mc_ci.sh`, with GCC and then with clang, compiles the header `dxsqrt32_core.h` as C, prints the
+   case file `DXSQRT32_ModelCheck.v` from it and compares that with the tree's, byte for byte. Then
+   `demo/sincos32c/check_page.py`, which is no judge file and whose sha256 the step holds, builds the example of
+   `docs/USING-CRQL.md` with both compilers and compares what it prints with the page, and three blocks of inputs, in
+   which every answer is 0, 1, -1 or a NaN, with the stored list (12 rows). Then `demo/printed/check_printed.py`, in the
+   same way: it builds the C texts that Coq printed (`sf64c`, `mulhi128`) with both compilers and compares what they
+   give with the runner's own arithmetic (18 rows; the Rust text is not built there). It keeps no artifact.
 5. **image**: builds `ci/mathkernel/Dockerfile` (Ubuntu 24.04; OCaml 4.14.2 and Coq 8.20.1 from opam's default
    repository, Flocq 4.2.1 from the Rocq/Coq released repository). The image must load Flocq and Coq's reals before it
    is kept, in GitHub's Actions cache, under the Dockerfile's hash. A cache entry belongs to its branch or pull
@@ -295,32 +302,33 @@ Each script's header says in full what it checks and what a pass does not show.
   runs with `-B`); a tracked extension module (`.so`, `.pyd`), which this step does not refuse (`PYTHONSAFEPATH` keeps
   a script's folder and the top folder off the import path; under `tools/ci/` such a file is a judge file).
 - **Inventory** (`tools/ci/inventory.py`). Shows: every `gate.json` is a gated folder's (`kernel/coq/<folder>/`) or a
-  copy's (`verdandi/mathkernel/F32/<folder>/`); a gated folder's top-level `.v` files are exactly its `gate.json`
-  files, its `plants/*.v` exactly the plant files it names, and no other `.v` lies in it; its freeze list holds in the
-  tree and lists every file its gate requires, so a list the gate would refuse is refused before any gate job runs;
+  copy's (`verdandi/mathkernel/F32/<folder>/`); a gated folder's top-level `.v` files are exactly its `gate.json` files,
+  its `plants/*.v` exactly the plant files it names, and no other `.v` lies in it; its freeze list holds in the tree and
+  lists every file its gate requires, so a list the gate would refuse is refused before any gate job runs;
   `kernel/coq/gate/` holds exactly the files the script expects, so no other module can shadow one the gate imports;
-  each `Identity.v` is the plain conjunction of its folder's `THEOREMS.md` row; each value in `kernel/coq/ANCHORS.md`
-  is the sha256 of its folder's freeze list; every row of the Successors table names statements of the proved table;
-  no name is defined in two statement files (one exception: `FMAX32`); each copy is byte for byte what its freeze list
-  names. Every script under `kernel/coq`, `gate/` apart, is named under `generated` in a `gate.json`, and so is every
-  file of a gated folder that one of four signs shows as written by one; no string in a comment holds a comment mark;
-  what a statement file is read with has its imports first, then its scopes, then its definitions; `Identity.v`
-  reaches every proposition of the statement files; no name hides another file's or a library's, as far as the
-  script's two lists of names go. The known exceptions to these five stand in the script, each with its reason.
-  Every key of a `gate.json` is a known word, and each names a planted file; every file that a folder's `FROZEN.txt`
-  lists has the listed sha256 (beside Verdandi's copies: the statement files and the definition files they use); each
-  number of gate rows or of plants that `THEOREMS.md` gives for a folder, in the forms that the script names, is the
-  one its `gate.json` gives.
-  `THEOREMS.md` and `ANCHORS.md` are read in a named subset of Markdown, and anything outside it fails, so that
-  the script reads their tables as GitHub shows them. A new folder is gated without editing a list of folders, and fails
-  here until its rows exist, and in the gate-log check until its planted copies stand in `kernel/coq/PLANT-REASONS.tsv`;
-  the tests of `tools/ci` fail until their predictions files name it. Does not show: a proof (the gate shows that); a
-  file that a script writes and none of the four signs shows (the script's header names more that gets past these five
-  rows); that an anchor is the owner's: a folder, its freeze list and its `ANCHORS.md` row changed together hold here,
-  and fail only against the folder's variable and `MK_ANCHOR_CI`; that a copy is still there: a copy that no other
-  copy's list names can be removed with every row holding, and only the inventory's digest, hence `MK_ANCHOR_CI`, moves;
-  names as Coq resolves them (it compares names as written); that GitHub renders the subset as read here (ARGUED from
-  the CommonMark and GitHub table specifications as remembered, not run on GitHub).
+  each `Identity.v` is the plain conjunction of its folder's `THEOREMS.md` row; each value in `kernel/coq/ANCHORS.md` is
+  the sha256 of its folder's freeze list; every row of the Successors table names statements of the proved table; no
+  name is defined in two statement files, but for two lists: `SHARED_NAMES` (`FMAX32` and nine steps of the wide
+  multiply, the same sentence in both files) and `OWN_NAMES` (one name for two things, with the reason); each copy is
+  byte for byte what its freeze list names. Every script under `kernel/coq`, `gate/` apart, is named under `generated`
+  in a `gate.json`, and so is every file of a gated folder that one of four signs shows as written by one; no string in
+  a comment holds a comment mark; what a statement file is read with has its imports first, then its scopes, then its
+  definitions; `Identity.v` reaches every proposition of the statement files; no name hides another file's or a
+  library's, as far as the script's two lists of names go. The known exceptions to these five stand in the script, each
+  with its reason, and an entry that no file needs fails. Every key of a `gate.json` is a known word, and each names a
+  planted file; every file that a folder's `FROZEN.txt` lists has the listed sha256 (beside Verdandi's copies: the
+  statement files and the definition files they use); each number of gate rows or of plants that `THEOREMS.md` gives for
+  a folder, in the forms that the script names, is the one its `gate.json` gives. `THEOREMS.md` and `ANCHORS.md` are
+  read in a named subset of Markdown, and anything outside it fails, so that the script reads their tables as GitHub
+  shows them. A new folder is gated without editing a list of folders, and fails here until its rows exist, and in the
+  gate-log check until its planted copies stand in `kernel/coq/PLANT-REASONS.tsv`; the tests of `tools/ci` fail until
+  their predictions files name it. Does not show: a proof (the gate shows that); a file that a script writes and none of
+  the four signs shows (the script's header names more that gets past these five rows); that an anchor is the owner's: a
+  folder, its freeze list and its `ANCHORS.md` row changed together hold here, and fail only against the folder's
+  variable and `MK_ANCHOR_CI`; that a copy is still there: a copy that no other copy's list names can be removed with
+  every row holding, and only the inventory's digest, hence `MK_ANCHOR_CI`, moves; names as Coq resolves them (it
+  compares names as written); that GitHub renders the subset as read here (ARGUED from the CommonMark and GitHub table
+  specifications as remembered, not run on GitHub).
 - **Boundary map** (`tools/ci/check_boundaries.py`). Shows: `BOUNDARIES.md` has a row for every statement of
   `THEOREMS.md`'s proved table, and each row has its seven fields, an agreed grade, and the evidence that grade asks
   for: a proved statement for GATED; a file of the tree or a sha256 for MEASURED, ARGUED and DECLARED; none for

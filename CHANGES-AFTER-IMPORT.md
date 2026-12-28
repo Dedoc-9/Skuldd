@@ -3967,3 +3967,48 @@ What ran, on one host: the examples' own check, 656 facts and 833 of 833 rows; a
 | `kernel/records/examples/check_examples.py` | 8206fb387610807b8818d519cbed86089622e34614418fb53e7ecba71072cfde | 2ab695afd7a7d6681e10ac5db61da38cf3687ef36cb43b31098dc31695505e49 |
 | `kernel/records/examples/plants.json` | c2bcedcfe9f16ab1128d125753253d35e8ebfdf96891f4673c88974373d2a910 | bb4e5e5fcc5e65cc7523e245bb820a595cfeb5f0fbef11c111713ee224af37a2 |
 | `tools/ci/EXAMPLES.txt` | cf0a9950cd45bb459f3dafb7fe186fbc8730c1dc6f532afb666c83b9a8f7e940 | 2818b44076f4560e1e90e1b88b79abe469814e4dd4ecc34ac1af247490b1a5a9 |
+
+## The rows of the four new folders in the tree's documents (2026-12-28)
+
+`sf64`, `sf64f`, `sf64c` and `mulhi128` get their places in the documents that every gated folder stands in.
+
+- `THEOREMS.md`: the counts, the run and the statements of each; `README.md`: what each statement says, in words, the
+  files, and earlier work by others; `BOUNDARIES.md`: seven new rows, B163 to B169, on what is not covered: a compiler,
+  a processor, exception flags, other rounding modes, and time;
+- `kernel/coq/ANCHORS.md`: four rows; `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the 53 planted
+  copies, and why each is refused;
+- `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `kernel/notes/LIMITATIONS.md`: the same results and
+  limits in their words; older sentences there, in `README.md` and in `BOUNDARIES.md` said that no statement speaks of a
+  program's text and that one printer exists: they now name `sf64c` and `mulhi128`;
+- `kernel/records/INDEX.md`: the examples' new console; `tools/ci/tests/`: the predictions for the log check on a tree
+  with these folders;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: the new step, and main's run of 2026-12-28, in which the gates of
+  `rsqrt32cr` and `raise32` and the examples of these two folders held on GitHub.
+
+Several sentences spoke of "all" planted copies and gave the number of the first 33 folders, 359, though two folders had
+come since. They now say which folders they are about. What agents found by reading the copies one by one is said of
+those 359 only.
+
+What ran, on one host: `tools/ci/check_boundaries.py` 9 of 9 rows, `tools/check_manifests.py` 16 of 16 and
+`tools/ci/inventory.py` 392 of 392 (MEASURED). `AGENTS.md` names the two lists of names that two statement files may
+share. `THEOREMS.md`, `BOUNDARIES.md`, `ANCHORS.md`, `PLANT-REASONS.tsv` and the files of `tools/ci/tests/` are judge
+files.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-22.txt` | f9e7bd81f0dd0d1565306e51f8b99b5e1fd0b061449ef730a94c1fac8df2cde6 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 1f4811139a6e785799fa6d88f6da38cd5d181a01f1a12b759c7815ef583e396e | c7038c853d29857fa6557fb75c25d79b82837238ef95715279604fa9fea45268 |
+| `BOUNDARIES.md` | e1344259ab5f2508bcbb6e3325f600e08f33a71b62dfe946fd79fcfd648f32b1 | aeb47c777b18657f505ee823e82c085a2b97cb922df4c9793c28cc0fd74ef48d |
+| `README.md` | 840f7c5332720ac17db87eb0e82919180645d40c77ab6180f21b89db793f9ce3 | f66a3593e35cfa5854a949f58bda5cee1a3cb652cd45d012aa25c19fb0c39306 |
+| `THEOREMS.md` | fafddd7f12f8b0d516d1db1e2159c2524b0832f11c19d811f7443718cc07ae9e | b5e4fe136871fcafada247c08f7a1e8b2aa22b479c62484a4af38def19d31000 |
+| `docs/GUARANTEES-LEDGER.md` | f611e8d341cd25b14a786a9d8191be1b8fe307c7bf21bc28388aaae6cbeb85e9 | d46d5d899a370710f2eceab1840bcbc55576de329cb77474c621b9b4c0cfc810 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 52612d0d6056fbd9f3eb3c1fe2ee7178ba4edcb6faf4aa412e0b4725c749bb3c | c66771768f398a94037e6998f063ed30431b353618affde33ed99f82c4640b99 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | f836cd8f7934c35a1627f1b3ae11fc5f76dac31f892c8c04c80f4e1aeea4551f | 87d4df3820593e27b5cc487a81761d3d90af7e57d506dd5e1befecca081cb4cc |
+| `kernel/coq/ANCHORS.md` | a6efcf42c9f8d4d4461c5d85eb6f7edf5ccde1822914fb7f7fb1584fba81b85a | a571c152a290afbae3255e35efc5489ffd4a5d19ada6966cb2b415173cbb7528 |
+| `kernel/coq/PLANT-REASONS.tsv` | 86ab6f594e96629b5f4451181eac2a50f9295514356d087210e15850c2127006 | 85248825c8ab2366f9df5806f230dfc12425d31cc521df63bfe4d7377bf6c012 |
+| `kernel/notes/LIMITATIONS.md` | 0e139152b85c4de19c3ede063087fcf808f18403b863d101739a87fc09ca9f7b | 1b3080f8cb10a4869ce1ba994788b62f624ee565ae2ad57f7ca1fa786ed9f123 |
+| `kernel/records/INDEX.md` | 744375599a2be91014e0554785a855a31a569c971bf10e2a30aa1039142d3194 | 0e2ca62a635a888dd1dbd636ba9579b5a2fdf029e8acb81c125a992bdbb35853 |
+| `tools/ci/tests/test_check_gate_log.py` | 6c0baec07aa9acac7639c3c97b7c4a90f6da1c690804f3a177ae4b99bff62db0 | 492e18bc2091ed159be2515a2b9aef1915e4d11f40dc30949a64414db9161871 |

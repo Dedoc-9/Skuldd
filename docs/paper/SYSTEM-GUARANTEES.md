@@ -9,25 +9,27 @@ any run) or NOT MEASURED. Long evidence is collapsed.*
 
 ## Abstract
 
-Some real-time simulations, lockstep competitive games among them, need the same numbers on every machine and in every language
-that touches the simulation. Floating point gives that only when its behaviour is pinned down: the rounding mode,
-contraction into fused operations, extended precision, flush-to-zero, NaN payloads and every library function.
+Some real-time simulations, lockstep competitive games among them, need the same numbers on every machine and in every
+language that touches the simulation. Floating point gives that only when its behaviour is pinned down: the rounding
+mode, contraction into fused operations, extended precision, flush-to-zero, NaN payloads and every library function.
 This paper describes a repository that joins three subsystems built apart: **MathKernel**, binary32 functions computed
-with binary64 or integer operations, a Coq model of two Direct3D square-root kernels, and statements on finite tables
-and integers, checked in Coq;
+with binary64 or integer operations, a Coq model of two Direct3D square-root kernels, models of 64-bit arithmetic in
+32-bit whole numbers, a printed 128-bit product, and statements on finite tables and integers, checked in Coq;
 **Ørlǫg**, a prose language whose programs are held to byte-identical results (measured on one host, on the 13 programs
 of its corpus) on a reference interpreter and on Python, C99 and Rust backends; and **Verðandi**, a deterministic studio
 and renderer. The guarantee proved today is narrow and exact: the statement files that `THEOREMS.md` lists are proved in
-Coq 8.20.1 (PROVEN), those on finite tables and integers on no axiom, the others with Flocq 4.2.1 and no axiom beyond
-four standard ones. For one function pair, sine and cosine of 2πx, an exhaustive run of a C transcription (not in this
-tree) over all 2^32 binary32 inputs found no result that is not faithfully rounded, every zero with its required sign,
-and the one NaN pattern for every non-finite input (MEASURED). The bit-level law that would turn that measurement into a
-theorem is stated; this tree holds no proof of it. The code generators that would carry the kernel into C99, Rust and
-Python are designed, not built. A first printer, written in Coq, is PROVEN to give the C text of `floor32` and `ceil32`
-that this tree quotes from an exhaustive sweep program; what that text means in C is trusted. We describe the discipline
-that keeps these grades honest: statements meant to be fixed before their proofs, gates that are shown to fail, the
-owner's own hashes, and documents that grade every claim. We then argue, without measurement, how the merge could
-shorten work in art, design and engineering, and say how most of these arguments would be measured.
+Coq 8.20.1 (PROVEN), those on finite tables and integers, and on the 128-bit product, on no axiom, the others with Flocq
+4.2.1 and no axiom beyond four standard ones. For one function pair, sine and cosine of 2πx, an exhaustive run of a C
+transcription (not in this tree) over all 2^32 binary32 inputs found no result that is not faithfully rounded, every
+zero with its required sign, and the one NaN pattern for every non-finite input (MEASURED). The bit-level law that would
+turn that measurement into a theorem is stated; this tree holds no proof of it. The code generators that would carry the
+kernel into C99, Rust and Python are designed, not built. A first printer, written in Coq, is PROVEN to give the C text
+of `floor32` and `ceil32` that this tree quotes from an exhaustive sweep program; what that text means in C is trusted.
+Two later folders print texts whose results are PROVEN by meanings of the languages that the authors wrote down; that
+these are the languages' own is read, not proved. We describe the discipline that keeps these grades honest: statements
+meant to be fixed before their proofs, gates that are shown to fail, the owner's own hashes, and documents that grade
+every claim. We then argue, without measurement, how the merge could shorten work in art, design and engineering, and
+say how most of these arguments would be measured.
 
 ## 1 Introduction
 
@@ -53,7 +55,9 @@ behaviour by specification, and prove what each function computes.
 2. The proved statement files that `THEOREMS.md` lists: on binary32 functions computed in binary64; on a binary32
    sine and cosine of 2πx computed in integer arithmetic, whose rounding rests on a finite check measured outside the
    proof; on a Coq model of two Direct3D square-root kernels on 32-bit words; on the C text that a printer in Coq gives
-   for `floor32` and `ceil32`; and on finite tables and integers, these proved on no axiom (PROVEN; some approved as
+   for `floor32` and `ceil32`; on models of 64-bit IEEE 754 arithmetic in 32-bit whole numbers, and on one C text of
+   it that Coq printed; and on finite tables and integers, and on a 128-bit product and its texts in four languages,
+   these proved on no axiom (PROVEN; some approved as
    stated, the others candidates, section 3).
 3. A bit-level law for the turns kernel (sine and cosine of 2πx) that speaks of 32-bit patterns in and out, of both
    conversions, of NaN bytes and of every intermediate value (stated; NOT PROVEN in this tree).
@@ -230,7 +234,7 @@ compilation. A refusal by a gate shows that the gate rejects the file, not that 
 shows the latter. For the plants of the other folders, what is known of the claim, where it was judged, stands in the
 field `what` of the plant's entry in the folder's `gate.json`; the entries of `f32`, `p32`, `p32r`, `exp32` and `exp32r`
 have no such field. `kernel/coq/PLANT-REASONS.tsv` gives a reason for each of
-the 359 planted copies of all folders, and what the gate prints when it refuses it; `BOUNDARIES.md`, row B148, says what
+the planted copies of all folders, and what the gate prints when it refuses it; `BOUNDARIES.md`, row B148, says what
 a reading of them found.
 
 </details>
@@ -460,7 +464,8 @@ floating-point guard, the floor32/ceil32 sweep, the C step of `dxsqrt32`'s model
 lists runs that held (MEASURED). They add other machines and a second build of the same releases, not a second Coq
 release. One model family wrote and checked the statements, the proofs and the checks, and agreement within one family
 is corroboration, not proof. Coq's kernel and checker share one code base. MPFR, the compilers, the meaning in C of the
-text FCLINK's printer prints, and the printers to come are trusted. No reading of the statements by a human third party
+text FCLINK's printer prints, the meanings of C, Rust, Python and Ørlǫg written down in `sf64c` and `mulhi128`, and the
+printers to come are trusted. No reading of the statements by a human third party
 is on record, nor a secondary verification with acceptance by one, which would be useful further support. This tree
 holds no proof of the law of section 3. The benefits of section 6 are not measured. No GPU result is part of this
 guarantee; `docs/engineering/GPU-BIT-EXACTNESS.md` says how a GPU kernel can stay outside Direct3D's 32-bit

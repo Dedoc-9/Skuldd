@@ -49,12 +49,12 @@ the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`or
   `.gitattributes`: the files its lines name are stored without line-ending conversion; any other text file is stored
   with LF).
 - **Every check is seen to fail.** A new row, gate or harness comes with a plant or canary that makes it fail, run
-  before its result is believed. A plant that changes nothing is an equivalent mutant and is said to be one.
-  A new or changed planted copy in a proof folder, or another version of Coq, changes what the folder's gate prints:
-  read the new printed end against the copy, then write it and the reason, in plain words, into the copy's line of
+  before its result is believed. A plant that changes nothing is an equivalent mutant and is said to be one. A new or
+  changed planted copy in a proof folder, or another version of Coq, changes what the folder's gate prints: read the new
+  printed end against the copy, then write it and the reason, in plain words, into the copy's line of
   `kernel/coq/PLANT-REASONS.tsv`, since row 16 of `tools/ci/check_gate_log.py` fails the folder's gate job until they
-  agree; a refusal alone shows little (of the 246 copies that change what is claimed, 20 make a claim that is still
-  true, and for 83 of all 359 the printed end does not show the change).
+  agree; a refusal alone shows little (of the 359 copies of the first 33 folders, 246 change what is claimed, 20 of
+  these make a claim that is still true, and for 83 of the 359 the printed end does not show the change).
 - **A successor is a new statement.** A statement that adds to, narrows or replaces a proved one takes a statement
   name no other statement file defines, and lands with its row in `THEOREMS.md`'s Successors table. `THEOREMS.md`, its
   rows and its prose alike, holds no character outside printable ASCII but the four the inventory allows there (U+00B1,
@@ -62,7 +62,8 @@ the five emitters in `verdandi/mathkernel/F32/orl/`) runs Ørlǫg's arbiter (`or
   changed first, with the review that change asks for. Text that credits the old name with more than its definition gets
   a dated note naming the successor. The inventory's row
   "statement files: each name defined in one of them" (`tools/ci/inventory.py`) enforces the name rule: no name is
-  defined in two statement files, apart from `FMAX32`'s one shared, identical definition; the row reads every sentence
+  defined in two statement files, apart from the names of its lists `SHARED_NAMES` (the same sentence in both files) and
+  `OWN_NAMES` (two things under one name, with the reason); the row reads every sentence
   of a statement file: a command on its list of commands that define no name, or a defining command on its lists,
   whose every name it reads; it fails on any other command, defining or not (its header lists both lists and examples
   of each), and on a character outside printable ASCII (tab, line feed, carriage return and form feed allowed) outside
