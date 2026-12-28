@@ -3914,3 +3914,28 @@ each at its one library, and the two lines are added in a commit of their own (r
 
 | File | sha256 before | sha256 after |
 |---|---|---|
+
+## A test of the program texts that Coq printed: `demo/printed` (2026-12-28)
+
+- `demo/printed/`: `check_printed.py` builds `kernel/coq/sf64c/printed/sfx64.inc` and the C, Rust and Python texts of
+  `kernel/coq/mulhi128/printed/`, runs them, and compares what they give with the computer's own 64-bit arithmetic and
+  with Python's whole numbers. Five planted faults must be seen, and a sixth, in the Rust
+  text, where rustc is named. The two C programs refuse to build where `int` has another width than 32 bits;
+- `.github/workflows/mathkernel-linux.yml`: one step more in the job `dxmc`, which runs this with GCC and clang on
+  x86-64 and arm64 and holds the sha256 of its three files.
+
+What ran, on one host: 16 of 16 rows on Windows with clang and rustc, and 20 of 20 in a Linux container with GCC,
+clang and rustc (MEASURED). It is a test on some inputs and no proof: what is proved of the texts stands in the two
+folders. The workflow is a judge file. The step has not run on GitHub yet (NOT_MEASURED).
+
+| New file | sha256 |
+|---|---|
+| `demo/printed/README.md` | 22bd69c9d983ba50e8a0fed692ca8174b16027ea474eadbafb21c9e76c0b1a38 |
+| `demo/printed/check_printed.py` | 1e47075dc1c4684e6b0188eee5c9e232de72c73208b54effec868d727980f42d |
+| `demo/printed/mulhi128.c` | d72280e13d1f46e8f17162d7233ed5fbbe735dc76972f4336375dba8970d2567 |
+| `demo/printed/mulhi128.rs` | 7e3874cdfe38de88a1ff290b047cde8c07f0e2c8c4992171725f837844aaada2 |
+| `demo/printed/sfx64.c` | 55564af483687439012744389b43bbaabbfa82be33443bbbf5cf3275970d524d |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | 23921f7a67781c191068ab32dfbcac4a3289492ee64b1bce4b8a8421db816739 | 5e0edb046263da81945160f32887117931aec8f091e68c5f8873cf3d52d1ae87 |
