@@ -124,9 +124,12 @@
 #              before an inductive's :=, brackets that do not pair, text after the last sentence). Each name read is
 #              defined in that one statement file only. The statement files are found from the gated folders: each
 #              top-level <NAME>_Statement.v, and each file holding a statement its folder's Identity.v names (the
-#              identity row ties those to THEOREMS.md's statement files). The one exception is the list SHARED_NAMES
-#              below: FMAX32, in exp32r/RANGE_Statement.v and p32r/P32R_Statement.v, and only while its two
-#              definitions are byte for byte the same sentence.
+#              identity row ties those to THEOREMS.md's statement files). The exceptions are two lists below. A name of
+#              SHARED_NAMES stands in two files, and only while its two definitions are byte for byte the same sentence
+#              (the names that this sentence uses are not compared with it: FMAX32, and the nine steps of the wide
+#              multiply, which use word and bind of their own files). A name of OWN_NAMES means two things in two files,
+#              with the reason why no reader takes one for the other; it is held by the name and the two files only, so
+#              a reader judges what each definition says.
 #   generated  Every script under kernel/coq outside gate/ (a file that starts with "#!", or whose name does not end as
 #              PLAIN below lists) is one that a gated folder's gate.json names under "generated", so that its gate runs
 #              it, or stands in UNNAMED_SCRIPTS below with a reason. Every file of a gated folder that a script writes
@@ -146,7 +149,9 @@
 #              Scope, a Section, a Module, an option (Set, Unset; but Printing's), a notation of a string and an
 #              Arguments that names a scope stand nowhere. A statement file that no other one requires is read up to its
 #              last definition only. TWO_SCOPES below lists the one file that opens a second scope between its
-#              definitions, with both, and STRING_NOTATIONS the one notation of a string. A file that opens no scope is
+#              definitions, with both, STRING_NOTATIONS the notations of a string, word for word, and SENTENCES the
+#              commands of a definition file (Coercion, Declare Scope, Delimit Scope, String Notation), word for word,
+#              that no other file may hold. A file that opens no scope is
 #              read with no file of this tree that opens one for it (Open Scope without Local holds in the files that
 #              import it too).
 #   propositions  Every definition of a statement file whose stated type ends in Prop (brackets and %type taken off) is
@@ -158,10 +163,11 @@
 #   definition files  Each is read by the rules of the statement names above. Up to the last definition of a statement
 #              or definition file, each Require names a file of this tree, or one of the libraries LIBRARIES, by its
 #              full name, and each Import without Require a module of MODULES. No statement or definition file defines a
-#              name of LIBRARY_NAMES but the two that HIDING lists, each with its names and the reason: in a file that
-#              imports it, such a name no longer means the library's. None is named as a module of LIBRARY_MODULES: with
+#              name of LIBRARY_NAMES but the files that HIDING lists, each with its names and the reason: in a file that
+#              imports it, such a name no longer means the library's. (Such an entry is held by the name only; a reader
+#              judges what the name means there.) None is named as a module of LIBRARY_MODULES: with
 #              a file Z.v of this tree, Z.of_nat could mean that file's. No name is defined both in a definition file
-#              and in another file that one statement file is read with.
+#              and in another file that one statement file is read with, but for SHARED_NAMES and OWN_NAMES as above.
 #   ANCHORS.md kernel/coq/ANCHORS.md, read in the subset, has one row per gated folder and none for another folder,
 #              each naming its variable MK_ANCHOR_<F> (the folder's name in capitals) and a record. No line of the file
 #              outside that table reads as a table line, and no other line is a table's delimiter row, at any indent;
@@ -262,7 +268,10 @@
 # imitates the proved table's, a successor table's or the Successors heading so is read as a plain one. Anything about
 # the image, the toolchain or a CI run. The digest describes the gate inputs fully only when every row held.
 # The five rows from "generated" to "definition files" were set on the tree of 2026-12-24, which they accept with the
-# exceptions listed below; a new exception needs its line and its reason there. THEY DO NOT SHOW: that a file is what
+# exceptions listed below; a new exception needs its line and its reason there. The row after them (2026-12-28) refuses
+# an entry of the lists SHARED_NAMES, OWN_NAMES, HIDING, TWO_SCOPES, STRING_NOTATIONS, SENTENCES and UNREACHED that no
+# file needs, so an entry goes when its case goes. It does not count an entry for a file that is not read, which another
+# row refuses, and it does not read the lists on scripts and their outputs. THEY DO NOT SHOW: that a file is what
 # its script writes (the gate compares that, for the files named); a file that a script writes and none of the four
 # signs shows, which is one more output of a script that a gate.json names already, without such words in its first five
 # lines, or one written by a script outside kernel/coq; a script under a plain file's name that does not start with
@@ -276,7 +285,8 @@
 # the statement and definition files of 2026-12-24 use without its module, and others from memory; a statement file that
 # uses one more should add it. LIBRARY_MODULES likewise. Which library a name comes from when two of them define it: the
 # last one imported. A name that a binder gives again inside a sentence. All five read the text by this script's rules,
-# not by Coq's.
+# not by Coq's. That a listed name means what its reason says, or that a listed notation or coercion does no harm in the
+# files that import it: the lists hold the words, and a reader judges them.
 import argparse
 import collections
 import hashlib
@@ -379,8 +389,27 @@ MATCH = ('match', 'lazymatch', 'multimatch')
 STATEMENT_FILE = re.compile(r'[a-z][a-z0-9_]*/[A-Za-z_][A-Za-z0-9_]*\.v')
 STATEMENT_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*_Statement\.v')
 # A name two statement files may both define, with the two files: allowed only while the two definitions are byte for
-# byte the same sentence. FMAX32 (the largest finite binary32 number) is defined alike in both.
-SHARED_NAMES = {'FMAX32': ('exp32r/RANGE_Statement.v', 'p32r/P32R_Statement.v')}
+# byte the same sentence. FMAX32 (the largest finite binary32 number) is defined alike in both; the nine steps of the
+# wide multiply stand in PC_Mulhi_Statement.v as CRQL_Limb_Statement.v has them, so that the folder mulhi128 needs no
+# other one: the sentences are compared, not word and bind, which each side defines for itself. join_by stands in two
+# definition files, the two printers of that folder: the row on those reads it here.
+SHARED_NAMES = {'FMAX32': ('exp32r/RANGE_Statement.v', 'p32r/P32R_Statement.v'),
+                'join_by': ('mulhi128/PC_Print.v', 'mulhi128/PC_Print_Law2.v')}
+SHARED_NAMES.update(dict.fromkeys(
+    ('add32', 'addat', 'carry_of', 'limbs_of', 'mul32', 'mul_cols', 'mul_row', 'mul_step', 'mulhi_l'),
+    ('mulhi128/PC_Mulhi_Statement.v', 'sincos32c/CRQL_Limb_Statement.v')))
+# A name that two files give to two things, with the two files, and why no reader takes one for the other. Held by the
+# name alone: when a definition behind it changes, the freeze list shows it, and this list does not.
+OWN_NAMES = {
+    ('ex', 'sf64/SFW_Model.v', 'sf64c/SFX_C.v'):
+        'a step that records an exact line; the type of an expression of the small C. The files of sf64c import the '
+        'second one last and mean it',
+    ('wadd', 'sf64/SFM_Model.v', 'sf64f/SFC_Model.v'):
+        'the sum of two words; the sum of two 64-bit numbers, by which the functions of sf64f are written',
+    ('wmul', 'sf64/SFM_Model.v', 'sf64f/SFC_Model.v'):
+        'the product of two words; the product of two 64-bit numbers, by which the functions of sf64f are written',
+    ('word', 'mulhi128/PC_Mulhi_Statement.v', 'sf64c/SFX_Statement.v'):
+        'a step that refuses a value of too many bits; the property of being a 32-bit word. No file requires both'}
 # The words a gate.json may use as keys, at its top and in each plant. The gates read all but seven of them: "gate",
 # "statement" and a plant's "class" and "words" are read by ieee64's own gate alone, and "note", "statements" and a
 # plant's "what" by no script; they are for a reader.
@@ -1340,13 +1369,13 @@ def statement_names(root, files):
         fs = sorted(set(f for f, _ in where[name]))
         if len(fs) < 2:
             continue
-        if fs == sorted(SHARED_NAMES.get(name, ())):
-            if len(set(s for _, s in where[name])) == 1:
-                shared.append(name)
-            else:
-                probs.append('%s: its definitions in %s are not the same sentence' % (name, ' and '.join(fs)))
-            continue
-        probs.append('%s is defined in %s' % (name, ' and '.join(fs)))
+        same = len(set(s for _, s in where[name])) == 1
+        if twice_listed(name, fs, same):
+            shared.append(name)
+        elif fs == sorted(SHARED_NAMES.get(name, ())):
+            probs.append('%s: its definitions in %s are not the same sentence' % (name, ' and '.join(fs)))
+        else:
+            probs.append('%s is defined in %s' % (name, ' and '.join(fs)))
     return probs, len(where), len(files), shared, nsent
 
 
@@ -1480,8 +1509,8 @@ def module_of(name, f):
 
 
 # ---- what a script writes, what a comment holds, and what a statement file is read with ------------------------------
-# Five rows (reading_rows prints them). Each list of exceptions below is today's, each entry with its reason; whatever
-# is not on it is refused.
+# Six rows (reading_rows prints them; the sixth is on the lists). Each list of exceptions below is today's, each entry
+# with its reason; whatever is not on it is refused.
 
 # A file under kernel/coq, outside gate/, whose name ends otherwise, in any case of letters, counts as a script, as does
 # one that starts with "#!". The second line: what Coq and the gates build beside the files (.gitignore leaves it out).
@@ -1547,11 +1576,34 @@ ListNotations'''.split())
 # The definition files that define such names, each with the names and the reason.
 HIDING = {
     'dxsqrt32/DXSQRT32_Kernel.v': (('add', 'mul', 'shr', 'sub'), 'its operations on 32-bit words, as its header says'),
+    'sf64/SFW_Model.v': (('ex', 'shr'), 'its steps on words that record an exact line or a shift, as its text says'),
+    'sf64c/SFX_C.v': (('Eq', 'Gt', 'Lt', 'N', 'ex'), 'signs, the number and the expression of its small C'),
     'sincos32c/CRQ_Guard.v': (('shr', 'sub'), 'its guarded steps on words, as its header says')}
 # The one file that opens a second scope between its definitions (its first is on whole numbers, the others on real
-# ones), with both scopes in order; and the one notation of a string (it reads "do x <- o ; f" as bind).
+# ones), with both scopes in order.
 TWO_SCOPES = {'sincos32c/CRQ_Clear.v': ('Local Open Scope Z_scope', 'Local Open Scope R_scope')}
-STRING_NOTATIONS = {'sincos32c/CRQ_Guard.v': '"\'do\' x <- o ; f"'}
+# The notations of a string, word for word, each file's with the reason.
+DO_BIND = ('''Notation "'do' x <- o ; f" := (bind o (fun x => f)) '''
+           '(at level 200, x name, o at level 100, f at level 200)')
+STRING_NOTATIONS = {
+    'mulhi128/PC_Mulhi_Statement.v': ((DO_BIND,), 'it reads "do x <- o ; f" as bind'),
+    'sf64/SFW_Model.v': (('''Notation "'let!' p ':=' m 'in' k" := (bind m (fun x => match x with p => k end)) '''
+                          '(at level 200, p pattern, m at level 100, k at level 200, right associativity)',),
+                         'it reads "let! p := m in k" as bind'),
+    'sf64c/SFX_Add.v': (tuple('Notation "a [%s] b" := (B %s a b) (at level %s)' % tuple(x.split(None, 2)) for x in (
+        '+ Add 50, left associativity', '- Sub 50, left associativity', '* Mul 40, left associativity',
+        '& And 55, left associativity', '| Or 56, left associativity', '^ Xor 56, left associativity',
+        '<< Shl 52, left associativity', '>> Shr 52, left associativity', '< Lt 54', '<= Le 54', '>= Ge 54',
+        '== Eq 54', '!= Ne 54')), 'an expression of the small C, by its sign: "a [+] b" is B Add a b'),
+    'sincos32c/CRQ_Guard.v': ((DO_BIND,), 'it reads "do x <- o ; f" as bind')}
+# The sentences of a definition file by which Coq reads a text otherwise than it stands, word for word, each file's with
+# the reason. No other command that the names row does not read is taken.
+SENTENCES = {
+    'mulhi128/PC_W32_Contract.v': (('Declare Scope bytes_scope', 'Delimit Scope bytes_scope with bytes',
+                                    'String Notation bytes of_lb to_lb : bytes_scope'),
+                                   'a string marked %bytes stands for the list of its bytes'),
+    'sf64c/SFX_Add.v': (('Coercion V : string >-> ex', 'Coercion N : Z >-> ex'),
+                        'in an expression of the small C a string is a variable and a number a constant')}
 # The propositions of a statement file that its folder's Identity.v does not reach, each with the reason.
 UNREACHED = {
     'hypot32c/HYPOT32C_Statement.v HYPOT32C_MODEL': 'an optional statement, proved beside the closing theorem '
@@ -1560,8 +1612,50 @@ UNREACHED = {
                                                     'which is proved; no document claims it',
     'rsqrt32cr/RSQRT32CR_Statement.v RSQRT32_SPLIT': 'from [1, 4) to every input; it follows at once from RSQRT32_CR, '
                                                      'which is proved; no document claims it'}
+# What the rows needed of the lists SHARED_NAMES, OWN_NAMES, HIDING, TWO_SCOPES, STRING_NOTATIONS, SENTENCES and
+# UNREACHED, as (list, file or files, the entry's words), and the files that they did not read (another row says so).
+NEEDED, NOT_READ = set(), set()
 REQUIRES = re.compile(r'(?:From (%s) )?Require (?:(?:Import|Export) )?(%s(?: %s)*)' % ((QIDENT.pattern,) * 3))
 DEFINES = ONE_NAME + INDUCTIVE + RECORD + ASSUMPTION
+
+
+def listed(table, where, what):
+    """True, and the note that a row needed this entry of a list of named cases."""
+    NEEDED.add((table, where, what))
+    return True
+
+
+def twice_listed(name, fs, same):
+    """True when the lists let name be defined in just the files fs: in SHARED_NAMES, while same says that the two
+    sentences are one, or in OWN_NAMES. An entry whose files are among fs is needed, also when it does not suffice."""
+    ok = False
+    if name in SHARED_NAMES and set(SHARED_NAMES[name]) <= set(fs):
+        ok = listed('SHARED_NAMES', SHARED_NAMES[name], name) and sorted(SHARED_NAMES[name]) == sorted(fs) and same
+    for key in OWN_NAMES:
+        if key[0] == name and set(key[1:]) <= set(fs):
+            ok = listed('OWN_NAMES', key[1:], name) and sorted(key[1:]) == sorted(fs) or ok
+    return ok
+
+
+def notation_listed(rel, words):
+    """True when the notation with these words stands in STRING_NOTATIONS for the file rel."""
+    return any(WORD.findall(x) == words and listed('STRING_NOTATIONS', (rel,), x)
+               for x in STRING_NOTATIONS.get(rel, ((),))[0])
+
+
+def entries():
+    """Every entry of those lists, as listed notes it."""
+    out = [('SHARED_NAMES', fs, x) for x, fs in SHARED_NAMES.items()] + [('OWN_NAMES', k[1:], k[0]) for k in OWN_NAMES]
+    for table, d in (('HIDING', HIDING), ('STRING_NOTATIONS', STRING_NOTATIONS), ('SENTENCES', SENTENCES)):
+        out += [(table, (rel,), x) for rel, (xs, _) in d.items() for x in xs]
+    out += [('TWO_SCOPES', (rel,), ' then '.join(x)) for rel, x in TWO_SCOPES.items()]
+    return out + [('UNREACHED', (x.split()[0],), x.split()[1]) for x in UNREACHED]
+
+
+def unneeded():
+    """The problems of the row on those lists: the entries that no row needed, but those of a file not read."""
+    return ['%s, %s of %s' % (what, table, ' and '.join(fs)) for table, fs, what in entries()
+            if (table, fs, what) not in NEEDED and not set(fs) & NOT_READ]
 
 
 def generated_files(root, gated, files):
@@ -1647,6 +1741,9 @@ def read_code(root, rel):
     out, s = [], ''
     try:
         for s in sentences(t):
+            shown = ' '.join(s.split())
+            if shown in SENTENCES.get(rel, ((),))[0] and listed('SENTENCES', (rel,), shown):
+                continue
             words, names, i = WORD.findall(s), defined_names(s), 0
             while words[i] == '#[' or words[i] in PREFIXES:
                 i += 1 if words[i] != '#[' else next(k for k, w, d in scan(words[i:]) if d == 0 and w == ']') + 1
@@ -1673,6 +1770,8 @@ def read_with(root, stated, files):
         if rel in code:
             continue
         code[rel], prob = read_code(root, rel)
+        if code[rel] is None:
+            NOT_READ.add(rel)
         needs[rel] = []
         if code[rel] is None and rel not in stated:
             probs.append('%s: %s' % (rel, prob))
@@ -1725,11 +1824,12 @@ def reading_order(stated, code, reach):
                     opens[rel] = s
             elif (w[0] in ('Section', 'End', 'Module', 'Set', 'Unset') or
                   w[0] == 'Arguments' and ('%' in s or 'scopes' in w) or
-                  w[0] in NOTATION and w[1][0] == '"' and STRING_NOTATIONS.get(rel) != w[1]):
+                  w[0] in NOTATION and w[1][0] == '"' and not notation_listed(rel, w)):
                 probs.append('%s: "%s" may change how what follows is read' % (rel, s[:60]))
             else:
                 begun = True
-        if late and TWO_SCOPES.get(rel) != tuple(opened):
+        if late and not (TWO_SCOPES.get(rel) == tuple(opened) and
+                         listed('TWO_SCOPES', (rel,), ' then '.join(opened))):
             probs.append('%s: "%s" after a definition, or closing a scope' % (rel, late))
         scopes.update(x.split()[-1] for x in opened[-1:])
         none += [rel] if not opened else []
@@ -1743,12 +1843,13 @@ def reading_order(stated, code, reach):
 
 def propositions(root, gated, stated, code):
     """(problems, the detail when there is none) of the row on what Identity.v reaches."""
-    probs, n, listed = [], 0, []
+    probs, n, left = [], 0, []
     for f in gated:
         info, _ = identity(raw(at(root, '%s/%s/Identity.v' % (KERNEL, f))))
         own = [x for x in stated if x.startswith(f + '/')]
         if info is None or any(code[x] is None for x in own):
-            continue                                           # another row refuses the file
+            NOT_READ.update(own)                               # another row refuses the file
+            continue
         uses, props = {}, {}
         for x in own:
             for w, _, names in code[x]:
@@ -1770,11 +1871,11 @@ def propositions(root, gated, stated, code):
                 seen.add(x)
                 todo += uses.get(x, ())
         for x in sorted(set(props) - seen):
-            if '%s %s' % (props[x], x) in UNREACHED:
-                listed.append(x)
+            if '%s %s' % (props[x], x) in UNREACHED and listed('UNREACHED', (props[x],), x):
+                left.append(x)
             else:
                 probs.append('%s: %s is a proposition that Identity.v does not reach' % (props[x], x))
-    return probs, '%d propositions; not reached, as listed: %s' % (n, ' '.join(listed) or 'none')
+    return probs, '%d propositions; not reached, as listed: %s' % (n, ' '.join(left) or 'none')
 
 
 def hidden_names(stated, code, reach):
@@ -1785,20 +1886,24 @@ def hidden_names(stated, code, reach):
     probs = ['%s is named as a module of the libraries' % rel for rel in sorted(code)
              if rel.split('/')[-1][:-2] in LIBRARY_MODULES]
     probs += ['%s defines %s, a name of the libraries' % (rel, x) for rel in sorted(code)
-              for x in sorted(names[rel] & LIBRARY_NAMES - set(HIDING.get(rel, ((),))[0]))]
+              for x in sorted(names[rel] & LIBRARY_NAMES)
+              if not (x in HIDING.get(rel, ((),))[0] and listed('HIDING', (rel,), x))]
     twice = set()
     for rel in stated:
         where = collections.defaultdict(set)
         for y in [rel] + reach[rel]:
             for x in names[y]:
                 where[x].add(y)
-        twice |= set('%s is defined in %s' % (x, ' and '.join(sorted(fs))) for x, fs in where.items()
-                     if len(fs) > 1 and not fs <= set(stated))
+        for x, fs in where.items():
+            if len(fs) > 1 and not fs <= set(stated):
+                same = len(set(tuple(w) for y in fs for w, _, ns in code[y] if x in ns)) == 1
+                if not twice_listed(x, fs, same):
+                    twice.add('%s is defined in %s' % (x, ' and '.join(sorted(fs))))
     return probs + sorted(twice)
 
 
 def reading_rows(root, gated, files):
-    """The five rows. files: the paths under kernel/coq, as walk gives them."""
+    """The six rows. files: the paths under kernel/coq, as walk gives them."""
     files = [x for x in files or [] if not set(x.split('/')) & set(SKIP)]
     probs, detail = generated_files(root, gated, files)
     add('generated files: a gate.json names each one, and each script', not probs, few(probs, 4) if probs else detail)
@@ -1819,6 +1924,9 @@ def reading_rows(root, gated, files):
     add('definition files: each read, and no name hides another', not probs, few(probs, 4) if probs else
         '%d files; names of the libraries defined again, as listed: %s'
         % (len(defs), '; '.join('%s in %s' % (' '.join(HIDING[x][0]), x) for x in defs if x in HIDING) or 'none'))
+    probs = unneeded()
+    add('named cases: a file needs each entry of the lists', not probs, few(probs, 4) if probs else
+        '%d entries, %d files' % (len(entries()), len(set(x for _, fs, _ in entries() for x in fs))))
 
 
 # ---- the inventory ---------------------------------------------------------------------------------------------------

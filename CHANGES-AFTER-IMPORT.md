@@ -3662,3 +3662,32 @@ blob at 13790fc. No other file of `orlog/` differs from its pin.
 | `orlog/tests/e21_list_leak.py` | 98a90d634ce5c295c4a1ad017086ebfc74aa066db17fc2ed2f8020b53029ca7c | 6a70469556a297f57f2045cd4d4207429b424e802f12ab78c3fb3c5ebb267013 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
 | `orlog/tests/race_arbiter.py` | 5bfc3ce4eda6dea8a4a23b83221475b2df5e1463d6183d2b49ad8152391476b1 | 70bc7d3e8aa3a08cdea31e66bbe71838ceca0988e32f5ee93ff9e2dcc40bf8f0 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
 | `orlog/tests/selftest.py` | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d | f5596683ab2fdd32c2eede6e6abc692e3dfac6ae8f0c76cc2dfee966e29830f1 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+
+## The CI inventory's lists of named cases (2026-12-28)
+
+Under the owner's ruling SV-3 (a) of 2026-12-28. `tools/ci/inventory.py` refuses some forms in a statement file and in
+the definition files that a statement is read with, and keeps lists of single cases that were looked at and let
+through, each with its reason. The four folders of the next two sections need 41 more such cases. No rule is loosened
+for any other file. Each entry holds for its own file or files: a copied step, a notation and a command word for word;
+a name that two files give to two things, or that hides a library's, by the name only.
+
+- `tools/ci/inventory.py`: the 41 entries, one row more, which refuses an entry that no file of the tree needs, and
+  its own description brought up to these lists;
+- `tools/ci/tests/test_inventory.py` and three lists of predictions (`PREDICTIONS-inventory-39.txt` to
+  `-41.txt`): for each kind of case, a tree in which the entry no longer fits must be refused. The third list predicts
+  four cases again, with one row more each: the first run had shown that they were not predicted right.
+
+What ran, on one host: with the folders in place the inventory held 392 of 392 rows; each of the 53 entries, taken out
+alone, was missed; and all 382 cases of the test came out as predicted (MEASURED). Both files are judge files, so the
+CI judge's digest changes, and the owner sets MK_ANCHOR_CI before the push.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-inventory-39.txt` | c0c9593124baa696362a9328f5f4e1879bf05b707500a8219285164306aa40b1 |
+| `tools/ci/tests/PREDICTIONS-inventory-40.txt` | 0ab788a043227c33e8285391ab5fa1b44429e82521a351eee0ab1ecc2517be27 |
+| `tools/ci/tests/PREDICTIONS-inventory-41.txt` | 5d55d71a2dcabc564af87c10281744a971ac547156e2efebc3cf79064295bcc9 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `tools/ci/inventory.py` | 85f3de26ec6704181968f14e4ff464625156b6d10e84b71d89411b729a4eaec1 | 47ff965458d0f37a8640036002a7d45fa7f4c27902f796cf4281803b382e80ce |
+| `tools/ci/tests/test_inventory.py` | b4be4e77da0362b0d1c16b459c4a1661f36592fec1a82baa2f8f788e20f86d6c | 9920ebd1b3797614e15ee26661fb2aa421698113d1bd9b7bf8bb3fd69bba3d46 |

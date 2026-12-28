@@ -1,0 +1,26 @@
+# Predictions for tools/ci/tests/test_inventory.py, file 41: no new case. Written by the builder (the assistant, Opus
+# 5.6) on 2026-12-28 (UTC), AFTER the cases of PREDICTIONS-inventory-39.txt had run once: 18 of its 21 cases came out as
+# predicted there, and three failed one row more. All other cases then ran on the same tree, and one of them, P27 of
+# PREDICTIONS-inventory.txt, failed one row more as well. test_inventory.py lists this file in SUPERSEDING; those two
+# files keep their bytes. Why, for each of the four, the row more is right:
+# - S03: the plant's definition of word is a proposition, and Identity.v does not reach it.
+# - S13: the step mulhi_l uses carry_of, so with the new name its two sentences are no longer the same.
+# - S18: the first of the two scopes of CRQ_Clear.v stands after a definition too, and only the pair is listed.
+# - P27: an empty folder holds no file that needs an entry of the lists, so the new last row must fail there too.
+# So the four were predicted wrongly by the builder; tools/ci/inventory.py was not changed for them.
+S03 own-name-in-a-third-file: as in -39.txt, with one row more
+  FAIL statement files: Identity.v reaches every proposition they state
+  FAIL statement files: each name defined in one of them
+S13 unneeded-copied-step: as in -39.txt, with one row more
+  FAIL named cases: a file needs each entry of the lists
+  FAIL statement files: each name defined in one of them
+S18 unneeded-second-scope: as in -39.txt, with one row more
+  FAIL named cases: a file needs each entry of the lists
+  FAIL statement files: imports first, then the scope, then the definitions
+P27 empty-root: as in PREDICTIONS-inventory.txt, with one row more
+  FAIL discovery: at least one gated folder
+  FAIL gate dir: kernel/coq/gate holds exactly its own files
+  FAIL THEOREMS.md: one proved row per gated folder
+  FAIL THEOREMS.md: every successor row names known statements
+  FAIL ANCHORS.md: one row per gated folder with its variable
+  FAIL named cases: a file needs each entry of the lists

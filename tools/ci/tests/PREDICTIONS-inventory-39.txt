@@ -1,0 +1,54 @@
+# Predictions for tools/ci/tests/test_inventory.py, thirty-ninth file: nineteen plants, S01 to S19, and two decoys, E48
+# and E49, for the named cases of tools/ci/inventory.py and the row on them. Written by the builder (the assistant, Opus
+# 5.6) on 2026-12-28 (UTC), who wrote the row too, before any of these cases first ran; its sha256 was recorded outside
+# the tree before that run. Form as in PREDICTIONS-inventory.txt.
+# Why: the folders sf64, sf64f, sf64c and mulhi128 bring 41 cases that the rows on names, notations and scopes would
+# refuse, and the lists name each with its file and its reason. A list must not let the same thing pass elsewhere (S01
+# to S12), and an entry that no file needs must not stay (S13 to S19: one for each of the seven lists).
+# Known before: the checker had run on a scratch tree with these folders, unchanged, so the rows named here were seen to
+# hold there. This file names no earlier case and is not in SUPERSEDING. "Renewed" as in PREDICTIONS-inventory-30.txt.
+
+S01 copied-step-changed: mulhi128/PC_Mulhi_Statement.v's add32 adds b + a where sincos32c/CRQL_Limb_Statement.v's adds a + b; renewed
+  FAIL statement files: each name defined in one of them
+S02 copied-step-in-a-third-file: log32/LOG32_Statement.v gains add32, in the words of the two files that may hold it; renewed
+  FAIL statement files: each name defined in one of them
+S03 own-name-in-a-third-file: log32/LOG32_Statement.v gains a definition of word, which two other statement files may define; renewed
+  FAIL statement files: each name defined in one of them
+S04 own-name-in-the-same-folder: sf64/SFW_Model.v gains a definition of wadd, which sf64/SFM_Model.v and sf64f/SFC_Model.v may define; renewed
+  FAIL definition files: each read, and no name hides another
+S05 printers-part: the join_by of mulhi128/PC_Print_Law2.v is written otherwise than that of PC_Print.v; renewed
+  FAIL definition files: each read, and no name hides another
+S06 printers-step-in-a-third-file: mulhi128/PC_Read.v gains a definition of join_by; renewed
+  FAIL definition files: each read, and no name hides another
+S07 notation-listed-for-the-model: log32/Graph.v gains the notation let!, which only sf64/SFW_Model.v may hold; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+S08 listed-sign-with-another-meaning: in sf64c/SFX_Add.v the notation "a [+] b" means B Sub a b; renewed
+  FAIL statement files: imports first, then the scope, then the definitions
+  FAIL named cases: a file needs each entry of the lists
+S09 coercion-listed-for-another-file: sf64c/SFX_Steps.v gains "Coercion V : string >-> ex.", which only sf64c/SFX_Add.v may hold; renewed
+  FAIL definition files: each read, and no name hides another
+S10 listed-coercion-changed: sf64c/SFX_Add.v says "Coercion N : nat >-> ex." where the list has Z; the file is not read, so its entries are not counted; renewed
+  FAIL definition files: each read, and no name hides another
+S11 hidden-name-in-the-next-file: sf64c/SFX_Steps.v gains a definition of Eq, a name of the libraries that only sf64c/SFX_C.v may define; renewed
+  FAIL definition files: each read, and no name hides another
+S12 scope-listed-for-the-contract: log32/Graph.v gains "Declare Scope bytes_scope.", which only mulhi128/PC_W32_Contract.v may hold; renewed
+  FAIL definition files: each read, and no name hides another
+S13 unneeded-copied-step: mulhi128/PC_Mulhi_Statement.v calls its carry_of carry_off, so no two files share the name; renewed
+  FAIL named cases: a file needs each entry of the lists
+S14 unneeded-own-name: sf64c/SFX_Statement.v calls its word word_of; renewed
+  FAIL named cases: a file needs each entry of the lists
+S15 unneeded-hidden-name: sf64/SFW_Model.v calls its shr shr_at; renewed
+  FAIL named cases: a file needs each entry of the lists
+S16 unneeded-notation: sf64c/SFX_Add.v loses the notation "a [!=] b"; renewed
+  FAIL named cases: a file needs each entry of the lists
+S17 unneeded-sentence: sf64c/SFX_Add.v loses "Coercion N : Z >-> ex."; renewed
+  FAIL named cases: a file needs each entry of the lists
+S18 unneeded-second-scope: sincos32c/CRQ_Clear.v loses its second scope, "Local Open Scope R_scope."; renewed
+  FAIL named cases: a file needs each entry of the lists
+S19 unneeded-unreached-name: hypot32c/HYPOT32C_Statement.v calls its proposition HYPOT32C_MODEL HYPOT32C_OTHER, which Identity.v does not reach either; renewed
+  FAIL statement files: Identity.v reaches every proposition they state
+  FAIL named cases: a file needs each entry of the lists
+E48 copied-step-changed-in-both: the add32 of S01 is changed alike in both files that hold it; both renewed
+  HELD
+E49 listed-sentences-on-two-lines: sf64c/SFX_Add.v writes a listed coercion and a listed notation over two lines each; renewed
+  HELD

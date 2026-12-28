@@ -1359,6 +1359,14 @@ SUPERSEDING += ('PREDICTIONS-inventory-37.txt',)
 # says.
 PREDICTIONS += ('PREDICTIONS-inventory-38.txt',)
 SUPERSEDING += ('PREDICTIONS-inventory-38.txt',)
+# PREDICTIONS-inventory-39.txt (S01-S19, E48, E49: the named cases that came with the folders sf64, sf64f, sf64c and
+# mulhi128, and an entry that no file needs), frozen before its cases first ran; and PREDICTIONS-inventory-40.txt, in
+# SUPERSEDING, which adds no case: written for the tree that adds those four folders, it predicts again the 12 cases of
+# PREDICTIONS-inventory-38.txt, which name every gated folder, with the four folders' rows of the same kind, in folder
+# order, before any of those cases had run on that tree, as its header says; and PREDICTIONS-inventory-41.txt, in
+# SUPERSEDING, which adds no case: it predicts S03, S13, S18 and P27 again, with one row more each, after their first run.
+PREDICTIONS += ('PREDICTIONS-inventory-39.txt', 'PREDICTIONS-inventory-40.txt', 'PREDICTIONS-inventory-41.txt')
+SUPERSEDING += ('PREDICTIONS-inventory-40.txt', 'PREDICTIONS-inventory-41.txt')
 
 
 def files_added(*names):
@@ -1385,6 +1393,49 @@ CASES35 = {
 CASES.update(CASES35)
 
 
+def renamed(rel, old, new):
+    """new for the word old, wherever it stands in kernel/coq/<rel>, and every list that names the file renewed."""
+    def plant(t):
+        b, n = re.subn(rb"(?<![\w'])%s(?![\w'])" % re.escape(old), new, read(t, 'kernel/coq/' + rel))
+        if not n:
+            raise NotApplied('%s does not stand in %s' % (old.decode('ascii'), rel))
+        write(t, 'kernel/coq/' + rel, b)
+        return reseal(t, rel)
+    return plant
+
+
+# the thirty-ninth file (PREDICTIONS-inventory-39.txt): the named cases, each held to its file and its words
+MUL, LAW2 = 'mulhi128/PC_Mulhi_Statement.v', 'mulhi128/PC_Print_Law2.v'
+SFW, SFXA = 'sf64/SFW_Model.v', 'sf64c/SFX_Add.v'
+CASES39 = {
+    'S01': swapped(MUL, b'word 32 (a + b)', b'word 32 (b + a)'),
+    'S02': grown(LOG32, b'Definition add32 (a b : Z) : option Z := word 32 (a + b).\n'),
+    'S03': grown(LOG32, b'Definition word (x : Z) : Prop := True.\n'),
+    'S04': grown(SFW, b'Definition wadd (a b : Z) : Z := a + b.\n'),
+    'S05': swapped(LAW2, b'join_by (sep : list Byte.byte)', b'join_by (sep : (list Byte.byte))'),
+    'S06': grown('mulhi128/PC_Read.v', b'Definition join_by : nat := 0.\n'),
+    'S07': grown(LOG32_GRAPH, b'''Notation "'let!' p ':=' m 'in' k" := (bind m (fun x => match x with p => k end))\n'''
+                              b'  (at level 200, p pattern, m at level 100, k at level 200, right associativity).\n'),
+    'S08': swapped(SFXA, b'"a [+] b" := (B Add a b)', b'"a [+] b" := (B Sub a b)'),
+    'S09': grown('sf64c/SFX_Steps.v', b'Coercion V : string >-> ex.\n'),
+    'S10': swapped(SFXA, b'Coercion N : Z >-> ex.', b'Coercion N : nat >-> ex.'),
+    'S11': grown('sf64c/SFX_Steps.v', b'Definition Eq : nat := 0.\n'),
+    'S12': grown(LOG32_GRAPH, b'Declare Scope bytes_scope.\n'),
+    'S13': renamed(MUL, b'carry_of', b'carry_off'),
+    'S14': renamed('sf64c/SFX_Statement.v', b'word', b'word_of'),
+    'S15': renamed(SFW, b'shr', b'shr_at'),
+    'S16': swapped(SFXA, b'Notation "a [!=] b" := (B Ne a b) (at level 54).\n', b''),
+    'S17': swapped(SFXA, b'Coercion N : Z >-> ex.\n', b''),
+    'S18': swapped('sincos32c/CRQ_Clear.v', b'Local Open Scope R_scope.\n', b''),
+    'S19': renamed('hypot32c/HYPOT32C_Statement.v', b'HYPOT32C_MODEL', b'HYPOT32C_OTHER'),
+    'E48': lambda t: (swapped(MUL, b'word 32 (a + b)', b'word 32 (b + a)')(t),
+                      swapped('sincos32c/CRQL_Limb_Statement.v', b'word 32 (a + b)', b'word 32 (b + a)')(t))[1],
+    'E49': lambda t: (swapped(SFXA, b'Coercion V : string', b'Coercion V :\n  string')(t),
+                      swapped(SFXA, b'"a [+] b" := (B Add', b'"a [+] b" :=\n  (B Add')(t))[1],
+}
+CASES.update(CASES39)
+
+
 # ---- reading the predictions and the checker's output ----------------------------------------------------------------
 
 def predictions():
@@ -1397,7 +1448,7 @@ def predictions():
         for n, line in enumerate(lines, 1):
             if line == '' or line.startswith('#'):
                 continue
-            m = re.fullmatch(r'([PQRDEU]\d\d) ([a-z0-9-]+): (.+)', line)
+            m = re.fullmatch(r'([PQRSDEU]\d\d) ([a-z0-9-]+): (.+)', line)
             if m:
                 if m.group(1) in named or (m.group(1) in cases and fname not in SUPERSEDING):
                     probs.append('%s line %d: %s twice' % (fname, n, m.group(1)))
@@ -1424,7 +1475,7 @@ def predictions():
                 probs.append('%s line %d: not read' % (fname, n))
     out = {}
     for k, (name, rows, held) in cases.items():
-        if k[0] in 'PQR' and (held or not rows):
+        if k[0] in 'PQRS' and (held or not rows):
             probs.append('%s: a plant must predict failing rows' % k)
         if k[0] in 'DE' and (rows or held is not True):
             probs.append('%s: a decoy must predict HELD' % k)
