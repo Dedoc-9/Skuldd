@@ -10,6 +10,9 @@ nothing records what differed. The vectors regenerate from the tracked file byte
 The vector runs are recorded in `evidence/rt_rs-vectors-O.txt` and `evidence/rt_rs-vectors-O0.txt` (20015 / 20015
 both ways, byte-identical, no warning).
 
+*Note (2026-12-24):* `numeric_ref.py` has changed since: SPEC §16 added two functions to it. The 20,015 lines and their
+sha256 are the same.
+
 ## What is here
 
 | file | what |

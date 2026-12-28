@@ -2,8 +2,13 @@
 
 **What it holds.** Every text that version 0 of the language accepted keeps its law bytes and its run. Every text
 version 0 refused keeps its refusal, or becomes accepted. This is MEASURED on the frozen set below and DECLARED for
-every other text. It is the first rung of the roadmap (`research/roadmap-debate/VERDICT.md`), built at the owner's word
-of 2026-10-26.
+every other text, but for those that SPEC §16 (v0.5) names: a text that has `binary`, `exponent`, `scaled` or `power` as
+the name of a variable or a rule, or as the first word of a procedure's name, ran in version 0 and is refused since.
+SPEC §17 (v0.6) names three more: a claim with its `given` before its `by`, or with two of them; a certificate for a
+clause that holds the claim; and a written list of more than 2^24 items, which the C program could not run. No frozen
+text does any of this, so the gate cannot see it. It is the first rung of the roadmap
+(`research/roadmap-debate/VERDICT.md`),
+built at the owner's word of 2026-10-26.
 
 **Why the run, not only the seal.** A law seal says the law's bytes are the same. It does not say the law does the same
 thing. The plant `say-counts-twice` makes the reference count one more operation per Say: no law seal moves, and 99
@@ -18,8 +23,8 @@ operations and claims.
 | `baseline-v0.jsonl` | line 1, the header: the commit (b4eaf11), the texts file's sha256, the budgets and the note that records the owner's word; then one line per text: its id, its bytes' sha256 and its result. A result is a refusal code and line; or a law seal, a text seal, a status and the sha256 of the receipt's core; or a stop by the host at an operation; or a crash, frozen as found. v0 holds 3,061 refusals and 300 completed runs, and no stop or crash |
 | `settled.json` | declared changes, empty at v0 |
 
-The budgets of counted operations are 10^7 for the corpus and 10^6 for the rest. A run past its budget is recorded as
-stopped, at its operation, which is the same on every run.
+The budgets of counted operations are 10^7 for the corpus and 10^6 for the rest. A run found past its budget before one of
+its statements is recorded as stopped, at its operation, which is the same on every run.
 
 ## Running it
 
@@ -63,7 +68,7 @@ and what does see it, if anything.
 
 | not protected | why the gate cannot see it | what does, if anything |
 |---|---|---|
-| **Performance.** For example the four-way check of a just-edited law, 5.6 s cold and 0.66 s warm, or the reference's 0.67–1.74 M counted operations a second (the architect's figures, OBSERVED) | the gate compares results, never timings: a change ten times slower passes | nothing. Timings are software timings on one host and no row asserts one. PERF-0 would add a benchmark that prints and asserts nothing |
+| **Performance.** For example the four-way check of a just-edited law, 5.6 s cold and 0.66 s warm while builds were kept between runs, or the reference's 0.67–1.74 M counted operations a second (the architect's figures, OBSERVED) | the gate compares results, never timings: a change ten times slower passes | nothing. Timings are software timings on one host and no row asserts one. PERF-0 would add a benchmark that prints and asserts nothing |
 | **Memory over long runs**, still relevant after bounded execution | the gate runs only the reference, under a budget of counted operations; it never runs a compiled backend, nor a run long enough to grow | the self-test's `memory` row and the E21 measurements, on two programs (`evidence/e21-*.txt`); the bound is DECLARED in general (RUNTIME-SPEC §4a) |
 | **The arbiter**: false dissents from runs sharing a work folder (the defect found on 2026-10-25), and any other defect of the comparison | the gate calls the reference in process and never the arbiter | the self-test's isolation rows (one folder per arbitration, its plant, a race of 16) and the race of 48 (`evidence/race-after.txt`) |
 | **The backends** | the baseline holds the reference's receipts; whether Python, C99 and Rust still produce them is not compared here | the self-test's `corpus` rows (four executions) and the arbiter on every run |

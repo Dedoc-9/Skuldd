@@ -123,6 +123,12 @@ def grounding_admissible(channel):
     return channel not in ("computation", "agreement")
 
 
+def cited_theorem(oracle):
+    """The theorem a claim's channel cites, or None: a citation or a certificate grounds it only through that (R9)."""
+    return oracle[1] if oracle[0] == "theorem" else (
+        oracle[2] if oracle[0] == "certificate" and len(oracle) > 2 else None)
+
+
 def lfp(universe, step):
     x = set()
     while True:
@@ -456,6 +462,11 @@ def terminal(e, cited, certs, registry):
     return g, "certificate of \"%s\", ledger lines %d and %d, registry record %s" % (thm, e["_line"], c["_line"], rid)
 
 
+class Ledger(list):
+    """A ledger's lines as they were read, and the sha256 of the bytes they were read from (None: there was no file)."""
+    sha256 = None
+
+
 def read_ledger(path):
     """The ledger, read whole or not at all (DH-1, a draft): every line one JSON object of a known shape ending in its
     newline, no blank line, a theorem's name in canonical form (refused, never normalized), and no two lines of one
@@ -463,12 +474,13 @@ def read_ledger(path):
     its statement sha256 and theorem name, as DH-1 (a) foresaw). A claim line's ground and a certificate line have
     their shapes (DH-5). Several claims citing one theorem are not duplicates: citations live in the
     program, not in the ledger."""
-    entries = []
+    entries = Ledger()
     try:
         with open(path, "rb") as fh:
             data = fh.read()
     except FileNotFoundError:
         return entries
+    entries.sha256 = hashlib.sha256(data).hexdigest()
     lines = data.split(b"\n")
     last = lines.pop()              # what follows the last newline: nothing, in a ledger written whole
     if last:
@@ -529,7 +541,7 @@ class ReceiptBroken(Exception):
         self.where, self.why = where, why
 
 
-DEC, HEX64 = r"(?:0|[1-9][0-9]*)", r"[0-9a-f]{64}"
+DEC, HEX64 = r"(?:0|[1-9][0-9]{0,19})", r"[0-9a-f]{64}"     # a count fits in 64 bits: 20 digits at most
 RECEIPT_GRAMMAR = [         # RUNTIME-SPEC section 7, line by line in this order; then the claim lines and 'end'
     ("header", re.compile(r"orlog-receipt 0")),
     ("backend", re.compile(r"backend ([a-z0-9]+)")),
@@ -601,12 +613,13 @@ def read_receipt(src, where="the reference's receipt"):
             "trace_head": got["trace-head"], "claims": claims}
 
 
-def bind_receipts(witness):
+def bind_receipts(witness, law_seal=None):
     """Every backend receipt the run kept, read by the exact grammar and accepted only if its backend, its run and its
     event-chain head match the line the stand-alone verifier (src/verify_chain.py, its own process, never imported)
     printed after recomputing the head from that backend's trace bytes. A match shows the receipt's integrity relative
     to that trace and the chain algorithm; it does not show the backend computed correctly, which stays the work of
-    agreement and the proofs (DH-2, DH-3, drafts). Returns the backends bound."""
+    agreement and the proofs (DH-2, DH-3, drafts). law_seal, when given: the law every receipt must be of. Returns the
+    backends bound."""
     chain = witness.get("chain")
     agreeing = sorted(witness.get("agreeing") or [])
     if chain is None:
@@ -632,6 +645,8 @@ def bind_receipts(witness):
         except (TypeError, KeyError, AttributeError, UnicodeEncodeError):
             raise ReceiptBroken(where, "it is not a receipt record")
         r = read_receipt(data, where)
+        if law_seal is not None and r["law_seal"] != law_seal:
+            raise ReceiptBroken(where, "it is of the law %s, not of this law %s" % (r["law_seal"][:16], law_seal[:16]))
         if r["backend"] != b or rec.get("backend") != b:
             raise ReceiptBroken(where, "it names the backend %s (its record: %s)" % (r["backend"], rec.get("backend")))
         if rec.get("run") != run:
@@ -652,6 +667,13 @@ def bind_receipts(witness):
 def claim_seals(comp):
     """claim id -> its seal."""
     return {site.stmt.id: claim_seal(comp.law_seal, site.stmt.id, law_stmt(site.stmt)) for site in comp.an.claims}
+
+
+def claim_labels(comp):
+    """claim id -> the label the court prints of it: its clause's, and #id where the clause holds several claims."""
+    clauses = [site.id for site in comp.an.claims]
+    return {site.stmt.id: "§" + site.label + ("" if clauses.count(site.id) == 1 else "#%d" % site.stmt.id)
+            for site in comp.an.claims}
 
 
 def premise_closure(k, prem):
@@ -676,7 +698,10 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
     # the receipts first, by their exact grammar, each backend's bound to its chain: a torn, malformed, forged or moved
     # receipt fails closed with RECEIPT-BROKEN before anything is read (DH-2, a draft)
     rc = read_receipt(ref_receipt_lines)
-    bind_receipts(witness)
+    if rc["law_seal"] != comp.law_seal:
+        raise ReceiptBroken("the reference's receipt", "it is of the law %s, not of this law %s" % (
+            rc["law_seal"][:16], comp.law_seal[:16]))
+    bind_receipts(witness, comp.law_seal)
     agreed = witness.get("dissent_kind") == "NONE" and bool(witness.get("backends"))
     if agreed:
         names = sorted(witness.get("agreeing") or [])
@@ -702,11 +727,10 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
     slices = slice_claims(comp)             # R10 (DH-6): what each condition can depend on, and what is undeclared
     kind_words = {"constant": "a constant", "rule definition": "a rule definition"}
 
-    rows, base, prem, label, kinds = {}, {}, {}, {}, {}
+    rows, base, prem, label, kinds = {}, {}, {}, claim_labels(comp), {}
     for site in an.claims:
         s = site.stmt
         k = s.id
-        label[k] = "§" + site.label + ("" if sum(1 for x in an.claims if x.id == site.id) == 1 else "#%d" % k)
         r = recs.get(k, {"evals": 0, "trues": 0, "cost": 0, "ref": 0, "ref_cost": 0})
         o = s.oracle
         row = {"claim": k, "clause": label[k], "text": site.text}
@@ -751,7 +775,7 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
                 row["cost_reading"] = "CHEAPER (at most 1/2 of the clause's counted ops, this input)"
             else:
                 row["cost_reading"] = "NOT CHEAPER (above 1/2 of the clause's counted ops, this input)"
-        cited = o[1] if o[0] == "theorem" else (o[2] if o[0] == "certificate" and len(o) > 2 else None)
+        cited = cited_theorem(o)
         if cited is not None:
             row["theorem"] = ("ratified by name, ledger line %d (grounds nothing alone)" % theorems[cited]["_line"]
                               if cited in theorems else "cited, not ratified")
@@ -762,7 +786,12 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
         else:
             row["ratification"] = ("this claim ratified, ledger line %d" % e["_line"]) if e else "this claim not ratified"
             ext = False
-            if e is not None:       # R9: the line names its kind of terminal, and that kind must ground this claim
+            # the seal binds the law and the claim id; a line whose own words name others would show a person one thing
+            # and the court another
+            if e is not None and (e.get("law_seal", comp.law_seal), e.get("claim_id", k)) != (comp.law_seal, k):
+                row["ratification"] = ("this claim not ratified: ledger line %d holds its seal but names another law "
+                                       "or claim" % e["_line"])
+            elif e is not None:     # R9: the line names its kind of terminal, and that kind must ground this claim
                 kinds[k], row["ground"] = terminal(e, cited, certs, registry)
                 ext = kinds[k] is not None
         row["external_bits"] = ("none beyond the text" if o[0] in ("computation", "agreement") else
@@ -778,6 +807,10 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
             if sl["declared_leaves"]:
                 row["declared_leaves"] = "rests on %s: declared by name, not ratified; grounds nothing by itself" % (
                     ", ".join("§" + clause_label[c] for c in sl["declared_leaves"]))
+            idle = [c for c in sl["declared_leaves"] if c not in sl["reaches"]]
+            if idle:
+                row["named_not_reached"] = "%s: named as a premise, and the condition does not depend on it" % (
+                    ", ".join("§" + clause_label[c] for c in idle))
         else:
             row["slice"] = sl["slice"] + ": not grounded (R10)"
         base[k] = held
@@ -848,10 +881,12 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
     return {"rules": COURT_RULES, "rows": out, "summary": summary, "graphs": graphs}
 
 
-def court_artifact(comp, p, registry=None):
-    # the registry read is named by its sha256 (None: none was read): a certificate's grounding rests on it (DH-5)
+def court_artifact(comp, p, registry=None, ledger=None):
+    # the registry and the ledger read are named by their sha256 (None: none was read): every grounding rests on the
+    # ledger, and a certificate's on the registry too (DH-5)
     body = {"data": p, "provenance": {"law_seal": comp.law_seal, "text_seal": comp.text_seal,
-                                      "registry_sha256": registry["sha256"] if registry else None},
+                                      "registry_sha256": registry["sha256"] if registry else None,
+                                      "ledger_sha256": getattr(ledger, "sha256", None)},
             "claim_class": "orlog_court_standing_under_declared_rules_only",
             "validity_scope": {"certifies": ["standing computed by the declared rules from this run's receipts, the "
                                              "ledger and the certificate registry as read"],

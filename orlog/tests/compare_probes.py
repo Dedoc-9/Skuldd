@@ -7,10 +7,11 @@ settled code and the reason; the twin's expected.json is left as its author wrot
 name and counted apart; it passes only if the reference gives the settled code.
 
 Round 3's 128 probes (twin/probes3/, worked by hand from SPEC v0.3 §12 and §13) run the same way, with their own
-settled.json when there is one.
+settled.json when there is one. So do round 4's 70 (twin/probes4/, from SPEC §17, worked before the reference had it).
 
   python tests/compare_probes.py                 round 2: twin/probes/
   python tests/compare_probes.py --dir probes3   round 3: twin/probes3/
+  python tests/compare_probes.py --dir probes4   round 4: twin/probes4/
 """
 import hashlib
 import json

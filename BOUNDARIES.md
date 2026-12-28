@@ -1372,9 +1372,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
   re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
-  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 13790fc, it held on the
+  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 8e41c08, it held on the
   computer on which this change was made (MEASURED, console sha256
-  7aa0942023c77d413aac22125c0208dc622e354dc629d32b4477165c988c8183, not in this tree) and has not run on GitHub yet
+  978d3bfff95b621ff4d81cd75c252bcd731f55df39b059c17931405ee1a7518b, not in this tree) and has not run on GitHub yet
   (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`

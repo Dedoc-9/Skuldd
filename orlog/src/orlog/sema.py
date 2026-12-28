@@ -6,17 +6,41 @@ Two identities are kept apart:
 Rewording a note changes the first and not the second; changing 0.1 to 0.10 changes neither.
 """
 import hashlib
+import re
 import struct
 from fractions import Fraction
 
 from . import numeric_ref as N
 from .syntax import (OrlogError, Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat,
                      Let, SetS, Change, Say, IfS, While, For, ProcDef, Perform, Must, Claim, Define, Append,
-                     RemoveLast, Decimals, BLOCK)
+                     RemoveLast, Decimals, BLOCK, whole)
 
 NUMERIC = ("int", "fix", "float")
+
+
+def written(e):
+    """The whole number that is written there, its minuses with it; None for anything else."""
+    if isinstance(e, Un) and e.op == "neg":
+        v = written(e.a)
+        return None if v is None else -v
+    return whole(e.text) if isinstance(e, Num) and "." not in e.text else None
+
+
+def holds(above, c):
+    """The claim of the clause c stands in the clause above: below it in the label tree, at any depth, or in an
+    Otherwise that above absorbed (SPEC §17 item 2). Then above's statement still runs when the claim is evaluated."""
+    while c is not None:
+        if above is c or above is c.head:
+            return True
+        c = c.parent
+    return False
+
+
 LOOP_NESTING_MAX = 16
 ELEMS = ("int", "fix", "float", "bool")
+# a text literal, or what a person reads as one number and the grammar as several: 1,000.50, 2026-12-24, 24-12-2026
+READ_APART = re.compile(r'"[^"]*"|(?<![\w.])([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?|[0-9]{4}-[0-9]{2}-[0-9]{2}'
+                        r'|[0-9]{2}-[0-9]{2}-[0-9]{4})(?!\w|\.[0-9])')
 
 
 def is_list(t):
@@ -47,7 +71,7 @@ class VarInfo:
 class Analysis:
     def __init__(self, prog):
         self.prog = prog
-        self.notes = []
+        self.notes = list(prog.notes)
         self.decimals = "fixed"
         self.decimals_clause = None
         self.first_decimal = None
@@ -69,6 +93,14 @@ class Analysis:
     def run(self):
         p = self.prog
         for c in p.clauses:
+            for lit in filter(None, READ_APART.findall(c.text)):
+                comma = "," in lit
+                self.notes.append({
+                    "note": "NUMERAL-READ-APART", "clause": c.label, "literal": lit,
+                    "stored": re.sub("(?<![0-9.])0+(?=[0-9])", "", lit).replace(",", ", ") if comma else
+                              lit.replace("-", " minus "),      # 1,000.50 is 1, 0.50: no group keeps its zeros in front
+                    "rule": "a comma separates the items of a list and never groups digits" if comma else
+                            "a hyphen between numbers subtracts: there are no dates"})
             if isinstance(c.stmt, Define):
                 if c.parent is not None:
                     self.err("DEFINE-PLACE", c, "a Define stands at the top level")
@@ -172,6 +204,11 @@ class Analysis:
             self.enter_loop(c)              # its place first (SPEC §14)
             self.want(c, s.lo, "int")
             self.want(c, s.hi, "int")
+            lo, hi = written(s.lo), written(s.hi)
+            if lo is not None and hi is not None and lo > hi:
+                self.notes.append({"note": "NO-TURN", "clause": c.label, "literal": "from %d to %d" % (lo, hi),
+                                   "stored": "no turn at all", "rule": "a For each counts upward only, so nothing "
+                                   "under it runs"})
             self.scopes.append({})
             s.var = self.declare(c, s.name, "int", loop=True)
             self.block(c.children)
@@ -216,6 +253,9 @@ class Analysis:
                 tgt = self.ref_clause(c, o[1])
                 if tgt.id >= c.id or tgt.absorbed or isinstance(tgt.stmt, (ProcDef, Define, Decimals, Claim)):
                     self.err("CERTIFICATE-TARGET", c, "the certificate's clause must be an earlier, executed clause")
+                if holds(tgt, c):
+                    self.err("CERTIFICATE-TARGET", c, "§%s holds this claim: its cost is counted when it has ended, and "
+                             "the claim is evaluated before (SPEC §17)" % tgt.label)
                 tgt.cost_tracked = True
                 s.ref = tgt
             elif o[0] == "agreement":
@@ -229,7 +269,8 @@ class Analysis:
                 # declared leaf that grounds nothing by itself (court R10; SPEC §13)
                 if not isinstance(tgt.stmt, (Claim, Let, SetS, Change, Define)):
                     self.err("PREMISE-TARGET", c, "a premise names another claim's clause, or a definition (a Let, "
-                             "Set, Change or rule definition)")
+                             "Set, Change or rule definition); one inside an If is named where it stands in a block, "
+                             "as a clause of its own")
         elif isinstance(s, Define):
             s.over = []                     # written first, checked first (§13)
             for r in s.overrides:
@@ -245,7 +286,8 @@ class Analysis:
                 self.err("REDECLARED", c, "'%s' is the name of a procedure" % s.name)
             t = self.expr(c, s.expr)
             if s.name in self.rule_types and self.rule_types[s.name] != t:
-                self.err("TYPE", c, "every definition of '%s' has one type" % s.name)
+                self.err("TYPE", c, "every definition of '%s' has one type: %s here, %s before" % (
+                    s.name, tname(t), tname(self.rule_types[s.name])))
             if is_list(t):
                 self.err("TYPE", c, "a definition's value is a single value")
             self.rule_types[s.name] = t
@@ -309,7 +351,9 @@ class Analysis:
             return e
         if got == "int" and t in ("fix", "float"):
             return self.promote(e, t)
-        self.err("TYPE", c, "a %s cannot be stored where a %s is held" % (tname(got), tname(t)))
+        self.err("TYPE", c, "%s cannot be stored where %s is held%s" % (
+            tname(got), tname(t), ": a variable has the type of its first value, and 30 is an int, 30.0 is not"
+            if t == "int" and got in ("fix", "float") else ""))
 
     def unify(self, c, e, typed=None):
         """Arithmetic operands: equal numeric types, or an Int promoted to the other side."""
@@ -324,6 +368,11 @@ class Analysis:
             return ta
         self.err("TYPE", c, "'%s' between %s and %s" % (e.op, tname(ta), tname(tb)))
 
+    def gone(self, c, e, why):
+        """A decimal of which nothing is left: its rounding is noted as any other's, and this besides."""
+        self.notes.append({"note": "STORED-AS-ZERO", "clause": c.label, "literal": e.text, "stored": "0.0",
+                           "rule": why})
+
     def expr(self, c, e):
         t = self._expr(c, e)
         e.type = t
@@ -332,14 +381,15 @@ class Analysis:
     def _expr(self, c, e):
         if isinstance(e, Num):
             if "." not in e.text:
-                v = int(e.text)
+                v = whole(e.text)
                 if v > N.I64_MAX:
                     self.err("LITERAL-RANGE", c, "%s does not fit a 64-bit integer" % e.text)
                 e.value = v
                 return "int"
             if self.first_decimal is None:
                 self.first_decimal = c
-            exact = Fraction(e.text)
+            units, places = e.text.split(".")
+            exact = Fraction(whole(units + places), 10 ** len(places))
             if self.decimals == "fixed":
                 raw = N.round_half_even(exact * N.ONE)
                 if raw > N.I64_MAX:
@@ -347,6 +397,9 @@ class Analysis:
                 if Fraction(raw, N.ONE) != exact:
                     self.notes.append({"note": "LITERAL-ROUNDED", "clause": c.label, "literal": e.text,
                                        "stored": N.fmt_x(raw), "rule": "nearest Q31.32, ties to even"})
+                    if raw == 0:
+                        self.gone(c, e, "a fixed counts in steps of 1/4294967296; after 'Decimals are floats.' a "
+                                        "decimal keeps its digits")
                 e.value = raw
                 return "fix"
             try:
@@ -358,6 +411,8 @@ class Analysis:
             if Fraction(f) != exact:
                 self.notes.append({"note": "LITERAL-ROUNDED", "clause": c.label, "literal": e.text,
                                    "stored": N.fmt_f(f), "rule": "nearest binary64, ties to even"})
+                if f == 0.0:
+                    self.gone(c, e, "it lies below the smallest float")
             e.value = f
             return "float"
         if isinstance(e, Str):
@@ -427,6 +482,11 @@ class Analysis:
             if e.op in ("neg", "abs", "sqrt"):
                 if ta not in NUMERIC:
                     self.err("TYPE", c, "'%s' takes a number" % e.op)
+                if e.op == "sqrt" and ta == "int":
+                    self.notes.append({"note": "WHOLE-ROOT", "clause": c.label, "literal": "the root of a whole number",
+                                       "stored": "a whole number, rounded down", "rule": "the square root of 2 is 1; "
+                                       "for a decimal root write 2.0, or convert first: x as a %s" % (
+                                           "float" if self.decimals == "floats" else "fixed")})
                 return ta
             if e.op == "trunc":
                 if ta not in ("fix", "float"):
@@ -480,6 +540,8 @@ class Analysis:
                         self.err("TYPE", c, "a list's items share one type")
             if target not in ELEMS:
                 self.err("TYPE", c, "a list holds integers, fixed, floats or truth values")
+            if len(e.items) > N.LIST_MAX:       # after the items and their type: SPEC §17 item 3
+                self.err("LITERAL-RANGE", c, "a list literal is too long: a list holds at most 2^24 items")
             e.items = [x if x.type == target else self.promote(x, target) for x in e.items]
             return ("list", target)
         self.err("INTERNAL", c, "unknown expression %r" % e)

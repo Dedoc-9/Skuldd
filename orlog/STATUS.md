@@ -1,5 +1,22 @@
 # ØRLǪG (Orlog): status, 2026-10-29, after version 1's specification rulings (draft 13), COMPAT-0 and the court's R8 (SPEC v0.4)
 
+**This page stops at 2026-10-29.** What came after it stands in the files it changed (added 2026-12-24):
+- SPEC §16 (v0.5): the binary exponent and scaling by a power of two, with vectors of their own (RUNTIME-SPEC §2a);
+- the court's second round (2026-11-09), in `court/RECORD.md`;
+- the defensive hardening (DH-1 to DH-6, 2026-12-01 to 2026-12-06), in DOCTRINE §4 and T12: a ledger read whole or not at
+  all, receipts bound to their event chains, a folder for each run, the floating-point state checked at entry, a kind
+  for each ground (rule R9), and what a claim's condition can depend on (rule R10);
+- two programs more in `examples/` (`jump.orl`, `stepwalk.orl`, with `research/jump/` and `research/stepwalk/`),
+  `research/rust-core/`, `tools/observe/` and the discipline for pull requests (`docs/engineering/release/`);
+- what `orl.py` exits with: one table, in AGENTS.md section 4a (2026-12-28), which goes before the sentences on exit
+  statuses below;
+- SPEC §17 (v0.6, 2026-12-28): three refusals when compiling, with the twin's fourth round (70 probes, 43 met before the
+  reference was changed and 70 after: `evidence/probes4-first-run.txt`, `evidence/probes4-run.txt`), and draft 10 of the
+  law format beside draft 9 (`research/rust-core/`). The twin's report of that round names a fault of its own tool that
+  stays: `twin/probe_run.py --settled` never reads the run that a settled case gives.
+
+Below, "last push", "now" and every figure are of 2026-10-29.
+
 Start here when resuming. The project lives in its own repository, [github.com/Dedoc-9/Orlog](https://github.com/Dedoc-9/Orlog),
 under the GNU AGPL v3 (AGPL-3.0-only, as Verðandi). It moved there from a session
 scratch folder on 2026-10-25. Nothing is admitted or registered anywhere, and the Verðandi checkout is untouched. The
@@ -189,7 +206,8 @@ and their evidence, gated on its exact tree (`Gated-Tree: 7a766f5e…` in 9de279
 
 ## Still open
 - **The reporting pass's two questions for the owner** (`research/reporting-pass/DISPOSITION.md`): what a law's own
-  refusal exits with, and whether a claim that held stays held in a run refused elsewhere. The second is settled for
+  refusal exits with, and whether a claim that held stays held in a run refused elsewhere. The first is settled: `run`
+  and `court` exit 5 (the owner's ruling NV-3, 2026-12-25; built 2026-12-28). The second is settled for
   RUN-1's PREFIX claims and a refusal at a tick (R6's ruling: held), and for every version-1 run by the claims ruling
   (E2: held only when the continuation could not evaluate the claim again). It stays open for every closed run.
 - **The speed verdict's proposals** (`research/speed/VERDICT.md`), for the RUN-1 sheet:
@@ -212,9 +230,12 @@ and their evidence, gated on its exact tree (`Gated-Tree: 7a766f5e…` in 9de279
   `{python}` in their place since the push of 9de2792, with nothing else changed. The paths remain in history through 95dac79;
   whether to rewrite it is still his decision, so F42 stays open for history. `research/scripts-r1b/x.sh` was pointed at the repository (F36).
 - **The twin's readings**: it holds its own on the three probes settled against it (SPEC §14 items 6, 7, 9). Whether
-  its author adopts §14 is a fourth round's question.
+  its author adopts §14 was a fourth round's question. *(2026-12-28: that round took over §17 alone. Still open are §14,
+  §16 and the PREMISE-TARGET that §13 narrowed on 2026-12-06, so the twin refuses a claim that names a definition as its
+  premise.)*
 - **The twin's inputs**: `tests/make_twin_inputs.py` now writes 24, since examples/fall.orl joined the corpus after
   round 1, whose record covers 23. The tracked inputs keep the 23, with chaos's and leapfrog's notes updated.
+  *(2026-12-24: it writes one for each program of the corpus, so more than 24 by now.)*
 - **Court record for the second round**: add E7–E26, E21's repair, the twin's rounds 2 and 3, the differential runs
   and this review's findings to court/build_record.py; rerun `python -B court/build_record.py && python -B
-  court/judge.py`; update RECORD.md.
+  court/judge.py`; update RECORD.md. *(Written on 2026-11-09, with what was entered: `court/RECORD.md`, round 2.)*

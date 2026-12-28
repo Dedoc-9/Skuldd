@@ -2,7 +2,7 @@
 import os
 import struct
 
-from .lower import REFUSING
+from .lower import REFUSING, temp_scopes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAGS = {"int": "I", "fix": "X", "float": "F", "bool": "B", "text": "T"}
@@ -58,6 +58,8 @@ class PyGen:
             self.w(d, "rt.ops += 1")
         elif op == "ops":
             self.w(d, "rt.ops += %d" % ins[1])
+        elif op == "const" and isinstance(ins[2], tuple):
+            self.w(d, "%s = [%s]" % (ins[1], ", ".join(pylit(ins[2][1], v) for v in ins[3])))
         elif op == "const":
             self.w(d, "%s = %s" % (ins[1], pylit(ins[2], ins[3])))
         elif op == "read":
@@ -66,8 +68,10 @@ class PyGen:
             self.w(d, "%s = list(%s)" % (ins[1], src) if isinstance(vi.type, tuple) else "%s = %s" % (ins[1], src))
         elif op == "write":
             self.w(d, "%s = %s" % (self.var(ins[1]), ins[2]))
-        elif op in ("tmark", "trelease"):
-            pass                        # the C backend's temp stack (E21); Python owns its texts by value
+        elif op == "tmark":
+            self.mark = ins[1]
+        elif op == "trelease":          # the statement's texts and lists end with it, as in C and Rust (E21)
+            self.let_go(d, ins[1])
         elif op == "copy":
             self.w(d, "%s = %s" % (ins[1], ins[2]))
         elif op == "set_u64":
@@ -116,6 +120,7 @@ class PyGen:
             self.block(d + 1, ins[1])
         elif op == "break_unless":
             self.w(d, "if not %s:" % ins[1])
+            self.let_go(d + 1, self.mark)       # a While's condition may have made some
             self.w(d + 1, "break")
         elif op == "fuel":
             self.w(d, "if %s == %d:" % (ins[1], ins[2]))
@@ -194,6 +199,11 @@ class PyGen:
             fn = {"int": "s_i", "fix": "s_x", "float": "s_f", "bool": "s_b", "text": "s_t"}[ty]
             self.w(d, "rt.%s(%s)" % (fn, t))
 
+    def let_go(self, d, mark):
+        held = [name for name, t in self.scopes.get(mark, ()) if t == "text" or isinstance(t, tuple)]
+        if held:
+            self.w(d, "%s = None" % " = ".join(held))
+
     def default(self, t):
         if isinstance(t, tuple):
             return "[]"
@@ -205,6 +215,7 @@ class PyGen:
             self.w(1, "v%d = %s" % (vid, self.default(t)))
         for name, t in f.temps:
             self.w(1, "%s = %s" % (name, self.default(t)))
+        self.scopes = temp_scopes(f)
         self.block(1, f.body)
         self.w(0, "")
 
@@ -238,6 +249,9 @@ class PyGen:
         self.emit_fn(low.main, "st, rt")
         self.w(0, "if __name__ == \"__main__\":")
         self.w(1, "_rt = Rt(\"python\", LAW_SEAL, TEXT_SEAL, CLAIM_CLAUSES, _sys.argv)")
+        # one call a procedure and one a rule on the longest way down: the host's own limit must not end the run
+        self.w(1, "_sys.setrecursionlimit(max(_sys.getrecursionlimit(), %d))"
+               % (1000 + len(low.procs) + len(low.rules)))
         self.w(1, "orl_main(St(), _rt)")
         self.w(1, "_rt.finish()")
         return "\n".join(self.lines) + "\n"

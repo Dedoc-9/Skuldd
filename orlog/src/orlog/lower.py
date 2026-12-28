@@ -28,12 +28,91 @@ REFUSING = {"i_add", "i_sub", "i_mul", "i_div", "i_quot", "i_rem", "i_neg", "i_a
             "x_to_f", "f_to_x", "f_from_i", "f_trunc", "f_round", "x_as_i", "f_as_i", "f_logb"}
 
 
+def written(e):
+    """(value, counted operations) of a list item that is written out: a literal, a literal's negation, or a whole
+    number promoted where the promotion cannot refuse. None for any other item. A negation and a promotion count one
+    operation each (SPEC section 7), here as where they are computed at run time."""
+    if isinstance(e, (Num, BoolLit)):
+        return e.value, 0
+    if isinstance(e, Un) and e.op == "neg":
+        got = written(e.a)
+        return None if got is None else (-got[0], got[1] + 1)      # a literal is at most 2^63 - 1: never out of range
+    if isinstance(e, Conv) and e.mode == "promote":
+        got = written(e.a)
+        if got is not None and e.target == "fix" and -(1 << 31) <= got[0] < (1 << 31):
+            return got[0] << 32, got[1] + 1
+        if got is not None and e.target == "float" and abs(got[0]) <= 1 << 53:
+            return float(got[0]), got[1] + 1
+    return None
+
+
 class Fn:
     def __init__(self, name, kind, ret=None):
         self.name, self.kind, self.ret = name, kind, ret     # kind: main | proc | rule
         self.temps = []                                       # [(name, type)]
         self.locals = {}                                      # var id -> type
         self.body = []
+
+
+BLOCKS = {"if": (2, 3), "loop": (1,), "for": (3,)}      # which operands of an instruction are blocks of instructions
+
+
+def temp_scopes(f):
+    """Which statement each temporary of f belongs to: {its mark: [(name, type)]}, None for the function itself. It is
+    the innermost statement that holds every use of it, so the temporary can end with that statement, as the C
+    backend's texts and lists do since E21. A rule's function has no marks: its temporaries are the function's."""
+    types, where = dict(f.temps), {}
+
+    def names(x, path):
+        if isinstance(x, (list, tuple)):
+            for y in x:
+                names(y, path)
+        elif isinstance(x, str) and x in types:     # a mark lies in one place, so equal marks have equal paths to them
+            where[x] = tuple(a for a, b in zip(where.get(x, path), path) if a == b)
+
+    def walk(instrs, path):
+        for ins in instrs:
+            if ins[0] == "tmark":
+                path = path + (ins[1],)
+            elif ins[0] == "trelease":
+                path = path[:-1]
+            for k, x in enumerate(ins[1:], 1):
+                (walk if k in BLOCKS.get(ins[0], ()) else names)(x, path)
+    walk(f.body, ())
+    scopes = {}
+    for name, t in f.temps:
+        scopes.setdefault((where.get(name) or (None,))[-1], []).append((name, t))
+    return scopes
+
+
+PART = 8        # top-level statements in one part of a program's main function
+
+
+def parts(f, size=PART):
+    """The main function in parts of `size` top-level statements, each a function with the temporaries and the block
+    variables it names: both compilers take time that grows with the square of a function's length, and a law may be
+    long. A name made inside a statement is seen there alone (SPEC §5), so no part needs another's. The statements,
+    their order and what they count stay as they are. A short law is one part, the function itself."""
+    starts = [i for i, ins in enumerate(f.body) if ins[0] == "tmark"]
+    cuts = [0] + starts[size::size] + [len(f.body)]
+    if len(cuts) == 2:
+        return [f]
+    types, out = dict(f.temps), []
+    for k, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        p = Fn("%s_%d" % (f.name, k), f.kind)
+        p.body = f.body[a:b]
+        seen, todo = set(), [p.body]
+        while todo:
+            x = todo.pop()
+            if isinstance(x, (list, tuple)):
+                todo.extend(x)
+            elif isinstance(x, str) and x in types:
+                seen.add(x)
+            elif getattr(x, "top", True) is False:
+                p.locals[x.id] = f.locals[x.id]
+        p.temps = [(t, types[t]) for t in sorted(seen, key=lambda t: int(t[1:]))]
+        out.append(p)
+    return out
 
 
 class Lowered:
@@ -90,8 +169,9 @@ class Lowered:
         return vi
 
     def mark(self):
-        """A mark on the temp stack (red team E21). Only the C backend acts on it: the temporaries a statement made
-        are released back to its mark when it ends. Python and Rust own their texts by value and emit nothing."""
+        """A mark on the temp stack (red team E21): what a statement made ends with it. The C backend releases its
+        texts and lists back to the mark, the Rust backend declares its temporaries in a block of their own, and the
+        Python backend lets go of its texts and lists (temp_scopes)."""
         name = "m%d" % self.marks
         self.marks += 1
         self.emit("tmark", name)
@@ -417,6 +497,12 @@ class Lowered:
             self.emit("list_new", t, n, v, cid)
             return t
         if isinstance(e, ListLit):
+            table = [written(x) for x in e.items]
+            if None not in table:               # data written out: one table, not a temporary for each item
+                self.emit("ops", 1 + sum(k for _, k in table))
+                t = self.temp(e.type)
+                self.emit("const", t, e.type, [v for v, _ in table])
+                return t
             items = [self.expr(cid, x) for x in e.items]
             self.emit("tick")
             t = self.temp(e.type)

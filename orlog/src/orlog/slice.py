@@ -11,7 +11,8 @@ A may-analysis over every path, per function, joined at calls:
              through the definitions inside it;
   calls      a `perform` defines, weakly, each top-level variable the procedure may modify, from what the
              procedure reads at its end; a `rule` call's value depends on everything the rule's body reads; both
-             context-insensitive (one summary for every call site);
+             context-insensitive (one summary for every call site); a claim inside a procedure depends on every
+             `perform` of that procedure and on what decides each, since they decide which evaluation is which;
   not        a refusal decides whether a claim is evaluated, not its condition's value; `say` writes output only;
              the counted-operation marks (`snap`, `tick`) feed R4's cost reading only.
 
@@ -26,7 +27,7 @@ tests/slice_oracle.py): for a claim k of a program P, and P' equal to P but for 
 two reference runs under one budget give k's condition the same value at every evaluation both make. Not shown: a
 dependence the lowering drops (the reference never lowers: DOCTRINE T11), or anything about a program not measured.
 """
-from .syntax import Claim, Define, Let, SetS, Change, For, Append, RemoveLast, Seal
+from .syntax import BLOCK, Claim, Define, Let, SetS, Change, For, Append, RemoveLast, Seal, IfS
 from .court import reads_state
 
 STEP_BOUND = 5000000        # operations visited by the analysis, over the whole program
@@ -200,7 +201,8 @@ class _Analysis:
         self.all_clauses = frozenset(c.id for c in comp.prog.clauses)
         self.deps, self.clauses, self.broken = [], [], []
         self.op_node = {}           # (fn name, id(op)) -> node
-        self.pseudo = {}            # ("entry"|"exit"|"ret", fn, loc) -> node
+        self.writes = {}            # node -> the ids of the variables its operation defines
+        self.pseudo = {}            # ("entry"|"exit"|"ret"|"call", fn, loc) -> node
         self.cache = {}             # id(loop body) -> its head at the last fixed point
         self.steps = 0
         self.fn_broken = {}
@@ -320,6 +322,7 @@ class _Analysis:
         elif op == "perform":
             g = ins[1]
             self.link_entries(f, g, state)
+            self.deps[self.pseudo_node("call", g)] |= {n} | self.called(f)      # n holds this call's control
             for loc in sorted(self.mod.get(g, ()), key=repr):
                 pd = self.op(f, ins, tag, key=("perform-def", id(ins), loc))
                 self.deps[pd] |= ctrl | {self.pseudo_node("exit", g, loc)}
@@ -351,8 +354,11 @@ class _Analysis:
                         self.deps[n] |= old
             for loc in defs:
                 state.own[loc] = frozenset([n])
+            if vdef:
+                self.writes[n] = {ins[i].id for i in vdef}
             if op == "claim":
                 self.claim_node[ins[1]] = (n, f.name)
+                self.deps[n] |= self.called(f)
             elif op == "return":
                 self.deps[self.pseudo_node("ret", f.name)].add(n)
             elif op in BREAKS and self.loops:
@@ -360,6 +366,10 @@ class _Analysis:
                 exits.append(state.writes_upto(entry))
         else:
             self.broken[n] = "an operation kind outside the slicer's table: %r" % (op,)
+
+    def called(self, f):
+        """What decides whether, and which time, a procedure's body runs: every call of it."""
+        return {self.pseudo_node("call", f.name)} if f.kind == "proc" else EMPTY
 
     def link_entries(self, f, g, state):
         for loc in sorted(self.rd.get(g, ()), key=repr):
@@ -429,6 +439,7 @@ class _Analysis:
         return self
 
     def closure(self, starts):
+        """(the clauses reached backward from these nodes, the reason one node is broken or None, the nodes)."""
         seen, todo = set(starts), list(starts)
         while todo:
             for d in self.deps[todo.pop()]:
@@ -440,27 +451,57 @@ class _Analysis:
             clauses |= self.clauses[n]
             if self.broken[n] and broken is None:
                 broken = self.broken[n]
-        return clauses, broken
+        return clauses, broken, seen
 
 
 # ------------------------------------------------------------------ coverage (DS-1 (c), DS-2 (a))
+def _statements(c):
+    """(clause id, statement, whether it is inline) for a clause's own statement and each one inline in its If's arms:
+    an absorbed Otherwise's stands under the Otherwise's own clause."""
+    out = [(c.id, c.stmt, False)]
+    if isinstance(c.stmt, IfS):
+        arms = [(b, ac) for _, b, ac in c.stmt.arms] + ([c.stmt.els] if c.stmt.els is not None else [])
+        out += [(ac.id, b, True) for b, ac in arms if not (isinstance(b, tuple) and b[0] == BLOCK)]
+    return out
+
+
 def definition_kinds(comp):
-    """clause id -> 'constant' or 'rule definition' for the clauses DS-1 (c) asks to be covered: a Let or a Set of a
-    variable whose every definition reads no state (reads_state false), and every Define clause."""
-    defs = {}
+    """(clause id -> 'constant' or 'rule definition' for the clauses DS-1 (c) asks to be covered: a Let or a Set of a
+    variable whose every definition reads no state (reads_state false), and every Define clause; and, of the clauses
+    called a constant for a statement inline in an If, which is a definition under the clause it stands in, clause id ->
+    the ids of the variables). When only an inline statement makes a variable no constant, its Lets and Sets in clauses
+    of their own are named all the same, as before inline statements were read here, and its inline ones are not: that
+    withholds, and whether it should is not settled by this code."""
+    own, every = {}, {}
     for c in comp.prog.clauses:
-        s = c.stmt
-        if isinstance(s, (Let, SetS, Change, For, Append, RemoveLast)) and getattr(s, "var", None) is not None:
-            defs.setdefault(s.var.id, []).append(c)
-    out = {}
-    for vid, cs in defs.items():
-        if all((isinstance(c.stmt, Let) or (isinstance(c.stmt, SetS) and c.stmt.index is None))
-               and not reads_state(c.stmt.expr) for c in cs):
-            for c in cs:
-                out[c.id] = "constant"
+        for cid, s, inline in _statements(c):
+            if isinstance(s, (Let, SetS, Change, For, Append, RemoveLast)) and getattr(s, "var", None) is not None:
+                for defs in (every,) if inline else (own, every):
+                    defs.setdefault(s.var.id, []).append((cid, s, inline))
+    out, within = {}, {}
+    for defs in (own, every):
+        for var, ds in defs.items():
+            if all((isinstance(s, Let) or (isinstance(s, SetS) and s.index is None)) and not reads_state(s.expr)
+                   for _, s, _ in ds):
+                out.update((cid, "constant") for cid, _, _ in ds)
+                for cid, _, inline in ds:
+                    if inline:
+                        within.setdefault(cid, set()).add(var)
     for c in comp.prog.clauses:
         if isinstance(c.stmt, Define):
             out[c.id] = "rule definition"
+    return out, within
+
+
+def _definitions(a, slice_, kinds, within):
+    """The clauses of a slice (what closure returns) that hold one of its definitions. An If's clause is reached by its
+    condition too, and by each of its arms, so a constant inline there counts where its own write is reached, as the
+    clause of a Set in a block does; where the law's seal is read, every definition counts."""
+    clauses, _, seen = slice_
+    out = {c for c in clauses if c in kinds}
+    if not any(a.clauses[m] is a.all_clauses for m in seen):
+        wrote = {(c, v) for m in seen for v in a.writes.get(m, ()) for c in a.clauses[m]}
+        out -= {c for c, vs in within.items() if not any((c, v) in wrote for v in vs)}
     return out
 
 
@@ -471,6 +512,13 @@ def _descendants(c):
         out.append(x.id)
         todo.extend(x.children)
     return out
+
+
+def _top(c):
+    """The top-level clause that c stands in: for a clause in a procedure, the procedure's own."""
+    while c.parent is not None:
+        c = c.parent
+    return c
 
 
 def slice_claims(comp, lower_mod=None):
@@ -489,19 +537,20 @@ def slice_claims(comp, lower_mod=None):
         return {s.stmt.id: {"slice": "UNRESOLVED (%s)" % e} for s in an.claims}
     except Exception as e:      # failing closed: a defect of the slicer is a reason, never a reading
         return {s.stmt.id: {"slice": "UNRESOLVED (the slicer failed: %s)" % type(e).__name__} for s in an.claims}
-    kinds = definition_kinds(comp)
-    slices = {}
+    kinds, within = definition_kinds(comp)
+    slices, defined = {}, {}
     for site in an.claims:
         k = site.stmt.id
         if k not in a.claim_node:
             slices[k] = ("UNRESOLVED (no lowered operation for this claim)", None)
             continue
-        n, fn = a.claim_node[k]
-        if fn in a.fn_broken:
-            slices[k] = ("UNRESOLVED (%s)" % a.fn_broken[fn], None)
+        n, _ = a.claim_node[k]
+        if a.fn_broken:     # in any function: what an unknown operation writes, or which way it turns, is not known
+            slices[k] = ("UNRESOLVED (%s)" % next(iter(a.fn_broken.values())), None)
             continue
-        cl, broken = a.closure([n])
-        slices[k] = ("UNRESOLVED (%s)" % broken, None) if broken else ("RESOLVED", cl)
+        got = a.closure([n])
+        slices[k] = ("UNRESOLVED (%s)" % got[1], None) if got[1] else ("RESOLVED", got[0])
+        defined[k] = _definitions(a, got, kinds, within)
     out = {}
     for site in an.claims:
         s = site.stmt
@@ -520,21 +569,21 @@ def slice_claims(comp, lower_mod=None):
         for c in cites:
             sub = _descendants(c)
             named |= set(sub)
-            cl, broken = a.closure([m for x in sub for m in a.clause_nodes.get(x, ())])
-            covered |= cl
+            nodes = [m for x in sub for m in a.clause_nodes.get(x, ())]
+            if _top(c) is _top(site.clause):    # in one procedure: the calls that evaluate the claim run it too
+                nodes += a.called(a.fns[a.claim_node[k][1]])
+            covered |= _definitions(a, a.closure(nodes), kinds, within)
         premise_claims, premise_defs = [], []
         for p in s.premises:
             tgt = comp.prog.by_label[p]
             named.add(tgt.id)
             if isinstance(tgt.stmt, Claim):
                 premise_claims.append(tgt.stmt.id)
-                pr = slices.get(tgt.stmt.id, (None, None))[1]
-                if pr is not None:
-                    covered |= pr
+                if slices.get(tgt.stmt.id, (None, None))[1] is not None:
+                    covered |= defined[tgt.stmt.id]
             else:
                 premise_defs.append(tgt.id)
-        need = {c for c in reach if c in kinds}
-        undeclared = sorted(need - named - covered)
+        undeclared = sorted(defined[k] - named - covered)
         out[k] = {"slice": "RESOLVED", "reaches": sorted(reach), "undeclared": undeclared,
                   "kinds": {c: kinds[c] for c in undeclared},
                   "declared_leaves": sorted(premise_defs)}

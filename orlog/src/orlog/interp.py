@@ -9,14 +9,17 @@ three-address code and compute with bit-level algorithms; the arbiter holds them
 Authority is DECLARED, not proven: if this interpreter is wrong and the three backends agree,
 the arbiter still prefers it, and says so (REFERENCE-DISSENT). Integrity is not truth.
 """
+import contextlib
 import hashlib
 import struct
+import sys
+import threading
 
 from . import numeric_ref as N
 from .seal import seal_words
 from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat,
                      Let, SetS, Change, Say, IfS, While, For, ProcDef, Perform, Must, Claim, Define, Append,
-                     RemoveLast, Decimals, BLOCK)
+                     RemoveLast, Decimals, BLOCK, AST_DEPTH_MAX, NESTING_MAX)
 
 TAG = {"int": b"I", "fix": b"X", "float": b"F", "bool": b"B"}
 OUTPUT_MAX = 1 << 30
@@ -28,11 +31,36 @@ class Stop(Exception):
         self.code, self.clause = code, clause
 
 
+_LOCK, _NEEDS, _HOST = threading.Lock(), [], []
+
+
+@contextlib.contextmanager
+def room_for(links):
+    """Rules and procedures chain as far as their author writes them, and CPython's limit on nested calls, a host
+    setting, must not decide whether a law runs. None of them is entered twice on one way down (nothing calls
+    itself); each adds at most two calls a level of a statement's tree (before CPython 3.12 a list comprehension was
+    a call of its own) and three a level of its blocks. The limit is the process's, and runs may share a process: it
+    is what the longest of them needs while they last, and the host's own again after them."""
+    need = 1000 + (2 * AST_DEPTH_MAX + 3 * NESTING_MAX) * links
+    with _LOCK:
+        if not _NEEDS:
+            _HOST[:] = [sys.getrecursionlimit()]
+        _NEEDS.append(need)
+        sys.setrecursionlimit(max(_HOST + _NEEDS))
+    try:
+        yield
+    finally:
+        with _LOCK:
+            _NEEDS.remove(need)
+            sys.setrecursionlimit(max(_HOST + _NEEDS))
+
+
 class HostStop(Exception):
     """The host's budget of counted operations ran out. Not a refusal: the law said nothing, so there is no receipt
-    and no event. Checked at every statement's entry, and no statement runs unbounded (expressions and rules hold no
-    loops, and a loop's body is never empty), so a stop comes at the first statement past the budget, the same on
-    every host (the use-case review found that nothing bounded a run, 2026-10-25)."""
+    and no event. Checked immediately before each statement is run and nowhere else, so a stop comes at the first of
+    those checks past the budget, the same on every host (the use-case review found that nothing bounded a run,
+    2026-10-25). Every run ends, but between two checks the budget bounds nothing: a rule is worked out again at each
+    use, and a chain of them, each using the one before it twice, doubles the operations with every rule."""
 
     def __init__(self, ops, budget):
         Exception.__init__(self, "STOPPED-BY-HOST after %d counted operations (budget %d)" % (ops, budget))
@@ -58,7 +86,12 @@ def enc_value(v, t):
 
 def fmt(v, t):
     if isinstance(t, tuple):
-        return b"[" + b", ".join(fmt(x, t[1]) for x in v) + b"]"
+        buf = bytearray(b"[")
+        for k, x in enumerate(v):
+            buf += (b", " if k else b"") + fmt(x, t[1])
+            if len(buf) > N.TEXT_MAX:       # every caller refuses what is longer: the rest is not written
+                break
+        return bytes(buf + b"]")
     if t == "int":
         return N.fmt_i(v).encode("ascii")
     if t == "fix":
@@ -87,6 +120,7 @@ class Interp:
         self.law_hex, self.text_hex = law_hex, text_hex
         self.budget = budget
         self.ops = 0
+        self.conflict = None
         self.env = {}
         self.head = hashlib.sha256(b"orlog-trace-0" + bytes.fromhex(law_hex)).digest()
         self.events = 0
@@ -117,7 +151,8 @@ class Interp:
     # -------------------------------------------------- running
     def run(self):
         try:
-            self.seq(self.prog.top)
+            with room_for(len(self.an.rules) + sum(isinstance(c.stmt, ProcDef) for c in self.prog.top)):
+                self.seq(self.prog.top)
             status = "COMPLETED"
         except Stop as s:
             status = "REFUSED %s %d" % (s.code, s.clause)
@@ -437,7 +472,9 @@ class Interp:
         if not maximal:
             self.refuse("RULE-UNDEFINED", cid)
         vals = [self.eval(cid, c.stmt.expr) for c in maximal]
-        for v in vals[1:]:
-            if not (v == vals[0]):
+        for c, v in zip(maximal[1:], vals[1:]):
+            if not (v == vals[0]):      # for a person only: no receipt and no event holds the two values
+                self.conflict = (name, [(x.label, fmt(y, x.stmt.expr.type)) for x, y in ((maximal[0], vals[0]), (c, v))],
+                                 c.stmt.expr.type == "text")
                 self.refuse("RULE-CONFLICT", cid)
         return vals[0]

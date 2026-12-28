@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Run the twin on every probe of a probe folder (by its manifest.json).
 
-usage: python probe_run.py [--dir probes|probes3] [--check] [--settled] [--alts] [--seals FILE.json] [--alt N,...]
+usage: python probe_run.py [--dir probes|probes3|probes4] [--check] [--settled] [--alts] [--seals FILE.json] [--alt N,...]
 
 --dir picks the folder under twin/ (default probes, the round-2 probes; probes3 holds the round-3
-probes for SPEC §12 and §13). The law seal is 64 zeros (the probes' law seals are UNKNOWN to the
-twin), or the probe's entry in --seals FILE.json ({"NAME": "<64 hex>"}), for instance the
+probes for SPEC §12 and §13, probes4 the round-4 probes for §17). The law seal is 64 zeros (the
+probes' law seals are UNKNOWN to the twin), or the probe's entry in --seals FILE.json
+({"NAME": "<64 hex>"}), for instance the
 reference's seals, to compare trace heads too. The text seal is the sha256 of the file. For each
 probe it writes DIR/out/NAME.out, NAME.receipt and NAME.trace, or NAME.refused holding the compile
 refusal's code. --check compares every result with DIR/expected.json (worked by hand, see

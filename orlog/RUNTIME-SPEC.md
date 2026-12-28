@@ -17,7 +17,8 @@ output file, the receipt and refusals.
   no `__int128`, no `__builtin_*`, no `#pragma` other than `STDC FP_CONTRACT OFF`. Only the standard library
   (`stdint.h stdio.h stdlib.h string.h math.h float.h limits.h`). Include `<float.h>` first, then
   `#if FLT_EVAL_METHOD != 0` → `#error` (before `<float.h>` the macro is undefined and the test passes vacuously),
-  and `#pragma STDC FP_CONTRACT OFF`. 128-bit products and quotients are
+  and `#pragma STDC FP_CONTRACT OFF`. A 32-bit x86 build without SSE2 is an `#error` too: with SSE1 alone clang gives
+  `FLT_EVAL_METHOD` 0 while double operations run on the x87 stack. 128-bit products and quotients are
   built from `uint64_t` halves. Signed overflow must never occur (it is undefined in C): test before you add.
   `INT64_MIN % -1` and `INT64_MIN / -1` are undefined in C: never evaluate them. The floating-point check at entry
   (below) is the one exception to the headers and extensions named here.
@@ -28,10 +29,23 @@ output file, the receipt and refusals.
 - **Both:** files opened in binary mode; output and receipt written with LF only; no locale, no clock, no
   environment variable read, no randomness. Exit status 0 for a completed or refused run. Otherwise, with a message
   on stderr: 2 when a file cannot be opened or written (both runtimes), and in Rust also for wrong usage or a seal
-  argument that is not 64 hex digits; 3 in C for a misuse of the runtime by the generated code or an allocation that
-  fails; 4 in both when the floating-point state at entry is refused (below). None of these is a refusal of the
+  argument that is not 64 hex digits; 3 in C for a misuse of the runtime by the generated code; 4 in both when the
+  floating-point state at entry is refused (below); 6 in C and in the generated Python program when the host refuses it
+  memory, with the one line `orlog: out of memory` on stderr. None of these is a refusal of the
   contract, and none writes a receipt that claims one. (Amended 2026-10-25 to what both runtimes do: prosecutor F29.
-  Amended 2026-12-01 for status 4: DH-4.)
+  Amended 2026-12-01 for status 4: DH-4. Added 2026-12-24: the generated Python program gives status 2 when a file
+  cannot be opened or written, and for wrong usage; it does not look at the form of a seal argument. Amended 2026-12-28
+  for status 6: until then C gave 3 for it, as for a misuse, and Python ended in a traceback with 1. The Python program
+  has it from its first lines on. Before that CPython reads and compiles the program. Where it gets no memory for this
+  and has enough left to say so, as is usual with a long program, it ends with 1 and the one line `MemoryError`, and the
+  arbiter reads that as the host's stop too. Where less is left, as is usual with a short one, it writes out the error
+  object or crashes; and a C program that gets too little to start crashes. Both are still reported as dissenting, and
+  so is a program that the system kills instead of refusing it memory, as Linux mostly does when its memory or a
+  container's limit runs out: that program says nothing. A Rust program that gets no memory is ended by
+  Rust's library with the status of an abort. The line which that library writes is not one that Rust promises, and we
+  do not read it, so there is no such status. Status 6 says that the host refused memory, not why: a program that by a
+  fault of its own asks for more than any host has, one that lost a list's bound say, ends with it too.
+  Whatever such a program had written by then is compared with nothing.)
 - **The floating-point state at entry (DH-4, added 2026-12-01).** `orl_init` and `Rt::init` check, before anything
   else and before any file is opened, that the state is the one the arithmetic assumes: rounding to nearest, ties to
   even; no flush-to-zero; no denormals-are-zero; no multiply and add fused; every floating-point exception masked.
@@ -106,7 +120,7 @@ Notes the vectors enforce:
 - `f_lt`, `f_eq` vectors are the native IEEE comparisons (`<`, `==`); NaN compares false.
 - Vectors give doubles by their bits; arguments may be signalling NaNs or NaNs with payloads.
 
-### 2a. logB and scaleB (added 2026-11-30, proposed; SPEC §16)
+### 2a. logB and scaleB (added 2026-11-30; SPEC §16)
 
 - **`orl_f_logb(x, c)` / `rt.f_logb(x, c)`.**
   - It refuses `NOT-FINITE` when the exponent field is all ones, then `NO-EXPONENT` for ±0.
@@ -118,8 +132,9 @@ Notes the vectors enforce:
   - A NaN, decided on the bits, gives the canonical NaN. ±0 and ±inf return x. Any other x gives x·2^n rounded once,
     to nearest even.
   - n is an i64. A runtime may first clamp it to [−3000, 3000], which changes no result.
-  - The C runtime multiplies by exact powers of two, by the method of musl's `scalbn`. When n < −1022, the first
-    factor 2^−969 leaves the final factor below 2^−53, so a subnormal result is rounded once.
+  - The C runtime multiplies by exact powers of two. Its two branches are the text of musl's `scalbn` (MIT licence; the
+    notice stands above the function in `rt_c/orlog_rt.h`). When n < −1022, the first factor 2^−969 leaves the final
+    factor below 2^−53, so a subnormal result is rounded once.
   - The Rust runtime rounds the integer significand itself.
   - The Python backend's runtime (`rt_py.py`) reads |x|·2^n as m·2^s from the bits, and CPython's int / int true
     division rounds that rational once; an `OverflowError` gives the infinity with x's sign.
@@ -187,9 +202,15 @@ ended. Now every heap text and list the C runtime makes has exactly one owner, a
   2²⁴ × 8 bytes, however long the run. DECLARED in general; measured on two programs (`evidence/e21-*.txt`).
 - **Rule.** Never let a store free before it copies, and never add a maker of heap texts or lists that does not push
   onto the temp stack. None of this is visible in an output or a receipt.
+- **Known fault (named 2026-12-28, not repaired).** A rule's body takes no mark of its own. So what a rule makes stays
+  on the C program's temp stack until the statement that uses the rule ends, once for every use, where the Rust and the
+  Python program let go of all but the rule's own value when the rule returns. The bound above counts a temporary once,
+  so it does not hold for a statement that uses a text-making rule many times. No output and no receipt changes; the run
+  may need more memory than the host has.
 
-Rust and Python own their values by scope (`Vec<u8>`, `Vec<i64>`, Python objects); the generated mark and release
-are no-ops there.
+Rust and Python own their values by scope (`Vec<u8>`, `Vec<i64>`, Python objects), and the scope of what a statement
+makes is the statement. The Rust program has a block between the mark and the release that declares the statement's
+temporaries, and the Python program lets go of its texts and lists at the release.
 
 ## 5. The event hash chain
 

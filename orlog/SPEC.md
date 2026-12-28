@@ -5,7 +5,8 @@ the disagreement is a finding: neither is presumed right. Numeric meaning is def
 [`src/orlog/numeric_ref.py`](src/orlog/numeric_ref.py) (exact rationals) and by [RUNTIME-SPEC.md](RUNTIME-SPEC.md) §2–§7;
 this document defines everything else.
 
-**Read the amendments with the body.** §11 (v0.1), §12 (v0.2), §13 (v0.3), §14 (v0.4) and §16 (v0.5) amend §1–§10.
+**Read the amendments with the body.** §11 (v0.1), §12 (v0.2), §13 (v0.3), §14 (v0.4), §16 (v0.5) and §17 (v0.6) amend
+§1–§10.
 Where they differ, the amendment governs, and the later amendment governs the earlier. (§15 is held for version 1,
 the open run, drafted in `research/run-1/`.)
 
@@ -49,6 +50,9 @@ clauses whose labels extend it by one part. Clause ids are 1, 2, … in document
 | word | `[A-Za-z][A-Za-z0-9_]*` |
 | op | `<=` `>=` `!=` `-` `+` `*` `/` `(` `)` `,` `;` `:` `<` `>` `=` `'` |
 
+A text has no escapes but `""`: `\n` in one is a backslash and an n, and is recorded as a NO-ESCAPE note, as `\t` is. That
+is a compile note; it is not in the law.
+
 **Case.** Keywords match case-insensitively; identifiers are case-sensitive.
 
 **Reserved words.** These cannot be identifiers:
@@ -80,11 +84,11 @@ Not reserved: `a`, `an`, `under`, `case`.
 | `Otherwise, S` · `Otherwise, do the following` | attaches to the immediately preceding sibling If/Unless chain without an otherwise yet, else `ORPHAN-OTHERWISE` |
 | `Otherwise, if C, [then] S` · `… do the following` | an else-if arm, same attachment rule |
 | `While C, at most N times, do the following` | N an integer literal, 1 ≤ N ≤ 2^62 |
-| `For each X from E to E, do the following` | Int bounds, inclusive; the bounds are `sum`-level expressions (§4) |
+| `For each X from E to E, do the following` | Int bounds, inclusive, counted upward; the bounds are `sum`-level expressions (§4). With the first above the last there is no turn; where both are written numbers, that is recorded as a NO-TURN note, a compile note that is not in the law |
 | `To <words>, do the following` | a procedure, top level only; its name is its words, lowercased and space-joined; a name may not begin with a statement word |
 | `Perform <name>` or the name alone as a statement | calls the procedure |
 | `It must hold that C` | a guard |
-| `We claim that C[, by O][, given §a[, §b…][ and §c]]` | a claim; O as below, default `computation` |
+| `We claim that C[, by O][, given §a[, §b…][ and §c]]` | a claim; O as below, default `computation`; its parts stand in this order, each at most once (§17) |
 | `[Notwithstanding §a[, §b][ and §c], ]define X as E[, provided that C][, unless C]` | a rule (§6), top level only |
 | `Append E to X` · `Remove the last item of X` | lists |
 | `Decimals are fixed` · `Decimals are floats` | at most once, top level, before any decimal literal |
@@ -132,6 +136,28 @@ phrase  := "sum of" sum "and" sum | "product of" sum "and" sum | "quotient of" s
 - **`the`.** It is a filler before an identifier only when the next word is not reserved.
 - **List literals.** In a list literal, `,` and `and` continue the list only when the next token can begin an
   expression.
+- **How far a phrase reaches.** The grammar above decides it, and only parentheses change it.
+  - A phrase with one operand (`the absolute value of`, `the square root of`, `the integer part of`, `the negation of`,
+    `the binary exponent of`) takes the one value after it, with the minuses in front of that value and with its
+    conversions: `the absolute value of 2 minus 5` is -3.
+  - A phrase with two operands (`the sum of`, `the product of`, `the quotient of`, `the remainder of`, `the larger of`,
+    `the smaller of`) takes a whole sum as its last one, up to `followed by`, a comparison, `and`, `or` or the end of
+    the expression: `the product of 3 and 27 plus 1` is 84.
+  - A conversion (`as …`, `rounded to …`, and `scaled by 2 to the power …`) belongs to the value directly before it, and
+    is done before a phrase or a minus that stands in front: `the square root of 2 as a float` is the root of 2.0, and
+    `the sum of 1 and 2 as a float` adds 1 and 2.0.
+  - `the length of X` is such a value itself, and so is what `scaled by 2 to the power k` gives, its power with its
+    minus: a conversion behind one of them takes all of it. `the length of xs as a fixed` converts the length, and
+    `6.0 scaled by 2 to the power -1 as an integer` is 3. Only where the power is a phrase other than `the length
+    of X`, with a minus in front of it or without, does the conversion belong to the last value of that phrase: write
+    the scaling in parentheses there.
+- **Read back.** A phrase or a conversion beside an operator takes what this grammar gives it, where a reader may expect
+  more or less: `the absolute value of 3 minus 10` is -7. Such a clause is recorded as a READ-AS note, with parentheses
+  around what was taken together: `(the absolute value of 3) minus 10`. That is a compile note; it is not in the law.
+  A conversion inside a minus, a negation or an absolute value is not noted for that alone, since the other order gives
+  the same but for the sign of a zero and at the edge of a type: for the Int 0, `-x as a float` is -0.0. Nor is a
+  conversion to Fix or Float behind an operand that is converted to the same: in `x as a float divided by y as a float`
+  the other reading is TYPE (§11 item 43).
 
 ## 5. Types and static semantics
 
@@ -141,7 +167,13 @@ The types come from these rules:
 - **Literals.** An integer literal is Int (above 2^63−1 is `LITERAL-RANGE`). A decimal literal is Fix by default and
   Float after `Decimals are floats`.
   - Fix stores the nearest raw value, ties to even. Float stores the nearest binary64, ties to even.
+  - A text literal of more than 2^24 bytes, and a list literal of more than 2^24 items, are `LITERAL-RANGE` (§17).
+  - A decimal so small that 0.0 is stored, such as the Fix `0.0000000001`, is recorded as a STORED-AS-ZERO note.
   - An inexact literal is recorded as a LITERAL-ROUNDED note. That is a compile note; it is not in the law.
+  - A comma never groups digits, and a hyphen between numbers subtracts: in a list, `1,000` is the two items 1 and 0, and
+    `2026-12-24` is 1990. A number whose digits commas group in threes, with a fraction or without, and a date with its
+    year first or last and two digits each for its month and its day (`24-12-2026`, not `1-2-2026`) are recorded as a
+    NUMERAL-READ-APART note, a compile note too.
 - **Promotion.** An Int is promoted (a counted operation, §7) wherever it meets Fix or Float:
   - as one operand of `+ - * / max min`, a comparison, `=` or `!=`;
   - as a value stored into a Fix or Float variable, list item or append;
@@ -150,6 +182,8 @@ The types come from these rules:
   and `odd` take Int only. `zero`, `positive`, `negative`, `neg`, `abs` and `sqrt` take any number. `integer part of`
   takes Fix or Float and yields Int. `the binary exponent of` takes Float and yields Int; `scaled by 2 to the power`
   takes a Float on its left and an Int on its right and yields Float; neither promotes (§16).
+  - The root of an Int is an Int, rounded down (§8): the square root of 2 is 1, and that of 2.0 is not. Every root of
+    an Int is recorded as a WHOLE-ROOT note, a compile note that is not in the law.
 - **Equality.** `=`/`!=` also compare Bool with Bool and Text with Text.
 - **Concatenation.** `followed by` takes anything and yields Text.
 - **Conversions:**
@@ -184,7 +218,7 @@ procedure bodies. Claims are numbered 0, 1, … and musts 0, 1, … the same way
 - `PRIORITY-CYCLE` (the notwithstanding relation of one rule name has a cycle);
 - `NOTWITHSTANDING-TARGET` (a ref that is not a Define of the same name);
 - `CERTIFICATE-TARGET` (a certificate ref that is not an earlier, executed, non-procedure, non-define,
-  non-claim clause);
+  non-claim clause, or that holds the claim: §17);
 - `AGREEMENT-TARGET`;
 - `PREMISE-TARGET` (a premise that is not a claim clause; narrowed in §13 by DH-6: nor a definition);
 - `UNKNOWN-CLAUSE`;
@@ -203,7 +237,9 @@ A use of rule name R evaluates as follows, left to right, in clause order:
 4. If none remain, refuse `RULE-UNDEFINED`.
 5. Evaluate the values of the remaining Defines, in clause order, all of them before any comparison.
 6. If any later value is not equal to the first (`==` on its type, so Float NaN ≠ NaN), refuse `RULE-CONFLICT`.
-   Otherwise the result is the first value.
+   Otherwise the result is the first value. The Floats 0.0 and -0.0 are equal, so two Defines that differ only in the
+   sign of a zero do not conflict, and the first one's sign is taken. That is the only case in which the order of the
+   Defines shows in the value.
 
 A refusal inside a rule names the clause of the statement that used the rule.
 
@@ -287,10 +323,16 @@ scaleB; §16 gives their exact meaning, refusals included.
 
 ## 9. Identity
 
-- **text-seal:** sha256 of the canonical text.
+- **text-seal:** sha256 of the canonical text. Its free text is composed (NFC, §12) by the Unicode version of the Python
+  that runs the door: 16.0 where this repository's seals were made. By Unicode's own stability rule a later version
+  composes a character that an earlier one knew as before, so only a text with a character that one of two versions does
+  not know can have two text-seals. The law holds no composed text.
 - **law-seal:** sha256 of the law's bytes, which `src/orlog/sema.py` (`law_bytes`) defines.
   - The law is `orlog-law 0`, the decimals mode, then one line per clause in id order, with resolved typed literal
     values, variable ids and clause ids.
+  - The names of variables, rules and procedures are in it, but for the name of a For's counter: two loops that differ
+    in nothing else have one law-seal. A claim's premises and the clauses of an agreement stand in it by their labels in
+    whole numbers, a certificate's clause by its clause id.
   - Titles, notes, labels' spelling, check suffixes and the seal line are not in the law.
 - **Seal words:** the first 64 bits of the law-seal as four proquints (consonants `bdfghjklmnprstvz`, vowels `aiou`,
   pattern CVCVC per 16 bits, big-endian, joined by `-`).
@@ -360,7 +402,9 @@ changed to meet the reading, rather than the reading chosen to meet the implemen
 
 **§3 and §5: oracles and their targets**
 - **30.** A certificate target has a smaller clause id than the claim. It is not a To, Define, Decimals or claim
-  clause, and not absorbed. Clauses inside procedure bodies are allowed; their counters grow each run.
+  clause, and not absorbed. Clauses inside procedure bodies are allowed; their counters grow each run. It does not hold
+  the claim, as §17 item 2 says: it is neither a clause below which the claim stands, at any depth, nor an If or an
+  Unless in one of whose Otherwise clauses the claim stands, inline or in a block.
 - **31.** Agreement targets are earlier clauses. Ref clause and ref cost are 0 0.
 - **32.** A premise is a clause whose own statement is a claim. It may be later than the claim, or the claim itself.
 - **33.** A reference to no clause is UNKNOWN-CLAUSE, everywhere.
@@ -429,13 +473,41 @@ changed to meet the reading, rather than the reading chosen to meet the implemen
 - A literal opened by a straight `"` closes only at a straight `"`; typographic quotes inside it are its text (E9).
 - A literal opened by a typographic quote closes at U+201C, U+201D, U+201F or a straight `"`.
 - U+2033 is not a quote.
-- In code, any non-ASCII character outside the explicit typographic table is refused before any normalization (E17).
+- In code, any non-ASCII character outside the typographic table below is refused before any normalization (E17).
   NFC applies to free text only.
 - Inside literals and free text, these are refused:
   - format characters (category Cf) other than ZWJ and ZWNJ;
   - Hangul fillers;
   - line and paragraph separators (E19).
 - LITERAL-NOT-NFC is noted for literals only (E26).
+
+**The typographic table** (written out here on 2026-12-28; until then only `src/orlog/canon.py` held it). What the door
+does with one character. A code in capitals is a refusal; `kept` with one is a note; anything else is what the character
+is read as. The self-test compares every code point, in each of the three places, with the door.
+
+| characters | in code | in a text literal | in a Note or a Title |
+|---|---|---|---|
+| U+0009, the tab | a blank | `CONTROL-CHAR` | a blank |
+| U+0000–U+0008 U+000A–U+001F U+007F–U+009F, the other controls (a CR or an LF ends the line before this is asked) | `CONTROL-CHAR` | `CONTROL-CHAR` | `CONTROL-CHAR` |
+| U+2028 U+2029, the line and the paragraph separator | `NON-ASCII-CODE` | `CONTROL-CHAR` | `CONTROL-CHAR` |
+| U+00A0 U+1680 U+2000–U+200A U+202F U+205F U+3000, the other blanks | a blank | kept, `SPACE-IN-LITERAL` | a blank |
+| U+2800, the empty Braille pattern | `NON-ASCII-CODE` | kept, `SPACE-IN-LITERAL` | kept |
+| U+2018–U+201B U+2032, single quotes and the prime | `'` | kept | kept |
+| U+201C–U+201F, double quotes | `"` | kept, where they do not close it | kept |
+| U+2010 U+2011 U+2212, hyphens and the minus sign | `-` | kept | kept |
+| U+00D7 | `*` | kept | kept |
+| U+00F7 | `/` | kept | kept |
+| U+2264 | `<=` | kept | kept |
+| U+2265 | `>=` | kept | kept |
+| U+2260 | `!=` | kept | kept |
+| U+2013–U+2015, dashes | `DASH-AMBIGUOUS` | kept | kept |
+| U+061C U+200E U+200F U+202A–U+202E U+2066–U+2069, bidi controls | `BIDI-CONTROL` | `BIDI-CONTROL` | `BIDI-CONTROL` |
+| U+200C U+200D, the joiners | `INVISIBLE-CHAR` | kept, `JOINER-IN-LITERAL` | kept, `JOINER-IN-FREE-TEXT` |
+| U+00AD U+180E U+200B U+2060–U+2064 U+FEFF (which is taken away as the byte-order mark where the file begins with it) | `INVISIBLE-CHAR` | `INVISIBLE-CHAR` | `INVISIBLE-CHAR` |
+| U+115F U+1160 U+3164 U+FFA0, Hangul fillers | `NON-ASCII-CODE` | `INVISIBLE-CHAR` | `INVISIBLE-CHAR` |
+| every other character of category Cf | `NON-ASCII-CODE` | `INVISIBLE-CHAR` | `INVISIBLE-CHAR` |
+| U+034F U+17B4 U+17B5 U+180B–U+180D U+180F U+2065 U+FE00–U+FE0F U+FFF0–U+FFF8 U+E0000 U+E0002–U+E001F U+E0080–U+E0FFF, which show nothing of their own | `NON-ASCII-CODE` | kept, `INVISIBLE-IN-LITERAL` | kept |
+| every other character that is not ASCII, `§` aside | `NON-ASCII-CODE` | kept | kept |
 
 **Labels and procedures:**
 - A reference `§02` names `§2`: references and the label table use integer parts, so label spelling never reaches the
@@ -457,8 +529,11 @@ changed to meet the reading, rather than the reading chosen to meet the implemen
 - *Added 2026-10-25, after the foundations review (`research/roadmap-debate/`):*
   - Each arbitration runs in a folder of its own, removed after it, so arbitrations sharing a work folder cannot read
     each other's files. (Two programs arbitrated at once in one folder had produced false dissents.)
-  - The reference runs under a host budget of counted operations. Past it, the run is STOPPED-BY-HOST: the law said
-    nothing, so there is no receipt, no refusal, and no agreement or dissent. A backend's run is bounded by a wall
+  - The reference runs under a host budget of counted operations. The check is made immediately before each statement
+    is run, a statement in the body of a loop, a procedure or an If included, and nowhere else. If the count is past
+    the budget there, the run is STOPPED-BY-HOST: the law said nothing, so there is no receipt, no refusal, and no
+    agreement or dissent. Between one check and the next the budget bounds nothing: one Say over a chain of rules,
+    each using the one before it twice, may hold any number of operations. A backend's run is bounded by a wall
     clock, which depends on the host and is labelled so.
 
 ## 13. Amendments v0.3 (2026-10-25), settling the twin's second round (twin/probes/EXPECTED.md)
@@ -572,7 +647,8 @@ The self-test holds this table to the code: the set of codes it lists equals the
   Code changed in the reference, which used to: check a target before its index or its value; check a Define's
   references last; and stop typing `and`, `or`, `quotient` and `remainder` at the first operand of the wrong type.
   The differential run found these (below). No accepted program changes: only which of two faults is reported.
-- **LITERAL-RANGE** is static semantics (phase 6), not a reading of tokens (the twin's reading).
+- **LITERAL-RANGE** is static semantics (phase 6), not a reading of tokens (the twin's reading). Since §17 it is also
+  the code of a text and of a list written too long.
 - **Item 29, Append and Remove on a For counter, are `TYPE`.** A counter is an Int, not a list. `LOOP-VARIABLE`
   covers Set, Increase and Decrease.
 - **Item 47 both ways, and rules.** One name may not stand for a variable and a procedure, or for a rule and a
@@ -606,9 +682,12 @@ twin's third round found it. The results are in §14.)
 
 **PREMISE-TARGET, narrowed (DH-6, 2026-12-06: the owner's ruling DS-2 (a), adopted by his representation).** A
 premise names a claim's clause, as item 32 says, or a definition: a Let, a Set, an Increase or a Decrease, or a rule's
-Define. Any other clause is still `PREMISE-TARGET`, at the same point of phase 6 (a claim checks its premises last).
-A definition named as a premise is a declared leaf. It enters the claim's law statement by its clause id, as a claim
-premise does, so the claim's seal and any ratification of it sign it by name. It is not a claim: it is never
+Define. Any other clause is still `PREMISE-TARGET`, at the same point of phase 6 (a claim checks its premises last);
+an If is one, whatever it holds inline, so a Let or a Set is written in a block to be named.
+A definition named as a premise is a declared leaf. It enters the claim's law statement by its label in whole numbers,
+as a claim premise does, so the claim's seal and any ratification of it sign it by name. (*Corrected 2026-12-28:* this
+said "by its clause id", which the code never wrote. Where a nested clause stands before it, the two numbers differ:
+`given §2` is `(given 2)` in the law though the clause's id is 3.) It is not a claim: it is never
 evaluated, has no support of its own and grounds nothing by itself. Its one effect is in the court's rule R10, where a
 constant or rule definition so named counts as declared (DOCTRINE T12, limit 3). Code changed: `sema.py`. No text v0
 accepted changes: such a text names only claims as premises, and its law bytes are unchanged. A text v0 refused only
@@ -702,15 +781,17 @@ meets 125 probes as worked and 3 as settled (`python tests/compare_probes.py --d
 - Agreement on these samples is consistency between two readers of one text (§8 of DOCTRINE.md); it is not a proof
   that either reads the text rightly.
 
-## 16. Amendments v0.5 (proposed 2026-11-30): the binary exponent and scaling by a power of two
+## 16. Amendments v0.5 (2026-11-30): the binary exponent and scaling by a power of two
 
-Status: PROPOSED. It governs nothing until the owner merges it.
+Status: in force since 2026-11-30, when the owner merged it (8dfccc2). Until 2026-12-28 this line said PROPOSED.
 
 Two phrases give a law the pair IEEE 754-2019 §5.3.3 calls logB and scaleB, which C99 calls `ilogb` and `scalbn`.
-They add four reserved words. Over the texts measured, the 485 `.orl` files of the repository and the 3,361 frozen
-COMPAT-0 texts, neither phrase changes the meaning of an existing text: none of them uses any of the four words. Any
-other text that uses `binary`, `exponent`, `scaled` or `power` as a name was accepted before this amendment and is
-refused `SYNTAX` after it.
+They add four reserved words, `binary`, `exponent`, `scaled` and `power`, which are reserved as every other word of §2
+is: none of them can be the name of a variable or a rule (`SYNTAX`) or begin a procedure's name (`PROCEDURE-NAME`, §11
+items 20 and 21), while further on in a procedure's name it is a word like any other, as in `To turn power on, do the
+following`. Over the texts measured, the 485 `.orl` files of the repository and the 3,361 frozen COMPAT-0 texts, neither
+phrase changes the meaning of an existing text: none of them uses any of the four words. Any other text that has one of
+them in one of the two refused places was accepted before this amendment and is refused after it.
 
 1. **Syntax.** `the binary exponent of X` is a phrase: `phrase += "binary exponent of" unary` (§4). `X scaled by 2 to
    the power N` is a postfix form at the level of the conversions: `postfix += "scaled by 2 to the power" power`, with
@@ -748,16 +829,68 @@ refused `SYNTAX` after it.
 9. **The tree** (§14 item 7). Each phrase is one node over its written operands, in written order. For
    EXPRESSION-DEPTH, the power is an atom position, and a minus before it counts as a unary minus.
 
+## 17. Amendments v0.6 (2026-12-28): three refusals
+
+Status: by the owner's ruling NV-4 (a) of 2026-12-25; in force from the merge that brought this section into the file.
+
+Three kinds of text that ran before are refused when compiling. None of the 485 `.orl` files that the repository held
+before this section, and none of the 3,361 frozen COMPAT-0 texts, is refused by it. No new code is needed, and the law's
+bytes do not change.
+
+1. **A claim's parts stand in their written order.** The form is §3's: the condition, then at most one `by`, then at
+   most one `given` with all its references. A `by` after a `given`, and a second `given`, are `SYNTAX`, as a second
+   `by` is.
+   - `We claim that x is 1, given §1, by the owner.` is written `We claim that x is 1, by the owner, given §1.`, and
+     `given §1, given §2` is written `given §1 and §2`.
+   - The law holds the oracle first and then the premises, whatever their order in the text was. So a claim rewritten in
+     this way keeps its law statement, its seal and its ratifications.
+2. **A certificate does not name a clause that holds the claim** (§5, §11 item 30). Such a target is
+   `CERTIFICATE-TARGET`, checked where the other conditions on the target are.
+   - A clause *holds* a claim when the claim's own clause stands below it in the label tree, at any depth. An If, or an
+     Unless, holds a claim also when one of the Otherwise clauses that it absorbed is the claim's own clause (the claim
+     stands inline there) or holds it.
+   - The reason: a clause's cost counter grows when its statement ends (§7). A claim inside the statement asks for the
+     cost of a run that has not ended. The court read `CLAUSE NOT RUN` for a clause that was running or, from its second
+     run on, the cost of the runs before.
+   - A call needs no rule of its own. A claim in a procedure's body runs while the Perform and all that holds the
+     Perform are running, but a Perform stands after the whole definition (§5), so none of them is an earlier clause.
+   - A clause that does not hold the claim is a target as before: an earlier clause of the same block, or, for a claim
+     in an Otherwise, a clause inside an earlier arm. It need not have run: then its cost is 0, and the court reads
+     `CLAUSE NOT RUN`. (The word "executed" in §5 means a clause of a kind that §11 item 30 allows: no To, no Define,
+     no `Decimals are ...`, no claim, and no `Otherwise` that belongs to an `If` or an `Unless` before it. Whether the
+     run reaches it is not asked.)
+3. **A literal too long for any run is refused when compiling**, as `LITERAL-RANGE`.
+   - A list literal of more than 2^24 items. Its items are checked first, in written order, then their common type, then
+     their number. A Text or a list as an item is a fault of the common type (`TYPE`). The run's own bound is the same
+     (`LIST-TOO-LONG`, §7 and RUNTIME-SPEC §8), but a list literal never met it: the C program alone stopped, with no
+     receipt.
+   - `a list of N copies of V` is no literal: its number is computed, and the run alone refuses it.
+   - A text literal of more than 2^24 bytes, counted as §2 reads it (`""` is one byte). The reference refused it so
+     before this section, and no sentence said it. The name of a theorem (`by the theorem "…"`) is no text literal: it
+     never enters the run, and no bound is set on it.
+   - A list or a text of exactly 2^24 is accepted.
+
+The twin had the three before the reference did (`twin/NOTES-4.md`, `twin/REPORT-4.md`). Its 70 probes were worked by
+hand from this section, and the reference meets them all. The sentences here on calls, on an item's type, on `copies`
+and on a theorem's name were added after its report asked for them; the twin and the reference had taken each of them
+the same way.
+
 ## 10. What the canonical text is
 
 The door ([`src/orlog/canon.py`](src/orlog/canon.py)) maps raw bytes to canonical text and records every action as
 REPAIR, NOTE or REFUSE:
 - **Never changed:** text-literal contents.
-- **Repaired outside literals:** typographic variants (curly delimiters, NBSP, tab, U+2212, the hyphens U+2010 and
-  U+2011, U+00D7, U+00F7, ≤ ≥ ≠, a curly apostrophe in code), NFC in free text only (§12), line terminators, the BOM,
-  and trailing spaces and blank lines.
-- **Refused:** bytes that are not UTF-8, bidi controls, invisible characters in code, non-ASCII letters in code, and
-  ambiguous dashes.
+- **Repaired outside literals:** the blanks named in §12's table (the tab, NBSP and 15 others), line terminators, the
+  BOM, and trailing spaces and blank lines. In code alone: the typographic variants of that table (curly delimiters and
+  apostrophes, two hyphens, U+2212, U+00D7, U+00F7, ≤ ≥ ≠), which a Note and a Title keep. In free text alone: NFC
+  (§12).
+- **Noted, the bytes kept:** in a text literal, a joiner, text that is not in NFC, a blank other than U+0020
+  (SPACE-IN-LITERAL), and a character that shows nothing of its own, such as a variation selector
+  (INVISIBLE-IN-LITERAL); in free text, a joiner.
+- **Repaired, and noted too:** a U+201C that closes a literal another U+201C opened, as in a quotation inside curly
+  quotes (§12 reads it so): LEFT-QUOTE-CLOSES.
+- **Refused:** bytes that are not UTF-8, bidi controls, control characters, invisible characters, and in code non-ASCII
+  letters and ambiguous dashes (§12's table names them all).
 - The door is meant to be a retraction, canonical text passing through unchanged. That is DECLARED: the self-test
   checks idempotence on texts that needed repairs, and the red team's fuzz found no counterexample in 60,000 lines
   (`evidence/doorfuzz-60000-5.txt`).

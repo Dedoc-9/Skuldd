@@ -4012,3 +4012,152 @@ files.
 | `kernel/notes/LIMITATIONS.md` | 0e139152b85c4de19c3ede063087fcf808f18403b863d101739a87fc09ca9f7b | 1b3080f8cb10a4869ce1ba994788b62f624ee565ae2ad57f7ca1fa786ed9f123 |
 | `kernel/records/INDEX.md` | 744375599a2be91014e0554785a855a31a569c971bf10e2a30aa1039142d3194 | 0e2ca62a635a888dd1dbd636ba9579b5a2fdf029e8acb81c125a992bdbb35853 |
 | `tools/ci/tests/test_check_gate_log.py` | 6c0baec07aa9acac7639c3c97b7c4a90f6da1c690804f3a177ae4b99bff62db0 | 492e18bc2091ed159be2515a2b9aef1915e4d11f40dc30949a64414db9161871 |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit 8e41c08, the merge of its pull request #20 (2026-12-28)
+
+`orlog/` is now pinned at Ørlǫg's commit 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 (tree
+6ed48f36aebd3c8e785387b2148fb43b08beb3b3), as the dated note in `PROVENANCE.md` says. The commit follows the previous
+pin 13790fc by two merges, of the pull requests #19 and #20, and `orlog/` is now its tree, byte for byte: 36 files
+changed, 85 added, none removed, every file with mode 100644. Of the 85, 73 are probes of the twin's fourth round. The
+language gains three refusals when a text is compiled (`orlog/SPEC.md`, section 17); the reference, the three
+generators, the runtimes, the arbiter and the court change. No test of Ørlǫg ran in this tree for this commit; the
+consoles that came with the two are `orlog/evidence/probes4-first-run.txt` and `orlog/evidence/probes4-run.txt`.
+
+Row B100 of `BOUNDARIES.md` says that the drift check held on this pin here and has not run on GitHub yet;
+`kernel/records/rayline7/README.md` says that the law of the ray line has not run again since.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | aeb47c777b18657f505ee823e82c085a2b97cb922df4c9793c28cc0fd74ef48d | 60ee03e98d851f1936b1085b4e8a0594722935d1657300f1a1625d4f6e906b82 |
+| `PROVENANCE.md` | 0d18220b6c3aa83feeaa0c2dc85d7fced16f6b7667bd36015a7cb07f18354e61 | 9f7778398234710d87789808ea5a71dcf997abae1475f9867f1b3e04babdee53 |
+| `kernel/records/rayline7/README.md` | 5d34d5cd90f490f77f9a5975f49acf2f37591e5f4495a9049fcbc916534b38f6 | ec8998a0b1a7866eadf7a24c9e0f5cf3d9f8d070c88bc993181e5a86cf31ecf8 |
+
+## Drift classification (the re-pin of `orlog/` to 8e41c08) (2026-12-28)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to 8e41c08
+changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file), after its
+blob at 8e41c08. No other file of `orlog/` differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/.gitignore` | b340000c4564071ad7dd9448d8f2afa565c3c27d71f52b7edcf1e19b6c15b5ae | 6064f14a5ec60ea66104798519315e86fa32bd777c3a969c2732a0ee77e12444 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/AGENTS.md` | 3ff4716a6a928c5888aee403e9666d594bb163bdb09ea9950067ae6b1f427622 | 00b2c5f3c2acf6ec4bdd87797e75e969b480228b1409ef247b032e16cf869144 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/DOCTRINE.md` | c183d309180c3c20a4020a5a09b8e347dd1adc0e1bd7f0c4a54265940e84227b | a3d4252f9c9af054bb94c32d13abee72ded8980f6e1d60a50efb33fc46bd58b6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/ERRATA.md` | 0a1a90606cb44359fb9c8cc59af0d6594b58aa9cd263ee630c4424e1582467d5 | 4980718a21335ea4dfba3e0647a521f481a5341ccd9cf972c24e481aabfe8005 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/README.md` | 9ce3b9f3cd79e474e7169e653698c33b250001b766a147bdebb02674b50ba0d3 | eadd779029cdc860400c70dd30089f8472d850cd612f3760483ad695285a177d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/RUNTIME-SPEC.md` | 055679ce28aa14ffe227df54d49e8293854c44fb8c90139113358b1b9408db9c | 7a7a9315580ae2ee04cf7bae8405f9eb26efeae28a9bf18417f9d18bdc96b403 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/SPEC.md` | 3cd50c552032a9da9cf7f173fa0ede8069d2e288db690ec7197c7d1b805a86f1 | 5ba4ee5c773ef01903b4128b3497705ed53351729284e91add08a943ee2c04a9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/STATUS.md` | a9543fbeef45bdfcc5410650e80c8a218b2421f813a4be8550ef2148c2bf50df | ba0d8f304418b0e281bbc3bd806bd8a5db5386d06ee46be82ca64928b9b85e36 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/evidence/probes4-first-run.txt` | absent | f0ff5bde89b3f1bc91bfb5f3a8032d2a701f0828e1497e57e35a4507f4e949b5 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/evidence/probes4-run.txt` | absent | 9dcd3bf2372ffbb8c01c53c40d432f397be78680dfa0ec798c3a6e1ff46d92ff | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/orl.py` | b28718e8bb746a622f2c14146f73b9b6a153e9044df36f3728a8eb9b6510368a | de84b3421e818dc91294d09d10c1fae874ae71513da8820ed23aa83da2774b03 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/logb-scaleb/PRIOR-ART.md` | cc239126a3437cdef2f70cd23af84978175afef86d70017a53e229062622c4d6 | 13068e784cd8d84a0b4ac33687276c1c6974cec0d650afc68178456550d6496e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/logb-scaleb/README.md` | c4f8449622710a29fac5712980481056a3fd92e246df4946a54935ad4af18a5a | e6bcfbe98cfc61f1c686e5e1d48c31db32df1d9f0b646021811168ddbe29cdd7 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/rust-core/LAW-FORMAT-0-DRAFT-10.md` | absent | 0ecfd98f9f4b207d61d0d025a336f9319a7b1ed8e4539a5eacb8c2b6173a397d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/rust-core/gen_worked_10.py` | absent | 04c6a4c3122998dfce780b98a30a0677ea2c096fddde3d1769eaf7546b4087fb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/rust-core/worked-examples-10.md` | absent | 6b4784b84b998c416ec4a42af165f6ad147069d9db6fb3087574e4215d39edb8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/rt_c/NOTES.md` | 228612a15e709104975390cd429c6bb8bc3b5fef6197b76c3bd7bafac372282a | e3f6d90521266acd2ade15f7d55e6cebd7a15242d4847abc9794e30676913f47 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/rt_c/orlog_rt.h` | 77b485d23d95b346548d415fcbd0d19627871fa1ab5c019a6c1bf2eb3c44e866 | c48e6997c1eb72d53d25dec1771039b90bfca2029899392577a2902f71ec492b | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/rt_rs/NOTES.md` | 8b4a6fcb3da311e7b5a361f9069b02a428594a79fcffd012888f7475f507b02d | 47b3907b4fb86be589520ca7a9fc39a0e3f37cc7259096ed7258508de27c18e8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/arbiter.py` | a13479df2582e5bcc373696b1d692dfe37a052d1c92652ff5acca581aaea84ce | 695fbce64f36f5b6495465c72e2c3d7f6c82c839912eef87c19776196325ba58 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/canon.py` | f69a227ce372aa3898893993ea70d67b5cfda95fc235e8d1e456778d85eb6a24 | 1ae2377290048e90e4099319cc199958a2258b6c67fd6ae5aca679a60b0c6199 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/court.py` | 44a9b81e25d6a24155c0bcb081fcc3d851704a66569b4ed38fc695e36b3b3455 | 1bb7ca18b071dc1c3ccbe30d1d6ce53d0a3747852a602a7b609c22f7bee16ad5 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/front.py` | f826228f2fdb703c1001de21190008dc622c3de53932e942637af478616adafd | fc71687434ff9004ff67c22f935548e9ea84725b426a9b741b0aadc7a3aa4895 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/gen_c.py` | 57ca24a16731c22308eca8d9143deffdd66038eebfbc0568cea90b68df79023a | 726727c17266d0f316845f97cbe58a830dbc5019b550e9f17f6a952bf07e9fe9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/gen_py.py` | 4da95ce53172719bad1c004ed963b5475395f9daefecb4c9117de4c14fafb697 | 17f0c731ae9407f73f48ecda11dd2cb043ef9e9b6138d67a124cbd9230da8bff | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/gen_rs.py` | 92e32cd2139332d1af537ce4a6a4f8d5e1b6766d1daeeee832b8c0d0903a68ca | 331fea760ca315bed10b1234ff0dc16dd319df2c463ef9d7a816022a82068620 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/interp.py` | 042a8eb19922110f97a7a6f76403d3bc3a4b480ce2288ac4097fd7f612677d75 | b229cfdfde466a023d8f001fd91c7cc49ddd67fefe54d8dd60d08601f322e102 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/lower.py` | c91a3a4e8b38bb17dffe5f21e16a28b997ba2875af824b115600622c8f61761f | 5668dc9ebc1ebfb87eadf8da96943def3c0aae28af7296936678d80f0a66c4a8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/rt_py.py` | edad8bdca8da601417ef068a4be95223e62c3ff0f8a1d9fa6fb90c6f478fc9e8 | 9bf40d84b3273931a618d7d4f923fae225998380ea1a82679f2caddf3a22bb25 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/sema.py` | 4f080aa7db3bb2558c83891cc7565fb1634e69ef108891c73b4e9d9ccbbfe060 | 66ac2d35335634c1616a0b8a9176624a981ef2ebf18045e1da1662ec2f1ff373 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/slice.py` | 8276e47733bcfa705c0822dc40885a3b8e0250a39e8a1dc79402410bc3159a16 | d59c2043528d54668ffdc46b2a92bb745dcaf6801a3dc2898535f07ebc64c5a8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/syntax.py` | 5a89c3c1faf7839ad26c60e91721c67b60e3c3e90ef36a8da5e6fde76f361636 | 208e41982844aa84aecd3ba235340439ff08ecfc3d8f5bfb4b13e1826b5e6b8a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/verify_chain.py` | dbeda384a9f029c37a1bc20f4ea8e0d203cd8fe2765b79859571d5495862fbcf | 2aca90cfac31905f311be1349611c77358b857396c1ffc20b663e748c816f7db | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/compare_probes.py` | 55d5e141e67d41a69a449f214dd7843b6c65414abb49b1ef2668e885469207fd | 49c0d87b10b77fdcbaebd563cc2ea0435dea266d19dc6492340f77dae6546827 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/compat/README.md` | de434b91e69f2a6054a95bd987261e6671f44fed0187afdc6b25afc2c6e4a5d8 | 30db44487c8d66f369c9a1b6bf34c73943d6b25729a75d3301396cf65c0f6063 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/dh6_programs.py` | ff289783ca5fc84f39af794c7d3163035bff45369b86b9baea8964685c00767b | 24f15955e8e8d72f50c0f2c034ce793ca0cd8894917932b326601fce509079e6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/e21_text_leak.py` | absent | a569b37024fe602bf08be48d69523d8af59507ac05717b424b197e3d00b38d3a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/race_arbiter.py` | 70bc7d3e8aa3a08cdea31e66bbe71838ceca0988e32f5ee93ff9e2dcc40bf8f0 | 6d0b28b189bb0e6662fe8cc3573543a56273f47346d141997eced2a28025d380 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/random_laws.py` | absent | ea138414b7459dca3a93ed9f78d49f80e70b2144dbb253d219bee93f3c6ffcee | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/selftest.py` | f5596683ab2fdd32c2eede6e6abc692e3dfac6ae8f0c76cc2dfee966e29830f1 | e8af27fe20fcd63e28707c35a7e0579c139737aaad9d20d139e655914f0bfdea | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tools/observe/observe.py` | 5f4b6a03cd4a1fa8caf04265b104978eaf66026f3bcca35a0d956a9c0a4e6659 | aa745792e0308b2e16d50a8bce397731c6a426245af5546108d71bb3655e7587 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/NOTES-4.md` | absent | 31b833f8ce1279a063b526c3bf39e872b4f81bce0c5d10098ffeeed2e37db392 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/REPORT-4.md` | absent | c1b7ad99e3e8b4f502c536b46eb29e4b9a0ad118863e99f68621ca6840a84e98 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/bound4.py` | absent | ab9d1442110fcb230a7cd172c31d040c281573f081997947e79b27391138eb32 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/make_probes4.py` | absent | a0a03bf357324e539f7a18fa16af9ebecc516cb4fc83527942caf713f0ace82a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/plants4.py` | absent | c8a5162f100e5348bb11563468faf64efb7633f45b3bcdd32ad50d8fa1ac09f2 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probe_run.py` | 7169913e7d7d03a4553a7a439d88881406e1551e62a95f67e02aa44b5b5950c2 | e85c8b93da3764a72f531639199e3c877a0a30bd49368001605dd5e710d949e5 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/EXPECTED.md` | absent | 5f540e187df50a7b03127077f8d1700538c406da099797ded3ba30034f4203f6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-agreement-then-given.orl` | absent | 649ccdc041ef9035b093395528d71fb98adee22daec512f60407097d93a4625f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-by-then-given.orl` | absent | c2c7078c301d3893674eebf6ab6ab0c610f58b3ba1b93c5863d4214c5cd41e02 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-and-and.orl` | absent | c8952c914cca733245f7c5131b7930c135286df79a36bc1c15dfe449014dba46 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-and-given.orl` | absent | 022a43a98da8436933a538678d58978cee6e39a3f2ca02676230c7fe3893c398 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-and.orl` | absent | 7f9237bde7ca73ff085e8239f1b32b7b7d88b279ad64000431b3f0d59abe1f96 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-comma-and.orl` | absent | ab1a34938310ab8f5479387dcea6b3ef5abffa21e6b38d85a790918885f2720a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-commas-and.orl` | absent | 6d42b4442f3b3d6434a0aaf7145067b7cea5bb76276f2d816f820536578514ca | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-commas.orl` | absent | 8ab5b505e0b4c995caf9ca50c3fee06f422b0f923dc8663900352c9a342a559f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-then-by.orl` | absent | f65ef7ab2011b1929674d81615a357b578b8dffa306f513a2e3b601a44eeb3c4 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-inline-else-right-order.orl` | absent | df9936e56355502d5e995919738e4672a1f69e5ef4632691ef3428db620ee100 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-inline-if-wrong-order.orl` | absent | cbecf3dbc4a9071ce6dd8d476f60a07343dcc06d39672514b2abc401db0517b1 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-inline-then-right-order.orl` | absent | 882c85a002bf3feb0aaad0fe6c7cbcf71b67d867101508af56ce8630964b73eb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-lex-before-order.orl` | absent | a2065c337b3d11181fd9f2af59996b937dc54e29e18dd048e369d530ec57f928 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-nesting-before-order.orl` | absent | 55fcc679f626cd788b175ceffda942fa32be06e5675302a2b2808677c136c218 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-later-nesting.orl` | absent | 9a3aa644130b6a46d77b4972e19af85a0704842738b18046f3fb79b25f46aa24 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-shape.orl` | absent | 311c88b96a4f03f7169e47230568765cee0e03c4b2a757133e5d5a27bcd657d6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-static.orl` | absent | f324713403c474b79fe547cddfcf341374fb8abf82831de6a926c5c1816dac75 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-tree.orl` | absent | dab53cebe277933965ba4367b060583fcda43e0996a81c4a9477a18803eda246 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-unknown-call.orl` | absent | be193e3eefdd71209c96f6c59daac57a269d1e82690d25b6611b1d79d10f3330 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-otherwise-wrong-order.orl` | absent | 92d858650d4450fdcbcf01b89fb3dc87f53d0463bc9f95bb0e72bb0e8483ca99 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-parts-inside-a-name.orl` | absent | db08da64a5b5ad848d354ae834f9be1bb4b10798a40aba5f51f8db8f9e0e38ae | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-procedure-wrong-order.orl` | absent | 9ec5e2ea83e033c929913e18c3cf8f507727828a5b95649b8f6574acb60b13ac | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-second-by.orl` | absent | 6931e5ea33da0efa37795db932768dbde645f59b6ebab4988cd3b0287386643b | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-tree-62-right-order.orl` | absent | 184018e82330c210e71e6843b162019896f48f56277f36466a4baced5120a2aa | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-tree-63-right-order.orl` | absent | 0a1204fe83805e9af6083436452f0a8bd0d8cf06af5212f327018c0249ffcdba | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-two-givens.orl` | absent | 8a73612865093fe108126c055088e3e8318c34f899d7b37567550c92d2107b9f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-after-the-while.orl` | absent | 5f5df09a1004ea72a07848e393704beea8e577bbf4fa725b0fae11de10438000 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-agreement-of-the-holder.orl` | absent | 5dbba339666b00653336e33a144ec602e10ebabf0741246abdce707563f5484a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-before-cycle-and-seal.orl` | absent | d18ec661e6db70905656685472a7097f24757850bc046d4784113acbb28cb0a9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-behind-the-chain.orl` | absent | 99450d6440a6b29a238a73d9ab678121eb19d4b6ccfdce681eead43a74360694 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-chain-in-an-earlier-arm.orl` | absent | 0aa104e680962eae0273551c994f4fca5b4c8afe05646d76d16763d1dd893108 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-condition-first.orl` | absent | 0172405f544e4791892ed705e0760b5bd41aa6968bbb1248afd55cd3a0c3511e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-define-place-first.orl` | absent | 002cec3725080499f13914e0f74cbbe6a4924a67fa07fbd16801e5f51bd8a04b | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-arm-earlier-turn.orl` | absent | 2725d894c926a57ebb46b0847671f82e94b4b8c3d03feba40126da96e366bb86 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-fault-first.orl` | absent | dada45193566d1fd0fd5435857deed25a689e58e5ad82bd5f9db98d01495742e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-in-the-block.orl` | absent | 8d99d03ea06ea3e4e6420ea3d5951503e310b88c3f0585db06e33fe8a7d70890 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-in-the-otherwise.orl` | absent | a7b630d5812cb9ad0c429ce9bc8af7184c681912cedbccd10aa7df57ae8ea3ee | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-block-deep.orl` | absent | 782037e6af8d82d1154997238c268a125f5593b70efb496de0484e1122f587d4 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-block.orl` | absent | f6848afb13c7c15233e8de8cf9b338622269e9ca96e32f5d2e99931c763edd0a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-if-inline.orl` | absent | db87bad41155c07e4ed10195b4391e4be19a004cc23397761ba86c1939001480 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-inline.orl` | absent | e4ff7880bce571fc7319a2814207c2a640ee9c818ba94e9e2d8b2518ba71da9f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-for-holds.orl` | absent | 2913575dbede74045ce5b3f00951f2e6dab3785b5e13db2d8ce4e434bfb3147d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-if-holds.orl` | absent | b4905bf2795cbe210e7c970385e6a69602994cb31017b6723468930f1328bbfc | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-inline-in-an-if-below.orl` | absent | 24386b527d63952b210dc38d278f98838fd2b7e13483f2e5ac499040a9514e75 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-inside-an-earlier-arm.orl` | absent | 003f5542e4eb4f0e0a88d35f6f920e45fc81c175cc4f54ff05e11789a8024fed | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-later-fault-second.orl` | absent | 5dadd0a6cae53412030200d4cf6ad179014dd3d49591a96cff18446f8e0d4f1f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-names-its-otherwise.orl` | absent | 356a8eb3a46d68acb30b297c47b1205053f36905676e694d6e37a4f62cbf8faf | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-names-the-call-round-it.orl` | absent | 7d7ae6ddc429af3bc1476aae5f6eeace5ac7693e44ae26f7e6e9610a79b72709 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-names-the-call.orl` | absent | d65580eb57f29e7c283b88c07b90723cec215c22894a0adc0e7baa1c12747c10 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-own-clause.orl` | absent | 50a200b1959bda3f5ef0df7f8605e7f5853389eb551e87880350a5d44bf0f94f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-procedure-called-in-a-loop.orl` | absent | f584e5b275389ec5de24618505c30b89d035a06947fec8a9e368c4569a33055d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-procedure-earlier.orl` | absent | bc6c0126e57263bea207ef397791dcd6320495ab6c6753ada722b92686917682 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-procedure-loop-holds.orl` | absent | b8a7d4f0900bdb0e6dc08752450c38f4898f286732a2c53eebd08a4fec5401cb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-target-before-premise.orl` | absent | 0f94f80b29dfef865e8e66af8e6b716af1285bcfed1dd49a397ade0930a92d7c | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-target-has-inline-claim.orl` | absent | d8ad94181872109ae863b2759403a7557fe008357ee53f66ec63b8154eec5041 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-target-holds-another.orl` | absent | 4202511983448497c2166318d8c75ccde626ea8824545a2f4eeeb5ba25adbabc | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-the-chain-beside-unless.orl` | absent | cbbb4fae45444f8eede821026f7ea0a2a134d969d281bcc4626ae05a1f75c05a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-the-chain-beside.orl` | absent | 0383765ddd3e82b60f33daaac03693d98c3f680a407d4c11ec37a46d15e3edeb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-third-arm.orl` | absent | 5dab734830ea487e35cfd48488a647f689f3904bcc362f6c3216d1bb3dacc466 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-three-levels-up.orl` | absent | 40a2bca81914c4293b411c62fa920f425739e4b3db2e1cc1364bdf34e09d9aac | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-to-holds.orl` | absent | 2ddf049c82fdca101a07b9a913e59cbbdf8632ca574ce07f70b6b4f5690bcbc9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-unless-else-block.orl` | absent | d7ee6625773f4dbc5e57b0d83fded1d3df9790abfc313b7be5e1307dca9a9deb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-unless-else-inline.orl` | absent | d415773f13ad6c7f9dba9fa294053d2a2cf33e56d0332a4e282785645a1a9bf6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-unless-holds.orl` | absent | 4fec32aab3c6ad35b0ba7ee3351dc9e3d58a8c86be2cfd2450abcc7606694ccb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-while-holds.orl` | absent | 2cb232a917d4c2ac60c397ea411cd6abb3800f539e768500a6c9caae89c0ac2e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-copies-over-not-run.orl` | absent | 1297202aa0bf96679292e8351a42b8b3d11e4bc24dc5833ec3d6161e7ad7ed77 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-copies-over-the-bound.orl` | absent | 8e8122a329c428de4f59ec2e25e43f6f0ac4573f9af4bec76af309be976eb662 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-item-order.orl` | absent | f083bc512f856cb97cb8f4484a93c0e73a1bb8a177dcff2065117d77bba6b1ef | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-items-then-type.orl` | absent | babd31c383423998972b6b4154923287a04dc09ebf11680cb5bc4e2a87ce10dd | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-text-item-first.orl` | absent | aeed1b39e741b910316486565726bc4f36851460953b419154dce62604e1330d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/expected.json` | absent | eda183923a3b5f48950787b2a665d46c22a41026baa7eb7fa237636558334d65 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/manifest.json` | absent | 4bde6f6091045c40f3cbfa062d8f816dbb7c58a3597886558e595b8321cad18c | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/twin.py` | bc796c1021934325d5823ddf18ee7a5111f428cc123555e1b3b6f7d08cb28541 | f88d9efa54b7bdfca65836fbece356b10161b8a002f5d1eb46f038226e3c9a82 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |

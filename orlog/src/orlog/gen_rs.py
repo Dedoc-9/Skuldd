@@ -1,7 +1,7 @@
 """Three-address code -> one self-contained Rust program (runtime pasted at the top)."""
 import struct
 
-from .lower import REFUSING
+from .lower import REFUSING, parts, temp_scopes
 
 TAGR = {"int": "b'I'", "fix": "b'X'", "float": "b'F'", "bool": "b'B'"}
 RTYPE = {"int": "i64", "fix": "i64", "float": "f64", "bool": "bool", "text": "Vec<u8>", "u64": "u64"}
@@ -37,6 +37,11 @@ def rlit(t, v):
     if t == "text":
         return "b\"%s\".to_vec()" % rbytes(v)
     raise ValueError(t)
+
+
+def rslot(e, v):
+    """A list item as its 64-bit slot, written as a constant (Rt::f_bits of a float; a literal is never a NaN)."""
+    return rint(struct.unpack("<q", struct.pack("<d", v))[0] if e == "float" else int(v))
 
 
 def default(t):
@@ -82,7 +87,19 @@ class RsGen:
 
     def block(self, d, instrs):
         for ins in instrs:
-            self.ins(d, ins)
+            if ins[0] == "tmark":           # a statement is a block: what it made is dropped at its end (E21)
+                self.w(d, "{")
+                d += 1
+                self.declare(d, self.scopes.get(ins[1], ()))
+            elif ins[0] == "trelease":
+                d -= 1
+                self.w(d, "}")
+            else:
+                self.ins(d, ins)
+
+    def declare(self, d, temps):
+        for name, t in temps:
+            self.w(d, "let mut %s: %s = %s;" % (name, rtype(t), default(t)))
 
     def ins(self, d, ins):
         op = ins[0]
@@ -90,10 +107,17 @@ class RsGen:
             self.w(d, "rt.ops += 1;")
         elif op == "ops":
             self.w(d, "rt.ops += %d;" % ins[1])
+        elif op == "const" and isinstance(ins[2], tuple):       # a list of written values: a table of its own
+            e, vals = ins[2][1], ins[3]
+            self.w(d, "{")
+            self.w(d + 1, "static ORL_TABLE: [i64; %d] = [" % len(vals))
+            for i in range(0, len(vals), 4):
+                self.w(d + 2, "".join(rslot(e, v) + "," for v in vals[i:i + 4]))
+            self.w(d + 1, "];")
+            self.w(d + 1, "%s = ORL_TABLE.to_vec();" % ins[1])
+            self.w(d, "}")
         elif op == "const":
             self.w(d, "%s = %s;" % (ins[1], rlit(ins[2], ins[3])))
-        elif op in ("tmark", "trelease"):
-            pass                        # the C backend's temp stack (E21); Rust owns its texts by value
         elif op == "read":
             vi = ins[2]
             if isinstance(vi.type, tuple) or vi.type == "text":
@@ -275,8 +299,8 @@ class RsGen:
         self.w(0, "%s {" % sig)
         for vid, t in sorted(f.locals.items()):
             self.w(1, "let mut v%d: %s = %s;" % (vid, rtype(t), default(t)))
-        for name, t in f.temps:
-            self.w(1, "let mut %s: %s = %s;" % (name, rtype(t), default(t)))
+        self.scopes = temp_scopes(f)
+        self.declare(1, self.scopes.get(None, ()))
         self.block(1, f.body)
         self.w(0, "}")
         self.w(0, "")
@@ -308,7 +332,18 @@ class RsGen:
             self.emit_fn(f, "fn %s(st: &mut St, rt: &mut Rt, clause: u32) -> %s" % (f.name, rtype(f.ret)))
         for c, f in low.procs:
             self.emit_fn(f, "fn %s(st: &mut St, rt: &mut Rt)" % f.name)
-        self.emit_fn(low.main, "fn orl_main(st: &mut St, rt: &mut Rt)")
+        main = parts(low.main)
+        for f in main if len(main) > 1 else ():
+            self.w(0, "#[inline(never)]")           # a compiler folds a function with one caller back into it
+            self.emit_fn(f, "fn %s(st: &mut St, rt: &mut Rt)" % f.name)
+        if len(main) > 1:
+            self.w(0, "fn orl_main(st: &mut St, rt: &mut Rt) {")
+            for f in main:
+                self.w(1, "%s(st, rt);" % f.name)
+            self.w(0, "}")
+            self.w(0, "")
+        else:
+            self.emit_fn(low.main, "fn orl_main(st: &mut St, rt: &mut Rt)")
         self.w(0, "fn main() {")
         self.w(1, "let mut rt = Rt::init(\"rust\", \"%s\", \"%s\", &ORL_CLAIM_CLAUSE);" % (comp.law_seal, comp.text_seal))
         self.w(1, "let mut st = St::new();")

@@ -1,0 +1,4 @@
+§1 Let n be 0.
+§2 While n is less than 2, at most 5 times, do the following.
+§2.1 Increase n by 1.
+§2.2 We claim that true, by the certificate of §2.
