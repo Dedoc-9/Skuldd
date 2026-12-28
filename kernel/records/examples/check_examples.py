@@ -71,9 +71,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COQ, FLOCQ = '8.20.1', '40201'
 AXIOMS = {'ClassicalDedekindReals.sig_not_dec', 'ClassicalDedekindReals.sig_forall_dec',
           'FunctionalExtensionality.functional_extensionality_dep', 'Classical_Prop.classic'}
+# Declare Scope only names a set of notations (mulhi128/PC_W32_Contract.v has one); every other Declare is refused.
 PROOF_WORDS = re.compile(r'\b(Lemma|Theorem|Corollary|Proposition|Fact|Remark|Property|Example|Goal|Proof|Qed|Defined|'
                          r'Save|Admitted|Obligations?|Instance|Axioms?|Parameters?|Conjectures?|Hypothes[ie]s|'
-                         r'Variables?|Declare)\b')
+                         r'Variables?|Declare(?!\s+Scope\b))\b')
 AXIOM_WORDS = re.compile(r'\b(Axioms?|Parameters?|Conjectures?|Hypothes[ie]s|Variables?|Context|Admitted|admit|'
                          r'give_up|Unset|bypass_check|Primitive|Symbols?|Rewrite\s+Rules?|Declare|Load|Redirect)\b')
 HELPERS = {'Numbers'}

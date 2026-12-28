@@ -3939,3 +3939,31 @@ folders. The workflow is a judge file. The step has not run on GitHub yet (NOT_M
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `.github/workflows/mathkernel-linux.yml` | 23921f7a67781c191068ab32dfbcac4a3289492ee64b1bce4b8a8421db816739 | 5e0edb046263da81945160f32887117931aec8f091e68c5f8873cf3d52d1ae87 |
+
+## Plain examples for two more statement files (2026-12-28)
+
+- `kernel/records/examples/Ex_SFX_IEEE.v` and `Ex_MULHI128.v`: facts about written-out numbers, which Coq derives from
+  the statements of `sf64c` and `mulhi128` alone, such as 0.1 + 0.2 = 0.30000000000000004; `EXAMPLES.md`: the same in
+  words; `plants.json`: 17 wrong statements and three wrong numbers, which must be refused, and why eight other
+  statement files have no example of their own yet;
+- `check_examples.py` there: it refused every file of definitions that holds the word `Declare`; now `Declare Scope`,
+  which only names a set of notations, passes, and every other form is refused as before;
+- `console-3.txt`: a whole run; `tools/ci/EXAMPLES.txt`: the two files, so that CI compiles them on every push.
+
+What ran, on one host: the examples' own check, 656 facts and 833 of 833 rows; and CI's own check of the same files,
+39 of 39 rows (MEASURED).
+
+| New file | sha256 |
+|---|---|
+| `kernel/hardening/runs/check_examples-run5-console.txt` | df9c71c1927e0a4def10abef961cd68daaef01be63b9e6a89e11e6eceaff988f |
+| `kernel/records/examples/Ex_MULHI128.v` | ea21cf79a1d626efb39c43527507858fbab4603b4895c20959d92eef7a31de18 |
+| `kernel/records/examples/Ex_SFX_IEEE.v` | c2e0e2707b9b147133e436a3079992e16d1763742bc1b04c7b5a0627a9e37286 |
+| `kernel/records/examples/console-3.txt` | 0fedcfded38064529f6d44426be3af186ef64f1a0d4845872a4acb0284c63ff3 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `kernel/records/examples/EXAMPLES.md` | 56fbc4274d91f3b24c6ea2d4aa97f0cb7e1a26f158797999136331fbef9978e5 | ea7d47a6f9652406902db0101c9e549a56fd29617b76d0a78a153b2f7c99e21f |
+| `kernel/records/examples/SHA256.txt` | 3ff419e29a07089d1fd0252423ae523db48a402882c8d7cbd48588fbfb7a982e | 762decb329044e4273865d98920be123cdf894af1c2936d81da6b4b948360713 |
+| `kernel/records/examples/check_examples.py` | 8206fb387610807b8818d519cbed86089622e34614418fb53e7ecba71072cfde | 2ab695afd7a7d6681e10ac5db61da38cf3687ef36cb43b31098dc31695505e49 |
+| `kernel/records/examples/plants.json` | c2bcedcfe9f16ab1128d125753253d35e8ebfdf96891f4673c88974373d2a910 | bb4e5e5fcc5e65cc7523e245bb820a595cfeb5f0fbef11c111713ee224af37a2 |
+| `tools/ci/EXAMPLES.txt` | cf0a9950cd45bb459f3dafb7fe186fbc8730c1dc6f532afb666c83b9a8f7e940 | 2818b44076f4560e1e90e1b88b79abe469814e4dd4ecc34ac1af247490b1a5a9 |

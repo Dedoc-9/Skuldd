@@ -3,11 +3,13 @@
 
 This project has functions for the 32-bit numbers of computers: floor and ceiling, square root, length, e^x, logarithm,
 sine and cosine. Each has a statement about its answers, such as "for every 32-bit number from 0 up, the computed square
-root is the 32-bit number nearest to the exact one". A few more statements are about whole numbers and tables. Coq, a
+root is the 32-bit number nearest to the exact one". A few more statements are about whole numbers and tables, and
+about program texts. Coq, a
 program that checks proofs, has accepted a proof of each (`THEOREMS.md` lists them).
 
 But a statement can be true and say nothing: "everyone in this room who is four metres tall speaks Latin". So each file
-`Ex_<NAME>.v` here takes one file of statements, never a proof, and lets Coq derive plain facts from it. If the
+`Ex_<NAME>.v` here takes one file of statements, never a proof, and lets Coq derive plain facts from it (eight files of
+statements have none yet; `plants.json` says why). If the
 statement said nothing, the file would not compile. This page tells some of the facts in words.
 
 ## One example from beginning to end
@@ -135,6 +137,21 @@ SIN32 and COS32 take the angle in radians. All others take it in turns: 1 is a f
   if a number does not fit its room or a shift goes too far. They never stop, whatever the 32 bits of the input, and
   they give the answer of `crq`: at 1/4 the sine 1 and the cosine 0.
 
+## Program texts that Coq printed
+
+- **SFX_IEEE** (`sf64c`): add, subtract, multiply, divide, square root and comparison of 64-bit numbers, in steps on
+  32-bit words, as one C text. Coq reads that text by a meaning written down in the folder. By it 0.1 + 0.2 is
+  0.30000000000000004, not 0.3, as the standard IEEE 754 wants it; 1/0 is +infinity, 0.1 * 3 is the same as 0.1 + 0.2,
+  and the square root of -2 is the NaN. That a C compiler reads the text in the same way is not shown.
+- **SFX_PRINTED** (`sf64c`, facts in `Ex_SFX_IEEE.v`): the text is what a printer in Coq gives for the program: 21,860
+  characters.
+- **MULHI128** (`mulhi128`): the upper half of the product of two whole numbers of 128 bits, as one program and as its
+  texts in C, Rust, Python and Orlog. For 10^38 times 10^38 all five give 29387358770557187699218413430556141945. That a
+  compiler or an interpreter reads a text in the same way is not shown.
+
+Eight more statement files have no examples of their own yet: seven about steps inside these results (those of `sf64`,
+`SFX_Statement.v` and `PC_Mulhi_Statement.v`), and that of `sf64f`.
+
 ## Finite tables
 
 "Mod p" means: the remainder on division by p.
@@ -171,6 +188,6 @@ python3 -B check_examples.py --docker skuldd-coq --jobs 6
 
 Whole runs took 9 to 20 minutes on one host (REPORTED: no file here gives the time). A run prints one row for each check
 and a last line, `EXAMPLES HELD` or `EXAMPLES FAILED`; the head of the script explains the rows and the files beside it.
-`console-2.txt` is a whole run with `--jobs 6 --why`: 610 facts, 764 rows (a 42, b 41, c 433, d 135, e 81, f 32), made
-in another image with the same versions; `console-1.txt` is one from before RSQRT32CR and RAISE32 came in. In the image
-built above the check has not been run yet.
+`console-3.txt` is a whole run with `--jobs 6 --why`: 656 facts, 833 rows (a 45, b 44, c 472, d 152, e 86, f 34), made
+in another image with the same versions; `console-2.txt` is one from before SFX_IEEE and MULHI128 came in,
+`console-1.txt` one from before RSQRT32CR and RAISE32. In the image built above the check has not been run yet.
