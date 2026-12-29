@@ -1,0 +1,4 @@
+§1 Let xs be the list 3, 1, 2.
+§2 Say the sum of the items of xs.
+§3 Say the sum of the items of the xs as a float.
+§4 Say the sum of the items of xs plus the length of xs.

@@ -99,3 +99,9 @@ parent is d0c14c9, the merge of its pull request #19 (repairs to the runtimes, t
 documents), whose first parent is the previous pin 13790fc. Since 13790fc the two change 36 files and add 85, none
 removed. Each is now its blob at 8e41c08, byte for byte, listed with its sha256 before and after in
 `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.
+
+Re-pin 2026-12-29: `orlog/` pinned at commit f3de27853d5e58ea2107611423624f6e79fa8da6, tree 6fc0ec596538a10dcb5da8301505c7c6c61bd0ec.
+Ørlǫg's commit f3de278 is the merge of its pull request #21 (section 18 of its specification: five sentences, and values
+handed to a procedure or a rule) into its main, whose first parent is the previous pin 8e41c08. Since 8e41c08 it
+changes 31 files and adds 244, none removed. Each is now its blob at f3de278, byte for byte, listed with its sha256
+before and after in `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.

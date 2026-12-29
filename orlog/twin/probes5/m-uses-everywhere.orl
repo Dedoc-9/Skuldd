@@ -1,0 +1,5 @@
+§1 Define low of n as n minus 1.
+§2 Define high of m as m plus 1.
+§3 For each i from the low of 3 to the high of 3, say i.
+§4 Say the list the low of 1, the high of 1 and 3.
+§5 Say a list of the high of 1 copies of the low of 2.

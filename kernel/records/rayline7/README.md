@@ -101,8 +101,9 @@ folder and their sha256. In these records they are:
 
 The law ran again on a plain copy of this repository's `orlog/` as it then was (the language pinned at
 d1cf4aa8ab5c81cb0fcf7679fa8b7268e2b861a6; the law first ran at 0748ada, and has not run again since the re-pins of
-2026-12-25 and 2026-12-28; the first changed the arbiter's way of building and starting programs, and tests; the
-second changes the compiler, the generators, the runtimes and the court too), by `tools/s8_law.py run3` in scratch,
+2026-12-25, 2026-12-28 and 2026-12-29; the first changed the arbiter's way of building and starting programs, and
+tests; the second and the third change the compiler, the generators, the runtimes and the court too), by
+`tools/s8_law.py run3` in scratch,
 one job on this host under a 5 GB memory cap (MEASURED, `consoles/s8-law-console-run3.txt`: `LAW8 HELD: 7 of 7`):
 
 - the law-writer writes the recorded law again, byte for byte; the model prints its 128 lines;

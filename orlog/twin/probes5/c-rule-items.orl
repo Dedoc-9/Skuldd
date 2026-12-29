@@ -1,0 +1,6 @@
+§1 Define items of n as n times 2.
+§2 Say the sum of (the items of 3) and 4.
+§3 Say the sum of items of 3 and 4.
+§4 Say the product of the items of 3 and 4.
+§5 Let xs be the list 1, 2.
+§6 Say the sum of the items of xs.

@@ -1,0 +1,2 @@
+§1 Let xs be the list 1.
+§2 Set item 1 of xs to 1 if true, otherwise 2.

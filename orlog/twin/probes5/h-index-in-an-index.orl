@@ -1,0 +1,3 @@
+§1 Let n be 2.
+§2 Let xs be the list 3, 1, 2.
+§3 Say item the larger of item n of xs and n of xs.

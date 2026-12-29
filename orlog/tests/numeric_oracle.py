@@ -375,6 +375,43 @@ def fmt_f(a):
     return ("-" if u[1] else "") + _point(u[2], -u[3])  # the sign bit decides, so -0.0 prints '-0.0'
 
 
+# E to N decimals (SPEC section 18.5), as its item 4 says it: the decimal digits, zeros added behind them, N of them
+# kept behind the point; if the next digit is 5 or more, one is added to the last digit kept, with its carries. The
+# reference and the three runtimes round a ratio of whole numbers instead, and never see a digit before they round.
+def _keep(negative, whole, frac, n):
+    frac = frac + "0" * (n + 1)
+    kept, up = list(whole + frac[:n]), frac[n] in "56789"
+    k = len(kept) - 1
+    while up and k >= 0:
+        up = kept[k] == "9"
+        kept[k] = "0" if up else DIGITS[DIGITS.index(kept[k]) + 1]
+        k -= 1
+    text = ("1" if up else "") + "".join(kept)
+    sign = "-" if negative and text.strip("0") else ""
+    return sign + text[:-n] + "." + text[-n:]
+
+
+def i_places(a, n): return _keep(a < 0, fmt_i(-a if a < 0 else a), "", n)
+def x_places(a, n): return _keep(a < 0, *_point(-a if a < 0 else a, 32).split("."), n)
+
+
+def f_places(a, n):
+    u = unpack(a)
+    if u[0] in ("nan", "inf"):
+        raise Refused("NOT-FINITE")
+    return _keep(u[1], *_point(u[2], -u[3]).split("."), n)
+
+
+def q_places(a, b, n):
+    """The quotient by long division, digit by digit."""
+    whole, rest = divmod(abs(a), abs(b))
+    frac = ""
+    for _ in range(n + 1):
+        d, rest = divmod(rest * 10, abs(b))
+        frac += DIGITS[d]
+    return _keep((a < 0) != (b < 0), fmt_i(whole), frac, n)
+
+
 # ------------------------------------------------------------------------------------------------ the vector ops
 # op -> (function, the tag its result is written with)
 OPS = {
@@ -390,6 +427,7 @@ OPS = {
     "f_sqrt": (f_sqrt, "f"), "f_lt": (f_lt, "b"), "f_eq": (f_eq, "b"), "f_trunc": (f_trunc, "i"),
     "f_round": (f_round, "i"), "f_to_x": (f_to_x, "x"), "f_from_i": (f_from_i, "f"),
     "fmt_i": (fmt_i, "s"), "fmt_x": (fmt_x, "s"), "fmt_f": (fmt_f, "s"),
+    "i_places": (i_places, "s"), "x_places": (x_places, "s"), "f_places": (f_places, "s"), "q_places": (q_places, "s"),
 }
 
 

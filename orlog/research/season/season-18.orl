@@ -1,0 +1,47 @@
+Title: A season for 19 squads that every machine works out for itself.
+Note: In round t, squad i meets squad t minus i, counted round the circle; the squad that would meet itself rests.
+Note: The kind of place is the cubic class of i minus j modulo 19: 0, 1 or 2. It is the same from both sides.
+Note: Any two squads get the same kind of place in 5 or 7 of the 19 rounds, a day of rest counted as kind 0.
+§1 Let n be 19.
+§2 Let place be a list of n copies of 0.
+§3 Let step be 1.
+§4 For each k from 0 to 17, do the following.
+§4.1 Set item (step plus 1) of place to k modulo 3.
+§4.2 Set step to (2 times step) modulo n.
+§5 We claim that step is 1.
+§6 Define the turn of e as (e plus 2 times n) modulo n.
+§7 Define the kind of gap as item (1 plus the turn of gap) of place.
+§8 Let met be a list of 361 copies of 0.
+§9 Let shared be a list of 57 copies of 0.
+§10 For each i from 0 to 18, do the following.
+§10.1 Let home be 0.
+§10.2 Let visits be a list of 3 copies of 0.
+§10.3 For each t from 0 to 18, do the following.
+§10.3.1 Let j be the turn of (t minus i).
+§10.3.2 If j is not i, do the following.
+§10.3.2.1 We claim that the turn of (t minus j) is i.
+§10.3.2.2 We claim that the kind of (i minus j) is the kind of (j minus i).
+§10.3.2.3 Increase item (1 plus the kind of (i minus j)) of visits by 1.
+§10.3.2.4 Increase item (1 plus 3 times t plus the kind of (i minus j)) of shared by 1.
+§10.3.2.5 Increase item (n times i plus j plus 1) of met by 1.
+§10.3.2.6 If the turn of (i minus j) is at most 9, increase home by 1.
+§10.4 We claim that home is 9.
+§10.5 For each visit in visits, we claim that visit is 6.
+§10.6 We claim that the sum of the items of visits is n minus 1.
+§11 For each entry in shared, we claim that entry is 6.
+§12 To compare the squads with a and b, do the following.
+§12.1 We claim that item (n times a plus b plus 1) of met is 1.
+§12.2 Let alike be 0.
+§12.3 For each u from 0 to 18, do the following.
+§12.3.1 Let same be 1 if the kind of (2 times a minus u) is the kind of (2 times b minus u), otherwise 0.
+§12.3.2 Increase alike by same.
+§12.4 We claim that alike is 5 or alike is 7.
+§13 For each one from 0 to 18, do the following.
+§13.1 For each two from 0 to 18, do the following.
+§13.1.1 If one is not two, compare the squads with a: one and b: two.
+§14 To tell the day with day and squad, do the following.
+§14.1 Let other be the turn of (day minus squad).
+§14.2 Let side be "at home" if the turn of (squad minus other) is at most 9, otherwise "away".
+§14.3 If other is squad, say "Round " followed by day followed by ": squad " followed by squad followed by " rests.".
+§14.4 Otherwise, say "Round " followed by day followed by ": squad " followed by squad followed by " meets squad " followed by other followed by ", " followed by side followed by ", place " followed by the kind of (squad minus other) followed by ".".
+§15 For each date from 0 to 18, tell the day with day: date and squad: 5.

@@ -1,0 +1,20 @@
+# command: PYTHONHASHSEED=0 PYTHONUTF8=1 python -B research/rust-core/depth_probe_18.py
+# tree: 8e41c08 plus SPEC §18 before its first commit; Windows, CPython 3.14.5; 2026-12-29; exit 0
+# MEASURED through the front end only: a search, a lower bound by a witness, never ESTABLISHED
+  a Let, a case's condition                   90  (open, levels 23, chain 13)
+  a Let, a case's value                       89  (open, levels 23, chain 14)
+  a Set of a Fix, a condition                 90  (open, levels 23, chain 13)
+  a Set of a Fix, a condition of an Int       89  (uses, levels 21, chain 37)
+  a Set of a Fix, a whole number's case       90  (open, levels 22, chain 15)
+  a Set of a Fix, the last value              89  (open, levels 22, chain 15)
+  the condition, in an If's arm               91  (open, levels 22, chain 13)
+  the case, in an If's arm                    90  (uses, levels 21, chain 37)
+  the condition, in a loop's statement        90  (open, levels 22, chain 13)
+  a call's value, promoted                    88  (uses, levels 21, chain 39)
+  a call's value, in an If's arm              90  (open, levels 22, chain 15)
+  a call's value, in a loop's statement       89  (open, levels 22, chain 15)
+  a use's value, promoted                     87  (open, levels 20, chain 19)
+  a number with decimals, in an If's arm      90  (open, levels 23, chain 13)
+  a quotient with decimals, in an If's arm    88  (uses, levels 21, chain 37)
+  a Define's proviso                          89  (open, levels 23, chain 13)
+SPEC §18: the deepest law line met is 91, in the condition, in an If's arm (open); W14(c) is 91

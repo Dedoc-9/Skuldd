@@ -1,0 +1,6110 @@
+{
+ "a-bounds": {
+  "basis": "\u00a718.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.1 items 2, 3",
+   "point 4"
+  ],
+  "ops": 11,
+  "output": "[2, 3]\n",
+  "output_bytes": 7,
+  "output_sha256": "ffe49be4516a8b9709cd0a351d523f89e21f09e82b932ddcf08d85b22db2c60e",
+  "shown": [
+   "A 1 #0 = []",
+   "A 2 #1 = 2",
+   "P 2 #0 gets 2",
+   "A 2 #1 = 3",
+   "P 2 #0 gets 3",
+   "S 4 says [2, 3]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000003"
+   ],
+   [
+    "S",
+    4,
+    "5b322c20335d0a"
+   ]
+  ],
+  "what": "bounds that are worked out once; a loop with no turn; the counter's name used again",
+  "work": "Let 1, the list 1. For 1, plus 1, larger 1, two turns of 1 and Append 1: 7. The second For 1, no turn. Say 1. 2+7+1+1."
+ },
+ "a-bounds-are-sums": {
+  "added": "the second pass over \u00a718: the grammar's E misleads here, and no case showed it",
+  "basis": "\u00a73, \u00a718.5",
+  "items": [
+   "18.5 item 1",
+   "\u00a73",
+   "point 4"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comparison as the upper bound",
+  "work": "\u00a73: the bounds are sums, and 18.5 item 1 counts them among the places below a part, though \u00a718's grammar writes E, an expression. Read so, `2 is 2` would be the bound, and TYPE."
+ },
+ "a-children": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 1"
+  ],
+  "refused": "UNEXPECTED-CHILDREN",
+  "what": "a clause below the loop with a statement",
+  "work": "the form has no children."
+ },
+ "a-claim-inline": {
+  "basis": "\u00a718.1",
+  "claims": [
+   "claim 0 2 2 2 2 1 1",
+   "claim 1 3 1 1 0 2 7"
+  ],
+  "events": 6,
+  "items": [
+   "18.1 item 2",
+   "\u00a711 item 30",
+   "point 9"
+  ],
+  "ops": 9,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 3",
+   "A 2 #1 = 1",
+   "C 2 claim 0 holds",
+   "A 2 #1 = 2",
+   "C 2 claim 0 holds",
+   "C 3 claim 1 holds"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000003"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "C",
+    2,
+    "0000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "C",
+    2,
+    "0000000001"
+   ],
+   [
+    "C",
+    3,
+    "0000000101"
+   ]
+  ],
+  "what": "a claim as the statement; then a certificate that names the loop",
+  "work": "Let 1. For 1; a turn 1, claim 1, comparison 1: 1+6 = 7, which is the loop's cost counter. The last claim 1. The first claim's own clause is the loop (2): evaluated twice at cost 1 each. The loop is an earlier clause for \u00a73 and holds another claim, not that one."
+ },
+ "a-claim-own-loop": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 2",
+   "\u00a711 item 30",
+   "point 9"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "the claim in the loop names the loop itself",
+  "work": "the claim's own clause is \u00a71, which is not earlier than itself."
+ },
+ "a-counter-read-only": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 2",
+   "\u00a75"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "the statement changes the counter",
+  "work": "the counter is read-only in S as in a block."
+ },
+ "a-inline-otherwise": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 1",
+   "point 7"
+  ],
+  "refused": "SYNTAX",
+  "what": "the If's `; otherwise` behind the statement",
+  "work": "the form ends with S."
+ },
+ "a-let-counter": {
+  "added": "its plant was noticed for another reason only",
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 2",
+   "\u00a75",
+   "point 11"
+  ],
+  "refused": "REDECLARED",
+  "what": "the statement declares the counter's name",
+  "work": "S's scope lies inside the counter's, where i is visible."
+ },
+ "a-let-each-turn": {
+  "basis": "\u00a718.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.1 item 2",
+   "point 11"
+  ],
+  "ops": 9,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 1 #1 = 2",
+   "A 1 #0 = 2",
+   "A 1 #1 = 4",
+   "A 2 #2 = 5",
+   "A 3 #3 = 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000004"
+   ],
+   [
+    "A",
+    2,
+    "00000002490000000000000005"
+   ],
+   [
+    "A",
+    3,
+    "00000003490000000000000005"
+   ]
+  ],
+  "what": "a Let as the statement; both names are free behind the clause",
+  "work": "For 1; a turn 1, Let 1, times 1: 2 times 3; then two Lets: 1+6+2. Numbers: i 0, y 1 (one number for all turns), y 2, i 3."
+ },
+ "a-loop-in-if": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 1",
+   "\u00a73",
+   "point 8"
+  ],
+  "refused": "SYNTAX",
+  "what": "the loop itself where an inline statement is asked for",
+  "work": "\u00a73's list of inline statements has no loop, and \u00a718 adds none."
+ },
+ "a-must-fails": {
+  "basis": "\u00a718.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.1 item 2",
+   "point 10"
+  ],
+  "ops": 8,
+  "output": "0\n",
+  "output_bytes": 2,
+  "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "shown": [
+   "S 1 says 0",
+   "A 2 #0 = 1",
+   "M 2 must 0 holds",
+   "A 2 #0 = 2",
+   "M 2 must 0 fails",
+   "R 2 MUST-FAILED"
+  ],
+  "status": "REFUSED MUST-FAILED 2",
+  "trace": [
+   [
+    "S",
+    1,
+    "300a"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000001"
+   ],
+   [
+    "M",
+    2,
+    "0000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "M",
+    2,
+    "0000000000"
+   ],
+   [
+    "R",
+    2,
+    "4d5553542d4641494c4544"
+   ]
+  ],
+  "what": "the statement refuses in the second turn",
+  "work": "Say 1; For 1; two turns of 1, must 1, comparison 1. Refusal and events name the loop's clause."
+ },
+ "a-nested": {
+  "basis": "\u00a718.1",
+  "claims": [],
+  "events": 12,
+  "items": [
+   "18.1 item 2",
+   "point 10"
+  ],
+  "ops": 25,
+  "output": "11\n12\n22\n1\n2\n",
+  "output_bytes": 13,
+  "output_sha256": "d068db7ee44fc7de1d6e60050a362defb90fa6456f1e2d42b09f81aa544fbbde",
+  "shown": [
+   "A 4 #1 = 1",
+   "A 5 #2 = 1",
+   "S 5 says 11",
+   "A 5 #2 = 2",
+   "S 5 says 12",
+   "A 4 #1 = 2",
+   "A 5 #2 = 2",
+   "S 5 says 22",
+   "A 2 #0 = 1",
+   "S 2 says 1",
+   "A 2 #0 = 2",
+   "S 2 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    4,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000002490000000000000001"
+   ],
+   [
+    "S",
+    5,
+    "31310a"
+   ],
+   [
+    "A",
+    5,
+    "00000002490000000000000002"
+   ],
+   [
+    "S",
+    5,
+    "31320a"
+   ],
+   [
+    "A",
+    4,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    5,
+    "00000002490000000000000002"
+   ],
+   [
+    "S",
+    5,
+    "32320a"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ]
+  ],
+  "what": "the form in a procedure, in a loop in an If, and called from an Otherwise",
+  "work": "\u00a72's arm 1, \u00a72.1 1; i=1: 1, the inner loop 1, two turns of 1, Say 1, times 1, plus 1: 10; i=2: 1, 1, 4: 6. That is 18. \u00a73's arm 1. The call 1, its loop 1, two turns of 2: 6. Clause ids: \u00a71.1 2, \u00a72.1 4, \u00a72.1.1 5. Numbers: i 0 (in the procedure), i 1, j 2."
+ },
+ "a-nesting-16": {
+  "basis": "\u00a718.1, \u00a712",
+  "claims": [],
+  "events": 17,
+  "items": [
+   "18.1 item 3",
+   "\u00a712"
+  ],
+  "ops": 33,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 2 #1 = 1",
+   "A 3 #2 = 1",
+   "A 4 #3 = 1",
+   "A 5 #4 = 1",
+   "A 6 #5 = 1",
+   "A 7 #6 = 1",
+   "A 8 #7 = 1",
+   "A 9 #8 = 1",
+   "A 10 #9 = 1",
+   "A 11 #10 = 1",
+   "A 12 #11 = 1",
+   "A 13 #12 = 1",
+   "A 14 #13 = 1",
+   "A 15 #14 = 1",
+   "A 16 #15 = 1",
+   "S 16 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000001"
+   ],
+   [
+    "A",
+    4,
+    "00000003490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000004490000000000000001"
+   ],
+   [
+    "A",
+    6,
+    "00000005490000000000000001"
+   ],
+   [
+    "A",
+    7,
+    "00000006490000000000000001"
+   ],
+   [
+    "A",
+    8,
+    "00000007490000000000000001"
+   ],
+   [
+    "A",
+    9,
+    "00000008490000000000000001"
+   ],
+   [
+    "A",
+    10,
+    "00000009490000000000000001"
+   ],
+   [
+    "A",
+    11,
+    "0000000a490000000000000001"
+   ],
+   [
+    "A",
+    12,
+    "0000000b490000000000000001"
+   ],
+   [
+    "A",
+    13,
+    "0000000c490000000000000001"
+   ],
+   [
+    "A",
+    14,
+    "0000000d490000000000000001"
+   ],
+   [
+    "A",
+    15,
+    "0000000e490000000000000001"
+   ],
+   [
+    "A",
+    16,
+    "0000000f490000000000000001"
+   ],
+   [
+    "S",
+    16,
+    "310a"
+   ]
+  ],
+  "what": "the form as the sixteenth loop",
+  "work": "16 loops of one turn, 2 each, and the Say 1. Sixteen are allowed."
+ },
+ "a-nesting-17": {
+  "basis": "\u00a718.1, \u00a712",
+  "items": [
+   "18.1 item 3",
+   "\u00a712",
+   "\u00a714 item 8",
+   "point 12"
+  ],
+  "refused": "LOOP-NESTING",
+  "what": "the form as the seventeenth loop, its first bound an unknown name",
+  "work": "the loop's place is checked before its bounds."
+ },
+ "a-order-bound-first": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 3",
+   "point 12"
+  ],
+  "refused": "TYPE",
+  "what": "a bound that is no Int, a counter that is visible already, an unknown name in S",
+  "work": "A, B, the counter, S: B is the first fault."
+ },
+ "a-order-counter-before-s": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 3",
+   "point 12"
+  ],
+  "refused": "REDECLARED",
+  "what": "the same with good bounds",
+  "work": "the counter before S."
+ },
+ "a-plain": {
+  "basis": "\u00a718.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.1 items 1, 2"
+  ],
+  "ops": 7,
+  "output": "1\n2\n3\n",
+  "output_bytes": 6,
+  "output_sha256": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+  "shown": [
+   "A 1 #0 = 1",
+   "S 1 says 1",
+   "A 1 #0 = 2",
+   "S 1 says 2",
+   "A 1 #0 = 3",
+   "S 1 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    1,
+    "310a"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    1,
+    "320a"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000003"
+   ],
+   [
+    "S",
+    1,
+    "330a"
+   ]
+  ],
+  "what": "the plain case",
+  "work": "the For 1; a turn 1 and its Say 1: 3 times 2. All events name the loop's clause."
+ },
+ "a-then": {
+  "basis": "\u00a718.1",
+  "items": [
+   "18.1 item 1",
+   "point 6"
+  ],
+  "refused": "SYNTAX",
+  "what": "the If's `then` before the statement",
+  "work": "the form has no `then`; as a reserved word it begins no call either."
+ },
+ "a-tree-62": {
+  "basis": "\u00a718.1, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.1 item 3",
+   "point 13"
+  ],
+  "ops": 64,
+  "output": "62\n",
+  "output_bytes": 3,
+  "output_sha256": "606b7d0891b4db74edb21c241c302f298bf6ca4a6158deca6b58c15c950ab5f2",
+  "shown": [
+   "A 1 #0 = 1",
+   "S 1 says 62"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    1,
+    "36320a"
+   ]
+  ],
+  "what": "a statement whose expression is 62 levels deep",
+  "work": "the loop is level 1, S 2, the 62 terms 62 more: 64, allowed. For 1, turn 1, Say 1, 61 additions."
+ },
+ "a-tree-63": {
+  "basis": "\u00a718.1, \u00a713",
+  "items": [
+   "18.1 item 3",
+   "point 13"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one term more",
+  "work": "65 levels."
+ },
+ "a-unknown-procedure": {
+  "added": "the second pass over \u00a718: whoever walks over the inline statements has to know S",
+  "basis": "\u00a718.1, \u00a713",
+  "items": [
+   "18.1 item 1",
+   "\u00a713",
+   "point 12"
+  ],
+  "refused": "UNKNOWN-PROCEDURE",
+  "what": "an unknown procedure as the statement, behind an unknown bound",
+  "work": "UNKNOWN-PROCEDURE is phase 3, over every statement of a clause, S too; UNDECLARED is phase 6."
+ },
+ "b-append-to-item": {
+  "basis": "\u00a718.2, \u00a713",
+  "items": [
+   "18.2 item 2",
+   "\u00a713",
+   "point 17"
+  ],
+  "refused": "TYPE",
+  "what": "the statement appends to the item",
+  "work": "\u00a713's ruling on a counter: Append and Remove on it are TYPE, not LOOP-VARIABLE."
+ },
+ "b-block": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.2 items 1, 2, 4"
+  ],
+  "ops": 16,
+  "output": "5.0\n1.0\n",
+  "output_bytes": 8,
+  "output_sha256": "b5beff477547f2009a59c76c47a25dde819eb21494549c8bd9b6395f5fa926fa",
+  "shown": [
+   "A 1 #0 = [5/2, 1/2] fixed",
+   "A 2 #1 = 5/2 fixed",
+   "A 3 #2 = 5.0 fixed",
+   "S 4 says 5.0",
+   "A 2 #1 = 1/2 fixed",
+   "A 3 #2 = 1.0 fixed",
+   "S 4 says 1.0",
+   "A 5 #3 = []"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c580000000200000002800000000000000080000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001580000000280000000"
+   ],
+   [
+    "A",
+    3,
+    "00000002580000000500000000"
+   ],
+   [
+    "S",
+    4,
+    "352e300a"
+   ],
+   [
+    "A",
+    2,
+    "00000001580000000080000000"
+   ],
+   [
+    "A",
+    3,
+    "00000002580000000100000000"
+   ],
+   [
+    "S",
+    4,
+    "312e300a"
+   ],
+   [
+    "A",
+    5,
+    "000000034c4900000000"
+   ]
+  ],
+  "what": "with a block, `the` before both names, over Fix; then over an empty list",
+  "work": "Let 2. The loop 1; an item 1, Let 1, the 2 promoted 1, times 1, Say 1: 11. Let 2. The empty loop 1. Sum 16. x has the items' type."
+ },
+ "b-children": {
+  "added": "the second pass over \u00a718: only the loop of 18.1 had this case",
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 1"
+  ],
+  "refused": "UNEXPECTED-CHILDREN",
+  "what": "a clause below the loop with a statement",
+  "work": "\"the second none\"."
+ },
+ "b-empty-block": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 1"
+  ],
+  "refused": "EMPTY-BLOCK",
+  "what": "`do the following` with nothing below",
+  "work": "the first form must have children."
+ },
+ "b-floats": {
+  "added": "the last look over the list of cases: no loop over Floats",
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.2 items 2, 4"
+  ],
+  "ops": 9,
+  "output": "1.5\n2.0\n",
+  "output_bytes": 8,
+  "output_sha256": "5f6a7dfc3c2886839bf2eca9c1010e642187cc00fa1f4a7812650d55ad9c8aeb",
+  "shown": [
+   "A 1 #0 = [1.5, 2.0] float",
+   "A 2 #1 = 1.5 float",
+   "S 2 says 1.5",
+   "A 2 #1 = 2.0 float",
+   "S 2 says 2.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c46000000023ff80000000000004000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001463ff8000000000000"
+   ],
+   [
+    "S",
+    2,
+    "312e350a"
+   ],
+   [
+    "A",
+    2,
+    "00000001464000000000000000"
+   ],
+   [
+    "S",
+    2,
+    "322e300a"
+   ]
+  ],
+  "what": "over Floats",
+  "work": "Let 1, two conversions, the list 1; the loop 1, an item 1, Say 1: 4 + 1 + 2 times 2."
+ },
+ "b-in-from": {
+  "basis": "\u00a73",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.2 item 1",
+   "\u00a73",
+   "point 14"
+  ],
+  "ops": 5,
+  "output": "1\n2\n",
+  "output_bytes": 4,
+  "output_sha256": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "shown": [
+   "A 1 #0 = 1",
+   "S 2 says 1",
+   "A 1 #0 = 2",
+   "S 2 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ]
+  ],
+  "what": "a text of today: a counter named `in`",
+  "work": "the word after X is `from`: the loop of \u00a73. For 1, two turns of 2."
+ },
+ "b-list-before-name": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 3",
+   "point 18"
+  ],
+  "refused": "UNDECLARED",
+  "what": "the item's name visible already, the list unknown",
+  "work": "L is checked before X, though X is written first."
+ },
+ "b-literal-list": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 1",
+   "point 15"
+  ],
+  "refused": "SYNTAX",
+  "what": "a list literal where the list's name is asked for",
+  "work": "L is a name; `list` is reserved."
+ },
+ "b-name-before-body": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 3",
+   "point 18"
+  ],
+  "refused": "REDECLARED",
+  "what": "the list's own name as the item's, and an unknown name in S",
+  "work": "L is good; then X; S comes last."
+ },
+ "b-names-in": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.2 item 1",
+   "point 14"
+  ],
+  "ops": 12,
+  "output": "4\n5\n7\n",
+  "output_bytes": 6,
+  "output_sha256": "6d8dab54e97b15a64e00134c75f63514abdb25c521b41db08c4f5356acd2befc",
+  "shown": [
+   "A 1 #0 = [4, 5]",
+   "A 2 #1 = 4",
+   "S 2 says 4",
+   "A 2 #1 = 5",
+   "S 2 says 5",
+   "A 3 #2 = [7]",
+   "A 4 #3 = 7",
+   "S 4 says 7"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000040000000000000005"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000004"
+   ],
+   [
+    "S",
+    2,
+    "340a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000005"
+   ],
+   [
+    "S",
+    2,
+    "350a"
+   ],
+   [
+    "A",
+    3,
+    "000000024c49000000010000000000000007"
+   ],
+   [
+    "A",
+    4,
+    "00000003490000000000000007"
+   ],
+   [
+    "S",
+    4,
+    "370a"
+   ]
+  ],
+  "what": "`in` as the name of the item, then as the name of the list",
+  "work": "no word becomes reserved; the word after X decides. Let 2, loop 1+4, Let 2, loop 1+2."
+ },
+ "b-nesting-17": {
+  "basis": "\u00a718.2, \u00a712",
+  "items": [
+   "18.2 items 1, 3",
+   "\u00a712"
+  ],
+  "refused": "LOOP-NESTING",
+  "what": "the seventeenth loop, over an unknown list; the first of the sixteen round it goes over a list too",
+  "work": "a loop over a list counts like any other, round others and inside them, and its place is checked before L."
+ },
+ "b-plain": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 12,
+  "items": [
+   "18.2 items 1, 2, 4"
+  ],
+  "ops": 18,
+  "output": "3\n1\n2\nfalse\ntrue\n",
+  "output_bytes": 17,
+  "output_sha256": "4e1604dd33d56ac1db94e85f473a5f7b4418aa86eb02547304fad9c984d8f664",
+  "shown": [
+   "A 1 #0 = [3, 1, 2]",
+   "A 2 #1 = 3",
+   "S 2 says 3",
+   "A 2 #1 = 1",
+   "S 2 says 1",
+   "A 2 #1 = 2",
+   "S 2 says 2",
+   "A 3 #2 = true, false",
+   "A 4 #3 = true",
+   "S 4 says false",
+   "A 4 #3 = false",
+   "S 4 says true"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000003000000000000000300000000000000010000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "330a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ],
+   [
+    "A",
+    3,
+    "000000024c42000000020100"
+   ],
+   [
+    "A",
+    4,
+    "000000034201"
+   ],
+   [
+    "S",
+    4,
+    "66616c73650a"
+   ],
+   [
+    "A",
+    4,
+    "000000034200"
+   ],
+   [
+    "S",
+    4,
+    "747275650a"
+   ]
+  ],
+  "what": "with a statement, over whole numbers and over truth values",
+  "work": "Let 1, the list 1. The loop 1, an item 1 and its Say 1: 7. Let 2. The loop 1, an item 1, Say 1, not 1: 7. Sum 18."
+ },
+ "b-read-only": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 2",
+   "18.10",
+   "point 17"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "the statement increases the item",
+  "work": "X is as a counter is."
+ },
+ "b-refusal": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.2 item 4",
+   "point 20"
+  ],
+  "ops": 9,
+  "output": "2\n",
+  "output_bytes": 2,
+  "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+  "shown": [
+   "A 1 #0 = [3, 0]",
+   "A 2 #1 = 3",
+   "S 2 says 2",
+   "A 2 #1 = 0",
+   "R 2 DIVISION-BY-ZERO"
+  ],
+  "status": "REFUSED DIVISION-BY-ZERO 2",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000030000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000000"
+   ],
+   [
+    "R",
+    2,
+    "4449564953494f4e2d42592d5a45524f"
+   ]
+  ],
+  "what": "the statement refuses at the second item",
+  "work": "Let 2; the loop 1; two items of 1, Say 1, division 1. The refusal names the loop's clause."
+ },
+ "b-rule-name": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 3",
+   "point 19"
+  ],
+  "refused": "UNDECLARED",
+  "what": "a rule's name as the list",
+  "work": "a rule is no variable (\u00a713, item 48)."
+ },
+ "b-snapshot-append": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.2 item 2",
+   "point 16"
+  ],
+  "ops": 10,
+  "output": "[1, 2, 10, 20]\n",
+  "output_bytes": 15,
+  "output_sha256": "54531141dbf1b8b8d91985140ec85b8064d4fa9774b62289a91d81310ca1c26a",
+  "shown": [
+   "A 1 #0 = [1, 2]",
+   "A 2 #1 = 1",
+   "P 2 #0 gets 10",
+   "A 2 #1 = 2",
+   "P 2 #0 gets 20",
+   "S 3 says [1, 2, 10, 20]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "P",
+    2,
+    "0000000049000000000000000a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000014"
+   ],
+   [
+    "S",
+    3,
+    "5b312c20322c2031302c2032305d0a"
+   ]
+  ],
+  "what": "the body appends to the list",
+  "work": "Let 2; the loop 1, two items of 1, Append 1, times 1: 7; Say 1. The appended items do not come."
+ },
+ "b-snapshot-remove": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.2 item 2",
+   "point 16"
+  ],
+  "ops": 11,
+  "output": "0\n",
+  "output_bytes": 2,
+  "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "shown": [
+   "A 1 #0 = [1, 2, 3]",
+   "A 2 #1 = 1",
+   "Q 2 #0 has 2 left",
+   "A 2 #1 = 2",
+   "Q 2 #0 has 1 left",
+   "A 2 #1 = 3",
+   "Q 2 #0 has 0 left",
+   "S 3 says 0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000003000000000000000100000000000000020000000000000003"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "Q",
+    2,
+    "000000000000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "Q",
+    2,
+    "000000000000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "Q",
+    2,
+    "000000000000000000000000"
+   ],
+   [
+    "S",
+    3,
+    "300a"
+   ]
+  ],
+  "what": "the body removes the items",
+  "work": "Let 2; the loop 1, three items of 1, Remove 1: 7; Say 1, length 1. All three turns take place."
+ },
+ "b-snapshot-set-item": {
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 10,
+  "items": [
+   "18.2 item 2",
+   "point 16"
+  ],
+  "ops": 12,
+  "output": "1\n2\n3\n",
+  "output_bytes": 6,
+  "output_sha256": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+  "shown": [
+   "A 1 #0 = [1, 2, 3]",
+   "A 2 #1 = 1",
+   "E 3 #0 item 3 = 9",
+   "S 4 says 1",
+   "A 2 #1 = 2",
+   "E 3 #0 item 3 = 9",
+   "S 4 says 2",
+   "A 2 #1 = 3",
+   "E 3 #0 item 3 = 9",
+   "S 4 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000003000000000000000100000000000000020000000000000003"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "E",
+    3,
+    "000000000000000000000003490000000000000009"
+   ],
+   [
+    "S",
+    4,
+    "310a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "E",
+    3,
+    "000000000000000000000003490000000000000009"
+   ],
+   [
+    "S",
+    4,
+    "320a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "E",
+    3,
+    "000000000000000000000003490000000000000009"
+   ],
+   [
+    "S",
+    4,
+    "330a"
+   ]
+  ],
+  "what": "the body sets an item that has not come yet",
+  "work": "Let 2; the loop 1, three items of 1, Set 1, Say 1: 10. The third item is 3 as it was, not 9."
+ },
+ "b-tree-63": {
+  "added": "the third pass over \u00a718: S's depth was asked for the loop of 18.1 only",
+  "basis": "\u00a718.2, \u00a713",
+  "items": [
+   "18.2 item 1",
+   "18.1 item 3",
+   "point 13"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "a statement whose expression is 63 levels deep",
+  "work": "the loop 1, S 2, 63 below it: 65, as in 18.1."
+ },
+ "b-type-before-name": {
+  "basis": "\u00a718.2",
+  "items": [
+   "18.2 item 3",
+   "point 18"
+  ],
+  "refused": "TYPE",
+  "what": "one name for both, and it is no list",
+  "work": "L: a variable that is no list. X's fault would come after it."
+ },
+ "b-unknown-procedure": {
+  "added": "the second pass over \u00a718, as a-unknown-procedure",
+  "basis": "\u00a718.2, \u00a713",
+  "items": [
+   "18.2 item 1",
+   "\u00a713",
+   "point 18"
+  ],
+  "refused": "UNKNOWN-PROCEDURE",
+  "what": "an unknown procedure as the statement, behind an unknown list",
+  "work": "as in 18.1: phase 3 before phase 6."
+ },
+ "c-and-three": {
+  "basis": "\u00a718.3",
+  "items": [
+   "18.3 item 1",
+   "point 25"
+  ],
+  "refused": "TYPE",
+  "what": "a trap: `and 3` behind the list's name",
+  "work": "the form ends with xs; `and` joins two truth values, and neither is one."
+ },
+ "c-empty": {
+  "basis": "\u00a718.3",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.3 item 3"
+  ],
+  "ops": 8,
+  "output": "0\n0.0\n",
+  "output_bytes": 6,
+  "output_sha256": "d367707e73dcc4cb14d8345cb1f9b42a4a41f47818a5d7f8faf22e378086b7c7",
+  "shown": [
+   "A 1 #0 = []",
+   "A 2 #1 = [] fixed",
+   "S 3 says 0",
+   "S 4 says 0.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000000"
+   ],
+   [
+    "A",
+    2,
+    "000000014c5800000000"
+   ],
+   [
+    "S",
+    3,
+    "300a"
+   ],
+   [
+    "S",
+    4,
+    "302e300a"
+   ]
+  ],
+  "what": "of empty lists of whole and of fixed numbers",
+  "work": "each Let 2, each Say 1 and the sum 1. 0 of the items' type."
+ },
+ "c-floats": {
+  "basis": "\u00a718.3",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.3 item 3",
+   "point 28"
+  ],
+  "ops": 15,
+  "output": "-0.0\n0.0\n9007199254740992.0\n",
+  "output_bytes": 28,
+  "output_sha256": "e78d1d46e20b076b204f66521245df736dc09ec4a4def88a48c1a30457608b17",
+  "shown": [
+   "A 2 #0 = [-0.0] float",
+   "S 3 says -0.0",
+   "S 4 says 0.0",
+   "A 5 #1 = [9007199254740992.0, 1.0, 1.0] float",
+   "S 6 says 9007199254740992.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    2,
+    "000000004c46000000018000000000000000"
+   ],
+   [
+    "S",
+    3,
+    "2d302e300a"
+   ],
+   [
+    "S",
+    4,
+    "302e300a"
+   ],
+   [
+    "A",
+    5,
+    "000000014c460000000343400000000000003ff00000000000003ff0000000000000"
+   ],
+   [
+    "S",
+    6,
+    "393030373139393235343734303939322e300a"
+   ]
+  ],
+  "what": "the Float -0.0 alone; and an order of additions that shows",
+  "work": "0.0 + -0.0 is 0.0. 2^53 + 1 lies between two Floats and goes to the even one, 2^53, twice; an exact sum would give ...994. Let 1, minus 1, list 1; Say 1, item 1; Say 1, sum 1+1; Let 2; Say 1, sum 1+3. 3+2+3+2+5."
+ },
+ "c-in-an-index": {
+  "basis": "\u00a718.3",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.3 item 1",
+   "point 88"
+  ],
+  "ops": 9,
+  "output": "8\n",
+  "output_bytes": 2,
+  "output_sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+  "shown": [
+   "A 1 #0 = [1, 1]",
+   "A 2 #1 = [7, 8, 9]",
+   "S 3 says 8"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "000000014c4900000003000000000000000700000000000000080000000000000009"
+   ],
+   [
+    "S",
+    3,
+    "380a"
+   ]
+  ],
+  "what": "the form as the N of `item N of X`, without parentheses",
+  "work": "a name takes no `of` there, but this `of` is the form's. Two Lets of 2; Say 1, sum 1+2, item 1."
+ },
+ "c-items-capital": {
+  "alt": "it runs, if only `items` spelled so is the form's word",
+  "alt_expect": {
+   "claims": [],
+   "events": 1,
+   "ops": 4,
+   "output": "10\n",
+   "output_bytes": 3,
+   "output_sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469",
+   "shown": [
+    "S 2 says 10"
+   ],
+   "status": "COMPLETED",
+   "trace": [
+    [
+     "S",
+     2,
+     "31300a"
+    ]
+   ]
+  },
+  "alt_key": "items-as-spelled",
+  "basis": "twin reading",
+  "items": [
+   "18.3 item 2",
+   "\u00a72",
+   "point 3"
+  ],
+  "refused": "SYNTAX",
+  "what": "a rule named `Items`, with a capital letter",
+  "work": "\u00a72: keywords match case-insensitively, and here the word is one."
+ },
+ "c-literal-list": {
+  "added": "its plant was missed",
+  "basis": "\u00a718.3",
+  "items": [
+   "18.3 item 1",
+   "point 27"
+  ],
+  "refused": "SYNTAX",
+  "what": "a list literal where the name is asked for",
+  "work": "\"L is the name of a list of numbers.\""
+ },
+ "c-nesting-24": {
+  "basis": "\u00a718.3, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.3 item 1",
+   "\u00a713",
+   "point 30"
+  ],
+  "ops": 6,
+  "output": "3\n",
+  "output_bytes": 2,
+  "output_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+  "shown": [
+   "A 1 #0 = [1, 2]",
+   "S 2 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "330a"
+   ]
+  ],
+  "what": "the form at the twenty-fourth place",
+  "work": "23 parentheses and one atom: 24. Read as `the sum of` over `the items` it would be 25. 2+1+3."
+ },
+ "c-nesting-25": {
+  "basis": "\u00a718.3, \u00a713",
+  "items": [
+   "18.3 item 1",
+   "\u00a713",
+   "point 30"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one parenthesis more",
+  "work": "25."
+ },
+ "c-old-items-name": {
+  "basis": "\u00a74",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.3 item 2",
+   "point 23"
+  ],
+  "ops": 3,
+  "output": "5\n",
+  "output_bytes": 2,
+  "output_sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "shown": [
+   "A 1 #0 = 4",
+   "S 2 says 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000004"
+   ],
+   [
+    "S",
+    2,
+    "350a"
+   ]
+  ],
+  "what": "a text of today: the sum of a variable named `items` and 1",
+  "work": "no `of` behind `the items`: the phrase of \u00a74. Let 1, Say 1, sum 1."
+ },
+ "c-overflow": {
+  "basis": "\u00a718.3",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.3 item 3",
+   "point 28",
+   "point 29"
+  ],
+  "ops": 7,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = [9223372036854775807, 1, -1]",
+   "R 2 OVERFLOW"
+  ],
+  "status": "REFUSED OVERFLOW 2",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c49000000037fffffffffffffff0000000000000001ffffffffffffffff"
+   ],
+   [
+    "R",
+    2,
+    "4f564552464c4f57"
+   ]
+  ],
+  "what": "an overflow at the second item, though all three together would fit",
+  "work": "Let 1, the minus 1, the list 1. Say 1, the sum 1, the first addition 1, the second 1, refused there. 3+4."
+ },
+ "c-plain": {
+  "basis": "\u00a718.3",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.3 items 1, 5",
+   "point 26"
+  ],
+  "ops": 20,
+  "output": "6\n6.0\n9\n",
+  "output_bytes": 8,
+  "output_sha256": "9bbb3dfe0238c4a7bdf53d2f49f3ca902477fe1c03561088c82b1991e470e35f",
+  "shown": [
+   "A 1 #0 = [3, 1, 2]",
+   "S 2 says 6",
+   "S 3 says 6.0",
+   "S 4 says 9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000003000000000000000300000000000000010000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "360a"
+   ],
+   [
+    "S",
+    3,
+    "362e300a"
+   ],
+   [
+    "S",
+    4,
+    "390a"
+   ]
+  ],
+  "what": "alone, with a conversion behind it, inside a sum",
+  "work": "Let 2. The sum is 1 and 3 additions: 4. Say 1+4; Say 1+4 and the conversion 1; Say 1+4, length 1, plus 1. 2+5+6+7."
+ },
+ "c-rule-items": {
+  "basis": "\u00a718.3",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.3 item 2",
+   "18.8",
+   "points 23, 24"
+  ],
+  "ops": 18,
+  "output": "10\n10\n24\n3\n",
+  "output_bytes": 11,
+  "output_sha256": "9af6d124c1e50be9d1bd6b3fa5532ad37e8417e0705cf52e32eb09a049426538",
+  "shown": [
+   "S 2 says 10",
+   "S 3 says 10",
+   "S 4 says 24",
+   "A 5 #1 = [1, 2]",
+   "S 6 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "31300a"
+   ],
+   [
+    "S",
+    3,
+    "31300a"
+   ],
+   [
+    "S",
+    4,
+    "32340a"
+   ],
+   [
+    "A",
+    5,
+    "000000014c490000000200000000000000010000000000000002"
+   ],
+   [
+    "S",
+    6,
+    "330a"
+   ]
+  ],
+  "what": "a rule named `items` beside the form",
+  "work": "\u00a72 to \u00a74: Say 1, the use 1, times 1, sum or product 1. The words are `the items of`, so without the second `the`, and behind `product`, it is the rule. \u00a75 2. \u00a76: Say 1, sum 1+2; the form, though the rule exists. 4+4+4+2+4. The rule's n has number 0, xs 1."
+ },
+ "c-rule-items-bare": {
+  "basis": "\u00a718.3",
+  "items": [
+   "18.3 item 2",
+   "point 24"
+  ],
+  "refused": "SYNTAX",
+  "what": "the rule without its parentheses",
+  "work": "it is the form, and 3 is no name."
+ },
+ "c-rule-name": {
+  "basis": "\u00a718.3",
+  "items": [
+   "18.3 item 4",
+   "18.2 item 3"
+  ],
+  "refused": "UNDECLARED",
+  "what": "a rule's name as the list",
+  "work": "L as in 18.2: a rule is no variable."
+ },
+ "c-tree-63": {
+  "added": "the third pass over \u00a718: `L is part of its node` had no case",
+  "basis": "\u00a718.3, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.3 item 1",
+   "\u00a714 item 7",
+   "point 30"
+  ],
+  "ops": 68,
+  "output": "65\n",
+  "output_bytes": 3,
+  "output_sha256": "979b894f2d91bf199766571d58024f020d1a44a417da5f48e1fa1cdf554a14f5",
+  "shown": [
+   "A 1 #0 = [1, 2]",
+   "S 2 says 65"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "36350a"
+   ]
+  ],
+  "what": "the form as the first of 63 terms",
+  "work": "Say 1, 62 additions, the form: 64 levels, for L is part of its node; as a node of its own it would be the 65th. Let 2; Say 1, sum 1+2, 62 additions."
+ },
+ "c-truth-values": {
+  "basis": "\u00a718.3",
+  "items": [
+   "18.3 item 4"
+  ],
+  "refused": "TYPE",
+  "what": "a list of truth values",
+  "work": "it is a list, but not of numbers."
+ },
+ "d-comma-behind-otherwise": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 32"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comma behind `otherwise`",
+  "work": "\"No comma stands behind `otherwise`.\""
+ },
+ "d-condition-parentheses": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.4 item 1",
+   "point 35"
+  ],
+  "ops": 7,
+  "output": "a\n",
+  "output_bytes": 2,
+  "output_sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+  "shown": [
+   "A 1 #0 = \"[1]\"",
+   "A 2 #1 = \"a\"",
+   "S 3 says a"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000035b315d"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000161"
+   ],
+   [
+    "S",
+    3,
+    "610a"
+   ]
+  ],
+  "what": "the same with the list in parentheses",
+  "work": "Let 1; Let 1, asked 1, the list 1, joined 1, compared 1; Say 1."
+ },
+ "d-condition-swallows": {
+  "basis": "\u00a711 item 34",
+  "items": [
+   "18.4 item 1",
+   "\u00a711 item 34",
+   "point 35"
+  ],
+  "refused": "SYNTAX",
+  "what": "a trap: a condition that ends with a list literal",
+  "work": "the list goes on over the comma before a text, so \"b\" is its second item; then an `if` stands where a comma must."
+ },
+ "d-define": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 37"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form as a rule's definition",
+  "work": "named in item 1."
+ },
+ "d-hundred-cases": {
+  "basis": "\u00a718.4, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.4 item 6"
+  ],
+  "ops": 101,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 101"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000065"
+   ]
+  ],
+  "what": "a hundred cases",
+  "work": "one node, however many cases. Let 1, a hundred asked."
+ },
+ "d-inline-if": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.4 item 8",
+   "point 32"
+  ],
+  "ops": 10,
+  "output": "3\n",
+  "output_bytes": 2,
+  "output_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+  "shown": [
+   "A 1 #0 = 0",
+   "A 2 #0 = 2",
+   "A 3 #0 = 3",
+   "S 4 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    3,
+    "00000000490000000000000003"
+   ],
+   [
+    "S",
+    4,
+    "330a"
+   ]
+  ],
+  "what": "18.4's own If, once with its arm and once with its otherwise",
+  "work": "Let 1. \u00a72: arm 1, comparison 1, Set 1, asked 1, comparison 1. \u00a73: arm 1, comparison 1, false; Set 1. Say 1."
+ },
+ "d-lazy": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.4 item 2",
+   "point 41"
+  ],
+  "ops": 7,
+  "output": "6\n",
+  "output_bytes": 2,
+  "output_sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+  "shown": [
+   "A 1 #0 = 5",
+   "A 2 #1 = 1",
+   "S 3 says 6"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000005"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "S",
+    3,
+    "360a"
+   ]
+  ],
+  "what": "divisions by zero in values and conditions that are not reached",
+  "work": "Let 1, asked 1, plus 1; Let 1, asked 1; Say 1, plus 1."
+ },
+ "d-list-goes-on": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.4 item 3",
+   "18.9",
+   "point 35"
+  ],
+  "ops": 5,
+  "output": "[1, 2]\n",
+  "output_bytes": 7,
+  "output_sha256": "1fb3ffcf3df89e31f56932d4a64a23eede8a2f6707898bf14d1fc42a78286868",
+  "shown": [
+   "A 1 #0 = true",
+   "A 2 #1 = [1, 2]",
+   "S 3 says [1, 2]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004201"
+   ],
+   [
+    "A",
+    2,
+    "000000014c490000000200000000000000010000000000000002"
+   ],
+   [
+    "S",
+    3,
+    "5b312c20325d0a"
+   ]
+  ],
+  "what": "18.9's lists",
+  "work": "the list goes on over its comma and ends before `if`. Let 1; Let 1, asked 1, the list 1; Say 1."
+ },
+ "d-lists-of-two-types": {
+  "added": "the second pass over \u00a718: \"a value may be a list\" had no refused neighbour",
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 3",
+   "point 39"
+  ],
+  "refused": "TYPE",
+  "what": "a list of whole and a list of fixed numbers",
+  "work": "two types as they are written; no promotion between the values."
+ },
+ "d-mixed-types": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 3",
+   "18.10",
+   "point 39"
+  ],
+  "refused": "TYPE",
+  "what": "a whole number beside a fixed one",
+  "work": "no promotion between the values; 18.10's own example."
+ },
+ "d-nesting-24": {
+  "added": "the third pass over \u00a718: `the form is no atom position` had no case",
+  "basis": "\u00a718.4, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.4 item 6",
+   "\u00a713",
+   "point 42"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ]
+  ],
+  "what": "a first value whose number is the twenty-fourth atom",
+  "work": "23 parentheses and the 1: 24. The form itself is no atom position. Let 1, asked 1."
+ },
+ "d-not-chosen-is-checked": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 4",
+   "point 41"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "a literal too large in a value that no run reaches",
+  "work": "all parts are compiled."
+ },
+ "d-order-condition-first": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 4",
+   "point 38"
+  ],
+  "refused": "TYPE",
+  "what": "a condition that is no truth value, then an unknown value",
+  "work": "the condition's type is checked at that condition, before the next value."
+ },
+ "d-order-counter-first": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 4",
+   "\u00a711 item 29",
+   "point 38"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "a Set of a counter, with a condition that is no truth value",
+  "work": "Set checks its variable before its value."
+ },
+ "d-order-set-fit-last": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 3",
+   "\u00a713",
+   "point 38"
+  ],
+  "refused": "UNDECLARED",
+  "what": "texts for a whole-number variable, with an unknown condition",
+  "work": "whether the value fits x is asked when the whole form has its type."
+ },
+ "d-order-value-type": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 4",
+   "point 38"
+  ],
+  "refused": "TYPE",
+  "what": "a second value of another type, with an unknown condition",
+  "work": "that a value has the first one's type is checked at that value, before its condition."
+ },
+ "d-otherwise-chain": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 34"
+  ],
+  "refused": "SYNTAX",
+  "what": "a second case behind `otherwise`",
+  "work": "behind `otherwise` stands an E, no new V."
+ },
+ "d-otherwise-clause": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.4 item 1",
+   "\u00a711 item 18",
+   "point 36"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 2 #0 = 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ]
+  ],
+  "what": "the form in an Otherwise clause",
+  "work": "\u00a71's arm 1; Let 1, asked 1. The event names the Otherwise clause."
+ },
+ "d-parentheses": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 37"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form inside parentheses",
+  "work": "\"a value inside another\" takes none."
+ },
+ "d-refusal-in-condition": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.4 item 5",
+   "point 40"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 1 DIVISION-BY-ZERO"
+  ],
+  "status": "REFUSED DIVISION-BY-ZERO 1",
+  "trace": [
+   [
+    "R",
+    1,
+    "4449564953494f4e2d42592d5a45524f"
+   ]
+  ],
+  "what": "the second condition refuses",
+  "work": "Let 1, asked 1, asked 1, division 1."
+ },
+ "d-say": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 37"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form behind Say",
+  "work": "named in item 1."
+ },
+ "d-semicolon": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 items 1, 8",
+   "point 32"
+  ],
+  "refused": "SYNTAX",
+  "what": "an If whose Set has a case and no `otherwise` of its own",
+  "work": "behind the case a comma must stand; the semicolon belongs to the If and comes too early."
+ },
+ "d-semicolon-in-let": {
+  "added": "its plant was missed: the text above has a comma behind `otherwise` too",
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 32"
+  ],
+  "refused": "SYNTAX",
+  "what": "a semicolon before `otherwise`",
+  "work": "the form has a comma there."
+ },
+ "d-set-item": {
+  "basis": "\u00a718.4",
+  "items": [
+   "18.4 item 1",
+   "point 37"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form behind `Set item`",
+  "work": "named in item 1 among the places that take none."
+ },
+ "d-set-promotes": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.4 items 3, 5",
+   "point 40"
+  ],
+  "ops": 5,
+  "output": "2.0\n",
+  "output_bytes": 4,
+  "output_sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402",
+  "shown": [
+   "A 1 #0 = 3/2 fixed",
+   "A 2 #0 = 2.0 fixed",
+   "S 3 says 2.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000580000000180000000"
+   ],
+   [
+    "A",
+    2,
+    "00000000580000000200000000"
+   ],
+   [
+    "S",
+    3,
+    "322e300a"
+   ]
+  ],
+  "what": "a Set of a fixed variable to one of two whole numbers",
+  "work": "Let 1; Set 1, asked 1, the promotion of the chosen value 1; Say 1."
+ },
+ "d-three-ways": {
+  "basis": "\u00a718.4",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.4 items 1, 2, 5",
+   "point 33"
+  ],
+  "ops": 19,
+  "output": "123true\n",
+  "output_bytes": 8,
+  "output_sha256": "6356b684fd5c6812fb79fc9867ac2c4850b23d4126d942ddda81be8462711e53",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 2 #1 = 2",
+   "A 3 #2 = 3",
+   "A 4 #3 = true",
+   "S 5 says 123true"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000003"
+   ],
+   [
+    "A",
+    4,
+    "000000034201"
+   ],
+   [
+    "S",
+    5,
+    "313233747275650a"
+   ]
+  ],
+  "what": "the first, the second and the last value; a value that is itself an `or`",
+  "work": "\u00a71: Let 1, one condition asked 1. \u00a72, \u00a73: Let 1, two asked 2. \u00a74: Let 1, asked 1, its comparison 1, the value: comparison 1, or 1. \u00a75: Say 1, two times, two plus, one joining. 2+3+3+5+6."
+ },
+ "d-tree-62": {
+  "basis": "\u00a718.4, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.4 item 6",
+   "point 42"
+  ],
+  "ops": 63,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 62"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000049000000000000003e"
+   ]
+  ],
+  "what": "a first value 62 levels deep",
+  "work": "Let 1, the form 1, 62: 64, allowed. Let 1, asked 1, 61 additions."
+ },
+ "d-tree-63": {
+  "basis": "\u00a718.4, \u00a713",
+  "items": [
+   "18.4 item 6",
+   "point 42"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one term more",
+  "work": "65 levels; without the form a Let may hold 63."
+ },
+ "e-append": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 1",
+   "point 44"
+  ],
+  "refused": "TYPE",
+  "what": "two `to` in one Append",
+  "work": "the first `to` is the form's, the second Append's: a Text for a list of whole numbers."
+ },
+ "e-converted-division": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 7",
+   "point 51"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 1 INEXACT-DIVISION"
+  ],
+  "status": "REFUSED INEXACT-DIVISION 1",
+  "trace": [
+   [
+    "R",
+    1,
+    "494e45584143542d4449564953494f4e"
+   ]
+  ],
+  "what": "a conversion on top of the division",
+  "work": "the outermost construct is the conversion. Say 1, division 1."
+ },
+ "e-division-by-zero": {
+  "alt": "the digits are made in one step behind both counts",
+  "alt_expect": {
+   "claims": [],
+   "events": 1,
+   "ops": 3,
+   "output": "",
+   "output_bytes": 0,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "shown": [
+    "R 1 DIVISION-BY-ZERO"
+   ],
+   "status": "REFUSED DIVISION-BY-ZERO 1",
+   "trace": [
+    [
+     "R",
+     1,
+     "4449564953494f4e2d42592d5a45524f"
+    ]
+   ]
+  },
+  "alt_key": "quotient-refused-late",
+  "basis": "twin reading",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 items 7, 9",
+   "\u00a711 G4",
+   "point 54"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 1 DIVISION-BY-ZERO"
+  ],
+  "status": "REFUSED DIVISION-BY-ZERO 1",
+  "trace": [
+   [
+    "R",
+    1,
+    "4449564953494f4e2d42592d5a45524f"
+   ]
+  ],
+  "what": "a whole number divided by 0",
+  "work": "Say 1, the division 1, which refuses; the text's 1 is never reached."
+ },
+ "e-extremes": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.5 item 7",
+   "point 52"
+  ],
+  "ops": 12,
+  "output": "-9223372036854775808.0\n9223372036854775808.00\n1.000000000\n",
+  "output_bytes": 58,
+  "output_sha256": "c8c50b9978e7ceb699aae17279598363cf4e4e5950946eb7a29061710e9514b0",
+  "shown": [
+   "A 1 #0 = -9223372036854775808",
+   "S 2 says -9223372036854775808.0",
+   "S 3 says 9223372036854775808.00",
+   "S 4 says 1.000000000"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000498000000000000000"
+   ],
+   [
+    "S",
+    2,
+    "2d393232333337323033363835343737353830382e300a"
+   ],
+   [
+    "S",
+    3,
+    "393232333337323033363835343737353830382e30300a"
+   ],
+   [
+    "S",
+    4,
+    "312e3030303030303030300a"
+   ]
+  ],
+  "what": "the smallest whole number, alone and divided by -1; nothing overflows",
+  "work": "2^63 is no whole number of the language, but the text is made of the exact quotient. Let 1, minus 1, minus 1; Say 1, text 1; Say 1, minus 1, division 1, text 1; Say 1, division 1, text 1."
+ },
+ "e-first-of-two": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 7",
+   "point 51"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 1 INEXACT-DIVISION"
+  ],
+  "status": "REFUSED INEXACT-DIVISION 1",
+  "trace": [
+   [
+    "R",
+    1,
+    "494e45584143542d4449564953494f4e"
+   ]
+  ],
+  "what": "two divisions, the first not exact",
+  "work": "(1/3)/2: the first division is A, \"one inside E\". Say 1, division 1."
+ },
+ "e-floats": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.5 items 4, 5",
+   "18.5's table",
+   "points 49, 50"
+  ],
+  "ops": 13,
+  "output": "2.67\n0.3\n1.00\n99999999999999991611392.0\n0.00\n-0.0\n",
+  "output_bytes": 50,
+  "output_sha256": "a368ccb0a1b4e7109ceea5e7eb54a09dfd254a38c6efa93b16ee0cfa1ac367b1",
+  "shown": [
+   "S 2 says 2.67",
+   "S 3 says 0.3",
+   "S 4 says 1.00",
+   "S 5 says 99999999999999991611392.0",
+   "S 6 says 0.00",
+   "S 7 says -0.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "322e36370a"
+   ],
+   [
+    "S",
+    3,
+    "302e330a"
+   ],
+   [
+    "S",
+    4,
+    "312e30300a"
+   ],
+   [
+    "S",
+    5,
+    "39393939393939393939393939393939313631313339322e300a"
+   ],
+   [
+    "S",
+    6,
+    "302e30300a"
+   ],
+   [
+    "S",
+    7,
+    "2d302e300a"
+   ]
+  ],
+  "what": "Floats as they are stored; the Float -0.0",
+  "work": "2.67499999999999982\u2026, 0.25, 1.00499999999999989\u2026; 10^23 = 2^23 * 5^23 lies half way between two Floats, the even one is 99999999999999991611392. Say 1, text 1; \u00a76 and \u00a77 one minus."
+ },
+ "e-infinity": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.5 items 6, 9",
+   "point 55"
+  ],
+  "ops": 5,
+  "output": "Infinity\n",
+  "output_bytes": 9,
+  "output_sha256": "fdad2f29068ebb0c933499d47bc072d31bcae62158b7956b6f51a3f7d5ca5a37",
+  "shown": [
+   "S 2 says Infinity",
+   "R 3 NOT-FINITE"
+  ],
+  "status": "REFUSED NOT-FINITE 3",
+  "trace": [
+   [
+    "S",
+    2,
+    "496e66696e6974790a"
+   ],
+   [
+    "R",
+    3,
+    "4e4f542d46494e495445"
+   ]
+  ],
+  "what": "an infinity",
+  "work": "Say 1, division 1; Say 1, division 1, the text 1 and the refusal behind it."
+ },
+ "e-list-item": {
+  "added": "the second pass over \u00a718: of the three places named only two had a case",
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 1",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form as a list's item without parentheses",
+  "work": "the list ends before `to`, the form takes the whole sum, which is the list, and the comma is left over."
+ },
+ "e-loop-bound": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 1",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form as a loop's bound without parentheses",
+  "work": "the bounds are 1 and 2; `decimals` is left over."
+ },
+ "e-loop-bound-upper": {
+  "added": "its plant was missed: with the text above both readings end in SYNTAX",
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 1",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form as the upper bound without parentheses",
+  "work": "the bounds are 1 and 2; the second `to` is left over."
+ },
+ "e-minus-outside": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 7",
+   "point 51"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 1 INEXACT-DIVISION"
+  ],
+  "status": "REFUSED INEXACT-DIVISION 1",
+  "trace": [
+   [
+    "R",
+    1,
+    "494e45584143542d4449564953494f4e"
+   ]
+  ],
+  "what": "the minus outside the parentheses",
+  "work": "the outermost construct is the minus. Say 1, division 1."
+ },
+ "e-n-ten": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 3",
+   "point 46"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "ten decimals",
+  "work": "N is from 1 to 9."
+ },
+ "e-n-with-a-point": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 3",
+   "point 45"
+  ],
+  "refused": "SYNTAX",
+  "what": "N with a point, behind an unknown name",
+  "work": "SYNTAX is phase 3, before UNDECLARED."
+ },
+ "e-n-zero": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 3",
+   "point 46"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "no decimals",
+  "work": "N is from 1 to 9."
+ },
+ "e-n-zero-in-front": {
+  "alt": "as written it is none of 1 to 9",
+  "alt_expect": {
+   "refused": "LITERAL-RANGE"
+  },
+  "alt_key": "n-one-digit",
+  "basis": "twin reading",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 3",
+   "point 47"
+  ],
+  "ops": 2,
+  "output": "1.00\n",
+  "output_bytes": 5,
+  "output_sha256": "4c92a58982fb42939ea5c4c725140e405395bb65f594ee5d73586d19ebbe9716",
+  "shown": [
+   "S 1 says 1.00"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "312e30300a"
+   ]
+  ],
+  "what": "N written 02",
+  "work": "02 is the number 2, as everywhere. Say 1, text 1."
+ },
+ "e-nan": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 items 6, 9",
+   "point 55"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 2 NOT-FINITE"
+  ],
+  "status": "REFUSED NOT-FINITE 2",
+  "trace": [
+   [
+    "R",
+    2,
+    "4e4f542d46494e495445"
+   ]
+  ],
+  "what": "a NaN",
+  "work": "Say 1, division 1, text 1."
+ },
+ "e-near-ties": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.5 items 4, 7",
+   "point 52"
+  ],
+  "ops": 17,
+  "output": "0.12\n0.13\n0.000000001\n0.000000000\n0.3\n",
+  "output_bytes": 38,
+  "output_sha256": "4a1c07079b62f89affc2655842d40ce2dec07790ee0ce8c4c3a6229a80a040fe",
+  "shown": [
+   "S 1 says 0.12",
+   "S 2 says 0.13",
+   "S 3 says 0.000000001",
+   "S 4 says 0.000000000",
+   "S 5 says 0.3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "302e31320a"
+   ],
+   [
+    "S",
+    2,
+    "302e31330a"
+   ],
+   [
+    "S",
+    3,
+    "302e3030303030303030310a"
+   ],
+   [
+    "S",
+    4,
+    "302e3030303030303030300a"
+   ],
+   [
+    "S",
+    5,
+    "302e330a"
+   ]
+  ],
+  "what": "just below and above a half; and the same quotient of whole numbers and of a Fix",
+  "work": "0.1249999999 and 0.1250000001. 0.0000000005 is a half at the ninth place. As a Fix it is 2^32/2000000000 = 2.147 rounded to 2, that is 2/2^32 = 0.00000000046\u2026, below the half. 1/4.0 is the Fix 0.25. 3, 3, 3, and with one promotion 4, 4."
+ },
+ "e-nesting-24": {
+  "basis": "\u00a718.5, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 3",
+   "\u00a713",
+   "point 59"
+  ],
+  "ops": 2,
+  "output": "1.00\n",
+  "output_bytes": 5,
+  "output_sha256": "4c92a58982fb42939ea5c4c725140e405395bb65f594ee5d73586d19ebbe9716",
+  "shown": [
+   "S 1 says 1.00"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "312e30300a"
+   ]
+  ],
+  "what": "E at the twenty-fourth place",
+  "work": "23 parentheses and the 1. Neither the form nor N is an atom. Say 1, text 1."
+ },
+ "e-operand": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form as an operand without parentheses",
+  "work": "behind the first operand of `the sum of` an `and` must stand."
+ },
+ "e-order-n-before-next": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 8",
+   "\u00a713",
+   "point 56"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "no decimals, then an unknown name",
+  "work": "the first part completely before the second."
+ },
+ "e-order-type-before-n": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 8",
+   "point 56"
+  ],
+  "refused": "TYPE",
+  "what": "a text for E, and no decimals",
+  "work": "E, then that it is a number, then N."
+ },
+ "e-outermost": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 9,
+  "items": [
+   "18.5 item 7",
+   "points 51, 58"
+  ],
+  "ops": 27,
+  "output": "4.67\n2.33\n-2.33\n-2.33\n2.33\n2.33\n0.50\n",
+  "output_bytes": 37,
+  "output_sha256": "adb659cb78db8f1473800b323f503ea3d675a0aee853ff185b0b454c55dc5e9e",
+  "shown": [
+   "A 1 #0 = 7",
+   "A 2 #1 = 3",
+   "S 3 says 4.67",
+   "S 4 says 2.33",
+   "S 5 says -2.33",
+   "S 6 says -2.33",
+   "S 7 says 2.33",
+   "S 8 says 2.33",
+   "S 9 says 0.50"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000007"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "S",
+    3,
+    "342e36370a"
+   ],
+   [
+    "S",
+    4,
+    "322e33330a"
+   ],
+   [
+    "S",
+    5,
+    "2d322e33330a"
+   ],
+   [
+    "S",
+    6,
+    "2d322e33330a"
+   ],
+   [
+    "S",
+    7,
+    "322e33330a"
+   ],
+   [
+    "S",
+    8,
+    "322e33330a"
+   ],
+   [
+    "S",
+    9,
+    "302e35300a"
+   ]
+  ],
+  "what": "divisions that stand on top",
+  "work": "14/3, 7/3, -7/3, -7/3, 7/3, 7/3 and 2/4. Two Lets; Say, division, text: 3; one more each for the times, the minus, the negation and the first division of \u00a79, which is exact: 2+4+3+4+4+3+3+4."
+ },
+ "e-reach": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.5 item 1",
+   "points 43, 60"
+  ],
+  "ops": 25,
+  "output": "3.0\na3.0\n5.06.007\ntrue\ntrue\n2.0\n",
+  "output_bytes": 32,
+  "output_sha256": "0ad60f56f1c8bc5a78f4e518671b627775e96eb2fab9b4b42712474be90f26e7",
+  "shown": [
+   "S 1 says 3.0",
+   "S 2 says a3.0",
+   "S 3 says 5.06.007",
+   "S 4 says true",
+   "S 5 says true",
+   "S 6 says 2.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "332e300a"
+   ],
+   [
+    "S",
+    2,
+    "61332e300a"
+   ],
+   [
+    "S",
+    3,
+    "352e30362e3030370a"
+   ],
+   [
+    "S",
+    4,
+    "747275650a"
+   ],
+   [
+    "S",
+    5,
+    "747275650a"
+   ],
+   [
+    "S",
+    6,
+    "322e300a"
+   ]
+  ],
+  "what": "how far the form reaches",
+  "work": "\u00a71: Say, plus, text. \u00a72: the same and one joining. \u00a73: Say, two texts, two joinings. \u00a74: Say, text, comparison. \u00a75: Say, text, comparison, and, text, comparison, not. \u00a76: Say, larger, text. 3+4+5+3+7+3."
+ },
+ "e-set": {
+  "added": "the second pass over \u00a718: the only two `to` that can stand in a text that runs",
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.5 item 1",
+   "point 44"
+  ],
+  "ops": 4,
+  "output": "3.00\n",
+  "output_bytes": 5,
+  "output_sha256": "ecce418e0390701cc37a54951d32832ee51c34ebc9db979d36225aa0234d8dd0",
+  "shown": [
+   "A 1 #0 = \"\"",
+   "A 2 #0 = \"3.00\"",
+   "S 3 says 3.00"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000000"
+   ],
+   [
+    "A",
+    2,
+    "000000005400000004332e3030"
+   ],
+   [
+    "S",
+    3,
+    "332e30300a"
+   ]
+  ],
+  "what": "two `to` in one Set",
+  "work": "the first `to` is Set's, the second the form's. Let 1; Set 1, text 1; Say 1."
+ },
+ "e-sign-of-zero": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.5 item 5",
+   "point 50"
+  ],
+  "ops": 18,
+  "output": "0.00\n-0.01\n-0.01\n0.00\n0.00\n",
+  "output_bytes": 27,
+  "output_sha256": "d62a36202b24a2fa4455a7a9c4ae7fb606c6766016d302dfe047aa45c08b4650",
+  "shown": [
+   "S 1 says 0.00",
+   "S 2 says -0.01",
+   "S 3 says -0.01",
+   "S 4 says 0.00",
+   "S 5 says 0.00"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "302e30300a"
+   ],
+   [
+    "S",
+    2,
+    "2d302e30310a"
+   ],
+   [
+    "S",
+    3,
+    "2d302e30310a"
+   ],
+   [
+    "S",
+    4,
+    "302e30300a"
+   ],
+   [
+    "S",
+    5,
+    "302e30300a"
+   ]
+  ],
+  "what": "results whose digits are all 0, and neighbours that keep a sign",
+  "work": "-0.005 is a half and goes to -0.01; -1/201 = -0.004975\u2026 goes to 0. Say, minus, text: 3, 3; with the division 4, 4, 4."
+ },
+ "e-table": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.5's table",
+   "18.5 item 4",
+   "point 49"
+  ],
+  "ops": 21,
+  "output": "12.50\n0.67\n-0.13\n0.13\n7.0\n3.0\n2.68\n0.9\n",
+  "output_bytes": 39,
+  "output_sha256": "b4e8ea28236e554871ce89324c4442f916c56a69bda8ff46e12992cff40c391f",
+  "shown": [
+   "S 1 says 12.50",
+   "S 2 says 0.67",
+   "S 3 says -0.13",
+   "S 4 says 0.13",
+   "S 5 says 7.0",
+   "S 6 says 3.0",
+   "S 7 says 2.68",
+   "S 8 says 0.9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "31322e35300a"
+   ],
+   [
+    "S",
+    2,
+    "302e36370a"
+   ],
+   [
+    "S",
+    3,
+    "2d302e31330a"
+   ],
+   [
+    "S",
+    4,
+    "302e31330a"
+   ],
+   [
+    "S",
+    5,
+    "372e300a"
+   ],
+   [
+    "S",
+    6,
+    "332e300a"
+   ],
+   [
+    "S",
+    7,
+    "322e36380a"
+   ],
+   [
+    "S",
+    8,
+    "302e390a"
+   ]
+  ],
+  "what": "the rows of the table that run, and two more Fix",
+  "work": "Say 1, the text 1; the division 1 in \u00a71 to \u00a73, the minus 1 in \u00a73, the quotient 1 in \u00a76: 3, 3, 4, 2, 2, 3, 2, 2. The Fix 2.675 is 11489037517/2^32, above 2.675 (11489037516.8), so 2.68; the Fix 0.95 is 4080218931/2^32, below 0.95 (4080218931.2), so 0.9."
+ },
+ "e-table-refused": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 7",
+   "point 51"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 1 INEXACT-DIVISION"
+  ],
+  "status": "REFUSED INEXACT-DIVISION 1",
+  "trace": [
+   [
+    "R",
+    1,
+    "494e45584143542d4449564953494f4e"
+   ]
+  ],
+  "what": "the table's row with a division inside a sum",
+  "work": "the outermost construct is the sum; the division in it is today's. Say 1, division 1."
+ },
+ "e-ties-and-carries": {
+  "basis": "\u00a718.5",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.5 items 4, 5, 7",
+   "points 49, 50"
+  ],
+  "ops": 28,
+  "output": "0.3\n0.8\n-1.3\n-0.13\n0.38\n1.00\n10.0\n-1.00\n",
+  "output_bytes": 40,
+  "output_sha256": "f1398a99180b6ef64c134b91535571704a25f33bf6f8a57850a19d8f43520d46",
+  "shown": [
+   "S 1 says 0.3",
+   "S 2 says 0.8",
+   "S 3 says -1.3",
+   "S 4 says -0.13",
+   "S 5 says 0.38",
+   "S 6 says 1.00",
+   "S 7 says 10.0",
+   "S 8 says -1.00"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "302e330a"
+   ],
+   [
+    "S",
+    2,
+    "302e380a"
+   ],
+   [
+    "S",
+    3,
+    "2d312e330a"
+   ],
+   [
+    "S",
+    4,
+    "2d302e31330a"
+   ],
+   [
+    "S",
+    5,
+    "302e33380a"
+   ],
+   [
+    "S",
+    6,
+    "312e30300a"
+   ],
+   [
+    "S",
+    7,
+    "31302e300a"
+   ],
+   [
+    "S",
+    8,
+    "2d312e30300a"
+   ]
+  ],
+  "what": "halves go away from zero on both sides; a carry through the point",
+  "work": "0.25, 0.75, -1.25, -0.125, 0.375, 0.999, 9.9599999999627\u2026, -0.999. Say, division, text: 3, and 1 for each minus: 3, 3, 4, 4, 5, 3; \u00a77 has no division: 2; \u00a78 4."
+ },
+ "e-tree-62": {
+  "basis": "\u00a718.5, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 10"
+  ],
+  "ops": 63,
+  "output": "62.0\n",
+  "output_bytes": 5,
+  "output_sha256": "438a556d4744a9fedf03159e4a63886690d545d859333970deea26bd91ed8deb",
+  "shown": [
+   "S 1 says 62.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "36322e300a"
+   ]
+  ],
+  "what": "an E 62 levels deep",
+  "work": "Say 1, the form 1, 62: 64, allowed. Say 1, 61 additions, text 1."
+ },
+ "e-tree-63": {
+  "basis": "\u00a718.5, \u00a713",
+  "items": [
+   "18.5 item 10"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one term more",
+  "work": "65 levels."
+ },
+ "e-tree-division-62": {
+  "basis": "\u00a718.5, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 10",
+   "point 57"
+  ],
+  "ops": 64,
+  "output": "0.5\n",
+  "output_bytes": 4,
+  "output_sha256": "8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138",
+  "shown": [
+   "S 1 says 0.5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "302e350a"
+   ]
+  ],
+  "what": "a division of whole numbers whose A is 62 levels deep",
+  "work": "in case 7 one node stands over A and B: 1, 1, 62. With a level for the division it would be 65. Say 1, 61 products, division 1, text 1."
+ },
+ "e-tree-division-63": {
+  "basis": "\u00a718.5, \u00a713",
+  "items": [
+   "18.5 item 10",
+   "point 57"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one factor more",
+  "work": "65 levels."
+ },
+ "e-tree-division-fixed": {
+  "alt": "a node over E and the division's own below it: 65 levels",
+  "alt_expect": {
+   "refused": "EXPRESSION-DEPTH"
+  },
+  "alt_key": "decimals-over-division",
+  "basis": "twin reading",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 10",
+   "\u00a714 item 7",
+   "point 57"
+  ],
+  "ops": 126,
+  "output": "0.5\n",
+  "output_bytes": 4,
+  "output_sha256": "8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138",
+  "shown": [
+   "S 1 says 0.5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "302e350a"
+   ]
+  ],
+  "what": "the same depth with a Fix on top of A",
+  "work": "the parse cannot know the types: one node over A and B wherever the outermost construct is written as a division. Say 1; 61 products, each with a promotion: 122; the 2 promoted 1, division 1, text 1."
+ },
+ "e-tree-parentheses": {
+  "basis": "\u00a718.5, \u00a714",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.5 item 7",
+   "\u00a714 item 7",
+   "point 58"
+  ],
+  "ops": 64,
+  "output": "0.5\n",
+  "output_bytes": 4,
+  "output_sha256": "8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138",
+  "shown": [
+   "S 1 says 0.5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    1,
+    "302e350a"
+   ]
+  ],
+  "what": "parentheses round the whole of the deep division",
+  "work": "they change nothing: 64 levels still. (24 nested atoms are far off.) Counted as before."
+ },
+ "e-twice": {
+  "basis": "\u00a718.5",
+  "items": [
+   "18.5 item 1",
+   "point 48"
+  ],
+  "refused": "SYNTAX",
+  "what": "the form twice",
+  "work": "\"A part takes it once.\""
+ },
+ "f-all-kinds": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.6 items 1, 5",
+   "\u00a75",
+   "points 62, 76"
+  ],
+  "ops": 18,
+  "output": "1 2.0 3.0 false x\n",
+  "output_bytes": 18,
+  "output_sha256": "9efddc846416929f0c6ccfdb97a24f3cf67f8f548596ac91b2d846ec4ebf2cf6",
+  "shown": [
+   "A 3 #0 = 1",
+   "A 3 #1 = 2.0 fixed",
+   "A 3 #2 = 3.0 float",
+   "A 3 #3 = false",
+   "A 3 #4 = \"x\"",
+   "S 2 says 1 2.0 3.0 false x"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    3,
+    "00000001580000000200000000"
+   ],
+   [
+    "A",
+    3,
+    "00000002464008000000000000"
+   ],
+   [
+    "A",
+    3,
+    "000000034200"
+   ],
+   [
+    "A",
+    3,
+    "00000004540000000178"
+   ],
+   [
+    "S",
+    2,
+    "3120322e3020332e302066616c736520780a"
+   ]
+  ],
+  "what": "the five kinds, two promotions, an `and` in parentheses",
+  "work": "call 1; a 1; b 1 and promoted 1; c 1 and promoted 1; d 1 and its `and` 1; e 1: 9. Say 1, nine parts joined 8. The numbers are one group of three and are named; the one truth value need not be."
+ },
+ "f-and-is-two-values": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 items 2, 4",
+   "point 65"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "a trap: `true and false` for one truth value",
+  "work": "an `and` between values divides them; as a condition it stands in parentheses."
+ },
+ "f-and-of-the-sum": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.6 item 2",
+   "18.9",
+   "point 65"
+  ],
+  "ops": 19,
+  "output": "x 9\nx[1, 2] 6\n",
+  "output_bytes": 14,
+  "output_sha256": "a3988c632dc9c60f09842f7df4f7f233e1f7fb1b880f194d5c6b55dfbb0cd1ac",
+  "shown": [
+   "A 3 #0 = \"x\"",
+   "A 3 #1 = 3",
+   "A 3 #2 = 3",
+   "S 2 says x 9",
+   "A 4 #0 = \"x[1, 2]\"",
+   "A 4 #1 = 2",
+   "A 4 #2 = 3",
+   "S 2 says x[1, 2] 6"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000540000000178"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000003"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "7820390a"
+   ],
+   [
+    "A",
+    4,
+    "000000005400000007785b312c20325d"
+   ],
+   [
+    "A",
+    4,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    4,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "785b312c20325d20360a"
+   ]
+  ],
+  "what": "18.9's sum in a value; then a list in parentheses",
+  "work": "\u00a72: call 1, values 3, the sum 1; Say 1, times 1, joined 2. \u00a73: call 1, values 3, the list 1, joined 1; the Say 4 again. 9+10."
+ },
+ "f-body-sets-it": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 3",
+   "point 69"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "the body sets a value",
+  "work": "read-only, as a counter is."
+ },
+ "f-call-in-a-body": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.6 items 3, 5"
+  ],
+  "ops": 6,
+  "output": "Hello Ada\n",
+  "output_bytes": 10,
+  "output_sha256": "0ed63e11e348af87d67181b536bd546aa71d9f6298cd885401b4d4e9a36e0ca7",
+  "shown": [
+   "A 5 #1 = \"Ada\"",
+   "A 4 #0 = \"Hello Ada\"",
+   "S 2 says Hello Ada"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    5,
+    "000000015400000003416461"
+   ],
+   [
+    "A",
+    4,
+    "00000000540000000948656c6c6f20416461"
+   ],
+   [
+    "S",
+    2,
+    "48656c6c6f204164610a"
+   ]
+  ],
+  "what": "a procedure that hands its value on",
+  "work": "call 1, value 1; call 1, value 1, joined 1; Say 1. The inner value names \u00a72.1, clause 4."
+ },
+ "f-call-two-ands": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 2",
+   "point 65"
+  ],
+  "refused": "SYNTAX",
+  "what": "three values joined by two `and`s",
+  "work": "`h (\",\" h)* [\"and\" h]`: the second `and` is left over."
+ },
+ "f-callers-names": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.6 items 3, 5",
+   "points 69, 75"
+  ],
+  "ops": 11,
+  "output": "12\n10\n5\n",
+  "output_bytes": 8,
+  "output_sha256": "53df9592dc7e2869b2f54f5e7a67b475af2aacb8fb8aa418bc14b03614bef722",
+  "shown": [
+   "A 3 #1 = 5",
+   "A 4 #0 = 6",
+   "S 2 says 12",
+   "A 5 #0 = 5",
+   "S 2 says 10",
+   "S 6 says 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000001490000000000000005"
+   ],
+   [
+    "A",
+    4,
+    "00000000490000000000000006"
+   ],
+   [
+    "S",
+    2,
+    "31320a"
+   ],
+   [
+    "A",
+    5,
+    "00000000490000000000000005"
+   ],
+   [
+    "S",
+    2,
+    "31300a"
+   ],
+   [
+    "S",
+    6,
+    "350a"
+   ]
+  ],
+  "what": "a caller's variable of the same name; the bare name and Perform",
+  "work": "Let 1. \u00a73: call 1, value 1, plus 1, Say 1, times 1. \u00a74: call 1, value 1, Say 1, times 1. Say 1. The value's n has number 0, the Let's 1, and it stays 5."
+ },
+ "f-comparison": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 2"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comparison as a value without parentheses",
+  "work": "a value is a `cat`; `is` is left over."
+ },
+ "f-definition-comma-and": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 1",
+   "point 64"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comma before the `and` of the definition",
+  "work": "`p (\",\" p)* [\"and\" p]`."
+ },
+ "f-example": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.6's example",
+   "18.6 item 5"
+  ],
+  "ops": 9,
+  "output": "Coffee: 3 at 280\n",
+  "output_bytes": 17,
+  "output_sha256": "7a5b5509719caaf43c98e9d81378c11b0e5d2fc08f021443e910f1ff15fc324b",
+  "shown": [
+   "A 3 #0 = \"Coffee\"",
+   "A 3 #1 = 3",
+   "A 3 #2 = 280",
+   "S 2 says Coffee: 3 at 280"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "000000005400000006436f66666565"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000003"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000118"
+   ],
+   [
+    "S",
+    2,
+    "436f666665653a2033206174203238300a"
+   ]
+  ],
+  "what": "the section's own example",
+  "work": "the call 1, three values of 1; Say 1, five parts joined 4. The values' events name the call's clause, the Say its own."
+ },
+ "f-inline": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.6 item 5",
+   "\u00a711 item 18",
+   "point 74"
+  ],
+  "ops": 8,
+  "output": "1\n3\n",
+  "output_bytes": 4,
+  "output_sha256": "8391e9ff91c3c6402f9596a8c9e82d4ceaa7815687f5854f7e1a23b194be4968",
+  "shown": [
+   "A 3 #0 = 1",
+   "S 2 says 1",
+   "A 5 #0 = 3",
+   "S 2 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "A",
+    5,
+    "00000000490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "330a"
+   ]
+  ],
+  "what": "calls in both arms of an If and in an Otherwise clause",
+  "work": "\u00a72: arm 1, call 1, value 1, Say 1. \u00a73: arm 1; \u00a74: call 1, value 1, Say 1. The value of \u00a74 names clause 5, the arm's own."
+ },
+ "f-kind-for-one-name": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 1",
+   "point 63"
+  ],
+  "refused": "TYPE",
+  "what": "a trap: a kind holds for its own name only",
+  "work": "height is a whole number, and 2.5 does not fit."
+ },
+ "f-let-in-the-body": {
+  "added": "its plant was missed",
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 3",
+   "point 69"
+  ],
+  "refused": "REDECLARED",
+  "what": "the body declares a value's name",
+  "work": "the name is seen in the body."
+ },
+ "f-list-is-no-value": {
+  "added": "the second pass over \u00a718: the sentence had no case",
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 1",
+   "point 76"
+  ],
+  "refused": "TYPE",
+  "what": "a list handed over",
+  "work": "\"A list is no value.\""
+ },
+ "f-list-swallows-a-name": {
+  "basis": "\u00a711 item 34",
+  "items": [
+   "18.6 item 2",
+   "\u00a711 item 34",
+   "point 66"
+  ],
+  "refused": "SYNTAX",
+  "what": "a trap: a list literal before the next value's name",
+  "work": "the list goes on over `and` before a word that is not reserved, so price is its third item, and the `:` is left over."
+ },
+ "f-name-of-a-later-rule": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 3",
+   "\u00a711 item 47",
+   "point 67"
+  ],
+  "refused": "REDECLARED",
+  "what": "a value named as a rule defined further on",
+  "work": "rules are collected first, wherever they stand."
+ },
+ "f-name-of-a-procedure": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 3",
+   "\u00a713",
+   "point 67"
+  ],
+  "refused": "REDECLARED",
+  "what": "a value named as an earlier procedure, in other letters",
+  "work": "a procedure's name is compared lowercased."
+ },
+ "f-none-given": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 4"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "a call without values",
+  "work": "\"also where one side has none\"."
+ },
+ "f-none-wanted": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 4"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "a value, an unknown name, for a procedure without values",
+  "work": "\"also where one side has none\"."
+ },
+ "f-numbers": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.6 items 1, 3",
+   "point 70"
+  ],
+  "ops": 7,
+  "output": "3\n",
+  "output_bytes": 2,
+  "output_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+  "shown": [
+   "A 4 #3 = 1",
+   "A 5 #0 = 1",
+   "A 5 #1 = 2",
+   "A 2 #2 = 3",
+   "S 3 says 3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    4,
+    "00000003490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    3,
+    "330a"
+   ]
+  ],
+  "what": "numbers of values, of the body's names, of later ones; commas alone between the values",
+  "work": "a 0, b 1, c 2, d 3. Let 1; call 1, two values; Let 1, plus 1; Say 1."
+ },
+ "f-one-name-twice": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 3",
+   "18.6 item 5",
+   "point 68"
+  ],
+  "refused": "REDECLARED",
+  "what": "two values of one name",
+  "work": "\"as in a Let\": the second Let of a name is."
+ },
+ "f-one-name-two-counts": {
+  "added": "its plant was missed",
+  "basis": "\u00a718.6, \u00a713",
+  "items": [
+   "18.6 item 4",
+   "\u00a713",
+   "point 73"
+  ],
+  "refused": "REDECLARED",
+  "what": "a second procedure of the same name, with a value",
+  "work": "both are named \"go\": the name ends before `with`. Nothing chooses by the number of values."
+ },
+ "f-one-too-many": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 4",
+   "point 72"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "two values for one name, the second unknown",
+  "work": "the number before the values."
+ },
+ "f-order-definition-first": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 4",
+   "point 72"
+  ],
+  "refused": "PERFORM-BEFORE-DEFINITION",
+  "what": "a call before the definition, with one value too many",
+  "work": "the name before the number of values. (That both are numbers without names would be VALUE-NAME, later still.)"
+ },
+ "f-order-place-first": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 4",
+   "\u00a713",
+   "point 71"
+  ],
+  "refused": "PROCEDURE-PLACE",
+  "what": "a To inside an If, its value's name visible already",
+  "work": "a To checks its place first."
+ },
+ "f-order-value-by-value": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 4",
+   "18.7 item 2",
+   "points 72, 81"
+  ],
+  "refused": "TYPE",
+  "what": "a first value that does not fit, a second that is unknown",
+  "work": "each value and whether it fits, one after the other. One text and one number: no names are asked for."
+ },
+ "f-premise": {
+  "basis": "\u00a718.6",
+  "claims": [
+   "claim 0 4 1 1 0 3 3"
+  ],
+  "events": 5,
+  "items": [
+   "18.6 item 7",
+   "\u00a711 items 30, 32",
+   "point 78"
+  ],
+  "ops": 7,
+  "output": "1\n2\n",
+  "output_bytes": 4,
+  "output_sha256": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "shown": [
+   "A 3 #0 = 1",
+   "S 2 says 1",
+   "C 4 claim 0 holds",
+   "A 5 #0 = 2",
+   "S 2 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "C",
+    4,
+    "0000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ]
+  ],
+  "what": "premises that name calls with values, one of them later; a certificate of a call",
+  "work": "a call 1, its value 1, its Say 1: 3, the certificate's cost. The claim 1. 3+1+3. The claim refers to clause 3."
+ },
+ "f-premise-inline": {
+  "basis": "\u00a718.6, \u00a713",
+  "items": [
+   "18.6 item 7",
+   "\u00a713",
+   "point 78"
+  ],
+  "refused": "PREMISE-TARGET",
+  "what": "a premise that names an If with a call with values in it",
+  "work": "the clause's own statement is an If (\u00a713: \"whatever it holds inline\")."
+ },
+ "f-premise-no-values": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 7",
+   "point 78"
+  ],
+  "refused": "PREMISE-TARGET",
+  "what": "a premise that names a call without values",
+  "work": "\"as today\"."
+ },
+ "f-procedure-name": {
+  "added": "the last look over the list of cases: no line with values asked for this code",
+  "basis": "\u00a718.6, \u00a711",
+  "items": [
+   "18.6 item 1",
+   "\u00a73",
+   "\u00a711 item 20"
+  ],
+  "refused": "PROCEDURE-NAME",
+  "what": "a To with a value whose name is a statement word",
+  "work": "the name is what stands before `with`: \"say\", a reserved word."
+ },
+ "f-promotion-refuses": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.6 item 5",
+   "\u00a75"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 3 OVERFLOW"
+  ],
+  "status": "REFUSED OVERFLOW 3",
+  "trace": [
+   [
+    "R",
+    3,
+    "4f564552464c4f57"
+   ]
+  ],
+  "what": "a whole number too large for a fixed one",
+  "work": "3000000000 is over 2^31. Call 1, value 1, promotion 1, refused there; no event A."
+ },
+ "f-second-value-refuses": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.6 item 5",
+   "point 74"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 3 #0 = 1",
+   "R 3 DIVISION-BY-ZERO"
+  ],
+  "status": "REFUSED DIVISION-BY-ZERO 3",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000490000000000000001"
+   ],
+   [
+    "R",
+    3,
+    "4449564953494f4e2d42592d5a45524f"
+   ]
+  ],
+  "what": "the first value is stored before the second is worked out",
+  "work": "call 1, a 1, b 1, division 1. The refusal names the call."
+ },
+ "f-text-and-truth-as-names": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.6 item 1",
+   "point 62"
+  ],
+  "ops": 10,
+  "output": "6\na\n",
+  "output_bytes": 4,
+  "output_sha256": "667b2e1987cada784893b9961e2b225debf9ec904ff782cf4b42e1f0066057ae",
+  "shown": [
+   "A 5 #0 = 1",
+   "A 5 #1 = 2",
+   "A 5 #2 = 3",
+   "S 2 says 6",
+   "A 6 #3 = \"a\"",
+   "S 4 says a"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    5,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    5,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "360a"
+   ],
+   [
+    "A",
+    6,
+    "00000003540000000161"
+   ],
+   [
+    "S",
+    4,
+    "610a"
+   ]
+  ],
+  "what": "`text` and `truth` as names, then `text` as both",
+  "work": "behind the first `text` stands a comma, behind `truth` an `and`: three whole numbers. Call 1, three values, Say 1, two additions; call 1, value 1, Say 1."
+ },
+ "f-the-behind-the-kind": {
+  "alt": "the grammar's own `the` is the only one",
+  "alt_expect": {
+   "refused": "SYNTAX"
+  },
+  "alt_key": "kind-bare-name",
+  "basis": "twin reading",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.6 item 1",
+   "\u00a711 item 26",
+   "point 5"
+  ],
+  "ops": 3,
+  "output": "4\n",
+  "output_bytes": 2,
+  "output_sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+  "shown": [
+   "A 3 #0 = 4",
+   "S 2 says 4"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000490000000000000004"
+   ],
+   [
+    "S",
+    2,
+    "340a"
+   ]
+  ],
+  "what": "`the` once more behind the kind",
+  "work": "X is an identifier with `the` before it where item 26 allows it, and it allows it at any identifier position. Call, value, Say."
+ },
+ "f-the-the": {
+  "basis": "\u00a74",
+  "items": [
+   "18.6 item 1",
+   "\u00a74",
+   "point 5"
+  ],
+  "refused": "SYNTAX",
+  "what": "`the` twice before a name without a kind",
+  "work": "\u00a74: `the` is a filler only where the next word is not reserved, and `the` is."
+ },
+ "f-today-new-law": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.6 item 8",
+   "point 79"
+  ],
+  "ops": 4,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "A 3 #1 = 9",
+   "A 4 #0 = 9",
+   "S 2 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000001490000000000000009"
+   ],
+   [
+    "A",
+    4,
+    "00000000490000000000000009"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ]
+  ],
+  "what": "a text of today that runs on, with a longer record",
+  "work": "Let 1, call 1, value 1, Say 1; without \u00a718 it was 3 and two events."
+ },
+ "f-today-refused": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 8",
+   "point 79"
+  ],
+  "refused": "UNDECLARED",
+  "what": "a text of today that is refused now",
+  "work": "care is a value now, and nothing has this name."
+ },
+ "f-today-rule-refuses": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.6 item 8",
+   "\u00a76",
+   "point 79"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 4 RULE-UNDEFINED"
+  ],
+  "status": "REFUSED RULE-UNDEFINED 4",
+  "trace": [
+   [
+    "R",
+    4,
+    "52554c452d554e444546494e4544"
+   ]
+  ],
+  "what": "the word that is a value now is a rule, and it refuses",
+  "work": "call 1, value 1, the rule's use 1; its proviso is false. N is another name than n, so \u00a72 is good."
+ },
+ "f-tree-63": {
+  "basis": "\u00a718.6, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.6 item 6",
+   "point 77"
+  ],
+  "ops": 65,
+  "output": "63\n",
+  "output_bytes": 3,
+  "output_sha256": "eecd262c3ecab667b61ebb70835f3b181a1d1530d3ebc0ef99a3a8dc3d5b193f",
+  "shown": [
+   "A 3 #0 = 63",
+   "S 2 says 63"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "0000000049000000000000003f"
+   ],
+   [
+    "S",
+    2,
+    "36330a"
+   ]
+  ],
+  "what": "a value 63 levels deep",
+  "work": "the call 1, its value below it 63: 64, allowed. Call 1, value 1, 62 additions, Say 1."
+ },
+ "f-tree-64": {
+  "basis": "\u00a718.6, \u00a713",
+  "items": [
+   "18.6 item 6",
+   "point 77"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one term more",
+  "work": "65 levels."
+ },
+ "f-unknown-after-syntax": {
+  "added": "as f-unknown-procedure",
+  "basis": "\u00a718.6, \u00a713",
+  "items": [
+   "18.6 item 2",
+   "\u00a713"
+  ],
+  "refused": "SYNTAX",
+  "what": "the same with a value that does not parse",
+  "work": "\u00a713: UNKNOWN-PROCEDURE \"only once the whole clause has parsed\"; the values are part of the clause."
+ },
+ "f-unknown-procedure": {
+  "added": "the last look over the list of cases: no line with values asked for this code",
+  "basis": "\u00a718.6, \u00a713",
+  "items": [
+   "18.6 items 2, 4",
+   "\u00a713",
+   "point 72"
+  ],
+  "refused": "UNKNOWN-PROCEDURE",
+  "what": "an unknown name in the first clause, then a call with a value of a procedure that nobody defines",
+  "work": "that the procedure is known is phase 3, over the whole text; `z` and `y` are phase 6."
+ },
+ "f-visible-name": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 items 3, 4",
+   "points 67, 71"
+  ],
+  "refused": "REDECLARED",
+  "what": "a value named as a variable before it, and an unknown name in the body",
+  "work": "the values before the body."
+ },
+ "f-with-and-no-name": {
+  "basis": "\u00a718.6",
+  "items": [
+   "18.6 item 1",
+   "point 61"
+  ],
+  "refused": "SYNTAX",
+  "what": "`with` and no value's name",
+  "work": "\"one at least\". Today it is a procedure named \"pay with\"."
+ },
+ "f-with-in-names": {
+  "basis": "\u00a718.6",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "18.6 items 1, 2, 3, 8",
+   "18.7 item 1",
+   "points 61, 67"
+  ],
+  "ops": 11,
+  "output": "1\n3\n4\n5\n",
+  "output_bytes": 8,
+  "output_sha256": "c46e863f12d11a06519f3f51ba235a8cffd17c27d6f5edf59cec570b6873ff02",
+  "shown": [
+   "S 2 says 1",
+   "A 10 #1 = 3",
+   "S 6 says 3",
+   "A 11 #0 = 4",
+   "S 4 says 4",
+   "A 12 #2 = 5",
+   "S 8 says 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "A",
+    10,
+    "00000001490000000000000003"
+   ],
+   [
+    "S",
+    6,
+    "330a"
+   ],
+   [
+    "A",
+    11,
+    "00000000490000000000000004"
+   ],
+   [
+    "S",
+    4,
+    "340a"
+   ],
+   [
+    "A",
+    12,
+    "00000002490000000000000005"
+   ],
+   [
+    "S",
+    8,
+    "350a"
+   ]
+  ],
+  "what": "names that begin with `with`, a value named `with`, a value named as its procedure",
+  "work": "the name ends at the first `with` behind its first word: \"with care\", \"pay\", \"with\", \"go\". \u00a75 2; the others call 1, value 1, Say 1. Procedure \"go\" is defined when its body ends, so its value may be named go. (\u00a72 stands before \u00a73, else its value would have the name of a procedure already defined.)"
+ },
+ "g-as-spelled": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 1",
+   "point 82"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "a name that need not stand, with a capital letter",
+  "work": "compared as spelled; a name that stands must be right."
+ },
+ "g-exchanged": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 2",
+   "point 83"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "both names, in the other order",
+  "work": "a name is compared with the one at its place; it moves nothing."
+ },
+ "g-kinds-of-numbers": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 2",
+   "point 81"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "a whole and a fixed number without names",
+  "work": "whole, fixed and float are one group."
+ },
+ "g-minus": {
+  "basis": "\u00a718.7",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "18.7 items 1, 5",
+   "18.6 item 3",
+   "point 80"
+  ],
+  "ops": 13,
+  "output": "18\n-9\n",
+  "output_bytes": 6,
+  "output_sha256": "70d58e49531749d86f89cd8a94e6d23c70ca49e1f870763728864de35349ed9a",
+  "shown": [
+   "A 3 #2 = 9",
+   "A 4 #0 = 3",
+   "A 4 #1 = 6",
+   "S 2 says 18",
+   "A 5 #0 = 3",
+   "A 5 #1 = -3",
+   "S 2 says -9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000002490000000000000009"
+   ],
+   [
+    "A",
+    4,
+    "00000000490000000000000003"
+   ],
+   [
+    "A",
+    4,
+    "00000001490000000000000006"
+   ],
+   [
+    "S",
+    2,
+    "31380a"
+   ],
+   [
+    "A",
+    5,
+    "00000000490000000000000003"
+   ],
+   [
+    "A",
+    5,
+    "0000000149fffffffffffffffd"
+   ],
+   [
+    "S",
+    2,
+    "2d390a"
+   ]
+  ],
+  "what": "item 5's two good values",
+  "work": "Let 1. Each call: 1, two values, the minus 1, Say 1, times 1: 6. A name counts nothing. quantity 0, price 1, the Let's price 2."
+ },
+ "g-minus-no-name": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 5",
+   "point 80"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "item 5's bad one",
+  "work": "`price - 3` is a value without a name."
+ },
+ "g-nesting-24": {
+  "basis": "\u00a718.7, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.7 item 4",
+   "point 84"
+  ],
+  "ops": 3,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "A 3 #0 = 1",
+   "S 2 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ]
+  ],
+  "what": "a named value at the twenty-fourth place",
+  "work": "23 parentheses and the 1; the name is no atom. Call, value, Say."
+ },
+ "g-not-needed": {
+  "basis": "\u00a718.7",
+  "claims": [],
+  "events": 10,
+  "items": [
+   "18.7 items 1, 2",
+   "points 80, 82"
+  ],
+  "ops": 17,
+  "output": "xy3\na2\nb3\n",
+  "output_bytes": 10,
+  "output_sha256": "8f29eedfddecb1f5b80ec9a2a368383e1a353739e840b66f71448062831cbe7d",
+  "shown": [
+   "A 5 #0 = \"x\"",
+   "A 5 #1 = \"y\"",
+   "A 5 #2 = 3",
+   "S 2 says xy3",
+   "A 6 #3 = \"a\"",
+   "A 6 #4 = 2",
+   "S 4 says a2",
+   "A 7 #3 = \"b\"",
+   "A 7 #4 = 3",
+   "S 4 says b3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    5,
+    "00000000540000000178"
+   ],
+   [
+    "A",
+    5,
+    "00000001540000000179"
+   ],
+   [
+    "A",
+    5,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "7879330a"
+   ],
+   [
+    "A",
+    6,
+    "00000003540000000161"
+   ],
+   [
+    "A",
+    6,
+    "00000004490000000000000002"
+   ],
+   [
+    "S",
+    4,
+    "61320a"
+   ],
+   [
+    "A",
+    7,
+    "00000003540000000162"
+   ],
+   [
+    "A",
+    7,
+    "00000004490000000000000003"
+   ],
+   [
+    "S",
+    4,
+    "62330a"
+   ]
+  ],
+  "what": "a group of two texts named, the only number not; single ones with and without a name",
+  "work": "\u00a73: call 1, three values, Say 1, joined 2. \u00a74, \u00a75: call 1, two values, Say 1, joined 1. 7+5+5."
+ },
+ "g-one-of-two": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 2",
+   "point 81"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "two numbers, only the first named",
+  "work": "\"a call names each value of that group\"."
+ },
+ "g-only-the-second": {
+  "added": "its plant was missed",
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 2",
+   "point 81"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "two numbers, only the second named",
+  "work": "each value of the group, the first too."
+ },
+ "g-order-count-first": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 3",
+   "point 72"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "one value for two, and its name wrong",
+  "work": "names are checked behind VALUE-COUNT."
+ },
+ "g-order-names-first": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 3",
+   "point 72"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "an unknown name in the first value, no name before the second",
+  "work": "all names before the first value."
+ },
+ "g-tree-63": {
+  "added": "the third pass over \u00a718: `no trace in the tree` had no case",
+  "basis": "\u00a718.7, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.7 item 4",
+   "18.6 item 6",
+   "point 84"
+  ],
+  "ops": 65,
+  "output": "63\n",
+  "output_bytes": 3,
+  "output_sha256": "eecd262c3ecab667b61ebb70835f3b181a1d1530d3ebc0ef99a3a8dc3d5b193f",
+  "shown": [
+   "A 3 #0 = 63",
+   "S 2 says 63"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "0000000049000000000000003f"
+   ],
+   [
+    "S",
+    2,
+    "36330a"
+   ]
+  ],
+  "what": "a named value 63 levels deep",
+  "work": "the call 1, its value 63: 64. The name is no level. Call 1, value 1, 62 additions, Say 1."
+ },
+ "g-truth-values": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 2",
+   "point 81"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "two truth values without names",
+  "work": "truth values are a group too."
+ },
+ "h-conflict": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.8 item 5",
+   "\u00a76",
+   "point 97"
+  ],
+  "ops": 7,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "S 3 says 1",
+   "R 4 RULE-CONFLICT"
+  ],
+  "status": "REFUSED RULE-CONFLICT 4",
+  "trace": [
+   [
+    "S",
+    3,
+    "310a"
+   ],
+   [
+    "R",
+    4,
+    "52554c452d434f4e464c494354"
+   ]
+  ],
+  "what": "two Defines that agree at 1 and not at 2; the value is worked out once",
+  "work": "\u00a73: Say 1, plus 1 (once for two Defines), use 1, times 1. \u00a74: Say 1, use 1, times 1."
+ },
+ "h-conversion": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.8 items 2, 5",
+   "\u00a74",
+   "point 87"
+  ],
+  "ops": 16,
+  "output": "1.0\n1.5\n1\n",
+  "output_bytes": 10,
+  "output_sha256": "3d3b8f2cca6f6c146cc47a1310e27aac958ff50591e24e4cf6fba1e01fb6f0d3",
+  "shown": [
+   "S 2 says 1.0",
+   "S 3 says 1.5",
+   "S 4 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "312e300a"
+   ],
+   [
+    "S",
+    3,
+    "312e350a"
+   ],
+   [
+    "S",
+    4,
+    "310a"
+   ]
+  ],
+  "what": "a trap: a conversion behind the value; and a promoted value",
+  "work": "\u00a72: 2.5 is rounded to 2 first, then promoted: Say, conversion, promotion, use, the 2 of the rule promoted, division: 6. \u00a73: Say, promotion, use, promotion, division: 5. \u00a74: Say, use, promotion, division, conversion of 1.25: 5."
+ },
+ "h-example": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.8's example"
+  ],
+  "ops": 4,
+  "output": "12 dollars\n",
+  "output_bytes": 11,
+  "output_sha256": "a5ea6074692ca61792781a0fb93bf726feb1f82afe40a907e8283a2df87fe792",
+  "shown": [
+   "S 2 says 12 dollars"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "313220646f6c6c6172730a"
+   ]
+  ],
+  "what": "the section's own example",
+  "work": "Say 1, the use 1, the quotient 1, joined 1. The value leaves no event."
+ },
+ "h-in-an-index": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.8 item 2",
+   "point 88"
+  ],
+  "ops": 10,
+  "output": "7\n[9, 6, 7]\n",
+  "output_bytes": 12,
+  "output_sha256": "87a85440d85d56124b04cc3db43b87891a0edb3567b3437fd493c8c804cccf07",
+  "shown": [
+   "A 2 #1 = [5, 6, 7]",
+   "S 3 says 7",
+   "E 4 #1 item 1 = 9",
+   "S 5 says [9, 6, 7]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    2,
+    "000000014c4900000003000000000000000500000000000000060000000000000007"
+   ],
+   [
+    "S",
+    3,
+    "370a"
+   ],
+   [
+    "E",
+    4,
+    "000000010000000000000001490000000000000009"
+   ],
+   [
+    "S",
+    5,
+    "5b392c20362c20375d0a"
+   ]
+  ],
+  "what": "a use in parentheses as an index, read and written",
+  "work": "Let 2; Say 1, use 1, plus 1, item 1; Set 1, use 1, plus 1; Say 1."
+ },
+ "h-index-bare": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 2",
+   "point 88"
+  ],
+  "refused": "SYNTAX",
+  "what": "the same without parentheses",
+  "work": "`place` takes no `of` there, so `of` is the item's, and 2 is no name."
+ },
+ "h-index-in-an-index": {
+  "added": "its plant was missed",
+  "basis": "\u00a74, \u00a77",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.8 item 2",
+   "\u00a74",
+   "point 88"
+  ],
+  "ops": 7,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "A 1 #0 = 2",
+   "A 2 #1 = [3, 1, 2]",
+   "S 3 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "000000014c4900000003000000000000000300000000000000010000000000000002"
+   ],
+   [
+    "S",
+    3,
+    "310a"
+   ]
+  ],
+  "what": "a text of today: behind an inner item, a name before the outer item's `of`",
+  "work": "item 2 is 1, the larger of 1 and 2 is 2, item 2 is 1. Let 1; Let 1, list 1; Say 1, item 1, larger 1, item 1."
+ },
+ "h-index-of-today": {
+  "basis": "\u00a74, \u00a77",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "18.8 item 2",
+   "\u00a74",
+   "point 88"
+  ],
+  "ops": 15,
+  "output": "5\n2\n2\n",
+  "output_bytes": 6,
+  "output_sha256": "e6d53248c8f2744a7d2b37abd161559f00fd54912ce10c54f10bfc626ee3c6c6",
+  "shown": [
+   "A 1 #0 = 2",
+   "A 2 #1 = [4, 5]",
+   "S 3 says 5",
+   "E 4 #1 item 2 = 1",
+   "E 5 #1 item 2 = 2",
+   "S 6 says 2",
+   "S 7 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "000000014c490000000200000000000000040000000000000005"
+   ],
+   [
+    "S",
+    3,
+    "350a"
+   ],
+   [
+    "E",
+    4,
+    "000000010000000000000002490000000000000001"
+   ],
+   [
+    "E",
+    5,
+    "000000010000000000000002490000000000000002"
+   ],
+   [
+    "S",
+    6,
+    "320a"
+   ],
+   [
+    "S",
+    7,
+    "320a"
+   ]
+  ],
+  "what": "texts of today: a name before the `of` of an item",
+  "work": "1; 2; Say 1, item 1; Set 1; Increase 1, read 1, add 1; Say 1, larger 1, item 1; Say 1, item 1, item 1."
+ },
+ "h-index-without-of": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 items 2, 4",
+   "point 89"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "a rule that takes a value as an index, `of` going to the item; the list unknown",
+  "work": "the index is `place` without a value, and it is checked before the list."
+ },
+ "h-label": {
+  "basis": "\u00a718.7",
+  "items": [
+   "18.7 item 6",
+   "point 80"
+  ],
+  "refused": "SYNTAX",
+  "what": "a name at a rule's value",
+  "work": "\"A rule takes one value and gets no name.\""
+ },
+ "h-nesting-23": {
+  "basis": "\u00a718.8, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.8 item 2",
+   "\u00a713",
+   "point 90"
+  ],
+  "ops": 24,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "S 2 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "310a"
+   ]
+  ],
+  "what": "23 uses, one inside the other",
+  "work": "23 atom positions and the 1: 24. Say 1, 23 uses."
+ },
+ "h-nesting-24": {
+  "basis": "\u00a718.8, \u00a713",
+  "items": [
+   "18.8 item 2",
+   "\u00a713",
+   "point 90"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "24 uses",
+  "work": "25."
+ },
+ "h-no-value-given": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 4"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "a rule that takes a value, used without",
+  "work": "VALUE-COUNT, as at a call."
+ },
+ "h-no-value-wanted": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 4",
+   "point 92"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "a rule without a value, used with an unknown one",
+  "work": "\"or the other way round\", and before the value."
+ },
+ "h-one-with-one-without": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 items 1, 4"
+  ],
+  "refused": "TYPE",
+  "what": "two Defines, one with a value and one without",
+  "work": "all have a value of one kind, or none has one."
+ },
+ "h-order-definition-first": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 4",
+   "\u00a75",
+   "point 92"
+  ],
+  "refused": "RULE-BEFORE-DEFINITION",
+  "what": "a use before the Define, with a value it does not take, itself unknown",
+  "work": "that it is a rule; RULE-BEFORE-DEFINITION; VALUE-COUNT; the value."
+ },
+ "h-order-kind-before-name": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 4",
+   "point 91"
+  ],
+  "refused": "TYPE",
+  "what": "a second Define of another kind whose name is visible",
+  "work": "agreement with the Defines before it, then the name."
+ },
+ "h-order-name-before-value": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 4",
+   "point 91"
+  ],
+  "refused": "REDECLARED",
+  "what": "a visible name, and an unknown one in the definition",
+  "work": "the value's name, then as today."
+ },
+ "h-own-name": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 1",
+   "18.6 item 3",
+   "point 94"
+  ],
+  "refused": "REDECLARED",
+  "what": "the value named as its rule",
+  "work": "a rule's name, and rules are collected first."
+ },
+ "h-promotion-refuses": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.8 item 5",
+   "\u00a711 item 40",
+   "point 96"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 2 INEXACT-CONVERSION"
+  ],
+  "status": "REFUSED INEXACT-CONVERSION 2",
+  "trace": [
+   [
+    "R",
+    2,
+    "494e45584143542d434f4e56455253494f4e"
+   ]
+  ],
+  "what": "a whole number that no Float holds",
+  "work": "2^53+1. Say 1, the promotion 1; the use behind it is not counted yet."
+ },
+ "h-reach": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.8 items 2, 5",
+   "point 86"
+  ],
+  "ops": 20,
+  "output": "10\n-6\n12\n14\n10\n",
+  "output_bytes": 15,
+  "output_sha256": "542718a400e2b9d0b9918f33c0c9ce65be97538ddf96ee8dcbdb7c10429310ec",
+  "shown": [
+   "S 2 says 10",
+   "S 3 says -6",
+   "S 4 says 12",
+   "S 5 says 14",
+   "S 6 says 10"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "31300a"
+   ],
+   [
+    "S",
+    3,
+    "2d360a"
+   ],
+   [
+    "S",
+    4,
+    "31320a"
+   ],
+   [
+    "S",
+    5,
+    "31340a"
+   ],
+   [
+    "S",
+    6,
+    "31300a"
+   ]
+  ],
+  "what": "how much of what follows is the rule's value",
+  "work": "a use is 1 and its times 1. Say 1+2 and plus 1; Say 1, minus 1, 2; Say 1, 2, 2; Say 1, plus 1, 2; Say 1, 2."
+ },
+ "h-reads-at-use": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.8 item 3",
+   "point 98"
+  ],
+  "ops": 10,
+  "output": "20\n40\n",
+  "output_bytes": 6,
+  "output_sha256": "fe6d6200cfe472b02f132944322460a71bd78c22b24ad6cb3ee26ce3ec990edd",
+  "shown": [
+   "A 1 #0 = 10",
+   "S 3 says 20",
+   "A 4 #0 = 20",
+   "S 5 says 40"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000049000000000000000a"
+   ],
+   [
+    "S",
+    3,
+    "32300a"
+   ],
+   [
+    "A",
+    4,
+    "00000000490000000000000014"
+   ],
+   [
+    "S",
+    5,
+    "34300a"
+   ]
+  ],
+  "what": "a variable that changes between two uses",
+  "work": "Let 1; Say 1, use 1, times 1, quotient 1; Set 1; the Say 4 again."
+ },
+ "h-rules-in-rules": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.8 items 1, 2, 5"
+  ],
+  "ops": 11,
+  "output": "12!\n",
+  "output_bytes": 4,
+  "output_sha256": "ffe792f974923ed3fb410d6d7aff2d4225f5329023ce2e45418ac6d923566758",
+  "shown": [
+   "A 6 #3 = 3",
+   "S 5 says 12!"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    6,
+    "00000003490000000000000003"
+   ],
+   [
+    "S",
+    5,
+    "3132210a"
+   ]
+  ],
+  "what": "rules with values inside a rule with a value, used in a procedure with one",
+  "work": "call 1, value 1. Say 1, both 1; two doubles of 1 and times 1; joined 1; loud 1, joined 1. n 0, t 1, k 2, m 3."
+ },
+ "h-text-is-a-name": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 1",
+   "18.6 item 1",
+   "point 85"
+  ],
+  "refused": "TYPE",
+  "what": "a trap: `of the text as` names a whole number",
+  "work": "`as` is reserved, so `text` is the name; the Define is good, and \"hi\" does not fit."
+ },
+ "h-tree-62": {
+  "basis": "\u00a718.8, \u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.8 item 2",
+   "\u00a714 item 7"
+  ],
+  "ops": 63,
+  "output": "62\n",
+  "output_bytes": 3,
+  "output_sha256": "606b7d0891b4db74edb21c241c302f298bf6ca4a6158deca6b58c15c950ab5f2",
+  "shown": [
+   "S 2 says 62"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "36320a"
+   ]
+  ],
+  "what": "a use as the first of 62 terms",
+  "work": "Say 1, 61 additions, the use 1, its value 1: 64 levels. Say 1, use 1, 61 additions."
+ },
+ "h-tree-63": {
+  "basis": "\u00a718.8, \u00a713",
+  "items": [
+   "18.8 item 2",
+   "\u00a714 item 7"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "as the first of 63",
+  "work": "65: the value is a child of the use's node. (63 plain terms would be 64.)"
+ },
+ "h-truth-value": {
+  "added": "the last look over the list of cases: no rule that takes a truth value ran",
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.8 item 1",
+   "18.6 item 1",
+   "\u00a76"
+  ],
+  "ops": 8,
+  "output": "no\nyes\n",
+  "output_bytes": 7,
+  "output_sha256": "8b2a17f5497b8be86bbb8e6a12e1cb7cb8c7b11dff587aa1689bf51d7065dd0e",
+  "shown": [
+   "S 3 says no",
+   "S 4 says yes"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    3,
+    "6e6f0a"
+   ],
+   [
+    "S",
+    4,
+    "7965730a"
+   ]
+  ],
+  "what": "two Defines that take a truth value, one for each",
+  "work": "each: Say 1, the comparison 1, use 1, the not of `unless` 1."
+ },
+ "h-two-defines": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.8 items 1, 5",
+   "\u00a76",
+   "points 95, 99"
+  ],
+  "ops": 7,
+  "output": "5\n0\n",
+  "output_bytes": 4,
+  "output_sha256": "875641fc1f530ff6dea523cadd3daada5895734d16bb449e11cae6d8a08f5f24",
+  "shown": [
+   "A 3 #2 = 7",
+   "S 4 says 5",
+   "S 5 says 0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000002490000000000000007"
+   ],
+   [
+    "S",
+    4,
+    "350a"
+   ],
+   [
+    "S",
+    5,
+    "300a"
+   ]
+  ],
+  "what": "two Defines with names of their own, one before the other; a name free again behind them",
+  "work": "n 0, amount 1, so the Let's n is 2. Let 1; each Say 1, the use 1, the proviso's comparison 1."
+ },
+ "h-unless": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.8 items 1, 5",
+   "\u00a76"
+  ],
+  "ops": 8,
+  "output": "5\n",
+  "output_bytes": 2,
+  "output_sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "shown": [
+   "S 2 says 5",
+   "R 3 RULE-UNDEFINED"
+  ],
+  "status": "REFUSED RULE-UNDEFINED 3",
+  "trace": [
+   [
+    "S",
+    2,
+    "350a"
+   ],
+   [
+    "R",
+    3,
+    "52554c452d554e444546494e4544"
+   ]
+  ],
+  "what": "a proviso with `unless` over the value; no Define left at 0",
+  "work": "each: Say 1, use 1, zero 1, its not 1."
+ },
+ "h-value-refuses": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "18.8 item 5",
+   "point 96"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 2 DIVISION-BY-ZERO"
+  ],
+  "status": "REFUSED DIVISION-BY-ZERO 2",
+  "trace": [
+   [
+    "R",
+    2,
+    "4449564953494f4e2d42592d5a45524f"
+   ]
+  ],
+  "what": "the value refuses",
+  "work": "the value first: Say 1, division 1; the use is not counted yet."
+ },
+ "h-variable-of": {
+  "basis": "\u00a718.8",
+  "items": [
+   "18.8 item 4",
+   "point 93"
+  ],
+  "refused": "UNDECLARED",
+  "what": "a variable with `of`",
+  "work": "a variable is no rule."
+ },
+ "m-cases-in-a-value": {
+  "basis": "\u00a718.9",
+  "items": [
+   "18.9 row 7",
+   "18.4 item 1",
+   "point 102"
+  ],
+  "refused": "SYNTAX",
+  "what": "cases in a value handed over",
+  "work": "18.9 says so."
+ },
+ "m-cases-with-rules": {
+  "basis": "\u00a718.9",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "18.9 row 5",
+   "18.5 item 1",
+   "point 60"
+  ],
+  "ops": 14,
+  "output": "3 dollars, 2.3\n",
+  "output_bytes": 15,
+  "output_sha256": "6a5f5740b8a333e014907fd843fb32b7352e94a6058f43259e92203544056e6a",
+  "shown": [
+   "A 2 #1 = true",
+   "A 3 #2 = \"3 dollars\"",
+   "A 4 #3 = 9/4 fixed",
+   "A 5 #4 = \"2.3\"",
+   "S 6 says 3 dollars, 2.3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    2,
+    "000000014201"
+   ],
+   [
+    "A",
+    3,
+    "0000000254000000093320646f6c6c617273"
+   ],
+   [
+    "A",
+    4,
+    "00000003580000000240000000"
+   ],
+   [
+    "A",
+    5,
+    "000000045400000003322e33"
+   ],
+   [
+    "S",
+    6,
+    "3320646f6c6c6172732c20322e330a"
+   ]
+  ],
+  "what": "a case that uses a rule; a case with decimals",
+  "work": "Let 1; Let 1, asked 1, use 1, joined 1; Let 1; Let 1, asked 1, the 10 promoted 1, comparison 1, text 1; Say 1, joined 2."
+ },
+ "m-division-in-a-rule": {
+  "basis": "\u00a718.10",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "18.10",
+   "18.5 item 7",
+   "point 53"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 10",
+   "R 3 INEXACT-DIVISION"
+  ],
+  "status": "REFUSED INEXACT-DIVISION 3",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000049000000000000000a"
+   ],
+   [
+    "R",
+    3,
+    "494e45584143542d4449564953494f4e"
+   ]
+  ],
+  "what": "18.10's average, a division inside a rule",
+  "work": "Let 1; Say 1, use 1, division 1, refused as today."
+ },
+ "m-loop-and-call": {
+  "basis": "\u00a718.9",
+  "claims": [],
+  "events": 11,
+  "items": [
+   "18.9 row 1",
+   "points 65, 100"
+  ],
+  "ops": 21,
+  "output": "x 500\nx 600\n",
+  "output_bytes": 12,
+  "output_sha256": "bfb415f035a770d1d50a5b5defa14ec3bf2c031f0d7b1d35af741f3c487db232",
+  "shown": [
+   "A 3 #3 = [250, 300]",
+   "A 4 #4 = 250",
+   "A 4 #0 = \"x\"",
+   "A 4 #1 = 2",
+   "A 4 #2 = 250",
+   "S 2 says x 500",
+   "A 4 #4 = 300",
+   "A 4 #0 = \"x\"",
+   "A 4 #1 = 2",
+   "A 4 #2 = 300",
+   "S 2 says x 600"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "000000034c490000000200000000000000fa000000000000012c"
+   ],
+   [
+    "A",
+    4,
+    "000000044900000000000000fa"
+   ],
+   [
+    "A",
+    4,
+    "00000000540000000178"
+   ],
+   [
+    "A",
+    4,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    4,
+    "000000024900000000000000fa"
+   ],
+   [
+    "S",
+    2,
+    "78203530300a"
+   ],
+   [
+    "A",
+    4,
+    "0000000449000000000000012c"
+   ],
+   [
+    "A",
+    4,
+    "00000000540000000178"
+   ],
+   [
+    "A",
+    4,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    4,
+    "0000000249000000000000012c"
+   ],
+   [
+    "S",
+    2,
+    "78203630300a"
+   ]
+  ],
+  "what": "18.9's bill for each price",
+  "work": "Let 2; the loop 1; an item 1, the call 1, three values, Say 1, times 1, joined 2: 9. The item is number 4, the value price number 2; both events name the loop's clause."
+ },
+ "m-loop-in-a-procedure": {
+  "basis": "\u00a718.2, \u00a718.6",
+  "claims": [],
+  "events": 9,
+  "items": [
+   "18.2 item 2",
+   "18.6 item 5",
+   "points 10, 16"
+  ],
+  "ops": 16,
+  "output": "[1, 2, 10, 20]\n",
+  "output_bytes": 15,
+  "output_sha256": "54531141dbf1b8b8d91985140ec85b8064d4fa9774b62289a91d81310ca1c26a",
+  "shown": [
+   "A 1 #0 = [1, 2]",
+   "A 6 #2 = 10",
+   "A 5 #3 = 1",
+   "A 5 #1 = 10",
+   "P 3 #0 gets 10",
+   "A 5 #3 = 2",
+   "A 5 #1 = 20",
+   "P 3 #0 gets 20",
+   "S 7 says [1, 2, 10, 20]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000002"
+   ],
+   [
+    "A",
+    6,
+    "0000000249000000000000000a"
+   ],
+   [
+    "A",
+    5,
+    "00000003490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "0000000149000000000000000a"
+   ],
+   [
+    "P",
+    3,
+    "0000000049000000000000000a"
+   ],
+   [
+    "A",
+    5,
+    "00000003490000000000000002"
+   ],
+   [
+    "A",
+    5,
+    "00000001490000000000000014"
+   ],
+   [
+    "P",
+    3,
+    "00000000490000000000000014"
+   ],
+   [
+    "S",
+    7,
+    "5b312c20322c2031302c2032305d0a"
+   ]
+  ],
+  "what": "a loop over a list in a procedure with a value; the call in it lengthens the list",
+  "work": "Let 2; call 1, value 1; the loop 1; an item 1, call 1, value 1, times 1, Append 1: 10; Say 1. Clause ids: \u00a72.1 3, \u00a73.1 5, \u00a74 6, \u00a75 7."
+ },
+ "m-loop-with-cases": {
+  "basis": "\u00a718.1, \u00a718.4",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "18.1",
+   "18.4",
+   "point 36"
+  ],
+  "ops": 14,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 0",
+   "A 2 #1 = 1",
+   "A 2 #0 = 0",
+   "A 2 #1 = 2",
+   "A 2 #0 = 2",
+   "A 2 #1 = 3",
+   "A 2 #0 = 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ]
+  ],
+  "what": "a value by cases as the statement of a loop",
+  "work": "Let 1; For 1; a turn 1, Set 1, asked 1, even 1."
+ },
+ "m-loop-with-sum": {
+  "basis": "\u00a718.2, \u00a718.3",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.2 item 2",
+   "18.3"
+  ],
+  "ops": 15,
+  "output": "[1, 2, 3, 6]\n",
+  "output_bytes": 13,
+  "output_sha256": "1a81c8e358d535290747aeace2ef6d0ae954f703e0eef01642d8b7c9285b9105",
+  "shown": [
+   "A 1 #0 = [1, 2]",
+   "A 2 #1 = 1",
+   "P 2 #0 gets 3",
+   "A 2 #1 = 2",
+   "P 2 #0 gets 6",
+   "S 3 says [1, 2, 3, 6]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000003"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000006"
+   ],
+   [
+    "S",
+    3,
+    "5b312c20322c20332c20365d0a"
+   ]
+  ],
+  "what": "the sum of the list that the loop goes over and lengthens",
+  "work": "the loop keeps the old list, the sum reads the new one. Let 2; the loop 1; item 1, Append 1, sum 1+2; item 1, Append 1, sum 1+3; Say 1."
+ },
+ "m-rule-to-decimals": {
+  "basis": "\u00a718.9",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "18.9 row 3",
+   "18.10",
+   "point 101"
+  ],
+  "ops": 13,
+  "output": "15.20\n3.33\n3.33\n",
+  "output_bytes": 16,
+  "output_sha256": "63cb465ee6071fa3c8a3bf122665c3b267851f6909d88a4969543559b04719a3",
+  "shown": [
+   "A 1 #0 = 10",
+   "S 4 says 15.20",
+   "S 5 says 3.33",
+   "S 6 says 3.33"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000049000000000000000a"
+   ],
+   [
+    "S",
+    4,
+    "31352e32300a"
+   ],
+   [
+    "S",
+    5,
+    "332e33330a"
+   ],
+   [
+    "S",
+    6,
+    "332e33330a"
+   ]
+  ],
+  "what": "a rule's number with decimals; a rule that gives the text; the division itself",
+  "work": "0.19 is stored as 816043786/2^32, times 80 that is 15.199999995\u2026: 15.20. Let 1; Say 1, use 1, promotion 1, times 1, text 1; Say 1, use 1, division 1, text 1; Say 1, division 1, text 1."
+ },
+ "m-sum-to-decimals": {
+  "basis": "\u00a718.9",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "18.9 row 4",
+   "18.5 item 7"
+  ],
+  "ops": 16,
+  "output": "5.00\n1.67\n",
+  "output_bytes": 10,
+  "output_sha256": "72a25081f60f8a47afbdd7028d1e661d9e636672c740a86753ce07b9e491fc35",
+  "shown": [
+   "A 1 #0 = [1, 2, 2]",
+   "S 2 says 5.00",
+   "S 3 says 1.67"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000003000000000000000100000000000000020000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "352e30300a"
+   ],
+   [
+    "S",
+    3,
+    "312e36370a"
+   ]
+  ],
+  "what": "the sum of a list with decimals, and a mean",
+  "work": "Let 2; Say 1, sum 1+3, text 1; Say 1, sum 4, length 1, division 1, text 1."
+ },
+ "m-uses-everywhere": {
+  "basis": "\u00a718.8",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "18.8 item 2",
+   "\u00a74"
+  ],
+  "ops": 23,
+  "output": "2\n3\n4\n[0, 2, 3]\n[1, 1]\n",
+  "output_bytes": 23,
+  "output_sha256": "6d993d8f2b6ce13e4c78d1dd16854fb599fb14e111b33d433fd629ec13aa573a",
+  "shown": [
+   "A 3 #2 = 2",
+   "S 3 says 2",
+   "A 3 #2 = 3",
+   "S 3 says 3",
+   "A 3 #2 = 4",
+   "S 3 says 4",
+   "S 4 says [0, 2, 3]",
+   "S 5 says [1, 1]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "00000002490000000000000002"
+   ],
+   [
+    "S",
+    3,
+    "320a"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    3,
+    "330a"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000004"
+   ],
+   [
+    "S",
+    3,
+    "340a"
+   ],
+   [
+    "S",
+    4,
+    "5b302c20322c20335d0a"
+   ],
+   [
+    "S",
+    5,
+    "5b312c20315d0a"
+   ]
+  ],
+  "what": "uses as bounds, as items of a list, as count and value of copies",
+  "work": "For 1, two uses of 2, three turns of 2: 11. Say 1, 2, 2, the list 1. Say 1, 2, 2, the list 1."
+ },
+ "m-values-of-a-call": {
+  "basis": "\u00a718.3, \u00a718.5, \u00a718.6",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "18.3 item 1",
+   "18.5 item 1",
+   "18.6 item 2",
+   "point 25"
+  ],
+  "ops": 20,
+  "output": "0.673\n22\n",
+  "output_bytes": 9,
+  "output_sha256": "d7f3f932be287a05d396ac4de82e4f6f0d80dae5673f88009ba426868e7da53b",
+  "shown": [
+   "A 3 #2 = [1, 2]",
+   "A 4 #0 = 3",
+   "A 4 #1 = \"0.67\"",
+   "S 2 says 0.673",
+   "A 5 #0 = 2",
+   "A 5 #1 = \"2\"",
+   "S 2 says 22"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "000000024c490000000200000000000000010000000000000002"
+   ],
+   [
+    "A",
+    4,
+    "00000000490000000000000003"
+   ],
+   [
+    "A",
+    4,
+    "000000015400000004302e3637"
+   ],
+   [
+    "S",
+    2,
+    "302e3637330a"
+   ],
+   [
+    "A",
+    5,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    5,
+    "00000001540000000132"
+   ],
+   [
+    "S",
+    2,
+    "32320a"
+   ]
+  ],
+  "what": "the `and` behind the sum of a list divides two values; a value with decimals",
+  "work": "Let 2. \u00a73: call 1; n 1, sum 1+2; line 1, division 1, text 1; Say 1, joined 1: 10. \u00a74: call 1; n 1, length 1; line 1, length 1, joined 1; Say 1, joined 1: 8."
+ },
+ "t-names-of-today": {
+  "basis": "\u00a72, \u00a73",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "\u00a718",
+   "\u00a72",
+   "point 2"
+  ],
+  "ops": 14,
+  "output": "9\nx to 2 decimals if y, otherwise z\n",
+  "output_bytes": 36,
+  "output_sha256": "037812a60c7e0f3c1a847d32efe88cbfe4b5c83ee15eb4e6c0908691ea3391c5",
+  "shown": [
+   "A 3 #0 = [1]",
+   "A 4 #1 = 2",
+   "A 5 #2 = 3",
+   "A 6 #3 = 4",
+   "A 7 #4 = 5",
+   "P 8 #0 gets 9",
+   "S 9 says 9",
+   "S 2 says x to 2 decimals if y, otherwise z"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "000000004c49000000010000000000000001"
+   ],
+   [
+    "A",
+    4,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    5,
+    "00000002490000000000000003"
+   ],
+   [
+    "A",
+    6,
+    "00000003490000000000000004"
+   ],
+   [
+    "A",
+    7,
+    "00000004490000000000000005"
+   ],
+   [
+    "P",
+    8,
+    "00000000490000000000000009"
+   ],
+   [
+    "S",
+    9,
+    "390a"
+   ],
+   [
+    "S",
+    2,
+    "7820746f203220646563696d616c7320696620792c206f7468657277697365207a0a"
+   ]
+  ],
+  "what": "`with`, `in`, `items`, `text`, `truth` as names, in a procedure's name, and the forms' words in a text",
+  "work": "Let 2, four Lets; Append 1, plus 2; Say 1, minus 1, item 1; call 1, Say 1."
+ },
+ "t-to-and-a-number": {
+  "basis": "\u00a718",
+  "items": [
+   "18.5 item 1",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "a `to` with a number and no `decimals`",
+  "work": "\"not this form\", and nothing else either."
+ }
+}

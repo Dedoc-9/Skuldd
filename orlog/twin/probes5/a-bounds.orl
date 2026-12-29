@@ -1,0 +1,4 @@
+§1 Let xs be a list of 0 copies of 1.
+§2 For each i from 1 plus 1 to the larger of 2 and 3, append i to xs.
+§3 For each i from 2 to 1, say i.
+§4 Say xs.

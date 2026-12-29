@@ -200,7 +200,8 @@ repaired in this header and in the C generator (`src/orlog/gen_c.py`, `src/orlog
   is pushed on a temp stack. The generated code takes a mark (`orl_tmp_mark`) before each clause statement and each
   While iteration, and releases back to it (`orl_tmp_release`) afterwards.
 - A text variable owns a static slot (`orl_tslot`; `orl_t_store` copies, then frees). A list variable owns its
-  buffer (`orl_l_store` copies in). A procedure's list locals are static.
+  buffer (`orl_l_store` copies in). A procedure's list locals are static. A rule's text value has no slot: it is lent
+  (RUNTIME-SPEC §4a).
 - The bound rests on the language's rules of no recursion and no text in a list:
   - live text ≤ (text variables + the text temporaries along one chain of active statements + the builder) × 2^24
     bytes;

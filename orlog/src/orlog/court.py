@@ -52,9 +52,9 @@ COURT_RULES = [
     "supported through it.",
     "R8 a refused evaluation: when the run refuses at a claim's own clause with any code but CLAIM-REFUTED, an "
     "evaluation of the claim began and did not finish; the claim is not held, whatever its finished evaluations read. "
-    "A claim inline in another statement shares its clause with a condition or another arm, so the refusal may come "
-    "from there; it is not held either (withheld, possibly more than needed: this rule only ever withholds). A plain "
-    "Otherwise clause evaluates nothing but its arm, so its claim's refusal is read exactly.",
+    "A claim inline in another statement shares its clause with a condition, another arm, a loop's bounds or its list, "
+    "so the refusal may come from there; it is not held either (withheld, possibly more than needed: this rule only "
+    "ever withholds). A plain Otherwise clause evaluates nothing but its arm, so its claim's refusal is read exactly.",
     "R9 typed terminals: the ledger line ratifying a claim's seal names its kind of ground. Testimony "
     "is a person's ratification (a line that names no ground, as every line written before DH-5, is read as "
     "testimony and the row says so). A theorem-citation cites a published theorem by name, graded below a "
@@ -105,11 +105,11 @@ def refusal_in_claim(site, refusal, r8=True):
 
 def reads_state(expr):
     """Whether an expression reads a variable, a list or a rule (iteratively; the tree is bounded anyway)."""
-    from .syntax import Node, Var, Item, Length
+    from .syntax import Node, Var, Item, Length, SumItems
     stack = [expr]
     while stack:
         n = stack.pop()
-        if isinstance(n, (Var, Item, Length)):
+        if isinstance(n, (Var, Item, Length, SumItems)):
             return True
         if isinstance(n, Node):
             stack.extend(getattr(n, k, None) for k in n.fields)
@@ -751,7 +751,8 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
                 r["evals"] + 1, refusal[0], r["trues"])
         elif hit == "possible":
             row["evaluation"] = ("REFUSED at its clause (%s) after %d of %d evaluations true; the refusal may come from "
-                                 "the condition or the other arm its clause holds: not held (R8)" % (
+                                 "what else its clause works out (a condition, another arm, a loop's bounds): not held "
+                                 "(R8)" % (
                                      refusal[0], r["trues"], r["evals"]))
         elif r["evals"] == 0:
             row["evaluation"] = "UNREACHED"

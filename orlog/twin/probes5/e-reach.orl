@@ -1,0 +1,6 @@
+§1 Say 1 plus 2 to 1 decimals.
+§2 Say "a" followed by 1 plus 2 to 1 decimals.
+§3 Say 5 to 1 decimals followed by 6 to 2 decimals followed by 7.
+§4 Say 5 to 1 decimals is "5.0".
+§5 Say "5.0" is 5 to 1 decimals and not 5 to 1 decimals is "5.00".
+§6 Say the larger of 1 and 2 to 1 decimals.

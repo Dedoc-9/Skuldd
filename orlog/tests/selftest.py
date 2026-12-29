@@ -965,6 +965,111 @@ def random_law_rows():
           "laws differ from the twin" % (what, len(bad)))
 
 
+TWICE_SEEN = [("a-half-toward-zero", "places"), ("a-zero-keeps-its-minus", "places"),
+              ("an-inexact-quotient-refused", "places"), ("the-list-as-it-becomes", "in"),
+              ("a-turn-counts-nothing", "in"), ("no-event-for-an-item", "in"), ("a-sum-from-the-end", "sum"),
+              ("every-condition-asked", "cases"), ("a-value-is-a-comparison", "call"),
+              ("a-value-worked-out-at-each-definition", "rule"), ("one-statement-counts-twice", "loop")]
+
+
+def many_rows(backends):
+    """The twin's round-5 cases and the laws of tests/backends_many.py on the generated programs, then that file's
+    faults, one at a time. Before these rows the self-test ran eighteen texts of SPEC §18 there. One C fault of the
+    first builds showed in none of them (RUNTIME-SPEC §4a), and neither did any of nineteen that a review planted."""
+    import backends_many as M
+    texts = list(M.probe_texts("twin/probes5")) + [("the law of a fault", x) for x in M.witnesses()]
+    try:
+        ran, _, _, over, bad = M.hold(texts, backends, 60, M.PLAIN)
+        said = "; ".join("%s on %s: %s" % x[:3] for x in bad[:4])
+    except SystemExit as e:                                         # a batch that does not build
+        ran, over, said = 0, 0, str(e)[:600]
+    row(ran > 110 and not over and not said, "the twin's round-5 cases that compile and the laws of "
+        "tests/backends_many.py, %d laws, run on [%s] as on the reference: output, end and record" % (
+            ran, ",".join(sorted(backends))), said)
+    for name, what in M.plants(backends, M.PLAIN):
+        freed = name.startswith("c99-stores")       # it prints freed memory: other bytes in every run
+        plant("many-" + name, bool(what), "another output" if what and freed else what or "no difference")
+
+
+VECTORS = [("runtime-vectors.txt", 20015), ("runtime-vectors-scale.txt", 14390), ("runtime-vectors-places.txt", 10211)]
+
+
+def vector_rows(workdir, backends):
+    """The vector files on the C99 and the Rust runtime, optimized. AGENTS.md §4 runs them without optimization too."""
+    import subprocess
+    from backends_many import FAULTS
+
+    def run(backend, folder):
+        """[(passed, of, exit status)] for the three files, or the compiler's words."""
+        exe = os.path.join(folder, "test_rt.exe")
+        cmd = (["clang", "-std=c99", "-pedantic", "-Wall", "-Wextra", "-O2", "-ffp-contract=off", "-fno-fast-math",
+                os.path.join(folder, "test_rt.c"), "-o", exe] + C_LIBS if backend == "c99" else
+               ["rustc", "--edition", "2021", "-O", os.path.join(folder, "test_rt.rs"), "-o", exe])
+        b = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        if b.returncode:
+            return b.stderr[-400:]
+        got = []
+        for name, _ in VECTORS:
+            r = subprocess.run([exe, os.path.join(ROOT, "vectors", name)] + ([folder] if backend == "c99" else []),
+                               capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               stdin=subprocess.DEVNULL)
+            m = re.search(r"^RUNTIME VECTORS (\d+) / (\d+)$", r.stdout, re.M)
+            got.append((int(m.group(1)), int(m.group(2)), r.returncode) if m else (-1, -1, r.returncode))
+        return got
+    good = [(n, n, 0) for _, n in VECTORS]
+    for backend, folder, files in (("c99", "rt_c", ("test_rt.c", "orlog_rt.h")),
+                                   ("rust", "rt_rs", ("test_rt.rs", "orlog_rt.rs"))):
+        if backend not in backends:
+            continue
+        fault = next(x for x in FAULTS if x[1] == "rt-" + backend and x[0].startswith("quotients"))
+        for planted_one in (False, True):
+            there = os.path.join(workdir, "vectors-%s%d" % (backend, planted_one))
+            os.makedirs(there, exist_ok=True)
+            for name in files:
+                text = read(folder + "/" + name).decode("utf-8")
+                if planted_one and name.startswith("orlog_rt"):
+                    for old, new in fault[2]:
+                        assert text.count(old) == 1, old
+                        text = text.replace(old, new)
+                with open(os.path.join(there, name), "wb") as fh:
+                    fh.write(text.encode("utf-8"))
+            got = run(backend, there)
+            if planted_one:
+                plant("vectors-%s-%s" % (backend, fault[0]), got[:2] == good[:2] and 0 < got[2][0] < good[2][0]
+                      and got[2][2] != 0, "the vectors of 'to N decimals': %s" % (got[2:],))
+            else:
+                row(got == good, "the %s runtime, optimized, gives all %d vectors of the three files, those of 'to N "
+                    "decimals' (SPEC §18.5) among them" % (backend, sum(n for _, n in VECTORS)), "" if got == good
+                    else str(got)[:400])
+
+
+def twice_rows():
+    """SPEC §18's forms and the older sentences that they equal, in the reference alone: no twin is asked."""
+    import said_twice
+    res = said_twice.pairs(100)
+    bad = ["%s: %s" % (s, fault) for s, (*_, misses) in res.items() for _, _, fault in misses]
+    least = min(ended for _, ended, *_ in res.values())
+    row(not bad and len(res) == 7 and least >= 25 and not any(long for _, _, long, _ in res.values()), "SPEC §18: 700 "
+        "random pairs, a form and the older sentences that it equals, end alike in the reference (tests/said_twice.py)"
+        "; at least %d of each 100 ran to their end" % least, "; ".join(bad[:4]))
+    away = {name: rest for name, *rest in SECTION18_AWAY}
+    away["one-statement-counts-twice"] = ("interp", "        else:\n            self.stmt(c, b)\n",
+                                          "        else:\n            self.ops += 1\n            self.stmt(c, b)\n")
+    for name, sort in TWICE_SEEN:
+        module, old, new = away[name]
+        saved = FRONT.parse_program, said_twice.Interp
+        if module == "syntax":
+            FRONT.parse_program = misreading(old, new)
+        else:
+            said_twice.Interp = planted("src/orlog/interp.py", [(old, new)]).Interp
+        try:
+            _, _, long, misses = said_twice.pairs(100, sorts=[sort])[sort]
+        finally:
+            FRONT.parse_program, said_twice.Interp = saved
+        plant("said-twice-" + name, bool(misses or long), "without the twin: %d of 100 pairs '%s' differ, and %d never "
+              "end" % (len(misses), sort, long))
+
+
 def reaches_missed(parse=None):
     """[(sentence, what it gave, what it must give)] on the reference, each sentence alone, by the parser given."""
     saved, out = FRONT.parse_program, []
@@ -1058,7 +1163,9 @@ def document_rows():
     newest = re.findall(r"^## (\d+)\. Amendments", said["SPEC.md"], re.M)[-1]
     row(not lists_without(newest), "documents: the lists of SPEC's amendments in README and AGENTS reach the newest, §" +
         newest, str(lists_without(newest)))
-    plant("an-amendment-not-listed", lists_without("18") == ["README.md", "AGENTS.md"], "a §18 would be missed in both")
+    after = str(int(newest) + 1)
+    plant("an-amendment-not-listed", lists_without(after) == ["README.md", "AGENTS.md"], "a §%s would be missed in both"
+          % after)
 
 
 def reading_missed():
@@ -1129,7 +1236,7 @@ def escape_rows():
           "note is made, so the row fails")
 
 
-# Slips of two newcomers who knew other languages: the text, the refusal's code, what its message has to say, and the
+# Slips of newcomers who knew other languages: the text, the refusal's code, what its message has to say, and the
 # same written as the message has it. "expected ',' but read '<= 10'" had told them what the parser wanted, not that. A
 # range stands in parentheses there: put as it is after a 'not' or beside an 'and' or an 'or', it is right.
 SLIPS = [
@@ -1225,6 +1332,46 @@ SLIPS = [
      "§2 holds this claim: its cost is counted when it has ended",
      ["§1 Let k be 3.", "§2 While k < 5, at most 9 times, do the following.", "§2.1 Increase k by 1.",
       "§3 We claim that k is positive, by the certificate of §2.", "§4 Say k."]),
+    # with SPEC §18's sentences. A left-out 'otherwise' was common in what 39 people told an assistant (Radensky, Li and
+    # Myers, VL/HCC 2018); the others are guesses
+    (["§1 Let vip be true.", "§2 Let fee be 5 if vip.", "§3 Say fee."], "SYNTAX",
+     "what is the value in every other case? 'A if C, otherwise B'",
+     ["§1 Let vip be true.", "§2 Let fee be 5 if vip, otherwise 0.", "§3 Say fee."]),
+    (["§1 Let vip be true.", "§2 Let fee be 5 if vip, else 4.", "§3 Say fee."], "SYNTAX",
+     "and the last behind 'otherwise'",
+     ["§1 Let vip be true.", "§2 Let fee be 5 if vip, otherwise 4.", "§3 Say fee."]),
+    (["§1 Let vip be true.", "§2 Let fee be if vip, 5, otherwise 4.", "§3 Say fee."], "SYNTAX",
+     "the value stands before its condition, 'A if C, otherwise B'",
+     ["§1 Let vip be true.", "§2 Let fee be 5 if vip, otherwise 4.", "§3 Say fee."]),
+    (["§1 Let vip be true.", "§2 Say 5 if vip, otherwise 4."], "SYNTAX",
+     "stands behind 'Let X be' and 'Set X to' alone",
+     ["§1 Let vip be true.", "§2 Let fee be 5 if vip, otherwise 4.", "§3 Say fee."]),
+    (["§1 Say 4.96 to 1 decimal."], "SYNTAX", "'E to N decimals', N in digits, and 'decimals' for 1 too",
+     ["§1 Say 4.96 to 1 decimals."]),
+    (["§1 Say 4.96 rounded to 1 decimals."], "SYNTAX", "a number with N decimals is 'E to N decimals'",
+     ["§1 Say 4.96 to 1 decimals."]),
+    (["§1 Let xs be the list 2 and 3.", "§2 Say the sum of xs."], "SYNTAX", "of a list 'the sum of the items of xs'",
+     ["§1 Let xs be the list 2 and 3.", "§2 Say the sum of the items of xs."]),
+    (["§1 For each x in the list 5, say x."], "SYNTAX", "a loop goes over a list that has a name",
+     ["§1 Let xs be the list 5.", "§2 For each x in xs, say x."]),
+    (["§1 Let xs be the list 5.", "§2 For each x in xs."], "SYNTAX", "or with a comma and one statement",
+     ["§1 Let xs be the list 5.", "§2 For each x in xs, say x."]),
+    (["§1 For each i from 5 to 5, do the folowing.", "§1.1 Say i."], "SYNTAX",
+     "expected 'do the following' but read 'do the folowing'",
+     ["§1 For each i from 5 to 5, do the following.", "§1.1 Say i."]),
+    (["§1 Let xs be the list 5.", "§2 For each x of xs, say x."], "SYNTAX", "or over a list, 'in xs'",
+     ["§1 Let xs be the list 5.", "§2 For each x in xs, say x."]),
+    (["§1 Let xs be the list 3 and 5.", "§2 For each x in xs, if x is 5, say x."], "SYNTAX",
+     "'if' cannot begin an inline statement: what holds it takes a block",
+     ["§1 Let xs be the list 3 and 5.", "§2 For each x in xs, do the following.", "§2.1 If x is 5, say x."]),
+    (["§1 To greet with text the name, do the following.", "§1.1 Say 5.", '§2 Greet with "a".'], "SYNTAX",
+     "'the' stands before the kind, 'the text name'",
+     ["§1 To greet with the text name, do the following.", "§1.1 Say 5.", '§2 Greet with "a".']),
+    (["§1 Define total of a and b as a plus b.", "§2 Say total of 5."], "SYNTAX", "a rule takes one value",
+     ["§1 Define more of a as a plus 1.", "§2 Say more of 4."]),
+    (["§1 To pay with count and price, do the following.", "§1.1 Say count.", "§2 Pay with 5 and 3."], "VALUE-NAME",
+     "each has its name before it: 'count: ' belongs here",
+     ["§1 To pay with count and price, do the following.", "§1.1 Say count.", "§2 Pay with count: 5 and price: 3."]),
 ]
 
 
@@ -2326,10 +2473,11 @@ def independence_rows(workdir, backends):
     m1 = re.search(r"^1\. derivation vs the vectors: (\d+) of (\d+) lines derived, (\d+) differ", r.stdout, re.M)
     m2 = re.search(r"^2\. hand table: (\d+) cases", r.stdout, re.M)
     ok = (r.returncode == 0 and bool(lines) and lines[-1].startswith("VECTORS AGREE") and m1 and m2
-          and m1.group(3) == "0" and len(planted) == len(caught) == 5)
-    row(ok, "independence: the runtime vectors, every one generated by numeric_ref, agree with a second derivation "
-        "that never imports it (%s of %s lines derived, 0 differ), with %s hand-worked cases and with two published "
-        "SHA-256 digests; its %d plants caught, three of them mistakes that numeric_ref and its vectors would share "
+          and m1.group(3) == "0" and len(planted) == len(caught) == 6)
+    row(ok, "independence: the runtime vectors and those of 'to N decimals', every one generated by the reference, "
+        "agree with a second derivation that never imports it (%s of %s lines derived, 0 differ), with %s hand-worked "
+        "cases and with two published SHA-256 digests; its %d plants caught, four of them mistakes that the reference "
+        "and its vectors would share "
         "(tests/vectors_independent.py)" % (m1.group(1) if m1 else "?", m1.group(2) if m1 else "?",
                                             m2.group(1) if m2 else "?", len(caught)),
         "" if ok else (r.stdout[-600:] + r.stderr[-600:]))
@@ -2902,7 +3050,7 @@ def r8_rows(arb):
     w, rows = readings("otherwise_claim.orl", court=planted("src/orlog/court.py", [OTHERWISE_EXACT]))
     plant("r8-otherwise-read-as-possible", rows["§2.2"]["evaluation"].startswith("REFUSED at its clause"),
           "under the predicate before finding 15, the Otherwise clause's claim reads 'REFUSED at its clause ... the "
-          "refusal may come from the condition or the other arm', which that clause does not have")
+          "refusal may come from what else its clause works out', and that clause works out nothing else")
     r = run_python(os.path.join(ROOT, "tests", "court_monotone.py"), "--jobs", "8")
     m = re.search(r"^COURT R8 ONE-SIDED: (\d+) gained, (\d+) lost \(frozen texts (\d+), fixtures (\d+); "
                   r"cycle_refusal.orl (\d+)\)", r.stdout, re.M)
@@ -3268,8 +3416,9 @@ def child_peak(cmd, cwd):
     return rc, kb if sys.platform == "darwin" else kb * 1024
 
 
-def e21_peaks(plant, template):
-    """Peak memory of the C backend on a program run with 4, then 32 rebuilds (red team E21, rt_c finding 8)."""
+def e21_peaks(plant, template, lowered=None):
+    """Peak memory of the C backend on a program run with 4, then 32 rebuilds (red team E21, rt_c finding 8). lowered: a
+    planted lowering in place of lower.py's."""
     import shutil
     import subprocess
     from orlog.arbiter import generate
@@ -3277,7 +3426,7 @@ def e21_peaks(plant, template):
     peaks = []
     for n in (4, 32):
         lines = [l % n if "%d" in l else l for l in template]
-        src = generate("c99", Lowered(compile_bytes(prog(*lines))))
+        src = generate("c99", (lowered or Lowered)(compile_bytes(prog(*lines))))
         if plant:
             assert E21_UNRELEASED in src
             src = src.replace(E21_UNRELEASED, "(void)mark;")
@@ -3779,6 +3928,406 @@ def section17_rows(compare_probes):
     now, refused = compile_bytes(prog(*new_order)), compile_bytes(prog(*old_order))
     row(before.ok and now.ok and before.law == now.law and not refused.ok, "spec: a claim that had its parts in another "
         "order, rewritten as SPEC §17 asks, keeps the law's bytes, and with them its seal", str(refused.error))
+
+
+# SPEC §18, misread: (name, module, old, new). Each front end or reference so changed must differ from the twin's cases
+SECTION18_AWAY = [
+    ("a-half-toward-zero", "interp", "(size % 1 >= Fraction(1, 2))", "(size % 1 > Fraction(1, 2))"),
+    ("a-zero-keeps-its-minus", "interp", 'sign = "-" if q < 0 and digits.strip("0") else ""',
+     'sign = "-" if q < 0 else ""'),
+    ("an-inexact-quotient-refused", "syntax", 'both = (a.a, a.b) if isinstance(a, Bin) and a.op == "/" else (a, None)',
+     "both = (a, None)"),
+    ("ten-decimals", "sema", "DIGITS_MAX = 9 ", "DIGITS_MAX = 10 "),
+    ("no-decimals", "sema", "if not 1 <= e.digits", "if not 0 <= e.digits"),
+    ("the-list-as-it-becomes", "interp", "for x in list(self.env[s.src.id]):", "for x in self.env[s.src.id]:"),
+    ("no-event-for-an-item", "interp",
+     "                self.ev(b\"A\", cid, struct.pack(\">I\", s.var.id) + enc_value(x, s.var.type))\n"
+     "                self.body(c, s.body)", "                self.body(c, s.body)"),
+    ("a-turn-counts-nothing", "interp", "whatever the body does to it\n                self.ops += 1\n",
+     "whatever the body does to it\n"),
+    ("a-sum-from-the-end", "interp", "for x in self.env[e.var.id]:", "for x in reversed(self.env[e.var.id]):"),
+    ("a-sum-refused-at-its-end", "interp", 'total = self.arith("+", e.type, total, x, cid)', "total = total + x"),
+    ("every-condition-asked", "interp", "                if self.eval(cid, cond):\n                    return "
+     "self.eval(cid, value)\n", "                if self.eval(cid, cond) and [self.eval(cid, c) for _, c in e.cases]:\n"
+     "                    return self.eval(cid, value)\n"),
+    ("the-cases-promoted", "sema", "if kind is not None and t != kind:", "if kind is not None and t != kind and not "
+     "{t, kind} <= set(NUMERIC):"),
+    ("alike-is-one-type", "sema", "or {v.type, vi.type} <= set(NUMERIC)]", "]"),
+    ("a-name-is-never-asked-for", "sema", "if said is None and len(alike) > 1:", "if False:"),
+    ("any-name-will-do", "sema", "if said is not None and said != vi.name:", "if False:"),
+    ("a-value-may-be-set", "sema", "vi = self.declare(c, name, typ, loop=True)", "vi = self.declare(c, name, typ)"),
+    ("a-call-is-no-target", "sema", "isinstance(tgt.stmt, Perform) and tgt.stmt.args", "False"),
+    ("any-call-is-a-target", "sema", "isinstance(tgt.stmt, Perform) and tgt.stmt.args",
+     "isinstance(tgt.stmt, Perform)"),
+    ("definitions-of-two-kinds", "sema", "if self.rule_takes.setdefault(s.name, takes) != takes:",
+     "if self.rule_takes.setdefault(s.name, takes) and False:"),
+    ("an-item-of-a-rule", "syntax", 'if self.at("of") and not self.bare:', 'if self.at("of"):'),
+    ("bare-inside-parentheses", "syntax", "saved, self.bare = self.bare, False", "saved = self.bare"),
+    ("a-value-is-a-comparison", "syntax", "            self.i += named\n            return self.cat_expr()",
+     "            self.i += named\n            return self.expr()"),
+    ("a-value-worked-out-at-each-definition", "interp", "                        self.env[d.stmt.var.id] = v",
+     "                        self.env[d.stmt.var.id] = self.eval(cid, e.arg)"),
+]
+
+# one law of SPEC §18's sentences, and what it says, worked by hand
+SECTION18_LAW = [
+    "§1 Let xs be the list 3, 1 and 2.",
+    "§2 For each x in xs, append x to xs.",                 # over the list as it was: 3, 1, 2, 3, 1, 2
+    "§3 Say the sum of the items of xs.",                   # 12
+    "§4 For each x in xs, do the following.",               # each item as it was: 3, 1, 2, 3, 1, 2
+    "§4.1 Set item 6 of xs to x plus item 6 of xs.",        # 2 + 12 = 14, for item 6 is read as it is now
+    "§5 Say xs.",
+    '§6 Let word be "few" if the length of xs is less than 3, "some" if the length of xs is less than 7, "more" if the '
+    'length of xs is less than 9, otherwise "many".',       # two of the conditions hold; the first of them decides
+    "§7 Say word.",
+    '§8 Say 1 divided by 8 to 2 decimals followed by " " followed by 0 minus 0.04 to 1 decimals.',      # 0.125, -0.04
+    "§9 To bill with text name, count and truth value paid, do the following.",
+    '§9.1 Say name followed by " " followed by count followed by " " followed by paid.',
+    '§10 Bill with "Tea", count: 3 and true.',
+    "§11 Define the double of n as n times 2.",
+    "§12 Say the double of the double of 5.",
+    "§13 For each i from 1 to 3, say i.",
+]
+SECTION18_SAYS = b"12\n[3, 1, 2, 3, 1, 14]\nsome\n0.13 0.0\nTea 3 true\n20\n1\n2\n3\n"
+# a rule that takes a text and may give it back, used twice in one statement: each use has a value of its own. The first
+# five clauses give the same bytes on every run under the plant that stores the value in one buffer
+SECTION18_TWICE = [
+    "§1 Define the echo of the text s as s.",
+    '§2 Define the title of the text code as "Anna", provided that code is "a".',
+    '§3 Define the title of the text code as code, unless code is "a".',
+    '§4 Say (the echo of "defg") followed by the echo of "abc".',
+    '§5 Say (the echo of "abc") is the echo of "abd".',
+    '§6 Say (the title of "b") followed by " meets " followed by the title of "c".',
+    '§7 Say (the echo of the echo of "x") followed by (the title of "a") followed by the echo of "yy".',
+    '§8 We claim that (the echo of "abc") is not the echo of "abd".',
+    '§9 Let t be "one".',
+    '§10 Set t to (the echo of t) followed by (the echo of "two") followed by the echo of t.',
+    "§11 Say t.",
+    "§12 To pair with text left and text right, do the following.",
+    '§12.1 Say (the echo of left) followed by "/" followed by the echo of right.',
+    '§13 Pair with left: the echo of "p" and right: the echo of "qrs".',
+]
+SECTION18_TWICE_SAYS = b"defgabc\nfalse\nb meets c\nxAnnayy\nonetwoone\np/qrs\n"
+E21_ONE = ["§1 Let t be \"x\".", "§2 For each i from 1 to 22, set t to t followed by t.",
+           "§3 For each k from 1 to %d, set t to t followed by \"\".", "§4 Say \"done\"."]
+
+
+# numbers from what users of Java, C, C#, Rust, Python and JavaScript reported about rounding to decimals, and a few
+# beside them: what is written, the decimals, and what has to be said. The last was worked out with exact fractions
+# from the binary64 that is stored, a half away from zero.
+REPORTED = (
+    ("1.005", 2, "1.00"), ("2.675", 2, "2.67"), ("1.245", 2, "1.25"), ("8.345", 2, "8.35"), ("12.465", 2, "12.46"),
+    ("0.8055", 3, "0.805"), ("1.45", 1, "1.4"), ("0.15", 1, "0.1"), ("0.25", 1, "0.3"), ("0.35", 1, "0.3"),
+    ("0.155", 2, "0.15"), ("0.165", 2, "0.17"), ("1.125", 2, "1.13"), ("0.125", 2, "0.13"), ("2.5", 1, "2.5"),
+    ("0.45", 1, "0.5"), ("1.255", 2, "1.25"), ("10.235", 2, "10.23"), ("(-1.005)", 2, "-1.00"),
+    ("(-0.0000001)", 2, "0.00"), ("(-0.004)", 2, "0.00"), ("(-0.005)", 2, "-0.01"), ("0.0", 3, "0.000"),
+    ("1000000000000000128.0", 1, "1000000000000000128.0"),
+    ("123456789012345680000.0", 2, "123456789012345683968.00"), ("0.000001", 7, "0.0000010"), ("0.5", 1, "0.5"),
+    ("0.05", 1, "0.1"), ("0.95", 1, "0.9"), ("0.995", 2, "0.99"), ("9.995", 2, "9.99"), ("99.995", 2, "100.00"),
+    ("179769313486231570000000000000000000000.0", 1, "179769313486231560513751483725947863040.0"),
+    ("5000000000000.05", 1, "5000000000000.0"), ("0.285", 2, "0.28"), ("4.35", 1, "4.3"), ("1.15", 1, "1.1"))
+
+
+def deepest_law():
+    """A text at both bounds of SPEC §12: `Otherwise, if` down to a label of 24 parts, then a value by cases whose
+    condition nests 24 deep around a sum. Its Python program has 99 levels of indentation, as many as CPython takes."""
+    lines, label = ["§1 Let xs be the list 1, 2.", "§2 Let b be true."], "3"
+    for depth in range(1, 25):
+        lines.append("§%s If b is false, say 1." % label)
+        head, _, last = label.rpartition(".")
+        label = (head + "." if head else "") + str(int(last) + 1)
+        if depth < 24:
+            lines.append("§%s Otherwise, if b, do the following." % label)
+            label += ".1"
+    e = "false or b and the sum of the items of xs is 3"
+    for _ in range(23):
+        e = "false or b and (%s)" % e
+    return prog(*(lines + ["§%s Otherwise, if b, set b to false if not b, %s if b, otherwise false." % (label, e),
+                           "§5 Say b."]))
+
+
+def section18_rows(arb, workdir, backends):
+    """SPEC §18: loops of one statement and over a list, the sum of a list, values by cases, numbers with decimals,
+    and procedures and rules with values. The twin's round-5 cases were worked by hand before the reference had it."""
+    import compare_probes
+
+    def worked():
+        same, kept, diffs, total, error = compare_probes.compare(folder="probes5")
+        return total, ([error] if error else []) + [d[0] for d in diffs]
+    total, bad = worked()
+    row(total == 222 and not bad, "spec: the twin's %d round-5 probes (SPEC §18), their event records too, come out as "
+        "the twin worked them before the reference had the section" % total, "; ".join(bad[:6]))
+    saved = FRONT.parse_program, FRONT.Analysis, compare_probes.Interp
+    for name, module, old, new in SECTION18_AWAY:
+        if module == "syntax":
+            FRONT.parse_program = misreading(old, new)
+        elif module == "sema":
+            FRONT.Analysis = planted("src/orlog/sema.py", [(old, new)]).Analysis
+        else:
+            compare_probes.Interp = planted("src/orlog/interp.py", [(old, new)]).Interp
+        try:
+            bad = worked()[1]
+        except Exception as e:                  # a plant that ends in no verdict is caught by that
+            bad = ["%s: %s" % (type(e).__name__, str(e)[:80])]
+        finally:
+            FRONT.parse_program, FRONT.Analysis, compare_probes.Interp = saved
+        plant("section18-" + name, bool(bad), "under the plant %d cases differ, %s first" % (len(bad), bad[:1]))
+    # all executions on one law, and a fault in each runtime and in the lowering that they share
+    page = read("research/rust-core/LAW-FORMAT-0-DRAFT-11.md").decode("utf-8").split("```\n")
+    text, law = page[-4], page[-2].encode("utf-8")
+    row(compile_bytes(text.encode("utf-8")).law == law, "law format: draft 11's worked law, with every form of SPEC "
+        "§18, is what the front end writes for its text", "")
+    kept, pair = FRONT.law_bytes, 'return "(for-in %%d %%d%%s)" %% (s.%s.id, s.%s.id, one)'
+    FRONT.law_bytes = planted("src/orlog/sema.py", [(pair % ("var", "src"), pair % ("src", "var"))]).law_bytes
+    try:
+        wrong = compile_bytes(text.encode("utf-8")).law
+    finally:
+        FRONT.law_bytes = kept
+    plant("law-names-the-list-first", wrong != law, "the worked law of draft 11 is not what this front end writes")
+    comp, w, ref = arb.arbitrate(prog("§1 Decimals are floats.", *["§%d Say %s to %d decimals." % (k + 2, v, n) for k, (
+        v, n, _) in enumerate(REPORTED)]), "section18-reported")
+    want = "".join(e + "\n" for _, _, e in REPORTED).encode("ascii")
+    ok = comp.ok and bytes(ref.out) == want and not w["dissenting"] and len(w["agreeing"]) == len(arb.backends)
+    row(ok, "SPEC §18.5: %d numbers with decimals, most from other languages' reports, are said as worked out with "
+        "exact fractions, on the reference and [%s]" % (len(REPORTED), ",".join(w.get("agreeing", []))),
+        "" if ok else str(ref.out)[:300])
+    law = prog(*SECTION18_LAW)
+    comp, w, ref = arb.arbitrate(law, "section18")
+    ok = (comp.ok and bytes(ref.out) == SECTION18_SAYS and not w["dissenting"]
+          and len(w["agreeing"]) == len(arb.backends))
+    row(ok, "SPEC §18: one law of its sentences says what was worked by hand, on the reference and [%s]" % ",".join(
+        w.get("agreeing", [])), "" if ok else str(w.get("refusal") or w.get("mismatch_notes") or ref.out)[:300])
+    comp, w, ref = arb.arbitrate(prog(*SECTION18_TWICE), "section18-twice")
+    ok = (comp.ok and bytes(ref.out) == SECTION18_TWICE_SAYS and ref.status == "COMPLETED" and not w["dissenting"]
+          and len(w["agreeing"]) == len(arb.backends))
+    row(ok, "SPEC §18.8: a rule that gives its text back, used twice in one statement, gives two texts, on the reference "
+        "and [%s]" % ",".join(w.get("agreeing", [])),
+        "" if ok else str(w.get("refusal") or w.get("mismatch_notes") or ref.out)[:300])
+    if "c99" in backends:
+        import backends_many
+        kept, ARB.gen_c = ARB.gen_c, planted("src/orlog/gen_c.py", backends_many.FAULTS[0][2])
+        try:
+            _, w, _ = Arbiter(workdir, backends=("c99",)).arbitrate(prog(*SECTION18_TWICE[:5]), "plant-c99-stored")
+        finally:
+            ARB.gen_c = kept
+        n = (w["mismatch_notes"] or [{}])[0]
+        plant("c99-stores-a-rule's-text", w["dissenting"] == ["c99"] and n.get("clause") == "§4", "first divergent event "
+              "%s at %s: reference %s, backend %s" % (n.get("first_divergent_event"), n.get("clause"),
+                                                      n.get("reference_payload"), n.get("backend_payload")))
+    # W14(c) of the law format: no law line nests deeper than 91 (research/rust-core/depth_probe_18.py searches)
+    e = "w plus w" + " as an integer as a fixed" * 6 + " as an integer"
+    for _ in range(22):
+        e = "w plus (%s) as an integer" % e
+    raw = prog("§1 Let w be 1.0.", "§2 Let b be true.",
+               "§3 If b, set w to 1 if w is less than (%s) as an integer, otherwise 2." % e, "§4 Say w.")
+
+    def deepest_line(comp):
+        depths = [0]
+        for ch in comp.law.decode("utf-8").split("(clause 3 ")[1].split("\n")[0]:
+            depths.append(depths[-1] + (ch == "(") - (ch == ")"))
+        return 1 + max(depths)
+    comp = compile_bytes(raw)
+    row(comp.ok and deepest_line(comp) == 91, "SPEC §18.4: a value by cases that Set promotes writes no law line deeper "
+        "than 91, the bound of the law format: its promotion stands in each value and not over the conditions",
+        "" if comp.ok else str(comp.error))
+    kept, FRONT.Analysis = FRONT.Analysis, planted("src/orlog/sema.py", [
+        ('            if isinstance(e, Choose):       # in each value', '            if False:       # in each value')]).Analysis
+    try:
+        over = compile_bytes(raw)
+    finally:
+        FRONT.Analysis = kept
+    plant("a-promotion-over-the-conditions", over.ok and deepest_line(over) == 92, "the same clause then nests %s deep"
+          % (deepest_line(over) if over.ok else over.error))
+    law24 = deepest_law()
+    comp, w, ref = arb.arbitrate(law24, "section18-deepest")
+    ok = (comp.ok and bytes(ref.out) == b"true\n" and not w["dissenting"]
+          and len(w["agreeing"]) == len(arb.backends))
+    row(ok, "SPEC §18: a value by cases and a sum, both at the bounds of labels and of nesting (24 and 24), run "
+        "byte-identically on the reference and [%s]" % ",".join(w.get("agreeing", [])),
+        "" if ok else str(comp.error if not comp.ok else w.get("mismatch_notes") or ref.out)[:300])
+    if "python" in backends:
+        for name, module, attr, old, new in (
+                ("a-loop-of-two-levels", "src/orlog/gen_py.py", "gen_py",
+                 '            self.w(d, "while %s <= %s:" % (ins[1], ins[2]))        # one level: CPython allows 99 (red team '
+                 'E10)\n            self.block(d + 1, ins[3])\n',
+                 '            self.w(d, "if %s <= %s:" % (ins[1], ins[2]))\n            self.w(d + 1, "while True:")\n'
+                 '            self.block(d + 2, ins[3])\n'),
+                ("a-value-inside-its-condition", "src/orlog/lower.py", "Lowered",
+                 '                unless_done(lambda here=here, cond=cond: ask(here, cond))\n'
+                 '            self.emit("if", here, self.sub(lambda value=value: take(value)), [])\n',
+                 '                unless_done(lambda here=here, cond=cond, value=value: (ask(here, cond), self.emit(\n'
+                 '                    "if", here, self.sub(lambda: take(value)), [])))\n'
+                 '                continue\n'
+                 '            self.emit("if", here, self.sub(lambda value=value: take(value)), [])\n')):
+            made = planted(module, [(old, new)])
+            kept = getattr(ARB, attr)
+            setattr(ARB, attr, made if attr == "gen_py" else made.Lowered)
+            try:
+                sound, w, _ = Arbiter(workdir, backends=("python",)).arbitrate(law, "plant-shallow-" + name)
+                fine = sound.ok and not w["dissenting"]
+                _, w, _ = Arbiter(workdir, backends=("python",)).arbitrate(law24, "plant-deep-" + name)
+            finally:
+                setattr(ARB, attr, kept)
+            said = str((w["mismatch_notes"] or [{}])[0].get("stderr", ""))
+            plant("python-" + name, fine and w["dissenting"] == ["python"] and "too many levels of indentation" in said,
+                  "the shallow law still agrees: %s; at the bounds: %s" % (fine, said[:80]))
+    comp, w, new = arb.arbitrate(read("research/season/season-18.orl"), "season-18")
+    was = compile_bytes(read("examples/season.orl"))
+    old = Interp(was.prog, was.an, was.law_seal, was.text_seal).run()
+    row(comp.ok and not w["dissenting"] and len(w["agreeing"]) == len(arb.backends) and comp.law_seal != was.law_seal
+        and new.status == old.status == "COMPLETED" and bytes(new.out) == bytes(old.out) != b"",
+        "SPEC §18: the season's calendar in its sentences and in those of before is two laws with one output, on the "
+        "reference and [%s]" % ",".join(w.get("agreeing", [])), "")
+    for b, old, new in (("python", "        if 2 * r >= den:\n", "        if 2 * r > den:\n"),
+                        ("c99", "    if (rem >= d - rem) q += 1;\n", "    if (rem > d - rem) q += 1;\n"),
+                        ("rust", "let up = if 2 * rem >= d as u128 { 1 }", "let up = if 2 * rem > d as u128 { 1 }")):
+        if b not in backends:
+            continue
+        seen = []
+
+        def halved(src, old=old, new=new):
+            seen.append(src.count(old))
+            return src.replace(old, new)
+        _, w, _ = Arbiter(workdir, backends=(b,), mutate=mutate_with(b, halved)).arbitrate(law, "plant-places-" + b)
+        n = (w["mismatch_notes"] or [{}])[0]
+        plant("%s-decimals-half-toward-zero" % b, seen == [1] and w["dissenting"] == [b] and n.get("clause") == "§8",
+              "first divergent event %s at %s: reference %s, backend %s" % (n.get("first_divergent_event"), n.get(
+                  "clause"), n.get("reference_payload"), n.get("backend_payload")))
+    for name, clause, old, new in (
+            ("the-list-as-it-becomes", "§4", '            def item(k):\n                self.emit("tick")\n',
+             '            def item(k):\n                self.emit("tick")\n                '
+             'self.emit("read", items, src)\n'),
+            ("the-last-case-that-holds", "§6", "                unless_done(lambda here=here, cond=cond: ask(here, "
+             "cond))\n", "                ask(here, cond)\n"),
+            ("a-value-without-its-event", "§10", 'self.emit("write", vi, self.expr(cid, e))\n                '
+             'self.emit("ev_assign", cid, vi)\n', 'self.emit("write", vi, self.expr(cid, e))\n')):
+        kept, ARB.Lowered = ARB.Lowered, planted("src/orlog/lower.py", [(old, new)]).Lowered
+        try:
+            _, w, _ = Arbiter(workdir, backends=(backends[0],)).arbitrate(law, "plant-lower-" + name)
+        finally:
+            ARB.Lowered = kept
+        n = (w["mismatch_notes"] or [{}])[0]
+        plant("lower-" + name, w["dissenting"] == [backends[0]] and n.get("clause") == clause, "dissenting %s, first "
+              "divergent event %s at %s: reference %s, backend %s" % (w["dissenting"], n.get("first_divergent_event"),
+                                                                     n.get("clause"), n.get("reference_payload"),
+                                                                     n.get("backend_payload")))
+    # the messages show the name that is asked for (SPEC §18.7), and a value with a sign behind it is noted
+    said = {}
+    for k, line in enumerate(('§2 Bill with "Tea", 3 and 280.', '§2 Bill with "Tea", cost: 3 and price: 280.',
+                              '§2 Bill with "Tea" and 3.')):
+        c = compile_bytes(prog("§1 To bill with text name, count and price, do the following.", "§1.1 Say count.",
+                               line))
+        said[k] = "" if c.ok else "%s %s" % (c.error.code, c.error.msg)
+    ok = (said[0].startswith("VALUE-NAME") and "'count: '" in said[0] and said[1].startswith("VALUE-NAME") and "'count'"
+          in said[1] and "'cost'" in said[1] and said[2].startswith("VALUE-COUNT") and "3 values" in said[2])
+    row(ok, "front end: a call that leaves out a name it must give is refused with that name, one with another name "
+        "with both names, one with too few values with their number", "" if ok else str(said))
+    # 'text' is no reserved word, so it is the kind only where the name follows it at once; a name is collected
+    # whatever stands behind its 'with'
+    said = []
+    for text in (("§1 To greet with text the name, do the following.", "§1.1 Say name.", '§2 Greet with "Ann".'),
+                 ("§1 To greet with the text name, do the following.", "§1.1 Say name.", '§2 Greet with "Ann".'),
+                 ("§1 To greet with integer the n, do the following.", "§1.1 Say n.", "§2 Greet with 3."),
+                 ("§1 Define the shout of text the word as word.", '§2 Say the shout of "hey".'),
+                 ("§1 Pay.", "§2 To pay with 3, do the following.", "§2.1 Say 1.")):
+        c = compile_bytes(prog(*text))
+        said.append("ok" if c.ok else "%s %s" % (c.error.code, c.error.line))
+    ok = said == ["SYNTAX 1", "ok", "ok", "SYNTAX 1", "SYNTAX 2"]
+    row(ok, "front end: 'text the name' is no kind with a name, 'the text name' is; a call above a To that is refused "
+        "for its values is not what is refused", "" if ok else str(said))
+    c = compile_bytes(prog("§1 Define the double of n as n times 2.", "§2 Say the double of 3 plus 1.",
+                           "§3 Say the double of (3 plus 1).", "§4 Say 1 plus the double of 3."))
+    got = [(n["clause"], n["stored"]) for n in c.an.notes if n["note"] == "READ-AS"] if c.ok else c.error
+    ok = c.ok and [k for k, _ in got] == ["2"]
+    row(ok, "front end: 'the double of 3 plus 1' is noted READ-AS, as 'the square root of 9.0 plus 1.0' is; with "
+        "parentheses, or with the rule last, nothing is", "" if ok else str(got))
+    # a rule that takes a text or a truth value: noted where the other reading has fitting types, and nowhere else
+    c = compile_bytes(prog(
+        '§1 Define the greeting of the text who as "Hello, " followed by who followed by "!".',
+        "§2 Define the denial of the truth value b as not b.", "§3 Define the code of the truth value b as 1, provided "
+        "that b.", "§4 Define the code of the truth value b as 0, unless b.", "§5 Let p be false.", "§6 Let q be false.",
+        '§7 Say the greeting of "Ann" followed by " and Bob".', '§8 Say (the greeting of "Ann") followed by " and Bob".',
+        '§9 Say "Oh! " followed by the greeting of "Ann".', "§10 Say the denial of p and q.", "§11 Say (the denial of p) "
+        "or q.", "§12 Say q or the denial of p.", "§13 Say the denial of p is q.", "§14 Say the code of p is 0.",
+        "§15 Say the sum of the code of p and the code of q.", "§16 If the denial of p, say 1."))
+    got = sorted((int(n["clause"]), n["stored"]) for n in c.an.notes if n["note"] == "READ-AS") if c.ok else c.error
+    ok = got == [(7, 'Say (the greeting of "Ann") followed by " and Bob".'), (10, "Say (the denial of p) and q."),
+                 (13, "Say (the denial of p) is q.")]
+    row(ok, "front end: a rule that takes a text before 'followed by', and one that takes a truth value before 'and' or a "
+        "truth value compared, are noted READ-AS; before a separator or another type, nothing is", "" if ok else str(got))
+    # what a claim rests on, where SPEC §18's sentences stand (the programs S13 to S20 are dh6_rows')
+    c = compile_bytes(prog("§1 Let xs be the list 1, 2.", "§2 We claim that the sum of the items of xs is 3.",
+                           "§3 We claim that 1 is 1.")).prog.clauses
+    dull = planted("src/orlog/court.py", [("(Var, Item, Length, SumItems)):", "(Var, Item, Length)):")])
+    row(COURT.reads_state(c[1].stmt.cond) and not COURT.reads_state(c[2].stmt.cond), "court: a claim about the sum of "
+        "the items of a list reads the run, and is not called CONSTANT")
+    plant("court-a-sum-reads-nothing", not dull.reads_state(c[1].stmt.cond), "a court that does not know the sum calls "
+          "the claim CONSTANT")
+    one = dh6_run(arb, "one-statement", DH6.text(["§1 Let y be 0.", "§2 For each i from 1 to 3, set y to 7.",
+                                                  "§3 We claim that y equals 7, by the owner, given §1."]))
+    r = dh6_rows_of(one)[1]["§3"]
+    row(dh6_undeclared(r, ["§2"]), "court R10 (DH-6, DS-1 (c)): a constant set by the one statement of a For is named "
+        "as UNDECLARED-DEPENDENCY at that clause and withholds GROUNDED", "" if dh6_undeclared(r, ["§2"]) else str(r))
+    r = dh6_rows_of(one, planted("src/orlog/slice.py", [(
+        "    elif isinstance(c.stmt, (For, ForIn)) and not isinstance(c.stmt.body, tuple):\n", "    elif False:\n")])
+        .slice_claims)[1]["§3"]
+    plant("slice-skips-a-loop-of-one-statement", r["undeclared"] == "none" and r["grounding"] == "GROUNDED", "a slicer "
+          "that reads a For's clause and not its statement asks for nothing there, which grants: " + r["grounding"])
+    items = dh6_run(arb, "one-statement-items", DH6.text([
+        "§1 Let y be 0.", "§2 Let xs be a list of 2 copies of 0.", "§3 For each x in xs, set y to 7.",
+        "§4 We claim that y equals 7, by the owner, given §1 and §2."]))
+    r = dh6_rows_of(items)[1]["§4"]
+    row(dh6_undeclared(r, ["§3"]), "court R10 (DH-6, DS-1 (c)): so is one set by the one statement of a For over a list",
+        "" if dh6_undeclared(r, ["§3"]) else str(r))
+    r = dh6_rows_of(items, planted("src/orlog/slice.py", [(
+        "    elif isinstance(c.stmt, (For, ForIn)) and not isinstance(c.stmt.body, tuple):\n",
+        "    elif isinstance(c.stmt, For) and not isinstance(c.stmt.body, tuple):\n")]).slice_claims)[1]["§4"]
+    plant("slice-skips-a-loop-over-a-list", r["undeclared"] == "none" and r["grounding"] == "GROUNDED", "a slicer that "
+          "reads the statement of a For with bounds alone asks for nothing there, which grants: " + r["grounding"])
+    # a call's written value is asked for where the claim can rest on it, as a Set is; and the name is a constant where
+    # every call hands it one, as a variable is where every Set does (DOCTRINE T12, SPEC §18.6 item 7)
+    fill = ["§1 Let x be 0.", "§2 To fill with n, do the following.", "§2.1 Set x to 5.", "§2.2 Say n.", "§3 Fill with 9.",
+            "§4 We claim that x equals 5, by the owner, given §1 and §2.1."]
+    two = ["§1 Let ys be a list of 1 copies of 0.", "§2 Let k be 1.", "§3 Increase k by 1.", "§4 To fill with n, do the "
+           "following.", "§4.1 Set item 1 of ys to n.", "§5 Fill with 9.", "§6 We claim that item 1 of ys equals 9, by "
+           "the owner.", "§7 Fill with %s."]
+    runs = [(k, dh6_run(arb, "values-%d" % j, DH6.text(t))) for j, (k, t) in enumerate((
+        ("§4", fill), ("§6", two[:7]), ("§6", two[:7] + [two[7] % "8"]), ("§6", two[:7] + [two[7] % "k"])))]
+
+    def asked(slice_fn=None):
+        return [dh6_rows_of(run, slice_fn)[1][k]["undeclared"] for k, run in runs]
+    got = asked()
+    ok = got[0] == got[3] == "none" and all("§5 (a constant)" in u for u in got[1:3])
+    row(ok, "court R10: the value of a call is asked for where the claim can rest on it and every call hands over a "
+        "written one; not where the body uses another Set, and not where one call hands over a variable",
+        "" if ok else str(got))
+    got = asked(planted("src/orlog/slice.py", [("(cid, d, inline or isinstance(s, Perform))", "(cid, d, inline)")])
+                .slice_claims)
+    plant("slice-asks-for-every-call-it-reaches", "§3 (a constant)" in got[0], "a slicer to which a call's clause is "
+          "enough asks for the call in the first text too: " + got[0][:80])
+    name, lines, k, names, given = next(x for x in DH6.PROGRAMS if x[0] == "S20-second-value")
+    r = dh6_rows_of(dh6_run(arb, name, DH6.text(lines)), planted("src/orlog/slice.py", [(
+        "for e, vi in zip(s.args, s.proc.stmt.vars)]", "for e, vi in list(zip(s.args, s.proc.stmt.vars))[:1]]")])
+        .slice_claims)[1][k]
+    plant("slice-reads-the-first-value-only", not dh6_undeclared(r, names), "a slicer to which a call defines its first "
+          "name alone reads %s there, so the S20 row fails" % r.get("undeclared"))
+    name, lines, k, names, given = next(x for x in DH6.PROGRAMS if x[0] == "S17-value")
+    r = dh6_rows_of(dh6_run(arb, name, DH6.text(lines)), planted("src/orlog/slice.py", [(
+        "            elif isinstance(s, Perform):  ", "            elif False:  ")]).slice_claims)[1][k]
+    plant("slice-skips-the-values-of-a-call", not dh6_undeclared(r, names), "a slicer to which a call defines nothing "
+          "reads %s there, so the S17 row fails" % r.get("undeclared"))
+    if "c99" not in backends:
+        return
+    MB = 1 << 20
+    low = planted("src/orlog/lower.py", [('            self.stmt(c, b)\n            self.emit("trelease", m)\n',
+                                          "            self.stmt(c, b)\n")]).Lowered
+    (r1, a), (r2, b) = e21_peaks(False, E21_ONE)
+    (r3, d), (r4, e) = e21_peaks(False, E21_ONE, low)
+    row(r1 == r2 == 0 and 0 < a and b - a < 16 * MB, "memory: the C backend's peak is flat as the one statement of a "
+        "For rebuilds a 4 MiB text 4 and then 32 times (%d and %d MiB): each turn ends its texts" % (a // MB, b // MB),
+        "exit %d, %d" % (r1, r2))
+    plant("lower-a-turn-releases-nothing", r3 == r4 == 0 and e - d >= 16 * MB, "with the texts kept to the end of the "
+          "loop's clause, the peak grows from %d to %d MiB" % (d // MB, e // MB))
 
 
 def spec_rows():
@@ -5329,7 +5878,8 @@ def dh6_rows(arb, workdir, backends):
     rows5 = dh6_rows_of(dh6_run(arb, "S5-premise-n1", DH6.text(DH6.S5, ", given §1")))[1]
     got["S5-premise"] = (rows5["§4"].get("undeclared"), rows5["§4"]["grounding"], rows5["§3"]["grounding"])
     ok = (all(v[0] == "none" and v[1] == "GROUNDED" for v in got.values())
-          and all(v[2].startswith("rests on §1") for n, v in got.items() if n != "S5-premise")
+          and all(got[n][2].startswith("rests on " + given[len(", given "):].replace(" and ", ", "))
+                  for n, _, _, _, given in DH6.PROGRAMS)
           and got["S5-premise"][2] == "GROUNDED")
     row(ok, "court R10 (DH-6 N1): each program with its constant named by given (a declared leaf, DS-2 (a)), or "
         "covered by a grounded premise, reads nothing undeclared and GROUNDED (%d programs): a slicer that always "
@@ -6878,6 +7428,7 @@ def main():
     spec_rows()
     reach_rows(arb)
     random_law_rows()
+    twice_rows()
     document_rows()
     reading_rows()
     escape_rows()
@@ -6925,6 +7476,9 @@ def main():
     ledger_words_rows(workdir, backends)
     dh5_rows(arb, workdir, backends)
     dh6_rows(arb, workdir, backends)
+    section18_rows(arb, workdir, backends)
+    many_rows(backends)
+    vector_rows(workdir, backends)
     receipt_rows(arb, workdir, backends)
     chain_rows(arb, workdir, backends)
     arbiter_fault_rows(workdir, backends)

@@ -1,0 +1,963 @@
+# command: PYTHONHASHSEED=0 PYTHONUTF8=1 python -B tests/compare_probes.py --dir probes5
+# tree: 8e41c08, by `git archive`, with this round's twin/probes5 and tests/compare_probes.py beside it: the twin has SPEC section 18, the
+# reference has none of it; Windows 11, CPython 3.14.5; 2026-12-29; exit 1
+DIFF a-bounds (items ['18.1 items 2, 3', 'point 4']): bounds that are worked out once; a loop with no turn; the counter's name used again
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 11, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '[2, 3]\n', reference gives None
+     output_bytes: twin expects 7, reference gives None
+     output_sha256: twin expects 'ffe49be4516a8b9709cd0a351d523f89e21f09e82b932ddcf08d85b22db2c60e', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-children (items ['18.1 item 1']): a clause below the loop with a statement
+     refused: twin expects 'UNEXPECTED-CHILDREN', reference gives 'SYNTAX'
+DIFF a-claim-inline (items ['18.1 item 2', '§11 item 30', 'point 9']): a claim as the statement; then a certificate that names the loop
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 9, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects ['claim 0 2 2 2 2 1 1', 'claim 1 3 1 1 0 2 7'], reference gives None
+DIFF a-claim-own-loop (items ['18.1 item 2', '§11 item 30', 'point 9']): the claim in the loop names the loop itself
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives 'SYNTAX'
+DIFF a-counter-read-only (items ['18.1 item 2', '§5']): the statement changes the counter
+     refused: twin expects 'LOOP-VARIABLE', reference gives 'SYNTAX'
+DIFF a-let-counter (items ['18.1 item 2', '§5', 'point 11']): the statement declares the counter's name
+     refused: twin expects 'REDECLARED', reference gives 'SYNTAX'
+DIFF a-let-each-turn (items ['18.1 item 2', 'point 11']): a Let as the statement; both names are free behind the clause
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 9, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-must-fails (items ['18.1 item 2', 'point 10']): the statement refuses in the second turn
+     status: twin expects 'REFUSED MUST-FAILED 2', reference gives None
+     ops: twin expects 8, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '0\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-nested (items ['18.1 item 2', 'point 10']): the form in a procedure, in a loop in an If, and called from an Otherwise
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 25, reference gives None
+     events: twin expects 12, reference gives None
+     output: twin expects '11\n12\n22\n1\n2\n', reference gives None
+     output_bytes: twin expects 13, reference gives None
+     output_sha256: twin expects 'd068db7ee44fc7de1d6e60050a362defb90fa6456f1e2d42b09f81aa544fbbde', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-nesting-16 (items ['18.1 item 3', '§12']): the form as the sixteenth loop
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 33, reference gives None
+     events: twin expects 17, reference gives None
+     output: twin expects '1\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-nesting-17 (items ['18.1 item 3', '§12', '§14 item 8', 'point 12']): the form as the seventeenth loop, its first bound an unknown name
+     refused: twin expects 'LOOP-NESTING', reference gives 'SYNTAX'
+DIFF a-order-bound-first (items ['18.1 item 3', 'point 12']): a bound that is no Int, a counter that is visible already, an unknown name in S
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF a-order-counter-before-s (items ['18.1 item 3', 'point 12']): the same with good bounds
+     refused: twin expects 'REDECLARED', reference gives 'SYNTAX'
+DIFF a-plain (items ['18.1 items 1, 2']): the plain case
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '1\n2\n3\n', reference gives None
+     output_bytes: twin expects 6, reference gives None
+     output_sha256: twin expects '14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-tree-62 (items ['18.1 item 3', 'point 13']): a statement whose expression is 62 levels deep
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 64, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '62\n', reference gives None
+     output_bytes: twin expects 3, reference gives None
+     output_sha256: twin expects '606b7d0891b4db74edb21c241c302f298bf6ca4a6158deca6b58c15c950ab5f2', reference gives None
+     claims: twin expects [], reference gives None
+DIFF a-tree-63 (items ['18.1 item 3', 'point 13']): one term more
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF a-unknown-procedure (items ['18.1 item 1', '§13', 'point 12']): an unknown procedure as the statement, behind an unknown bound
+     refused: twin expects 'UNKNOWN-PROCEDURE', reference gives 'SYNTAX'
+DIFF b-append-to-item (items ['18.2 item 2', '§13', 'point 17']): the statement appends to the item
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF b-block (items ['18.2 items 1, 2, 4']): with a block, `the` before both names, over Fix; then over an empty list
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 16, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects '5.0\n1.0\n', reference gives None
+     output_bytes: twin expects 8, reference gives None
+     output_sha256: twin expects 'b5beff477547f2009a59c76c47a25dde819eb21494549c8bd9b6395f5fa926fa', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-children (items ['18.2 item 1']): a clause below the loop with a statement
+     refused: twin expects 'UNEXPECTED-CHILDREN', reference gives 'SYNTAX'
+DIFF b-empty-block (items ['18.2 item 1']): `do the following` with nothing below
+     refused: twin expects 'EMPTY-BLOCK', reference gives 'SYNTAX'
+DIFF b-floats (items ['18.2 items 2, 4']): over Floats
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 9, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '1.5\n2.0\n', reference gives None
+     output_bytes: twin expects 8, reference gives None
+     output_sha256: twin expects '5f6a7dfc3c2886839bf2eca9c1010e642187cc00fa1f4a7812650d55ad9c8aeb', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-list-before-name (items ['18.2 item 3', 'point 18']): the item's name visible already, the list unknown
+     refused: twin expects 'UNDECLARED', reference gives 'SYNTAX'
+DIFF b-name-before-body (items ['18.2 item 3', 'point 18']): the list's own name as the item's, and an unknown name in S
+     refused: twin expects 'REDECLARED', reference gives 'SYNTAX'
+DIFF b-names-in (items ['18.2 item 1', 'point 14']): `in` as the name of the item, then as the name of the list
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 12, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects '4\n5\n7\n', reference gives None
+     output_bytes: twin expects 6, reference gives None
+     output_sha256: twin expects '6d8dab54e97b15a64e00134c75f63514abdb25c521b41db08c4f5356acd2befc', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-nesting-17 (items ['18.2 items 1, 3', '§12']): the seventeenth loop, over an unknown list; the first of the sixteen round it goes over a list too
+     refused: twin expects 'LOOP-NESTING', reference gives 'SYNTAX'
+DIFF b-plain (items ['18.2 items 1, 2, 4']): with a statement, over whole numbers and over truth values
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 18, reference gives None
+     events: twin expects 12, reference gives None
+     output: twin expects '3\n1\n2\nfalse\ntrue\n', reference gives None
+     output_bytes: twin expects 17, reference gives None
+     output_sha256: twin expects '4e1604dd33d56ac1db94e85f473a5f7b4418aa86eb02547304fad9c984d8f664', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-read-only (items ['18.2 item 2', '18.10', 'point 17']): the statement increases the item
+     refused: twin expects 'LOOP-VARIABLE', reference gives 'SYNTAX'
+DIFF b-refusal (items ['18.2 item 4', 'point 20']): the statement refuses at the second item
+     status: twin expects 'REFUSED DIVISION-BY-ZERO 2', reference gives None
+     ops: twin expects 9, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '2\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-rule-name (items ['18.2 item 3', 'point 19']): a rule's name as the list
+     refused: twin expects 'UNDECLARED', reference gives 'SYNTAX'
+DIFF b-snapshot-append (items ['18.2 item 2', 'point 16']): the body appends to the list
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 10, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '[1, 2, 10, 20]\n', reference gives None
+     output_bytes: twin expects 15, reference gives None
+     output_sha256: twin expects '54531141dbf1b8b8d91985140ec85b8064d4fa9774b62289a91d81310ca1c26a', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-snapshot-remove (items ['18.2 item 2', 'point 16']): the body removes the items
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 11, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects '0\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-snapshot-set-item (items ['18.2 item 2', 'point 16']): the body sets an item that has not come yet
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 12, reference gives None
+     events: twin expects 10, reference gives None
+     output: twin expects '1\n2\n3\n', reference gives None
+     output_bytes: twin expects 6, reference gives None
+     output_sha256: twin expects '14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae', reference gives None
+     claims: twin expects [], reference gives None
+DIFF b-tree-63 (items ['18.2 item 1', '18.1 item 3', 'point 13']): a statement whose expression is 63 levels deep
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF b-type-before-name (items ['18.2 item 3', 'point 18']): one name for both, and it is no list
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF b-unknown-procedure (items ['18.2 item 1', '§13', 'point 18']): an unknown procedure as the statement, behind an unknown list
+     refused: twin expects 'UNKNOWN-PROCEDURE', reference gives 'SYNTAX'
+DIFF c-and-three (items ['18.3 item 1', 'point 25']): a trap: `and 3` behind the list's name
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF c-empty (items ['18.3 item 3']): of empty lists of whole and of fixed numbers
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 8, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '0\n0.0\n', reference gives None
+     output_bytes: twin expects 6, reference gives None
+     output_sha256: twin expects 'd367707e73dcc4cb14d8345cb1f9b42a4a41f47818a5d7f8faf22e378086b7c7', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-floats (items ['18.3 item 3', 'point 28']): the Float -0.0 alone; and an order of additions that shows
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 15, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '-0.0\n0.0\n9007199254740992.0\n', reference gives None
+     output_bytes: twin expects 28, reference gives None
+     output_sha256: twin expects 'e78d1d46e20b076b204f66521245df736dc09ec4a4def88a48c1a30457608b17', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-in-an-index (items ['18.3 item 1', 'point 88']): the form as the N of `item N of X`, without parentheses
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 9, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '8\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects 'aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-nesting-24 (items ['18.3 item 1', '§13', 'point 30']): the form at the twenty-fourth place
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 6, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '3\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-overflow (items ['18.3 item 3', 'point 28', 'point 29']): an overflow at the second item, though all three together would fit
+     status: twin expects 'REFUSED OVERFLOW 2', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-plain (items ['18.3 items 1, 5', 'point 26']): alone, with a conversion behind it, inside a sum
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 20, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '6\n6.0\n9\n', reference gives None
+     output_bytes: twin expects 8, reference gives None
+     output_sha256: twin expects '9bbb3dfe0238c4a7bdf53d2f49f3ca902477fe1c03561088c82b1991e470e35f', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-rule-items (items ['18.3 item 2', '18.8', 'points 23, 24']): a rule named `items` beside the form
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 18, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '10\n10\n24\n3\n', reference gives None
+     output_bytes: twin expects 11, reference gives None
+     output_sha256: twin expects '9af6d124c1e50be9d1bd6b3fa5532ad37e8417e0705cf52e32eb09a049426538', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-rule-name (items ['18.3 item 4', '18.2 item 3']): a rule's name as the list
+     refused: twin expects 'UNDECLARED', reference gives 'SYNTAX'
+DIFF c-tree-63 (items ['18.3 item 1', '§14 item 7', 'point 30']): the form as the first of 63 terms
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 68, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '65\n', reference gives None
+     output_bytes: twin expects 3, reference gives None
+     output_sha256: twin expects '979b894f2d91bf199766571d58024f020d1a44a417da5f48e1fa1cdf554a14f5', reference gives None
+     claims: twin expects [], reference gives None
+DIFF c-truth-values (items ['18.3 item 4']): a list of truth values
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF d-condition-parentheses (items ['18.4 item 1', 'point 35']): the same with the list in parentheses
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects 'a\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-hundred-cases (items ['18.4 item 6']): a hundred cases
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 101, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-inline-if (items ['18.4 item 8', 'point 32']): 18.4's own If, once with its arm and once with its otherwise
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 10, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '3\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-lazy (items ['18.4 item 2', 'point 41']): divisions by zero in values and conditions that are not reached
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '6\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-list-goes-on (items ['18.4 item 3', '18.9', 'point 35']): 18.9's lists
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 5, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '[1, 2]\n', reference gives None
+     output_bytes: twin expects 7, reference gives None
+     output_sha256: twin expects '1fb3ffcf3df89e31f56932d4a64a23eede8a2f6707898bf14d1fc42a78286868', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-lists-of-two-types (items ['18.4 item 3', 'point 39']): a list of whole and a list of fixed numbers
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF d-mixed-types (items ['18.4 item 3', '18.10', 'point 39']): a whole number beside a fixed one
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF d-nesting-24 (items ['18.4 item 6', '§13', 'point 42']): a first value whose number is the twenty-fourth atom
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-not-chosen-is-checked (items ['18.4 item 4', 'point 41']): a literal too large in a value that no run reaches
+     refused: twin expects 'LITERAL-RANGE', reference gives 'SYNTAX'
+DIFF d-order-condition-first (items ['18.4 item 4', 'point 38']): a condition that is no truth value, then an unknown value
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF d-order-counter-first (items ['18.4 item 4', '§11 item 29', 'point 38']): a Set of a counter, with a condition that is no truth value
+     refused: twin expects 'LOOP-VARIABLE', reference gives 'SYNTAX'
+DIFF d-order-set-fit-last (items ['18.4 item 3', '§13', 'point 38']): texts for a whole-number variable, with an unknown condition
+     refused: twin expects 'UNDECLARED', reference gives 'SYNTAX'
+DIFF d-order-value-type (items ['18.4 item 4', 'point 38']): a second value of another type, with an unknown condition
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF d-otherwise-clause (items ['18.4 item 1', '§11 item 18', 'point 36']): the form in an Otherwise clause
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 3, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-refusal-in-condition (items ['18.4 item 5', 'point 40']): the second condition refuses
+     status: twin expects 'REFUSED DIVISION-BY-ZERO 1', reference gives None
+     ops: twin expects 4, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-set-promotes (items ['18.4 items 3, 5', 'point 40']): a Set of a fixed variable to one of two whole numbers
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 5, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '2.0\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects 'd526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-three-ways (items ['18.4 items 1, 2, 5', 'point 33']): the first, the second and the last value; a value that is itself an `or`
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 19, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '123true\n', reference gives None
+     output_bytes: twin expects 8, reference gives None
+     output_sha256: twin expects '6356b684fd5c6812fb79fc9867ac2c4850b23d4126d942ddda81be8462711e53', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-tree-62 (items ['18.4 item 6', 'point 42']): a first value 62 levels deep
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 63, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF d-tree-63 (items ['18.4 item 6', 'point 42']): one term more
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF e-append (items ['18.5 item 1', 'point 44']): two `to` in one Append
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF e-converted-division (items ['18.5 item 7', 'point 51']): a conversion on top of the division
+     status: twin expects 'REFUSED INEXACT-DIVISION 1', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-division-by-zero (items ['18.5 items 7, 9', '§11 G4', 'point 54']): a whole number divided by 0
+     status: twin expects 'REFUSED DIVISION-BY-ZERO 1', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-extremes (items ['18.5 item 7', 'point 52']): the smallest whole number, alone and divided by -1; nothing overflows
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 12, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '-9223372036854775808.0\n9223372036854775808.00\n1.000000000\n', reference gives None
+     output_bytes: twin expects 58, reference gives None
+     output_sha256: twin expects 'c8c50b9978e7ceb699aae17279598363cf4e4e5950946eb7a29061710e9514b0', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-first-of-two (items ['18.5 item 7', 'point 51']): two divisions, the first not exact
+     status: twin expects 'REFUSED INEXACT-DIVISION 1', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-floats (items ['18.5 items 4, 5', "18.5's table", 'points 49, 50']): Floats as they are stored; the Float -0.0
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 13, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '2.67\n0.3\n1.00\n99999999999999991611392.0\n0.00\n-0.0\n', reference gives None
+     output_bytes: twin expects 50, reference gives None
+     output_sha256: twin expects 'a368ccb0a1b4e7109ceea5e7eb54a09dfd254a38c6efa93b16ee0cfa1ac367b1', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-infinity (items ['18.5 items 6, 9', 'point 55']): an infinity
+     status: twin expects 'REFUSED NOT-FINITE 3', reference gives None
+     ops: twin expects 5, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects 'Infinity\n', reference gives None
+     output_bytes: twin expects 9, reference gives None
+     output_sha256: twin expects 'fdad2f29068ebb0c933499d47bc072d31bcae62158b7956b6f51a3f7d5ca5a37', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-minus-outside (items ['18.5 item 7', 'point 51']): the minus outside the parentheses
+     status: twin expects 'REFUSED INEXACT-DIVISION 1', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-n-ten (items ['18.5 item 3', 'point 46']): ten decimals
+     refused: twin expects 'LITERAL-RANGE', reference gives 'SYNTAX'
+DIFF e-n-zero (items ['18.5 item 3', 'point 46']): no decimals
+     refused: twin expects 'LITERAL-RANGE', reference gives 'SYNTAX'
+DIFF e-n-zero-in-front (items ['18.5 item 3', 'point 47']): N written 02
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '1.00\n', reference gives None
+     output_bytes: twin expects 5, reference gives None
+     output_sha256: twin expects '4c92a58982fb42939ea5c4c725140e405395bb65f594ee5d73586d19ebbe9716', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-nan (items ['18.5 items 6, 9', 'point 55']): a NaN
+     status: twin expects 'REFUSED NOT-FINITE 2', reference gives None
+     ops: twin expects 3, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-near-ties (items ['18.5 items 4, 7', 'point 52']): just below and above a half; and the same quotient of whole numbers and of a Fix
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 17, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '0.12\n0.13\n0.000000001\n0.000000000\n0.3\n', reference gives None
+     output_bytes: twin expects 38, reference gives None
+     output_sha256: twin expects '4a1c07079b62f89affc2655842d40ce2dec07790ee0ce8c4c3a6229a80a040fe', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-nesting-24 (items ['18.5 item 3', '§13', 'point 59']): E at the twenty-fourth place
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '1.00\n', reference gives None
+     output_bytes: twin expects 5, reference gives None
+     output_sha256: twin expects '4c92a58982fb42939ea5c4c725140e405395bb65f594ee5d73586d19ebbe9716', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-order-n-before-next (items ['18.5 item 8', '§13', 'point 56']): no decimals, then an unknown name
+     refused: twin expects 'LITERAL-RANGE', reference gives 'SYNTAX'
+DIFF e-order-type-before-n (items ['18.5 item 8', 'point 56']): a text for E, and no decimals
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF e-outermost (items ['18.5 item 7', 'points 51, 58']): divisions that stand on top
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 27, reference gives None
+     events: twin expects 9, reference gives None
+     output: twin expects '4.67\n2.33\n-2.33\n-2.33\n2.33\n2.33\n0.50\n', reference gives None
+     output_bytes: twin expects 37, reference gives None
+     output_sha256: twin expects 'adb659cb78db8f1473800b323f503ea3d675a0aee853ff185b0b454c55dc5e9e', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-reach (items ['18.5 item 1', 'points 43, 60']): how far the form reaches
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 25, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '3.0\na3.0\n5.06.007\ntrue\ntrue\n2.0\n', reference gives None
+     output_bytes: twin expects 32, reference gives None
+     output_sha256: twin expects '0ad60f56f1c8bc5a78f4e518671b627775e96eb2fab9b4b42712474be90f26e7', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-set (items ['18.5 item 1', 'point 44']): two `to` in one Set
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 4, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '3.00\n', reference gives None
+     output_bytes: twin expects 5, reference gives None
+     output_sha256: twin expects 'ecce418e0390701cc37a54951d32832ee51c34ebc9db979d36225aa0234d8dd0', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-sign-of-zero (items ['18.5 item 5', 'point 50']): results whose digits are all 0, and neighbours that keep a sign
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 18, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '0.00\n-0.01\n-0.01\n0.00\n0.00\n', reference gives None
+     output_bytes: twin expects 27, reference gives None
+     output_sha256: twin expects 'd62a36202b24a2fa4455a7a9c4ae7fb606c6766016d302dfe047aa45c08b4650', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-table (items ["18.5's table", '18.5 item 4', 'point 49']): the rows of the table that run, and two more Fix
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 21, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects '12.50\n0.67\n-0.13\n0.13\n7.0\n3.0\n2.68\n0.9\n', reference gives None
+     output_bytes: twin expects 39, reference gives None
+     output_sha256: twin expects 'b4e8ea28236e554871ce89324c4442f916c56a69bda8ff46e12992cff40c391f', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-table-refused (items ['18.5 item 7', 'point 51']): the table's row with a division inside a sum
+     status: twin expects 'REFUSED INEXACT-DIVISION 1', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-ties-and-carries (items ['18.5 items 4, 5, 7', 'points 49, 50']): halves go away from zero on both sides; a carry through the point
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 28, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects '0.3\n0.8\n-1.3\n-0.13\n0.38\n1.00\n10.0\n-1.00\n', reference gives None
+     output_bytes: twin expects 40, reference gives None
+     output_sha256: twin expects 'f1398a99180b6ef64c134b91535571704a25f33bf6f8a57850a19d8f43520d46', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-tree-62 (items ['18.5 item 10']): an E 62 levels deep
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 63, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '62.0\n', reference gives None
+     output_bytes: twin expects 5, reference gives None
+     output_sha256: twin expects '438a556d4744a9fedf03159e4a63886690d545d859333970deea26bd91ed8deb', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-tree-63 (items ['18.5 item 10']): one term more
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF e-tree-division-62 (items ['18.5 item 10', 'point 57']): a division of whole numbers whose A is 62 levels deep
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 64, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '0.5\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects '8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-tree-division-63 (items ['18.5 item 10', 'point 57']): one factor more
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF e-tree-division-fixed (items ['18.5 item 10', '§14 item 7', 'point 57']): the same depth with a Fix on top of A
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 126, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '0.5\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects '8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138', reference gives None
+     claims: twin expects [], reference gives None
+DIFF e-tree-parentheses (items ['18.5 item 7', '§14 item 7', 'point 58']): parentheses round the whole of the deep division
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 64, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '0.5\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects '8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-all-kinds (items ['18.6 items 1, 5', '§5', 'points 62, 76']): the five kinds, two promotions, an `and` in parentheses
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 18, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '1 2.0 3.0 false x\n', reference gives None
+     output_bytes: twin expects 18, reference gives None
+     output_sha256: twin expects '9efddc846416929f0c6ccfdb97a24f3cf67f8f548596ac91b2d846ec4ebf2cf6', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-and-is-two-values (items ['18.6 items 2, 4', 'point 65']): a trap: `true and false` for one truth value
+     refused: twin expects 'VALUE-COUNT', reference gives 'UNKNOWN-PROCEDURE'
+DIFF f-and-of-the-sum (items ['18.6 item 2', '18.9', 'point 65']): 18.9's sum in a value; then a list in parentheses
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 19, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects 'x 9\nx[1, 2] 6\n', reference gives None
+     output_bytes: twin expects 14, reference gives None
+     output_sha256: twin expects 'a3988c632dc9c60f09842f7df4f7f233e1f7fb1b880f194d5c6b55dfbb0cd1ac', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-body-sets-it (items ['18.6 item 3', 'point 69']): the body sets a value
+     refused: twin expects 'LOOP-VARIABLE', reference gives 'UNDECLARED'
+DIFF f-call-in-a-body (items ['18.6 items 3, 5']): a procedure that hands its value on
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 6, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects 'Hello Ada\n', reference gives None
+     output_bytes: twin expects 10, reference gives None
+     output_sha256: twin expects '0ed63e11e348af87d67181b536bd546aa71d9f6298cd885401b4d4e9a36e0ca7', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-callers-names (items ['18.6 items 3, 5', 'points 69, 75']): a caller's variable of the same name; the bare name and Perform
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 11, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '12\n10\n5\n', reference gives None
+     output_bytes: twin expects 8, reference gives None
+     output_sha256: twin expects '53df9592dc7e2869b2f54f5e7a67b475af2aacb8fb8aa418bc14b03614bef722', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-example (items ["18.6's example", '18.6 item 5']): the section's own example
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 9, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects 'Coffee: 3 at 280\n', reference gives None
+     output_bytes: twin expects 17, reference gives None
+     output_sha256: twin expects '7a5b5509719caaf43c98e9d81378c11b0e5d2fc08f021443e910f1ff15fc324b', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-inline (items ['18.6 item 5', '§11 item 18', 'point 74']): calls in both arms of an If and in an Otherwise clause
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 8, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '1\n3\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects '8391e9ff91c3c6402f9596a8c9e82d4ceaa7815687f5854f7e1a23b194be4968', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-kind-for-one-name (items ['18.6 item 1', 'point 63']): a trap: a kind holds for its own name only
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF f-let-in-the-body (items ['18.6 item 3', 'point 69']): the body declares a value's name
+     refused: twin expects 'REDECLARED', reference gives None
+DIFF f-list-is-no-value (items ['18.6 item 1', 'point 76']): a list handed over
+     refused: twin expects 'TYPE', reference gives 'UNKNOWN-PROCEDURE'
+DIFF f-name-of-a-later-rule (items ['18.6 item 3', '§11 item 47', 'point 67']): a value named as a rule defined further on
+     refused: twin expects 'REDECLARED', reference gives 'RULE-BEFORE-DEFINITION'
+DIFF f-name-of-a-procedure (items ['18.6 item 3', '§13', 'point 67']): a value named as an earlier procedure, in other letters
+     refused: twin expects 'REDECLARED', reference gives None
+DIFF f-none-given (items ['18.6 item 4']): a call without values
+     refused: twin expects 'VALUE-COUNT', reference gives 'UNKNOWN-PROCEDURE'
+DIFF f-none-wanted (items ['18.6 item 4']): a value, an unknown name, for a procedure without values
+     refused: twin expects 'VALUE-COUNT', reference gives 'UNKNOWN-PROCEDURE'
+DIFF f-numbers (items ['18.6 items 1, 3', 'point 70']): numbers of values, of the body's names, of later ones; commas alone between the values
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '3\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-one-name-twice (items ['18.6 item 3', '18.6 item 5', 'point 68']): two values of one name
+     refused: twin expects 'REDECLARED', reference gives None
+DIFF f-one-name-two-counts (items ['18.6 item 4', '§13', 'point 73']): a second procedure of the same name, with a value
+     refused: twin expects 'REDECLARED', reference gives 'UNDECLARED'
+DIFF f-one-too-many (items ['18.6 item 4', 'point 72']): two values for one name, the second unknown
+     refused: twin expects 'VALUE-COUNT', reference gives 'SYNTAX'
+DIFF f-order-definition-first (items ['18.6 item 4', 'point 72']): a call before the definition, with one value too many
+     refused: twin expects 'PERFORM-BEFORE-DEFINITION', reference gives 'SYNTAX'
+DIFF f-order-value-by-value (items ['18.6 item 4', '18.7 item 2', 'points 72, 81']): a first value that does not fit, a second that is unknown
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF f-premise (items ['18.6 item 7', '§11 items 30, 32', 'point 78']): premises that name calls with values, one of them later; a certificate of a call
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '1\n2\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects 'a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1', reference gives None
+     claims: twin expects ['claim 0 4 1 1 0 3 3'], reference gives None
+DIFF f-premise-inline (items ['18.6 item 7', '§13', 'point 78']): a premise that names an If with a call with values in it
+     refused: twin expects 'PREMISE-TARGET', reference gives 'SYNTAX'
+DIFF f-promotion-refuses (items ['18.6 item 5', '§5']): a whole number too large for a fixed one
+     status: twin expects 'REFUSED OVERFLOW 3', reference gives None
+     ops: twin expects 3, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-second-value-refuses (items ['18.6 item 5', 'point 74']): the first value is stored before the second is worked out
+     status: twin expects 'REFUSED DIVISION-BY-ZERO 3', reference gives None
+     ops: twin expects 4, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-text-and-truth-as-names (items ['18.6 item 1', 'point 62']): `text` and `truth` as names, then `text` as both
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 10, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '6\na\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects '667b2e1987cada784893b9961e2b225debf9ec904ff782cf4b42e1f0066057ae', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-the-behind-the-kind (items ['18.6 item 1', '§11 item 26', 'point 5']): `the` once more behind the kind
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 3, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '4\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-today-new-law (items ['18.6 item 8', 'point 79']): a text of today that runs on, with a longer record
+     ops: twin expects 4, reference gives 3
+     events: twin expects 3, reference gives 2
+     trace: twin expects [['A', 3, '00000001490000000000000009'], ['A', 4, '00000000490000000000000009'], ['S', 2, '310a']], reference gives [['A', 3, '00000000490000000000000009'], ['S', 2, '310a']]
+DIFF f-today-refused (items ['18.6 item 8', 'point 79']): a text of today that is refused now
+     refused: twin expects 'UNDECLARED', reference gives None
+DIFF f-today-rule-refuses (items ['18.6 item 8', '§6', 'point 79']): the word that is a value now is a rule, and it refuses
+     status: twin expects 'REFUSED RULE-UNDEFINED 4', reference gives 'COMPLETED'
+     ops: twin expects 3, reference gives 2
+     output: twin expects '', reference gives '1\n'
+     output_bytes: twin expects 0, reference gives 2
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865'
+     trace: twin expects [['R', 4, '52554c452d554e444546494e4544']], reference gives [['S', 3, '310a']]
+DIFF f-tree-63 (items ['18.6 item 6', 'point 77']): a value 63 levels deep
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 65, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '63\n', reference gives None
+     output_bytes: twin expects 3, reference gives None
+     output_sha256: twin expects 'eecd262c3ecab667b61ebb70835f3b181a1d1530d3ebc0ef99a3a8dc3d5b193f', reference gives None
+     claims: twin expects [], reference gives None
+DIFF f-tree-64 (items ['18.6 item 6', 'point 77']): one term more
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF f-visible-name (items ['18.6 items 3, 4', 'points 67, 71']): a value named as a variable before it, and an unknown name in the body
+     refused: twin expects 'REDECLARED', reference gives 'UNDECLARED'
+DIFF f-with-and-no-name (items ['18.6 item 1', 'point 61']): `with` and no value's name
+     refused: twin expects 'SYNTAX', reference gives None
+DIFF f-with-in-names (items ['18.6 items 1, 2, 3, 8', '18.7 item 1', 'points 61, 67']): names that begin with `with`, a value named `with`, a value named as its procedure
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 11, reference gives None
+     events: twin expects 7, reference gives None
+     output: twin expects '1\n3\n4\n5\n', reference gives None
+     output_bytes: twin expects 8, reference gives None
+     output_sha256: twin expects 'c46e863f12d11a06519f3f51ba235a8cffd17c27d6f5edf59cec570b6873ff02', reference gives None
+     claims: twin expects [], reference gives None
+DIFF g-as-spelled (items ['18.7 item 1', 'point 82']): a name that need not stand, with a capital letter
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-exchanged (items ['18.7 item 2', 'point 83']): both names, in the other order
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-kinds-of-numbers (items ['18.7 item 2', 'point 81']): a whole and a fixed number without names
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-minus (items ['18.7 items 1, 5', '18.6 item 3', 'point 80']): item 5's two good values
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 13, reference gives None
+     events: twin expects 7, reference gives None
+     output: twin expects '18\n-9\n', reference gives None
+     output_bytes: twin expects 6, reference gives None
+     output_sha256: twin expects '70d58e49531749d86f89cd8a94e6d23c70ca49e1f870763728864de35349ed9a', reference gives None
+     claims: twin expects [], reference gives None
+DIFF g-minus-no-name (items ['18.7 item 5', 'point 80']): item 5's bad one
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-nesting-24 (items ['18.7 item 4', 'point 84']): a named value at the twenty-fourth place
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 3, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '1\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', reference gives None
+     claims: twin expects [], reference gives None
+DIFF g-not-needed (items ['18.7 items 1, 2', 'points 80, 82']): a group of two texts named, the only number not; single ones with and without a name
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 17, reference gives None
+     events: twin expects 10, reference gives None
+     output: twin expects 'xy3\na2\nb3\n', reference gives None
+     output_bytes: twin expects 10, reference gives None
+     output_sha256: twin expects '8f29eedfddecb1f5b80ec9a2a368383e1a353739e840b66f71448062831cbe7d', reference gives None
+     claims: twin expects [], reference gives None
+DIFF g-one-of-two (items ['18.7 item 2', 'point 81']): two numbers, only the first named
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-only-the-second (items ['18.7 item 2', 'point 81']): two numbers, only the second named
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-order-count-first (items ['18.7 item 3', 'point 72']): one value for two, and its name wrong
+     refused: twin expects 'VALUE-COUNT', reference gives 'SYNTAX'
+DIFF g-order-names-first (items ['18.7 item 3', 'point 72']): an unknown name in the first value, no name before the second
+     refused: twin expects 'VALUE-NAME', reference gives 'SYNTAX'
+DIFF g-tree-63 (items ['18.7 item 4', '18.6 item 6', 'point 84']): a named value 63 levels deep
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 65, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '63\n', reference gives None
+     output_bytes: twin expects 3, reference gives None
+     output_sha256: twin expects 'eecd262c3ecab667b61ebb70835f3b181a1d1530d3ebc0ef99a3a8dc3d5b193f', reference gives None
+     claims: twin expects [], reference gives None
+DIFF g-truth-values (items ['18.7 item 2', 'point 81']): two truth values without names
+     refused: twin expects 'VALUE-NAME', reference gives 'UNKNOWN-PROCEDURE'
+DIFF h-conflict (items ['18.8 item 5', '§6', 'point 97']): two Defines that agree at 1 and not at 2; the value is worked out once
+     status: twin expects 'REFUSED RULE-CONFLICT 4', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '1\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-conversion (items ['18.8 items 2, 5', '§4', 'point 87']): a trap: a conversion behind the value; and a promoted value
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 16, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '1.0\n1.5\n1\n', reference gives None
+     output_bytes: twin expects 10, reference gives None
+     output_sha256: twin expects '3d3b8f2cca6f6c146cc47a1310e27aac958ff50591e24e4cf6fba1e01fb6f0d3', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-example (items ["18.8's example"]): the section's own example
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 4, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '12 dollars\n', reference gives None
+     output_bytes: twin expects 11, reference gives None
+     output_sha256: twin expects 'a5ea6074692ca61792781a0fb93bf726feb1f82afe40a907e8283a2df87fe792', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-in-an-index (items ['18.8 item 2', 'point 88']): a use in parentheses as an index, read and written
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 10, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '7\n[9, 6, 7]\n', reference gives None
+     output_bytes: twin expects 12, reference gives None
+     output_sha256: twin expects '87a85440d85d56124b04cc3db43b87891a0edb3567b3437fd493c8c804cccf07', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-index-without-of (items ['18.8 items 2, 4', 'point 89']): a rule that takes a value as an index, `of` going to the item; the list unknown
+     refused: twin expects 'VALUE-COUNT', reference gives 'SYNTAX'
+DIFF h-nesting-23 (items ['18.8 item 2', '§13', 'point 90']): 23 uses, one inside the other
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 24, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '1\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects '4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-nesting-24 (items ['18.8 item 2', '§13', 'point 90']): 24 uses
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF h-no-value-given (items ['18.8 item 4']): a rule that takes a value, used without
+     refused: twin expects 'VALUE-COUNT', reference gives 'SYNTAX'
+DIFF h-no-value-wanted (items ['18.8 item 4', 'point 92']): a rule without a value, used with an unknown one
+     refused: twin expects 'VALUE-COUNT', reference gives 'SYNTAX'
+DIFF h-one-with-one-without (items ['18.8 items 1, 4']): two Defines, one with a value and one without
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF h-order-definition-first (items ['18.8 item 4', '§5', 'point 92']): a use before the Define, with a value it does not take, itself unknown
+     refused: twin expects 'RULE-BEFORE-DEFINITION', reference gives 'SYNTAX'
+DIFF h-order-kind-before-name (items ['18.8 item 4', 'point 91']): a second Define of another kind whose name is visible
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF h-order-name-before-value (items ['18.8 item 4', 'point 91']): a visible name, and an unknown one in the definition
+     refused: twin expects 'REDECLARED', reference gives 'SYNTAX'
+DIFF h-own-name (items ['18.8 item 1', '18.6 item 3', 'point 94']): the value named as its rule
+     refused: twin expects 'REDECLARED', reference gives 'SYNTAX'
+DIFF h-promotion-refuses (items ['18.8 item 5', '§11 item 40', 'point 96']): a whole number that no Float holds
+     status: twin expects 'REFUSED INEXACT-CONVERSION 2', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-reach (items ['18.8 items 2, 5', 'point 86']): how much of what follows is the rule's value
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 20, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '10\n-6\n12\n14\n10\n', reference gives None
+     output_bytes: twin expects 15, reference gives None
+     output_sha256: twin expects '542718a400e2b9d0b9918f33c0c9ce65be97538ddf96ee8dcbdb7c10429310ec', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-reads-at-use (items ['18.8 item 3', 'point 98']): a variable that changes between two uses
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 10, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '20\n40\n', reference gives None
+     output_bytes: twin expects 6, reference gives None
+     output_sha256: twin expects 'fe6d6200cfe472b02f132944322460a71bd78c22b24ad6cb3ee26ce3ec990edd', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-rules-in-rules (items ['18.8 items 1, 2, 5']): rules with values inside a rule with a value, used in a procedure with one
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 11, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '12!\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects 'ffe792f974923ed3fb410d6d7aff2d4225f5329023ce2e45418ac6d923566758', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-text-is-a-name (items ['18.8 item 1', '18.6 item 1', 'point 85']): a trap: `of the text as` names a whole number
+     refused: twin expects 'TYPE', reference gives 'SYNTAX'
+DIFF h-tree-62 (items ['18.8 item 2', '§14 item 7']): a use as the first of 62 terms
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 63, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '62\n', reference gives None
+     output_bytes: twin expects 3, reference gives None
+     output_sha256: twin expects '606b7d0891b4db74edb21c241c302f298bf6ca4a6158deca6b58c15c950ab5f2', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-tree-63 (items ['18.8 item 2', '§14 item 7']): as the first of 63
+     refused: twin expects 'EXPRESSION-DEPTH', reference gives 'SYNTAX'
+DIFF h-truth-value (items ['18.8 item 1', '18.6 item 1', '§6']): two Defines that take a truth value, one for each
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 8, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects 'no\nyes\n', reference gives None
+     output_bytes: twin expects 7, reference gives None
+     output_sha256: twin expects '8b2a17f5497b8be86bbb8e6a12e1cb7cb8c7b11dff587aa1689bf51d7065dd0e', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-two-defines (items ['18.8 items 1, 5', '§6', 'points 95, 99']): two Defines with names of their own, one before the other; a name free again behind them
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 7, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '5\n0\n', reference gives None
+     output_bytes: twin expects 4, reference gives None
+     output_sha256: twin expects '875641fc1f530ff6dea523cadd3daada5895734d16bb449e11cae6d8a08f5f24', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-unless (items ['18.8 items 1, 5', '§6']): a proviso with `unless` over the value; no Define left at 0
+     status: twin expects 'REFUSED RULE-UNDEFINED 3', reference gives None
+     ops: twin expects 8, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '5\n', reference gives None
+     output_bytes: twin expects 2, reference gives None
+     output_sha256: twin expects 'f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-value-refuses (items ['18.8 item 5', 'point 96']): the value refuses
+     status: twin expects 'REFUSED DIVISION-BY-ZERO 2', reference gives None
+     ops: twin expects 2, reference gives None
+     events: twin expects 1, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF h-variable-of (items ['18.8 item 4', 'point 93']): a variable with `of`
+     refused: twin expects 'UNDECLARED', reference gives 'SYNTAX'
+DIFF m-cases-with-rules (items ['18.9 row 5', '18.5 item 1', 'point 60']): a case that uses a rule; a case with decimals
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 14, reference gives None
+     events: twin expects 5, reference gives None
+     output: twin expects '3 dollars, 2.3\n', reference gives None
+     output_bytes: twin expects 15, reference gives None
+     output_sha256: twin expects '6a5f5740b8a333e014907fd843fb32b7352e94a6058f43259e92203544056e6a', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-division-in-a-rule (items ['18.10', '18.5 item 7', 'point 53']): 18.10's average, a division inside a rule
+     status: twin expects 'REFUSED INEXACT-DIVISION 3', reference gives None
+     ops: twin expects 4, reference gives None
+     events: twin expects 2, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-loop-and-call (items ['18.9 row 1', 'points 65, 100']): 18.9's bill for each price
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 21, reference gives None
+     events: twin expects 11, reference gives None
+     output: twin expects 'x 500\nx 600\n', reference gives None
+     output_bytes: twin expects 12, reference gives None
+     output_sha256: twin expects 'bfb415f035a770d1d50a5b5defa14ec3bf2c031f0d7b1d35af741f3c487db232', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-loop-in-a-procedure (items ['18.2 item 2', '18.6 item 5', 'points 10, 16']): a loop over a list in a procedure with a value; the call in it lengthens the list
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 16, reference gives None
+     events: twin expects 9, reference gives None
+     output: twin expects '[1, 2, 10, 20]\n', reference gives None
+     output_bytes: twin expects 15, reference gives None
+     output_sha256: twin expects '54531141dbf1b8b8d91985140ec85b8064d4fa9774b62289a91d81310ca1c26a', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-loop-with-cases (items ['18.1', '18.4', 'point 36']): a value by cases as the statement of a loop
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 14, reference gives None
+     events: twin expects 7, reference gives None
+     output: twin expects '', reference gives None
+     output_bytes: twin expects 0, reference gives None
+     output_sha256: twin expects 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-loop-with-sum (items ['18.2 item 2', '18.3']): the sum of the list that the loop goes over and lengthens
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 15, reference gives None
+     events: twin expects 6, reference gives None
+     output: twin expects '[1, 2, 3, 6]\n', reference gives None
+     output_bytes: twin expects 13, reference gives None
+     output_sha256: twin expects '1a81c8e358d535290747aeace2ef6d0ae954f703e0eef01642d8b7c9285b9105', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-rule-to-decimals (items ['18.9 row 3', '18.10', 'point 101']): a rule's number with decimals; a rule that gives the text; the division itself
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 13, reference gives None
+     events: twin expects 4, reference gives None
+     output: twin expects '15.20\n3.33\n3.33\n', reference gives None
+     output_bytes: twin expects 16, reference gives None
+     output_sha256: twin expects '63cb465ee6071fa3c8a3bf122665c3b267851f6909d88a4969543559b04719a3', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-sum-to-decimals (items ['18.9 row 4', '18.5 item 7']): the sum of a list with decimals, and a mean
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 16, reference gives None
+     events: twin expects 3, reference gives None
+     output: twin expects '5.00\n1.67\n', reference gives None
+     output_bytes: twin expects 10, reference gives None
+     output_sha256: twin expects '72a25081f60f8a47afbdd7028d1e661d9e636672c740a86753ce07b9e491fc35', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-uses-everywhere (items ['18.8 item 2', '§4']): uses as bounds, as items of a list, as count and value of copies
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 23, reference gives None
+     events: twin expects 8, reference gives None
+     output: twin expects '2\n3\n4\n[0, 2, 3]\n[1, 1]\n', reference gives None
+     output_bytes: twin expects 23, reference gives None
+     output_sha256: twin expects '6d993d8f2b6ce13e4c78d1dd16854fb599fb14e111b33d433fd629ec13aa573a', reference gives None
+     claims: twin expects [], reference gives None
+DIFF m-values-of-a-call (items ['18.3 item 1', '18.5 item 1', '18.6 item 2', 'point 25']): the `and` behind the sum of a list divides two values; a value with decimals
+     status: twin expects 'COMPLETED', reference gives None
+     ops: twin expects 20, reference gives None
+     events: twin expects 7, reference gives None
+     output: twin expects '0.673\n22\n', reference gives None
+     output_bytes: twin expects 9, reference gives None
+     output_sha256: twin expects 'd7f3f932be287a05d396ac4de82e4f6f0d80dae5673f88009ba426868e7da53b', reference gives None
+     claims: twin expects [], reference gives None
+PROBES probes5 43/222 identical between the twin's hand-worked expectations and the reference; 0 settled against the twin's reading; 179 different

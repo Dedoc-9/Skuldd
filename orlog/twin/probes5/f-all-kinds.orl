@@ -1,0 +1,3 @@
+§1 To show with the integer a, the fixed b, the float c, the truth value d and the text e, do the following.
+§1.1 Say a followed by " " followed by b followed by " " followed by c followed by " " followed by d followed by " " followed by e.
+§2 Show with a: 1, b: 2, c: 3, (true and false) and e: "x".

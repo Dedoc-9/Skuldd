@@ -3,6 +3,7 @@ import os
 import struct
 
 from .lower import REFUSING, parts
+from .syntax import Define
 
 TAGC = {"int": "'I'", "fix": "'X'", "float": "'F'", "bool": "'B'"}
 CTYPE = {"int": "int64_t", "fix": "int64_t", "float": "double", "bool": "int", "text": "orl_text", "u64": "uint64_t"}
@@ -116,6 +117,8 @@ class CGen:
                 self.w(d, "orl_l_store(&%s, %s);" % (self.var(vi), ins[2]))
             else:
                 self.w(d, "%s = %s;" % (self.var(vi), ins[2]))
+        elif op == "lend":      # the caller's text itself: what the rule gives may be a view of it, and a statement may
+            self.w(d, "%s = %s;" % (self.var(ins[1]), ins[2]))      # use the rule twice (RUNTIME-SPEC §4a)
         elif op == "tmark":
             self.w(d, "size_t %s = orl_tmp_mark();" % ins[1])
         elif op == "trelease":
@@ -232,6 +235,12 @@ class CGen:
             e = vi.type[1]
             self.w(d, "%s = %s;" % (t, self.from_slot(e, "orl_l_get(&%s, %s, %s)" % (self.var(vi), k,
                                                                                       self.clause(c)))))
+        elif op == "at":
+            t, items, k = ins[1:]
+            self.w(d, "%s = %s;" % (t, self.from_slot(self.low_type(items)[1], "%s.v[%s - 1]" % (items, k))))
+        elif op == "places":
+            t, fn, n, args, c = ins[1:]
+            self.w(d, "%s = orl_%s(%s, %d, %s);" % (t, fn, ", ".join(args), n, self.clause(c)))
         elif op == "list_set":
             vi, k, v, c = ins[1:]
             e = vi.type[1]
@@ -303,9 +312,11 @@ class CGen:
                                                                         ", ".join("%du" % c for c in claims) or "0u"))
         for v in low.top_vars:
             self.w(0, "static %s g_v%d = %s;" % (ctype(v.type), v.id, default(v.type)))
-        # one slot per text variable, static even for locals: no recursion, so one live instance of each (E21)
+        # one slot per text variable, static even for locals: no recursion, so one live instance of each (E21); a rule's
+        # value has none, for it is lent
+        lent = {c.stmt.var.id for c in comp.prog.clauses if isinstance(c.stmt, Define) and c.stmt.value is not None}
         for v in comp.an.vars:
-            if v.type == "text":
+            if v.type == "text" and v.id not in lent:
                 self.w(0, "static orl_tslot g_ts%d = {NULL, 0};" % v.id)
         for c in low.cost_clauses:
             self.w(0, "static uint64_t g_cost%d = 0;" % c)

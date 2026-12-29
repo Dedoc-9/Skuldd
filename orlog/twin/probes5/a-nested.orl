@@ -1,0 +1,8 @@
+§1 To count, do the following.
+§1.1 For each i from 1 to 2, say i.
+§2 If true, do the following.
+§2.1 For each i from 1 to 2, do the following.
+§2.1.1 For each j from i to 2, say i times 10 plus j.
+§3 If false, say 0.
+§4 Otherwise, do the following.
+§4.1 Count.

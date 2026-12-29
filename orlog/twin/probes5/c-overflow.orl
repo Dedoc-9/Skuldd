@@ -1,0 +1,2 @@
+§1 Let xs be the list 9223372036854775807, 1, -1.
+§2 Say the sum of the items of xs.

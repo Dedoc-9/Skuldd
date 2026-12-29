@@ -271,6 +271,14 @@ fn tr_line(rt: &mut Rt, line: &str) -> Result<(), String> {
             rt.s_f(x);
             both(vs(&v), vs(&rt.s_take()))
         }
+        // ---- E to N decimals (SPEC section 18.5)
+        "i_places" => vs(&rt.i_places(pi(arg(0)?)?, pi(arg(1)?)? as u32, TR_C)),
+        "x_places" => vs(&rt.x_places(px(arg(0)?)?, pi(arg(1)?)? as u32, TR_C)),
+        "f_places" => {
+            let (x, n) = (pf(arg(0)?)?, pi(arg(1)?)? as u32);
+            meth(tr_catch(|| rt.f_places(x, n, TR_C)), |t| vs(&t))
+        }
+        "q_places" => vs(&rt.q_places(pi(arg(0)?)?, pi(arg(1)?)?, pi(arg(2)?)? as u32, TR_C)),
         // ---- SHA-256: one shot, and byte by byte through the running hash
         "sha256" => {
             let msg = phex(arg(0)?)?;

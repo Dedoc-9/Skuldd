@@ -66,7 +66,7 @@ class PyGen:
             vi = ins[2]
             src = self.var(vi)
             self.w(d, "%s = list(%s)" % (ins[1], src) if isinstance(vi.type, tuple) else "%s = %s" % (ins[1], src))
-        elif op == "write":
+        elif op in ("write", "lend"):
             self.w(d, "%s = %s" % (self.var(ins[1]), ins[2]))
         elif op == "tmark":
             self.mark = ins[1]
@@ -127,12 +127,10 @@ class PyGen:
             self.w(d + 1, "rt.refuse(\"FUEL-EXHAUSTED\", %d)" % ins[3])
             self.w(d, "%s += 1" % ins[1])
         elif op == "for":
-            self.w(d, "if %s <= %s:" % (ins[1], ins[2]))
-            self.w(d + 1, "while True:")
-            self.block(d + 2, ins[3])
+            self.w(d, "while %s <= %s:" % (ins[1], ins[2]))        # one level: CPython allows 99 (red team E10)
+            self.block(d + 1, ins[3])
         elif op == "break_if_eq":
-            self.w(d, "if %s == %s:" % (ins[1], ins[2]))
-            self.w(d + 1, "break")
+            self.w(d, "if %s == %s: break" % (ins[1], ins[2]))
         elif op == "incr":
             self.w(d, "%s += 1" % ins[1])
         elif op == "perform":
@@ -160,6 +158,11 @@ class PyGen:
             self.w(d, "%s = [%s]" % (ins[1], ", ".join(ins[2])))
         elif op == "list_get":
             self.w(d, "%s = rt.l_get(%s, %s, %s)" % (ins[1], self.var(ins[2]), ins[3], self.clause(ins[4])))
+        elif op == "at":
+            self.w(d, "%s = %s[%s - 1]" % (ins[1], ins[2], ins[3]))
+        elif op == "places":
+            t, fn, n, args, c = ins[1:]
+            self.w(d, "%s = rt.%s(%s, %d, %s)" % (t, fn, ", ".join(args), n, self.clause(c)))
         elif op == "list_set":
             self.w(d, "rt.l_set(%s, %s, %s, %s)" % (self.var(ins[1]), ins[2], ins[3], self.clause(ins[4])))
         elif op == "list_push":
@@ -176,8 +179,7 @@ class PyGen:
         elif op == "any":
             self.w(d, "%s = %s" % (ins[1], " or ".join(ins[2])))
         elif op == "refuse_unless":
-            self.w(d, "if not %s:" % ins[1])
-            self.w(d + 1, "rt.refuse(%r, %s)" % (ins[2], self.clause(ins[3])))
+            self.w(d, "if not %s: rt.refuse(%r, %s)" % (ins[1], ins[2], self.clause(ins[3])))
         elif op == "rule_keep":
             have, val, v = ins[1], ins[2], ins[3]
             self.w(d, "if not %s:" % have)

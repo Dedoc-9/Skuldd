@@ -1,0 +1,5 @@
+§1 Let rate be 10.
+§2 Define tax of amount as the quotient of amount times rate by 100.
+§3 Say the tax of 200.
+§4 Set rate to 20.
+§5 Say the tax of 200.

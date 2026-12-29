@@ -1,0 +1,6 @@
+§1 Define the money of amount as amount followed by " dollars".
+§2 Let vip be true.
+§3 Let fee be the money of 3 if vip, otherwise "none".
+§4 Let x be 2.25.
+§5 Let t be x to 1 decimals if x is less than 10, otherwise "many".
+§6 Say fee followed by ", " followed by t.

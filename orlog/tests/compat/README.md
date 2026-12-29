@@ -5,10 +5,12 @@ version 0 refused keeps its refusal, or becomes accepted. This is MEASURED on th
 every other text, but for those that SPEC §16 (v0.5) names: a text that has `binary`, `exponent`, `scaled` or `power` as
 the name of a variable or a rule, or as the first word of a procedure's name, ran in version 0 and is refused since.
 SPEC §17 (v0.6) names three more: a claim with its `given` before its `by`, or with two of them; a certificate for a
-clause that holds the claim; and a written list of more than 2^24 items, which the C program could not run. No frozen
-text does any of this, so the gate cannot see it. It is the first rung of the roadmap
-(`research/roadmap-debate/VERDICT.md`),
-built at the owner's word of 2026-10-26.
+clause that holds the claim; and a written list of more than 2^24 items, which the C program could not run. SPEC §18
+(v0.7) names one more, in 18.6 item 8: a procedure whose name held `with`. Since then the name ends before that word,
+and such a text is refused, or it is another law with a longer record. Refusals can move as well: a text that version 0
+refused and that has a word of §18's forms in the right place may be refused with another code or at another line
+(`Pay with a: 1.` was `SYNTAX` and is `UNKNOWN-PROCEDURE`). No frozen text does any of this, so the gate cannot see it. It is
+the first rung of the roadmap (`research/roadmap-debate/VERDICT.md`), built at the owner's word of 2026-10-26.
 
 **Why the run, not only the seal.** A law seal says the law's bytes are the same. It does not say the law does the same
 thing. The plant `say-counts-twice` makes the reference count one more operation per Say: no law seal moves, and 99

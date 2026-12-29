@@ -14,12 +14,13 @@ import hashlib
 import struct
 import sys
 import threading
+from fractions import Fraction
 
 from . import numeric_ref as N
 from .seal import seal_words
-from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat,
-                     Let, SetS, Change, Say, IfS, While, For, ProcDef, Perform, Must, Claim, Define, Append,
-                     RemoveLast, Decimals, BLOCK, AST_DEPTH_MAX, NESTING_MAX)
+from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat, SumItems, Choose,
+                     Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ProcDef, Perform, Must, Claim, Define,
+                     Append, RemoveLast, Decimals, BLOCK, AST_DEPTH_MAX, NESTING_MAX)
 
 TAG = {"int": b"I", "fix": b"X", "float": b"F", "bool": b"B"}
 OUTPUT_MAX = 1 << 30
@@ -101,6 +102,16 @@ def fmt(v, t):
     if t == "bool":
         return N.fmt_b(v).encode("ascii")
     return v
+
+
+def fmt_places(q, n):
+    """An exact number with n digits behind the point (SPEC §18.5): the nearest, a half away from zero; a zero has no
+    sign. It stands here and not in numeric_ref.py, which the clean-room twin reads: the twin writes this rounding
+    itself."""
+    size = abs(q) * 10 ** n
+    digits = str(size.numerator // size.denominator + (size % 1 >= Fraction(1, 2))).rjust(n + 1, "0")
+    sign = "-" if q < 0 and digits.strip("0") else ""
+    return ("%s%s.%s" % (sign, digits[:-n], digits[-n:])).encode("ascii")
 
 
 def receipt_text(backend, law_hex, text_hex, status, out_len, out_sha, events, head, ops, claims, claim_clauses):
@@ -270,12 +281,23 @@ class Interp:
                 self.ops += 1
                 self.env[s.var.id] = k
                 self.ev(b"A", cid, struct.pack(">I", s.var.id) + enc_value(k, "int"))
-                self.seq(c.children)
+                self.body(c, s.body)
                 if k == hi:
                     break
                 k += 1
+        elif isinstance(s, ForIn):
+            self.ops += 1
+            for x in list(self.env[s.src.id]):      # the list as it is now, whatever the body does to it
+                self.ops += 1
+                self.env[s.var.id] = x
+                self.ev(b"A", cid, struct.pack(">I", s.var.id) + enc_value(x, s.var.type))
+                self.body(c, s.body)
         elif isinstance(s, Perform):
             self.ops += 1
+            for e, vi in zip(s.args, s.proc.stmt.vars):
+                self.ops += 1
+                v = self.env[vi.id] = self.eval(cid, e)
+                self.ev(b"A", cid, struct.pack(">I", vi.id) + enc_value(v, vi.type))
             self.seq(s.proc.children)
         elif isinstance(s, Must):
             self.ops += 1
@@ -338,6 +360,10 @@ class Interp:
             return self.seal_text
         if isinstance(e, Var):
             if e.rule:
+                if e.arg is not None:           # worked out first, once; each Define has a name of its own for it
+                    v = self.eval(cid, e.arg)
+                    for d in self.an.rules[e.rule]:
+                        self.env[d.stmt.var.id] = v
                 return self.rule(cid, e.rule)
             v = self.env[e.var.id]
             return list(v) if isinstance(v, list) else v
@@ -420,6 +446,32 @@ class Interp:
         if isinstance(e, Length):
             self.ops += 1
             return len(self.env[e.var.id])
+        if isinstance(e, SumItems):
+            self.ops += 1
+            total = 0.0 if e.type == "float" else 0
+            for x in self.env[e.var.id]:
+                self.ops += 1
+                total = self.arith("+", e.type, total, x, cid)
+            return total
+        if isinstance(e, Choose):
+            for value, cond in e.cases:
+                self.ops += 1
+                if self.eval(cid, cond):
+                    return self.eval(cid, value)
+            return self.eval(cid, e.els)
+        if isinstance(e, Places):
+            v = self.eval(cid, e.a)
+            if e.b is not None:
+                w = self.eval(cid, e.b)
+                self.ops += 1
+                if w == 0:
+                    self.refuse("DIVISION-BY-ZERO", cid)
+                self.ops += 1
+                return fmt_places(Fraction(v, w), e.digits)
+            self.ops += 1
+            if e.a.type == "float" and (v != v or v in (float("inf"), float("-inf"))):
+                self.refuse("NOT-FINITE", cid)
+            return fmt_places(Fraction(v, N.ONE) if e.a.type == "fix" else Fraction(v), e.digits)
         if isinstance(e, ListOf):
             n = self.eval(cid, e.count)
             v = self.eval(cid, e.value)
