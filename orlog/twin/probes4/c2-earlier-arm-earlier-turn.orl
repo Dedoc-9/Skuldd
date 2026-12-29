@@ -1,0 +1,4 @@
+§1 For each i from 1 to 2, do the following.
+§1.1 If i is 1, do the following.
+§1.1.1 Let y be i times 2.
+§1.2 Otherwise, we claim that true, by the certificate of §1.1.1.

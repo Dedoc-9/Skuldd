@@ -1,0 +1,57 @@
+# command: PYTHONHASHSEED=0 PYTHONUTF8=1 python -B tests/compare_probes.py --dir probes4
+# tree: 2a2ef05, by `git archive`: the twin has SPEC section 17's three refusals, the reference has none of them; Windows 11, CPython 3.14.5; 2026-12-28; exit 1
+DIFF c1-given-then-by (items ['§17 item 1']): §17's own example, in the wrong order
+     refused: twin expects 'SYNTAX', reference gives None
+DIFF c1-inline-if-wrong-order (items ['§17 item 1', '§3']): a claim inside an If, parts exchanged
+     refused: twin expects 'SYNTAX', reference gives None
+DIFF c1-order-before-later-nesting (items ['§17 item 1', '§13 phase 3']): the parts exchanged in the first arm, nesting in the second
+     refused: twin expects 'SYNTAX', reference gives 'EXPRESSION-DEPTH'
+DIFF c1-order-before-shape (items ['§17 item 1', '§13 G3']): clause 1 has no block (phase 4), clause 2 the wrong order (phase 3)
+     refused: twin expects 'SYNTAX', reference gives 'EMPTY-BLOCK'
+DIFF c1-order-before-static (items ['§17 item 1', '§13 G3']): UNDECLARED in clause 1, UNKNOWN-CLAUSE in the misordered claim itself
+     refused: twin expects 'SYNTAX', reference gives 'UNDECLARED'
+DIFF c1-order-before-tree (items ['§17 item 1', '§13 phase 3']): the same text with the parts exchanged
+     refused: twin expects 'SYNTAX', reference gives 'EXPRESSION-DEPTH'
+DIFF c1-order-before-unknown-call (items ['§17 item 1', '§13 phase 3']): one clause: an unknown procedure left, the wrong order right
+     refused: twin expects 'SYNTAX', reference gives 'UNKNOWN-PROCEDURE'
+DIFF c1-otherwise-wrong-order (items ['§17 item 1', '§3']): a claim inline in an Otherwise clause, parts exchanged
+     refused: twin expects 'SYNTAX', reference gives None
+DIFF c1-procedure-wrong-order (items ['§17 item 1']): the wrong order in a procedure that nothing performs
+     refused: twin expects 'SYNTAX', reference gives None
+DIFF c1-two-givens (items ['§17 item 1']): §17's own example of a second `given`
+     refused: twin expects 'SYNTAX', reference gives None
+DIFF c2-before-cycle-and-seal (items ['§17 item 2', '§13 G3']): a priority cycle before it and a wrong Sealed line behind it
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives 'PRIORITY-CYCLE'
+DIFF c2-else-block (items ['§17 item 2']): the same with the claim in the Otherwise's block
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-else-block-deep (items ['§17 item 2']): the same, two levels deeper
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-else-if-inline (items ['§17 item 2']): a claim inline in an else-if arm names the If
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-else-inline (items ['§17 item 2']): a claim inline in the Otherwise names the If that absorbed it
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-for-holds (items ['§17 item 2']): a claim in a For names the For
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-if-holds (items ['§17 item 2']): a claim in an If's block names the If
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-inline-in-an-if-below (items ['§17 item 2', '§11 item 18']): the claim stands inline in an If inside the For
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-later-fault-second (items ['§17 item 2', '§13 phase 6']): UNDECLARED in the clause behind the claim
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives 'UNDECLARED'
+DIFF c2-procedure-loop-holds (items ['§17 item 2']): a loop inside a procedure holds the claim
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-target-before-premise (items ['§17 item 2', '§13 phase 6']): the target holds the claim, the premise names no clause
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives 'UNKNOWN-CLAUSE'
+DIFF c2-third-arm (items ['§17 item 2']): a claim in the third arm names the head of the chain
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-three-levels-up (items ['§17 item 2']): the clause that holds it stands three levels up
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-unless-else-block (items ['§17 item 2']): a claim in the block of the Otherwise of an Unless
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-unless-else-inline (items ['§17 item 2']): a claim inline in the Otherwise of an Unless
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-unless-holds (items ['§17 item 2']): a claim in an Unless's block names the Unless
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+DIFF c2-while-holds (items ['§17 item 2']): a claim in a While names the While
+     refused: twin expects 'CERTIFICATE-TARGET', reference gives None
+PROBES probes4 43/70 identical between the twin's hand-worked expectations and the reference; 0 settled against the twin's reading; 27 different

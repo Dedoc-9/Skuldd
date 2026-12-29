@@ -1,0 +1,895 @@
+{
+ "c1-agreement-then-given": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 0 0",
+   "claim 2 3 1 1 0 0 0"
+  ],
+  "events": 3,
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "`and` in the agreement, and again in the `given`",
+  "work": "the agreement takes exactly two references, then `, given` with two. Agreement: ref 0 0 (\u00a711 item 31)."
+ },
+ "c1-by-then-given": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 2 1 1 1 0 0",
+   "claim 1 3 1 1 1 0 0"
+  ],
+  "events": 3,
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "ops": 5,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "\u00a717's own example, in the right order",
+  "work": "Let 1; each claim 1 and its comparison 1: 1+2+2 = 5. Events A, C, C. No certificate: ref 0 0."
+ },
+ "c1-given-and": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 0 0",
+   "claim 2 3 1 1 0 0 0"
+  ],
+  "events": 3,
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the same claim as \u00a717 rewrites it",
+  "work": "three claims at 1 each, `true` costs 0; events C, C, C."
+ },
+ "c1-given-and-and": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a711 item 23"
+  ],
+  "refused": "SYNTAX",
+  "what": "two `and`s in one list of references",
+  "work": "`and \u00a7c` ends the list; the second `and` is left over."
+ },
+ "c1-given-and-given": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "a second `given` joined by `and`",
+  "work": "after `and` a reference must stand."
+ },
+ "c1-given-comma-and": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a711 item 23"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comma before the `and` of the references",
+  "work": "the form has `, \u00a7b` or ` and \u00a7c`, no `, and \u00a7c`."
+ },
+ "c1-given-commas": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 0 0",
+   "claim 2 3 1 1 0 0 0",
+   "claim 3 4 1 1 0 0 0"
+  ],
+  "events": 4,
+  "items": [
+   "\u00a717 item 1",
+   "\u00a711 item 23"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "three references behind one `given`, commas alone",
+  "work": "\u00a711 item 23: `\u00a7a(, \u00a7b)*( and \u00a7c)?`, the last part may be absent. Four claims at 1."
+ },
+ "c1-given-commas-and": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 0 0",
+   "claim 2 3 1 1 0 0 0",
+   "claim 3 4 1 1 0 0 0"
+  ],
+  "events": 4,
+  "items": [
+   "\u00a717 item 1",
+   "\u00a711 item 23"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "three references behind one `given`, after a theorem",
+  "work": "four claims at 1; a theorem has no reference: 0 0."
+ },
+ "c1-given-then-by": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "\u00a717's own example, in the wrong order",
+  "work": "after the `given` with its references the statement should end; `, by` is left over."
+ },
+ "c1-inline-else-right-order": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 0 0"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 1",
+   "\u00a73"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "a claim in the inline otherwise, parts in order",
+  "work": "claim 1; the If's arm 1 (false), the otherwise adds none, the claim 1: 3. Events C, C."
+ },
+ "c1-inline-if-wrong-order": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a73"
+  ],
+  "refused": "SYNTAX",
+  "what": "a claim inside an If, parts exchanged",
+  "work": "the claim form is the same inline (\u00a73)."
+ },
+ "c1-inline-then-right-order": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 0 0"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 1",
+   "\u00a73"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the claim's `given` ends at the `;`",
+  "work": "claim 1; arm 1 (true); claim 1. Events C, C; nothing said."
+ },
+ "c1-lex-before-order": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 phase 3"
+  ],
+  "refused": "LEX",
+  "what": "the misordered claim holds an unreadable character behind the fault",
+  "work": "the clause is read into tokens whole first."
+ },
+ "c1-nesting-before-order": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 phase 3"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "the condition is nested too deep, the parts behind it exchanged",
+  "work": "24 parentheses and `true` count 25, over 24, met in the condition, left of the `by`."
+ },
+ "c1-order-before-later-nesting": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 phase 3"
+  ],
+  "refused": "SYNTAX",
+  "what": "the parts exchanged in the first arm, nesting in the second",
+  "work": "read left to right, the left-over `, by` comes first: after the first arm only `;` or the end may stand."
+ },
+ "c1-order-before-shape": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 G3"
+  ],
+  "refused": "SYNTAX",
+  "what": "clause 1 has no block (phase 4), clause 2 the wrong order (phase 3)",
+  "work": "SYNTAX is phase 3, over all clauses, before EMPTY-BLOCK."
+ },
+ "c1-order-before-static": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 G3"
+  ],
+  "refused": "SYNTAX",
+  "what": "UNDECLARED in clause 1, UNKNOWN-CLAUSE in the misordered claim itself",
+  "work": "phase 3 before phase 6."
+ },
+ "c1-order-before-tree": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 phase 3"
+  ],
+  "refused": "SYNTAX",
+  "what": "the same text with the parts exchanged",
+  "work": "the tree's depth is checked after the parse, and the parse meets the `by`."
+ },
+ "c1-order-before-unknown-call": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a713 phase 3"
+  ],
+  "refused": "SYNTAX",
+  "what": "one clause: an unknown procedure left, the wrong order right",
+  "work": "UNKNOWN-PROCEDURE is reported only once the whole clause has parsed."
+ },
+ "c1-otherwise-wrong-order": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1",
+   "\u00a73"
+  ],
+  "refused": "SYNTAX",
+  "what": "a claim inline in an Otherwise clause, parts exchanged",
+  "work": "`by` after `given`, though `by computation` says no more than the default."
+ },
+ "c1-parts-inside-a-name": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 2 1 1 0 0 0",
+   "claim 1 3 1 1 1 1 1"
+  ],
+  "events": 3,
+  "items": [
+   "\u00a717 item 1",
+   "\u00a72"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "`given` and `by` inside the theorem's name are no parts",
+  "work": "the name is one token. Let 1, claim 1, claim 1 + comparison 1 = 4; events A, C, C. The certificate's clause is \u00a71 (id 1), whose counter is its Let's 1."
+ },
+ "c1-procedure-wrong-order": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "the wrong order in a procedure that nothing performs",
+  "work": "a compile refusal does not ask whether the clause runs."
+ },
+ "c1-second-by": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "a second `by`, the fault \u00a717 compares the others with",
+  "work": "at most one `by`."
+ },
+ "c1-tree-62-right-order": {
+  "basis": "\u00a713",
+  "claims": [
+   "claim 0 1 1 1 62 0 0"
+  ],
+  "events": 1,
+  "items": [
+   "\u00a713 phase 3"
+  ],
+  "ops": 63,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "a claim whose tree is just deep enough, parts in order",
+  "work": "the claim is level 1, the comparison 2, 62 terms joined by `plus` are 62 levels: 64, allowed. Claim 1, 61 additions, 1 comparison: 63, the claim's cost 62."
+ },
+ "c1-tree-63-right-order": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a713 phase 3"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "one term more",
+  "work": "65 levels."
+ },
+ "c1-two-givens": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "\u00a717's own example of a second `given`",
+  "work": "a `,` goes on with the references only before a reference (\u00a711 item 23); `given` is none, so `, given \u00a72` is left over."
+ },
+ "c2-after-the-while": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 4 1 1 1 2 10"
+  ],
+  "events": 4,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a77"
+  ],
+  "ops": 13,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the same claim behind the While",
+  "work": "Let 1. While: three tests at 1+1, two Increases at 1+1: 10, its counter. Claim 1+1. Sum 13. Events A, A, A, C. Clause ids: \u00a71 1, \u00a72 2, \u00a72.1 3, \u00a73 4."
+ },
+ "c2-agreement-of-the-holder": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 2 1 1 0 0 0"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a711 item 31"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "an agreement may name the For that holds the claim",
+  "work": "\u00a717 speaks of certificates only. For 1, turn 1, claim 1. Events A, C."
+ },
+ "c2-before-cycle-and-seal": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a713 G3"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a priority cycle before it and a wrong Sealed line behind it",
+  "work": "phase 6 before phases 7 and 8."
+ },
+ "c2-behind-the-chain": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 3 1 1 0 1 2"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a77"
+  ],
+  "ops": 3,
+  "output": "2\n",
+  "output_bytes": 2,
+  "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+  "status": "COMPLETED",
+  "what": "a claim behind a chain names its head",
+  "work": "\u00a71's arm 1, the Otherwise's Say 1: the chain is one statement, its counter 2. The claim 1. Events S, C."
+ },
+ "c2-chain-in-an-earlier-arm": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 4 1 1 0 2 0"
+  ],
+  "events": 1,
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the target is itself an If with an Otherwise, inside the first arm",
+  "work": "\u00a71.1 absorbed \u00a71.2, which is not the claim's clause and does not hold it. Arm 1, claim 1; \u00a71.1 never ran: 0."
+ },
+ "c2-condition-first": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a713 phase 6"
+  ],
+  "refused": "UNDECLARED",
+  "what": "the condition is UNDECLARED, the target holds the claim",
+  "work": "a claim checks its condition, then its oracle's targets, then its premises."
+ },
+ "c2-define-place-first": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a713 G3"
+  ],
+  "refused": "DEFINE-PLACE",
+  "what": "a nested Define behind the claim",
+  "work": "phase 5 before phase 6."
+ },
+ "c2-earlier-arm-earlier-turn": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 4 1 1 0 3 2"
+  ],
+  "events": 4,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a77"
+  ],
+  "ops": 10,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the same in a loop: the first arm ran a turn before",
+  "work": "For 1. Turn 1: 1, arm 1+1, Let 1+1: 5. Turn 2: 1, arm 1+1, claim 1: 4. Sum 10. Events A, A, A, C. The Let (id 3) has 2."
+ },
+ "c2-earlier-fault-first": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a713 phase 6"
+  ],
+  "refused": "UNDECLARED",
+  "what": "UNDECLARED in the clause before the claim",
+  "work": "document walk order."
+ },
+ "c2-earlier-in-the-block": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 3 2 2 2 2 4"
+  ],
+  "events": 6,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a77"
+  ],
+  "ops": 11,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "an earlier clause of the same block is a target",
+  "work": "For 1; a turn: 1, the Let 1+1, the claim 1+1: 5; 1+10 = 11. Events a turn A, A, C. Two evaluations of cost 1; the Let's counter is 2 at the first and 4 at the second, and the line keeps the later."
+ },
+ "c2-earlier-in-the-otherwise": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 4 1 1 1 3 2"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "ops": 5,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "an earlier clause of the Otherwise's own block",
+  "work": "arm 1; Let 1+1; claim 1+1. Events A, C. The Let (id 3) has 2."
+ },
+ "c2-else-block": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "the same with the claim in the Otherwise's block",
+  "work": "\u00a72 is absorbed by \u00a71 and holds \u00a72.1."
+ },
+ "c2-else-block-deep": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "the same, two levels deeper",
+  "work": "\u00a72 holds \u00a72.1.1, at any depth."
+ },
+ "c2-else-if-inline": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim inline in an else-if arm names the If",
+  "work": "an else-if arm is an Otherwise clause that \u00a71 absorbed (\u00a73)."
+ },
+ "c2-else-inline": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim inline in the Otherwise names the If that absorbed it",
+  "work": "\u00a72 is absorbed by \u00a71 and is the claim's own clause."
+ },
+ "c2-for-holds": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in a For names the For",
+  "work": "\u00a71.1 stands below \u00a71."
+ },
+ "c2-if-holds": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in an If's block names the If",
+  "work": "below it."
+ },
+ "c2-inline-in-an-if-below": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a711 item 18"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "the claim stands inline in an If inside the For",
+  "work": "the claim's own clause is \u00a71.1, below \u00a71."
+ },
+ "c2-inside-an-earlier-arm": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 3 1 1 0 2 0"
+  ],
+  "events": 1,
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "a claim in the Otherwise names a clause in the first arm, which did not run",
+  "work": "\u00a717 names this target as allowed. Arm 1, claim 1; the Let never ran, its counter is 0."
+ },
+ "c2-later-fault-second": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a713 phase 6"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "UNDECLARED in the clause behind the claim",
+  "work": "document walk order."
+ },
+ "c2-names-its-otherwise": {
+  "basis": "\u00a711",
+  "items": [
+   "\u00a711 item 30"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in an Otherwise's block names that Otherwise",
+  "work": "an absorbed clause was no target before \u00a717 either."
+ },
+ "c2-names-the-call": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 2 1 1 0 0 0",
+   "claim 1 4 1 1 0 3 2"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "a claim names an earlier call of a procedure that holds another claim",
+  "work": "the call 1, its claim 1: the counter of \u00a72 (id 3) is 2; the claim 1. Events C, C."
+ },
+ "c2-names-the-call-round-it": {
+  "basis": "\u00a711",
+  "items": [
+   "\u00a711 item 30"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in a procedure names the call that performs it",
+  "work": "a call always stands after the definition, so it is a later clause: refused before \u00a717 too."
+ },
+ "c2-own-clause": {
+  "basis": "\u00a711",
+  "items": [
+   "\u00a711 item 30"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "an inline claim names the If it is written in",
+  "work": "its own clause is not an earlier one."
+ },
+ "c2-procedure-called-in-a-loop": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 3 2 2 2 1 1"
+  ],
+  "events": 5,
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "ops": 10,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "a claim in a procedure names a clause before the procedure; a loop calls it",
+  "work": "Let 1; For 1; a turn: 1, the call 1, the claim 1+1: 4; 1+1+8 = 10. Events A, then A, C twice. The Let's counter stays 1."
+ },
+ "c2-procedure-earlier": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 3 2 2 2 2 4"
+  ],
+  "events": 4,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a711 item 30"
+  ],
+  "ops": 10,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "an earlier clause of the same procedure, performed twice",
+  "work": "a call: 1, Let 1+1, claim 1+1: 5; twice 10. Events A, C, A, C. The Let's counter is 4 at the second evaluation."
+ },
+ "c2-procedure-loop-holds": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a loop inside a procedure holds the claim",
+  "work": "\u00a71.1.1 stands below \u00a71.1."
+ },
+ "c2-target-before-premise": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2",
+   "\u00a713 phase 6"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "the target holds the claim, the premise names no clause",
+  "work": "the targets come before the premises, and the new condition is checked with the target."
+ },
+ "c2-target-has-inline-claim": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 1 1 0 1 2"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a711 item 30"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the target is an If with another claim inline",
+  "work": "an If is not a claim clause (its own statement is an If, \u00a711 item 32). Arm 1, claim 1: counter 2; claim 1."
+ },
+ "c2-target-holds-another": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 2 2 2 0 0 0",
+   "claim 1 3 1 1 0 1 5"
+  ],
+  "events": 5,
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "ops": 6,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "the target holds a claim, but not this one",
+  "work": "For 1, a turn 1 and its claim 1: 5, the counter. The claim 1. Events A, C, A, C, C."
+ },
+ "c2-the-chain-beside": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 3 1 1 0 1 1"
+  ],
+  "events": 1,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a73"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "COMPLETED",
+  "what": "two Ifs; the claim in the second one's Otherwise names the first",
+  "work": "\u00a73 attaches to \u00a72, the sibling just before it, so \u00a71 did not absorb it. \u00a71: 1; \u00a72's arm 1; the claim 1. \u00a71's counter 1."
+ },
+ "c2-the-chain-beside-unless": {
+  "basis": "\u00a717",
+  "claims": [
+   "claim 0 5 1 1 0 1 2"
+  ],
+  "events": 2,
+  "items": [
+   "\u00a717 item 2",
+   "\u00a73"
+  ],
+  "ops": 5,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "status": "COMPLETED",
+  "what": "an If, an Unless with a block, and the claim in the Unless's Otherwise",
+  "work": "\u00a71: arm 1, Say 1: counter 2. \u00a72's arm 1, its not 1 (\u00a711 item 15): not true = false. The Otherwise adds none; the claim 1. 2+2+1 = 5. Events S, C. Clause ids: \u00a72.1 3, \u00a73 4, \u00a73.1 5."
+ },
+ "c2-third-arm": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in the third arm names the head of the chain",
+  "work": "\u00a71 absorbed \u00a72 and \u00a73."
+ },
+ "c2-three-levels-up": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "the clause that holds it stands three levels up",
+  "work": "\"at any depth\"."
+ },
+ "c2-to-holds": {
+  "basis": "\u00a711",
+  "items": [
+   "\u00a711 item 30"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in a procedure names its To",
+  "work": "a To is no target by its kind."
+ },
+ "c2-unless-else-block": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in the block of the Otherwise of an Unless",
+  "work": "\"An If, or an Unless\", and the Otherwise holds it."
+ },
+ "c2-unless-else-inline": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim inline in the Otherwise of an Unless",
+  "work": "\"An If, or an Unless\"."
+ },
+ "c2-unless-holds": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in an Unless's block names the Unless",
+  "work": "below it."
+ },
+ "c2-while-holds": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 2"
+  ],
+  "refused": "CERTIFICATE-TARGET",
+  "what": "a claim in a While names the While",
+  "work": "\u00a72.2 stands below \u00a72."
+ },
+ "c3-copies-over-not-run": {
+  "basis": "\u00a74, RUNTIME-SPEC \u00a78",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "\u00a717 item 3",
+   "\u00a74"
+  ],
+  "ops": 2,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "status": "COMPLETED",
+  "what": "the same in an arm that is not taken",
+  "work": "nothing is refused when compiling, and the arm does not run: If 1, Say 1."
+ },
+ "c3-copies-over-the-bound": {
+  "basis": "\u00a74, RUNTIME-SPEC \u00a78",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "\u00a717 item 3",
+   "\u00a74",
+   "\u00a77"
+  ],
+  "ops": 2,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "REFUSED LIST-TOO-LONG 1",
+  "what": "`a list of N copies` with a written N one over the bound",
+  "work": "it is no list literal (\u00a74 \"List literals\"), so the run refuses it: Let 1, the list's making 1; event R."
+ },
+ "c3-item-order": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 3",
+   "\u00a75"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "an Int too large, then an undeclared item",
+  "work": "the items in written order; 2^63 is over the largest Int."
+ },
+ "c3-items-then-type": {
+  "basis": "\u00a717",
+  "items": [
+   "\u00a717 item 3"
+  ],
+  "refused": "UNDECLARED",
+  "what": "items of two types, then an undeclared item",
+  "work": "all the items first, then their common type."
+ },
+ "c3-text-item-first": {
+  "alt": "TYPE, if \"a list holds Int, Fix, Float or Bool\" is a requirement on each item, checked when the item is reached",
+  "alt_expect": {
+   "refused": "TYPE"
+  },
+  "alt_key": "list-item-type",
+  "basis": "twin reading",
+  "items": [
+   "\u00a717 item 3",
+   "\u00a714 item 9"
+  ],
+  "refused": "UNDECLARED",
+  "what": "a Text item, then an undeclared one",
+  "work": "NOTES-4 point 15: a Text is judged with the common type, after all items."
+ }
+}

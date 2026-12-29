@@ -1,0 +1,17 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: the honest cases of the folders sf64, sf64f, sf64c
+# (gated in the fourth form, tier flocq4) and mulhi128 (gated in the fifth form, tier noaxiom), which the test builds
+# for every kernel/coq/<folder>/gate.json; it writes the consoles of the last in gate5.py's form.
+# test_check_gate_log.py reads it in the --repo-data mode only (PRED_REPO_ADDENDA); it names no case the other files
+# name. Written by the builder (the assistant, Opus 5.6) on 2026-12-28 (UTC); no line changes after it. A case whose
+# result differs from its line stays red and is explained.
+# Blind: written before any of these cases ran on a tree with the folders, its sha256 recorded outside the tree before
+# the first run. The prediction rests on the test's own header: its honest consoles hold the rows by construction, as
+# for raise32 in repo-21 and for cubesum7 in repo-12.
+h-repo-sf64 | none | honest console built from the tree: sf64
+h-repo-job-sf64 | none | the honest console as a job log: sf64
+h-repo-sf64f | none | honest console built from the tree: sf64f
+h-repo-job-sf64f | none | the honest console as a job log: sf64f
+h-repo-sf64c | none | honest console built from the tree: sf64c
+h-repo-job-sf64c | none | the honest console as a job log: sf64c
+h-repo-mulhi128 | none | honest console built from the tree: mulhi128
+h-repo-job-mulhi128 | none | the honest console as a job log: mulhi128

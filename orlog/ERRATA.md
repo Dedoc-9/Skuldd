@@ -35,3 +35,18 @@ drafts 2–9 and other records. `numeric_ref.py`'s sha256 is also recorded in `r
 which the reference runner's check (`research/rust-core/ref_run_paths.py`) holds module by module: with only the
 docstring changed, that check read 38 of 56 in a throwaway clone (MEASURED, 2026-10-31). Correcting the files
 themselves is option (a), kept for a later package authorized on its own.
+
+## E2 (2026-12-24): the three files of E1 have changed since
+
+E1 says that three files are not changed, and names each by its sha256. SPEC §16 (v0.5, the binary exponent and the
+scaling) changed all three after it: it added its section to `SPEC.md`, §2a to `RUNTIME-SPEC.md` and two functions to
+`numeric_ref.py`. Read E1 with that:
+
+- **The digests** it names (`27dfff0c…`, `0bd571d6…`, `eacac3dd…`) are of the files as they stood on 2026-10-31. A
+  record that cites one of them speaks of that file, not of the one in the tree.
+- **The check** that E1 wanted to keep, `research/rust-core/ref_run_paths.py`, reads 38 of 56 on this tree and ends with
+  status 1 (MEASURED, 2026-12-24): `r6-reference-5.txt` records the digests of five modules as they stood then, and
+  `interp.py`, `numeric_ref.py` and `syntax.py` have changed. It says that the reference has changed since the record
+  was made, and nothing of what the reference does.
+- **"Float in the host's binary64 operations"** leaves out the two functions of §16, `f_logb` and `f_scaleb`: they are
+  computed on exact integers and rationals, and the second is rounded once.

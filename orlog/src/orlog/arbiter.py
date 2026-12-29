@@ -20,6 +20,10 @@ what it prints (DH-2, DH-3).
 A compiled backend that refuses the floating-point state it finds at its entry (status 4, one
 FPENV-BROKEN line naming the failing bits, nothing written; DH-4) is reported for that backend as
 FPENV-BROKEN: it computed nothing, so it is neither an agreement nor a dissent.
+A C or a Python program that got no memory (status 6, one line that says so, no receipt) was stopped
+by the host, as one that ran past the wall clock was, and so was a Python program that CPython had no
+memory to read (status 1, its line MemoryError, no file opened). A Rust program ends without memory as
+a crash does, and reads as a dissent.
 """
 import errno
 import hashlib
@@ -28,6 +32,7 @@ import os
 import platform
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -69,6 +74,24 @@ def fpenv_bits(r):
     return m.group(1).split() if m else []
 
 
+NOMEM_EXIT = 6
+NOMEM_LINE = re.compile(r"orlog: out of memory\r?\n")
+UNREAD_LINE = re.compile(r"MemoryError\r?\n")       # CPython's own, where it has no memory to read and compile a program
+
+
+def out_of_memory(backend, r):
+    """Whether a program said that the host gave it no memory: status 6, no receipt, and its line alone on stderr. What
+    it had written of its output says nothing. Or whether the interpreter said it of a Python program that it could not
+    read whole: status 1, that one line, and none of the files that the program opens first."""
+    if r.get("receipt") is not None:
+        return False
+    said = r.get("stderr") or ""
+    if r.get("exit") == NOMEM_EXIT:
+        return NOMEM_LINE.fullmatch(said) is not None
+    return (backend == "python" and r.get("exit") == 1 and r.get("out") is None
+            and UNREAD_LINE.fullmatch(said) is not None)
+
+
 VERDICT_KEYS = {"verdict", "valid", "passed", "healthy", "anomaly", "correct", "legal", "safe", "approved",
                 "score_is_good"}
 
@@ -85,7 +108,7 @@ def file_sha(path):
 def toolchains():
     def first(cmd):
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True)
+            r = subprocess.run(cmd, capture_output=True, text=True, cwd=tempfile.gettempdir())      # as toolchain()
             return (r.stdout or r.stderr).splitlines()[0].strip()
         except (OSError, IndexError):
             return "unavailable"
@@ -106,7 +129,9 @@ def toolchain(backend):
     k = (exe, os.environ.get("PATH", ""))
     if k not in _TOOLCHAIN:
         try:
-            r = subprocess.run([exe, "--version"], capture_output=True, text=True)
+            # asked where the builds are made: rustup's rustc answers for the folder it is called in, and a
+            # rust-toolchain.toml beside a law had put a compiler into the record that built nothing
+            r = subprocess.run([exe, "--version"], capture_output=True, text=True, cwd=tempfile.gettempdir())
             line = (r.stdout or r.stderr).splitlines()[0].strip() if r.returncode == 0 else ""
         except (OSError, IndexError):
             line = ""
@@ -120,11 +145,12 @@ def parse_receipt(b):
     return [l for l in lines if not l.startswith("backend ")]
 
 
-BACKEND_LINE = re.compile(rb"^backend [a-z0-9]+\n")
+BACKEND_LINE = re.compile(rb"^backend ([a-z0-9]+)\n")
 
 
-def receipt_core(b):
-    """The receipt's exact bytes with its second line, and only that line, removed; None if the frame is wrong.
+def receipt_core(b, backend=None):
+    """The receipt's exact bytes with its second line, and only that line, removed; None if the frame is wrong. With a
+    backend, that line must hold its name: the arbiter asks each program's receipt for its own, as the court does.
     Agreement is byte equality of cores (red team E7: a CRLF receipt, a missing final LF, or an injected 'backend'
     line had all counted as agreeing, because the comparison went through splitlines and dropped every such line)."""
     head = b"orlog-receipt 0\n"
@@ -132,7 +158,7 @@ def receipt_core(b):
         return None
     rest = b[len(head):]
     m = BACKEND_LINE.match(rest)
-    if m is None:
+    if m is None or backend is not None and m.group(1) != backend.encode("ascii"):
         return None
     core = head + rest[m.end():]
     if not core.endswith(b"\nend\n") or b"\r" in core:
@@ -162,6 +188,48 @@ def publish(path, data, mode=None):
         os.remove(tmp)
 
 
+def ascii_path(path):
+    """A folder's path as a compiler can open it: on Windows a path that is not ASCII is given by its short (8.3) form,
+    where the volume keeps one. The GNU linker, which rustc may use, opens no path outside the machine's code page."""
+    if os.name != "nt" or path.isascii():
+        return path
+    import ctypes
+    buf = ctypes.create_unicode_buffer(32768)
+    n = ctypes.windll.kernel32.GetShortPathNameW(path, buf, len(buf))
+    return buf.value if 0 < n < len(buf) else path
+
+
+def clocked(cmd, timeout, **kw):
+    """A compiler run under the wall clock, which ends it and all it started: clang compiles in a second process when it
+    also links, and rustc starts a linker. subprocess.run ends the first process alone; on Windows it then waits until
+    the others let go of its pipes, and on POSIX they work on after it has returned."""
+    windows = os.name == "nt"               # what the compiler starts is held by a job there, else by a group of its own
+    own = {} if windows else {"start_new_session": True}
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **own, **kw) as p:
+        if windows:
+            import ctypes
+            kernel, handle = ctypes.WinDLL("kernel32"), ctypes.c_void_p
+            kernel.CreateJobObjectW.restype = handle
+            job = handle(kernel.CreateJobObjectW(None, None))
+            kernel.AssignProcessToJobObject(job, handle(int(p._handle)))
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except BaseException:               # the clock; or Ctrl-C, which a group of its own does not hear
+            if windows:
+                kernel.TerminateJobObject(job, 1)
+            else:
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)
+                except OSError:             # they ended by themselves meanwhile
+                    pass
+            p.kill()
+            raise
+        finally:
+            if windows:
+                kernel.CloseHandle(job)
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+
+
 def generate(backend, low):
     if backend == "python":
         return gen_py.generate(low)
@@ -172,9 +240,49 @@ def generate(backend, low):
     raise ValueError(backend)
 
 
-OPS_BUDGET = 10 ** 8        # counted operations the reference may run before the host stops it (about 1-2 minutes)
+OPS_BUDGET = 10 ** 8        # counted operations past which the host stops the reference before its next statement (SPEC
+                            # section 12), never within one: a cost of one each, never a time (DOCTRINE.md section 8),
+                            # since copying a long list is one operation
 RUN_TIMEOUT = 600           # seconds a backend program may run: a wall-clock backstop, host-dependent
 START_TRIES = 20            # starts of a program the system finds busy (ETXTBSY) before that error stands: see run
+RUN_TAG = "run"             # a run's files are run-<backend>.out and so on: ASCII and short, never the law file's name
+
+TRACE_FIELDS = ("event number", "kind", "clause", "payload", "chain head")
+
+
+class Followed:
+    """In place of the reference's trace lines when it runs again: each line, as it comes, is compared with the next
+    line of every dissenting backend's trace file, so a late difference costs the memory of one line, not of the
+    traces. at[b] is (event, the reference's line or None past its end, the backend's line or b"" past its end), and
+    None while the two are equal. A trace that was never written reads as an empty one. Where the reference had no
+    memory to run to its end again, at[b] is a number: so many events, at least, are equal; the rest is not known."""
+
+    def __init__(self, files):
+        self.n, self.at = 0, {b: None for b in files}
+        self.open = {b: open(p if os.path.exists(p) else os.devnull, "rb") for b, p in files.items()}
+
+    def append(self, line):
+        self.n += 1
+        for b, fh in self.open.items():
+            if self.at[b] is None:
+                got = fh.readline()
+                if got != line.encode("ascii") + b"\n":
+                    self.at[b] = (self.n, line, got)
+
+    def end(self):
+        """The reference has no more events: a line that a backend still has is one too many."""
+        for b, fh in self.open.items():
+            got = fh.readline() if self.at[b] is None else b""
+            if got:
+                self.at[b] = (self.n + 1, None, got)
+
+    def broken_off(self):
+        """No more events, though the law has more: the last one may not have been compared."""
+        self.at = {b: max(self.n - 1, 0) if at is None else at for b, at in self.at.items()}
+
+    def close(self):
+        for fh in self.open.values():
+            fh.close()
 
 
 class Arbiter:
@@ -209,7 +317,8 @@ class Arbiter:
 
     @staticmethod
     def env(tmp):
-        env = dict(os.environ, PYTHONHASHSEED="0", PYTHONUTF8="1")
+        # NO_COLOR: with FORCE_COLOR set, CPython colours the line that UNREAD_LINE is held against
+        env = dict(os.environ, PYTHONHASHSEED="0", PYTHONUTF8="1", NO_COLOR="1")
         if tmp:
             env.update({"TMP": tmp, "TEMP": tmp, "TMPDIR": tmp})
         return env
@@ -274,17 +383,22 @@ class Arbiter:
             cmd = ["rustc"] + flags + [name + ext, "-o", name + ".exe"]
         # Build in a fresh directory inside this backend's temp folder for this run (under the system temp folder)
         # and copy the program back: rustc writes linker temporaries beside its output, and the GNU linker cannot open
-        # a non-ASCII path (red team E11). This assumes the system temp path is ASCII (true on this host; NOT_MEASURED
-        # elsewhere).
+        # a non-ASCII path (red team E11). The system temp path may be one, by the account's name: see ascii_path.
         btmp = tempfile.mkdtemp(prefix="orlog-build-", dir=tmp)
         try:
             # from the source in memory, never a cache file
             with open(os.path.join(btmp, name + ext), "wb") as fh:
                 fh.write(src.encode("utf-8"))
-            r = subprocess.run(cmd, capture_output=True, text=True, cwd=btmp, env=self.env(tmp))
+            try:                            # the compiler has the wall clock that its program has
+                r = clocked(cmd, self.timeout, cwd=btmp, env=self.env(tmp))
+            except subprocess.TimeoutExpired:
+                raise RuntimeError("%s build stopped after %d s (a wall clock: host-dependent)" % (
+                    backend, self.timeout)) from None
             built = os.path.join(btmp, name + ".exe")
             if r.returncode != 0 or not os.path.exists(built):
-                raise RuntimeError("%s build failed:\n%s" % (backend, (r.stdout + r.stderr)[-4000:]))
+                raise RuntimeError("%s build failed:\n%s%s" % (
+                    backend, (r.stdout + r.stderr)[-4000:], "" if btmp.isascii() else
+                    "\n(the temporary folder's path is not ASCII, and a linker may not open it: set TMP to one that is)"))
             with open(built, "rb") as fh:
                 program = fh.read()
             mode = stat.S_IMODE(os.stat(built).st_mode)
@@ -325,8 +439,7 @@ class Arbiter:
         # race of 48 on Linux was refused so. The likely cause, argued: a child that another thread forked while
         # publish held the file open for writing keeps that descriptor until it closes it or execs (Go's issue
         # 22315). The file in place is whole, since publish renames it there after closing it, so the start is tried
-        # again, START_TRIES times at most (about 1.9 s of pauses in all), and then the error stands. busy_starts
-        # counts the starts tried again.
+        # again, START_TRIES times at most (about 1.9 s of pauses in all). busy_starts counts the starts tried again.
         for attempt in range(1, START_TRIES + 1):
             try:
                 r = subprocess.run(args, capture_output=True, env=env, cwd=cwd, timeout=self.timeout)
@@ -335,21 +448,27 @@ class Arbiter:
                 return {"exit": None, "stopped": "timeout after %d s (a wall clock: host-dependent)" % self.timeout,
                         "stderr": "", "out": None, "receipt": None, "trace": None}
             except OSError as e:
-                if e.errno != getattr(errno, "ETXTBSY", None) or attempt == START_TRIES:
-                    raise
-                self.busy_starts += 1
-                time.sleep(0.01 * attempt)
+                if e.errno == getattr(errno, "ETXTBSY", None) and attempt < START_TRIES:
+                    self.busy_starts += 1
+                    time.sleep(0.01 * attempt)
+                    continue
+                # built, and the host does not start it: it computed nothing
+                return {"exit": None, "stopped": "the program was built and the host did not start it (%s: %s)" % (
+                    type(e).__name__, e.strerror), "stderr": "", "out": None, "receipt": None, "trace": None}
         res = {"exit": r.returncode, "stderr": r.stderr.decode("utf-8", "replace")[-2000:]}
         res["out"] = open(out, "rb").read() if os.path.exists(out) else None
-        res["receipt"] = open(rec, "rb").read() if os.path.exists(rec) else None
+        # a program opens its receipt's file before it runs: one that dies in its run leaves it empty, and wrote none
+        res["receipt"] = (open(rec, "rb").read() or None) if os.path.exists(rec) else None
         res["trace"] = (open(trc, "rb").read().decode().splitlines() if trace and read_trace and os.path.exists(trc)
                         else None)
         return res
 
-    def verify_chains(self, comp, name, rundir, results, homes, run_id):
+    def verify_chains(self, comp, rundir, results, homes, run_id):
         """src/verify_chain.py, run as a process of its own over every backend run that left a receipt: it recomputes
         each event-chain head from the trace's bytes and compares it with the receipt. Its lines are kept as printed;
-        the court binds each receipt to them (DH-2, DH-3). The arbiter decides nothing from them."""
+        the court binds each receipt to them (DH-2, DH-3). The arbiter decides nothing from them. A verifier that the
+        host did not start, that ran past the wall clock, or that ended without a line for every receipt, found nothing
+        broken and nothing whole: that is the host's stop, told in chain["stopped"]."""
         args, receipts = [], {}
         for b in self.backends:
             r = results.get(b) or {}
@@ -357,7 +476,7 @@ class Arbiter:
                 continue
             receipts[b] = {"backend": b, "run": run_id, "receipt": r["receipt"].decode("latin-1")}
             home = homes[b][0]
-            args += [b] + [os.path.relpath(os.path.join(home, "%s-%s%s" % (name, b, ext)), rundir)
+            args += [b] + [os.path.relpath(os.path.join(home, "%s-%s%s" % (RUN_TAG, b, ext)), rundir)
                            for ext in (".trace", ".receipt")]
         chain = {"run": run_id, "receipts": receipts, "verifier": [], "verifier_exit": None}
         if receipts:
@@ -366,8 +485,14 @@ class Arbiter:
                                    capture_output=True, cwd=rundir, env=self.env(None), timeout=self.timeout)
                 chain["verifier"] = p.stdout.decode("ascii", "replace").splitlines()
                 chain["verifier_exit"] = p.returncode
+                if len(chain["verifier"]) != len(receipts):
+                    chain["stopped"] = "the chain verifier ended (exit %s) with %d lines for %d receipts" % (
+                        p.returncode, len(chain["verifier"]), len(receipts))
             except subprocess.TimeoutExpired:
-                chain["verifier"] = ["BROKEN - %s the verifier ran past %d s" % (run_id, self.timeout)]
+                chain["stopped"] = "the chain verifier ran past %d s (a wall clock: host-dependent)" % self.timeout
+            except OSError as e:                # no memory for one more process, say
+                chain["stopped"] = "the chain verifier was not started by the host (%s: %s)" % (
+                    type(e).__name__, e.strerror)
         return chain
 
     # ------------------------------------------------ the arbitration
@@ -375,18 +500,26 @@ class Arbiter:
         comp = compile_bytes(raw)
         w = {"name": name, "compiled": comp.ok}
         if not comp.ok:
+            w["seals"] = {"raw": comp.raw_seal}
             w["refusal"] = {"code": comp.error.code, "line": comp.error.line, "message": comp.error.msg}
             w["door"] = comp.canon.events
             return comp, w, None
+        who = "reference"
         try:
-            ref = self.reference(comp, trace=False)
-        except HostStop as e:               # the host's budget, not a verdict: nothing is compared or held
-            w.update({"stopped": ["reference"], "build_failed": [], "agreeing": [], "dissenting": [],
+            ref = self.reference(comp)
+            who = "arbiter"                     # which holds every output beside the reference's
+            return self.compared(comp, w, ref)
+        except (HostStop, MemoryError) as e:    # the host's budget or its memory, not a verdict: nothing is held
+            why = str(e) if isinstance(e, HostStop) else "STOPPED-BY-HOST: the %s ran out of memory" % who
+            w.update({"stopped": [who], "build_failed": [], "agreeing": [], "dissenting": [],
                       "dissent_kind": "STOPPED-BY-HOST", "backends": {}, "mismatch_notes": [
-                          {"backend": "reference", "kind": "STOPPED-BY-HOST", "detail": str(e)}],
+                          {"backend": who, "kind": "STOPPED-BY-HOST", "detail": why}],
                       "seals": {"raw": comp.raw_seal, "text": comp.text_seal, "law": comp.law_seal,
                                 "law_words": comp.seal_words}})
             return comp, w, None
+
+    def compared(self, comp, w, ref):
+        """The backends built, run and compared with the reference's run."""
         low = Lowered(comp)
         results = {}
         # Every run of this arbitration lives in a folder of its own, removed at the end: the verdict depends on its
@@ -397,7 +530,7 @@ class Arbiter:
         rundir = tempfile.mkdtemp(prefix="arb-", dir=self.workdir)
         run_id = self.run_id(comp.law_seal)
         self.runs += 1
-        tmproot = tempfile.mkdtemp(prefix="orlog-run-")
+        tmproot = ascii_path(tempfile.mkdtemp(prefix="orlog-run-"))
         homes = {}
         try:
             for b in self.backends:
@@ -408,12 +541,16 @@ class Arbiter:
                 except (RuntimeError, OSError) as e:    # OSError: the compiler is not there at all
                     results[b] = {"build": "FAILED", "error": "%s: %s" % (type(e).__name__, e)}
                     continue
-                r = self.run(cmd, "%s-%s" % (name, b), trace=True, cwd=home, tmp=tmp, read_trace=False)
+                # the files' names are the arbiter's own: a law file's name is its author's, and may be neither
+                # ASCII nor short enough for a C program's argv (E11 again: ørlǫg.orl had read as a dissent)
+                r = self.run(cmd, "%s-%s" % (RUN_TAG, b), trace=True, cwd=home, tmp=tmp, read_trace=False)
                 r.update({"build": how, "source_sha256": sha(src.encode("utf-8")), "cmd": cmd,
                           "toolchain": toolchain(b)})
+                if out_of_memory(b, r):
+                    r["stopped"] = "the program got no memory from the host (exit %d)" % r["exit"]
                 results[b] = r
-            chain = self.verify_chains(comp, name, rundir, results, homes, run_id)
-            ref_core = receipt_core(ref.receipt())
+            chain = self.verify_chains(comp, rundir, results, homes, run_id)
+            ref_core = receipt_core(ref.receipt(), "reference")
             agree, dissent = [], []
             failed = [b for b in self.backends if results.get(b, {}).get("build") == "FAILED"]
             stopped = [b for b in self.backends if results.get(b, {}).get("stopped")]
@@ -423,7 +560,7 @@ class Arbiter:
             built = [b for b in built if b not in fpenv]
             for b in built:
                 r = results[b]
-                ok = (r.get("receipt") is not None and receipt_core(r["receipt"]) == ref_core and ref_core is not None
+                ok = (r.get("receipt") is not None and ref_core is not None and receipt_core(r["receipt"], b) == ref_core
                       and r.get("out") == bytes(ref.out) and r.get("exit") == 0)
                 (agree if ok else dissent).append(b)
             notes = [{"backend": b, "kind": "BUILD-FAILED", "detail": results[b]["error"][-600:]} for b in failed]
@@ -432,23 +569,36 @@ class Arbiter:
                        "detail": "the program refused the floating-point state at its entry (%s): it computed "
                                  "nothing and wrote no receipt" % " ".join(fpenv[b])}
                       for b in self.backends if b in fpenv]
+            if chain.get("stopped"):        # no receipt is bound to its trace, so the run is not whole
+                stopped.append("chain verifier")
+                notes.append({"backend": "chain verifier", "kind": "STOPPED-BY-HOST", "detail": chain["stopped"]})
             if dissent:
-                ref_t = self.reference(comp, trace=True)
+                # on the run the verdict was read from: run again, a program may differ elsewhere, or not at all
+                seen = Followed({b: os.path.join(homes[b][0], "%s-%s.trace" % (RUN_TAG, b)) for b in dissent})
+                try:
+                    self.reference(comp, trace=seen)
+                    seen.end()
+                except MemoryError:         # the dissent stands, wherever it is
+                    seen.broken_off()
+                finally:
+                    seen.close()
                 for b in dissent:
-                    again = self.run(results[b]["cmd"], "%s-%s-trace" % (name, b), trace=True, cwd=homes[b][0],
-                                     tmp=homes[b][2])
-                    notes.append(self.localize(comp, b, ref_t, again))
+                    try:
+                        notes.append(self.localize(comp, b, ref, results[b], seen.at[b]))
+                    except MemoryError:     # here too
+                        notes.append({"backend": b, "kind": "DIVERGENCE", "first_divergent_event": None, "detail":
+                                      "the place is not known: the arbiter ran out of memory when it wrote it down"})
         finally:
             shutil.rmtree(rundir, ignore_errors=True)
             shutil.rmtree(tmproot, ignore_errors=True)
         # The kind is read over the backends that built. A failed build is reported in build_failed, never counted
         # as a dissent, and never as agreement either: the court holds no claim while one is missing (red team E8;
         # the documentation prosecution's F2, which found failed builds still listed as dissenting).
-        # A backend the host stopped (its wall-clock backstop) is likewise neither a dissent nor an agreement, and so
+        # A backend the host stopped (its wall clock, its memory) is likewise neither a dissent nor an agreement, and so
         # is one that refused the floating-point state at its entry (FPENV-BROKEN, DH-4).
         if dissent:
             kind = ("REFERENCE-DISSENT" if len(dissent) == len(built) and len(built) >= 2 and self._agree_among(
-                [results[b] for b in dissent]) else "BACKEND-DISSENT")
+                {b: results[b] for b in dissent}) else "BACKEND-DISSENT")
         elif stopped:
             kind = "STOPPED-BY-HOST"
         elif fpenv:
@@ -467,7 +617,7 @@ class Arbiter:
             "reference": {"status": ref.status, "output_sha256": sha(bytes(ref.out)), "events": ref.events,
                           "trace_head": ref.head.hex(), "ops": ref.ops,
                           "receipt_core_sha256": sha(ref_core) if ref_core is not None else None},
-            "backends": {b: self._summary(r) for b, r in results.items()},
+            "backends": {b: self._summary(b, r) for b, r in results.items()},
             "agreeing": sorted(agree), "dissenting": sorted(dissent), "dissent_kind": kind,
             "mismatch_notes": notes,
             "chain": chain,
@@ -476,19 +626,24 @@ class Arbiter:
         })
         return comp, w, ref
 
-    def reference(self, comp, trace):
-        it = Interp(comp.prog, comp.an, comp.law_seal, comp.text_seal, trace=trace, budget=self.ops_budget)
+    def reference(self, comp, trace=None):
+        """trace: None, or what takes each trace line as it comes (its append)."""
+        it = Interp(comp.prog, comp.an, comp.law_seal, comp.text_seal, budget=self.ops_budget)
+        it.trace = trace
         if self.reference_patch:
             with self.reference_patch():
                 return it.run()
         return it.run()
 
     def _agree_among(self, rs):
-        cores = [receipt_core(r.get("receipt")) for r in rs]
-        outs = [r.get("out") for r in rs]
-        return cores[0] is not None and all(x == cores[0] for x in cores) and all(o == outs[0] for o in outs)
+        """Backends (by name) agree with each other by the conditions they agree with the reference by, exit status 0
+        included."""
+        cores = [receipt_core(r.get("receipt"), b) for b, r in rs.items()]
+        outs = [r.get("out") for r in rs.values()]
+        return (cores[0] is not None and all(x == cores[0] for x in cores) and all(o == outs[0] for o in outs)
+                and all(r.get("exit") == 0 for r in rs.values()))
 
-    def _summary(self, r):
+    def _summary(self, backend, r):
         """For display. The receipt's hash is of its core, as the reference's is, so the two compare: None when the
         receipt is missing or its frame is wrong (the reporting pass's finding 16, where a CR LF dissent's summary had
         equalled an agreeing run's in every field)."""
@@ -496,51 +651,64 @@ class Arbiter:
             return {"build": "FAILED"}
         rec = parse_receipt(r["receipt"]) if r.get("receipt") else []
         get = lambda k: next((l.split(" ", 1)[1] for l in rec if l.startswith(k + " ")), None)
-        core = receipt_core(r.get("receipt"))
+        core = receipt_core(r.get("receipt"), backend)
         return {"build": r["build"], "toolchain": r.get("toolchain", ""), "source_sha256": r["source_sha256"],
                 "exit": r["exit"], "status": get("status"),
                 "output_sha256": sha(r["out"]) if r.get("out") is not None else None,
                 "events": get("events"), "trace_head": get("trace-head"), "ops": get("ops"),
                 "receipt_core_sha256": sha(core) if core is not None else None}
 
-    def localize(self, comp, backend, ref, run):
-        """The first event where the backend and the reference part, decoded, plus the first output byte."""
-        labels = {c.id: c.label for c in comp.prog.clauses}
+    def localize(self, comp, backend, ref, run, at):
+        """The first event where the backend's trace and the reference's part (at: see Followed), decoded, plus the
+        first output byte."""
+        labels = {str(c.id): "§" + c.label for c in comp.prog.clauses}
         note = {"backend": backend, "kind": "DIVERGENCE"}
-        rt, bt = ref.trace or [], run.get("trace") or []
-        idx = None
-        for i in range(max(len(rt), len(bt))):
-            a = rt[i] if i < len(rt) else None
-            b = bt[i] if i < len(bt) else None
-            if a != b:
-                idx = i
-                break
-        if idx is None:
+        if run.get("exit") != 0:            # how the program ended, beside where its trace does
+            said = [x for x in (run.get("stderr") or "").splitlines() if x.strip() and not x.startswith("note: ")]
+            note["exit"], note["stderr"] = run.get("exit"), said[-1][:300] if said else ""
+        if isinstance(at, int):
             note["first_divergent_event"] = None
-            core = receipt_core(run.get("receipt"))
+            note["detail"] = ("the place is not known: the reference ran out of memory when it ran again to find it. "
+                              "The first %d events are equal" % at)
+        elif at is None:
+            note["first_divergent_event"] = None
+            core = receipt_core(run.get("receipt"), backend)
             if run.get("exit") != 0:
                 where = "its exit status"
-            elif (run.get("out") or b"") != bytes(ref.out):
+            elif run.get("out") is None:
+                where = "its output file is missing"
+            elif run["out"] != bytes(ref.out):
                 where = "its output file"
             elif run.get("receipt") is None:
                 where = "its receipt is missing"
             elif core is None:
-                where = "its receipt's frame (a CR, a missing final LF, or a backend line missing or added)"
-            elif core != receipt_core(ref.receipt()):
-                where = "its receipt's core"
+                where = ("its receipt's frame (a CR, a missing final LF, or a backend line missing, added or of "
+                         "another name)")
             else:
-                where = "nothing this rerun shows (the first run differed)"
+                where = "its receipt's core"
             note["detail"] = "traces equal; the difference is outside the event chain: %s (exit %s)" % (
                 where, run.get("exit"))
         else:
-            a = rt[idx].split(" ") if idx < len(rt) else None
-            b = bt[idx].split(" ") if idx < len(bt) else None
-            note["first_divergent_event"] = idx + 1
-            src = a or b
-            note["clause"] = "§" + labels.get(int(src[2]), "?")
-            note["event_kind"] = src[1]
+            event, a, b = at
+            a = a.split(" ") if a is not None else None
+            # an event is a whole line of five fields: a program that died leaves its last line cut anywhere
+            got = b[:-1].decode("ascii", "replace").split(" ") if b.endswith(b"\n") and b.count(b" ") == 4 else None
+            note["first_divergent_event"] = event
+            src = a or got
+            note["clause"] = labels.get(src[2], "?") if src else "?"
+            note["event_kind"] = src[1] if src else "?"
             note["reference_payload"] = a[3] if a else "(no event: the reference stopped)"
-            note["backend_payload"] = b[3] if b else "(no event: the backend stopped)"
+            note["backend_payload"] = got[3] if got else (
+                "(no whole event: the backend's trace is cut here, or holds a line that is no event)" if b else
+                "(no event: the backend stopped)")
+            if a and got:                       # equal payloads, side by side, say nothing: name what differs
+                note["differs"] = [f for f, x, y in zip(TRACE_FIELDS, a, got) if x != y]
+                if a[1:3] != got[1:3]:
+                    note["backend_event_kind"], note["backend_clause"] = got[1], labels.get(got[2], "?")
+            elif not got and run.get("exit") != 0:
+                note["detail"] = ("the program failed (exit %s) and its trace has no whole event here: what it had not "
+                                  "yet written out is lost, so it may have failed later than this event"
+                                  % run.get("exit"))
         ro, bo = bytes(ref.out), run.get("out") or b""
         off = next((i for i in range(min(len(ro), len(bo))) if ro[i] != bo[i]), None)
         if off is None and len(ro) != len(bo):
@@ -550,10 +718,27 @@ class Arbiter:
         return note
 
 
+def nothing_compared(w):
+    """Why no program was compared with the reference in this witness's data; None where at least one was."""
+    if not w["compiled"]:
+        return "nothing was compared: the text was refused when compiling (%s), so nothing was run" % w["refusal"]["code"]
+    if w["agreeing"] or w["dissenting"]:
+        return None
+    if w["stopped"][:1] == ["arbiter"]:
+        return "no comparison is held: the host stopped the arbiter, and what it had found by then is not kept"
+    if "reference" not in w:
+        return "nothing was compared: the host stopped the %s before that" % w["stopped"][0]
+    return "nothing was compared: no backend's run was there to compare: each failed to build, was stopped by the host " \
+           "or refused its floating-point state"
+
+
 def scope_for(w):
+    why = nothing_compared(w)
     return {
-        "certifies": ["each listed backend's receipt and output were compared byte for byte with the reference's, "
-                      "on this host, in this run"],
+        "certifies": [why] if why else [
+            "the receipt and the output of each backend named under agreeing are the reference's, byte for byte, but for "
+            "the receipt's line that names the backend, on this host, in this run; one named under dissenting differed "
+            "there, left one of the two out, named another backend in its receipt, or ended with another status than 0"],
         "does_not_certify": ["that the law means what its author intended", "that any claim is true",
                              "that the reference interpreter is correct (its authority is declared)",
                              "agreement on any other host, compiler, or version",
@@ -578,6 +763,10 @@ def witness_artifact(w, extra_provenance=None):
             for i, v in enumerate(node):
                 scan(v, "%s[%d]" % (path, i))
     scan(w)
+    # a program's last word on stderr may name its thread or its folder, another one in every run: it is printed, and
+    # left out here, so that one arbitration gives one witness's bytes (DHF-2)
+    if "mismatch_notes" in w:
+        w = dict(w, mismatch_notes=[{k: v for k, v in n.items() if k != "stderr"} for n in w["mismatch_notes"]])
     src = {}
     for fn in sorted(os.listdir(HERE)):
         if fn.endswith(".py"):
@@ -589,7 +778,8 @@ def witness_artifact(w, extra_provenance=None):
             "pythonhashseed": os.environ.get("PYTHONHASHSEED")}
     if extra_provenance:
         prov.update(extra_provenance)
-    art = {"data": w, "provenance": prov, "claim_class": "orlog_cross_backend_agreement_only",
+    art = {"data": w, "provenance": prov, "claim_class": "orlog_nothing_compared" if nothing_compared(w) else
+           "orlog_cross_backend_agreement_only",
            "validity_scope": scope_for(w), "forbidden_interpretations": FORBIDDEN}
     art["chain_hash"] = sha(json.dumps(art, sort_keys=True, ensure_ascii=True).encode())
     return art

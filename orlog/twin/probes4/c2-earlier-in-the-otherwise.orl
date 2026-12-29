@@ -1,0 +1,4 @@
+§1 If false, say 1.
+§2 Otherwise, do the following.
+§2.1 Let y be 1 plus 1.
+§2.2 We claim that y is 2, by the certificate of §2.1.

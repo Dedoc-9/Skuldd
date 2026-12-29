@@ -9,13 +9,19 @@ of src/orlog/seal.py; both are loaded by file path, so that no other module of t
 listed in twin/probes/EXPECTED.md (round 2) and twin/probes3/EXPECTED.md (round 3). The twin takes
 canonical text: the door (§10, §12, §13 phase 1) is not implemented.
 
+Round 4 added §17 (three refusals when compiling) and nothing else; what it leaves open is in
+twin/NOTES-4.md. Not taken over: §16 (the binary exponent and the scaling), the PREMISE-TARGET that
+§13 narrowed on 2026-12-06, and the three readings that §14 settled against the twin (items 6, 7 on
+parentheses, 9 on the count of 'copies').
+
 usage:
     python twin.py [--alt N,N...] PROGRAM.orl LAW_SEAL TEXT_SEAL OUTPUT_PATH RECEIPT_PATH [TRACE_PATH]
 
 TRACE_PATH, when given, receives the RUNTIME-SPEC §5 trace lines. --alt switches the listed
 readings (ALT_READINGS below) to the other way: NOTES item numbers for the readings §11 rejected,
 names (lex-lazy, procs-all, depth-atoms5, tree-no-paren, ...) for round 3, where lex-lazy is the
-reading §13 settled against the twin and the rest are readings §12/§13 leave open. Without it the
+reading §13 settled against the twin and the rest are readings §12/§13 leave open; and the names
+list-item-type and text-names for round 4, the readings §17 leaves open. Without it the
 twin follows §11, §12 and §13, and its own reading where they leave a point open.
 
 Exit status: 0 for a completed or a refused run (output and receipt written);
@@ -54,8 +60,8 @@ Refusal = NR.Refusal
 
 I64_MAX = NR.I64_MAX
 ONE = NR.ONE
-LIST_MAX = NR.LIST_MAX         # 2^24
-TEXT_MAX = NR.TEXT_MAX         # 2^24
+LIST_MAX = NR.LIST_MAX         # 2^24 items: a list in the run (§7), and a list literal (§17 item 3)
+TEXT_MAX = NR.TEXT_MAX         # 2^24 bytes: a text in the run (§7), and a text literal (§17 item 3)
 OUTPUT_MAX = 1 << 30
 FUEL_MAX = 1 << 62
 LABEL_PARTS_MAX = 24           # §12 NESTING-DEPTH: a label of more than 24 parts
@@ -120,6 +126,10 @@ ALT_READINGS = {
     "copies-count-first": "the count of 'a list of N copies of V' must be Int when N is reached, before V",
     "visible-global": "a procedure may not take the lowercased name of any variable declared before it",
     "rule-var-lower": "a variable is compared with rule names lowercased",
+    # Round 4: the readings §17 leaves open that the twin did not take (twin/NOTES-4.md, points 14, 15).
+    "text-names": "the name in 'the theorem \"<name>\"' is a text literal too: LITERAL-RANGE above 2^24 bytes",
+    "list-item-type": "a Text or a list as an item of a list literal is TYPE when the item is reached, not with the"
+                      " common type after all items",
 }
 ALT = set()
 
@@ -768,6 +778,8 @@ class Parser(object):
             cond = self.expr()
             oracle = ("computation",)
             premises = []
+            # §17 item 1: the parts in this order, each at most once. Anything after them, a 'by' behind
+            # the 'given' or a second 'given' too, is left over: SYNTAX, met by whoever asks for the end.
             if self.op(",") and self.kw("by", 1):
                 self.i += 2
                 oracle = self.oracle()
@@ -954,7 +966,7 @@ LABEL_RE = re.compile("^(?:§([0-9]+(?:\\.[0-9]+)*)|([0-9]+(?:\\.[0-9]+)*)\\.) (
 
 
 class Clause(object):
-    __slots__ = ("id", "label", "line", "text", "stmt", "children", "parent")
+    __slots__ = ("id", "label", "line", "text", "stmt", "children", "parent", "absorbed")
 
     def __init__(self, cid, label, line, text, stmt):
         self.id = cid
@@ -964,6 +976,7 @@ class Clause(object):
         self.stmt = stmt
         self.children = []
         self.parent = None
+        self.absorbed = []      # of an If or Unless: the Otherwise clauses it absorbed (phase 4)
 
 
 def numbering_ok(prev, cur):
@@ -1323,6 +1336,22 @@ class Chain(object):
             self.else_body(rt)
 
 
+def stands_below(cl, above):
+    """The clause cl stands below the clause above in the label tree, at any depth."""
+    up = cl.parent
+    while up is not None:
+        if up is above:
+            return True
+        up = up.parent
+    return False
+
+
+def holds(tgt, cl):
+    """§17 item 2: tgt holds the claim whose own clause is cl. cl stands below tgt; or tgt is an If
+    or an Unless, and an Otherwise clause that it absorbed is cl itself or has cl below it."""
+    return stands_below(cl, tgt) or any(o is cl or stands_below(cl, o) for o in tgt.absorbed)
+
+
 def run_block(execs):
     def run(rt):
         for s in execs:
@@ -1415,23 +1444,25 @@ class Compiler(object):
 
     def phase_shape(self, top):
         """Phase 4: block shape and Otherwise attachment, in tree order; within a clause
-        ORPHAN-OTHERWISE, EMPTY-BLOCK, UNEXPECTED-CHILDREN."""
+        ORPHAN-OTHERWISE, EMPTY-BLOCK, UNEXPECTED-CHILDREN. Notes on each If and Unless which
+        Otherwise clauses it absorbed (§17 item 2 asks)."""
         def walk(siblings):
-            open_chain = False
+            head = None                             # the If or Unless whose chain is open
             for cl in siblings:
                 s = cl.stmt
                 k = s[0]
                 if k in ("otherwise", "otherwise_if"):
-                    if not open_chain:
+                    if head is None:
                         self.refuse("ORPHAN-OTHERWISE", clause=cl)
+                    head.absorbed.append(cl)
                     if k == "otherwise":
-                        open_chain = False
+                        head = None
                 elif k == "if":
-                    open_chain = s[3] is None       # an inline otherwise closes the chain
+                    head = cl if s[3] is None else None     # an inline otherwise closes the chain
                 elif k == "unless":
-                    open_chain = True               # §11 item 16: an Otherwise after it attaches
+                    head = cl                       # §11 item 16: an Otherwise after it attaches
                 else:
-                    open_chain = False
+                    head = None
                 needs = is_block_form(s)
                 if needs and not cl.children:
                     self.refuse("EMPTY-BLOCK", clause=cl)
@@ -1728,12 +1759,18 @@ class Compiler(object):
 
     def target_ok(self, tgt, cl):
         """CERTIFICATE-TARGET (§11 item 30): an earlier clause, not a To, Define, Decimals or
-        claim clause, and not absorbed; clauses inside procedure bodies are allowed."""
+        claim clause, and not absorbed; clauses inside procedure bodies are allowed. Nor may it
+        hold the claim, whose own clause is cl (§17 item 2)."""
         if tgt.id >= cl.id:
             return False
         if tgt.stmt[0] in ("to", "define", "decimals", "claim", "otherwise", "otherwise_if"):
             return False
-        return True
+        return not holds(tgt, cl)
+
+    def name_range(self, name):
+        """--alt text-names: a theorem's name is a text literal (§17 item 3), checked where it stands."""
+        if "text-names" in ALT and name is not None:
+            self.c_text(name)
 
     def check_oracle(self, cl, oracle):
         k = oracle[0]
@@ -1743,7 +1780,10 @@ class Compiler(object):
                 self.refuse("UNKNOWN-CLAUSE", "certificate of " + fmt_ref(oracle[1]))
             if not self.target_ok(tgt, cl):
                 self.refuse("CERTIFICATE-TARGET", fmt_ref(oracle[1]))
+            self.name_range(oracle[2])
             return tgt.id
+        if k == "theorem":
+            self.name_range(oracle[1])
         if k == "agreement":
             for r in oracle[1:3]:                   # §11 item 31: earlier clauses; ref 0 0
                 tgt = self.label_map.get(r)
@@ -1820,7 +1860,7 @@ class Compiler(object):
         if k == "num":
             return self.c_num(e[1])
         if k == "str":
-            return "T", const(e[1])
+            return self.c_text(e[1])
         if k == "bool":
             return "B", const(e[1])
         if k == "seal":
@@ -1878,7 +1918,12 @@ class Compiler(object):
                 return [v] * n
             return "L" + tv, copies
         if k == "list":
-            items = [self.cexpr(x) for x in e[1]]
+            # §17 item 3: the items in written order, then their common type, then their number
+            items = []
+            for x in e[1]:
+                items.append(self.cexpr(x))
+                if "list-item-type" in ALT and items[-1][0] not in ELEM_TYPES:
+                    self.refuse("TYPE", "a list holds Int, Fix, Float or Bool")
             ts = set(t for t, _ in items)
             if not ts <= set(ELEM_TYPES):
                 self.refuse("TYPE", "a list holds Int, Fix, Float or Bool")
@@ -1894,13 +1939,13 @@ class Compiler(object):
                 et = "F"
             else:
                 et = "I"
+            if len(items) > LIST_MAX:       # so the run never meets LIST-TOO-LONG here
+                self.refuse("LITERAL-RANGE", "a list literal of %d items" % len(items))
             fs = [promote(f, et) if (t == "I" and et != "I") else f for t, f in items]   # §11 item 42
 
             def lit(rt):
                 vals = [f(rt) for f in fs]
                 rt.ops += 1
-                if len(vals) > LIST_MAX:
-                    raise Refusal("LIST-TOO-LONG")
                 return vals
             return "L" + et, lit
         if k in ("neg", "abs", "sqrt"):
@@ -2041,6 +2086,12 @@ class Compiler(object):
                 return fn(v)
             return target, cv
         raise AssertionError(k)
+
+    def c_text(self, val):
+        """A text literal; val is its bytes as §2 reads it, '""' being one (§17 item 3)."""
+        if len(val) > TEXT_MAX:
+            self.refuse("LITERAL-RANGE", "a text literal of %d bytes" % len(val))
+        return "T", const(val)
 
     def c_num(self, text):
         if "." in text:

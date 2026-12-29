@@ -634,3 +634,7 @@ Added on 2026-12-25 with the plain examples of the statements; `EXAMPLES.md` the
   sha256 eb941ecf766c95d0d960b209efd37d421ed5df74771dacdcccc6c7fa31ec17a3
   Shows: the same check after the example files of `rsqrt32cr` and `raise32` came in, one whole run.
   Does not show: the same.
+- `kernel/records/examples/console-3.txt` (in this tree)
+  sha256 0fedcfded38064529f6d44426be3af186ef64f1a0d4845872a4acb0284c63ff3
+  Shows: the same check after the example files of `sf64c` and `mulhi128` came in, one whole run.
+  Does not show: the same.

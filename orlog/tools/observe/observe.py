@@ -2,9 +2,10 @@
 
 A law takes no input today, so one run is its whole behaviour and this comparison is exact, not a sample. Exact is the
 owner's ruled relation for closed laws (RULINGS.md); prefix and subsequence are reported for reference. It reports and enforces nothing.
-Exit: 0 reported, 1 a text refused at compile, 2 usage, 3 the tool or compiler raised (no comparison). python -B tools/observe/observe.py --selftest checks the comparison."""
+Exit: 0 reported, 1 a text refused at compile, 2 usage (a file that cannot be read too), 3 the tool or compiler raised (no comparison). python -B tools/observe/observe.py --selftest checks the comparison."""
 import difflib
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -81,11 +82,13 @@ def lines_of(out):
 
 def run(raw, wd):
     """-> (law bytes, status, output lines), or (None, refusal, None) when the text does not compile."""
+    if PLANT == "compiler-raises":
+        raise ValueError("planted: the compiler raises")
     comp, w, ref = Arbiter(wd, backends=()).arbitrate(raw, "t")
     if not comp.ok:
         return None, "%s at line %s" % (w["refusal"]["code"], w["refusal"]["line"]), None
     if ref is None:
-        return comp.law, "NO VERDICT: stopped by the host's budget", None
+        return comp.law, "NO VERDICT: " + w["mismatch_notes"][0]["detail"], None      # the budget, or the memory
     r = w["reference"]
     status = r["status"] + (" " + str(r["code"]) if r.get("code") else "")
     return comp.law, status, lines_of(ref.out)
@@ -168,7 +171,7 @@ def selftest():
     bad += not ok
     print("%s a last line with no LF is kept" % ("PASS" if ok else "FAIL"))
     # hand-worked from the ruling: (old, new, same class, same code)
-    D, N = "REFUSED DIVISION-BY-ZERO 2", "NO VERDICT: stopped by the host's budget"
+    D, N = "REFUSED DIVISION-BY-ZERO 2", "NO VERDICT: STOPPED-BY-HOST after 9 counted operations (budget 8)"
     want = (("COMPLETED", "COMPLETED", "yes", "n.a."), (D, "REFUSED DIVISION-BY-ZERO 3", "yes", "yes"),
             (D, "REFUSED RULE-CONFLICT 2", "yes", "no"), ("COMPLETED", D, "no", "n.a."), (D, "COMPLETED", "no", "n.a."),
             (N, "COMPLETED", "undetermined", "undetermined"), (D, N, "undetermined", "undetermined"),
@@ -176,6 +179,15 @@ def selftest():
     ok = all(list(status_rows(o, n).values()) == [c, k] for o, n, c, k in want)
     bad += not ok
     print("%s class and code apart, location not compared, no verdict undetermined" % ("PASS" if ok else "FAIL"))
+    class NoMemory(Arbiter):
+        def reference(self, comp, trace=None):
+            raise MemoryError
+    saved, globals()["Arbiter"] = Arbiter, NoMemory
+    r = compare(src("Say 1."), src("Say 1."))
+    globals()["Arbiter"] = saved
+    ok = r["old status"] == "NO VERDICT: STOPPED-BY-HOST: the reference ran out of memory" and r["same class"] == "undetermined"
+    bad += not ok
+    print("%s a run the host stopped gives the host's reason: %s" % ("PASS" if ok else "FAIL", r["old status"]))
     try:
         status_of("HALTED")
         ok = False
@@ -194,14 +206,29 @@ def selftest():
     bad += not caught
     print("%s plant final-line-dropped caught" % ("PASS" if caught else "FAIL"))
     with tempfile.TemporaryDirectory() as wd:
-        good, huge, ref = (os.path.join(wd, n) for n in ("g.orl", "h.orl", "r.orl"))
-        for path, raw in ((good, src("Say 1.")), (huge, src("Say " + "9" * 5000 + ".")), (ref, src("Say x."))):
+        good, ref = (os.path.join(wd, n) for n in ("g.orl", "r.orl"))
+        for path, raw in ((good, src("Say 1.")), (ref, src("Say x."))):
             with open(path, "wb") as fh:
                 fh.write(raw)
-        codes = main([good, good]), main([ref, good]), main([huge, good])
-    ok = codes == (0, 1, 3)
+        codes = main([good, good]), main([ref, good]), main([good, os.path.join(wd, "none.orl")])
+        PLANT = "compiler-raises"     # no text is known to do it since a numeral of 5,000 digits is read
+        codes += (main([good, good]),)
+        PLANT = None
+        with open(ref, "wb") as fh:   # printed whole in the law diff, on an output that has no such letter
+            fh.write(src('Say "\u4e2d".'))
+        p = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), good, ref], stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL, env=dict(os.environ, PYTHONUTF8="0", PYTHONIOENCODING="ascii"))
+        start = "import runpy, sys; sys.stdout = None; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')"
+        q = subprocess.run([sys.executable, "-B", "-c", start, os.path.abspath(__file__), good, good], stderr=subprocess.PIPE)
+    ok = codes == (0, 1, 2, 3)
     bad += not ok
-    print("%s exits: compared 0, refused 1, raised 3: %s" % ("PASS" if ok else "FAIL", codes))
+    print("%s exits: compared 0, refused 1, a file that is not there 2, raised 3: %s" % ("PASS" if ok else "FAIL", codes))
+    ok = p.returncode == 0 and b"\\u4e2d" in p.stdout
+    bad += not ok
+    print("%s a letter the output lacks is shown by its number: exit %d" % ("PASS" if ok else "FAIL", p.returncode))
+    ok = (q.returncode, q.stderr) == (0, b"")
+    bad += not ok
+    print("%s started without an output stream, compared 0 as with one: exit %d" % ("PASS" if ok else "FAIL", q.returncode))
     PLANT = "diff-positional"
     caught = compare(src("Say 2."), src("Say 1.", "Say 2."))["output diff"] != ["+ 1"]
     PLANT = None
@@ -222,7 +249,11 @@ def main(argv):
     if len(argv) != 2:
         print(__doc__)
         return 2
-    old, new = (open(p, "rb").read() for p in argv)
+    try:
+        old, new = (open(p, "rb").read() for p in argv)
+    except OSError as e:
+        print("cannot read %s: %s" % (e.filename, e.strerror))
+        return 2
     try:
         r = compare(old, new)
     except Exception as e:      # never read as a refusal: a raised compile is not a refusal code (T10 is one such)
@@ -250,4 +281,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):      # as in orl.py: a letter the console lacks; None without an output stream
+        sys.stdout.reconfigure(errors="backslashreplace")
     sys.exit(main(sys.argv[1:]))

@@ -13,8 +13,8 @@ tree. The imported documents of `orlog/` and `verdandi/`, and comments inside fr
   four axioms of Coq's standard library: `ClassicalDedekindReals.sig_not_dec`,
   `ClassicalDedekindReals.sig_forall_dec`, `FunctionalExtensionality.functional_extensionality_dep` and
   `Classical_Prop.classic`; the tier's gate is `kernel/coq/gate/gate4.py`. Those of the `noaxiom` tier (the folders
-  `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass` and `cubicacf`) rest on none: the tier's
-  gate, `kernel/coq/gate/gate5.py`, accepts only the line "Closed under the global context".
+  `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass`, `cubicacf` and `mulhi128`) rest on none:
+  the tier's gate, `kernel/coq/gate/gate5.py`, accepts only the line "Closed under the global context".
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what they meant
   and is as designed. **Candidate** means proved, and not yet read by the owner as approved. `README.md` says, under
   Proved, which statement is which. Who outside the authors has read one: `docs/GUARANTEES-LEDGER.md`, Outside reading.
@@ -83,6 +83,9 @@ folder's file that the closing theorem does not load says nothing about that the
 |`hypot32c`|139|100|42|72|8|11|10|10|
 |`rsqrt32cr`|78|19|1|10|28|11|10|10|
 |`raise32`|241|144|68|96|54|17|16|10|
+|`sf64`|105|0|0|0|66|15|14|10|
+|`sf64f`|381|338|152|243|12|11|10|10|
+|`sf64c`|153|81|15|17|32|16|14|10|
 |`rayline7`|28|0|0|0|8|0|3|17|
 |`rayline7s`|34|8|0|4|8|0|1|17|
 |`rayline7w`|36|8|0|4|8|0|3|17|
@@ -90,16 +93,17 @@ folder's file that the closing theorem does not load says nothing about that the
 |`cubesum7`|28|0|0|0|8|0|3|17|
 |`cubicclass`|29|0|0|0|8|0|4|17|
 |`cubicacf`|34|8|0|4|8|0|1|17|
+|`mulhi128`|110|0|0|0|56|22|15|17|
 
 **What this does not show.** It does not show that a statement is the right one, or anything on another Coq release. A
 refusal shows that the gate rejects a planted file, not that the plant's claim is false. Coq has refuted 45 of the 59
-plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 359 plants of all
-folders `kernel/coq/PLANT-REASONS.tsv` says why its gate refuses it: 246 change what is claimed, and a program found
-that claim false for 226 of these, while it is still true for 20, of which 8 change only a blank or a comment; 6
-change a step of a proof; and 107 rest on something unproved, or on a smaller claim under the old name. The
-statement of `dxsqrt32` is about a Coq model of the kernels: no row of its gate compiles the header or runs DXC, a
-driver or a GPU. That its part `DX_INDEPENDENT` rests on no axiom was seen in one run outside the gate (MEASURED,
-`kernel/records/dxsqrt32/dx8-pa1-console.txt`). The work of the proof of `sqrt32cr` is Flocq's theorem
+plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 438 plants of all
+folders `kernel/coq/PLANT-REASONS.tsv` says why its gate refuses it. Of the 359 of the first 33 folders, 246 change what
+is claimed, and a program found that claim false for 226 of these, while it is still true for 20, of which 8 change only
+a blank or a comment; 6 change a step of a proof; and 107 rest on something unproved, or on a smaller claim under the
+old name. The statement of `dxsqrt32` is about a Coq model of the kernels: no row of its gate compiles the header or
+runs DXC, a driver or a GPU. That its part `DX_INDEPENDENT` rests on no axiom was seen in one run outside the gate
+(MEASURED, `kernel/records/dxsqrt32/dx8-pa1-console.txt`). The work of the proof of `sqrt32cr` is Flocq's theorem
 `round_round_sqrt_FLT` (`docs/engineering/SQRT32CR.md`), and that of `narrow` in `p32`, from 2^-126 up, Flocq's
 `Veltkamp_Even`.
 
@@ -137,10 +141,14 @@ is not in this tree is named by its sha256 where one is recorded.
 | 2026-12-24 | `hypot32c` | not in this tree: `2a128d6e16e24c5a77039e5f899c7a3a730957773c52c1043549ff9e6875235a` |
 | 2026-12-25 | `rsqrt32cr` | not in this tree: `8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99` |
 | 2026-12-24 | `raise32` | not in this tree: `74295097edb868d42900cde8837c40f897b380ce6c38cb1c36953ee3e1853d92` |
+| 2026-12-28 | `sf64` | not in this tree: `302b283bc5dae79951b853f11a01bde73dcdbb5bc2fd4449b407612db75f8512` |
+| 2026-12-28 | `sf64f` | not in this tree: `164f8feb6f052217cf0b66db7ea6ad9c693ecd8ef7ce245c3b5e30f23171e022` |
+| 2026-12-28 | `sf64c` | not in this tree: `69f1fcc3b086a33a7b3f44ea95a3117450720fdafccfff839b1e7993d00def13` |
 | 2026-12-14 | `rayline7`, `rayline7s`, `rayline7w` | `kernel/records/rayline7/consoles/s12-g5-run1.txt` |
 | 2026-12-15 | `cubicsign` | not in this tree: `c9ab8db47969fab1fb838e706dbf34dec7da71561a6d4d6f09515faeb865fa66` |
 | 2026-12-16 | `cubesum7` | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
 | 2026-12-16 to 2026-12-17 | `cubicclass`, `cubicacf` | not in this tree: `0001d18b5c5a310a56f08b38ed16acf04a0117ccea0df67418ccca8a975e046d` |
+| 2026-12-28 | `mulhi128` | not in this tree: `6a85ce99321ac30fcad2f672d303853a1754e2e40900ccd0e3181d78109a7ca6` |
 
 Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for the first
 thirteen folders the authors had computed it, not the owner, who computed those of `sincos32i` and `sincos32z` after
@@ -180,6 +188,9 @@ that differed from this tree only in files those gates do not judge. `kernel/rec
 | `hypot32c` | `hypot32c.HYPOT32C_Statement.HYPOT32C_CR` | `hypot32c/HYPOT32C_Statement.v` | `hypot32c.IEEE.HYPOT32C_CR_proved` | 139 of 139 |
 | `rsqrt32cr` | `rsqrt32cr.RSQRT32CR_Statement.RSQRT32_CR` | `rsqrt32cr/RSQRT32CR_Statement.v` | `rsqrt32cr.Final.RSQRT32_CR_proved` | 78 of 78 |
 | `raise32` | `raise32.RAISE32_Statement.RAISE32` | `raise32/RAISE32_Statement.v` | `raise32.Final.RAISE32_proved` | 241 of 241 |
+| `sf64` | `sf64.SFW_Statement.SFW_CLZ`, `sf64.SFW_Statement.SFW_RANGE`, `sf64.SFW_Statement.SFW_ADD`, `sf64.SFW_Join_Statement.SFW_ADD_32`, `sf64.SFW_Join_Statement.SFW_ADD_64`, `sf64.SFS_Statement.SFS_SUB`, `sf64.SFS_Statement.SFS_NEG`, `sf64.SFS_Statement.SFS_ABS`, `sf64.SFS_Statement.SFS_CMP`, `sf64.SFS_Statement.SFS_ASK`, `sf64.SFS_Statement.SFS_WIDEN`, `sf64.SFS_Statement.SFS_NARROW`, `sf64.SFS_Statement.SFS_64`, `sf64.SFS_Statement.SFS_RANGE`, `sf64.SFM_Statement.SFM_MUL32`, `sf64.SFM_Statement.SFM_MUL64`, `sf64.SFM_Statement.SFM_MUL`, `sf64.SFM_Statement.SFM_MUL_64`, `sf64.SFM_Statement.SFM_RANGE`, `sf64.SFQ_Statement.SFQ_DIV`, `sf64.SFQ_Statement.SFQ_ROOT`, `sf64.SFQ_Statement.SFQ_64`, `sf64.SFQ_Statement.SFQ_RANGE` | `sf64/SFW_Statement.v`, `sf64/SFW_Join_Statement.v`, `sf64/SFS_Statement.v`, `sf64/SFM_Statement.v`, `sf64/SFQ_Statement.v` | `sf64.SFP_Proof.SFW_CLZ_proved`, `sf64.SFP_Proof.SFW_RANGE_proved`, `sf64.SFA_Main.SFW_ADD_proved`, `sf64.SFA_Main.SFW_ADD_32_proved`, `sf64.SFA_Main.SFW_ADD_64_proved`, `sf64.SFS_Main.SFS_SUB_proved`, `sf64.SFS_Main.SFS_NEG_proved`, `sf64.SFS_Main.SFS_ABS_proved`, `sf64.SFS_Main.SFS_CMP_proved`, `sf64.SFS_Main.SFS_ASK_proved`, `sf64.SFS_Main.SFS_WIDEN_proved`, `sf64.SFS_Main.SFS_NARROW_proved`, `sf64.SFS_Main.SFS_64_proved`, `sf64.SFS_Range.SFS_RANGE_proved`, `sf64.SFM_Proof.SFM_MUL32_proved`, `sf64.SFM_Proof.SFM_MUL64_proved`, `sf64.SFM_Proof.SFM_MUL_proved`, `sf64.SFM_Proof.SFM_MUL_64_proved`, `sf64.SFM_Proof.SFM_RANGE_proved`, `sf64.SFQ_Proof.SFQ_DIV_proved`, `sf64.SFQ_Proof.SFQ_ROOT_proved`, `sf64.SFQ_Proof.SFQ_64_proved`, `sf64.SFQ_Proof.SFQ_RANGE_proved` | 105 of 105 |
+| `sf64f` | `sf64f.SFC_Statement.SFC_CARRY`, `sf64f.SFC_Statement.SFC_TEXT`, `sf64f.SFC_Statement.SFC_ROUND`, `sf64f.SFC_Statement.SFC_MATCH`, `sf64f.SFC_Statement.SFC_TMATCH`, `sf64f.SFC_Statement.SFC_NINE`, `sf64f.SFC_Statement.SFC_PATH` | `sf64f/SFC_Statement.v` | `sf64f.SFC_Carry.SFC_CARRY_proved`, `sf64f.SFC_Carry.SFC_TEXT_proved`, `sf64f.SFC_Proof.SFC_ROUND_proved`, `sf64f.SFC_Proof.SFC_MATCH_proved`, `sf64f.SFC_Proof.SFC_TMATCH_proved`, `sf64f.SFC_Proof.SFC_NINE_proved`, `sf64f.SFC_Proof.SFC_PATH_proved` | 381 of 381 |
+| `sf64c` | `sf64c.SFX_Statement.SFX_ALL`, `sf64c.SFX_IEEE_Statement.SFX_PRINTED`, `sf64c.SFX_IEEE_Statement.SFX_IEEE` | `sf64c/SFX_Statement.v`, `sf64c/SFX_IEEE_Statement.v` | `sf64c.SFX_Proof.SFX_ALL_proved`, `sf64c.SFX_IEEE.SFX_PRINTED_proved`, `sf64c.SFX_IEEE.SFX_IEEE_proved` | 153 of 153 |
 | `rayline7` | `rayline7.RAYLINE7_Statement.RAYLINE7` | `rayline7/RAYLINE7_Statement.v` | `rayline7.Closed.rayline7_holds` | 28 of 28 |
 | `rayline7s` | `rayline7s.RAYLINE7S_Statement.RAYLINE7S` | `rayline7s/RAYLINE7S_Statement.v` | `rayline7s.ClosedS.rayline7s_holds` | 34 of 34 |
 | `rayline7w` | `rayline7w.RL7_CODE_Statement.RL7_CODE` | `rayline7w/RL7_CODE_Statement.v` | `rayline7w.Closed.rayline7w_holds` | 36 of 36 |
@@ -187,6 +198,7 @@ that differed from this tree only in files those gates do not judge. `kernel/rec
 | `cubesum7` | `cubesum7.CUBESUM7_Statement.CUBESUM7` | `cubesum7/CUBESUM7_Statement.v` | `cubesum7.Closed.cubesum7_holds` | 28 of 28 |
 | `cubicclass` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | `cubicclass/CUBICCLASS_Statement.v` | `cubicclass.Closed.cubicclass_holds` | 29 of 29 |
 | `cubicacf` | `cubicacf.CUBICACF_Statement.CUBICACF` | `cubicacf/CUBICACF_Statement.v` | `cubicacf.Closed.cubicacf_holds` | 34 of 34 |
+| `mulhi128` | `mulhi128.MULHI128_Statement.MULHI128` | `mulhi128/MULHI128_Statement.v` | `mulhi128.MULHI128_Proof.MULHI128_proved` | 110 of 110 |
 
 Coq has also checked the following. None of it is a statement of the table above:
 
@@ -197,9 +209,10 @@ Coq has also checked the following. None of it is a statement of the table above
 - `dx_mc_agree`, in `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v`: on the 4,105 tuples stored in that file, the Coq model
   of the Direct3D square-root kernels gives the tuples' values. That the core header, compiled as C, printed those
   tuples is measured, not checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2).
-- `kernel/records/examples/`: from each statement file of the table above, plain facts, such as the computed square root
-  of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them in words). 38 files,
-  610 facts; those of two statements hold only given CRQ_CLEAR, and four facts of RAISE32 only given RAISE32_CLEAR.
+- `kernel/records/examples/`: from 40 of the 47 statement files that the table above names, plain facts, such as the
+  computed square root of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them
+  in words, and `plants.json` says why the other seven, and `mulhi128/PC_Mulhi_Statement.v`, have none). 656 facts;
+  those of two statements hold only given CRQ_CLEAR, and four facts of RAISE32 only given RAISE32_CLEAR.
 - `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds, on the same four axioms. Only a run of the long gate compiles
   this proof (`kernel/longgate/sincos32c/README.md`).
 - Five functions of `kernel/coq/rayline7/Rayline7.v` equal those of its first version, on no axiom

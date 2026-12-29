@@ -194,13 +194,16 @@ The court found this sound: S-rows, including the prosecutor's own control exper
   hand-worked cases and with two published SHA-256 digests; three planted mistakes that `numeric_ref.py` and its
   vectors would share are each caught (`evidence/vectors-independent.txt`, T11);
 - the chaotic orbit, the physics and the falling body are byte-identical four ways;
-- a naive C loop under `-ffp-contract=fast -march=native` diverges from its unfused build, while Ørlǫg's generated C
-  for chaos.orl has 0 FMA instructions under the same flags (one program; the `fma` rows).
+- a naive C loop under `-ffp-contract=fast -march=native` diverges from its unfused build, while the arithmetic of
+  Ørlǫg's generated C for chaos.orl has 0 FMA instructions under the same flags (one program; the `fma` rows). Since
+  DH-4 that build holds one, the check at entry that finds the fusing, and stops there: FPENV-BROKEN CONTRACT.
 
 **Does not show.** Any other host (NOT_MEASURED). That an optimizer cannot fold the bit-level NaN test: LLVM folded a
 float-level one at -O (the Rust author measured it); this is a managed hazard. That subnormals survive on every host:
-no runtime checks that flush-to-zero is off; the vectors' subnormal cases would show it on a host where it is on, and
-here it is off (MEASURED by those cases). Floats inside identity are a fork from the lineage, for the owner to rule on.
+the vectors' subnormal cases would show it on a host where flush-to-zero is on, and here it is off (MEASURED by those
+cases). Since 2026-12-01 the C and Rust programs refuse flush-to-zero at their entry (DH-4, FPENV-BROKEN); a state
+changed later in a run is not seen, and the reference and the Python program do not check theirs. Floats inside identity
+are a fork from the lineage, for the owner to rule on.
 
 ### T6. The door: repair what the grammar reads identically; never move a literal; refuse the rest
 
@@ -240,7 +243,8 @@ here it is off (MEASURED by those cases). Floats inside identity are a fork from
 - **Narrowed** (court L15).
   - "Impossible by construction" is DECLARED; the twin and the arbiter hold it.
   - Losslessness is measured on one program: three spellings, one law-seal.
-  - The law includes identifier names (variables, rules, procedures), so renaming changes the law-seal.
+  - The law includes identifier names (variables, rules, procedures), so renaming changes the law-seal, but for the
+    name of a For's counter, which is not in the law (SPEC §9).
 - **Prior art** (N19, N20): ALGOL 60's reference, publication and hardware representations; Catala's
   language-dependent keywords; Dhall's semantic hashes; Unison's content-addressed definitions.
 - **Evidence.** MEASURED here: three spellings, three text-seals, one law-seal. A clean-room twin written from the
@@ -281,7 +285,7 @@ here it is off (MEASURED by those cases). Floats inside identity are a fork from
     belong to a part, a loop's place first, and the nesting count and the statement's tree each defined once.
 - **Evidence.** MEASURED here (`evidence/`):
   - the clean-room twin's hand-worked probes are all met: 163 from its second round and 128 from its third, five of
-    them as settled against the twin, each with its reason;
+    them as settled against the twin, each with its reason; and 70 from its fourth, on SPEC §17, all as it worked them;
   - differential runs against the round-3 twin: 0 disagreements on 20,221 programs, 221 seeds and 20,000 mutants
     (seed 1). With the round-3 probes and the E21 fixtures as seeds (20,353 programs), 47 of 48 disagreements are the
     three readings §14 settled against the twin, and the 48th timed out and, rerun without a limit, gave
@@ -307,7 +311,7 @@ nothing checks a layer states an absence; no run can MEASURE an absence, so it i
 | the front end: door, parser, type checker, law bytes (`canon.py`, `syntax.py`, `sema.py`, `front.py`) | all four executions | every `plus` read as `minus`: the four agree on the wrong output (NONE) | the clean-room twin, whose front end is its own: it differs from them and equals the unplanted reference. Also any claim whose certificate refuses the wrong result | MEASURED: the self-test row `independence (MONITORED NEGATIVE …)`, `evidence/selftest-run.txt`. A monitored negative: it passes while the defect slips past, and it must flip to expect detection the day the front end gains real diversity. It is not a failure to delete |
 | lowering and the three generators (`lower.py`, `gen_py.py`, `gen_c.py`, `gen_rs.py`) | the three backends | one operation too many at every multiplication: the three agree with each other against the reference, REFERENCE-DISSENT; on collatz, 41 operations more, one per 3n+1 step | the reference, which walks the tree and never lowers (`lower.py:8`) | MEASURED: the row `independence: a defect planted in the shared lowering …`. The catch relocates trust to the reference rather than distributing it, so what checks the reference matters more, not less |
 | arithmetic (`numeric_ref.py`; `rt_py.py`, `rt_c/`, `rt_rs/`) | one definition, written as separate code | — | the 20,015 vectors; but `numeric_ref.py` generated every one, so on their own they define the semantics rather than check it. Since this revision they are held to a second derivation that never imports it, to 113 hand-worked cases and to two published digests, and three planted mistakes that `numeric_ref.py` and its vectors would share are caught | MEASURED: `evidence/vectors-independent.txt`, `evidence/rt_*-vectors-*.txt`, the row `independence: the runtime vectors …`. The derivation is diversity of method, not of author |
-| the comparison (`arbiter.py`) | everything | its own history: a lenient receipt comparison (E7); failed builds counted as dissents (prosecutor F2); false dissents when runs shared a work folder, a verdict that depended on ambient state outside its declared inputs, the defect class an open run's purity rule exists to remove | its own rows and plants: E7, E8, BUILD-FAILED, one run folder per arbitration and the race of 16 | MEASURED for each repair (`evidence/race-after.txt`: 3 × 48 concurrent arbitrations, all agreeing). Not diversified: DECLARED. Its other ambient inputs are the content-keyed build cache and the host's compilers, which the witness names |
+| the comparison (`arbiter.py`) | everything | its own history: a lenient receipt comparison (E7); failed builds counted as dissents (prosecutor F2); false dissents when runs shared a work folder, a verdict that depended on ambient state outside its declared inputs, the defect class an open run's purity rule exists to remove | its own rows and plants: E7, E8, BUILD-FAILED, one run folder per arbitration and the race of 16 | MEASURED for each repair (`evidence/race-after.txt`: 3 × 48 concurrent arbitrations, all agreeing). Not diversified: DECLARED. Its other ambient input is the host's compilers, which the witness names. The build cache was one more; since DH-3 no build outlives its run |
 | the specification, and the authors | everything | — | nothing in this repository. One model family wrote every part, from one SPEC.md | DECLARED, an absence. Knight & Leveson (1986) found independently developed versions failing together where a shared specification was misread: independent teams do not buy independence from the specification |
 
 The twin is independent of the reference's code path, not of the specification or its author. It reads the same
@@ -365,10 +369,16 @@ trustworthiness of Ørlǫg's ground is not auditable by reading code.
      on. A constant (a variable every definition of which is a Let, or a Set of a whole variable, reading no state)
      or a rule definition in that slice must be covered: by the claim's own clause, a clause it cites, a premise, or
      a premise's own slice. A premise may name such a definition (`given §1`), as a declared leaf: the claim's
-     ratification signs it by name, and it grounds nothing by itself. Anything else uncovered reads
+     ratification signs it by name, and it grounds nothing by itself. A definition that is named though the condition
+     does not depend on it is said so (`named_not_reached`), which changes no standing. Anything else uncovered reads
      UNDECLARED-DEPENDENCY, and what the slicer cannot compute reads UNRESOLVED; both withhold GROUNDED and nothing
      else. `orl.py court` prints both graphs, the declared one first. The plankton parable's §6 is the case: two
-     constants nothing names.
+     constants nothing names. A constant written inline in an If (`If c, set k to 8.`) is asked for too, where the claim
+     can rest on it. No premise can name the If (PREMISE-TARGET), so to be declared it is written in a block, as a
+     clause of its own. A variable's statements in clauses of their own are read apart from those inline in an If:
+     where all of the first are such definitions, their clauses are asked for, though an inline statement makes the
+     variable no constant. After `Let k be 1.` and `If true, increase k by 1.` the Let is still called a constant. That
+     withholds more than the definition above asks for, and grants nothing.
    - **What is still not.** A declared constant's value: a RESOLVED slice says only that what the condition can
      depend on is named, never that it is right. A dependence the lowering drops: the slice is of the lowered
      program, which the reference never runs, so a lowering defect the slicer reads faithfully is invisible to it
@@ -420,7 +430,7 @@ The edition-1 rows stand, with these added:
 | host limits reached by deep nesting (E10) | constant-depth If chains; NESTING-DEPTH (24) and LOOP-NESTING (16), each with a row at its limit on all backends (NESTING-DEPTH's added in this revision, prosecutor F17) |
 | silent overrides (E13, E15) | one seal line, and one oracle per claim |
 | an arbiter whose verdict read ambient files (foundations review) | one run folder per arbitration, removed after it; a race row of 16 at once |
-| a run nothing bounds (foundations review) | a host budget of counted operations on the reference: STOPPED-BY-HOST, no receipt, never a refusal; a wall-clock backstop on the backends, labelled host-dependent |
+| a run nothing bounds (foundations review) | a host budget of counted operations on the reference, looked at before each statement (SPEC §12): STOPPED-BY-HOST, no receipt, never a refusal; a wall-clock backstop on the backends, labelled host-dependent. One statement over a chain of rules may still hold any number of operations |
 | a ledger torn by a crash breaks every court reading (foundations review) | LEDGER-BROKEN at its line, read whole or not at all; a row and a plant |
 | a receipt read with split and int, where a torn line raised a traceback, and a well-formed receipt bound to nothing (defensive hardening, 2026-12-01) | RECEIPT-BROKEN: the receipt read by its exact grammar, and each backend's accepted only if its backend, its run and its event-chain head match what `src/verify_chain.py` recomputes from its trace; rows and plants. A match shows the receipt's integrity relative to that trace, not that the backend computed correctly |
 | a compiled program computing on whatever floating-point state it was started in: a rounding mode, flush-to-zero, denormals-are-zero, fused contraction or an unmasked exception (defensive hardening, 2026-12-01) | FPENV-BROKEN at each runtime's entry: the MXCSR or FPCR register read first, then probes run with every exception masked, each failing bit named, exit 4, nothing written; the arbiter reports it for that backend, outside agreement and dissent. A row per runtime holds each condition alone and in pairs, with plants. It shows the state at entry only, not a change made during the run |
@@ -432,19 +442,20 @@ The edition-1 rows stand, with these added:
 
 ## 5. Evidence, measured here
 
-The self-test's summary line and every row are in `evidence/selftest-run.txt`, recorded in the repository by the last
-run. Two consecutive runs gave byte-identical output (`evidence/selftest-run2.txt`), the second on the first's build
-cache. `evidence/probes-run.txt` holds the comparison with the twin's hand-worked probes. (Before the move these files
+The self-test's summary line and every row of a run of 2026-10-26 are in `evidence/selftest-run.txt`; a run of this
+tree prints more rows. Two consecutive runs gave byte-identical output (`evidence/selftest-run2.txt`), the second on the first's build
+cache, which runs shared until DH-3. `evidence/probes-run.txt` holds the comparison with the twin's hand-worked probes. (Before the move these files
 lived in `build/evidence/`, where the dated court records still name them.)
 
 Other evidence:
 - **Vectors:** C99 20015/20015 and Rust 20015/20015, each at two optimization levels with byte-identical output
   (`evidence/rt_c-vectors-O2.txt`, `-O0.txt`, `evidence/rt_rs-vectors-O.txt`, `-O0.txt`); the vectors held to a
   second derivation (`evidence/vectors-independent.txt`).
-- **Corpus:** four-way identity on 11 programs, including chaos, physics, the falling body and the Aztec counts; their
-  11 law seals are unchanged under the front ends of 83eb044 and fc19339 (`evidence/corpus-seals.txt`).
+- **Corpus:** four-way identity on every program in `examples/` (the `corpus` rows), including chaos, physics, the
+  falling body and the Aztec counts; the law seals of the 11 there when it was recorded are unchanged under the front ends of 83eb044 and fc19339 (`evidence/corpus-seals.txt`).
 - **Twin:** round 1, 23/23 identical after #37; rounds 2 and 3, 291 hand-worked probes, all met, five of them as
-  settled against the twin (`evidence/probes-run.txt`, `evidence/probes3-run.txt`).
+  settled against the twin (`evidence/probes-run.txt`, `evidence/probes3-run.txt`); round 4, 70 more, worked before the
+  reference had what they ask, all met since (`evidence/probes4-first-run.txt`, `evidence/probes4-run.txt`).
 - **Compiler determinism:** the compiler's output (law bytes and three sources) is identical under two hash seeds.
 - **The arbiter's race:** 48 arbitrations at once in one work folder, three times, all agreeing, no run folder left
   (`evidence/race-after.txt`).
@@ -548,7 +559,9 @@ Edition 1's list stands, and the court adds:
   counts, the chain row's compilers. The rules were right; no row read them where they run. Every such row now has a
   plant made in memory from the code it holds (`tests/plants.py`), and the plant is that regression, never a stand-in.
 - **COMPAT-0 holds the results of its frozen texts, and nothing else.** Every text version 0 accepted keeps its law
-  bytes and its reference receipt: MEASURED on 3,361 texts, DECLARED for the rest. It sees no timing, no memory over a
+  bytes and its reference receipt: MEASURED on 3,361 texts, DECLARED for the rest but for those that use one of the
+  four words SPEC §16 reserved as a name, or one of the three things SPEC §17 refuses, which are refused since. It
+  sees no timing, no memory over a
   long run, no defect of the arbiter, no backend, no door event and no court reading, and it freezes what one commit
   did, defects included (`tests/compat/README.md`).
 - **The language is bounded.** Clauses nest at most 24 deep, loops at most 16 within one body, expressions at most 24
@@ -567,7 +580,12 @@ Edition 1's list stands, and the court adds:
   - *The bound.* Live text is at most (text variables + the text temporaries along one chain of active statements
     + the builder) × 2^24 bytes, and lists likewise with × 8. The bound is DECLARED in general and MEASURED for
     these programs. It covers texts and lists, not the stack, the code or the host's allocator.
-  - A run that still exhausts memory does not finish, and the arbiter reports the C backend as dissenting.
+  - A run that still exhausts memory does not finish. A C or a Python program that is refused memory says so (status 6,
+    RUNTIME-SPEC §1), and the arbiter reads the host's stop, not a dissent (since 2026-12-28). So it does where CPython
+    says it in one line while it reads the program. Where too little is left for that line or for the start, a Python or
+    a C program ends as a crash does, and a Rust program without memory with the status of an abort. A program that the
+    system kills instead, as Linux mostly does when its memory or a container's limit runs out, says nothing. All these
+    are still reported as dissenting.
 - **Which of two faults is reported.** SPEC §13 fixes it everywhere but in one place: within a statement, SYNTAX and
   the nesting part of EXPRESSION-DEPTH are met in the order of a left-to-right predictive reading of the grammar.
   That the reference parser is such a reader is DECLARED.
@@ -582,8 +600,13 @@ Edition 1's list stands, and the court adds:
   and rule definition the condition can depend on is named. Its soundness is ARGUED and measured one-sided on the
   corpus by the reference oracle; it is the slice of the lowered program, so a dependence the lowering drops is not
   seen by it.
-- **A host stop is not a verdict.** STOPPED-BY-HOST says the host's budget ran out; the law said nothing, so there is
-  no receipt and no refusal. The backends' stop is a wall clock and depends on the host.
+- **A host stop is not a verdict.** STOPPED-BY-HOST names what the host stopped. The reference or the arbiter: its
+  budget or its memory ran out, and nothing is held, no receipt and no refusal. (Where the system kills `orl.py` itself
+  for want of memory, nothing is said at all: the shell's status is the only sign.) A backend or the chain verifier: the
+  wall clock ran out, the host did not start it, a C or a Python program was refused memory and said so, or the verifier
+  died. All but the budget depend on the host. One thing is given up for this: a C or a Python program that by a fault
+  of its own asks for more memory than any host has is read as stopped too, and not as dissenting, whatever it had
+  written before. It agrees with nothing either: `run` exits with 2, and the court holds no claim.
 
 ## 9. Forks for the owner (nothing decided here, except where marked)
 
@@ -593,12 +616,13 @@ Edition 1's list stands, and the court adds:
    Ørlǫg's self-test and court), and any coupling between them is an interface admitted on purpose (built is not
    adopted).
 3. **Floats in identity.** This is a fork from the lineage.
-4. **The court's thresholds and rules R1–R7.** Includes binding grounding to claim seals. DECIDED for version 1 by the
+4. **The court's thresholds and rules R1–R10.** Includes binding grounding to claim seals. DECIDED for version 1 by the
    owner, 2026-10-26, in its part on what a claim's standing means. HELD means E2: every completed evaluation of the
    claim was true, none is open at the cut, and the continuation at the cut could not evaluate that claim again. 1a's
    court settles it by the meet R8 ∧ CUT-0, pinned to CUT-0's exact digest, each withholding naming its row. His words
    are in `research/run-1/RULINGS.md` (the claims ruling). It is a decision on meaning, not a theorem. T10 stays open,
-   split by row, and T11 stays open. A digest identifies the rule and does not prove it sound.
+   split by row, and T11 stays open. A digest identifies the rule and does not prove it sound. R9 and R10 came later, by
+   the owner's rulings DH-5 (a) of 2026-12-01 and DH-6 (a) of 2026-12-06 (T12, limits 1 and 3).
 5. **The ledger:** where it lives, and how it is protected.
 6. **The nesting bounds**, 24 and 16.
 7. **The readings I settled in SPEC §13 and §14**, which the owner may overturn:
@@ -621,8 +645,9 @@ Edition 1's list stands, and the court adds:
 ## 10. The court record
 
 See `court/RECORD.md`, the judge's record `court/record.json`, and its computed verdict `court/VERDICT.txt`
-(`python court/judge.py`: Dung's grounded semantics over the record as written). The record covers the first court;
-the red team's report is `court/redteam-eng/FINDINGS.md`, and the foundations review's disposition is
+(`python court/judge.py`: Dung's grounded semantics over the record as written). The record covers the first court and,
+since 2026-11-09, a second round, in which the findings of the red team that held are resolved; the red team's report
+is `court/redteam-eng/FINDINGS.md`, and the foundations review's disposition is
 `research/roadmap-debate/VERDICT.md`.
 
 ## 11. Hardening that pays twice
@@ -633,9 +658,9 @@ time. He named five measures that pay twice. Their state in this tree:
 
 | measure | why it pays twice | state here |
 |---|---|---|
-| **Defined numerics:** a sealed dialect, its rounding, overflow and saturation specified, nothing left to the host's FPU | each FPU variation (contraction, x87 excess precision, flush-to-zero) is both a cross-host divergence and a "same program, different bytes" surface; bitwise reproducibility is what lockstep needs | the design already (T5): Q31.32 half-even, binary64 with one NaN, no contraction, no transcendentals, overflow refused rather than saturated. New: the vectors held to hand-written expectations, which only specified semantics allow (T11). Open: flush-to-zero is not checked (T5); a second host is NOT_MEASURED |
+| **Defined numerics:** a sealed dialect, its rounding, overflow and saturation specified, nothing left to the host's FPU | each FPU variation (contraction, x87 excess precision, flush-to-zero) is both a cross-host divergence and a "same program, different bytes" surface; bitwise reproducibility is what lockstep needs | the design already (T5): Q31.32 half-even, binary64 with one NaN, no contraction, no transcendentals, overflow refused rather than saturated. New: the vectors held to hand-written expectations, which only specified semantics allow (T11). Since 2026-12-01: flush-to-zero refused at the C and Rust programs' entry (DH-4, T5). Open: a state changed later in a run; a second host is NOT_MEASURED |
 | **Total ordering everywhere** | iteration order is a classic nondeterminism and a timing channel; for contacts, pair order, manifolds and solver order decide whether equal starts stay equal | holds today because the language's only collection is the list, which is ordered, and the compiler's output is identical under two hash seeds. A rule for every future collection: its iteration order is defined and visible in the law (DECLARED) |
-| **Bounded execution, failing closed** | an unbounded run is a denial of service and a physics overrun; "determinism of failure matters as much as determinism of success" | done in this revision for the reference: a budget of counted operations, the same stop on every run; the backends' stop is a wall clock (host-dependent, labelled); a torn ledger refuses at its line. Open: a per-tick budget written into the law, which needs an open run's tick, and whose overrun would be a refusal in the trace |
+| **Bounded execution, failing closed** | an unbounded run is a denial of service and a physics overrun; "determinism of failure matters as much as determinism of success" | done in this revision for the reference, between statements: a budget of counted operations, looked at before each one, the same stop on every run; what one statement's rules hold it does not bound (SPEC §12). The backends' stop is a wall clock (host-dependent, labelled); a torn ledger refuses at its line. Open: a per-tick budget written into the law, which needs an open run's tick, and whose overrun would be a refusal in the trace |
 | **Event-sourced state with exact inverses** | the same machinery is an audit trail and tamper evidence, and is rollback netcode and replay: store inputs, rebuild any frame, find the first divergent tick between hosts | not built: snapshots (SNAP-1), a hash-linked ledger (LEDGER-1) and exact-inverse edits (EDIT-0) are the roadmap's; justified twice, they survive even if a use case does not |
 | **Effect isolation** | a run writes only declared channels and touches only declared state; isolated transitions are race-free, so disjoint bodies can step concurrently with identical results | begun in the arbiter (one run folder per arbitration); a program already writes only its output and receipt and reads nothing. Declared input ports and state regions wait for the open run |
 

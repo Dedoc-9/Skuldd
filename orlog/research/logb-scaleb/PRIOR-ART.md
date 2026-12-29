@@ -48,7 +48,7 @@ Six searches were made, in standard mode.
   `frexp`, which is exact, and scales by CPython's int / int true division of the exact rational: `rt_py.py` calls
   no `ldexp` for scaleB; CPython rounds the quotient on integers, and any later scaling of it is exact (DECLARED:
   CPython's source was not read here).
-  The C runtime uses musl's multiplication method, and the Rust runtime does integer rounding. The self-test adds a
+  The C runtime holds the text of musl's `scalbn`, and the Rust runtime does integer rounding. The self-test adds a
   derivation that never imports the reference: logB read from `float.hex`, and scaleB as CPython's int / int
   division. The self-test's scaling row: 15 binary exponents and 22 scalings, the four executions byte-identical
   and every line equal to that derivation (MEASURED, `evidence/logb-scaleb-checks.txt`). For scaleB

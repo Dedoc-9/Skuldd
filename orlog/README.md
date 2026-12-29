@@ -52,7 +52,8 @@ three CIRCULAR and names the cycle.
   were all written by one model family. Their agreement shows consistency, not truth; that is the paradox this
   language was built around, applied to this repository first. What such verifiers can do is disagree. In three
   rounds (notes on 23 programs, then 163 and 128 hand-worked probes), the twin found defects in the reference and
-  readings the specification had left open (SPEC §11, §13, §14). Each disagreement is settled in writing, and no
+  readings the specification had left open (SPEC §11, §13, §14). In a fourth, on SPEC §17, it was changed first, and the
+  reference then met its 70 probes. Each disagreement is settled in writing, and no
   agreement is ever counted as proof.
 - **Its author's intent is not consulted.** Ørlǫg judges only what is written. What its author meant is not in the
   text, so it is never checked and never assumed.
@@ -113,15 +114,21 @@ program. Three claims each evaluate true, every backend agrees, and each rests o
 The court's reading, here (`python -B orl.py court examples/plankton.orl`, first block):
 
 ```
+run COMPLETED
+integrity AGREED (the reference and c99, python, rust)
 §3  We claim that plan equals robot, by computation, given §4.
     channel       computation
-    integrity     AGREED
+    integrity     AGREED (the reference and c99, python, rust)
     evaluation    true in 1 of 1 evaluations
     ratification  not admissible for this channel (R2, R3)
     external_bits none beyond the text
     support       CIRCULAR (in gfp, not in lfp)
     cycle         §3 -> §4 -> §5 -> §3
+    slice         RESOLVED
+    reaches       §1, §2, §3
+    undeclared    UNDECLARED-DEPENDENCY: §1 (a constant): not grounded (R10)
     grounding     UNGROUNDED
+    claim_seal    9c91865fe61255774d777a2bb28e6657b140b7a3780ffcab3dcf4313ffa14e92
 ```
 
 The court computes support as a fixed point:
@@ -143,7 +150,7 @@ checks a layer states an absence, which no run can measure, so it is DECLARED.
 |---|---|---|---|---|
 | the front end: door, parser, type checker, law bytes | all four executions | **nothing.** A defect planted there (every `plus` read as `minus`) slips past all four, which agree | the clean-room twin, whose front end is its own; claims whose certificates refuse a wrong result | the self-test's `independence (MONITORED NEGATIVE …)` row, kept on purpose: the day the front end gains real diversity, it must flip to expect detection |
 | lowering and the three generators | the three backends | **real evidence.** A defect planted there moves all three together against the reference: REFERENCE-DISSENT | the reference, which never lowers. Trust moves to the reference here, it is not spread | the `independence: … shared lowering` row |
-| arithmetic | one definition, written as separate code. In the reference, Fix is exact rational arithmetic, and Float is the host's binary64 arithmetic (`+ − × ÷` and `math.sqrt`, then the NaN made canonical); the runtimes use bit-level code | **method diversity** for Fix. For Float, the reference and the runtimes compute on one host's floating-point hardware, so their agreement there is not an independent derivation. And the reference generated all 20,015 vectors, so alone they define the arithmetic rather than check it | since 2026-10-25, a second derivation that never imports the reference and holds no float (`tests/numeric_oracle.py`, exact rationals only). It reproduces all 9,913 Float lines of the vectors with no difference, among the 20,006 lines it derives (MEASURED on one host). With it come 113 hand-worked cases and two published SHA-256 digests, and three planted mistakes that the reference and its vectors would share are caught. It does not show identity on another host, nor that a runtime checks its floating-point state (flush-to-zero, rounding mode) when it runs: neither is shown | [`evidence/vectors-independent.txt`](evidence/vectors-independent.txt); the `independence: … runtime vectors` row |
+| arithmetic | one definition, written as separate code. In the reference, Fix is exact rational arithmetic, and Float is the host's binary64 arithmetic (`+ − × ÷` and `math.sqrt`, then the NaN made canonical), except SPEC §16's two operations, in exact rationals too; the runtimes use bit-level code | **method diversity** for Fix. For Float, the reference and the runtimes compute on one host's floating-point hardware, so their agreement there is not an independent derivation. And the reference generated all 20,015 vectors, so alone they define the arithmetic rather than check it | since 2026-10-25, a second derivation that never imports the reference and holds no float (`tests/numeric_oracle.py`, exact rationals only). It reproduces all 9,913 Float lines of the vectors with no difference, among the 20,006 lines it derives (MEASURED on one host). With it come 113 hand-worked cases and two published SHA-256 digests, and three planted mistakes that the reference and its vectors would share are caught. It does not show identity on another host. That the C and Rust programs check their floating-point state (rounding mode, flush-to-zero) is shown apart, by the self-test's DH-4 rows since 2026-12-01, and for their entry only: a state changed later is not seen, and the reference and the Python program do not check theirs | [`evidence/vectors-independent.txt`](evidence/vectors-independent.txt); the `independence: … runtime vectors` row |
 | the comparison itself (the arbiter) | everything | **not diversified.** It has produced a false agreement (a lenient receipt check), dissents that were failed builds, and false dissents when runs shared a work folder, all repaired | its own rows and plants | [`evidence/race-after.txt`](evidence/race-after.txt); the arbiter rows |
 | the specification and the authors | everything | **nothing.** One model family wrote every part from one SPEC.md | nothing in this repository (DECLARED, an absence) | Knight & Leveson (1986): independently written versions fail together where a shared specification was misread |
 
@@ -155,45 +162,47 @@ The full table is [DOCTRINE.md](DOCTRINE.md) §1 T11.
 
 Non-circular is not as far as the court goes. A claim is GROUNDED only when it rests on a channel that can carry outside
 information (a certificate, a theorem or the owner), a person has ratified its own seal in a ledger the program cannot
-write, and every claim it is declared to rest on is grounded too. A finite, acyclic tree that bottoms out in the
-program's own computation or an unratified citation reads WELL-FOUNDED but UNGROUNDED: it rests on nothing, and the
-court says so.
+write, every claim it is declared to rest on is grounded too, and its condition reaches no constant or rule that
+nothing names (R10). A finite, acyclic tree that bottoms out in the program's own computation or an unratified
+citation reads WELL-FOUNDED but UNGROUNDED: it rests on nothing, and the court says so. A GROUNDED claim names its
+kind of ground, a certificate, a cited theorem or testimony (R9).
 
 That answers Agrippa's trilemma the only way a closed program can: no regress (claims are finite), circles flagged, and
 the stopping point made explicit and signed. The trusted base is therefore social, not mechanical, and the
-trustworthiness of Ørlǫg's ground is not auditable by reading code. Its limits, in the order they matter: terminals are
-untyped (a checked certificate, a cited theorem and testimony all need the same ratification); there is no inference
-step (every node needs its own signature, which invites rubber-stamping); and only declared support is seen, so until
-a backward slice lands, GROUNDED is a claim about the declared graph, not the real one. [DOCTRINE.md](DOCTRINE.md) §1
-T12 gives each limit with its remedy.
+trustworthiness of Ørlǫg's ground is not auditable by reading code. Its limits, in the order they matter: there is no
+inference step (every node needs its own signature, which invites rubber-stamping); the backward slice shows that what
+a condition can depend on is named, never that a named constant is right, and its own soundness is argued, not proved;
+and there is no observation channel, since programs take no input. [DOCTRINE.md](DOCTRINE.md) §1 T12 gives each limit
+with its remedy.
 
 ## What is shown, and where
 
-All of the following is MEASURED here, on 2026-10-25. The self-test's recorded summary, in
+All of the following is MEASURED here, each on the tree its evidence file was recorded from; the self-test and the
+corpus have grown since, so today's runs print more. The self-test's recorded summary, in
 [`evidence/selftest-run.txt`](evidence/selftest-run.txt), reads `ORLOG SELFTEST 210/210  (backends: python,c99,rust)`.
 Two consecutive runs gave byte-identical output ([`evidence/selftest-run2.txt`](evidence/selftest-run2.txt)). With
 `--backends python` and no compiler, it reads `194/194` ([`evidence/selftest-python-only.txt`](evidence/selftest-python-only.txt)).
 
 | what | evidence |
 |---|---|
-| The corpus gives byte-identical outputs and receipts on the reference and on the Python, C99 and Rust backends. It is 11 programs, among them chaotic float orbits, fixed-point physics, a certified gcd, defeasible rules, Aztec tilings and three spellings of one law | `evidence/selftest-run.txt`, the `corpus` rows |
+| The corpus gives byte-identical outputs and receipts on the reference and on the Python, C99 and Rust backends. It is every program in `examples/`, 11 when this was recorded, among them chaotic float orbits, fixed-point physics, a certified gcd, defeasible rules, Aztec tilings and three spellings of one law | `evidence/selftest-run.txt`, the `corpus` rows |
 | The C99 and Rust runtimes each reproduce all 20,015 conformance vectors generated from the reference (which computes Fix in exact rationals and Float in the host's binary64 arithmetic), at two optimization levels each, with byte-identical output. They were written by separate authors of one model family, each recording that it did not read the other's code. The vectors themselves agree with a second derivation that never imports the reference, and with 113 hand-worked cases | [`evidence/rt_c-vectors-O2.txt`](evidence/rt_c-vectors-O2.txt), [`-O0`](evidence/rt_c-vectors-O0.txt), [`evidence/rt_rs-vectors-O.txt`](evidence/rt_rs-vectors-O.txt), [`-O0`](evidence/rt_rs-vectors-O0.txt), [`evidence/vectors-independent.txt`](evidence/vectors-independent.txt); [`rt_c/NOTES.md`](rt_c/NOTES.md), [`rt_rs/NOTES.md`](rt_rs/NOTES.md) |
 | Three spellings of one program (words, symbols, phrases) give three text seals and one law seal. A byte-mangled copy (BOM, CRLF, curly quotes, NBSP, ×) is repaired to the same law seal, each repair noted | the `spellings` rows |
 | The door repairs typographic variants and notes each repair. It refuses bidi controls, confusable letters in code, ambiguous dashes and bytes that are not UTF-8, and it keeps text literals byte for byte. A second pass over repaired texts changes nothing. (That each repair rule preserves meaning is DECLARED, rule by rule) | the `door` rows |
 | A defect planted in each backend is caught and located at its first divergent event. A defect planted in the reference reads REFERENCE-DISSENT when two or more backends run | the `plant` rows |
-| A later version cannot quietly change what an old text means. 3,361 texts are frozen with their results at commit b4eaf11: every version of every corpus program, the twin's probes, the fixtures and 3,000 mutants. Each must give the same law seal, text seal and reference receipt, or the same refusal, unless the change is declared with its amendment. Every corpus version has the same law seal, text seal and receipt under all four pushed commits. What this gate does not protect (timings, memory, the arbiter, the backends) is listed in [`tests/compat/README.md`](tests/compat/README.md) | [`evidence/compat-check.txt`](evidence/compat-check.txt), [`evidence/compat-history.txt`](evidence/compat-history.txt), [`evidence/seal-audit.txt`](evidence/seal-audit.txt); the `compat` rows |
-| A run that does not finish says so. A backend that did not build is counted neither agreeing nor dissenting, and every claim reads INCOMPLETE. A run past the host's budget of counted operations is STOPPED-BY-HOST at the same operation every time, with no receipt and no refusal. A ledger torn in mid-line is refused whole, LEDGER-BROKEN at its line. A claim whose own evaluation refused partway is named and not held (the court's R8, repaired 2026-10-26: before it, such a claim read GROUNDED over a run refused at it) | the `arbiter`, `host budget`, `ledger` and `court R8` rows; [`evidence/court-r8.txt`](evidence/court-r8.txt) |
-| Parts of the specification are held to the code. Its table of refusal codes equals the set of 43 the front end can raise (the set, not each code's phase or order). The clean-room twin's hand-worked probes are met: 163 from its second round (161 as worked, 2 as settled in SPEC §13) and 128 from its third (125 as worked, 3 as settled in SPEC §14) | the `spec` rows; [`evidence/probes-run.txt`](evidence/probes-run.txt), [`evidence/probes3-run.txt`](evidence/probes3-run.txt) |
+| A later version cannot quietly change what an old text means. 3,361 texts are frozen with their results at commit b4eaf11: every version of every corpus program until then, the twin's probes, the fixtures and 3,000 mutants. Each must give the same law seal, text seal and reference receipt, or the same refusal, unless the change is declared with its amendment; a text refused then and accepted now is an extension, counted and listed without a declaration. Every corpus version has the same law seal, text seal and receipt under all four pushed commits. What this gate does not protect (timings, memory, the arbiter, the backends) is listed in [`tests/compat/README.md`](tests/compat/README.md) | [`evidence/compat-check.txt`](evidence/compat-check.txt), [`evidence/compat-history.txt`](evidence/compat-history.txt), [`evidence/seal-audit.txt`](evidence/seal-audit.txt); the `compat` rows |
+| A run that does not finish says so. A backend that did not build is counted neither agreeing nor dissenting, and every claim reads INCOMPLETE. A run that the check before one of its statements finds past the host's budget of counted operations is STOPPED-BY-HOST, at the same operation every time, with no receipt and no refusal; between two of those checks the budget bounds nothing, however many operations one statement's rules hold. A ledger torn in mid-line is refused whole, LEDGER-BROKEN at its line. A claim whose own evaluation refused partway is named and not held (the court's R8, repaired 2026-10-26: before it, such a claim read GROUNDED over a run refused at it) | the `arbiter`, `host budget`, `ledger` and `court R8` rows; [`evidence/court-r8.txt`](evidence/court-r8.txt) |
+| Parts of the specification are held to the code. Its table of refusal codes equals the set of 43 the front end can raise (the set, not each code's phase or order). The clean-room twin's hand-worked probes are met: 163 from its second round (161 as worked, 2 as settled in SPEC §13) and 128 from its third (125 as worked, 3 as settled in SPEC §14), and 70 from its fourth, on SPEC §17 (all as worked) | the `spec` rows; [`evidence/probes-run.txt`](evidence/probes-run.txt), [`evidence/probes3-run.txt`](evidence/probes3-run.txt), [`evidence/probes4-run.txt`](evidence/probes4-run.txt) |
 | On 20,221 programs (221 seeds and 20,000 mutants), the reference and the twin refuse with the same code or run byte-identically, every time. With the round-3 probes and the E21 fixtures added as seeds (20,353 programs), 47 of 48 disagreements are the three readings settled against the twin in SPEC §14; the 48th timed out and, run again without a limit, gave byte-identical receipts | [`evidence/difftwin-seed1.txt`](evidence/difftwin-seed1.txt), [`evidence/difftwin-seed2.txt`](evidence/difftwin-seed2.txt), [`evidence/difftwin-seed2-timeout.txt`](evidence/difftwin-seed2-timeout.txt) |
-| On two programs, the C backend's memory did not grow with the run. A 16 MiB text rebuilt 5, 20 and 40 times peaks at 58 MiB each time; before red team finding E21 was repaired it peaked at 130, 370 and 691 MiB. A 2,000,000-item list stored 4 and 32 times peaks at 46 MiB both times, where it had peaked at 77 and 505 MiB. (The `memory` row measures smaller versions of both. Flat in general is DECLARED: see below) | [`evidence/e21-memleak-before.txt`](evidence/e21-memleak-before.txt), [`e21-memleak-after.txt`](evidence/e21-memleak-after.txt), [`e21-lists-before.txt`](evidence/e21-lists-before.txt), [`e21-lists-after.txt`](evidence/e21-lists-after.txt), [`e21-lists-rerun.txt`](evidence/e21-lists-rerun.txt) |
+| On two programs, the C backend's memory did not grow with the run. A 16 MiB text rebuilt 5, 20 and 40 times peaks at 58 MiB each time; before red team finding E21 was repaired it peaked at 130, 370 and 691 MiB. A 2,000,000-item list stored 4 and 32 times peaks at 46 MiB both times, where it had peaked at 77 and 505 MiB. (The `memory` row measures smaller versions of both. Flat in general is DECLARED: see below) | [`evidence/e21-memleak-before.txt`](evidence/e21-memleak-before.txt), [`e21-memleak-after.txt`](evidence/e21-memleak-after.txt), [`e21-lists-before.txt`](evidence/e21-lists-before.txt), [`e21-lists-after.txt`](evidence/e21-lists-after.txt), [`e21-lists-rerun.txt`](evidence/e21-lists-rerun.txt); run again: `tests/e21_text_leak.py`, `tests/e21_list_leak.py` |
 | The C backend runs clean under AddressSanitizer on 29 programs, and a store planted to free before it copies is caught | [`evidence/e21-asan.txt`](evidence/e21-asan.txt), [`e21-asan-plant.txt`](evidence/e21-asan-plant.txt) |
 
 Each `plant` row plants a defect and requires the self-test to catch it, so that guard is shown to bite, not merely
 to pass. One plant is declared equivalent (a rewrite that changes nothing), and is never counted as caught.
 
-**Since then (2026-10-27).** The push 95dac79..9de2792 added the open run's research records and their evidence, and
-changed no code: `src/`, `tests/`, `twin/`, `rt_c/`, `rt_rs/`, `vectors/`, `examples/` and `orl.py` are as they were
-at 95dac79. Before its commits, the gate ran on its exact tree (`7a766f5e632564b06841ba5b8bf52c9ed6b7ee02`):
+**After that (2026-10-27).** The push 95dac79..9de2792 added the open run's research records and their evidence, and
+changed no code: `src/`, `tests/`, `twin/`, `rt_c/`, `rt_rs/`, `vectors/`, `examples/` and `orl.py` were then as at
+95dac79. (They have changed since.) Before its commits, the gate ran on its exact tree (`7a766f5e632564b06841ba5b8bf52c9ed6b7ee02`):
 COMPAT-0 HELD over 3,361 texts and `ORLOG SELFTEST 210/210`, MEASURED here and recorded in the message of commit
 9de2792, which names that tree on its `Gated-Tree:` line. No file of the tree holds that run.
 
@@ -208,7 +217,8 @@ COMPAT-0 HELD over 3,361 texts and `ORLOG SELFTEST 210/210`, MEASURED here and r
   executions share ([what agreement measures](#what-agreement-measures)).
 - **That GROUNDED reaches the world.** It reaches a person's ratification of exact bytes, over the support the author
   declared ([where the ground ends](#where-the-ground-ends)).
-- **Time, speed, security.** NOT_MEASURED. A host stop (STOPPED-BY-HOST) is a budget running out, not a verdict.
+- **Time, speed, security.** NOT_MEASURED. A host stop (STOPPED-BY-HOST) is no verdict: a budget, a clock or the
+  memory ran out, or the host did not start a program.
 - **Memory beyond what is measured.** The bound on the C backend's text and list memory comes from the program, not
   from how long it runs (shown above), and it is DECLARED in general. The stack, the code and the host's allocator are
   outside it.
@@ -236,13 +246,18 @@ python -B orl.py run examples/collatz.orl --backends python,c99,rust
 python -B orl.py court examples/plankton.orl
 ```
 
+`run` prints one line for each law, and under it the reason of a refusal, a NOTE where a sentence, a number or a text is
+read otherwise than it may look (three of a kind), and what went wrong on a backend; with `--show` also what the law
+says. `python -B orl.py check FILE` runs nothing: it prints what the door repaired, the seals, and every note, those on
+decimals that are stored rounded too.
+
 ## Read next
 
 - [AGENTS.md](AGENTS.md): the working brief (what to read, never touch, run, and how to write a claim).
 - [STATUS.md](STATUS.md): where the work stands.
 - [DOCTRINE.md](DOCTRINE.md): each stage's theorem, as an adversarial court narrowed it.
-- [SPEC.md](SPEC.md) and [RUNTIME-SPEC.md](RUNTIME-SPEC.md): the language, read with its amendments (§11–§14).
-- [court/RECORD.md](court/RECORD.md): the first court's findings against the design, and their disposition.
+- [SPEC.md](SPEC.md) and [RUNTIME-SPEC.md](RUNTIME-SPEC.md): the language, read with its amendments (§11–§14, §16 and §17).
+- [court/RECORD.md](court/RECORD.md): the court's findings against the design in two rounds, and their disposition.
 - [research/run-1/](research/run-1/): version 1, the open run (a law with a tick block or ports, inputs read once or each tick), as
   research.
   SPEC §15 is drafted there and is not yet part of SPEC.md: each draft is kept as it was, and the highest-numbered
@@ -265,3 +280,5 @@ Verðandi → Ørlǫg.
 ## License
 
 [AGPL-3.0-only](LICENSE): the GNU Affero General Public License, version 3, and no later version.
+One function of the C runtime, `orl_f_scaleb` in [`rt_c/orlog_rt.h`](rt_c/orlog_rt.h), holds text of musl's `scalbn`,
+which is under the MIT licence; its notice stands there.

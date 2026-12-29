@@ -32,6 +32,9 @@ class Compiled:
                                  "the law was sealed %s but now reads %s: it changed after it was sealed"
                                  % (self.prog.seal[0], self.seal_words))
         except OrlogError as e:
+            if self.canon.lead:         # e.line counts the canonical text's lines, which begin after the blank ones
+                e = OrlogError(e.code, e.line, "%s (line %d of the file, which begins with %d blank line%s)" % (
+                    e.msg, e.line + self.canon.lead, self.canon.lead, "" if self.canon.lead == 1 else "s"))
             self.error = e
 
     @property

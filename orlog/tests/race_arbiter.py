@@ -26,10 +26,9 @@ def one(k):
     try:
         a = Arbiter(WD)
         comp, w, ref = a.arbitrate(A if k % 2 else B, "case")
-        if w["build_failed"]:
-            out = "BUILD-FAILED: " + " ".join(w["mismatch_notes"][0]["detail"][:160].split())
-        else:
-            out = w["dissent_kind"]
+        out = w["dissent_kind"]
+        if w["build_failed"] or w["stopped"]:       # with its reason
+            out += ": " + " ".join(w["mismatch_notes"][0]["detail"][:160].split())
     except Exception:
         out = "TRACEBACK " + traceback.format_exc().splitlines()[-1]
     return out, (a.busy_starts if a is not None else 0)

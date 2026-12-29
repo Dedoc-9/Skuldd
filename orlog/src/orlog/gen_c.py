@@ -2,7 +2,7 @@
 import os
 import struct
 
-from .lower import REFUSING
+from .lower import REFUSING, parts
 
 TAGC = {"int": "'I'", "fix": "'X'", "float": "'F'", "bool": "'B'"}
 CTYPE = {"int": "int64_t", "fix": "int64_t", "float": "double", "bool": "int", "text": "orl_text", "u64": "uint64_t"}
@@ -34,6 +34,11 @@ def clit(t, v):
     if t == "text":
         return "orl_t_lit(\"%s\", %du)" % (cstr(v), len(v))
     raise ValueError(t)
+
+
+def cslot(e, v):
+    """A list item as its 64-bit slot, written as a constant (orl_f_bits of a float; a literal is never a NaN)."""
+    return cint(struct.unpack("<q", struct.pack("<d", v))[0] if e == "float" else int(v))
 
 
 def default(t):
@@ -86,6 +91,15 @@ class CGen:
             self.w(d, "orl_ops += 1;")
         elif op == "ops":
             self.w(d, "orl_ops += %d;" % ins[1])
+        elif op == "const" and isinstance(ins[2], tuple):       # a list of written values: a table of its own
+            e, vals = ins[2][1], ins[3]
+            self.w(d, "{")
+            self.w(d + 1, "static const int64_t orl_table[%d] = {" % len(vals))
+            for i in range(0, len(vals), 4):
+                self.w(d + 2, "".join(cslot(e, v) + "," for v in vals[i:i + 4]))
+            self.w(d + 1, "};")
+            self.w(d + 1, "%s = orl_l_from(%du, orl_table);" % (ins[1], len(vals)))
+            self.w(d, "}")
         elif op == "const":
             self.w(d, "%s = %s;" % (ins[1], clit(ins[2], ins[3])))
         elif op == "read":
@@ -304,7 +318,18 @@ class CGen:
             self.emit_fn(f, "static %s %s(uint32_t clause)" % (ctype(f.ret), f.name))
         for c, f in low.procs:
             self.emit_fn(f, "static void %s(void)" % f.name)
-        self.emit_fn(low.main, "static void orl_main(void)")
+        main = parts(low.main)
+        for f in main if len(main) > 1 else ():     # not static: a compiler folds a static function with one caller
+            self.w(0, "void %s(void);" % f.name)    # back into it
+            self.emit_fn(f, "void %s(void)" % f.name)
+        if len(main) > 1:
+            self.w(0, "static void orl_main(void) {")
+            for f in main:
+                self.w(1, "%s();" % f.name)
+            self.w(0, "}")
+            self.w(0, "")
+        else:
+            self.emit_fn(low.main, "static void orl_main(void)")
         self.w(0, "int main(int argc, char **argv) {")
         self.w(1, "orl_init(argc, argv, \"c99\", \"%s\", \"%s\", %du, ORL_CLAIM_CLAUSE);"
                % (comp.law_seal, comp.text_seal, len(claims)))

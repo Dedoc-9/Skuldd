@@ -30,7 +30,7 @@ repository; see below.
   - the Python backend through CPython's `math.frexp` (exact) for the exponent, and CPython's int / int true division
     of the exact rational for the scaling (`rt_py.py` calls no `ldexp` for scaleB; CPython rounds the quotient on
     integers, and any later scaling of it is exact);
-  - C from the bits, by musl's multiplication method;
+  - C from the bits, its scaling by the text of musl's `scalbn` (MIT licence; the notice is in `rt_c/orlog_rt.h`);
   - Rust from the bits, by integer rounding.
 
 ## Evidence in this repository

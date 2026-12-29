@@ -1,0 +1,3 @@
+§1 For each i from 1 to 2, do the following.
+§1.1 Let y be i plus 1.
+§1.2 We claim that y is greater than i, by the certificate of §1.1.

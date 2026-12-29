@@ -91,3 +91,11 @@ arbiter has built keeps its execute bit, a start that finds the file busy is tri
 into its main, whose first parent is the previous pin d1cf4aa. Since d1cf4aa it changes 4 files and adds 3, none
 removed. Each is now its blob at 13790fc, byte for byte, listed with its sha256 before and after in
 `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.
+
+Re-pin 2026-12-28: `orlog/` pinned at commit 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6, tree 6ed48f36aebd3c8e785387b2148fb43b08beb3b3.
+Ørlǫg's commit 8e41c08 is the merge of its pull request #20 (section 17 of its specification: three refusals when a
+text is compiled; one table of what `orl.py` exits with; notes and messages in words) into its main, whose first
+parent is d0c14c9, the merge of its pull request #19 (repairs to the runtimes, the generators, the court and the
+documents), whose first parent is the previous pin 13790fc. Since 13790fc the two change 36 files and add 85, none
+removed. Each is now its blob at 8e41c08, byte for byte, listed with its sha256 before and after in
+`CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.

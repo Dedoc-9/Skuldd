@@ -3662,3 +3662,568 @@ blob at 13790fc. No other file of `orlog/` differs from its pin.
 | `orlog/tests/e21_list_leak.py` | 98a90d634ce5c295c4a1ad017086ebfc74aa066db17fc2ed2f8020b53029ca7c | 6a70469556a297f57f2045cd4d4207429b424e802f12ab78c3fb3c5ebb267013 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
 | `orlog/tests/race_arbiter.py` | 5bfc3ce4eda6dea8a4a23b83221475b2df5e1463d6183d2b49ad8152391476b1 | 70bc7d3e8aa3a08cdea31e66bbe71838ceca0988e32f5ee93ff9e2dcc40bf8f0 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
 | `orlog/tests/selftest.py` | bbe91b80c4457c3c5e9e928c385a603d8d51b019cbf738dfca55f0dfc65bc30d | f5596683ab2fdd32c2eede6e6abc692e3dfac6ae8f0c76cc2dfee966e29830f1 | RE-PIN 13790fc7858395495431e64308388c6f7b1764b2 |
+
+## The CI inventory's lists of named cases (2026-12-28)
+
+Under the owner's ruling SV-3 (a) of 2026-12-28. `tools/ci/inventory.py` refuses some forms in a statement file and in
+the definition files that a statement is read with, and keeps lists of single cases that were looked at and let
+through, each with its reason. The four folders of the next two sections need 41 more such cases. No rule is loosened
+for any other file. Each entry holds for its own file or files: a copied step, a notation and a command word for word;
+a name that two files give to two things, or that hides a library's, by the name only.
+
+- `tools/ci/inventory.py`: the 41 entries, one row more, which refuses an entry that no file of the tree needs, and
+  its own description brought up to these lists;
+- `tools/ci/tests/test_inventory.py` and three lists of predictions (`PREDICTIONS-inventory-39.txt` to
+  `-41.txt`): for each kind of case, a tree in which the entry no longer fits must be refused. The third list predicts
+  four cases again, with one row more each: the first run had shown that they were not predicted right.
+
+What ran, on one host: with the folders in place the inventory held 392 of 392 rows; each of the 53 entries, taken out
+alone, was missed; and all 382 cases of the test came out as predicted (MEASURED). Both files are judge files, so the
+CI judge's digest changes, and the owner sets MK_ANCHOR_CI before the push.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-inventory-39.txt` | c0c9593124baa696362a9328f5f4e1879bf05b707500a8219285164306aa40b1 |
+| `tools/ci/tests/PREDICTIONS-inventory-40.txt` | 0ab788a043227c33e8285391ab5fa1b44429e82521a351eee0ab1ecc2517be27 |
+| `tools/ci/tests/PREDICTIONS-inventory-41.txt` | 5d55d71a2dcabc564af87c10281744a971ac547156e2efebc3cf79064295bcc9 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `tools/ci/inventory.py` | 85f3de26ec6704181968f14e4ff464625156b6d10e84b71d89411b729a4eaec1 | 47ff965458d0f37a8640036002a7d45fa7f4c27902f796cf4281803b382e80ce |
+| `tools/ci/tests/test_inventory.py` | b4be4e77da0362b0d1c16b459c4a1661f36592fec1a82baa2f8f788e20f86d6c | 9920ebd1b3797614e15ee26661fb2aa421698113d1bd9b7bf8bb3fd69bba3d46 |
+
+## 64-bit floating-point arithmetic in 32-bit steps: the folders `sf64`, `sf64f` and `sf64c` (2026-12-28)
+
+Under the owner's rulings OW-2 (a), SV-1 (a), SV-2 (a) and SV-5 (a) of 2026-12-28. Adds three gated folders under
+`kernel/coq/` (tier flocq4). No statement or frozen file of another folder changes.
+
+- `sf64`: models of IEEE 754's add, subtract, multiply, divide, square root, comparison, sign change, absolute value
+  and format conversion, in steps on 32-bit words, and 23 statements about them: on every pattern the steps give what
+  Flocq's operations give, rounded to nearest, ties to even. A NaN that arithmetic, a square root or a conversion
+  gives is one quiet NaN; which NaN a sign change or an absolute value of a NaN gives is not stated;
+- `sf64f`: seven statements; nine published functions, run on those steps, give the same results as on Flocq's
+  operations;
+- `sf64c`: a program of such steps, its text in C, `printed/sfx64.inc`, and three statements: the text is what a
+  printer in Coq gives for the program, byte for byte (SFX_PRINTED); by a meaning of C written down in `SFX_C.v` the
+  program does what the models do (SFX_ALL), and so gives Flocq's results on every 64-bit pattern (SFX_IEEE);
+- in each folder the proofs, the identity check, the gate's configuration, the freeze list and the plants (14, 10 and
+  14); `docs/engineering/SF64.md`: what is proved, how, what it does not show, and earlier work.
+
+The comments of the statement files were written while the work was still private, and some say so ("draft", "Scratch,
+private"). They keep their words, because the owner's sha256 is of the whole file. They also name a header, `sf64.h`,
+written by hand: it is not in this tree, and no statement is about it.
+
+What ran, on one host: the gates of the three folders with `--recheck` held 105 of 105, 381 of 381 and 153 of 153
+(MEASURED). A run before that of `sf64f` had failed one row of 381, because one plant's expected text was wrong; the
+text was corrected and no proof changed. The owner gives the sha256 of each statement file and of each freeze list.
+
+`sf64c` loads one library of Coq, `Coq.Numbers.DecimalString`, that no folder of this tree loaded before, so the first
+run of its gate job is expected to fail at that one library; the next section says why, and what follows.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/SF64.md` | 1081d6207457f61a1b771463cd0b3d1be2c5ac72c225efbe9d2fc2b4f0647d25 |
+| `kernel/coq/sf64/FROZEN4.txt` | 483dd4eca7df952667d31803ad9f46e6bb12b717e85ee8af982e508e7540d4ed |
+| `kernel/coq/sf64/Identity.v` | 70a0a60ff212005ce3dbce4ea01bab83e1eb8f87cbc5c2cab49c258a4b4dedf8 |
+| `kernel/coq/sf64/SFA_Fin.v` | c5980d017b3ccd3d5ded802dcca0c1f8a4eeec58c30bfa98f2bb07c7b50caef3 |
+| `kernel/coq/sf64/SFA_Flocq.v` | b4db30a915517f5c1a9942d6a4e5de068b8fc20439166e7f8cbe262c9d264d4e |
+| `kernel/coq/sf64/SFA_Main.v` | 4886ace1f7f934de216183094a11684efd2438a5d215ec21a86ef72f50a70e7a |
+| `kernel/coq/sf64/SFA_Pack.v` | d5fcfffa048a7a5b624602a17e3a51a79d7778d878a98ac3255c5f2390991d3c |
+| `kernel/coq/sf64/SFA_Pairs.v` | 11b6571dd96e7fbf7dd5629614643b269a606b41fe6f315ffc1a7d565a4f28f2 |
+| `kernel/coq/sf64/SFA_Round.v` | 636a844d4185e402e7ac55d4dce5aa47a573b42bcc927f8341afd3c207d79ac2 |
+| `kernel/coq/sf64/SFA_Sum.v` | 2a0cea0067c841017b4a050b6ece5f23cb33b976994a9924dc7b08ac354034f2 |
+| `kernel/coq/sf64/SFA_Unp.v` | 3465c2e449e8ad35fdd35a5db3553f9b1877d1e7cc10ae88d03e2f54b6b8c7e9 |
+| `kernel/coq/sf64/SFM_Model.v` | d0b9d832220fef6ca76d659b630634bdebae226e9c402e2d4500d294d0a255da |
+| `kernel/coq/sf64/SFM_Proof.v` | ea005d68abcf95bf6b9ce01761ad9081ce7c3480cff6a648e1a34219d717dfb2 |
+| `kernel/coq/sf64/SFM_Statement.v` | e6e6ad27f1e05ab1d4a33290b2e749d2fde525f57400eca542af37173329bc37 |
+| `kernel/coq/sf64/SFM_Words.v` | b918e17cefc2a0a26ad180a4ca3b1ee004c34019f6f53f6f463a6a63d4c78309 |
+| `kernel/coq/sf64/SFP_Proof.v` | c3f0b9ab57370f461f0d6b05b6dc7830f85f272a0f07770a82f8d4ebbfd94691 |
+| `kernel/coq/sf64/SFQ_Div.v` | 3608893b1f4a775b7ecb9abd93521e0a6281d2061d5a7c9f792b4f416477c9dd |
+| `kernel/coq/sf64/SFQ_Model.v` | 5a4c8cf43448958a2b983e65eedf0a35684efff3e8842e3b5f99967dce6e92b1 |
+| `kernel/coq/sf64/SFQ_Out.v` | b9a86ec28439370eaeef835a05ae501140b06815e05acf165cd7e09b987a6814 |
+| `kernel/coq/sf64/SFQ_Proof.v` | 7b9a2fc26a36f64e346d21cc246ff13a942086a8cacee68c2cd29cf0ef107236 |
+| `kernel/coq/sf64/SFQ_Root.v` | b9a6b81b955d40a17e1b1194b918d6a7392daeb362d8d51e30cbb6ef6fef58ff |
+| `kernel/coq/sf64/SFQ_Statement.v` | 8f4d0dd4e189cb1568cc497edf5081a847333b3ca1d5a3d91bb6976c678211c7 |
+| `kernel/coq/sf64/SFQ_Steps.v` | 0a930f4972f6a9423a48a515b8ec492c65b77cde9ccfd15ecbf1521aafb6fa1e |
+| `kernel/coq/sf64/SFR_Real.v` | 94784ddab5f80362fff658854d22446c6693e35e41146cff3c9e5a40d1e3711c |
+| `kernel/coq/sf64/SFR_Two.v` | 3a9552927d640d2b03fa0a08e85144daf4d104b0f3a2ff2ac3f66ee8fa9c0d61 |
+| `kernel/coq/sf64/SFS_Conv.v` | 4200d8c6722c33748db3a8bd1dad5629853ced43c181406b01a6b65dbf7d847e |
+| `kernel/coq/sf64/SFS_Main.v` | c10b0dd17edc26366494e6c15fcbf8a2de292eb18b4521cbdc3f4d1f331cb119 |
+| `kernel/coq/sf64/SFS_Model.v` | c0134f3dd4ad89b31a4bd784d637750e8f0ac8adcb1e18fcbbf6acddaede0bc1 |
+| `kernel/coq/sf64/SFS_Norm.v` | 089fbb099e3c5dbf59656cc8fa469540f04932186bdf203441e65a77d4f4fd44 |
+| `kernel/coq/sf64/SFS_Range.v` | 0833b3417d7e73c5d41366cea7752215127e52e584b253252e93cc150d8b8290 |
+| `kernel/coq/sf64/SFS_Statement.v` | 0b3daf5610b8f4fbe257adb4315de00aba341e28b01c582b959a96ebe7f6d83c |
+| `kernel/coq/sf64/SFS_Vals.v` | 8c99615fb8ac2d09e966a82b2c2047b801188dbde9606a6e6765a26084d21c5e |
+| `kernel/coq/sf64/SFW_Join_Statement.v` | 5cefd290fba188486ac37b27e121277c41cc6e8ea0f56891c521c98410e0a91d |
+| `kernel/coq/sf64/SFW_Model.v` | 58f53a2c8f9f8da72a3a7a7090d95ed8e8ba0e2c66c394bb80312088b5e1d4eb |
+| `kernel/coq/sf64/SFW_Statement.v` | 2d8c0df1c8fbf56cc28ba945152e91096b9e7bd8b18625aeaf1ce2c91f01e5b4 |
+| `kernel/coq/sf64/gate.json` | 9d2423ac15cd0d12fe42c61f161f129fd3e5865abb930f7654d1b8f4f9de1197 |
+| `kernel/coq/sf64/plants/SFA_Main_admitted_64.v` | bf3b66f74d743ccaa6f1f9f8ce9b7a079c0f206009584a54158b1589ed1112cb |
+| `kernel/coq/sf64/plants/SFM_Model_carry_lost.v` | e403d173188bce1aa7e387d3646d732046a246a670f946e7534bc2274d970dfa |
+| `kernel/coq/sf64/plants/SFM_Proof_other_statement.v` | a1e3e5a9432bd043665d1918a0e3442b9b0360aa282483148eacf75acbc911db |
+| `kernel/coq/sf64/plants/SFM_Words_no_step.v` | b278ef7a752e2b2069615e6f1d4fb2a9aae6fbdf8a719005ccb617d34f175353 |
+| `kernel/coq/sf64/plants/SFP_Proof_axiom_count.v` | 4a000f63cbabb571f3f52f774da827032bfc2f5eb2e546fdec5665390fd21ec8 |
+| `kernel/coq/sf64/plants/SFQ_Model_root_place.v` | 740a6ef872a3d13d709266ec9fd682182f002da2d7d21e9a46b43aea00da7b70 |
+| `kernel/coq/sf64/plants/SFQ_Model_turn_less.v` | 61f41435c31ee9fc077eda1b8cbfb8f93c59d43e2602140e073461976061625c |
+| `kernel/coq/sf64/plants/SFQ_Proof_guard.v` | 24780153e81a0350a0fc30bade1cd8cae1cd4e56f314875a7d1747afeaf1ec66 |
+| `kernel/coq/sf64/plants/SFS_Model_order_turned.v` | bedfdbe9a2b0ec4472ddfcf1d97012df12ea45eff72c899070b1d1645b5a5f46 |
+| `kernel/coq/sf64/plants/SFS_Model_sign_set.v` | 68c4c43a1d86203cbd9be9d005c144a04b515b8e96ea9eded184b9984586c86a |
+| `kernel/coq/sf64/plants/SFS_Statement_narrow_any.v` | eeac9ba39023ec91a1d92d2146e27b74fcd44d76cbd3ee38e4d75ae122656979 |
+| `kernel/coq/sf64/plants/SFS_Statement_no_fourth_answer.v` | 94f81af6d592356f9dd7da9778592757b0df201fc0ccfc13347d58ea403e4b8e |
+| `kernel/coq/sf64/plants/SFW_Model_add_no_mark.v` | 8691a4d03fc62f53b739f2ae17174f406edf158bb3d8ef28b50ed6e33d56a203 |
+| `kernel/coq/sf64/plants/SFW_Statement_ties_away.v` | 0cda2e0bcbe10250507d7d94c41332880fafb9c2fbb8b67d328ee15d328ddbab |
+| `kernel/coq/sf64/plants/make_plants.py` | da232abff809db33eb5eed3f15fc7a8d4bee85f30c284cbb43dabfd120ebbd6e |
+| `kernel/coq/sf64c/FROZEN4.txt` | bb0c434ba4be0ec64c027881b0b3b5e11fb4ef6663fc1464269d44489d505ba0 |
+| `kernel/coq/sf64c/Identity.v` | 4ebf69c3150b5210c39344c57bf69563cc72ee7b473e17870abe9c69e0576fec |
+| `kernel/coq/sf64c/SFX_Add.v` | 08833de3e78ac2488f0b6e1d87eedc9430b718338a6b37e3d2e236b5bb28e716 |
+| `kernel/coq/sf64c/SFX_C.v` | c36237ccb657af5189b2bff94f007c1786a32d318e1abc348b8c57153e371d6e |
+| `kernel/coq/sf64c/SFX_File.v` | e94bfa6c4bd15311495ea9d040192bd6f3519d27f603247169950b4cae4fd68c |
+| `kernel/coq/sf64c/SFX_IEEE.v` | ef0bfc2da5c4cfeb3a4ee5b0037786a0cbd57d78c4478355d937b586c230d837 |
+| `kernel/coq/sf64c/SFX_IEEE_Statement.v` | ead65ebcfff658832e25cdb2918a7d328fba71d093e0df9701329c1f1999d6b9 |
+| `kernel/coq/sf64c/SFX_Loops.v` | 0afcef64659d78f6d249165d470d3819ffc9fe4c044e79e97cc3be7a6d4f00d2 |
+| `kernel/coq/sf64c/SFX_Low.v` | 4db635a21a487291ed37167e547feab49b21500aa7392cda8684ea084475af50 |
+| `kernel/coq/sf64c/SFX_Mid.v` | 6ef169d7c0f1aadb6bde0c281440f25e3c5a8088381dea3b9da0a7e2d2f5fa2f |
+| `kernel/coq/sf64c/SFX_Mul.v` | 28edc939257329b00789865f129f1267ddfdaed802712a8356b79b4f12dc3fd3 |
+| `kernel/coq/sf64c/SFX_Pack.v` | d7078bb70f082b2016a5331fa09124dad14a94ddf126589c04ed675b3cbb024f |
+| `kernel/coq/sf64c/SFX_Proof.v` | 9c74013ba95ee69aa3e0ef83661f2e2466ce9d11dc12b3309468ed18b0f6d153 |
+| `kernel/coq/sf64c/SFX_Sem.v` | bafb00ca8906edd46e1e376e7a42e90373b253562c924d12013d484a73c88465 |
+| `kernel/coq/sf64c/SFX_Statement.v` | f620361c9b481fed120cb3c104a0691d2cb85cadb7100e3f7b60bff1a46bca9e |
+| `kernel/coq/sf64c/SFX_Steps.v` | d4ecdce0a1e9958984d24a0d75428e6e41ac9f205eadeeb82f62d7a91bed5e76 |
+| `kernel/coq/sf64c/SFX_Sum.v` | 82a9db825bd4d2187e7d283eddbf34b860855dcbb191c32a00d26b3f4a223a4a |
+| `kernel/coq/sf64c/gate.json` | bef2ca6fa2fbcf5bc1c39b6902070328a6dd694c3104b0fe0dc6a9928ba7d61a |
+| `kernel/coq/sf64c/gen/text.py` | 5850bbdc4a243d283bc7fabd83cd68a70fec58815129db4af40ba5d835bf2150 |
+| `kernel/coq/sf64c/plants/SFX_Add_borrow_lost.v` | d69119c88dec0afbce38d2f1146ff41e59dde153c95620eb21a84085aee8f2c6 |
+| `kernel/coq/sf64c/plants/SFX_C_minus_printed.v` | 21c4d844792e43398d516bb2aebfd5fe38b49c86dcd3fd2bb59a8baa4c75916b |
+| `kernel/coq/sf64c/plants/SFX_C_shift_meant.v` | 07ad697c26d0f98ccb475817207ff89bcfa1132d23e31e622acb6da08897b654 |
+| `kernel/coq/sf64c/plants/SFX_File_file_byte.v` | 16e017438ad64c43527b8b7ef7cada941a0826e5ebb374f644796de1c1126005 |
+| `kernel/coq/sf64c/plants/SFX_IEEE_Statement_high_word_first.v` | bbd0f15ccd025aa5193ba96f1966afb69a26127c73759c8ec6cda10df12145d5 |
+| `kernel/coq/sf64c/plants/SFX_IEEE_Statement_sum_for_less.v` | 2d11783932216be09958fdfd217b3c482dc59d64ba873d63d118140ec171195c |
+| `kernel/coq/sf64c/plants/SFX_IEEE_axiom_words.v` | 13976e6455d84e6d100449f70da20cb0129470d8969bc4e5140cde123b43c488 |
+| `kernel/coq/sf64c/plants/SFX_IEEE_other_statement.v` | 2658d7b9e833156dd875af04d6e63e09ef4c3911b147b795cdd113b073b043bb |
+| `kernel/coq/sf64c/plants/SFX_Loops_no_step.v` | 9f0ed237f69f48ba89fb0c913d02019f4fa0ae25088388df1a77a0613ed19acf |
+| `kernel/coq/sf64c/plants/SFX_Proof_admitted_all.v` | 08f51a95976ffc04298db34c1e0f7a80e582e52914e99ad0de0733c8160f2d68 |
+| `kernel/coq/sf64c/plants/SFX_Proof_guard.v` | 3b549cb5db02b0d6ce522f19c4cab5535c3a1f95dc416f2ee645256c00acb7d6 |
+| `kernel/coq/sf64c/plants/SFX_Statement_any_low_word.v` | 9a8a9102d04d011566cd3589c37f28b0a8e4351171bf375c48725f558a719416 |
+| `kernel/coq/sf64c/plants/SFX_Steps_sign_set.v` | 579e5a1487da8d254a90554446be79a2fbb22b1c1fa31b150e5137c46ced946d |
+| `kernel/coq/sf64c/plants/SFX_Steps_turn_less.v` | 8c311ae0946cd98bb42c0e567f22b2026b9fae11dd186cf58feb61b872a8386f |
+| `kernel/coq/sf64c/plants/make_plants.py` | fdc30e957573ab3ffdf7f333394d0447946fc03c9fb0a9b11ad5ba863735ca7e |
+| `kernel/coq/sf64c/printed/sfx64.inc` | e3e9e0520cba18f12357e524f91ddb829eb104863759135f825c7461e2d9d257 |
+| `kernel/coq/sf64f/FROZEN4.txt` | 8ab95384d725590685ae5e5b2966c9ac6f319719da23925e40b95f248c0d117e |
+| `kernel/coq/sf64f/Identity.v` | 95e37869944cf45cec8f0c525adc827df7f4c367fc629f242b8bb03ef4e29c44 |
+| `kernel/coq/sf64f/SFC_Carry.v` | 8d0e89c48f9af5ac880f58301a66eac3993b28587758f3a90ea8089a7a49eb5f |
+| `kernel/coq/sf64f/SFC_Model.v` | 4f711e1884d69ab35aca6f71e259649ec41b9d74bc501fcd94809aad6999f956 |
+| `kernel/coq/sf64f/SFC_Proof.v` | 8ebeaea3a9601c6d69f2dbe863b53ac6d1e3c4ef0071d2aa435156ef0dbfb800 |
+| `kernel/coq/sf64f/SFC_Round.v` | d2d108f91b632837887211f546360af69e8b2cd4f391c38771df9c87ef4410dc |
+| `kernel/coq/sf64f/SFC_Statement.v` | f37c57eef3a7bf412ba1b39a67aa7554bde93f56915a54e20312f2f65be6f315 |
+| `kernel/coq/sf64f/gate.json` | 234465ea1ceff56b7755bbdcb3e16469e4711c6b417444dfce3522ea4defae36 |
+| `kernel/coq/sf64f/plants/SFC_Carry_eleven_squares.v` | 08c9fc8dcc2929893cd016ecadd9666fa87426d7607962f1a1757283d3b5221c |
+| `kernel/coq/sf64f/plants/SFC_Carry_other_statement.v` | 1b4bc3515fc4bdfc5584faebf7f21caadcad04e52d84abcaa19cdedaa6007635 |
+| `kernel/coq/sf64f/plants/SFC_Model_at_most.v` | 21a5dd84a1723cc4fe84ef47151542879c409a400f46a4f8bc3211b85d23f275 |
+| `kernel/coq/sf64f/plants/SFC_Model_ends_cut.v` | 201b62afedea64c907e0bc39813fbb2b40c6cf1fb0cd03e9d15d534fec7944f6 |
+| `kernel/coq/sf64f/plants/SFC_Model_sign_lost.v` | a398b9f6f54a602055ad9f64d497ba944d670cb9a5e9ec3e576a7354e3183edb |
+| `kernel/coq/sf64f/plants/SFC_Proof_admitted_path.v` | 1456d895a3a5ab1a0570c85a52a306467c9134de05eb822fe76d9c9cd486d285 |
+| `kernel/coq/sf64f/plants/SFC_Proof_axiom_match.v` | 3795049d9cb46e2173c15d15edd3a4beb605083731c0f978974304ae6e590007 |
+| `kernel/coq/sf64f/plants/SFC_Proof_guard.v` | a262903e51ede8fedc2d726035e4bf505ebab8120d35a84601ddb7212925a245 |
+| `kernel/coq/sf64f/plants/SFC_Statement_any_record.v` | 53d73916d8538684a47bd3caa79b354415255c249577b904a0353f25f0a7b42e |
+| `kernel/coq/sf64f/plants/SFC_Statement_round_turned.v` | 8c675dc0d79614ff1062c0eaeee200a5ffa43631951a6d32c79c389775af8317 |
+| `kernel/coq/sf64f/plants/make_plants.py` | e82284b7ecd16605df140b378f3687c7297d87d9a7aa7289718becfdf6ed41d4 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+
+## A 128-bit product's upper half, printed in four languages: the folder `kernel/coq/mulhi128` (2026-12-28)
+
+Under the owner's rulings OW-2 (a), PF-6 (a), SV-2 (a) and SV-4 (a). Adds one gated folder (tier noaxiom).
+
+- a small language of programs on 32-bit words (`PC_W32_Contract.v`), with printers in Coq that write a program as C,
+  Rust, Python and Ørlǫg, and meanings of the four languages, written down as far as the printed texts use them;
+- one program of 376 instructions and its four texts (`printed/`); `MULHI128_Statement.v`: the program does the steps
+  of the function `crql_mulhi` of `kernel/coq/sincos32c/crql.h`, as a model in Coq has them; the steps give the upper
+  half of the product of two 128-bit numbers; the printers give the four files, byte for byte; and each text
+  (of the Ørlǫg text, its procedure), by its meaning, gives on every sixteen 32-bit words what the program gives;
+- the proofs, the identity check, the gate's configuration, the freeze list `FROZEN5.txt` and fifteen plants;
+  `docs/engineering/MULHI128.md`: what is proved, how, what it does not show, and earlier work.
+
+What ran, on one host: the folder's gate with `--recheck` held 110 of 110 (MEASURED). A run before it held as well, but
+two of its plants were then found to change nothing that the program gives, by running them; they were replaced by two
+that do, and the gate ran again. No statement and no proof changed. The comments of `PC_Mulhi_Statement.v` still say
+"draft 2" and "Scratch": they keep their words, because the owner's sha256 is of the whole file.
+
+The folder loads one library of Coq, `Coq.Vectors.Fin`, that no folder of this tree loaded before, as `sf64c` does with
+`Coq.Numbers.DecimalString`. The sha256 of a library as CI's image builds it can only be read from a CI run, so neither
+is in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` yet: the first run of these two folders' gate jobs is expected to fail,
+each at its one library, and the two lines are added in a commit of their own (rulings SV-6 (a) and SV-7 (a), as LS-3
+(a) of 2026-12-05 did it before).
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/MULHI128.md` | 850a6729bc81ea0847e87fe4f682de0c4e4e23eb0c18ba7732443ae656c359c4 |
+| `kernel/coq/mulhi128/FROZEN5.txt` | 8c4211fa59463acc12c47781f287e12785c37b731b97cfbd1a2113729e5ca82c |
+| `kernel/coq/mulhi128/Identity.v` | 323acfcb6cdf39893d82fa9d8f93ce5215f9d320f5900281f2dd8719b2dc80ef |
+| `kernel/coq/mulhi128/MULHI128_Proof.v` | 5e207a4a6675d7555fd7cdb771d14b81a2d467dc9e88c72df6470f1e5894bd75 |
+| `kernel/coq/mulhi128/MULHI128_Statement.v` | e3f79ad0a6369b00e9714afe6848afda266db63c16b89963d0a18dec5675155d |
+| `kernel/coq/mulhi128/PC_Back.v` | f90d348717204013173b03eb97b65d242fac21e87578699a9ea92d56f2e67b0f |
+| `kernel/coq/mulhi128/PC_Back_C.v` | 0d2c2e20aa2a9c2037b531100ceeaf31e51a1e4176fec3b90a077cb48e181083 |
+| `kernel/coq/mulhi128/PC_Back_L.v` | 5e6d2b523d19f5a46e2efcfbfa0cbfe16f329b1b5e4698dd965738a49c5c32b6 |
+| `kernel/coq/mulhi128/PC_Back_RP.v` | 15eec54d16cacfa3ba4d81394456d4610ec36f37555332307a8e754c21b46fa0 |
+| `kernel/coq/mulhi128/PC_Check.v` | 8bc759079bf5720de243e9b7e1910cd17ac30f65a91ae14af1255e4ff36a029e |
+| `kernel/coq/mulhi128/PC_File_c.v` | 48a17f2daa0fe671d8bcddac3d25df617c277d5708176168add276b7883909f7 |
+| `kernel/coq/mulhi128/PC_File_orl.v` | 3d71f3b96d6eb15c3e1f612587496e87173016fa9decc8b01381ab7226773e6c |
+| `kernel/coq/mulhi128/PC_File_py.v` | 43e7ecd399135f34d657e13561d5445b23644772d6490da18799320ad5087e9a |
+| `kernel/coq/mulhi128/PC_File_rs.v` | 7613ba764f8e741d4911c19d70a661f10c090bc2d189e03d8a17bb2b93390251 |
+| `kernel/coq/mulhi128/PC_File_w32.v` | 71b72cf3ae3bbc5bbe511b2444dadf1c8e9aef11698943b9b158d2e8e57f43fe |
+| `kernel/coq/mulhi128/PC_Mulhi_Cut.v` | 994b1361834970a3e1799709ce811000701b48c9a62d66e91763d6bb8e8948a6 |
+| `kernel/coq/mulhi128/PC_Mulhi_Kernel.v` | 9fb54d499d756df3698246dbc1bc8efa036b9fa5f5e7cbe8dabf3566acecb640 |
+| `kernel/coq/mulhi128/PC_Mulhi_Statement.v` | 228775ba5727abc39e1814ee5305b773b0d39002e64351e9ba9c987d1cc3c5f0 |
+| `kernel/coq/mulhi128/PC_Mulhi_Steps.v` | 2fd1471f1aa1e676e83e4a7dc875f497696b7dcdf2eea18ac2cbe48678749fd0 |
+| `kernel/coq/mulhi128/PC_Print.v` | 665d158a368bed03030ff624cf2ff996c2dedaaf40b1401208622b9d59eab3b4 |
+| `kernel/coq/mulhi128/PC_Print_Law2.v` | c2ca64cdc5201f10aad0b2675ca8f29163cfdc9190fb56f150a90d07e3f32e08 |
+| `kernel/coq/mulhi128/PC_Program.v` | f853b87a250f25474a0504b190f54582c4bc06790f1883197c7a87f2b3e401ce |
+| `kernel/coq/mulhi128/PC_Read.v` | c98b37fa056a96626734523eefa1dde1fbda79139e37fe2cf6be7e4c3df6e00d |
+| `kernel/coq/mulhi128/PC_Read_C.v` | ed77f804bc5178fdfaac686a43232383bb252b51321a7d1303bb4af081c3013e |
+| `kernel/coq/mulhi128/PC_Read_L.v` | 97467b553f2c6cd6eaf6ef60c6473cdc71e67af763e5a729a049512bc3d02255 |
+| `kernel/coq/mulhi128/PC_Read_RP.v` | c253a22c3a7efc3fd10200c23b588a0565d6b0c1446f5aac6e867f0a71189a06 |
+| `kernel/coq/mulhi128/PC_Sym.v` | 77da303e809be35ff2dbcc31c04577a334f6de2857390ed5fa2729941fce9e12 |
+| `kernel/coq/mulhi128/PC_W32_Contract.v` | c1ec02e3ac56427f772606a91f3424c4bc41f4840cce05b49eb62d5744bb6830 |
+| `kernel/coq/mulhi128/PC_W32_Unfold.v` | 90c30eea76af9468f5a4c5bf93b81f0eb0f852870f98883a156cf680544165a5 |
+| `kernel/coq/mulhi128/PC_W32_Words.v` | 1dac48a3c297a441263974baf2644f52a84f45979631d9f4fc88ae11affb0987 |
+| `kernel/coq/mulhi128/gate.json` | 29d024dd213ce6bdf53405298ecfd10c89baf61845d793f3222e0f925394b9e7 |
+| `kernel/coq/mulhi128/gen/texts.py` | a0ff1ee7d465bd0bb7742efa2f6b87aff54b5c47787b956802e13dca7f1dbf3e |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | 56e9ab849e20fcb023ba7365324686f5d5080e0674ca595321b9ebc263c9d616 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | ef2b18de3ec0fbe63263f1771231bf193bcd931165db01aa1d9b3fe1aa254553 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 8e936257e6a1eecd3b3c7b6f0dacd09fbfd720df253d890c9892b41a92bf9266 |
+| `kernel/coq/mulhi128/plants/MULHI128_Statement_any_words.v` | bd4bfeef645d0ce85ca27f37e643a3846a761eaafc7196bf8777b6cf6e94b7c0 |
+| `kernel/coq/mulhi128/plants/PC_File_rs_file_byte.v` | bf8ece74f3957f9cdbbf0018dc8481496c6931494ecd839b775d37500e845c1a |
+| `kernel/coq/mulhi128/plants/PC_Mulhi_Cut_no_step.v` | bb8d9bafba472cf221b4b9539c25c5d5c2cc57ca63fddf7db961f3a0d55db254 |
+| `kernel/coq/mulhi128/plants/PC_Mulhi_Statement_half_too_low.v` | 097ec960e2d8d220a55e9b26348c5d683fb6c1f5679bb13885bf1a6592904af6 |
+| `kernel/coq/mulhi128/plants/PC_Mulhi_Steps_guard.v` | 38d44679a510d06baa16812056b6afa5a9b42dc16afcbcbf478b2a6faae41d27 |
+| `kernel/coq/mulhi128/plants/PC_Print_minus_printed.v` | 667deb5fd4c7515b5fb3878515c713516e141a26b35456627757340f794281e5 |
+| `kernel/coq/mulhi128/plants/PC_Program_half_kept.v` | b17e967bb2123a478cbf0aaa5aa56c11768ad0e8d7b3f13e4b29468c88ea5f8b |
+| `kernel/coq/mulhi128/plants/PC_Program_head_digit.v` | 89114259bafa52153cda68b4ff684ed4fe4672ab1ee12a82891b9b92137eef8d |
+| `kernel/coq/mulhi128/plants/PC_Program_shift_less.v` | 649b092612db8855453aef80f60061d40107839eaa34052234a0260d8988980a |
+| `kernel/coq/mulhi128/plants/PC_Program_sum_place.v` | fe471167d2aad18ef4b4eb219f92e7fe2d7751ecc746e7661d5b2455cbba0cde |
+| `kernel/coq/mulhi128/plants/PC_Read_C_shift_meant.v` | c2b2e5f39a31e45a08891ab0e84c325f537ecbfe4d62cca966d5fd753da96bc9 |
+| `kernel/coq/mulhi128/plants/PC_Read_L_product_meant.v` | 4699b2d10c74ca3287484124e739a3e8131b56879d7972d8cfd48e6cd672b98d |
+| `kernel/coq/mulhi128/plants/make_plants.py` | eaa17103ecdc5c4fde2dee8365ea71057ea42e98f505370ae9881438b788d62f |
+| `kernel/coq/mulhi128/printed/pc_s1_1.c.txt` | dacd181f745132c75020305430730354af444699dfd5aa59218f95f4ebdd4452 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.orl.txt` | 7ec4f313874e8e80972d6ee21b620fc70135d1cfedf284a54954af5425933b10 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.py.txt` | 5bc32034763c285936ce04c4cf292e39480cf936a0236a07658030bfe108d733 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.rs.txt` | 8b86b56fa3c275fa99c196f00bf84951676645d8cee84ae6b41fada7dd2b6847 |
+| `kernel/coq/mulhi128/printed/pc_s1_1.w32.txt` | 848b3a4dadb27817f9a6cb43ea1ce7005f3bcfaf52658d30d29f3af2084b6068 |
+| `kernel/coq/mulhi128/printed/rows.txt` | 3667aa34f55bcaae8947a4ef90aaa35e362fe8fad9c0cc275ce306cdf28b5aaf |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+
+## A test of the program texts that Coq printed: `demo/printed` (2026-12-28)
+
+- `demo/printed/`: `check_printed.py` builds `kernel/coq/sf64c/printed/sfx64.inc` and the C, Rust and Python texts of
+  `kernel/coq/mulhi128/printed/`, runs them, and compares what they give with the computer's own 64-bit arithmetic and
+  with Python's whole numbers. Five planted faults must be seen, and a sixth, in the Rust
+  text, where rustc is named. The two C programs refuse to build where `int` has another width than 32 bits;
+- `.github/workflows/mathkernel-linux.yml`: one step more in the job `dxmc`, which runs this with GCC and clang on
+  x86-64 and arm64 and holds the sha256 of its three files.
+
+What ran, on one host: 16 of 16 rows on Windows with clang and rustc, and 20 of 20 in a Linux container with GCC,
+clang and rustc (MEASURED). It is a test on some inputs and no proof: what is proved of the texts stands in the two
+folders. The workflow is a judge file. The step has not run on GitHub yet (NOT_MEASURED).
+
+| New file | sha256 |
+|---|---|
+| `demo/printed/README.md` | 22bd69c9d983ba50e8a0fed692ca8174b16027ea474eadbafb21c9e76c0b1a38 |
+| `demo/printed/check_printed.py` | 1e47075dc1c4684e6b0188eee5c9e232de72c73208b54effec868d727980f42d |
+| `demo/printed/mulhi128.c` | d72280e13d1f46e8f17162d7233ed5fbbe735dc76972f4336375dba8970d2567 |
+| `demo/printed/mulhi128.rs` | 7e3874cdfe38de88a1ff290b047cde8c07f0e2c8c4992171725f837844aaada2 |
+| `demo/printed/sfx64.c` | 55564af483687439012744389b43bbaabbfa82be33443bbbf5cf3275970d524d |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.github/workflows/mathkernel-linux.yml` | 23921f7a67781c191068ab32dfbcac4a3289492ee64b1bce4b8a8421db816739 | 5e0edb046263da81945160f32887117931aec8f091e68c5f8873cf3d52d1ae87 |
+
+## Plain examples for two more statement files (2026-12-28)
+
+- `kernel/records/examples/Ex_SFX_IEEE.v` and `Ex_MULHI128.v`: facts about written-out numbers, which Coq derives from
+  the statements of `sf64c` and `mulhi128` alone, such as 0.1 + 0.2 = 0.30000000000000004; `EXAMPLES.md`: the same in
+  words; `plants.json`: 17 wrong statements and three wrong numbers, which must be refused, and why eight other
+  statement files have no example of their own yet;
+- `check_examples.py` there: it refused every file of definitions that holds the word `Declare`; now `Declare Scope`,
+  which only names a set of notations, passes, and every other form is refused as before;
+- `console-3.txt`: a whole run; `tools/ci/EXAMPLES.txt`: the two files, so that CI compiles them on every push.
+
+What ran, on one host: the examples' own check, 656 facts and 833 of 833 rows; and CI's own check of the same files,
+39 of 39 rows (MEASURED).
+
+| New file | sha256 |
+|---|---|
+| `kernel/hardening/runs/check_examples-run5-console.txt` | df9c71c1927e0a4def10abef961cd68daaef01be63b9e6a89e11e6eceaff988f |
+| `kernel/records/examples/Ex_MULHI128.v` | ea21cf79a1d626efb39c43527507858fbab4603b4895c20959d92eef7a31de18 |
+| `kernel/records/examples/Ex_SFX_IEEE.v` | c2e0e2707b9b147133e436a3079992e16d1763742bc1b04c7b5a0627a9e37286 |
+| `kernel/records/examples/console-3.txt` | 0fedcfded38064529f6d44426be3af186ef64f1a0d4845872a4acb0284c63ff3 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `kernel/records/examples/EXAMPLES.md` | 56fbc4274d91f3b24c6ea2d4aa97f0cb7e1a26f158797999136331fbef9978e5 | ea7d47a6f9652406902db0101c9e549a56fd29617b76d0a78a153b2f7c99e21f |
+| `kernel/records/examples/SHA256.txt` | 3ff419e29a07089d1fd0252423ae523db48a402882c8d7cbd48588fbfb7a982e | 762decb329044e4273865d98920be123cdf894af1c2936d81da6b4b948360713 |
+| `kernel/records/examples/check_examples.py` | 8206fb387610807b8818d519cbed86089622e34614418fb53e7ecba71072cfde | 2ab695afd7a7d6681e10ac5db61da38cf3687ef36cb43b31098dc31695505e49 |
+| `kernel/records/examples/plants.json` | c2bcedcfe9f16ab1128d125753253d35e8ebfdf96891f4673c88974373d2a910 | bb4e5e5fcc5e65cc7523e245bb820a595cfeb5f0fbef11c111713ee224af37a2 |
+| `tools/ci/EXAMPLES.txt` | cf0a9950cd45bb459f3dafb7fe186fbc8730c1dc6f532afb666c83b9a8f7e940 | 2818b44076f4560e1e90e1b88b79abe469814e4dd4ecc34ac1af247490b1a5a9 |
+
+## The rows of the four new folders in the tree's documents (2026-12-28)
+
+`sf64`, `sf64f`, `sf64c` and `mulhi128` get their places in the documents that every gated folder stands in.
+
+- `THEOREMS.md`: the counts, the run and the statements of each; `README.md`: what each statement says, in words, the
+  files, and earlier work by others; `BOUNDARIES.md`: seven new rows, B163 to B169, on what is not covered: a compiler,
+  a processor, exception flags, other rounding modes, and time;
+- `kernel/coq/ANCHORS.md`: four rows; `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the 53 planted
+  copies, and why each is refused;
+- `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `kernel/notes/LIMITATIONS.md`: the same results and
+  limits in their words; older sentences there, in `README.md` and in `BOUNDARIES.md` said that no statement speaks of a
+  program's text and that one printer exists: they now name `sf64c` and `mulhi128`;
+- `kernel/records/INDEX.md`: the examples' new console; `tools/ci/tests/`: the predictions for the log check on a tree
+  with these folders;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: the new step, and main's run of 2026-12-28, in which the gates of
+  `rsqrt32cr` and `raise32` and the examples of these two folders held on GitHub.
+
+Several sentences spoke of "all" planted copies and gave the number of the first 33 folders, 359, though two folders had
+come since. They now say which folders they are about. What agents found by reading the copies one by one is said of
+those 359 only.
+
+What ran, on one host: `tools/ci/check_boundaries.py` 9 of 9 rows, `tools/check_manifests.py` 16 of 16 and
+`tools/ci/inventory.py` 392 of 392 (MEASURED). `AGENTS.md` names the two lists of names that two statement files may
+share. `THEOREMS.md`, `BOUNDARIES.md`, `ANCHORS.md`, `PLANT-REASONS.tsv` and the files of `tools/ci/tests/` are judge
+files.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-22.txt` | f9e7bd81f0dd0d1565306e51f8b99b5e1fd0b061449ef730a94c1fac8df2cde6 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 1f4811139a6e785799fa6d88f6da38cd5d181a01f1a12b759c7815ef583e396e | c7038c853d29857fa6557fb75c25d79b82837238ef95715279604fa9fea45268 |
+| `BOUNDARIES.md` | e1344259ab5f2508bcbb6e3325f600e08f33a71b62dfe946fd79fcfd648f32b1 | aeb47c777b18657f505ee823e82c085a2b97cb922df4c9793c28cc0fd74ef48d |
+| `README.md` | 840f7c5332720ac17db87eb0e82919180645d40c77ab6180f21b89db793f9ce3 | f66a3593e35cfa5854a949f58bda5cee1a3cb652cd45d012aa25c19fb0c39306 |
+| `THEOREMS.md` | fafddd7f12f8b0d516d1db1e2159c2524b0832f11c19d811f7443718cc07ae9e | b5e4fe136871fcafada247c08f7a1e8b2aa22b479c62484a4af38def19d31000 |
+| `docs/GUARANTEES-LEDGER.md` | f611e8d341cd25b14a786a9d8191be1b8fe307c7bf21bc28388aaae6cbeb85e9 | d46d5d899a370710f2eceab1840bcbc55576de329cb77474c621b9b4c0cfc810 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 52612d0d6056fbd9f3eb3c1fe2ee7178ba4edcb6faf4aa412e0b4725c749bb3c | c66771768f398a94037e6998f063ed30431b353618affde33ed99f82c4640b99 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | f836cd8f7934c35a1627f1b3ae11fc5f76dac31f892c8c04c80f4e1aeea4551f | 87d4df3820593e27b5cc487a81761d3d90af7e57d506dd5e1befecca081cb4cc |
+| `kernel/coq/ANCHORS.md` | a6efcf42c9f8d4d4461c5d85eb6f7edf5ccde1822914fb7f7fb1584fba81b85a | a571c152a290afbae3255e35efc5489ffd4a5d19ada6966cb2b415173cbb7528 |
+| `kernel/coq/PLANT-REASONS.tsv` | 86ab6f594e96629b5f4451181eac2a50f9295514356d087210e15850c2127006 | 85248825c8ab2366f9df5806f230dfc12425d31cc521df63bfe4d7377bf6c012 |
+| `kernel/notes/LIMITATIONS.md` | 0e139152b85c4de19c3ede063087fcf808f18403b863d101739a87fc09ca9f7b | 1b3080f8cb10a4869ce1ba994788b62f624ee565ae2ad57f7ca1fa786ed9f123 |
+| `kernel/records/INDEX.md` | 744375599a2be91014e0554785a855a31a569c971bf10e2a30aa1039142d3194 | 0e2ca62a635a888dd1dbd636ba9579b5a2fdf029e8acb81c125a992bdbb35853 |
+| `tools/ci/tests/test_check_gate_log.py` | 6c0baec07aa9acac7639c3c97b7c4a90f6da1c690804f3a177ae4b99bff62db0 | 492e18bc2091ed159be2515a2b9aef1915e4d11f40dc30949a64414db9161871 |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit 8e41c08, the merge of its pull request #20 (2026-12-28)
+
+`orlog/` is now pinned at Ørlǫg's commit 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 (tree
+6ed48f36aebd3c8e785387b2148fb43b08beb3b3), as the dated note in `PROVENANCE.md` says. The commit follows the previous
+pin 13790fc by two merges, of the pull requests #19 and #20, and `orlog/` is now its tree, byte for byte: 36 files
+changed, 85 added, none removed, every file with mode 100644. Of the 85, 73 are probes of the twin's fourth round. The
+language gains three refusals when a text is compiled (`orlog/SPEC.md`, section 17); the reference, the three
+generators, the runtimes, the arbiter and the court change. No test of Ørlǫg ran in this tree for this commit; the
+consoles that came with the two are `orlog/evidence/probes4-first-run.txt` and `orlog/evidence/probes4-run.txt`.
+
+Row B100 of `BOUNDARIES.md` says that the drift check held on this pin here and has not run on GitHub yet;
+`kernel/records/rayline7/README.md` says that the law of the ray line has not run again since.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | aeb47c777b18657f505ee823e82c085a2b97cb922df4c9793c28cc0fd74ef48d | 60ee03e98d851f1936b1085b4e8a0594722935d1657300f1a1625d4f6e906b82 |
+| `PROVENANCE.md` | 0d18220b6c3aa83feeaa0c2dc85d7fced16f6b7667bd36015a7cb07f18354e61 | 9f7778398234710d87789808ea5a71dcf997abae1475f9867f1b3e04babdee53 |
+| `kernel/records/rayline7/README.md` | 5d34d5cd90f490f77f9a5975f49acf2f37591e5f4495a9049fcbc916534b38f6 | ec8998a0b1a7866eadf7a24c9e0f5cf3d9f8d070c88bc993181e5a86cf31ecf8 |
+
+## Drift classification (the re-pin of `orlog/` to 8e41c08) (2026-12-28)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to 8e41c08
+changes or adds is a RE-PIN row: before is the file here before the re-pin (`absent` for an added file), after its
+blob at 8e41c08. No other file of `orlog/` differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/.gitignore` | b340000c4564071ad7dd9448d8f2afa565c3c27d71f52b7edcf1e19b6c15b5ae | 6064f14a5ec60ea66104798519315e86fa32bd777c3a969c2732a0ee77e12444 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/AGENTS.md` | 3ff4716a6a928c5888aee403e9666d594bb163bdb09ea9950067ae6b1f427622 | 00b2c5f3c2acf6ec4bdd87797e75e969b480228b1409ef247b032e16cf869144 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/DOCTRINE.md` | c183d309180c3c20a4020a5a09b8e347dd1adc0e1bd7f0c4a54265940e84227b | a3d4252f9c9af054bb94c32d13abee72ded8980f6e1d60a50efb33fc46bd58b6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/ERRATA.md` | 0a1a90606cb44359fb9c8cc59af0d6594b58aa9cd263ee630c4424e1582467d5 | 4980718a21335ea4dfba3e0647a521f481a5341ccd9cf972c24e481aabfe8005 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/README.md` | 9ce3b9f3cd79e474e7169e653698c33b250001b766a147bdebb02674b50ba0d3 | eadd779029cdc860400c70dd30089f8472d850cd612f3760483ad695285a177d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/RUNTIME-SPEC.md` | 055679ce28aa14ffe227df54d49e8293854c44fb8c90139113358b1b9408db9c | 7a7a9315580ae2ee04cf7bae8405f9eb26efeae28a9bf18417f9d18bdc96b403 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/SPEC.md` | 3cd50c552032a9da9cf7f173fa0ede8069d2e288db690ec7197c7d1b805a86f1 | 5ba4ee5c773ef01903b4128b3497705ed53351729284e91add08a943ee2c04a9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/STATUS.md` | a9543fbeef45bdfcc5410650e80c8a218b2421f813a4be8550ef2148c2bf50df | ba0d8f304418b0e281bbc3bd806bd8a5db5386d06ee46be82ca64928b9b85e36 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/evidence/probes4-first-run.txt` | absent | f0ff5bde89b3f1bc91bfb5f3a8032d2a701f0828e1497e57e35a4507f4e949b5 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/evidence/probes4-run.txt` | absent | 9dcd3bf2372ffbb8c01c53c40d432f397be78680dfa0ec798c3a6e1ff46d92ff | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/orl.py` | b28718e8bb746a622f2c14146f73b9b6a153e9044df36f3728a8eb9b6510368a | de84b3421e818dc91294d09d10c1fae874ae71513da8820ed23aa83da2774b03 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/logb-scaleb/PRIOR-ART.md` | cc239126a3437cdef2f70cd23af84978175afef86d70017a53e229062622c4d6 | 13068e784cd8d84a0b4ac33687276c1c6974cec0d650afc68178456550d6496e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/logb-scaleb/README.md` | c4f8449622710a29fac5712980481056a3fd92e246df4946a54935ad4af18a5a | e6bcfbe98cfc61f1c686e5e1d48c31db32df1d9f0b646021811168ddbe29cdd7 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/rust-core/LAW-FORMAT-0-DRAFT-10.md` | absent | 0ecfd98f9f4b207d61d0d025a336f9319a7b1ed8e4539a5eacb8c2b6173a397d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/rust-core/gen_worked_10.py` | absent | 04c6a4c3122998dfce780b98a30a0677ea2c096fddde3d1769eaf7546b4087fb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/research/rust-core/worked-examples-10.md` | absent | 6b4784b84b998c416ec4a42af165f6ad147069d9db6fb3087574e4215d39edb8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/rt_c/NOTES.md` | 228612a15e709104975390cd429c6bb8bc3b5fef6197b76c3bd7bafac372282a | e3f6d90521266acd2ade15f7d55e6cebd7a15242d4847abc9794e30676913f47 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/rt_c/orlog_rt.h` | 77b485d23d95b346548d415fcbd0d19627871fa1ab5c019a6c1bf2eb3c44e866 | c48e6997c1eb72d53d25dec1771039b90bfca2029899392577a2902f71ec492b | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/rt_rs/NOTES.md` | 8b4a6fcb3da311e7b5a361f9069b02a428594a79fcffd012888f7475f507b02d | 47b3907b4fb86be589520ca7a9fc39a0e3f37cc7259096ed7258508de27c18e8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/arbiter.py` | a13479df2582e5bcc373696b1d692dfe37a052d1c92652ff5acca581aaea84ce | 695fbce64f36f5b6495465c72e2c3d7f6c82c839912eef87c19776196325ba58 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/canon.py` | f69a227ce372aa3898893993ea70d67b5cfda95fc235e8d1e456778d85eb6a24 | 1ae2377290048e90e4099319cc199958a2258b6c67fd6ae5aca679a60b0c6199 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/court.py` | 44a9b81e25d6a24155c0bcb081fcc3d851704a66569b4ed38fc695e36b3b3455 | 1bb7ca18b071dc1c3ccbe30d1d6ce53d0a3747852a602a7b609c22f7bee16ad5 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/front.py` | f826228f2fdb703c1001de21190008dc622c3de53932e942637af478616adafd | fc71687434ff9004ff67c22f935548e9ea84725b426a9b741b0aadc7a3aa4895 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/gen_c.py` | 57ca24a16731c22308eca8d9143deffdd66038eebfbc0568cea90b68df79023a | 726727c17266d0f316845f97cbe58a830dbc5019b550e9f17f6a952bf07e9fe9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/gen_py.py` | 4da95ce53172719bad1c004ed963b5475395f9daefecb4c9117de4c14fafb697 | 17f0c731ae9407f73f48ecda11dd2cb043ef9e9b6138d67a124cbd9230da8bff | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/gen_rs.py` | 92e32cd2139332d1af537ce4a6a4f8d5e1b6766d1daeeee832b8c0d0903a68ca | 331fea760ca315bed10b1234ff0dc16dd319df2c463ef9d7a816022a82068620 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/interp.py` | 042a8eb19922110f97a7a6f76403d3bc3a4b480ce2288ac4097fd7f612677d75 | b229cfdfde466a023d8f001fd91c7cc49ddd67fefe54d8dd60d08601f322e102 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/lower.py` | c91a3a4e8b38bb17dffe5f21e16a28b997ba2875af824b115600622c8f61761f | 5668dc9ebc1ebfb87eadf8da96943def3c0aae28af7296936678d80f0a66c4a8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/rt_py.py` | edad8bdca8da601417ef068a4be95223e62c3ff0f8a1d9fa6fb90c6f478fc9e8 | 9bf40d84b3273931a618d7d4f923fae225998380ea1a82679f2caddf3a22bb25 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/sema.py` | 4f080aa7db3bb2558c83891cc7565fb1634e69ef108891c73b4e9d9ccbbfe060 | 66ac2d35335634c1616a0b8a9176624a981ef2ebf18045e1da1662ec2f1ff373 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/slice.py` | 8276e47733bcfa705c0822dc40885a3b8e0250a39e8a1dc79402410bc3159a16 | d59c2043528d54668ffdc46b2a92bb745dcaf6801a3dc2898535f07ebc64c5a8 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/orlog/syntax.py` | 5a89c3c1faf7839ad26c60e91721c67b60e3c3e90ef36a8da5e6fde76f361636 | 208e41982844aa84aecd3ba235340439ff08ecfc3d8f5bfb4b13e1826b5e6b8a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/src/verify_chain.py` | dbeda384a9f029c37a1bc20f4ea8e0d203cd8fe2765b79859571d5495862fbcf | 2aca90cfac31905f311be1349611c77358b857396c1ffc20b663e748c816f7db | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/compare_probes.py` | 55d5e141e67d41a69a449f214dd7843b6c65414abb49b1ef2668e885469207fd | 49c0d87b10b77fdcbaebd563cc2ea0435dea266d19dc6492340f77dae6546827 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/compat/README.md` | de434b91e69f2a6054a95bd987261e6671f44fed0187afdc6b25afc2c6e4a5d8 | 30db44487c8d66f369c9a1b6bf34c73943d6b25729a75d3301396cf65c0f6063 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/dh6_programs.py` | ff289783ca5fc84f39af794c7d3163035bff45369b86b9baea8964685c00767b | 24f15955e8e8d72f50c0f2c034ce793ca0cd8894917932b326601fce509079e6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/e21_text_leak.py` | absent | a569b37024fe602bf08be48d69523d8af59507ac05717b424b197e3d00b38d3a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/race_arbiter.py` | 70bc7d3e8aa3a08cdea31e66bbe71838ceca0988e32f5ee93ff9e2dcc40bf8f0 | 6d0b28b189bb0e6662fe8cc3573543a56273f47346d141997eced2a28025d380 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/random_laws.py` | absent | ea138414b7459dca3a93ed9f78d49f80e70b2144dbb253d219bee93f3c6ffcee | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tests/selftest.py` | f5596683ab2fdd32c2eede6e6abc692e3dfac6ae8f0c76cc2dfee966e29830f1 | e8af27fe20fcd63e28707c35a7e0579c139737aaad9d20d139e655914f0bfdea | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/tools/observe/observe.py` | 5f4b6a03cd4a1fa8caf04265b104978eaf66026f3bcca35a0d956a9c0a4e6659 | aa745792e0308b2e16d50a8bce397731c6a426245af5546108d71bb3655e7587 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/NOTES-4.md` | absent | 31b833f8ce1279a063b526c3bf39e872b4f81bce0c5d10098ffeeed2e37db392 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/REPORT-4.md` | absent | c1b7ad99e3e8b4f502c536b46eb29e4b9a0ad118863e99f68621ca6840a84e98 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/bound4.py` | absent | ab9d1442110fcb230a7cd172c31d040c281573f081997947e79b27391138eb32 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/make_probes4.py` | absent | a0a03bf357324e539f7a18fa16af9ebecc516cb4fc83527942caf713f0ace82a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/plants4.py` | absent | c8a5162f100e5348bb11563468faf64efb7633f45b3bcdd32ad50d8fa1ac09f2 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probe_run.py` | 7169913e7d7d03a4553a7a439d88881406e1551e62a95f67e02aa44b5b5950c2 | e85c8b93da3764a72f531639199e3c877a0a30bd49368001605dd5e710d949e5 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/EXPECTED.md` | absent | 5f540e187df50a7b03127077f8d1700538c406da099797ded3ba30034f4203f6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-agreement-then-given.orl` | absent | 649ccdc041ef9035b093395528d71fb98adee22daec512f60407097d93a4625f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-by-then-given.orl` | absent | c2c7078c301d3893674eebf6ab6ab0c610f58b3ba1b93c5863d4214c5cd41e02 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-and-and.orl` | absent | c8952c914cca733245f7c5131b7930c135286df79a36bc1c15dfe449014dba46 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-and-given.orl` | absent | 022a43a98da8436933a538678d58978cee6e39a3f2ca02676230c7fe3893c398 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-and.orl` | absent | 7f9237bde7ca73ff085e8239f1b32b7b7d88b279ad64000431b3f0d59abe1f96 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-comma-and.orl` | absent | ab1a34938310ab8f5479387dcea6b3ef5abffa21e6b38d85a790918885f2720a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-commas-and.orl` | absent | 6d42b4442f3b3d6434a0aaf7145067b7cea5bb76276f2d816f820536578514ca | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-commas.orl` | absent | 8ab5b505e0b4c995caf9ca50c3fee06f422b0f923dc8663900352c9a342a559f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-given-then-by.orl` | absent | f65ef7ab2011b1929674d81615a357b578b8dffa306f513a2e3b601a44eeb3c4 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-inline-else-right-order.orl` | absent | df9936e56355502d5e995919738e4672a1f69e5ef4632691ef3428db620ee100 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-inline-if-wrong-order.orl` | absent | cbecf3dbc4a9071ce6dd8d476f60a07343dcc06d39672514b2abc401db0517b1 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-inline-then-right-order.orl` | absent | 882c85a002bf3feb0aaad0fe6c7cbcf71b67d867101508af56ce8630964b73eb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-lex-before-order.orl` | absent | a2065c337b3d11181fd9f2af59996b937dc54e29e18dd048e369d530ec57f928 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-nesting-before-order.orl` | absent | 55fcc679f626cd788b175ceffda942fa32be06e5675302a2b2808677c136c218 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-later-nesting.orl` | absent | 9a3aa644130b6a46d77b4972e19af85a0704842738b18046f3fb79b25f46aa24 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-shape.orl` | absent | 311c88b96a4f03f7169e47230568765cee0e03c4b2a757133e5d5a27bcd657d6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-static.orl` | absent | f324713403c474b79fe547cddfcf341374fb8abf82831de6a926c5c1816dac75 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-tree.orl` | absent | dab53cebe277933965ba4367b060583fcda43e0996a81c4a9477a18803eda246 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-order-before-unknown-call.orl` | absent | be193e3eefdd71209c96f6c59daac57a269d1e82690d25b6611b1d79d10f3330 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-otherwise-wrong-order.orl` | absent | 92d858650d4450fdcbcf01b89fb3dc87f53d0463bc9f95bb0e72bb0e8483ca99 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-parts-inside-a-name.orl` | absent | db08da64a5b5ad848d354ae834f9be1bb4b10798a40aba5f51f8db8f9e0e38ae | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-procedure-wrong-order.orl` | absent | 9ec5e2ea83e033c929913e18c3cf8f507727828a5b95649b8f6574acb60b13ac | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-second-by.orl` | absent | 6931e5ea33da0efa37795db932768dbde645f59b6ebab4988cd3b0287386643b | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-tree-62-right-order.orl` | absent | 184018e82330c210e71e6843b162019896f48f56277f36466a4baced5120a2aa | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-tree-63-right-order.orl` | absent | 0a1204fe83805e9af6083436452f0a8bd0d8cf06af5212f327018c0249ffcdba | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c1-two-givens.orl` | absent | 8a73612865093fe108126c055088e3e8318c34f899d7b37567550c92d2107b9f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-after-the-while.orl` | absent | 5f5df09a1004ea72a07848e393704beea8e577bbf4fa725b0fae11de10438000 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-agreement-of-the-holder.orl` | absent | 5dbba339666b00653336e33a144ec602e10ebabf0741246abdce707563f5484a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-before-cycle-and-seal.orl` | absent | d18ec661e6db70905656685472a7097f24757850bc046d4784113acbb28cb0a9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-behind-the-chain.orl` | absent | 99450d6440a6b29a238a73d9ab678121eb19d4b6ccfdce681eead43a74360694 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-chain-in-an-earlier-arm.orl` | absent | 0aa104e680962eae0273551c994f4fca5b4c8afe05646d76d16763d1dd893108 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-condition-first.orl` | absent | 0172405f544e4791892ed705e0760b5bd41aa6968bbb1248afd55cd3a0c3511e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-define-place-first.orl` | absent | 002cec3725080499f13914e0f74cbbe6a4924a67fa07fbd16801e5f51bd8a04b | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-arm-earlier-turn.orl` | absent | 2725d894c926a57ebb46b0847671f82e94b4b8c3d03feba40126da96e366bb86 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-fault-first.orl` | absent | dada45193566d1fd0fd5435857deed25a689e58e5ad82bd5f9db98d01495742e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-in-the-block.orl` | absent | 8d99d03ea06ea3e4e6420ea3d5951503e310b88c3f0585db06e33fe8a7d70890 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-earlier-in-the-otherwise.orl` | absent | a7b630d5812cb9ad0c429ce9bc8af7184c681912cedbccd10aa7df57ae8ea3ee | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-block-deep.orl` | absent | 782037e6af8d82d1154997238c268a125f5593b70efb496de0484e1122f587d4 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-block.orl` | absent | f6848afb13c7c15233e8de8cf9b338622269e9ca96e32f5d2e99931c763edd0a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-if-inline.orl` | absent | db87bad41155c07e4ed10195b4391e4be19a004cc23397761ba86c1939001480 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-else-inline.orl` | absent | e4ff7880bce571fc7319a2814207c2a640ee9c818ba94e9e2d8b2518ba71da9f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-for-holds.orl` | absent | 2913575dbede74045ce5b3f00951f2e6dab3785b5e13db2d8ce4e434bfb3147d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-if-holds.orl` | absent | b4905bf2795cbe210e7c970385e6a69602994cb31017b6723468930f1328bbfc | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-inline-in-an-if-below.orl` | absent | 24386b527d63952b210dc38d278f98838fd2b7e13483f2e5ac499040a9514e75 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-inside-an-earlier-arm.orl` | absent | 003f5542e4eb4f0e0a88d35f6f920e45fc81c175cc4f54ff05e11789a8024fed | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-later-fault-second.orl` | absent | 5dadd0a6cae53412030200d4cf6ad179014dd3d49591a96cff18446f8e0d4f1f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-names-its-otherwise.orl` | absent | 356a8eb3a46d68acb30b297c47b1205053f36905676e694d6e37a4f62cbf8faf | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-names-the-call-round-it.orl` | absent | 7d7ae6ddc429af3bc1476aae5f6eeace5ac7693e44ae26f7e6e9610a79b72709 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-names-the-call.orl` | absent | d65580eb57f29e7c283b88c07b90723cec215c22894a0adc0e7baa1c12747c10 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-own-clause.orl` | absent | 50a200b1959bda3f5ef0df7f8605e7f5853389eb551e87880350a5d44bf0f94f | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-procedure-called-in-a-loop.orl` | absent | f584e5b275389ec5de24618505c30b89d035a06947fec8a9e368c4569a33055d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-procedure-earlier.orl` | absent | bc6c0126e57263bea207ef397791dcd6320495ab6c6753ada722b92686917682 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-procedure-loop-holds.orl` | absent | b8a7d4f0900bdb0e6dc08752450c38f4898f286732a2c53eebd08a4fec5401cb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-target-before-premise.orl` | absent | 0f94f80b29dfef865e8e66af8e6b716af1285bcfed1dd49a397ade0930a92d7c | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-target-has-inline-claim.orl` | absent | d8ad94181872109ae863b2759403a7557fe008357ee53f66ec63b8154eec5041 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-target-holds-another.orl` | absent | 4202511983448497c2166318d8c75ccde626ea8824545a2f4eeeb5ba25adbabc | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-the-chain-beside-unless.orl` | absent | cbbb4fae45444f8eede821026f7ea0a2a134d969d281bcc4626ae05a1f75c05a | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-the-chain-beside.orl` | absent | 0383765ddd3e82b60f33daaac03693d98c3f680a407d4c11ec37a46d15e3edeb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-third-arm.orl` | absent | 5dab734830ea487e35cfd48488a647f689f3904bcc362f6c3216d1bb3dacc466 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-three-levels-up.orl` | absent | 40a2bca81914c4293b411c62fa920f425739e4b3db2e1cc1364bdf34e09d9aac | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-to-holds.orl` | absent | 2ddf049c82fdca101a07b9a913e59cbbdf8632ca574ce07f70b6b4f5690bcbc9 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-unless-else-block.orl` | absent | d7ee6625773f4dbc5e57b0d83fded1d3df9790abfc313b7be5e1307dca9a9deb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-unless-else-inline.orl` | absent | d415773f13ad6c7f9dba9fa294053d2a2cf33e56d0332a4e282785645a1a9bf6 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-unless-holds.orl` | absent | 4fec32aab3c6ad35b0ba7ee3351dc9e3d58a8c86be2cfd2450abcc7606694ccb | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c2-while-holds.orl` | absent | 2cb232a917d4c2ac60c397ea411cd6abb3800f539e768500a6c9caae89c0ac2e | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-copies-over-not-run.orl` | absent | 1297202aa0bf96679292e8351a42b8b3d11e4bc24dc5833ec3d6161e7ad7ed77 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-copies-over-the-bound.orl` | absent | 8e8122a329c428de4f59ec2e25e43f6f0ac4573f9af4bec76af309be976eb662 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-item-order.orl` | absent | f083bc512f856cb97cb8f4484a93c0e73a1bb8a177dcff2065117d77bba6b1ef | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-items-then-type.orl` | absent | babd31c383423998972b6b4154923287a04dc09ebf11680cb5bc4e2a87ce10dd | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/c3-text-item-first.orl` | absent | aeed1b39e741b910316486565726bc4f36851460953b419154dce62604e1330d | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/expected.json` | absent | eda183923a3b5f48950787b2a665d46c22a41026baa7eb7fa237636558334d65 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/probes4/manifest.json` | absent | 4bde6f6091045c40f3cbfa062d8f816dbb7c58a3597886558e595b8321cad18c | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+| `orlog/twin/twin.py` | bc796c1021934325d5823ddf18ee7a5111f428cc123555e1b3b6f7d08cb28541 | f88d9efa54b7bdfca65836fbece356b10161b8a002f5d1eb46f038226e3c9a82 | RE-PIN 8e41c08bf8ebaa6ae03f8dd30239591ce1aaa3a6 |
+
+## 2026-12-28: `mulhi128`, the printed law in shorter strings
+
+Under the owner's ruling SV-9 (a), adopted by the owner's representation. On the first CI runs of the pull request Coq
+overflowed its stack on `PC_File_orl.v`, which held the printed law of 175,985 bytes as one string.
+`kernel/coq/mulhi128/gen/texts.py` now writes a text of more than 16,000 characters as strings of at most 4,000, cut
+at line ends and joined; the other four files that it writes this way keep their bytes, and so do the printed files
+and every statement. In `MULHI128_Proof.v` the lemma `law_printed` rests on a test that compares two texts byte by
+byte, proved to mean equality. The three planted copies of that file, `gate.json`, the plant script and the freeze
+list are made again; the folder's anchor changes with them, and `ANCHORS.md`, `THEOREMS.md`, row B169 and the printed
+ends in `PLANT-REASONS.tsv` follow. A dated note in `docs/engineering/MATHKERNEL-LINUX-CI.md` says what the runs
+showed.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 60ee03e98d851f1936b1085b4e8a0594722935d1657300f1a1625d4f6e906b82 | 0519cbf1df8d8d8c24052114f22aa09f68c028774810641bb56848a8f76f6cf2 |
+| `THEOREMS.md` | b5e4fe136871fcafada247c08f7a1e8b2aa22b479c62484a4af38def19d31000 | 92afb565c4c4b77ccc4540e4305cdf12a8a41fdbdefa1505ca359d5a4e7f5d5a |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | c66771768f398a94037e6998f063ed30431b353618affde33ed99f82c4640b99 | 68dbee0adc820555eac2743c46ec772e2497e42a03267cec416a162b2429c931 |
+| `kernel/coq/ANCHORS.md` | a571c152a290afbae3255e35efc5489ffd4a5d19ada6966cb2b415173cbb7528 | 35fef29dd80ca8c7f21e9bc5c2e91bbcfca465f56405ef91d9fbeb15066bb7e1 |
+| `kernel/coq/PLANT-REASONS.tsv` | 85248825c8ab2366f9df5806f230dfc12425d31cc521df63bfe4d7377bf6c012 | a21827d023bf6f56ad48ca039baa907ae08bd070e10e07bf2f227b9b5e1dc6bd |
+| `kernel/coq/mulhi128/FROZEN5.txt` | 8c4211fa59463acc12c47781f287e12785c37b731b97cfbd1a2113729e5ca82c | 515312df9dd8ece8a1673c3295b4072fbb78df987ae984da03de17d8c61e2975 |
+| `kernel/coq/mulhi128/MULHI128_Proof.v` | 5e207a4a6675d7555fd7cdb771d14b81a2d467dc9e88c72df6470f1e5894bd75 | 19009df92e7776ba7bfb023a27e6053b5cd8615ee08b70630d4923035ab13075 |
+| `kernel/coq/mulhi128/PC_File_orl.v` | 3d71f3b96d6eb15c3e1f612587496e87173016fa9decc8b01381ab7226773e6c | 700b5457007206e501a149beb73f6f630f16bb1e4e5ba31aaf61579788aa3ff7 |
+| `kernel/coq/mulhi128/gate.json` | 29d024dd213ce6bdf53405298ecfd10c89baf61845d793f3222e0f925394b9e7 | 988b35071b25b403cbd1fb5135678f52be08211010e757bfa900277a5221695a |
+| `kernel/coq/mulhi128/gen/texts.py` | a0ff1ee7d465bd0bb7742efa2f6b87aff54b5c47787b956802e13dca7f1dbf3e | 8bc99d97f795b4d5b13e1b1e2200d886db2623851beec65866c00757a10c96ba |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | 56e9ab849e20fcb023ba7365324686f5d5080e0674ca595321b9ebc263c9d616 | c18720bbc3309bdbda846ede7e03c26ad8e3ba4533591d8a3bd0b14bb6048fa1 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | ef2b18de3ec0fbe63263f1771231bf193bcd931165db01aa1d9b3fe1aa254553 | 74865fc7b535637cc3a59b745df376e6ed20574ff9bfe928047692e69b0d9379 |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 8e936257e6a1eecd3b3c7b6f0dacd09fbfd720df253d890c9892b41a92bf9266 | 45d755f0824c7f8a95f518e419068344e31f81ffc2af5d309ec46fe29ed06bd3 |
+| `kernel/coq/mulhi128/plants/make_plants.py` | eaa17103ecdc5c4fde2dee8365ea71057ea42e98f505370ae9881438b788d62f | 8994456e3ab33384f210994a67bd5e4d903d62379d621e5ddf3f684737def969 |
+
+## 2026-12-28: `mulhi128`, the closing proof loads every file
+
+Under the owner's ruling SV-10 (a), adopted by the owner's representation. The CI's check of the gate log wants every
+Coq file of a folder in the closure of its `Identity.v`; `PC_Mulhi_Kernel.v` was loaded by none. `MULHI128_Proof.v`
+now loads it, as its head already said, and has one more theorem, `program_high_half`, which follows from it: on the
+limbs of two numbers below 2^128 the program gives the limbs of the upper half of their product. The three planted
+copies of that file and the freeze list are made again; the folder's anchor changes, and `ANCHORS.md`, `THEOREMS.md`
+and row B169 follow. No statement, no printed file and no script changes. A dated note in
+`docs/engineering/MATHKERNEL-LINUX-CI.md` says what the runs showed.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 0519cbf1df8d8d8c24052114f22aa09f68c028774810641bb56848a8f76f6cf2 | 078170f110f160f515d6df2cd06add9238d1cf79a0823c2f0e8e5cbb663a8f67 |
+| `THEOREMS.md` | 92afb565c4c4b77ccc4540e4305cdf12a8a41fdbdefa1505ca359d5a4e7f5d5a | 86d6a88843f30b92ad9d19465344a0dbc3d25f3d54d9f9457de1c784dd1e7080 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 68dbee0adc820555eac2743c46ec772e2497e42a03267cec416a162b2429c931 | 2a245dff4be49329655657a5ad444dbfa1cb26ece8b251a04c2aad52e334fc5c |
+| `kernel/coq/ANCHORS.md` | 35fef29dd80ca8c7f21e9bc5c2e91bbcfca465f56405ef91d9fbeb15066bb7e1 | 6e64a4cf463a53aa926be9289ca5630815ca942e13acb498c4f024e477333edf |
+| `kernel/coq/mulhi128/FROZEN5.txt` | 515312df9dd8ece8a1673c3295b4072fbb78df987ae984da03de17d8c61e2975 | d6f0323427dd7f2c69bf4b6b8da9df17e4a42de9ae659ab17e5d431df8297de5 |
+| `kernel/coq/mulhi128/MULHI128_Proof.v` | 19009df92e7776ba7bfb023a27e6053b5cd8615ee08b70630d4923035ab13075 | 07cb9e241136416a07cde27b8f1de45dd9c0c97fdb954deee13c5db2e2c659ff |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_admitted_value.v` | c18720bbc3309bdbda846ede7e03c26ad8e3ba4533591d8a3bd0b14bb6048fa1 | 92e913d22d6b1f09f52f27bd08633bc208d0a39944d153c77beed82d9a1e89bf |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_axiom_total.v` | 74865fc7b535637cc3a59b745df376e6ed20574ff9bfe928047692e69b0d9379 | 1d1016f549d0196a433857b114d0cff70ab4061be84f659496360f8fa934d90c |
+| `kernel/coq/mulhi128/plants/MULHI128_Proof_other_statement.v` | 45d755f0824c7f8a95f518e419068344e31f81ffc2af5d309ec46fe29ed06bd3 | 4130b02b0847c0095eee4418b6519a80694d9578876d773f510bbd6dcfe67059 |
+
+## 2026-12-28: CI's list holds the two libraries of `sf64c` and `mulhi128`
+
+Under the owner's rulings SV-6 (a) and SV-7 (a), adopted by the owner's representation. This commit adds to
+`kernel/coq/EXPECTED-CI-LIBRARIES.txt` the two libraries that the jobs Gate sf64c and Gate mulhi128 of the CI runs
+logged and the list did not hold, `Coq.Numbers.DecimalString` and `Coq.Vectors.Fin`, each where sorted order puts it,
+with a dated line in the file's head that names their source; the map's row B170, which says where the two lines come
+from, and its number in row B003; and a dated note and the count in `docs/engineering/MATHKERNEL-LINUX-CI.md`. No
+statement, proof, freeze list or script changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 078170f110f160f515d6df2cd06add9238d1cf79a0823c2f0e8e5cbb663a8f67 | be1521643745212ae7ca1a1e5a627c97267460bb887672ee43facf6f868e936b |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 2a245dff4be49329655657a5ad444dbfa1cb26ece8b251a04c2aad52e334fc5c | 3fc4c47ac251710c099e7cc1bee747d0ed67a9255eeb83f9b7c5b5a1d4cd00a4 |
+| `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | 2b227da089bc411a7d0073909ddd0b52612985c8faefd3f16ae39018e3c7390d | a8ff9d53cb4d25b2b86814fc450972b6a856581d76e51f62f0e555756884060a |

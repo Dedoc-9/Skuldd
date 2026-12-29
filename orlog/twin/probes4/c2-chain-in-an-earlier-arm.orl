@@ -1,0 +1,4 @@
+§1 If false, do the following.
+§1.1 If true, say 1.
+§1.2 Otherwise, say 2.
+§2 Otherwise, we claim that true, by the certificate of §1.1.

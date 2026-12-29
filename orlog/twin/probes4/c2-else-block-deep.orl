@@ -1,0 +1,4 @@
+§1 If false, say 1.
+§2 Otherwise, do the following.
+§2.1 For each i from 1 to 1, do the following.
+§2.1.1 If true, we claim that true, by the certificate of §1.

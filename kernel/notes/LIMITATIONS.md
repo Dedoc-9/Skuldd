@@ -122,7 +122,7 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
   compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
-## The newer functions (folders dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c, rsqrt32cr, raise32)
+## Newer folders (dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c, rsqrt32cr, raise32, sf64, sf64f, sf64c, mulhi128)
 
 - **sincos32c and sincos32j rest on CRQ_CLEAR.** Their rounding is proved only if this finite check holds. A long gate,
   started by hand, checks it; no CI run on a push does (`kernel/longgate/sincos32c/README.md`).
@@ -132,6 +132,12 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **raise32 is nearest where the value is clear.** That every input of its ranges is clear is measured outside this
   tree, not proved. Its functions hold no range test: outside the ranges the result can be wrong. No program text is in
   this tree ([docs/engineering/RAISE32.md](../../docs/engineering/RAISE32.md)).
+- **sf64 and sf64f are about models in Coq**; sf64c ties one C text to them, by a meaning of C that its authors wrote
+  down. That a compiler keeps to that meaning is tested, not proved. No exception flag, no rounding mode but to nearest,
+  one NaN ([docs/engineering/SF64.md](../../docs/engineering/SF64.md)).
+- **mulhi128 is one step of crql.h, not crql.h.** Its four printed texts are tied to one program, by meanings of the
+  four languages that its authors wrote down. No program of this tree uses them
+  ([docs/engineering/MULHI128.md](../../docs/engineering/MULHI128.md)).
 - **hypot32c returns a binary64 value.** Its store to binary32 is not stated.
 - More: their notes in `docs/engineering/`, and `BOUNDARIES.md`.
 
@@ -153,10 +159,12 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   folders had hashes that the authors computed; the owner set the same values later. Of all folders, only `sincos32i`
   and `sincos32z` have passed the minimal harness, which reads coqchk's whole summary; it was given the owner's own
   hashes.
-- **No statement says what a program's text means in C or HLSL, or speaks of a compiler, a processor or an exception
-  flag.** What that leaves to trust: [README.md](../../README.md), under What is trusted.
+- **No statement speaks of a compiler, a processor or an exception flag, and only those of `sf64c` and `mulhi128` say
+  what a program's text gives**, by meanings of C, Rust, Python and Ørlǫg that the authors wrote down in Coq. What that
+  leaves to trust: [README.md](../../README.md), under What is trusted.
 - **No library of the kernel exists yet in C, Rust, Python or Ørlǫg**; the printers that would make them are
-  designed, not built, but for one: `kernel/coq/fclink/CPrint.v` prints the C text of floor32 and ceil32 inside Coq.
+  designed, not built. Printers inside Coq exist for single programs only: those of `sf64c` and `mulhi128`, and
+  `kernel/coq/fclink/CPrint.v`, which prints the C text of floor32 and ceil32.
   That this text means the computation is declared, not proved, and the sweep program that holds it is a test, not a
   library. `kernel/coq/sincos32c/crql.h` is a C and HLSL text of the integer turns kernel crq, written by hand:
   CRQL_LIMB is about its Coq transcription, and that the transcription follows the text is read, not proved

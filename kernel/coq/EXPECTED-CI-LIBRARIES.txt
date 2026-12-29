@@ -5,6 +5,10 @@
 # Bits (bits32) added from Push A's branch run 45096485600 (its Gate fclink and Gate bits32 jobs).
 # 2026-12-05, ruling LS-3 (a): Flocq.Core.FTZ and Flocq.Prop.Double_rounding (sqrt32cr) added from GD-2's
 # branch run 47557916976 (its Gate sqrt32cr job), equal in its pull request's run 47557933976 (one image).
+# 2026-12-28, rulings SV-6 (a) and SV-7 (a): Coq.Numbers.DecimalString (sf64c) added from pull request #25's first
+# branch run 52388541321 (its Gate sf64c job), equal in the pull request's run 52388547548, and Coq.Vectors.Fin
+# (mulhi128) from its second branch run 52401997149 (its Gate mulhi128 job), equal in the run 52402006093 (one
+# image).
 Coq.Arith.Arith 09acd3e0448f87c8c23c04f315c29ad099fa950e8fb0eba0c89e419af349dc1c
 Coq.Arith.Arith_base 847063d586123406aebbf6d0374b74956cca4645f3590eb1f9eb46f48de0462a
 Coq.Arith.Between 6b6ad75bbb1d56ecee9f54a62aacf95b8cf78f4fdc8afd350c653f76c4d95e4d
@@ -64,6 +68,7 @@ Coq.NArith.Ngcd_def 8758cca04b99052438fea303e2961ba11fb552f88fa09e3f6ae5bacd4602
 Coq.NArith.Nnat 3cf11ad1adf7c70bf085b27c4bd803092441cc0f7225a1ba3e5736378bfe65ee
 Coq.NArith.Nsqrt_def 32e5fd090f294db494d2d6bc955d00b8ed38c9f952a1ef3cc6929db947793cd5
 Coq.Numbers.BinNums 3eaf7f2e44905e85567130758acaab951f0ed97c50d7992d8304022e3efe2e8a
+Coq.Numbers.DecimalString 5660e8add6699da70540112794139fa2c826f5f71bb16b729ca0f06bb70d12a4
 Coq.Numbers.Integer.Abstract.ZAdd 5a194215b37b3090fc5fc8883063c034fb63fd3384255970a6908854b151e9de
 Coq.Numbers.Integer.Abstract.ZAddOrder d79cb31bc92ebdc64bb339aaf318d0efa68a910e48130c4db1b482d985a057a6
 Coq.Numbers.Integer.Abstract.ZAxioms 6ecc45a51d1787e52712131c6f782851c732d117eaa5bd78b73d7178c4fdb69f
@@ -219,6 +224,7 @@ Coq.Structures.GenericMinMax e88f8f6ebf4d8201c9262219ef9d25764cffc901be60e4184ec
 Coq.Structures.Orders 160677c7de05fe1470f0cb9a5acbcf877375f916343469f32385fe055e1a186b
 Coq.Structures.OrdersFacts 7f4b04cbc2173a59a23c7063b81db0fedbedfd1b82c3376919607d8654c87e09
 Coq.Structures.OrdersTac 5ce8aa2aadef0f4d0e7cfe2113db3f69bc7ca5c6982ea9d58d03fdb0a298d3e1
+Coq.Vectors.Fin 21683eee27fe2f33d6ebf8809b2a0d7166769b03118e2e80971cc38d46f1896f
 Coq.ZArith.BinInt cf217da29941a9bf77331dd1f2a905ab9411ef72ad5fa79fd8e070a744b5018b
 Coq.ZArith.BinIntDef d605f9f383d3309eb20b4aaebf8a355d4fc159a1f969972ef8bf915e29c03ce3
 Coq.ZArith.Wf_Z cbbbec30f2672ede74ac2cbd579fa3737ec079a0049df4c843b74194120e894d

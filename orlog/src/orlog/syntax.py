@@ -2,8 +2,10 @@
 
 A program is a sequence of clause lines. Blocks are made by legal outline numbering,
 never by indentation: the children of §3 are §3.1, §3.2, ... The numbering must run
-without a gap or a repeat, so it is itself a structural check: a lost or duplicated
-clause is refused, as a ledger refuses a sequence break.
+without a gap or a repeat, so it is itself a structural check: a doubled clause, or a
+clause lost from in front of its child or its next sibling, is refused, as a ledger
+refuses a sequence break. The last clause of a block can be lost unseen by the numbering:
+only a Sealed line tells.
 """
 import re
 
@@ -21,6 +23,7 @@ class OrlogError(Exception):
 # ------------------------------------------------------------------ AST
 class Node:
     fields = ()
+    open = None             # an 'operator', a 'conversion' or 'followed by' at its top, and no parentheses around it
 
     def __repr__(self):
         return "%s(%s)" % (type(self).__name__,
@@ -104,7 +107,7 @@ TOKEN_RE = re.compile(r"""
     (?P<ws>[ ]+)
   | (?P<ref>§[0-9]+(?:\.[0-9]+)*)
   | (?P<num>[0-9]+(?:\.[0-9]+)?)
-  | (?P<str>"(?:[^"]|"")*")
+  | (?P<str>"[^"]*(?:""[^"]*)*")
   | (?P<word>[A-Za-z][A-Za-z0-9_]*)
   | (?P<op><=|>=|!=|[-+*/(),;:<>='])
 """, re.X)
@@ -114,13 +117,17 @@ CHECK_RE = re.compile(r"^(.*\.)[ ]\[([a-z]{3})\]$")
 
 
 class Tok:
-    __slots__ = ("kind", "text", "low")
+    __slots__ = ("kind", "text", "low", "at", "end")
 
-    def __init__(self, kind, text):
-        self.kind, self.text, self.low = kind, text, text.lower()
+    def __init__(self, kind, text, at):
+        self.kind, self.text, self.low, self.at, self.end = kind, text, text.lower(), at, at + len(text)
 
     def __repr__(self):
         return "%s:%s" % (self.kind, self.text)
+
+
+# a sign that the language does not have, and what is written in its place
+NO_SIGN = {"%": "there is no % sign: 10% is written 0.1, and a remainder 'x modulo y'"}
 
 
 def lex(s, line):
@@ -128,24 +135,70 @@ def lex(s, line):
     while pos < len(s):
         m = TOKEN_RE.match(s, pos)
         if not m:
-            raise OrlogError("LEX", line, "cannot read %r" % s[pos:pos + 12])
+            raise OrlogError("LEX", line, "cannot read %r%s" % (
+                s[pos:pos + 12], ": " + NO_SIGN[s[pos]] if s[pos] in NO_SIGN else ""))
         kind = m.lastgroup
         if kind != "ws":
-            toks.append(Tok(kind, m.group(kind)))
+            toks.append(Tok(kind, m.group(kind), pos))
         pos = m.end()
     return toks
+
+
+def grouped(toks, at):
+    """What to say where the grammar stopped inside a number whose digits commas group, 1,000 or 1,000,000.5: at its
+    first comma, or at the group behind it. Else '': two items of a list that was read are no such number, and 0,500 is
+    a decimal comma's."""
+    def joined(a, b, c):
+        return (a.kind == c.kind == "num" and b.text == "," and a.end == b.at and b.end == c.at
+                and "." not in a.text and len(c.text.split(".")[0]) == 3)
+    for k in (at - 2, at - 1):
+        if k < 0 or toks[k].text.startswith("0"):
+            continue
+        end = k
+        while end + 2 < len(toks) and joined(*toks[end:end + 3]):
+            end += 2
+        if end > k and len(toks[k].text) <= 3:
+            parts = [t.text for t in toks[k:end + 1]]
+            return "; a comma never groups digits: %s is written %s" % ("".join(parts), "".join(parts[::2]))
+    return ""
+
+
+def whole(digits):
+    """The integer a run of digits spells, whatever its length: §2 bounds none. CPython's int() refuses more digits than
+    a host setting allows (4300 by default, never under 640), so it is given at most 640 at a time."""
+    if len(digits) <= 640:
+        return int(digits)
+    cut = len(digits) // 2
+    return whole(digits[:cut]) * 10 ** (len(digits) - cut) + whole(digits[cut:])
+
+
+def read_back(text, toks, spans):
+    """(what was written, the same with parentheses around each span): a span is (first token, after the last), what the
+    grammar took together. Parentheses are not in the law, so both have one law; only at the bound of 24 (§13) can the
+    added ones be too many. A long text is cut before the first place and behind the last."""
+    marks = sorted([(toks[b - 1].end, 0, ")") for _, b in set(spans)] + [(toks[a].at, 1, "(") for a, _ in set(spans)])
+    lo, hi = max(0, marks[0][0] - 80), min(len(text), marks[-1][0] + 80)
+    if hi - lo > len(text) - 40:
+        lo, hi = 0, len(text)
+    out, last = [], lo
+    for at, _, mark in marks:
+        out += [text[last:at], mark]
+        last = at
+    dots = "... " * (lo > 0), " ..." * (hi < len(text))
+    return dots[0] + text[lo:hi] + dots[1], dots[0] + "".join(out) + text[last:hi] + dots[1]
 
 
 # ------------------------------------------------------------------ clauses
 class Clause:
     __slots__ = ("id", "label", "parts", "line", "text", "stmt", "children", "parent", "check", "absorbed",
-                 "cost_tracked")
+                 "cost_tracked", "head")
 
     def __init__(self, cid, label, line, text):
         self.id, self.label, self.line, self.text = cid, label, line, text
-        self.parts = tuple(int(p) for p in label.split("."))
+        self.parts = tuple(whole(p) for p in label.split("."))
         self.stmt, self.children, self.parent, self.check = None, [], None, None
         self.absorbed, self.cost_tracked = False, False
+        self.head = None           # an absorbed Otherwise's: the clause of the If or the Unless that it belongs to
 
 
 class Program:
@@ -157,6 +210,7 @@ class Program:
         self.by_label = {}
         self.line_checks = 0
         self.proc_names = set()    # every top-level To clause's name, collected by the lexer before parsing
+        self.notes = []            # compile notes the parser makes; the analysis adds its own
 
 
 def _numbering_next(prev, cur):
@@ -208,7 +262,9 @@ def parse_program(text):
         lm = LABEL_RE.match(cm.group(1)) if cm else m
         if lm is None or not lm.group(3).endswith("."):     # a clause's statement ends with a period (§1)
             raise OrlogError("LINE-FORM", ln,
-                             "a line is a clause (§1 ... ending with a period), a Note:, a Title: or a Sealed: line")
+                             "a line is a clause (§1 and one space, then words that end with a period), a Note:, a "
+                             "Title: or a Sealed: line" +
+                             (", and begins without a space" if line[:1] == " " else ""))
         if prog.seal is not None:              # within a line LINE-FORM, then SEAL-PLACE (G3, the twin's n04)
             raise OrlogError("SEAL-PLACE", ln, "nothing but a Note may follow the seal line")
         label = m.group(1) or m.group(2)
@@ -272,7 +328,7 @@ def _attach_otherwise(prog, siblings):
             if last_if is None or last_if.stmt.els is not None:
                 raise OrlogError("ORPHAN-OTHERWISE", c.line,
                                  "an Otherwise clause must follow an If or Unless that has no otherwise yet")
-            arm_body = _body(c, st.then)
+            arm_body, c.head = _body(c, st.then), last_if
             if st.kind == "otherwise-if":
                 last_if.stmt.arms.append((st.cond, arm_body, c))
             else:
@@ -319,8 +375,14 @@ def _check_children(c):
 
 
 # ------------------------------------------------------------------ statements and expressions
-PHRASE_HEADS = {"sum", "product", "quotient", "remainder", "larger", "smaller", "absolute", "square",
-                "integer", "negation", "length", "list", "binary"}
+COMPARES = ("@<", "@<=", "@>", "@>=", "@=", "@!=", "is", "equals")
+PHRASE_HEADS = {            # what may follow 'the' and is no name, each with its phrase as it is written
+    "sum": "the sum of a and b", "product": "the product of a and b", "quotient": "the quotient of a by b",
+    "remainder": "the remainder of a by b", "larger": "the larger of a and b", "smaller": "the smaller of a and b",
+    "absolute": "the absolute value of a", "square": "the square root of a", "integer": "the integer part of a",
+    "negation": "the negation of a", "length": "the length of xs", "list": "the list 1, 2 and 3",
+    "binary": "the binary exponent of a"}
+MEANT = {"larger": "a is greater than b", "smaller": "a is less than b", "list": "a list of 3 copies of 0"}
 
 
 class StmtParser:
@@ -335,6 +397,9 @@ class StmtParser:
         self.depth = 0
         self.bad_name = None                   # PROCEDURE-NAME and UNKNOWN-PROCEDURE wait for the clause to parse:
         self.unknown = []                      # within a clause, SYNTAX comes first (G3, §13)
+        self.taken = []                        # operands a reader may take otherwise: (first token, after the last)
+        self.listed = None                     # the last list literal read, as such a pair
+        self.side = None                       # the last side of an 'and' or an 'or' read, as such a pair
 
     def nest(self):
         self.depth += 1
@@ -381,10 +446,12 @@ class StmtParser:
 
     def ident(self):
         tok = self.peek()
-        if tok is not None and tok.kind == "word" and tok.low == "the" and self._the_is_filler():
+        if tok is not None and tok.kind == "word" and tok.low == "the":    # it may stand before any name
             self.i += 1
             tok = self.peek()
-        if tok is None or tok.kind != "word" or tok.low in RESERVED:
+        if tok is not None and tok.kind == "word" and tok.low in RESERVED:
+            raise OrlogError("SYNTAX", self.line, "expected a name, read '%s', a word of the language itself" % tok.text)
+        if tok is None or tok.kind != "word":
             raise OrlogError("SYNTAX", self.line, "expected a name, read '%s'" % (tok.text if tok else "the end"))
         self.i += 1
         return tok.text
@@ -398,7 +465,7 @@ class StmtParser:
         if tok is None or tok.kind != "ref":
             raise OrlogError("SYNTAX", self.line, "expected a clause reference like §3")
         self.i += 1
-        return ".".join(str(int(p)) for p in tok.text[1:].split("."))
+        return ".".join(p.lstrip("0") or "0" for p in tok.text[1:].split("."))
 
     def expect_end(self):
         if not self.done():
@@ -407,8 +474,14 @@ class StmtParser:
 
     # -- statements
     def statement(self):
-        st = self.stmt_head(top=True)
-        self.expect_end()
+        try:
+            st = self.stmt_head(top=True)
+            self.expect_end()
+        except OrlogError as e:
+            help_ = grouped(self.t, self.i) if e.code == "SYNTAX" else ""
+            if not help_:
+                raise
+            raise OrlogError(e.code, e.line, e.msg + help_)
         if ast_depth(st) > AST_DEPTH_MAX:
             raise OrlogError("EXPRESSION-DEPTH", self.line, "a statement's expression tree is at most %d deep" %
                              AST_DEPTH_MAX)
@@ -417,6 +490,10 @@ class StmtParser:
                              "('%s'; so 'do the following' can never be a name: the twin's notes, 21)" % self.bad_name)
         if self.unknown:
             raise OrlogError("UNKNOWN-PROCEDURE", self.line, "no procedure is defined as 'To %s'" % self.unknown[0])
+        if self.taken:
+            written, read = read_back(self.c.text, self.t, self.taken)
+            self.prog.notes.append({"note": "READ-AS", "clause": self.c.label, "literal": written, "stored": read,
+                                    "rule": "what was taken together; parentheses of your own change it"})
         return st
 
     def stmt_head(self, top=False):
@@ -522,12 +599,13 @@ class StmtParser:
             self.eat("at", "most")
             fuel = self.peek()
             if fuel is None or fuel.kind != "num" or "." in fuel.text:
-                raise OrlogError("SYNTAX", self.line, "a While states its bound: 'at most N times'")
+                raise OrlogError("SYNTAX", self.line, "a While states its bound: 'at most N times', N a whole number "
+                                 "in digits")
             self.i += 1
             self.eat("times")
             self.eat("@,")
             self.eat("do", "the", "following")
-            return self.mk(While(cond, int(fuel.text)))
+            return self.mk(While(cond, whole(fuel.text)))
         if w == "for":
             self.eat("for", "each")
             name = self.ident()
@@ -580,26 +658,41 @@ class StmtParser:
     def target(self):
         if self.at("item"):
             self.i += 1
-            index = self.unary()
-            self.eat("of")
+            index = self.item_number()
             return self.ident(), index
         return self.ident(), None
+
+    def item_number(self):
+        """The N of 'item N of X': one value."""
+        n = self.unary()
+        if self.arithmetic_follows():
+            raise OrlogError("SYNTAX", self.line, "an item is written 'item N of xs', and an N that is worked out "
+                             "stands in parentheses: item (k + 1) of xs")
+        self.eat("of")
+        return n
 
     def claim(self):
         self.eat("we", "claim", "that")
         cond = self.expr()
         oracle = ("computation",)
-        named = False
+        named = given = False
         premises = []
-        while self.op(","):
+        while self.op(","):             # ', by ...', then ', given ...', each at most once (SPEC §17 item 1)
             self.i += 1
             if self.at("by"):
                 if named:
                     raise OrlogError("SYNTAX", self.line, "a claim names one oracle (red team E15)")
+                if given:
+                    raise OrlogError("SYNTAX", self.line, "a claim's ', by ...' stands before its ', given §...' "
+                                     "(SPEC §17)")
                 self.i += 1
                 oracle = self.oracle()
                 named = True
             elif self.at("given"):
+                if given:
+                    raise OrlogError("SYNTAX", self.line, "a claim has one ', given §...', and it names all the "
+                                     "premises: ', given §1 and §2' (SPEC §17)")
+                given = True
                 self.i += 1
                 premises.append(self.ref())
                 while self.op(",") and self.peek(1) is not None and self.peek(1).kind == "ref":
@@ -686,11 +779,26 @@ class StmtParser:
         return a
 
     def and_expr(self):
-        a = self.not_expr()
+        a = self.denied()
         while self.at("and"):
             self.i += 1
-            a = self.mk(Bin("and", a, self.not_expr()))
+            a = self.mk(Bin("and", a, self.denied()))
         return a
+
+    def denied(self):
+        start = self.i
+        e = self.not_expr()
+        if any(self.at(w) for w in COMPARES):       # cmp_expr took one already, and nothing else begins with one
+            raise OrlogError("SYNTAX", self.line, "a comparison has two sides, and '%s' begins a third: (1 <= x and "
+                             "x <= 10)" % " ".join(t.text for t in self.t[self.i:self.i + 2]))
+        self.side = (start, self.i)
+        while self.t[start].low == "not":
+            start += 1
+        if self.at_from(start - self.i, "it", "is", "not", "the", "case", "that") and (self.at("and") or self.at("or")):
+            self.taken.append((start, self.i))
+            if self.listed is not None and self.listed[1] == start - 1:     # 'the list 1 and (' reads on where
+                self.taken.append(self.listed)                              # 'the list 1 and it' ends (§11 item 34)
+        return e
 
     def not_expr(self):
         if self.at("not") or self.at("it", "is", "not", "the", "case", "that"):
@@ -703,9 +811,15 @@ class StmtParser:
         return self.cmp_expr()
 
     PREDS = ("even", "odd", "zero", "positive", "negative")
+    # what begins a condition that lacks its first side
+    HALVES = PREDS + ("at", "less", "greater", "is", "equals", "equal", "<", "<=", ">", ">=", "=", "!=")
 
     def cmp_expr(self):
+        start = self.i
         a = self.cat_expr()
+        if a.open == "followed by" and (self.at("is") or self.at("equals") or any(
+                self.op(o) for o in ("<=", ">=", "!=", "<", ">", "="))):
+            self.taken.append((start, self.i))
         for sym, opn in (("<=", "<="), (">=", ">="), ("!=", "!="), ("<", "<"), (">", ">"), ("=", "==")):
             if self.op(sym):
                 self.i += 1
@@ -720,6 +834,9 @@ class StmtParser:
                 self.i += 1
                 neg = True
             tok = self.peek()
+            if self.at("between") and self._starts_expr(1) and self.peek(1).text != "-":    # else a variable's name
+                raise OrlogError("SYNTAX", self.line, "'between' compares nothing: %s(x is at least 1 and x is at most "
+                                 "10)" % ("not " if neg else ""))
             if tok is not None and tok.kind == "word" and tok.low in self.PREDS:
                 self.i += 1
                 e = self.mk(Un(tok.low, a))
@@ -754,50 +871,78 @@ class StmtParser:
         while self.at("followed", "by"):
             self.i += 2
             parts.append(self.sum_expr())
-        return a if len(parts) == 1 else self.mk(Cat(parts))
+        if len(parts) == 1:
+            return a
+        a = self.mk(Cat(parts))
+        a.open = "followed by"
+        return a
+
+    def infix(self, start, e):
+        """e's right operand began at token start."""
+        self.behind(start, e.a, e.b)
+        e.open = "operator"
+        return e
+
+    def behind(self, start, a, b):
+        """b began at token start, behind a and an operator. A conversion at its end took b alone, and may be meant for
+        both; not so where a is converted to the same Fix or Float, for then both are one, and to convert one to its own
+        type is TYPE (§11 item 43): 'x as a float divided by y as a float' can be read in one way."""
+        if b.open == "conversion" and not (isinstance(a, Conv) and a.target == getattr(b, "target", None) != "int"):
+            self.taken.append((start, self.i))
 
     def sum_expr(self):
         a = self.term()
         while True:
             if self.at("plus") or self.op("+"):
                 self.i += 1
-                a = self.mk(Bin("+", a, self.term()))
+                a = self.infix(self.i, self.mk(Bin("+", a, self.term(a))))
             elif self.at("minus") or self.op("-"):
                 self.i += 1
-                a = self.mk(Bin("-", a, self.term()))
+                a = self.infix(self.i, self.mk(Bin("-", a, self.term(a))))
             else:
                 return a
 
-    def term(self):
+    def term(self, left=None):
+        start = self.i
         a = self.unary()
+        if left is not None:
+            self.behind(start, left, a)
         while True:
             if self.at("times") or self.op("*"):
                 self.i += 1
-                a = self.mk(Bin("*", a, self.unary()))
+                a = self.infix(self.i, self.mk(Bin("*", a, self.unary())))
             elif self.at("divided", "by"):
                 self.i += 2
-                a = self.mk(Bin("/", a, self.unary()))
+                a = self.infix(self.i, self.mk(Bin("/", a, self.unary())))
             elif self.op("/"):
                 self.i += 1
-                a = self.mk(Bin("/", a, self.unary()))
+                a = self.infix(self.i, self.mk(Bin("/", a, self.unary())))
             elif self.at("modulo"):
                 self.i += 1
-                a = self.mk(Bin("rem", a, self.unary()))
+                a = self.infix(self.i, self.mk(Bin("rem", a, self.unary())))
             else:
                 return a
+
+    def arithmetic_follows(self):
+        return self.at("divided", "by") or any(
+            self.at(w) for w in ("plus", "minus", "times", "modulo", "@+", "@-", "@*", "@/"))
 
     def unary(self):
         if self.op("-"):
             self.i += 1
             self.nest()
             try:
-                return self.mk(Un("neg", self.unary()))
+                a = self.mk(Un("neg", self.unary()))
+                a.open = a.a.open
+                return a
             finally:
                 self.unnest()
         return self.postfix()
 
     def postfix(self):
+        start = self.i
         a = self.atom()
+        bare = self.i
         while True:
             if self.at("as", "an", "integer"):
                 self.i += 3
@@ -820,7 +965,11 @@ class StmtParser:
             elif self.at("scaled", "by") and self._is_num(2, "2") and self.at_from(3, "to", "the", "power"):
                 self.i += 6
                 a = self.mk(Bin("scaleb", a, self.power_operand()))
+                if self.arithmetic_follows():
+                    self.taken.append((start, self.i))
             else:
+                if self.i > bare:
+                    a.open = "conversion"
                 return a
 
     def _is_num(self, k, text):
@@ -858,14 +1007,26 @@ class StmtParser:
             return self.mk(Num(tok.text))
         if tok.kind == "str":
             self.i += 1
+            for esc, what in (("\\n", "a backslash and an n"), ("\\t", "a backslash and a t")):
+                if esc in tok.text:
+                    self.prog.notes.append({"note": "NO-ESCAPE", "clause": self.c.label, "literal": esc, "stored": what,
+                                            "rule": "a text has no escapes; every Say ends its own line"})
             return self.mk(Str(tok.text[1:-1].replace('""', '"')))
         if self.op("("):
             self.i += 1
             e = self.expr()
             self.eat("@)")
+            e.open = None
             return e
+        hint, before = "", self.t[self.i - 1].low if self.i else ""
+        if before in ("and", "or") and tok.low in self.HALVES:
+            both = "(x is %s 1 %s x is %s 10)" % (("at least", before, "at most") if before == "and" else
+                                                  ("less than", before, "greater than"))
+            hint = ": each side of '%s' is a whole condition, %s" % (before, both)
+            if self.side and self.side[1] == self.i - 1 and "not" in [t.low for t in self.t[slice(*self.side)]]:
+                hint += "; a 'not' for both sides stands in front, not %s" % both
         if tok.kind != "word":
-            raise OrlogError("SYNTAX", self.line, "cannot begin an expression with '%s'" % tok.text)
+            raise OrlogError("SYNTAX", self.line, "cannot begin an expression with '%s'%s" % (tok.text, hint))
         w = tok.low
         if w in ("true", "false"):
             self.i += 1
@@ -875,8 +1036,7 @@ class StmtParser:
             return self.mk(Seal())
         if w == "item":
             self.i += 1
-            index = self.unary()
-            self.eat("of")
+            index = self.item_number()
             return self.mk(Item(self.ident(), index))
         if self.at("a", "list", "of"):
             self.i += 3
@@ -893,11 +1053,14 @@ class StmtParser:
                 return self.mk(Var(self.ident()))
             raise OrlogError("SYNTAX", self.line, "cannot read 'the %s'" % (two or ""))
         if w in RESERVED:
-            raise OrlogError("SYNTAX", self.line, "'%s' cannot begin an expression" % tok.text)
+            if w in PHRASE_HEADS:
+                hint = ": its phrase is '%s'%s" % (PHRASE_HEADS[w], "; or '%s'" % MEANT[w] if w in MEANT else "")
+            raise OrlogError("SYNTAX", self.line, "'%s' cannot begin an expression%s" % (tok.text, hint))
         self.i += 1
         return self.mk(Var(tok.text))
 
     def phrase(self):
+        start = self.i
         self.eat("the")
         if self.at("sum", "of"):
             self.i += 2
@@ -919,24 +1082,27 @@ class StmtParser:
             return self.two("min", "and")
         if self.at("absolute", "value", "of"):
             self.i += 3
-            return self.mk(Un("abs", self.unary()))
+            return self.one(start, self.i, self.mk(Un("abs", self.unary())))
         if self.at("square", "root", "of"):
             self.i += 3
-            return self.mk(Un("sqrt", self.unary()))
+            return self.one(start, self.i, self.mk(Un("sqrt", self.unary())))
         if self.at("integer", "part", "of"):
             self.i += 3
-            return self.mk(Un("trunc", self.unary()))
+            return self.one(start, self.i, self.mk(Un("trunc", self.unary())))
         if self.at("binary", "exponent", "of"):
             self.i += 3
-            return self.mk(Un("logb", self.unary()))
+            return self.one(start, self.i, self.mk(Un("logb", self.unary())))
         if self.at("negation", "of"):
             self.i += 2
-            return self.mk(Un("neg", self.unary()))
+            return self.one(start, self.i, self.mk(Un("neg", self.unary())))
         if self.at("length", "of"):
             self.i += 2
             return self.mk(Length(self.ident()))
         if self.at("list"):
             self.i += 1
+            if self.done():
+                raise OrlogError("SYNTAX", self.line, "a list of written items has one at least: an empty list is "
+                                 "'a list of 0 copies of 0'")
             items = [self.sum_expr()]
             while True:
                 if self.op(",") and self._starts_expr(1):
@@ -948,6 +1114,7 @@ class StmtParser:
                     break
                 else:
                     break
+            self.listed = (start, self.i)
             return self.mk(ListLit(items))
         raise OrlogError("SYNTAX", self.line, "cannot read this phrase after 'the'")
 
@@ -964,4 +1131,21 @@ class StmtParser:
     def two(self, opn, sep):
         a = self.sum_expr()
         self.eat(sep)
-        return self.mk(Bin(opn, a, self.sum_expr()))
+        start = self.i
+        e = self.mk(Bin(opn, a, self.sum_expr()))
+        if e.b.open:                    # the second operand goes on as far as arithmetic does
+            self.taken.append((start, self.i))
+        return e
+
+    def one(self, start, operand, e):
+        """e is a phrase of one operand: it takes the next value alone, and an operator after that stands outside. A
+        conversion and the absolute value or the negation give the same in either order, but for a zero's sign and at
+        the edge of a type: no doubt between the two, and still one with an operator before them."""
+        if e.a.open == "conversion":
+            if e.op in ("abs", "neg"):
+                e.open = "conversion"
+            else:
+                self.taken.append((operand, self.i))
+        if self.arithmetic_follows():
+            self.taken.append((start, self.i))
+        return e

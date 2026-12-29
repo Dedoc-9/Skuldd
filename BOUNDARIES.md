@@ -18,7 +18,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `docs/USING-CRQL.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
-`demo/nearest/` (its page and its program's text), `kernel/records/examples/EXAMPLES.md`,
+`demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `kernel/records/examples/EXAMPLES.md`,
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`,
 `kernel/coq/PLANT-REASONS.tsv`, and the comments of `.github/workflows/`). One row stands for one
@@ -81,7 +81,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 
 ### B002 The four axioms
 - Claim: the closing theorems of each folder of the flocq4 tier, taken together, rest on exactly four axioms of Coq's
-  standard library; those of the noaxiom tier rest on none (rows B124, B128, B130, B132 and B135)
+  standard library; those of the noaxiom tier rest on none (rows B124, B128, B130, B132, B135 and
+  B169)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`
 - Stop: the consistency of `ClassicalDedekindReals.sig_not_dec`, `sig_forall_dec`, functional extensionality and
   `classic`
@@ -97,11 +98,12 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Stop: Coq 8.20.1 and Flocq 4.2.1 as built in the pinned container image, and on GitHub's runners as built from opam
 - Kind: trust
 - Covers beyond: a gate run with `--recheck` rechecks with coqchk every outside library that the folder's proofs load,
-  each named by the sha256 of its file (MEASURED, for example `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`); in
-  CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078 and B118); the Linux
-  CI, a second build of the same releases, runs every folder's gate on every push and pull request, unless GitHub skips
-  the run, an earlier job fails or a newer push stops it, and `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that
-  held, and the folders for which none is cited (MEASURED); no second Coq release has run any gate (NOT_MEASURED)
+  each named by the sha256 of its file (MEASURED, for example `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`);
+  in CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078, B118 and
+  B170); the Linux CI, a second build of the same releases, runs every folder's gate on every push and pull request,
+  unless GitHub skips the run, an earlier job fails or a newer push stops it, and
+  `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the folders for which none is cited (MEASURED);
+  no second Coq release has run any gate (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a build of a prover is checked by running it, not proved; a second Coq release would narrow it
 
@@ -232,7 +234,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   turns kernel, the sweep of a C transcription of the law (row B051)
 - Grade: MEASURED
 - Proof again: later: the printers that would print each language's program from the proved shapes (G3) are designed,
-  not built, but for a first one, for floor32 and ceil32 (row B076)
+  not built; those that exist inside Coq print single programs (rows B076, B163 and B167)
 
 ### B016 The values in between and the value a selection does not return
 - Claim: `ieee64.IEEE64_Statement.IEEE64`, `compose.COMPOSE_Statement.COMPOSE`, `floor32.FLOOR32_Statement.FLOOR32`,
@@ -1146,8 +1148,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: nothing (DESIGNED in `docs/paper/SYSTEM-GUARANTEES.md`)
 - Grade: NOT_MEASURED
-- Proof again: later: the printers are designed, not built, but for a first one, which prints the C text of floor32 and
-  ceil32 inside Coq (row B076)
+- Proof again: later: the printers are designed, not built; those that exist inside Coq print single programs: the C
+  text of floor32 and ceil32 (row B076), that of `sf64c` (row B163) and the four texts of `mulhi128` (row B167)
 
 ### B091 G4: the floating-point state checked at entry
 - Claim: the admitted floating-point state is checked at entry; conversions on integer bits make the turns kernel
@@ -1244,16 +1246,18 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Proof again: later: labels for the other folders' plants are not scheduled
 
 ### B147 The printed end and the reason of each planted copy's refusal
-- Claim: for each of the 359 planted copies of the 33 gated folders the tree says what the gate prints when it refuses
-  the copy, and why the copy is refused; the log of every gate job in CI is held to the printed ends
+- Claim: for each planted copy of each gated folder the tree says what the gate prints when it refuses the copy, and why
+  the copy is refused; the log of every gate job in CI is held to the printed ends
 - Claimed in: `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/coq/PLANT-REASONS.tsv`
 - Stop: a printed end is 170 characters at most of what coqc, or the reader of the assumptions, says, not why the copy
-  is refused: of the 269 copies that must not compile, 138 show the line of the error, and 114 show only the end of a
-  long message, without the word Error; no program compares a reason with a printed end, so a wrong reason passes; and a
-  refusal shows that the gate rejects a file, not that the copy's claim is false (rows B096 and B148)
+  is refused: of the 269 copies of the first 33 folders that must not compile, 138 show the line of the error, and 114
+  show only the end of a long message, without the word Error; no program compares a reason with a printed end, so a
+  wrong reason passes; and a refusal shows that the gate rejects a file, not that the copy's claim is false (rows B096
+  and B148)
 - Kind: trust
 - Covers beyond: the printed ends, read from the gate jobs of two public CI runs, 51614447978 for hypot32c's ten and
-  50431905892 for the other 349; 340 of these are in the run 50015149627 too, and are equal there once the random name
+  50431905892 for the other 349 of the first 33 folders; those of the six folders since are of gate runs on the
+  authors' host; 340 of the 349 are in the run 50015149627 too, and are equal there once the random name
   of the gate's folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of
   its plants (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family
   from the change that each copy makes and from its printed end, and read again by others (ARGUED,
@@ -1262,11 +1266,11 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Proof again: never: a reason explains a refusal and is no statement
 
 ### B148 What the planted copies change, and which of their claims are false
-- Claim: of the 359 planted copies, 246 change what is claimed (227 a statement or a definition that it speaks of, 19 a
-  table, a generated text or a generated file), 6 a step of a proof, and 107 rest on something unproved, or on a smaller
-  claim under the old name; the changed claim is false for 226 of the 246 and still true for 20, of which 8 change only
-  a blank or a comment; the printed end of the refusal names or shows the change for 276 copies, only follows from it
-  for 82, and has another cause for 1
+- Claim: of the 359 planted copies of the first 33 folders, 246 change what is claimed (227 a statement or a definition
+  that it speaks of, 19 a table, a generated text or a generated file), 6 a step of a proof, and 107 rest on something
+  unproved, or on a smaller claim under the old name; the changed claim is false for 226 of the 246 and still true for
+  20, of which 8 change only a blank or a comment; the printed end of the refusal names or shows the change for 276
+  copies, only follows from it for 82, and has another cause for 1
 - Claimed in: `README.md`, `THEOREMS.md`, `AGENTS.md`, `CHANGES-AFTER-IMPORT.md`
 - Stop: agents of one model family read the copies, and their tables are not in this tree; false means that a program
   found an input, a number or a line of text at which the claim fails, on the definitions written again outside Coq; Coq
@@ -1283,7 +1287,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Claim: but for the exceptions that the script lists, each with a reason: under kernel/coq, the gate's own folder
   apart, each script and each file that a script writes is named in a gate.json; no string in a comment holds a comment
   mark; a statement file, and each file it is read with, has its imports first, then its scopes, then its definitions;
-  each of the 178 propositions of the statement files is reached from the statements that its folder's closing theorem
+  each proposition of the statement files is reached from the statements that its folder's closing theorem
   proves; no name hides another file's or a library's
 - Claimed in: `docs/engineering/MATHKERNEL-LINUX-CI.md`, `tools/ci/inventory.py`
 - Stop: the rows read text by their script's rules, not by Coq's; a file that a script writes is known by four signs
@@ -1369,9 +1373,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
   re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
-  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 13790fc, it held on the
+  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 8e41c08, it held on the
   computer on which this change was made (MEASURED, console sha256
-  7aa0942023c77d413aac22125c0208dc622e354dc629d32b4477165c988c8183, not in this tree) and has not run on GitHub yet
+  978d3bfff95b621ff4d81cd75c252bcd731f55df39b059c17931405ee1a7518b, not in this tree) and has not run on GitHub yet
   (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
@@ -1789,10 +1793,10 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Coq function is row B144's
 
 ### B152 The plain examples of the statements
-- Claim: from each statement file of the proved table, with the definitions that it imports, and not from its proof,
-  Coq derives the facts of its example file, 610 facts in 38 files; where a part of the statement is made to say nothing
-  (a part that is only a condition: impossible), or is changed in one of the ways that the record's list of plants
-  names, the derivation fails
+- Claim: from 40 of the 47 statement files of the proved table, with the definitions that each imports, and not from its
+  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other seven have no example of their own
+  yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is changed
+  in one of the ways that the record's list of plants names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
 - Stop: a few numbers for each statement; no program compares the words of `EXAMPLES.md` with the facts; a refusal is
   about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR
@@ -1800,14 +1804,13 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   (IEEE64, SINCOS32_IEEE, CRQ_NOWRAP, CRQL_LIMB) Coq also works out one of the two functions that the statement
   compares, and six files have no run that hides a function from Coq
 - Kind: input class
-- Covers beyond: the record's own check, with its planted faults, in one run on one host, 764 rows (MEASURED,
-  `kernel/records/examples/console-2.txt`, its plants in
-  `kernel/records/examples/plants.json`;
-  `kernel/records/examples/console-1.txt` is an earlier run, without the two newest files); the files compiled
-  again with those of row B095, each held to its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
-  `kernel/hardening/runs/check_examples-run4-console.txt`); the CI job that does this second check on every push held on
-  GitHub at 6733816c with 36 of the 38 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`) and has not run
-  there with the two newest yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
+- Covers beyond: the record's own check, with its planted faults, in one run on one host, 833 rows (MEASURED,
+  `kernel/records/examples/console-3.txt`, its plants in `kernel/records/examples/plants.json`; the consoles 1 and 2
+  beside it are earlier runs, without the newest files); the files compiled again with those of row B095, each held to
+  its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
+  `kernel/hardening/runs/check_examples-run5-console.txt`); the CI job that does this second check on every push held on
+  GitHub at 7329ddcb with 38 of the 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`) and has not run there
+  with the two newest yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's
 
@@ -1943,3 +1946,134 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   their own errors are right (ARGUED outside this tree)
 - Grade: MEASURED, ARGUED
 - Proof again: never: correct rounding is not claimed of these four; the functions of raise32 stand beside them
+
+### B163 SF64: from the printed C text to a compiler and a processor
+- Claim: `sf64c.SFX_Statement.SFX_ALL`, `sf64c.SFX_IEEE_Statement.SFX_PRINTED`, `sf64c.SFX_IEEE_Statement.SFX_IEEE`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/SF64.md`
+- Stop: the meaning of C written down in `kernel/coq/sf64c/SFX_C.v`; no statement says that the C standard, a shader
+  language, a compiler or a processor gives the text that meaning, nor that the text parses as the program it was
+  printed from; the meaning is C's only where int and unsigned int have 32 bits, and for the text under five names
+  that its caller defines, as `demo/printed/sfx64.c` does
+- Kind: layer
+- Covers beyond: the printed text, built with clang on Windows and with GCC and clang in a Linux container, at two
+  settings, gave the bits of the computer's own 64-bit arithmetic on 2,000,000 and 200,000 pseudo-random inputs for
+  each of ten functions (MEASURED on 2026-12-28 on one host, `demo/printed/check_printed.py`); the reading of
+  `kernel/coq/sf64c/SFX_C.v` against the C standard (ARGUED, by its authors)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a proof against a formal meaning of C made by others is not drafted
+
+### B164 SF64: what the results leave out
+- Claim: `sf64.SFW_Statement.SFW_CLZ`, `sf64.SFW_Statement.SFW_RANGE`, `sf64.SFW_Statement.SFW_ADD`,
+  `sf64.SFW_Join_Statement.SFW_ADD_32`, `sf64.SFW_Join_Statement.SFW_ADD_64`, `sf64.SFS_Statement.SFS_SUB`,
+  `sf64.SFS_Statement.SFS_NEG`, `sf64.SFS_Statement.SFS_ABS`, `sf64.SFS_Statement.SFS_CMP`,
+  `sf64.SFS_Statement.SFS_ASK`, `sf64.SFS_Statement.SFS_WIDEN`, `sf64.SFS_Statement.SFS_NARROW`,
+  `sf64.SFS_Statement.SFS_64`, `sf64.SFS_Statement.SFS_RANGE`, `sf64.SFM_Statement.SFM_MUL32`,
+  `sf64.SFM_Statement.SFM_MUL64`, `sf64.SFM_Statement.SFM_MUL`, `sf64.SFM_Statement.SFM_MUL_64`,
+  `sf64.SFM_Statement.SFM_RANGE`, `sf64.SFQ_Statement.SFQ_DIV`, `sf64.SFQ_Statement.SFQ_ROOT`,
+  `sf64.SFQ_Statement.SFQ_64`, `sf64.SFQ_Statement.SFQ_RANGE`, `sf64c.SFX_IEEE_Statement.SFX_IEEE`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/SF64.md`
+- Stop: rounding to nearest, ties to even, only; no exception flag; where the arithmetic, the square root or a
+  conversion gives no number, the result is one quiet NaN, so a NaN's own bits are lost; which NaN a change of sign or
+  an absolute value of a NaN gives is not stated; no fused multiply-add and no conversion to whole numbers
+- Kind: input class
+- Covers beyond: nothing in this tree
+- Grade: NOT_MEASURED
+- Proof again: later: other rounding modes and flags are not drafted
+
+### B165 SF64F: the nine functions on whole-number steps
+- Claim: `sf64f.SFC_Statement.SFC_CARRY`, `sf64f.SFC_Statement.SFC_TEXT`, `sf64f.SFC_Statement.SFC_ROUND`,
+  `sf64f.SFC_Statement.SFC_MATCH`, `sf64f.SFC_Statement.SFC_TMATCH`, `sf64f.SFC_Statement.SFC_NINE`,
+  `sf64f.SFC_Statement.SFC_PATH`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/engineering/SF64.md`
+- Stop: the functions are the shapes of `ieee64`, `sincos32i`, `floor32` and `ceil32`, run on models of the steps in
+  Coq; how close each function is to the true value is what its own statement says; no statement ties the nine to a
+  program text
+- Kind: model
+- Covers beyond: the steps themselves are printed as C (GATED, `sf64c.SFX_IEEE_Statement.SFX_IEEE`); no program of the
+  nine on these steps is in this tree
+- Grade: GATED
+- Proof again: later: a printed text of a whole function is not drafted
+
+### B166 SF64, SF64F, SF64C: trust in Coq and in what the statements name
+- Claim: `sf64.SFW_Statement.SFW_CLZ`, `sf64.SFW_Statement.SFW_RANGE`, `sf64.SFW_Statement.SFW_ADD`,
+  `sf64.SFW_Join_Statement.SFW_ADD_32`, `sf64.SFW_Join_Statement.SFW_ADD_64`, `sf64.SFS_Statement.SFS_SUB`,
+  `sf64.SFS_Statement.SFS_NEG`, `sf64.SFS_Statement.SFS_ABS`, `sf64.SFS_Statement.SFS_CMP`,
+  `sf64.SFS_Statement.SFS_ASK`, `sf64.SFS_Statement.SFS_WIDEN`, `sf64.SFS_Statement.SFS_NARROW`,
+  `sf64.SFS_Statement.SFS_64`, `sf64.SFS_Statement.SFS_RANGE`, `sf64.SFM_Statement.SFM_MUL32`,
+  `sf64.SFM_Statement.SFM_MUL64`, `sf64.SFM_Statement.SFM_MUL`, `sf64.SFM_Statement.SFM_MUL_64`,
+  `sf64.SFM_Statement.SFM_RANGE`, `sf64.SFQ_Statement.SFQ_DIV`, `sf64.SFQ_Statement.SFQ_ROOT`,
+  `sf64.SFQ_Statement.SFQ_64`, `sf64.SFQ_Statement.SFQ_RANGE`, `sf64f.SFC_Statement.SFC_CARRY`,
+  `sf64f.SFC_Statement.SFC_TEXT`, `sf64f.SFC_Statement.SFC_ROUND`, `sf64f.SFC_Statement.SFC_MATCH`,
+  `sf64f.SFC_Statement.SFC_TMATCH`, `sf64f.SFC_Statement.SFC_NINE`, `sf64f.SFC_Statement.SFC_PATH`,
+  `sf64c.SFX_Statement.SFX_ALL`, `sf64c.SFX_IEEE_Statement.SFX_PRINTED`, `sf64c.SFX_IEEE_Statement.SFX_IEEE`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SF64.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), the four axioms (row B002), and Flocq's operations as what IEEE 754
+  means (row B005); the statements' comments name a header, `sf64.h`, that is not in this tree and that no statement
+  is about
+- Kind: trust
+- Covers beyond: the three folders' gates recheck every module with coqchk and refuse 14, 10 and 14 planted copies
+  (MEASURED on 2026-12-28, three consoles kept outside this tree, sha256
+  302b283bc5dae79951b853f11a01bde73dcdbb5bc2fd4449b407612db75f8512,
+  164f8feb6f052217cf0b66db7ea6ad9c693ecd8ef7ce245c3b5e30f23171e022 and
+  69f1fcc3b086a33a7b3f44ea95a3117450720fdafccfff839b1e7993d00def13)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B167 MULHI128: from the four printed texts to a compiler, an interpreter and a processor
+- Claim: `mulhi128.MULHI128_Statement.MULHI128`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/MULHI128.md`
+- Stop: the meanings of C, Rust, Python and Ørlǫg written down in `kernel/coq/mulhi128/PC_Read_C.v`, `PC_Read_RP.v`
+  and `PC_Read_L.v`; no statement says that a language's own document, a compiler, an interpreter or a processor gives
+  a text that meaning, nor that the language's grammar reads the text as the tree the statement names; of the Ørlǫg
+  text only the procedure is spoken of
+- Kind: layer
+- Covers beyond: the C, Rust and Python texts, built and run, gave the right eight numbers on 20,202 rows, the low 16
+  bits of each input counted (MEASURED on 2026-12-28 on one host, on Windows and in a Linux container,
+  `demo/printed/check_printed.py`); the reading of the meanings (ARGUED, by their authors)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a proof against a formal meaning of C made by others is not drafted
+
+### B168 MULHI128: the input class, crql.h, and time
+- Claim: `mulhi128.MULHI128_Statement.MULHI128`
+- Claimed in: `THEOREMS.md`, `docs/engineering/MULHI128.md`
+- Stop: that the results are the high half of the product is stated for inputs below 2^16 each; that the steps are
+  those of the C text `crql.h` is a reading, as for `sincos32c`; nothing is stated about the time a text takes or
+  about secrets
+- Kind: input class
+- Covers beyond: on every sixteen 32-bit words each printed text gives what the program gives (GATED,
+  `mulhi128.MULHI128_Statement.MULHI128`, its part 4)
+- Grade: GATED
+- Proof again: later: a proof about the bytes of `crql.h` is not drafted
+
+### B169 MULHI128: trust in Coq, the image and computations
+- Claim: `mulhi128.MULHI128_Statement.MULHI128`
+- Claimed in: `THEOREMS.md`, `docs/engineering/MULHI128.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001); that the printers give the files' bytes, and that the program's
+  formulas are those of the steps, are computations run by Coq's virtual machine when the proof is compiled and
+  checked again by coqchk
+- Kind: trust
+- Covers beyond: the folder's gate finds no axiom, rechecks every module with coqchk and refuses fifteen planted
+  copies (MEASURED on 2026-12-28 with OCaml's stack capped at 8 MB, one console kept outside this tree, sha256
+  6a85ce99321ac30fcad2f672d303853a1754e2e40900ccd0e3181d78109a7ca6)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B170 SFX_IEEE and MULHI128: two libraries, each pinned from two CI runs of one image
+- Claim: `sf64c.SFX_IEEE_Statement.SFX_IEEE`, `mulhi128.MULHI128_Statement.MULHI128`
+- Claimed in: `THEOREMS.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
+- Stop: their closures hold one library each, Coq's Numbers.DecimalString and Vectors.Fin, whose line in
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` comes from two runs of one commit on one image, not from four image builds
+  that agreed, as 309 others do
+- Kind: trust
+- Covers beyond: the local gate runs rechecked them with coqchk, each clean (MEASURED on 2026-12-28, two consoles kept
+  outside this tree, rows B166 and B169), under the local image's hashes, which are others; the lines are the hashes
+  that the jobs Gate sf64c and Gate mulhi128 logged, each checked there with coqchk and equal in both runs (MEASURED;
+  `sf64c`: runs 52388541321 and 52388547548, saved job logs sha256
+  5fd4e13f30f70a73deb26737b2cd4362a8cfab73c94aceb00abcc3b8e3ea6255 and
+  89564e13aee7f05e9a8c6e6b7ad2e3814697fca12143aa9aafd6002571f833bc; `mulhi128`: runs 52401997149 and 52402006093,
+  saved job logs sha256 7e6db7add1a4068a766e7952bc3341e93cb7dfd908b4549d36775cea6b90044d and
+  02fa32155c4ba9af0f58a2ee12f7f7ada683ecfa6f509c53923bce8e2518559c; one image; rulings SV-6 (a) and SV-7 (a));
+  `mulhi128` ran there in its form before ruling SV-10 (a), whose closure has the same outside libraries; no second
+  image build has logged them (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a library is rechecked and pinned by its hash, not proved

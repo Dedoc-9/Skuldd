@@ -43,6 +43,10 @@
 #if FLT_EVAL_METHOD != 0
 #error "orlog_rt.h: FLT_EVAL_METHOD must be 0 (every double operation evaluated in binary64)"
 #endif
+/* clang gives 0 for 32-bit x86 with SSE1 alone, where every double operation still runs on the x87 stack. */
+#if (defined(__i386__) || defined(_M_IX86)) && !defined(__SSE2__) && !(defined(_M_IX86_FP) && _M_IX86_FP >= 2)
+#error "orlog_rt.h: a 32-bit x86 build needs SSE2 (without it double operations are rounded twice)"
+#endif
 #pragma STDC FP_CONTRACT OFF
 
 #include <fenv.h>
@@ -110,8 +114,8 @@ typedef struct { int64_t *v; uint64_t len, cap; } orl_list;
 
 static const char orl__hexd[17] = "0123456789abcdef";
 
-/* A misuse of the runtime by the generated code, or an allocation that fails:
-   neither is a refusal of the contract. Message on stderr, exit status 3. */
+/* A misuse of the runtime by the generated code: no refusal of the contract.
+   Message on stderr, exit status 3. */
 static inline void orl__fatal(const char *what) {
     fputs("orlog: runtime error: ", stderr);
     fputs(what, stderr);
@@ -119,15 +123,22 @@ static inline void orl__fatal(const char *what) {
     exit(3);
 }
 
+/* An allocation that fails: the host's stop, neither a refusal nor a misuse.
+   This line alone on stderr, exit status 6, and no receipt (RUNTIME-SPEC 1). */
+static inline void orl__no_memory(void) {
+    fputs("orlog: out of memory\n", stderr);
+    exit(6);
+}
+
 static inline void *orl__alloc(size_t n) {
     void *p = malloc(n ? n : 1);
-    if (p == NULL) orl__fatal("out of memory");
+    if (p == NULL) orl__no_memory();
     return p;
 }
 
 static inline void *orl__regrow(void *q, size_t n) {
     void *p = realloc(q, n ? n : 1);
-    if (p == NULL) orl__fatal("out of memory");
+    if (p == NULL) orl__no_memory();
     return p;
 }
 
@@ -854,8 +865,31 @@ static inline int64_t orl_f_logb(double x, uint32_t c) {
 
 /* 'X scaled by 2 to the power N' (IEEE 754-2019 5.3.3 scaleB): x * 2^n, one rounding to nearest even; a signed
    infinity past the range, a subnormal or a signed zero below it; never refuses. By multiplications with exact
-   powers of two (the method of musl's scalbn): when n < -1022 the first steps leave the final factor below
-   2^-53, so a subnormal result is rounded once. n is first clamped to [-3000, 3000], which changes no result. */
+   powers of two: when n < -1022 the first steps leave the final factor below 2^-53, so a subnormal result is
+   rounded once. n is first clamped to [-3000, 3000], which changes no result.
+
+   The two branches on k are the text of musl's scalbn (src/math/scalbn.c), with k for its n. musl's notice, under
+   the MIT licence:
+
+   Copyright (c) 2005-2020 Rich Felker, et al.
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE. */
 static inline double orl_f_scaleb(double x, int64_t n) {
     double y = x;
     int k;
@@ -1351,7 +1385,8 @@ static inline void orl_l_pop(orl_list *l, uint32_t c) {
 
 static inline int64_t orl_l_len(const orl_list *l) { return (int64_t)l->len; }
 
-/* Not in the contract: releases a list's slots (the runtime never frees one). */
+/* Not in the contract: releases a list's slots. A generated program does not call it: its statements release their
+   temporaries, and a store the buffer it replaces (RUNTIME-SPEC section 4a). */
 static inline void orl_l_free(orl_list *l) {
     free(l->v);
     l->v = NULL;

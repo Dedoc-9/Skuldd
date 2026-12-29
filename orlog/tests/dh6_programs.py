@@ -1,4 +1,4 @@
-"""The DH-6 programs: each a dependence the court's R10 must see, read by the self-test (its rows S1 to S10 and N1)
+"""The DH-6 programs: each a dependence the court's R10 must see, read by the self-test (its rows S1 to S12 and N1)
 and by the reference oracle (tests/slice_oracle.py). A program is (name, lines, the claim's clause, the clauses its
 UNDECLARED-DEPENDENCY reading must name, the given that declares them); "%s" marks where the given goes."""
 
@@ -24,6 +24,15 @@ PROGRAMS = [
     ("S10-loop", ["§1 Let k be 7.", "§2 Let a be 0.", "§3 Let b be 0.",
                   "§4 For each i from 1 to 3, do the following.", "§4.1 Set b to a.", "§4.2 Set a to k.",
                   "§5 We claim that b equals 7, by the owner%s."], "§5", ["§1"], ", given §1"),
+    # the constant decides which call evaluates the claim, and so which y it reads: a claim depends on its calls
+    ("S11-call", ["§1 Let k be 1.", "§2 Let y be 0.", "§3 To check, do the following.",
+                  "§3.1 We claim that y is zero, by the owner%s.", "§4 If k equals 1, perform check.",
+                  "§5 Increase y by 1.", "§6 If k equals 2, perform check."], "§3.1", ["§1"], ", given §1"),
+    # the same through a call made in a procedure
+    ("S12-call-in-a-procedure", ["§1 Let k be 1.", "§2 Let y be 0.", "§3 To check, do the following.",
+                                 "§3.1 We claim that y is zero, by the owner%s.", "§4 To twice, do the following.",
+                                 "§4.1 Perform check.", "§5 If k equals 1, perform twice.", "§6 Increase y by 1.",
+                                 "§7 If k equals 2, perform twice."], "§3.1", ["§1"], ", given §1"),
 ]
 # S5: the undeclared constant enters through a premise; the claim resting on it is covered by the premise's slice
 S5 = ["§1 Let k be 4.", "§2 Let y be k.", "§3 We claim that y is even, by the owner%s.",
