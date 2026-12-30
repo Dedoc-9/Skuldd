@@ -7,7 +7,7 @@ This file describes `.github/workflows/integrity.yml`, which checks the tree wit
 `kernel/longgate/sincos32c/README.md`. A run is cited by its id and commit, not by this file.
 
 <details>
-<summary>Dated notes from 2026-11-17 to 2026-12-18, records of their day</summary>
+<summary>Dated notes from 2026-11-17 to 2026-12-28, records of their day</summary>
 
 They stand as they were written. Some speak of sections or numbers that this file no longer has. Where a note differs
 from the sections below, the sections hold.
@@ -350,8 +350,9 @@ Each script's header says in full what it checks and what a pass does not show.
   `kernel/coq/gate/` holds exactly the files the script expects, so no other module can shadow one the gate imports;
   each `Identity.v` is the plain conjunction of its folder's `THEOREMS.md` row; each value in `kernel/coq/ANCHORS.md` is
   the sha256 of its folder's freeze list; every row of the Successors table names statements of the proved table; no
-  name is defined in two statement files, but for two lists: `SHARED_NAMES` (`FMAX32` and nine steps of the wide
-  multiply, the same sentence in both files) and `OWN_NAMES` (one name for two things, with the reason); each copy is
+  name is defined in two statement files, but for two lists: `SHARED_NAMES` (`FMAX32`, nine steps of the wide
+  multiply and, in two definition files, `join_by`: the same sentence in both files) and `OWN_NAMES` (one name for two
+  things, with the reason); each copy is
   byte for byte what its freeze list names. Every script under `kernel/coq`, `gate/` apart, is named under `generated`
   in a `gate.json`, and so is every file of a gated folder that one of four signs shows as written by one; no string in
   a comment holds a comment mark; what a statement file is read with has its imports first, then its scopes, then its
@@ -743,8 +744,8 @@ A green run does not show:
 - anything beyond what the statements say (`BOUNDARIES.md` says where each stops);
 - that the runner, GitHub Actions, opam, OCaml, Coq, Flocq or the processor are correct;
 - that compiled code computes what a statement says, or gives the same bits on two machines. The sweep job runs the C
-  of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases and that
-  of `crql.h` on a sample; no other gated function's code is run;
+  of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases, that of `crql.h` on a
+  sample and the printed texts of `sf64c` and `mulhi128` on some inputs; no other gated function's code is run;
 - that CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest, holds at this commit. Only the long gate checks it. It is
   started by hand, and nothing says when its last run is older than a change in `kernel/longgate/` or in the 16 files of
   `kernel/coq/sincos32c/` that it compiles;

@@ -137,8 +137,8 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   down. That a compiler keeps to that meaning is tested, not proved. No exception flag, no rounding mode but to nearest,
   one NaN ([docs/engineering/SF64.md](../../docs/engineering/SF64.md)).
 - **mulhi128 is one step of crql.h, not crql.h.** Its four printed texts are tied to one program, by meanings of the
-  four languages that its authors wrote down. No program of this tree uses them
-  ([docs/engineering/MULHI128.md](../../docs/engineering/MULHI128.md)).
+  four languages that its authors wrote down. Only the test of `demo/printed/` uses them in
+  this tree ([docs/engineering/MULHI128.md](../../docs/engineering/MULHI128.md)).
 - **hypot32c returns a binary64 value.** Its store to binary32 is not stated.
 - **walk64 is about formulas**, copied by hand from two Rust texts of Verðandi, and not about these texts
   ([docs/engineering/WALK64.md](../../docs/engineering/WALK64.md)).

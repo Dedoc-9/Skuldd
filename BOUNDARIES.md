@@ -12,13 +12,16 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 (`README.md`, `AGENTS.md`, `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`, `kernel/notes/LIMITATIONS.md`,
 `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, `kernel/notes/CORRECTIONS-2026-11-16.md`, the paper, the ledger,
 `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/SQRT32CR.md`,
+`docs/engineering/RSQRT32CR.md`, `docs/engineering/RAISE32.md`, `docs/engineering/SF64.md`,
+`docs/engineering/MULHI128.md`, `docs/engineering/WALK64.md`, `docs/engineering/SIGHTLINE.md`,
 `docs/engineering/RAYLINE7.md`, `kernel/records/rayline7/README.md`,
 `docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`, `kernel/longgate/sincos32c/README.md`,
-`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
-`docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
+`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` (not yet the note of 2026-12-24 beside it, whose measurements have no
+row here), `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `docs/USING-CRQL.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
-`demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `kernel/records/examples/EXAMPLES.md`,
+`demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `demo/sincos32c/` (its comments),
+`kernel/records/examples/EXAMPLES.md`,
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`,
 `kernel/coq/PLANT-REASONS.tsv`, and the comments of `.github/workflows/`). One row stands for one
@@ -1883,7 +1886,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: trust
 - Covers beyond: the folder's gate rechecks every module with coqchk and refuses three plants on the walk: one that
   asks for twice the distance, one part that stops a number early, and a wrong step (MEASURED on 2026-12-25, one console
-  kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99)
+  kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99); the two least
+  distances and the longest run of ones that the page gives are counts in whole numbers (MEASURED outside this tree,
+  `docs/engineering/RSQRT32CR.md`), and the proof uses none of them
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
 

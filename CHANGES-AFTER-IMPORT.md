@@ -4958,3 +4958,35 @@ judge's digest changes.
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | ddcc6d98c45d80dea9e16ac4b73890f14795d10599bd8341f96bb99fb65d6e1d | c4cf25e90084b9aa5733a8ac9cf13c1fabad17df2d1c0e39363cb0a0e24541b3 |
 | `docs/paper/SYSTEM-GUARANTEES.md` | 002bdcbd43730099baa78fb69b085a19a70df134f01a31f9dfdc9abc66dc3a82 | 4460ddb3491115f55dcd75bc5ecf37a92a003076b0cf5636ff85c12fcda15f60 |
 | `kernel/notes/LIMITATIONS.md` | ea505a4a261636a29ff4f0e337c99edd1b0292677aa76548933a3c5707d4f19b | 7c66021de755f94e7135193777143b9e8eaf176172bcbc42b023dbd3590e681a |
+
+## Sentences that the tree had overtaken (2026-12-30)
+
+No statement, proof, freeze list, gate or program changes. A reading of Skuldd's own documents against the tree found
+sentences that were right when they were written and no longer are:
+
+- `README.md` and `BOUNDARIES.md`: the lists of the pages in `docs/engineering/` lacked `RSQRT32CR.md`, `RAISE32.md`,
+  `WALK64.md` and `SIGHTLINE.md`; the map's list also lacked `SF64.md`, `MULHI128.md` and `demo/sincos32c/`. Their
+  claims have had their rows since they landed; three measured numbers of `RSQRT32CR.md` had none and now stand in row
+  B157. The map now says that the note of 2026-12-24 on `crql.h` has no rows yet;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: the printed texts of `sf64c` and `mulhi128` are run there, which one
+  sentence denied; the inventory's list of shared names holds `join_by` too; the title of its dated notes has the date
+  of the last one;
+- `docs/engineering/MULHI128.md` and `kernel/notes/LIMITATIONS.md`: a test of this tree uses the printed texts;
+- `docs/GUARANTEES-LEDGER.md`: a row for the third tier, `reals2`, and what its statements are about; `sf64`, `sf64f`
+  and `sf64c` among the statements that say something about signs, infinities and NaN;
+- `docs/paper/SYSTEM-GUARANTEES.md`: the date of its last revision; the walker and the straight lines in its summaries;
+- `README.md` and `AGENTS.md`: the summary of the kernel names 64-bit arithmetic and the straight lines, `AGENTS.md`
+  also the 128-bit product and the walker.
+
+`BOUNDARIES.md` is a judge file, so the CI judge's digest changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 56eb8d51cb070ad62dfda5eb4067dd3f8a011cfef2ae991f682aa7a9f3fff947 | 75ac5b8a6608ca874fccc32ae550f055e265ee5fe82d2e373a49ab1388b78071 |
+| `BOUNDARIES.md` | ec60bfb30db6225719c86aede630acfd70d5958c5a9778a1ef72855b73846f99 | 83d0c2569cdc053fc2c63e69edc97495389ad4d4dfa3761a74bf4be99d679e71 |
+| `README.md` | 8fce5628e6cf7bcedd4a3a56ef38200f7f51f8df61aff6269a1da4fd92d74df6 | a1aa40cfb4415d16cef4d62dcb9d27b4b35b71ca47436803b30c20ef6265f901 |
+| `docs/GUARANTEES-LEDGER.md` | 5c522dc606d23971c6f74c975d40bd648fcaf90a07c3459647a5d420ce79d4c7 | 7cd3273e03b6ee22a795ec9709576337df78dd0fb01e79c06e2fb88a461c8f46 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | c4cf25e90084b9aa5733a8ac9cf13c1fabad17df2d1c0e39363cb0a0e24541b3 | 8e15f611d723e2afa3f09bc8246d0e35ac436f534ee35e6bf53a901117ac7f46 |
+| `docs/engineering/MULHI128.md` | 850a6729bc81ea0847e87fe4f682de0c4e4e23eb0c18ba7732443ae656c359c4 | 56e31ae373d3960f7f45398ded86f78c351845c44ff7075e911fe120f725b236 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 4460ddb3491115f55dcd75bc5ecf37a92a003076b0cf5636ff85c12fcda15f60 | ec1a42c0ecd1cb8ce5b17f7f6eb48c9921296a0312f3f13d1ad39eb737b1998f |
+| `kernel/notes/LIMITATIONS.md` | 7c66021de755f94e7135193777143b9e8eaf176172bcbc42b023dbd3590e681a | 8540d950243fc87dd2e7bce2bcaf8a9292395aca881e4d3f8d337a40f8cb2595 |

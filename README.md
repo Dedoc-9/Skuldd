@@ -31,7 +31,7 @@ Three subsystems, built apart, in one tree:
 
 | Part | What it is | Its own brief |
 |---|---|---|
-| [`kernel/`](kernel) | MathKernel: proofs, checked by Coq, about functions on 32-bit floating-point numbers (binary32), such as square root, hypotenuse, exponential, logarithm, sine, cosine, floor and ceiling, computed with binary64 operations or with whole numbers; and about finite structures and whole numbers. The proofs are about Coq models of the functions; no library of them exists yet (see Not done yet) | this file and [AGENTS.md](AGENTS.md) |
+| [`kernel/`](kernel) | MathKernel: proofs, checked by Coq, about functions on 32-bit floating-point numbers (binary32), such as square root, hypotenuse, exponential, logarithm, sine, cosine, floor and ceiling, computed with binary64 operations or with whole numbers; about 64-bit floating-point arithmetic done in 32-bit whole numbers; and about finite structures, whole numbers and straight lines between boxes. The proofs are about Coq models of the functions; no library of them exists yet (see Not done yet) | this file and [AGENTS.md](AGENTS.md) |
 | [`orlog/`](orlog) | Ørlǫg: a programming language in which a program is a numbered legal text; on its corpus programs a reference interpreter and Python, C99 and Rust backends are held to byte-identical output | [orlog/AGENTS.md](orlog/AGENTS.md) |
 | [`verdandi/`](verdandi) | Verðandi: a deterministic studio, in which worlds are designed, and a renderer | [verdandi/AGENTS.md](verdandi/AGENTS.md) |
 
@@ -419,7 +419,7 @@ prints capitals, which the gate refuses as an anchor.
 | [kernel/notes/LIMITATIONS.md](kernel/notes/LIMITATIONS.md) | what the statements do not give |
 | [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) | the guarantees, graded, five kinds kept apart |
 | [docs/paper/SYSTEM-GUARANTEES.md](docs/paper/SYSTEM-GUARANTEES.md) | the working paper: why the three parts belong together, the design, the evaluation, prior art |
-| [docs/engineering/](docs/engineering) | one conclusion per piece of work: `DXSQRT32.md` and `GPU-BIT-EXACTNESS.md` (Direct3D), `SINCOS32C.md`, `SQRT32CR.md`, `HYPOT32C.md`, `RAYLINE7.md`, `SF64.md`, `MULHI128.md`; the CI (`MATHKERNEL-LINUX-CI.md`) and the settings that make it binding (`BRANCH-PROTECTION.md`) |
+| [docs/engineering/](docs/engineering) | one conclusion per piece of work: `DXSQRT32.md` and `GPU-BIT-EXACTNESS.md` (Direct3D), `SINCOS32C.md`, `SQRT32CR.md`, `RSQRT32CR.md`, `RAISE32.md`, `HYPOT32C.md`, `RAYLINE7.md`, `SF64.md`, `MULHI128.md`, `WALK64.md`, `SIGHTLINE.md`; the CI (`MATHKERNEL-LINUX-CI.md`) and the settings that make it binding (`BRANCH-PROTECTION.md`) |
 | [kernel/longgate/sincos32c/README.md](kernel/longgate/sincos32c/README.md) | the long gate of CRQ_CLEAR |
 | [kernel/runtime/README.md](kernel/runtime/README.md) | `mk_fpenv` |
 | [kernel/records/INDEX.md](kernel/records/INDEX.md) | the run records |
