@@ -1,0 +1,4 @@
+# FROZEN of sightline: its statement file, with the sha256 that the owner computed on 2026-12-29, before the proof was written in this form.
+# A first form was frozen outside this tree (sha256 8eef53dba341b013f9b46e72906a0945cf3f764cd0a318e626f452caed84544d) and proved there on 2026-12-27;
+# docs/engineering/SIGHTLINE.md says what changed.
+d7eb30ce35df072d6279b1b1b2939480b8c8f97d3fcc2cda28a0cca160d1700b  sightline/SIGHTLINE_Statement.v
