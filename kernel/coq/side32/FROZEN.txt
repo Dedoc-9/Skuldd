@@ -1,0 +1,3 @@
+# FROZEN of side32: its statement and definition files; each line is sha256, two spaces, path from the tree's root.
+4d4d1037261d67d95e49d0605cbcb2a9bfecb7333348a062d2eec01c4526c7d4  side32/SD_Model.v
+e3aa40e876b99fc7d379ec3e6f9bf249a3c0410c9a1cb63ec5b95412541d0b56  side32/SIDE32_Statement.v

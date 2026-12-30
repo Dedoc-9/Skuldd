@@ -1,0 +1,5 @@
+# FROZEN of every32: its statement and definition files; each line is sha256, two spaces, path from the tree's root.
+534a26d55f2c4c36dde200ebb322aea1108f959dd0a1cbaca249c01223d6b10b  every32/EV_Model.v
+e63cd0152d167adaed649c6ff8e26db51f69fe018998148e3d6613aab97f6d26  every32/EVERY32_Statement.v
+1d3501e33c3cb4b231a366a185950cbbfa755b396822878bc0432043d69a35a8  every32/DOT_Model.v
+1ff67cf6c94cefb3e1825acf4214d0afcaa60dcf549007095f8659d629365c67  every32/DOT32_Statement.v

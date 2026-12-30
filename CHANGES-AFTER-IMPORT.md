@@ -5023,3 +5023,103 @@ differs from its pin.
 | `orlog/README.md` | c74b4bd41b1f448546718cc946157f5632111209844af92aa540c439ece3b1d2 | 0092a70b3ca5c51b81780eb4f177fdbb4f24c44907629552e6122269d1a549fd | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
 | `orlog/rt_c/NOTES.md` | 0e4ca1880b73b03c25f5bd7832283961f5ae3c19fb5c3d8cc74ddb3d6a2cbe6e | 7c3b505deb4e85f439209656162eb396d1280d1e81b73ddff6d66c675aab7211 | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
 | `orlog/tests/compat/README.md` | b1a4e4dece0283fe5d620b87fc1a1948dfbb92bc969ed907c1f83b895033e9c7 | e8ee767730a1ab60c716f36572a22948de13356575cd23f3dfa820995446202c | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
+
+## Every 32-bit pattern, an exact dot product, and the side of an answer: `every32` and `side32` (2026-12-30)
+
+Under the owner's ruling SV-25 (a). Adds two gated folders (tier flocq4).
+
+- `EVERY32_Statement.v`, over the texts of `EV_Model.v`: nine functions, each written as steps on 32-bit whole numbers,
+  and what each gives on every 32-bit pattern;
+- `DOT32_Statement.v`, over `DOT_Model.v`: a dot product of up to 65,535 pairs is the exact sum rounded once, and the
+  words that hold the sum depend neither on the order of the terms nor on a split;
+- `dot32.h`, the C text that this model follows, with its bytes as they were, and `NOTE-dot32-2026-12-30.md`, which says
+  what has changed since its opening was written; `print_dot.py`, with which the gate holds it to one sha256;
+- `NOTE-EVERY32-2026-12-30.md`: how to read three places of the opening comment of `EVERY32_Statement.v`;
+- `SIDE32_Statement.v`, over the texts of `SD_Model.v`: for the seven functions that round, a word that says whether the
+  answer is the true value, lies below it or lies above it, and the two directed roundings that follow;
+- the proofs, the identity checks, the gates' configurations, the freeze lists and fifteen and fourteen plants;
+  `docs/engineering/EVERY32.md` and `docs/engineering/SIDE32.md`: what is proved, what it does not show, earlier work.
+
+What ran, on one host: the folders' gates with `--recheck` held 611 of 611 and 651 of 651 (MEASURED). The statements are
+about definitions in Coq. That exp, ln, sine and cosine are nearest at every input, and that the side of their answers
+is right at every input, is measured, not proved. The closure of `every32` holds three libraries of Coq for which
+`kernel/coq/EXPECTED-CI-LIBRARIES.txt` has no line yet.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/EVERY32.md` | 0e6c04ce7bc8916c3dced22f84bf3bbd482e69468f31ab1c7c90bf0a7bfcae49 |
+| `docs/engineering/SIDE32.md` | 7edf40fb4205c13491a877e3acecf8a2439d20a749c0bd837e4df4c56155607d |
+| `kernel/coq/every32/Closed.v` | 6f7b73e1a5fd6536bd63a0be2e8e3cc5ab2d4e70c2b11a4a2bcd85d9647a06e9 |
+| `kernel/coq/every32/ClosedDot.v` | 8f8629ec25c74b162c61ca622128ac8bcf2cf00867090b4c14b0270bf77bdf01 |
+| `kernel/coq/every32/Convert.v` | f5a636a873ddc685927ef5f24779d813bb9f794255545003d9ca80538f9a1c50 |
+| `kernel/coq/every32/DOT32_Proof.v` | dd8c9a4e73046d84edbe376a8f1d768ea60a6eedf573176afe7c56aae342e3c2 |
+| `kernel/coq/every32/DOT32_Statement.v` | 1ff67cf6c94cefb3e1825acf4214d0afcaa60dcf549007095f8659d629365c67 |
+| `kernel/coq/every32/DOT_Model.v` | 1d3501e33c3cb4b231a366a185950cbbfa755b396822878bc0432043d69a35a8 |
+| `kernel/coq/every32/Dot16.v` | 7f3f6181783581f50f777f58b74f587bb1b32be4e49069e904bbef9c9afa0023 |
+| `kernel/coq/every32/DotEnd.v` | 6352ab2711cbb98d3a22434488ca64c785e4d3c26fefe544c2becb96dd87aec1 |
+| `kernel/coq/every32/DotSum.v` | 3a8d50850d99fdae36f451b0b29461759f85f691155e9f077dbefd549809013f |
+| `kernel/coq/every32/DotTerm.v` | a6fe51e7b7616c34dd8080217cc607bbc4709775119bca5ffd8d096cabfd90d3 |
+| `kernel/coq/every32/EVERY32_Proof.v` | e83057b1d343d3ca9d8f1fca0c51a973ead19f5961590793c8aa5f4c5539941a |
+| `kernel/coq/every32/EVERY32_Statement.v` | e63cd0152d167adaed649c6ff8e26db51f69fe018998148e3d6613aab97f6d26 |
+| `kernel/coq/every32/EV_Model.v` | 534a26d55f2c4c36dde200ebb322aea1108f959dd0a1cbaca249c01223d6b10b |
+| `kernel/coq/every32/FROZEN.txt` | 02a80d9dc6c9d4986af21540aa66068083873480d4b16a6d467f7cc87e23963f |
+| `kernel/coq/every32/FROZEN4.txt` | b733ee0fb39d78dd334543cb49811b8ef468ce05cc774afa85f232d792c13bbc |
+| `kernel/coq/every32/Identity.v` | bde1452dd624919c74475899c98a1b6c0f08a9203dad4382bcfbeb697b0594d1 |
+| `kernel/coq/every32/NOTE-EVERY32-2026-12-30.md` | b7f9d8ef7e8f2dcd2bcf0e3c39554f298324604411c1756ca8d9df97aa4d2132 |
+| `kernel/coq/every32/NOTE-dot32-2026-12-30.md` | 6cb918bdf260823198f2190eefa3f6f29a200589b89cbca81e2c95befe4e51c8 |
+| `kernel/coq/every32/Number.v` | 403cb415e962909843d21374936e0fc457c2f92ce9c67063f1e4686770a8de15 |
+| `kernel/coq/every32/Plain.v` | c4e0562d860614b02b68505434c0f489ed37ff26dd9d8da2a7f25fd17013c583 |
+| `kernel/coq/every32/Raised.v` | c646d1c8319c66536be9b119f46317c01ba733d60f717ec264ac92bf474805e5 |
+| `kernel/coq/every32/Same.v` | e8e8e963249c9a1a2013709f13f46dee66f660029608e213218a19a24fb24381 |
+| `kernel/coq/every32/Three.v` | 0cd74ea8c4fa814a6d49cd60fd20e85a71331e971c276bc67d8de01886c620a4 |
+| `kernel/coq/every32/Trunc.v` | 3b3617eacaf857b3f881664fc19a94b931ab0f22573584400ce81eb134b64c18 |
+| `kernel/coq/every32/dot32.h` | f85e65bda8673a60eac1cb331cf39fe634a8144bf479b78bd3ee76bab81ecc5c |
+| `kernel/coq/every32/gate.json` | 4dfebfe9af1026b11309072eac12cafc66a0886d86c2cbee1b3547cb0e702f91 |
+| `kernel/coq/every32/plants/ClosedDot_other_statement.v` | 67520bd124242c2bf8a8e33e7a4ea446d6dce1c16b664121822a88ec6c65d2d5 |
+| `kernel/coq/every32/plants/Closed_guard.v` | 159611bf163d8242dcfc47d0c33d47da7488c4799bd10ee62fb06ad31cb00d2b |
+| `kernel/coq/every32/plants/Convert_no_step.v` | 4d2e62e9953bf2b2b527bf3f439415144131317289118cce42b0b070bb9e8e20 |
+| `kernel/coq/every32/plants/DOT32_Proof_axiom_bad.v` | b06eba313cd3d67aa177e17a7879e14165d66ea19a15fd2f867a517fd8b617fd |
+| `kernel/coq/every32/plants/DOT32_Statement_any_order_any_list.v` | 6b914a327b6c61297136aced8f9142902a2a37198d365903658d5b3ddb7e1d8e |
+| `kernel/coq/every32/plants/DOT32_Statement_bad_is_infinity.v` | 218a703a6100ab5a5bd7d32bbc99bbd6ef0478b38d0c93cad5ccc1eb59ce8d56 |
+| `kernel/coq/every32/plants/DOT32_Statement_more_terms.v` | 2314e5459045085756305b4bd4615127c3078d321cc97261470ae4af10d91110 |
+| `kernel/coq/every32/plants/DOT_Model_carry_double.v` | 82239d88bef6a2b429e095b45986affef32d3336eea7025dd398baacffa71724 |
+| `kernel/coq/every32/plants/DOT_Model_middle_twice.v` | 9111e2c367460efd0412e8cdce2386aa3512830c04c6723dcc2a757891be5390 |
+| `kernel/coq/every32/plants/EVERY32_Statement_floor_up.v` | 9827cc4b28955ed713865feaa3ccb7457442ffb9a0f4367af33a5ec8580c5c9e |
+| `kernel/coq/every32/plants/EVERY32_Statement_half_distance.v` | 9e6d02b6bb76c9a9cc2f84dffc0611268a6ff8e3757d148cfd6282a8c11929e4 |
+| `kernel/coq/every32/plants/EVERY32_Statement_root_of_minus_zero.v` | 3da63ee2d5eae79df0ebb4625fc734ecb3c0e57a9b69e8fc57b5adf89b8e0592 |
+| `kernel/coq/every32/plants/EV_Model_range_end.v` | 520ce6cbe6fd00131f1ce9eb45c20189d0f658e991633694432725dbd6e679cf |
+| `kernel/coq/every32/plants/EV_Model_table_place.v` | d7d2380fd603b7f0464a77c464ec4f08e4930d6ad6cab58258dcb5a535e8e040 |
+| `kernel/coq/every32/plants/Number_admitted_one.v` | ccef688ebd392484d6c9f8ab3dda87b1079bec50fc5ac0bfcd8e29c154c44645 |
+| `kernel/coq/every32/plants/make_plants.py` | 364af8ced579f1e0bd3d5a59a0296ef2e431f8b892b1c57e709f4d59430b59bf |
+| `kernel/coq/every32/print_dot.py` | bafec839494624b6bba11a0267b88b08b459d006055173404f0a65a55a390f9e |
+| `kernel/coq/side32/Closed.v` | 2966a02cd5ca89dc5bea6d3e688c3f332f4420a0f340fc02ce1696796cf09a14 |
+| `kernel/coq/side32/Exact.v` | fec63b54399f9fa3d324e90556c3c1975c224bf0d5eff806490590f1f18c3ea4 |
+| `kernel/coq/side32/ExpSide.v` | 75e0305bdac5b72622f38356ff6b1114847d17382d1e3eb4d5250f3bab01803f |
+| `kernel/coq/side32/ExpTight.v` | bdd5d443e486ec968c666865631ef5e2cb0d3016fc257ff485ca018f0175bc8d |
+| `kernel/coq/side32/FROZEN.txt` | 8dc60e1aba346591adc0cb4e456628e0eef6246c6a50f7494462d5d2a44e637b |
+| `kernel/coq/side32/FROZEN4.txt` | 83ec026aec0f4733b29e3936d632208ad1de00338a7f621f264740fcee5dc116 |
+| `kernel/coq/side32/Identity.v` | 81a5466ed6c154c8fbe9b0a856c29d2fb76d449ef25a7719dfc441600b362b84 |
+| `kernel/coq/side32/Near.v` | 5d1763e22014ce3c277d036d29f8bcc466f92c08c9dde0ebbda7a7cb79403887 |
+| `kernel/coq/side32/Nowhere.v` | 7b543ec49342e155fc8bde4efaa7f9afa4c65006393e5079c72780b18ac90480 |
+| `kernel/coq/side32/Pair.v` | 2f482c4fd004dd984d8285807eebb21a33fc05a9502346333a466c6498158946 |
+| `kernel/coq/side32/Roots.v` | 28a75b6f23f24c584092234739e4446e59e891505392530472b9d7a4fb2264f2 |
+| `kernel/coq/side32/SD_Model.v` | 4d4d1037261d67d95e49d0605cbcb2a9bfecb7333348a062d2eec01c4526c7d4 |
+| `kernel/coq/side32/SIDE32_Proof.v` | 9f6c11de08de8c02b63f305147943a23fce9ee7519bc7c30c0c676e1ab803a8b |
+| `kernel/coq/side32/SIDE32_Statement.v` | e3aa40e876b99fc7d379ec3e6f9bf249a3c0410c9a1cb63ec5b95412541d0b56 |
+| `kernel/coq/side32/Waves.v` | a3818ccc5d3aef717091477a9856a41279c0cc403d51b810e1dddbff36a1986b |
+| `kernel/coq/side32/gate.json` | 757911081fa4187c8e9848db1928023c67f581fdfe5c9a0a274e5dc4c6fcd9cd |
+| `kernel/coq/side32/plants/Closed_guard.v` | 1434d957c9bd6257e858079fb0e3c106100946bb326faf0309740dee3f3e52d6 |
+| `kernel/coq/side32/plants/Closed_other_statement.v` | 84801e212d2923de4d8f686bb74c5fbb8d9910a8f783f6c395c2ec04f9608092 |
+| `kernel/coq/side32/plants/ExpSide_no_step.v` | b588d23ed47ca903a5c839775ded4582f4623b005b99ea71c5540c68bd95c35f |
+| `kernel/coq/side32/plants/Nowhere_admitted_same.v` | 2d5660e8d5e533ca3cdff06da6de171ca7833e45a300a26e504f52f90de04829 |
+| `kernel/coq/side32/plants/SD_Model_down_goes_up.v` | 606e482d6dfe7e53c6f1f7e26149e767081d73a01dbc704d81b5c0d180acc317 |
+| `kernel/coq/side32/plants/SD_Model_half_lost.v` | 17feca0d59460f4c609e397d2da677b52b6c7813bd62127539edfd8cdb17f626 |
+| `kernel/coq/side32/plants/SD_Model_last_of_exp.v` | 1eef98d0c62c7104be8b3435608cd604a829ceda8c2403728656399bc76a3fcd |
+| `kernel/coq/side32/plants/SD_Model_low_part_sign.v` | 399cae77732949218b3a517f0d26f8a1372a05d33cbc0cd2d514dacff7a6f371 |
+| `kernel/coq/side32/plants/SD_Model_small_side.v` | 66a2578dd26625eeadc4ec9d857907129d246a6b25920b33bf66a53117953c98 |
+| `kernel/coq/side32/plants/SIDE32_Proof_axiom_all.v` | 15039b02b15442686138829c3c123423d56adb1549dd3187f2cb0c24625874a1 |
+| `kernel/coq/side32/plants/SIDE32_Statement_below_is_above.v` | 030f3be0786aa68788f0d02eff64f43e9e59fb8c633395aeab23ca8f4bc095de |
+| `kernel/coq/side32/plants/SIDE32_Statement_half_apart.v` | a88f757a5a3334032d0a3007baef9e3de68758b605f3d9e98b69f626ec7d72e6 |
+| `kernel/coq/side32/plants/SIDE32_Statement_never_exact.v` | fae177cb16faece8f2594784a08f23ee3be9c6dff4bb2e0d133774a83f43b682 |
+| `kernel/coq/side32/plants/SIDE32_Statement_root_at_zero.v` | 984150a452f4c46bdd7e9fa410764fd331fd5cd74e06c37d8c2770ba1bd8bd68 |
+| `kernel/coq/side32/plants/make_plants.py` | 5e1ea50ae31b67ac1ae9b30d5c88893ceb42eab7b4c00dcf2b98d710a9504fd6 |
