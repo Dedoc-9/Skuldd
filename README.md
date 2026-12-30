@@ -46,58 +46,77 @@ The table lists the statements whose proofs Coq accepts; what is only read or me
 Each statement file below, with the files of definitions it imports, is the claim: read it, not a summary of it. A
 reading aid in words is folded below the table, and [plain examples](kernel/records/examples/EXAMPLES.md), such as the
 computed square root of 2, are derived from the statements by Coq. A folder's gate is the script that compiles and
-checks its proofs. The proofs are in two tiers, and each folder's `gate.json` names its tier:
+checks its proofs. The proofs are in three tiers, and each folder's `gate.json` names its tier:
 
 - **flocq4**: the closing theorems of a folder, taken together, rest on exactly four axioms of Coq's standard library,
   as its gate's Print Assumptions row reads: `ClassicalDedekindReals.sig_not_dec`,
   `ClassicalDedekindReals.sig_forall_dec`, `FunctionalExtensionality.functional_extensionality_dep` and
   `Classical_Prop.classic`. The statement's sha256 is held in the folder's `FROZEN4.txt`.
+- **reals2** (`sightline`, `onewall`): each closing theorem rests on exactly two of these four,
+  `ClassicalDedekindReals.sig_forall_dec` and `FunctionalExtensionality.functional_extensionality_dep`, which Coq's real
+  numbers bring along. The gate script and the kind of freeze list are those of the first tier.
 - **noaxiom**: the closing theorems rest on no axiom: the gate accepts only the Print Assumptions line "Closed under the
   global context". The statement's sha256 is held in the folder's `FROZEN5.txt`.
 
 Each statement's name and closing theorem, and each gate's count, are in [THEOREMS.md](THEOREMS.md).
 
+Under each status stands what is proved of the results, on the inputs that the statement names:
+
+- **exact**: the true value itself; nothing is rounded.
+- **correct**: the true value rounded once, to the nearest number of the format, ties to even.
+- **faithful**: one of the two numbers beside the true value, or the true value itself where it is one; not always the
+  nearest. [LIMITATIONS.md](kernel/notes/LIMITATIONS.md) says how often it is not.
+
+**No new word** means that the statement adds something else about results that another row names, and **no result**
+that it is not about a computed result. Where a row sends you to a function of `raise32` for the nearest number, a
+condition stands behind it that is measured and argued, not proved (the row `raise32`). Most values of exp, ln, sine and
+cosine are no binary32 number, so for these correct is the most there is. The words are a reading aid; the statement
+file is the claim.
+
 | Folder | Statement file | Status |
 |---|---|---|
-| `f32` | [`F32_Statement.v`](kernel/coq/f32/F32_Statement.v) | approved as stated |
-| `p32` | [`P32_Statement.v`](kernel/coq/p32/P32_Statement.v) | approved as stated |
-| `p32r` | [`P32R_Statement.v`](kernel/coq/p32r/P32R_Statement.v) | approved as stated |
-| `exp32` | [`EXP32_Statement.v`](kernel/coq/exp32/EXP32_Statement.v) | approved as stated |
-| `exp32r` | [`RANGE_Statement.v`](kernel/coq/exp32r/RANGE_Statement.v) | approved as stated |
-| `ieee64` | [`IEEE64_Statement.v`](kernel/coq/ieee64/IEEE64_Statement.v) | approved as stated |
-| `sin32` | [`SIN32_Statement.v`](kernel/coq/sin32/SIN32_Statement.v) | approved as stated |
-| `cos32` | [`COS32_Statement.v`](kernel/coq/cos32/COS32_Statement.v) | approved as stated |
-| `log32` | [`LOG32_Statement.v`](kernel/coq/log32/LOG32_Statement.v) | approved as stated |
-| `sincos32` | [`SINCOS32_Statement.v`](kernel/coq/sincos32/SINCOS32_Statement.v) | approved as stated |
-| `compose` | [`COMPOSE_Statement.v`](kernel/coq/compose/COMPOSE_Statement.v) | approved as stated |
-| `sincos32i` | [`SINCOS32_IEEE_Statement.v`](kernel/coq/sincos32i/SINCOS32_IEEE_Statement.v) (`SINCOS32_IEEE`) | approved as stated |
-| `sincos32z` | [`SINCOS32_IEEE_Zero_Statement.v`](kernel/coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v) (`SINCOS32_IEEE_ZERO`) | approved as stated |
-| `sincos32n` | [`SINCOS32_NONZERO_Statement.v`](kernel/coq/sincos32n/SINCOS32_NONZERO_Statement.v) | approved as stated |
-| `exp32a` | [`EXP32_ADJ_Statement.v`](kernel/coq/exp32a/EXP32_ADJ_Statement.v) | approved as stated |
-| `floor32` | [`FLOOR32_Statement.v`](kernel/coq/floor32/FLOOR32_Statement.v) | approved as stated |
-| `ceil32` | [`CEIL32_Statement.v`](kernel/coq/ceil32/CEIL32_Statement.v) | approved as stated |
-| `rti32` | [`RTI32_Statement.v`](kernel/coq/rti32/RTI32_Statement.v) | approved as stated |
-| `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | approved as stated |
-| `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | approved as stated |
-| `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | approved as stated |
-| `dxsqrt32` | [`DXSQRT32_Statement.v`](kernel/coq/dxsqrt32/DXSQRT32_Statement.v) | candidate |
-| `sqrt32cr` | [`SQRT32CR_Statement.v`](kernel/coq/sqrt32cr/SQRT32CR_Statement.v) | candidate |
-| `sincos32c` | [`SINCOS32_CR_Statement.v`](kernel/coq/sincos32c/SINCOS32_CR_Statement.v) (`SINCOS32_CR_OF_CLEAR`), [`CRQ_NoWrap_Statement.v`](kernel/coq/sincos32c/CRQ_NoWrap_Statement.v), [`CRQL_Limb_Statement.v`](kernel/coq/sincos32c/CRQL_Limb_Statement.v), [`CRQ_Value_Statement.v`](kernel/coq/sincos32c/CRQ_Value_Statement.v) | candidate |
-| `sincos32j` | [`SINCOS32_CR_Joined_Statement.v`](kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v) (`SINCOS32_CR_JOINED_OF_CLEAR`) | candidate |
-| `hypot32c` | [`HYPOT32C_Statement.v`](kernel/coq/hypot32c/HYPOT32C_Statement.v) (`HYPOT32C_CR`) | candidate |
-| `rsqrt32cr` | [`RSQRT32CR_Statement.v`](kernel/coq/rsqrt32cr/RSQRT32CR_Statement.v) (`RSQRT32_CR`) | candidate |
-| `raise32` | [`RAISE32_Statement.v`](kernel/coq/raise32/RAISE32_Statement.v) (`RAISE32`, over the functions of `Steps.v`) | candidate |
-| `sf64` | [`SFW_Statement.v`](kernel/coq/sf64/SFW_Statement.v), [`SFW_Join_Statement.v`](kernel/coq/sf64/SFW_Join_Statement.v), [`SFS_Statement.v`](kernel/coq/sf64/SFS_Statement.v), [`SFM_Statement.v`](kernel/coq/sf64/SFM_Statement.v), [`SFQ_Statement.v`](kernel/coq/sf64/SFQ_Statement.v) | candidate |
-| `sf64f` | [`SFC_Statement.v`](kernel/coq/sf64f/SFC_Statement.v) | candidate |
-| `sf64c` | [`SFX_IEEE_Statement.v`](kernel/coq/sf64c/SFX_IEEE_Statement.v) (`SFX_PRINTED`, `SFX_IEEE`), [`SFX_Statement.v`](kernel/coq/sf64c/SFX_Statement.v) (`SFX_ALL`) | candidate |
-| `rayline7` | [`RAYLINE7_Statement.v`](kernel/coq/rayline7/RAYLINE7_Statement.v) | candidate |
-| `rayline7s` | [`RAYLINE7S_Statement.v`](kernel/coq/rayline7s/RAYLINE7S_Statement.v) | candidate |
-| `rayline7w` | [`RL7_CODE_Statement.v`](kernel/coq/rayline7w/RL7_CODE_Statement.v) (`RL7_CODE`) | candidate |
-| `cubicsign` | [`CUBICSIGN_Statement.v`](kernel/coq/cubicsign/CUBICSIGN_Statement.v) | candidate |
-| `cubesum7` | [`CUBESUM7_Statement.v`](kernel/coq/cubesum7/CUBESUM7_Statement.v) | candidate |
-| `cubicclass` | [`CUBICCLASS_Statement.v`](kernel/coq/cubicclass/CUBICCLASS_Statement.v) | candidate |
-| `cubicacf` | [`CUBICACF_Statement.v`](kernel/coq/cubicacf/CUBICACF_Statement.v) | candidate |
-| `mulhi128` | [`MULHI128_Statement.v`](kernel/coq/mulhi128/MULHI128_Statement.v) (`MULHI128`), [`PC_Mulhi_Statement.v`](kernel/coq/mulhi128/PC_Mulhi_Statement.v) (two parts of it) | candidate |
+| `f32` | [`F32_Statement.v`](kernel/coq/f32/F32_Statement.v) | approved as stated<br>faithful (a lemma) |
+| `p32` | [`P32_Statement.v`](kernel/coq/p32/P32_Statement.v) | approved as stated<br>`narrow` correct; the others faithful, and correct by `sqrt32cr`, `rsqrt32cr`; for `hypot32` use `hypot32c` |
+| `p32r` | [`P32R_Statement.v`](kernel/coq/p32r/P32R_Statement.v) | approved as stated<br>no new word: where the results of `p32` are finite |
+| `exp32` | [`EXP32_Statement.v`](kernel/coq/exp32/EXP32_Statement.v) | approved as stated<br>faithful; for the nearest number, from about -103.97 up, use `exp32d` of `raise32` |
+| `exp32r` | [`RANGE_Statement.v`](kernel/coq/exp32r/RANGE_Statement.v) | approved as stated<br>no new word: where exp and the result of `exp32` stay in range |
+| `ieee64` | [`IEEE64_Statement.v`](kernel/coq/ieee64/IEEE64_Statement.v) | approved as stated<br>no new word: IEEE operations give the same values |
+| `sin32` | [`SIN32_Statement.v`](kernel/coq/sin32/SIN32_Statement.v) | approved as stated<br>faithful; for the nearest number use `sin32c` of `raise32` |
+| `cos32` | [`COS32_Statement.v`](kernel/coq/cos32/COS32_Statement.v) | approved as stated<br>faithful; for the nearest number use `cos32c` of `raise32` |
+| `log32` | [`LOG32_Statement.v`](kernel/coq/log32/LOG32_Statement.v) | approved as stated<br>faithful; for the nearest number use `log32c` of `raise32` |
+| `sincos32` | [`SINCOS32_Statement.v`](kernel/coq/sincos32/SINCOS32_Statement.v) | approved as stated<br>faithful, and exact where 4x is a whole number; for the nearest number use `sincos32c` |
+| `compose` | [`COMPOSE_Statement.v`](kernel/coq/compose/COMPOSE_Statement.v) | approved as stated<br>`narrow` correct; the others faithful |
+| `sincos32i` | [`SINCOS32_IEEE_Statement.v`](kernel/coq/sincos32i/SINCOS32_IEEE_Statement.v) (`SINCOS32_IEEE`) | approved as stated<br>no new word: IEEE operations give the same values |
+| `sincos32z` | [`SINCOS32_IEEE_Zero_Statement.v`](kernel/coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v) (`SINCOS32_IEEE_ZERO`) | approved as stated<br>no new word: signs of zero, infinities and NaN |
+| `sincos32n` | [`SINCOS32_NONZERO_Statement.v`](kernel/coq/sincos32n/SINCOS32_NONZERO_Statement.v) | approved as stated<br>no new word: a zero comes out only where the true value is zero |
+| `exp32a` | [`EXP32_ADJ_Statement.v`](kernel/coq/exp32a/EXP32_ADJ_Statement.v) | approved as stated<br>no result: the first input past the range |
+| `floor32` | [`FLOOR32_Statement.v`](kernel/coq/floor32/FLOOR32_Statement.v) | approved as stated<br>exact |
+| `ceil32` | [`CEIL32_Statement.v`](kernel/coq/ceil32/CEIL32_Statement.v) | approved as stated<br>exact |
+| `rti32` | [`RTI32_Statement.v`](kernel/coq/rti32/RTI32_Statement.v) | approved as stated<br>exact |
+| `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | approved as stated<br>no new word: how the results of `floor32` and `ceil32` are ordered and related |
+| `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | approved as stated<br>exact, all 32 bits, on every pattern that is not a NaN |
+| `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | approved as stated<br>no new word: the C text of `floor32` and `ceil32`, beside their own two statements |
+| `dxsqrt32` | [`DXSQRT32_Statement.v`](kernel/coq/dxsqrt32/DXSQRT32_Statement.v) | candidate<br>correct on every positive finite pattern but zero; a fixed answer on every other |
+| `sqrt32cr` | [`SQRT32CR_Statement.v`](kernel/coq/sqrt32cr/SQRT32CR_Statement.v) | candidate<br>correct |
+| `sincos32c` | [`SINCOS32_CR_Statement.v`](kernel/coq/sincos32c/SINCOS32_CR_Statement.v) (`SINCOS32_CR_OF_CLEAR`), [`CRQ_NoWrap_Statement.v`](kernel/coq/sincos32c/CRQ_NoWrap_Statement.v), [`CRQL_Limb_Statement.v`](kernel/coq/sincos32c/CRQL_Limb_Statement.v), [`CRQ_Value_Statement.v`](kernel/coq/sincos32c/CRQ_Value_Statement.v) | candidate<br>correct; its one condition, CRQ_CLEAR, is proved in [the long gate](kernel/longgate/sincos32c/README.md) |
+| `sincos32j` | [`SINCOS32_CR_Joined_Statement.v`](kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v) (`SINCOS32_CR_JOINED_OF_CLEAR`) | candidate<br>correct; its one condition, CRQ_CLEAR, is proved in [the long gate](kernel/longgate/sincos32c/README.md) |
+| `hypot32c` | [`HYPOT32C_Statement.v`](kernel/coq/hypot32c/HYPOT32C_Statement.v) (`HYPOT32C_CR`) | candidate<br>correct, every two inputs |
+| `rsqrt32cr` | [`RSQRT32CR_Statement.v`](kernel/coq/rsqrt32cr/RSQRT32CR_Statement.v) (`RSQRT32_CR`) | candidate<br>correct |
+| `raise32` | [`RAISE32_Statement.v`](kernel/coq/raise32/RAISE32_Statement.v) (`RAISE32`, over the functions of `Steps.v`) | candidate<br>faithful, and correct where the true value is clear of a halfway point (that every input is clear is measured, for the smallest inputs argued, and not proved) |
+| `sf64` | [`SFW_Statement.v`](kernel/coq/sf64/SFW_Statement.v), [`SFW_Join_Statement.v`](kernel/coq/sf64/SFW_Join_Statement.v), [`SFS_Statement.v`](kernel/coq/sf64/SFS_Statement.v), [`SFM_Statement.v`](kernel/coq/sf64/SFM_Statement.v), [`SFQ_Statement.v`](kernel/coq/sf64/SFQ_Statement.v) | candidate<br>correct, every pattern (64-bit numbers) |
+| `sf64f` | [`SFC_Statement.v`](kernel/coq/sf64f/SFC_Statement.v) | candidate<br>no new word: whole-number steps give the same results |
+| `sf64c` | [`SFX_IEEE_Statement.v`](kernel/coq/sf64c/SFX_IEEE_Statement.v) (`SFX_PRINTED`, `SFX_IEEE`), [`SFX_Statement.v`](kernel/coq/sf64c/SFX_Statement.v) (`SFX_ALL`) | candidate<br>correct, by a meaning of C written down in the folder: one printed C text for the steps of `sf64` |
+| `rayline7` | [`RAYLINE7_Statement.v`](kernel/coq/rayline7/RAYLINE7_Statement.v) | candidate<br>no result: a theorem about tables of rays |
+| `rayline7s` | [`RAYLINE7S_Statement.v`](kernel/coq/rayline7s/RAYLINE7S_Statement.v) | candidate<br>no result: a theorem about tables of rays |
+| `rayline7w` | [`RL7_CODE_Statement.v`](kernel/coq/rayline7w/RL7_CODE_Statement.v) (`RL7_CODE`) | candidate<br>exact |
+| `cubicsign` | [`CUBICSIGN_Statement.v`](kernel/coq/cubicsign/CUBICSIGN_Statement.v) | candidate<br>exact |
+| `cubesum7` | [`CUBESUM7_Statement.v`](kernel/coq/cubesum7/CUBESUM7_Statement.v) | candidate<br>no result: a theorem about whole numbers |
+| `cubicclass` | [`CUBICCLASS_Statement.v`](kernel/coq/cubicclass/CUBICCLASS_Statement.v) | candidate<br>exact |
+| `cubicacf` | [`CUBICACF_Statement.v`](kernel/coq/cubicacf/CUBICACF_Statement.v) | candidate<br>exact |
+| `mulhi128` | [`MULHI128_Statement.v`](kernel/coq/mulhi128/MULHI128_Statement.v) (`MULHI128`), [`PC_Mulhi_Statement.v`](kernel/coq/mulhi128/PC_Mulhi_Statement.v) (two parts of it) | candidate<br>exact |
+| `walk64` | [`WALK64_Statement.v`](kernel/coq/walk64/WALK64_Statement.v) (`WALK64`), with [`PC_W64_Contract.v`](kernel/coq/walk64/PC_W64_Contract.v) | candidate<br>exact |
+| `sightline` | [`SIGHTLINE_Statement.v`](kernel/coq/sightline/SIGHTLINE_Statement.v) (`SIGHTLINE`) | candidate<br>exact |
+| `onewall` | [`ONEWALL_Statement.v`](kernel/coq/onewall/ONEWALL_Statement.v) (`ONEWALL`) | candidate<br>exact where one of its two answers is given |
 
 <details>
 <summary>What each statement says, in words (a reading aid, not the claim)</summary>
@@ -133,11 +152,11 @@ the Coq library of floating-point numbers that the flocq4 tier uses.
 | `fclink` | The printer in this tree's `CPrint.v`, applied to the shapes of `floor32` and `ceil32`, gives the C text quoted from the sweep program; the printed expression and the IEEE result are related by every relation that the shapes' constants and operations keep and that relates the name x to the input. What the text means in C is trusted. |
 | `dxsqrt32` | The Coq model of the Direct3D square-root kernels K1b and K2b on 32-bit words gives the correctly rounded square root on every positive finite non-zero binary32 pattern (K2b for every word the device's square root may return); K2b equals K1b on every pattern; +0, -0 and +infinity are returned as they are, and every other pattern gives 0x7FC00000. |
 | `sqrt32cr` | On every finite binary32 x >= 0, the graph of `sqrt32` is the correctly rounded square root. |
-| `sincos32c` | If the finite check CRQ_CLEAR holds (it has held each time it was run: [the long gate](kernel/longgate/sincos32c/README.md)), the integer kernel crq gives the correctly rounded sin(2 pi x) and cos(2 pi x) at every finite binary32 input, with the signs of zero results its statement gives, and 0x7FC00000 twice at every infinity and NaN; two Coq transcriptions of crq's C texts never leave their machine words at a guarded step and return crq's pair; and at every finite pattern the value the statement reads is the one Flocq's binary32 decoding gives. |
+| `sincos32c` | If the finite check CRQ_CLEAR holds (a theorem of [the long gate](kernel/longgate/sincos32c/README.md), which then gives what is said here of crq's own results without the condition: `SINCOS32_CR_proved`), the integer kernel crq gives the correctly rounded sin(2 pi x) and cos(2 pi x) at every finite binary32 input, with the signs of zero results its statement gives, and 0x7FC00000 twice at every infinity and NaN; two Coq transcriptions of crq's C texts never leave their machine words at a guarded step and return crq's pair; and at every finite pattern the value the statement reads is the one Flocq's binary32 decoding gives. |
 | `sincos32j` | If the finite check CRQ_CLEAR holds, crq's two results, read as Flocq's binary32 floats, are at every finite input of value v the binary32 numbers nearest to sin(2 pi v) and cos(2 pi v), ties to even; a zero sine has the input's sign and a zero cosine is +0; and every infinity and NaN gives 0x7FC00000 twice. |
 | `hypot32c` | On every two binary32 inputs, finite, infinite or NaN, `G_hypot32c`, a function in Coq computed with IEEE binary64 operations, gives the correctly rounded sqrt(x^2 + y^2): the nearest binary32 number, ties to even, with a positive sign; a finite binary64 value of at least 2^128 where the root is 2^128 - 2^103 or more; +infinity beside an infinity; else a NaN beside a NaN. It is the one to use where the nearest number is wanted: `p32`'s `hypot32` is faithful, not always the nearest ([how often](kernel/notes/LIMITATIONS.md)). |
 | `rsqrt32cr` | On every binary32 x with 0 < x < 2^128, the graph of `rsqrt32` gives the binary32 number nearest to 1/sqrt x. There is never a tie. |
-| `raise32` | Four functions in Coq, computed with IEEE binary64 operations: `exp32d`, `log32c`, and `sin32c` and `cos32c` in radians. On stated ranges of binary32 x each gives a finite binary32 number, one of the two beside the true value, and the nearest one, ties to even, wherever the true value is clear of a halfway point by a small stated margin. That every input is clear is measured, not proved. |
+| `raise32` | Four functions in Coq, computed with IEEE binary64 operations: `exp32d`, `log32c`, and `sin32c` and `cos32c` in radians. On stated ranges of binary32 x each gives a finite binary32 number, one of the two beside the true value, and the nearest one, ties to even, wherever the true value is clear of a halfway point by a small stated margin. That every input is clear is measured, for the smallest inputs argued, and not proved. |
 | `sf64` | Models of IEEE 754's add, subtract, multiply, divide, square root, comparison, sign change, absolute value and format conversion, in steps on 32-bit words, give on every pattern what Flocq's operations give, rounded to nearest, ties to even; every NaN that they compute is one quiet NaN, but that of a sign change or an absolute value is not stated ([SF64.md](docs/engineering/SF64.md)). |
 | `sf64f` | `narrow`, `sqrt32`, `rsqrt32`, `hypot32`, `exp32`, `sinturn32`, `costurn32`, `floor32` and `ceil32`, run on those whole-number steps, give the same results as on Flocq's IEEE operations, from a 32-bit pattern to a 32-bit pattern. |
 | `sf64c` | One C text for 64-bit arithmetic is byte for byte what a printer in Coq gives for a program, and that program, by a meaning of C written down in the folder, gives on every 64-bit pattern the results of Flocq's operations. That a compiler keeps to that meaning is not stated. |
@@ -149,6 +168,9 @@ the Coq library of floating-point numbers that the flocq4 tier uses.
 | `cubicclass` | For a prime p with p mod 3 = 1 and L, M with 4p = L^2 + 27 M^2 and L mod 3 = 1, each u in 1 .. p-1 is labelled 0, 1 or 2 by tests on u^((p-1)/3) fixed by L and M; the count at a shift d in 1 .. p-1 (for labels i and j, how many u are labelled i with u + d labelled j) is that at shift 1 with d's label taken from i and from j, mod 3 (every such prime); for every such p <= 999 such L and M exist, the nine counts at shift 1 are Gauss's, and 2 is labelled 0 exactly when M is even. |
 | `cubicacf` | For every such p <= 999, the sequence of labels (0 where p divides u) has, at each shift in 1 .. p-1, periodic autocorrelation 1 where the shift is labelled 0 and -2 where it is not, counted over a formal cube root of unity. |
 | `mulhi128` | A program of 376 word instructions gives the high half of a product of two 128-bit numbers; its texts in C, Rust, Python and Ørlǫg are byte for byte what printers in Coq give for it; and each text (of the Ørlǫg text, its procedure), by a meaning written down in the folder, does what the program does ([MULHI128.md](docs/engineering/MULHI128.md)). |
+| `walk64` | A walker that divides only when it is set up holds, after any number of steps, exactly the floor and the rest that the division would give; its step is a program of eight instructions on 64-bit words; and, for the formulas copied by hand from Verðandi's fast and slow texts, at every camera that the fast text accepts, the floor's and the wall's places read from the walker are those that division gives, and the numbers of the walker's set-up and steps stay in their width ([WALK64.md](docs/engineering/WALK64.md)). |
+| `sightline` | For two boxes and any list of walls in the plane, all with whole-number sides: a program on whole numbers says yes exactly if some real point of one box and some real point of the other can be joined by a straight line that no wall touches ([SIGHTLINE.md](docs/engineering/SIGHTLINE.md)). |
+| `onewall` | For two boxes and one wall: where one answer is given, the wall stops every straight line between the boxes; where the other is given, it stops none; they are never given together; and a test of a single line between two whole points says yes exactly if that line meets the wall. If neither is given, nothing is said ([SIGHTLINE.md](docs/engineering/SIGHTLINE.md)). |
 
 </details>
 
@@ -168,7 +190,7 @@ proofs were written, and Coq's checks of them run, by AI assistants working for 
 says whether it was written before its proof, where it says anything; this tree does not show the order. A proof shows
 that the statement follows. It does not show that the statement is the right one, or, unless a statement or a checked
 example says so, that any input meets its conditions: both rest on the owner's reading, which a candidate has not had.
-What readers outside the authors have read, so far an AI model and no person:
+What readers outside the authors have read, so far two AI models and no person:
 [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md), "Outside reading (G6)".
 
 Where each proof stops, what covers the part beyond and where proof picks up again: the boundary map,
@@ -187,7 +209,7 @@ Where each proof stops, what covers the part beyond and where proof picks up aga
   agents, 246 change what is claimed (the changed claim is false for 226, as programs found, and still true for 20, of
   which 8 change only a blank or a comment), 6 change a step of a proof, and 107 rest on something unproved or on a
   smaller claim; what the gate prints names or shows the change for 276, only follows from it for 82, and has another
-  cause for 1 ([PLANT-REASONS.tsv](kernel/coq/PLANT-REASONS.tsv) gives each reason, and those of the 79 of the six
+  cause for 1 ([PLANT-REASONS.tsv](kernel/coq/PLANT-REASONS.tsv) gives each reason, and those of the 122 of the nine
   folders since).
 - **On the authors' host** every folder's gate held. [THEOREMS.md](THEOREMS.md) says when, how many rows it counted and
   what they count, which consoles are in this tree, and on which folders the minimal harness
@@ -197,7 +219,7 @@ Where each proof stops, what covers the part beyond and where proof picks up aga
   [docs/engineering/MATHKERNEL-LINUX-CI.md](docs/engineering/MATHKERNEL-LINUX-CI.md) lists runs that held, and the
   folders for which none is cited.
 - **It does not show** anything on another Coq release or another host. No folder's gate reads coqchk's axiom list; only
-  the minimal harness does. No folder's gate checks CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest: the long gate
+  the minimal harness does. No folder's gate proves CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest: the long gate
   does ([kernel/longgate/sincos32c/README.md](kernel/longgate/sincos32c/README.md)). Coq's own kernel is trusted (the
   paper, section 5.5). Who set the freeze-list hash that CI gives each gate, and when:
   [kernel/coq/ANCHORS.md](kernel/coq/ANCHORS.md).
@@ -217,7 +239,7 @@ matched. Among them:
 - no value computed on a finite input is non-finite, and each is a zero or of magnitude in [2^-400, 2^400).
 
 Counted in the same run, not predicted: 762 sine and 14,556 cosine results are not the nearest number. Where the nearest
-is wanted, `sincos32c` gives it if CRQ_CLEAR holds.
+is wanted, `sincos32c` gives it (its condition CRQ_CLEAR is proved in the long gate).
 
 Result digests: sine 93a4a68e97524b7d7a235f135260ede57f23ab510f00fc10ca85245876d7e694, cosine
 8eaa582fa2c0b97566447b9cf0b06f1e189e83825f02d0b990fec9c466adeaf7. The transcription, its consoles and the law
@@ -254,7 +276,7 @@ Where this tree fixes the bits of a NaN result, and how far each is checked:
 
 | Where | The bits | Grade |
 |---|---|---|
-| `sincos32c`, `sincos32j` (crq) | every infinite or NaN input gives 0x7FC00000, for the sine and for the cosine, set on the integer bits | PROVEN as part of `SINCOS32_CR` and `SINCOS32_CR_JOINED`, given CRQ_CLEAR |
+| `sincos32c`, `sincos32j` (crq) | every infinite or NaN input gives 0x7FC00000, for the sine and for the cosine, set on the integer bits | PROVEN as part of `SINCOS32_CR` and `SINCOS32_CR_JOINED`, given CRQ_CLEAR, which the long gate proves |
 | `dxsqrt32` (K1b, K2b) | +0, -0 and +infinity are returned as they are; every negative input and every NaN gives 0x7FC00000 | PROVEN for the Coq model; MEASURED on one GPU and on WARP |
 | `bits32` (SPEC32) | a NaN pattern u gives u with its quiet bit (bit 22) set, every other bit kept | PROVEN as a fact about the specification only: which NaN the program returns is not stated; the integer-bit caller of `kernel/records/ib32/` matched its C transcription on every NaN pattern (MEASURED, one host) |
 | Ørlǫg's runtimes | every binary64 NaN becomes 0x7FF8000000000000 | Ørlǫg's own specification and checks ([orlog/RUNTIME-SPEC.md](orlog/RUNTIME-SPEC.md)) |
@@ -274,7 +296,7 @@ stated at all: [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) section 1 
 | [Integrity](.github/workflows/integrity.yml) | every push and pull request, and by hand; no Coq | no compiled Python is tracked; the import's manifests reconciled with the tree and `CHANGES-AFTER-IMPORT.md` (`tools/check_manifests.py`); the inventory and the CI judge against the owner's anchor; the boundary map well formed (`tools/ci/check_boundaries.py`); feature rows 3 and 4 on every freeze list; the tests of `tools/ci`, each checker held on honest inputs and seen to fail on its plants; the same again under an audit hook, which requires that every file their Python processes read in the checkout is a judge file, on a freeze list, in a manifest or listed with its sha256 in `CHANGES-AFTER-IMPORT.md` (`tools/ci/read_audit.py`) |
 | [MathKernel on Linux](.github/workflows/mathkernel-linux.yml) | every push and pull request, and by hand | the inventory and the CI judge; the floating-point state guard with GCC and clang on x86-64 and arm64; the floor32/ceil32 sweep over all 2^32 inputs on both, with no x87 or fused multiply-add instruction in its objects; the C step of `dxsqrt32`'s model check, the example of [docs/USING-CRQL.md](docs/USING-CRQL.md) and the C texts of [`demo/printed/`](demo/printed), on both; the Coq image built from [`ci/mathkernel/Dockerfile`](ci/mathkernel/Dockerfile) and its toolchain compared with [`EXPECTED-TOOLCHAIN.txt`](ci/mathkernel/EXPECTED-TOOLCHAIN.txt); one gate job for each gated folder, with its feature rows and the owner's anchor; the examples and refutations of `kernel/hardening/` and the plain examples of `kernel/records/examples/` compiled again; one verdict over all of them |
 | [Drift from the originals](.github/workflows/drift.yml) | every push and pull request, weekly, and by hand | how `orlog/` and `verdandi/` differ from the repositories they were copied from; a report on the copies, not a verdict on the MathKernel; a difference with no recorded reason, or an original that has moved on, turns it red |
-| [Long gate of sincos32c](.github/workflows/longgate-sincos32c.yml) | by hand, on main only | CRQ_CLEAR, the finite check behind `sincos32c`, in parts on hosted runners in CI's image, then assembled |
+| [Long gate of sincos32c](.github/workflows/longgate-sincos32c.yml) | by hand, on main only | CRQ_CLEAR, the finite check behind `sincos32c`, in parts on hosted runners in CI's image, then assembled, with `SINCOS32_CR` as the last theorem |
 
 </details>
 
@@ -292,8 +314,8 @@ stated at all: [docs/GUARANTEES-LEDGER.md](docs/GUARANTEES-LEDGER.md) section 1 
   of `sincos32i` and `sincos32z` are refuted by a Coq theorem:
   [kernel/hardening/plants/PLANT-LABELS.md](kernel/hardening/plants/PLANT-LABELS.md).
 - **Restricted Coq.** Feature rows 3 and 4 (`kernel/hardening/features/`) refuse, in every `.v` file of a freeze list
-  but the plants, Coq features that neither tier uses, among them most of those behind Coq's published list of critical
-  bugs (the paper, section 5.5).
+  but the plants, Coq features that no tier uses, among them most of those behind Coq's published list of critical bugs
+  (the paper, section 5.5).
 - **Records.** [kernel/records/INDEX.md](kernel/records/INDEX.md) lists gate runs and sweeps by name and sha256 and
   names the red ones as red (for `dxsqrt32` it leaves out the red runs of earlier versions of its checks);
   [kernel/records/rayline7/README.md](kernel/records/rayline7/README.md) lists the ray line's. Which other folders'
@@ -315,7 +337,7 @@ What this tree claims rests on these. None of them is proved in this tree.
 | Trusted | Why it matters | Where it is discussed |
 |---|---|---|
 | Coq 8.20.1's kernel, and `coqchk`, which every gate runs over the files it compiled and, with `--recheck` as in CI, over each outside library | a bug in either could accept a false proof | the paper's section 5.5 |
-| The four axioms of the flocq4 tier | a theorem of that tier may rest on these, and on no other axiom; the noaxiom tier rests on none | the Proved section above |
+| The four axioms of the flocq4 tier | a theorem of that tier may rest on these, and on no other axiom; one of the reals2 tier on two of them; the noaxiom tier rests on none | the Proved section above |
 | Flocq 4.2.1's definitions | most statements of the flocq4 tier use its floating-point formats, its rounding or its IEEE 754 operations | each statement file's header |
 | That each statement says what is meant | a proof shows a statement follows, not that it is the right one | the owner's reading (Proved, above) |
 | The generators, for generated files | a gate checks that each generated file that its `gate.json` names is what its generator prints, not that the generator is right | [BOUNDARIES.md](BOUNDARIES.md) |
@@ -378,8 +400,8 @@ docker run --rm --network none -e ANCHOR=<that sha256> -v "$PWD/kernel/coq:/work
   python3 -B gate/gate5.py cubesum7 --recheck
 ```
 
-The gate has held only if its verdict line reads `GATE5 HELD` (`GATE4 HELD` in the flocq4 tier) with every row
-counted, and names the first 16 hex digits of your value as its anchor. That binds the run to the list you hashed; a
+The gate has held only if its verdict line reads `GATE5 HELD` (`GATE4 HELD` in the tiers flocq4 and reals2) with every
+row counted, and names the first 16 hex digits of your value as its anchor. That binds the run to the list you hashed; a
 tree whose sources and list were both changed passes against its own list. To know that it is the list the owner fixed,
 compare your value with the anchor in the log of CI's gate job, or with the folder's row in
 [kernel/coq/ANCHORS.md](kernel/coq/ANCHORS.md) at a commit you trust. That the folder's `Identity.v` names the right
@@ -447,6 +469,8 @@ and not here.
 | From the real-number model to IEEE 754 operations (`ieee64`, `compose`) | CoqInterval's language of expressions (P. Geneau de Lamarlière, G. Melquiond, F. Faissole, ARITH 2023, Theorem 1; extended in their ITP 2024 paper): for every well-behaved expression, the IEEE 754 evaluation is finite and equals the rounded real one, proved in Coq and applied there to binary64 exponentials. `ieee64` proves this for five fixed graphs; these hold selections, which that language does not have. J. Harrison (HOL Light, 2000) proves a result like `compose` for one binary32 exponential, and LeanExe (Lean 4, October 2026) for a binary64 one, down to its WebAssembly bytes | READ at the sources, 2026-12-24: the papers, LeanExe's theorems, and `equivFloat` in CoqInterval 4.11.1 |
 | Printing C from Coq (`fclink`) | fiat-crypto and bedrock2, which print C from Coq; HACL*, whose C is compiled from proved F* code; Mathri, which prints proved numeric functions from Lean 4; CertiRocq, a compiler from Coq to C, proved in large parts. One term, read once as text and once as a computation, is the way known as tagless final (J. Carette, O. Kiselyov, C. Shan, 2009) | the paper, section 7 (REPORTED) |
 | One program printed in four languages (`mulhi128`) | Fiat Cryptography proves and prints whole modular arithmetic in C, Rust, Go and others, and trusts its printer; HACL* extracts proved C; CompCert is proved down to assembly | [MULHI128.md](docs/engineering/MULHI128.md) (READ) |
+| Stepping with a carried rest in place of a division (`walk64`) | J. Bresenham's line algorithm (1965) holds an error in whole numbers and corrects by one. It is proved in Why3's gallery (each point drawn is the nearest to the line), and L. S. Marshall (1985) gave a formal specification that it satisfies | [WALK64.md](docs/engineering/WALK64.md) (READ: a gallery page and a summary) |
+| A free straight line between two boxes (`sightline`, `onewall`) | S. Teller and C. Séquin (1991) for floor plans, S. Nirenstein, E. Blake and J. Gain (2002) and others for polygons in space: exact answers by lines through corners or edges; S. Coorg and S. Teller (1997): one occluder hides all, a part or nothing; H. Edelsbrunner and E. P. Mücke (1990): a positive number too small to matter, carried along by rule | [SIGHTLINE.md](docs/engineering/SIGHTLINE.md) (READ, abstracts and a summary) |
 | Floor and ceiling of binary32 through binary64 (`floor32`, `ceil32`, `rti32`) | The method is old: in 4.3BSD-Tahoe (1988) `floor`, by W. Kahan and Z-S. A. Liu, adds 2^52 (on IEEE machines), subtracts it and corrects by one. Such a rounding step is proved in Coq by S. Boldo, M. Daumas and R.-C. Li (2007) and in CoqInterval (2024); floor and ceiling themselves, done with integers, in OpenSeCura's RISC-V unit (Coq, November 2026: equal to Flocq's `Bnearbyint`) and in FloatLib (Lean 4, September 2026). The statements tie ours to `Bnearbyint` | READ at the sources, 2026-12-24: `floor.c` 5.4; arXiv:0708.3722, theorem 3; `Lang_expr.v`; `CvtRound.v`; `RoundToIntegral/Real.lean`; the statement files |
 | Order laws and bit patterns of floor and ceiling (`order32`, `bits32`) | For real numbers the laws are Flocq's (`Raux.v`); for floats Why3's `ieee_float` (C. Fumex and others, 2017) has Coq proofs of the main ones in every binary format. J. Hauser's SoftFloat (`f32_roundToInt`) computes the same bits with integers only (a NaN's bits depend on its target); OpenSeCura (`fround_flocq_holds`, Coq, 2026) and FloatLib prove such a rounding done with integers | READ at the sources, 2026-12-24: Flocq's `Raux.v`; `GenericFloat.v`; SoftFloat 3e; `CvtRound.v`; `RoundToIntegral/Encoding.lean` |
 | Faithful binary32 exp, ln, sin and cos computed in binary64 (`exp32`, `log32`, `sin32`, `cos32`) | The methods are known: a short polynomial in binary64 and cos x = sin(pi/2 - x) in FreeBSD's `sinf` and `cosf` (B. Evans, 2005), halving and squaring for exp and square roots for ln in CoqInterval. Wider or stronger proofs exist. In Lean 4: correct rounding (the row on faithful and correct rounding), and all four in binary64 within one step of the nearest number (LeanExe, October 2026). In HOL Light: J. Harrison's of a binary32 exp (1997) and of Intel's 80-bit sine and cosine (2000). In Coq, for binary64: models of the MorphIQ Numerics library (2026), steps of CORE-MATH's `pow` (L. Théry and L. Rideau, 2023), exp (G. Melquiond, 2017; F. Faissole and others, 2024), and sine and cosine for x up to 10 in size (NetTopologySuite.Proofs, November 2026). In Coq, for binary32: a sine in C with an error near 2^-18 (T. Ramananandro and others, VCFloat, 2016) | READ at the sources, 2026-12-24 (`s_cosf.c`, `Transcend.v`, `Cody_Waite.v`, VCFloat's paper, section 5.3, and the projects' theorems); more in the paper, section 7 |

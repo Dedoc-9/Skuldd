@@ -18,18 +18,18 @@ with binary64 or integer operations, a Coq model of two Direct3D square-root ker
 **Ørlǫg**, a prose language whose programs are held to byte-identical results (measured on one host, on the 13 programs
 of its corpus) on a reference interpreter and on Python, C99 and Rust backends; and **Verðandi**, a deterministic studio
 and renderer. The guarantee proved today is narrow and exact: the statement files that `THEOREMS.md` lists are proved in
-Coq 8.20.1 (PROVEN), those on finite tables and integers, and on the 128-bit product, on no axiom, the others with Flocq
-4.2.1 and no axiom beyond four standard ones. For one function pair, sine and cosine of 2πx, an exhaustive run of a C
-transcription (not in this tree) over all 2^32 binary32 inputs found no result that is not faithfully rounded, every
-zero with its required sign, and the one NaN pattern for every non-finite input (MEASURED). The bit-level law that would
-turn that measurement into a theorem is stated; this tree holds no proof of it. The code generators that would carry the
-kernel into C99, Rust and Python are designed, not built. A first printer, written in Coq, is PROVEN to give the C text
-of `floor32` and `ceil32` that this tree quotes from an exhaustive sweep program; what that text means in C is trusted.
-Two later folders print texts whose results are PROVEN by meanings of the languages that the authors wrote down; that
-these are the languages' own is read, not proved. We describe the discipline that keeps these grades honest: statements
-meant to be fixed before their proofs, gates that are shown to fail, the owner's own hashes, and documents that grade
-every claim. We then argue, without measurement, how the merge could shorten work in art, design and engineering, and
-say how most of these arguments would be measured.
+Coq 8.20.1 (PROVEN), those on finite tables and integers, and on the 128-bit product, on no axiom, those on straight
+lines between boxes on two standard ones, the others with Flocq 4.2.1 and no axiom beyond four standard ones. For one
+function pair, sine and cosine of 2πx, an exhaustive run of a C transcription (not in this tree) over all 2^32 binary32
+inputs found no result that is not faithfully rounded, every zero with its required sign, and the one NaN pattern for
+every non-finite input (MEASURED). The bit-level law that would turn that measurement into a theorem is stated; this
+tree holds no proof of it. The code generators that would carry the kernel into C99, Rust and Python are designed, not
+built. A first printer, written in Coq, is PROVEN to give the C text of `floor32` and `ceil32` that this tree quotes
+from an exhaustive sweep program; what that text means in C is trusted. Two later folders print texts whose results are
+PROVEN by meanings of the languages that the authors wrote down; that these are the languages' own is read, not proved.
+We describe the discipline that keeps these grades honest: statements meant to be fixed before their proofs, gates that
+are shown to fail, the owner's own hashes, and documents that grade every claim. We then argue, without measurement, how
+the merge could shorten work in art, design and engineering, and say how most of these arguments would be measured.
 
 ## 1 Introduction
 
@@ -52,13 +52,13 @@ behaviour by specification, and prove what each function computes.
    claims (DESIGNED; in use in part: not every statement file says that it was written before its proof, and this tree
    does not show the order; not every check has been shown to fail, and the owner has hashed the statement itself for
    some folders only: a folder's `FROZEN.txt`, where it has one, says whose hash it holds).
-2. The proved statement files that `THEOREMS.md` lists: on binary32 functions computed in binary64; on a binary32
-   sine and cosine of 2πx computed in integer arithmetic, whose rounding rests on a finite check measured outside the
-   proof; on a Coq model of two Direct3D square-root kernels on 32-bit words; on the C text that a printer in Coq gives
-   for `floor32` and `ceil32`; on models of 64-bit IEEE 754 arithmetic in 32-bit whole numbers, and on one C text of
-   it that Coq printed; and on finite tables and integers, and on a 128-bit product and its texts in four languages,
-   these proved on no axiom (PROVEN; some approved as
-   stated, the others candidates, section 3).
+2. The proved statement files that `THEOREMS.md` lists: on binary32 functions computed in binary64; on a binary32 sine
+   and cosine of 2πx computed in integer arithmetic, whose rounding rests on a finite check that a long gate proves,
+   outside the folder's own gate; on a Coq model of two Direct3D square-root kernels on 32-bit words; on the C text that
+   a printer in Coq gives for `floor32` and `ceil32`; on models of 64-bit IEEE 754 arithmetic in 32-bit whole numbers,
+   and on one C text of it that Coq printed; on straight lines between boxes in the plane; and on finite tables and
+   integers, and on a 128-bit product and its texts in four languages, these last proved on no axiom (PROVEN; some
+   approved as stated, the others candidates, section 3).
 3. A bit-level law for the turns kernel (sine and cosine of 2πx) that speaks of 32-bit patterns in and out, of both
    conversions, of NaN bytes and of every intermediate value (stated; NOT PROVEN in this tree).
 4. An exhaustive measurement of a C transcription of that law over all 2^32 inputs, against a correctly rounded oracle
@@ -104,12 +104,12 @@ browsers).
 
 | | Guarantee | Grade today | Evidence | What it does not show |
 |---|---|---|---|---|
-| G1 | Each statement file that `THEOREMS.md` lists is implied by its proof: in the flocq4 tier with no axiom beyond four standard ones, in the noaxiom tier with none | PROVEN | each folder's gate; for two folders the stricter harness | that the statements are the right ones; anything about compiled code |
+| G1 | Each statement file that `THEOREMS.md` lists is implied by its proof: in the flocq4 tier with no axiom beyond four standard ones, in the reals2 tier with none beyond two of these, in the noaxiom tier with none | PROVEN | each folder's gate; for two folders the stricter harness | that the statements are the right ones; anything about compiled code |
 | G2 | The turns kernel on 32-bit patterns: every finite input gives a faithful rounding; zero signs as specified; every infinite or NaN input gives 0x7FC00000; on a finite input, every intermediate finite and moderate | stated, MEASURED on all 2^32 inputs | the exhaustive sweep (section 5.3), whose transcription and consoles are withheld from this tree with the law | a proof; that the transcription equals the law outside 2,096 sampled patterns; other hosts, compilers or MPFR builds; MPFR's correctness, which is trusted |
 | G3 | Every backend (C99, Rust, Python; one for Ørlǫg planned, not yet designed) gives the same bytes as the proved program on every input | DESIGNED | none yet | — |
 | G4 | The admitted floating-point state is checked at entry; conversions on integer bits make the turns kernel immune to flush-to-zero and denormals-are-zero | DESIGNED; immunity ARGUED from G2's measured ranges | that sweep's measured intermediate ranges | a check called at entry: a prototype exists (`kernel/runtime`; its README says where it was measured), and no library calls it |
 | G5 | Every file of the tree is accounted for: two parts were blob-exact copies of pinned commits at the import, with every later change listed in `CHANGES-AFTER-IMPORT.md`, and the kernel's freeze lists match | MEASURED | the assembler's manifests; 665 of 665 freeze entries at the import | who wrote each file's content; that a listed change was ruled or is right; a file in a folder that the check leaves out (`__pycache__`, what the gates write under `kernel/coq`, the build folders of `orlog/` and `verdandi/`; none is tracked today) |
-| G6 | A statement is read by someone outside the authors' model family before its owner adopts it | MET at statement level for the files that one model outside the authors' family has read (REPORTED: the owner's account; the review's text is not in this tree), NOT MET for the others; `docs/GUARANTEES-LEDGER.md`, under Outside reading, names them | the review's findings, verified against the files (docs/GUARANTEES-LEDGER.md §1) | that a human outside the authors has read them; that the statements say what their owner meant; the law (G2), which was not in the review |
+| G6 | A statement is read by someone outside the authors' model family before its owner adopts it | MET at statement level for the files that a model outside the authors' family has read (REPORTED: the owner's account; the reviews' texts are not in this tree), NOT MET for the others; `docs/GUARANTEES-LEDGER.md`, under Outside reading, names them | the review's findings, verified against the files (docs/GUARANTEES-LEDGER.md §1) | that a human outside the authors has read them; that the statements say what their owner meant; the law (G2), which was not in the review |
 
 **G1 in plain words.** A statement is approved as stated when it is proved and the owner has read it and confirms that
 it says what they meant and is as designed. It is a candidate when it is proved and not yet read by the owner as
@@ -118,14 +118,13 @@ uses; it does not show that the statement says what its owner meant. That second
 the law (G2) is withheld from the published tree until an independent reviewer has written a blind formalisation of
 the same convention and a gated proof shows that the law implies it.
 
-**G2's scope.** Faithful rounding means the result is one of the two binary32 numbers around the real value, or the
-real value itself if it is a binary32 number; it is not
-correct rounding, and the measurement shows the difference matters: 762 sine and 14,556 cosine results of
-4,278,190,080 are faithful but not correctly rounded (MEASURED). Every NaN input becomes the one pattern 0x7FC00000,
-by the owner's ruling; NaN payloads are not kept. A different kernel, crq, is proved correctly rounded at every finite
-input, with the same conventions for zeros, infinities and NaNs, if a finite check holds that is measured outside the
-proof (`docs/engineering/SINCOS32C.md`;
-`BOUNDARIES.md` rows B119 and B120); it is not the law's kernel.
+**G2's scope.** Faithful rounding means the result is one of the two binary32 numbers around the real value, or the real
+value itself if it is a binary32 number; it is not correct rounding, and the measurement shows the difference matters:
+762 sine and 14,556 cosine results of 4,278,190,080 are faithful but not correctly rounded (MEASURED). Every NaN input
+becomes the one pattern 0x7FC00000, by the owner's ruling; NaN payloads are not kept. A different kernel, crq, is proved
+correctly rounded at every finite input, with the same conventions for zeros, infinities and NaNs, if a finite check
+holds that a long gate proves, outside the folder's own gate (`docs/engineering/SINCOS32C.md`; `BOUNDARIES.md` rows B119
+and B120); it is not the law's kernel.
 
 ## 4 Design
 
@@ -280,10 +279,11 @@ reach the `vm_cast_no_check` of entry #16891, which coqchk's re-check covers as 
 others, the reading found no trigger in the tier's own sources but Coq's virtual machine:
 - the triggers of most are constructs the tier does not use, which versions 3 and 4 of the source row now refuse on
   every run (MEASURED: both hold on the tier and refuse each of their plants);
-- the tier does use Coq's virtual machine (vm_compute, and the lia, lra, ring and field tactics build VM casts), so
-  the VM entries are covered by a different fact: every proof of the folders' gates is re-checked by coqchk, which by
-  the authors' statement does not use the VM (`BOUNDARIES.md` row B001; not measured here); the long gate of `sincos32c`
-  has been re-checked that way on one host only (`kernel/longgate/sincos32c/README.md`);
+- the tier does use Coq's virtual machine (vm_compute, and the lia, lra, ring and field tactics build VM casts), so the
+  VM entries are covered by a different fact: every proof of the folders' gates is re-checked by coqchk, which by the
+  authors' statement does not use the VM (`BOUNDARIES.md` row B001; not measured here); the long gate of `sincos32c` has
+  been re-checked that way on one host only, before its last file took its present form
+  (`kernel/longgate/sincos32c/README.md`);
 - fifteen entries could be reached only through library code, chiefly guard-checker and module-system bugs; closing
   them needs a second, later Coq release to re-check the libraries, which needs a download and the owner's word.
 
@@ -362,15 +362,15 @@ copied.
   binary32 functions exhaustively (bivariate ones on known hard cases), and has functions in GNU libc
   (core-math.gitlabpages.inria.fr). Its page lists proofs on paper for ten of its binary64 functions, and parts of two
   are being proved in Coq (P. Zimmermann and W. Lee, talk of August 2026). RLIBM approximates the correctly rounded
-  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials
-  and, by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc
-  aims at correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision
-  function, in four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the
-  functions here that are proved faithful only; `sqrt32` (`sqrt32cr`), `rsqrt32` (`rsqrt32cr`), `dxsqrt32`, `hypot32c`
-  and, given the finite check CRQ_CLEAR, `sincos32c` are proved nearest, ties to even; the four functions of `raise32`
-  only where the true value is clear of a halfway point, which is measured, not proved, of every input. This kernel's
-  bit-level rules for NaN, zero signs and intermediates, for the turns kernel, are a law that is stated and measured,
-  withheld from this tree and not proved in it.
+  result with one polynomial for several formats and rounding modes; LLVM's logf and log2f use RLIBM's polynomials and,
+  by RLIBM's page, LLVM's expf and exp2f its range reduction (people.cs.rutgers.edu/~sn349/rlibm). LLVM's libc aims at
+  correct rounding in all rounding modes and has an exhaustive test for each univariate single-precision function, in
+  four modes (libc.llvm.org/math). These give stronger rounding, by testing and analysis, than the functions here that
+  are proved faithful only; `sqrt32` (`sqrt32cr`), `rsqrt32` (`rsqrt32cr`), `dxsqrt32`, `hypot32c` and, with the finite
+  check CRQ_CLEAR that a long gate proves, `sincos32c` are proved nearest, ties to even; the four functions of `raise32`
+  only where the true value is clear of a halfway point, which is measured of every input, for the smallest argued, and
+  not proved. This kernel's bit-level rules for NaN, zero signs and intermediates, for the turns kernel, are a law that
+  is stated and measured, withheld from this tree and not proved in it.
 - **Rounding proved by machine.** Others go further than this kernel. Every function that is proved faithful only here
   (`exp32`, `log32`, `sin32`, `cos32`) is proved correctly rounded in Lean 4 by Mathri (github.com/lifthrasiir/mathri:
   four rounding modes; C is printed from the proved programs; lists of hard cases are assumed, and an optional build

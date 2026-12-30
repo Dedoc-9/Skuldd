@@ -9,12 +9,15 @@ tree. The imported documents of `orlog/` and `verdandi/`, and comments inside fr
   imports. Its sha256 is in its folder's freeze list (`FROZEN4.txt`, or `FROZEN5.txt` in the `noaxiom` tier).
 - The **closing theorem** is the proof's name. Each folder's `Identity.v` types it by the statement, so Coq itself
   checks that the proof proves exactly that statement.
-- The folders are in two tiers. The closing theorems of a folder of the `flocq4` tier, taken together, rest on exactly
+- The folders are in three tiers. The closing theorems of a folder of the `flocq4` tier, taken together, rest on exactly
   four axioms of Coq's standard library: `ClassicalDedekindReals.sig_not_dec`,
   `ClassicalDedekindReals.sig_forall_dec`, `FunctionalExtensionality.functional_extensionality_dep` and
-  `Classical_Prop.classic`; the tier's gate is `kernel/coq/gate/gate4.py`. Those of the `noaxiom` tier (the folders
-  `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass`, `cubicacf` and `mulhi128`) rest on none:
-  the tier's gate, `kernel/coq/gate/gate5.py`, accepts only the line "Closed under the global context".
+  `Classical_Prop.classic`; the tier's gate is `kernel/coq/gate/gate4.py`. Those of the `reals2` tier (`sightline` and
+  `onewall`) rest on exactly two of these, `ClassicalDedekindReals.sig_forall_dec` and
+  `FunctionalExtensionality.functional_extensionality_dep`; its gate is the same script. Those of the `noaxiom`
+  tier (the folders `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass`, `cubicacf`, `mulhi128`
+  and `walk64`) rest on none: the tier's gate, `kernel/coq/gate/gate5.py`, accepts only the line "Closed under the
+  global context".
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what they meant
   and is as designed. **Candidate** means proved, and not yet read by the owner as approved. `README.md` says, under
   Proved, which statement is which. Who outside the authors has read one: `docs/GUARANTEES-LEDGER.md`, Outside reading.
@@ -38,8 +41,8 @@ it; `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the fold
 paths are under `kernel/coq/`.
 
 `SINCOS32_CR_OF_CLEAR` and `SINCOS32_CR_JOINED_OF_CLEAR` say what holds if the finite check CRQ_CLEAR holds. No
-folder's gate makes that check. The long gate does: `kernel/longgate/sincos32c/README.md` says where and how often
-(`BOUNDARIES.md` row B119).
+folder's gate makes that check. The long gate does, and ends with `SINCOS32_CR` itself, without the condition:
+`kernel/longgate/sincos32c/README.md` says where and how often (`BOUNDARIES.md` row B119).
 
 <details>
 <summary>What the gate counts and the harness show, when each gate ran, and where its console is (MEASURED)</summary>
@@ -94,10 +97,13 @@ folder's file that the closing theorem does not load says nothing about that the
 |`cubicclass`|29|0|0|0|8|0|4|17|
 |`cubicacf`|34|8|0|4|8|0|1|17|
 |`mulhi128`|110|0|0|0|56|22|15|17|
+|`walk64`|58|0|0|0|10|16|15|17|
+|`sightline`|55|0|0|0|16|15|14|10|
+|`onewall`|51|0|0|0|12|15|14|10|
 
 **What this does not show.** It does not show that a statement is the right one, or anything on another Coq release. A
 refusal shows that the gate rejects a planted file, not that the plant's claim is false. Coq has refuted 45 of the 59
-plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 438 plants of all
+plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 481 plants of all
 folders `kernel/coq/PLANT-REASONS.tsv` says why its gate refuses it. Of the 359 of the first 33 folders, 246 change what
 is claimed, and a program found that claim false for 226 of these, while it is still true for 20, of which 8 change only
 a blank or a comment; 6 change a step of a proof; and 107 rest on something unproved, or on a smaller claim under the
@@ -149,12 +155,16 @@ is not in this tree is named by its sha256 where one is recorded.
 | 2026-12-16 | `cubesum7` | not in this tree: `ebd5db4a1b715e986d15ff0a61b18cd46c6b459ba8d2d2ea451ef6606941bbd2` |
 | 2026-12-16 to 2026-12-17 | `cubicclass`, `cubicacf` | not in this tree: `0001d18b5c5a310a56f08b38ed16acf04a0117ccea0df67418ccca8a975e046d` |
 | 2026-12-28 | `mulhi128` | not in this tree: `6a85ce99321ac30fcad2f672d303853a1754e2e40900ccd0e3181d78109a7ca6` |
+| 2026-12-30 | `walk64` | not in this tree: `5e9f1c00025ecc637445dca25e97da329b999c69921dbd7eeea7239a48a32050` |
+| 2026-12-30 | `sightline` | not in this tree: `0f068cdac0257d221ddca0d7aaa816400ba1897a2738d31a81179d747bbc2630` |
+| 2026-12-29 | `onewall` | not in this tree: `1eeaf6cd98e66f21b984af647c154dbb30d232c4453b1f0dfdd8416940aedac9` |
 
 Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for the first
 thirteen folders the authors had computed it, not the owner, who computed those of `sincos32i` and `sincos32z` after
-these runs and got the same values. The runs of `sincos32n` and of every later folder were on copies of `kernel/coq`
-that differed from this tree only in files those gates do not judge. `kernel/records/INDEX.md` lists the consoles of
-`sincos32n` to `sincos32c` and other gate runs of these folders, the red ones named as red.
+these runs and got the same values; so it was with `walk64`, `sightline` and `onewall`. The runs of `sincos32n` and of
+every later folder were on copies of `kernel/coq` that differed from this tree only in files those gates do not judge.
+`kernel/records/INDEX.md` lists the consoles of `sincos32n` to `sincos32c` and other gate runs of these folders, the red
+ones named as red.
 
 </details>
 
@@ -199,6 +209,9 @@ that differed from this tree only in files those gates do not judge. `kernel/rec
 | `cubicclass` | `cubicclass.CUBICCLASS_Statement.CUBICCLASS` | `cubicclass/CUBICCLASS_Statement.v` | `cubicclass.Closed.cubicclass_holds` | 29 of 29 |
 | `cubicacf` | `cubicacf.CUBICACF_Statement.CUBICACF` | `cubicacf/CUBICACF_Statement.v` | `cubicacf.Closed.cubicacf_holds` | 34 of 34 |
 | `mulhi128` | `mulhi128.MULHI128_Statement.MULHI128` | `mulhi128/MULHI128_Statement.v` | `mulhi128.MULHI128_Proof.MULHI128_proved` | 110 of 110 |
+| `walk64` | `walk64.WALK64_Statement.WALK64` | `walk64/WALK64_Statement.v` | `walk64.Closed.walk64_holds` | 58 of 58 |
+| `sightline` | `sightline.SIGHTLINE_Statement.SIGHTLINE` | `sightline/SIGHTLINE_Statement.v` | `sightline.Closed.sightline_holds` | 55 of 55 |
+| `onewall` | `onewall.ONEWALL_Statement.ONEWALL` | `onewall/ONEWALL_Statement.v` | `onewall.Closed.onewall_holds` | 51 of 51 |
 
 Coq has also checked the following. None of it is a statement of the table above:
 
@@ -209,12 +222,13 @@ Coq has also checked the following. None of it is a statement of the table above
 - `dx_mc_agree`, in `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v`: on the 4,105 tuples stored in that file, the Coq model
   of the Direct3D square-root kernels gives the tuples' values. That the core header, compiled as C, printed those
   tuples is measured, not checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2).
-- `kernel/records/examples/`: from 40 of the 47 statement files that the table above names, plain facts, such as the
+- `kernel/records/examples/`: from 40 of the 50 statement files that the table above names, plain facts, such as the
   computed square root of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them
-  in words, and `plants.json` says why the other seven, and `mulhi128/PC_Mulhi_Statement.v`, have none). 656 facts;
+  in words, and `plants.json` says why the other ten, and `mulhi128/PC_Mulhi_Statement.v`, have none). 656 facts;
   those of two statements hold only given CRQ_CLEAR, and four facts of RAISE32 only given RAISE32_CLEAR.
-- `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds, on the same four axioms. Only a run of the long gate compiles
-  this proof (`kernel/longgate/sincos32c/README.md`).
+- `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds; and from it `SINCOS32_CR_proved`: the statement `SINCOS32_CR`
+  of `sincos32c`, with no condition; both on the same four axioms. Only a run of the long gate compiles these proofs
+  (`kernel/longgate/sincos32c/README.md`).
 - Five functions of `kernel/coq/rayline7/Rayline7.v` equal those of its first version, on no axiom
   (`kernel/records/rayline7/probe/Probe7.v`; on one host; the console kept here is that of the probe's third run).
 

@@ -81,8 +81,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 
 ### B002 The four axioms
 - Claim: the closing theorems of each folder of the flocq4 tier, taken together, rest on exactly four axioms of Coq's
-  standard library; those of the noaxiom tier rest on none (rows B124, B128, B130, B132, B135 and
-  B169)
+  standard library; those of the reals2 tier on two of these four (row B176), and those of the noaxiom tier on none
+  (rows B124, B128, B130, B132, B135, B169 and B173)
 - Claimed in: `THEOREMS.md`, `README.md`, `docs/paper/SYSTEM-GUARANTEES.md`
 - Stop: the consistency of `ClassicalDedekindReals.sig_not_dec`, `sig_forall_dec`, functional extensionality and
   `classic`
@@ -419,7 +419,7 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   `docs/paper/SYSTEM-GUARANTEES.md` section 5.3)
 - Grade: MEASURED
 - Proof again: never: correct rounding is not claimed of this kernel; crq, another function, gives the nearest number at
-  every finite input if CRQ_CLEAR holds (rows B119 and B138)
+  every finite input, by CRQ_CLEAR, which the long gate proves (rows B119 and B138)
 
 ### B050 The turns law on 32-bit patterns: stated, not proven in this tree
 - Claim: STATED `sincos32law.SINCOS32_LAW_Statement.SINCOS32_LAW`
@@ -640,9 +640,12 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
   request
 - Kind: trust
 - Covers beyond: the long gate of `kernel/longgate/sincos32c/` (ruling CR-L4 (a)) compiles a proof of CRQ_CLEAR in 160
-  slices, on the tier's four axioms; it held on the authors' host and, started by hand, on GitHub's runners in CI's
-  image (MEASURED, `kernel/longgate/sincos32c/README.md`, which says where and how often, and
-  `kernel/records/sincos32c/hosted-1/verdict.txt`); the files it compiled equal by sha256 those that
+  slices, on the tier's four axioms, and since 2026-12-29 its assembly ends with SINCOS32_CR_proved, SINCOS32_CR with no
+  condition (MEASURED on the authors' host, `kernel/longgate/sincos32c/README.md`; the hosted run below is older and
+  ended with CRQ_CLEAR); it held on the authors' host and, started by hand, on GitHub's runners in CI's image (MEASURED,
+  `kernel/longgate/sincos32c/README.md`, which says where and how often, and
+  `kernel/records/sincos32c/hosted-1/verdict.txt`); the files it compiled, but for the assembly and the script that
+  compiles it, which took their present form on 2026-12-29, equal by sha256 those that
   `kernel/longgate/sincos32c/make_tree.py` builds from this tree (MEASURED: for the run on the authors' host, console
   sha256 9a3a27b0118de6babc69406f072089f036a96f5053321e1b64b7561fe3bf4a42, not in this tree; for the hosted run,
   `kernel/records/INDEX.md`); Coq's virtual machine computes each slice (row B120), and coqchk's check, by the authors'
@@ -658,9 +661,10 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Kind: trust
 - Covers beyond: the long gate's canary: a check closed by the virtual machine is accepted when it says true and refused
   when it says false (MEASURED, `kernel/longgate/sincos32c/README.md`); coqchk, which by the authors' statement does not
-  use that machine (row B001), rechecked every slice and every other file of the long gate on one host: all 180 modules
-  held (MEASURED, `kernel/records/sincos32c/a1-strict-1-VERDICT.txt`; the number 180 is the authors' statement,
-  DECLARED, `kernel/records/INDEX.md`)
+  use that machine (row B001), rechecked every slice and every other file of the long gate, as it stood before
+  2026-12-29, on one host: all 180 modules held; the present assembly has not been rechecked (MEASURED,
+  `kernel/records/sincos32c/a1-strict-1-VERDICT.txt`; the number 180 is the authors' statement, DECLARED,
+  `kernel/records/INDEX.md`)
 - Grade: MEASURED, DECLARED
 - Proof again: never: as for row B001, a checker cannot prove its own soundness inside the project
 
@@ -1256,11 +1260,11 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   and B148)
 - Kind: trust
 - Covers beyond: the printed ends, read from the gate jobs of two public CI runs, 51614447978 for hypot32c's ten and
-  50431905892 for the other 349 of the first 33 folders; those of the six folders since are of gate runs on the
-  authors' host; 340 of the 349 are in the run 50015149627 too, and are equal there once the random name
-  of the gate's folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of
-  its plants (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family
-  from the change that each copy makes and from its printed end, and read again by others (ARGUED,
+  50431905892 for the other 349 of the first 33 folders; those of the nine folders since are of gate runs on the
+  authors' host; 340 of the 349 are in the run 50015149627 too, and are equal there once the random name of the gate's
+  folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of its plants
+  (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family from the
+  change that each copy makes and from its printed end, and read again by others (ARGUED,
   `kernel/coq/PLANT-REASONS.tsv`; the second reading: `CHANGES-AFTER-IMPORT.md`)
 - Grade: MEASURED, ARGUED
 - Proof again: never: a reason explains a refusal and is no statement
@@ -1793,8 +1797,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Coq function is row B144's
 
 ### B152 The plain examples of the statements
-- Claim: from 40 of the 47 statement files of the proved table, with the definitions that each imports, and not from its
-  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other seven have no example of their own
+- Claim: from 40 of the 50 statement files of the proved table, with the definitions that each imports, and not from its
+  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other ten have no example of their own
   yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is changed
   in one of the ways that the record's list of plants names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
@@ -2077,3 +2081,76 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   image build has logged them (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a library is rechecked and pinned by its hash, not proved
+
+### B171 WALK64: from the formulas to Verðandi's Rust texts, a compiler and a processor
+- Claim: `walk64.WALK64_Statement.WALK64`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/WALK64.md`
+- Stop: the formulas of `verdandi/kernel/bearing.rs` and `verdandi/kernel/bearingfast.rs` were copied into the statement
+  by hand; no statement says that a Rust text computes them, nor that a compiler or a processor gives an instruction of
+  the word language of `kernel/coq/walk64/PC_W64_Contract.v` its meaning there
+- Kind: layer
+- Covers beyond: the reading of the two texts beside the statement (ARGUED, by its author, `docs/engineering/WALK64.md`)
+- Grade: ARGUED
+- Proof again: later: a printer from the program to a text, as `mulhi128` has one (row B167), is not drafted
+
+### B172 WALK64: the input class (cameras and divisors), and time
+- Claim: `walk64.WALK64_Statement.WALK64`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/WALK64.md`
+- Stop: the parts about the camera hold for a picture of 1920 by 1080, an eye at one height inside a level of at most 48
+  by 48 cells, and headings and depths as the fast text checks them; the step on words holds for positive divisors up
+  to 2^63; the widths are stated for the numbers of the walker's set-up and steps, not for the others of the fast text;
+  nothing is stated about the ray that finds a wall, about the column in its tile, about colours or about time
+- Kind: input class
+- Covers beyond: the walker over the whole numbers holds for every step and every positive divisor (GATED,
+  `walk64.WALK64_Statement.WALK64`, its part WALK_EXACT)
+- Grade: GATED
+- Proof again: later: another picture size or level needs its own bounds; none is drafted
+
+### B173 WALK64: trust in Coq and the image
+- Claim: `walk64.WALK64_Statement.WALK64`, implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`, `docs/engineering/WALK64.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the image the gate ran in (row B003)
+- Kind: trust
+- Covers beyond: the folder's gate finds no axiom, rechecks every module with coqchk and refuses fifteen planted copies
+  (MEASURED on 2026-12-30, one console kept outside this tree, sha256
+  5e9f1c00025ecc637445dca25e97da329b999c69921dbd7eeea7239a48a32050)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B174 SIGHTLINE, ONEWALL: from the definitions to a program
+- Claim: `sightline.SIGHTLINE_Statement.SIGHTLINE`, `onewall.ONEWALL_Statement.ONEWALL`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/SIGHTLINE.md`
+- Stop: both statements are about definitions in Coq on whole numbers without a limit; none is about a program in C,
+  Rust or Python, about the width of its numbers, or about the time it takes; `sees` tries every line through two
+  corners and is not a fast program
+- Kind: layer
+- Covers beyond: programs of the authors that use these rules were compared with them outside this tree (NOT_MEASURED
+  here)
+- Grade: NOT_MEASURED
+- Proof again: later: a text tied to these definitions is not drafted
+
+### B175 SIGHTLINE, ONEWALL: the input class (boxes in the plane)
+- Claim: `sightline.SIGHTLINE_Statement.SIGHTLINE`, `onewall.ONEWALL_Statement.ONEWALL`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/SIGHTLINE.md`
+- Stop: boxes and walls lie in the plane, their sides parallel to the axes and on whole numbers (in `onewall`, middles
+  and half widths may be halves); walls that end at a height are not covered; where `onewall` gives neither answer,
+  nothing is said
+- Kind: input class
+- Covers beyond: where one wall gets neither answer, and for any list of walls, `sees` decides whether a free line is
+  left between boxes with whole-number sides (GATED, `sightline.SIGHTLINE_Statement.SIGHTLINE`)
+- Grade: GATED
+- Proof again: later: walls with a height are not drafted
+
+### B176 SIGHTLINE, ONEWALL: trust in Coq, two axioms and the image
+- Claim: `sightline.SIGHTLINE_Statement.SIGHTLINE`, `onewall.ONEWALL_Statement.ONEWALL`
+- Claimed in: `THEOREMS.md`, `docs/engineering/SIGHTLINE.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), the image (row B003), and the consistency of
+  `ClassicalDedekindReals.sig_forall_dec` and functional extensionality, two of the four axioms of row B002
+- Kind: trust
+- Covers beyond: Print Assumptions lists exactly these two in both gates (MEASURED, against
+  `kernel/coq/gate/expected-pa-reals2.txt`), which recheck every module with coqchk and refuse fourteen planted copies
+  each (MEASURED, two consoles kept outside this tree: that of `sightline` on 2026-12-30, sha256
+  0f068cdac0257d221ddca0d7aaa816400ba1897a2738d31a81179d747bbc2630, and that of `onewall` on 2026-12-29, sha256
+  1eeaf6cd98e66f21b984af647c154dbb30d232c4453b1f0dfdd8416940aedac9)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)

@@ -4529,3 +4529,210 @@ blob at f3de278. No other file of `orlog/` differs from its pin.
 | `orlog/twin/same5.py` | absent | 4f4bd3eaf0ae5bc2576df0e9ffa9a08fc971de8208acc48e6561be12bbe2c629 | RE-PIN f3de27853d5e58ea2107611423624f6e79fa8da6 |
 | `orlog/twin/twin.py` | f88d9efa54b7bdfca65836fbece356b10161b8a002f5d1eb46f038226e3c9a82 | 225afdf75380d56cd85e43c62a1fbb1728a18d52f8e62a771122e018beeeaaca | RE-PIN f3de27853d5e58ea2107611423624f6e79fa8da6 |
 | `orlog/vectors/runtime-vectors-places.txt` | absent | 72cf907d860264f37a003d2969ff2a836b5d9df3e9e6f08afe00b631b18fb64c | RE-PIN f3de27853d5e58ea2107611423624f6e79fa8da6 |
+
+## The turns sine and cosine: the theorem without its condition (2026-12-29)
+
+Under the owner's ruling SV-19 (a) of 2026-12-29. The statement `SINCOS32_CR_OF_CLEAR` of the folder `sincos32c` says
+what holds if the finite check CRQ_CLEAR holds, and the long gate proves that check. Its last file now joins the two:
+`SINCOS32_CR_proved` is the statement `SINCOS32_CR` itself, with no condition left.
+
+- `mk_slices.py`: the assembly that it writes has that one theorem more, and prints its axioms in place of CRQ_CLEAR's;
+  the 160 slices keep their bytes;
+- `SLICES-SHA256.txt`: the assembly's new sha256; `lg_in.sh`: the probe reads the types of both theorems;
+- `README.md` and `docs/engineering/SINCOS32C.md`: the same in words.
+
+What ran, on one host: the 19 files and the assembly compiled beside the 160 slices of an earlier whole run, whose
+sources are the same; the theorem rests on the four axioms of the tier (MEASURED). The long gate as a whole has not run
+again. No statement and no folder of `kernel/coq` changed for this.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/engineering/SINCOS32C.md` | 73c9bfb26bead3c227e8aa5c3ebb084ce32708629775ffb6231001b76266f602 | 70f3b912fa5edaaa50075e81c5af5cccce4708b4cac9dcb51060f8fdc52d582d |
+| `kernel/longgate/sincos32c/README.md` | 67c63e117be1db1d97719887e713a3a9a62bf2b759fe2d131693ce9e73d78d77 | 4d306d5180e23f9e0996b0e7c51f07dc3a84af216d28126ea702bd549dba042a |
+| `kernel/longgate/sincos32c/SLICES-SHA256.txt` | 951b6111807ef43d0fd6c3a3c0f19d31d619fd736c537ff930cfd70c2b0b9541 | e8ffbf7dd399895cd3a8e03b2be2ec230ae9a4b9bf590f9c0444fcc8bfff13e3 |
+| `kernel/longgate/sincos32c/check_split.py` | 07ff97d67633118cb7915738190b1a8dca1fe3705d37bd0e099b25157ad5ec12 | af8fb21005da96c8568de798687ce7d65b6e07b8d40002a87eb9a6de724d8bd0 |
+| `kernel/longgate/sincos32c/lg_in.sh` | 74dcbfc09bd728f3cb025b0d1488992c3995d41cb6274fcdab8f2e47bbec065c | 3ff0ee47640a300df3ec6055e3b7b5578e6ec69dc682369f241d2fc93f963fec |
+| `kernel/longgate/sincos32c/mk_slices.py` | 886a291b5f2e6d27b2087f3320de952a971b8c1ce014f83f00e32c6885b3b94a | e2518e0bf4794c6263626830cde788d2253aecb8ca3ea9ef576f9d22db68b2b5 |
+
+## A tier with two axioms: `reals2` (2026-12-29)
+
+Under the owner's rulings SV-19 (a) and SV-20 (a). The folders `sightline` and `onewall` are about real numbers, and
+rest on two of the four axioms that the tier flocq4 names. The gate asks for exactly the axioms of a tier's list,
+neither more nor fewer, so they have a list of their own.
+
+- `kernel/coq/gate/expected-pa-reals2.txt`: `ClassicalDedekindReals.sig_forall_dec` and
+  `FunctionalExtensionality.functional_extensionality_dep`. `gate4.py` takes a list by its tier's name and is not
+  changed;
+- `tools/ci/inventory.py`: knows the tier. The gate's folder may hold the list exactly when a gated folder names it;
+- `tools/ci/tests/`: four planted trees and one honest one for this (`PREDICTIONS-inventory-42.txt`), and the older
+  cases that name every folder, predicted again (`-43.txt`). Both were written before any of these cases ran. One
+  older case, S14, then failed one row more, because its plant used a name that `walk64` defines too; the plant has
+  another name now (`-44.txt`).
+
+No folder that was here before changes its tier or its list. These are judge files.
+
+| New file | sha256 |
+|---|---|
+| `kernel/coq/gate/expected-pa-reals2.txt` | 020725038ea000d8f0710b516591585e194f9b8527d73c85057c70aa84dc1889 |
+| `tools/ci/tests/PREDICTIONS-inventory-42.txt` | 1049bd4d0b53464ccdc78d9102a56d63d131d5d0e5497e46465580289fe476a0 |
+| `tools/ci/tests/PREDICTIONS-inventory-43.txt` | 709b387d0ecb5993c870e65b802406211115ce8e56ba4fc47a13e8e6875997e3 |
+| `tools/ci/tests/PREDICTIONS-inventory-44.txt` | 156f7ba0912907c9308ca03dcd3a0ac81477a293069ac4523b51d7c09b07447d |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `tools/ci/inventory.py` | 47ff965458d0f37a8640036002a7d45fa7f4c27902f796cf4281803b382e80ce | fc2115a0a1fe19905f959234b7e0491a0e5fbb4f2e1df5b17b7c4d2c9a630be6 |
+| `tools/ci/tests/test_inventory.py` | 9920ebd1b3797614e15ee26661fb2aa421698113d1bd9b7bf8bb3fd69bba3d46 | 3ad16a50f0936072d1f2d289de59db2670557cb2b738419133a6fbeb772a5943 |
+
+## An exact walker for a picture's floor and walls: the folder `kernel/coq/walk64` (2026-12-29)
+
+Under the owner's rulings SV-15 (a), SV-19 (a), SV-20 (a) and SV-24 (a). Adds one gated folder (tier noaxiom).
+
+- `PC_W64_Contract.v`: the small language of word programs of `mulhi128`, with 64-bit words in place of the 32-bit ones;
+- `WALK64_Statement.v`: a walker that divides only when it is set up holds, after any number of steps, the floor and the
+  rest that the division would give; its step is a program of eight instructions on 64-bit words; and, for the formulas
+  copied by hand from Verðandi's fast and slow texts, at every camera that the fast text accepts, the floor's and the
+  wall's places read from the walker are those that division gives, and the numbers of the walker's set-up and steps
+  stay in their width;
+- the proofs, the identity check, the gate's configuration, the freeze lists and fifteen plants;
+  `docs/engineering/WALK64.md`: what is proved, what it does not show, and earlier work.
+
+What ran, on one host: the folder's gate with `--recheck` held 58 of 58 (MEASURED). The formulas were copied by hand
+from two Rust texts of `verdandi/`; no statement says that these texts compute them.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/WALK64.md` | 74abb9705f030b7bc42244146597cde866c30834bb62bc1acf09108b446aa171 |
+| `kernel/coq/walk64/Closed.v` | cb5c18191eebb8c7969ee4323720bd9e2e3f730d64968c485497fef11ab78c8f |
+| `kernel/coq/walk64/FROZEN.txt` | 5191a5e75cc82fa8cf74ce5d784d57fc8353031ed0e7a97f98d0ca09736e3bc4 |
+| `kernel/coq/walk64/FROZEN5.txt` | b38367f6514954f3b0625112ccdfbbbdaf31a09de567c6822107dc11dd37fdbb |
+| `kernel/coq/walk64/Identity.v` | 470e6ef44b14be5008fa0eff591fd7945d7580576c333f31bf83f63ab5229249 |
+| `kernel/coq/walk64/PC_W64_Contract.v` | a26816144029a03fcf2c3711d3423bf5572d72ce66bb4ae350dcec12383e649e |
+| `kernel/coq/walk64/WALK64_Proof.v` | a796a2a23c6c7fecb1ea31582cf5a614ee3a6c9cb75f6981adce24cc70f45c90 |
+| `kernel/coq/walk64/WALK64_Statement.v` | ecf1d0403a20c477f79612f32ae93de74f3e7664b5845fd8d8f806ada5c3cac4 |
+| `kernel/coq/walk64/gate.json` | f3235dc4b1038d3514be031bb1beadcefb4c9f5db75688dced0e064e5c88f400 |
+| `kernel/coq/walk64/plants/Closed_guard.v` | 0084f4bc0e499b071bdd8a20e2f215a047361678d3cea75ff53a22b7b4486603 |
+| `kernel/coq/walk64/plants/Closed_other_statement.v` | 75e6f7743e252fce0da45426d1ac0d8669e7e80f35f089b50b7420c9c919a8c9 |
+| `kernel/coq/walk64/plants/PC_W64_Contract_sum_not_cut.v` | 7b669c2d75108c1b4691b24988b1bac1f70c7886823a3258ee7491b2b324aa08 |
+| `kernel/coq/walk64/plants/WALK64_Proof_admitted_fits.v` | 0d7ab729d310c939a4e0a853f91df41d134706d3e77e6835faf43193eec4acaa |
+| `kernel/coq/walk64/plants/WALK64_Proof_axiom_pixel.v` | 9710100711a3dd733d6568b53aff571aff020a7a77339141a74e037441a6baae |
+| `kernel/coq/walk64/plants/WALK64_Proof_no_step.v` | 6189f4826545873608a46d78d3783d44eb6f930dae574ba7a875e03d9e463d92 |
+| `kernel/coq/walk64/plants/WALK64_Statement_carry_of_two.v` | 3fd1a2e9ebc08dc1aa94963f0a2ca80f64578c00d0be1d44488ebc484b2986e5 |
+| `kernel/coq/walk64/plants/WALK64_Statement_cell_before_first.v` | 9f2cb61ea3e5b1c34587cc0b996e50aa78d2369b41fe9a202a417e7bed7b1901 |
+| `kernel/coq/walk64/plants/WALK64_Statement_cell_of_half.v` | 512a151393ec96717919ffa0884dddb7f840c0d7dbe65a521ec1f543d57f095d |
+| `kernel/coq/walk64/plants/WALK64_Statement_compare_turned.v` | 47e1b95fc7ad553fc8f6b0a2776ce3eb00c27a167753a8620cb570d12224281d |
+| `kernel/coq/walk64/plants/WALK64_Statement_divisor_to_2_64.v` | ad4f1c07a9f5ba490e82f06a542972b0943e0a712a4369ca76fb528af67b1a96 |
+| `kernel/coq/walk64/plants/WALK64_Statement_fits_in_57.v` | 7d3f4fe4c8247488875afbf35f1e8ddd2ae842d072232826974e87b85211882f |
+| `kernel/coq/walk64/plants/WALK64_Statement_rest_at_the_divisor.v` | 4d11427f1ad14176b1ef63d4061351b434c9f586e6f4f1aa72030a65a69f30c1 |
+| `kernel/coq/walk64/plants/WALK64_Statement_rests_exchanged.v` | 3d4ae2403fe93f2392ccde3e3a43528b2326e70e481852cc764bdafea75905e8 |
+| `kernel/coq/walk64/plants/WALK64_Statement_tile_bit_lost.v` | d6ca3574623eee36acfbc657917af756ec5ceaf6ffce2238ca996418821c3c04 |
+| `kernel/coq/walk64/plants/make_plants.py` | c99e6b428475e4a7e19403c067fe127c6852f23e77f066f1e22533e68d9daaaa |
+
+## Straight lines between boxes: the folders `kernel/coq/sightline` and `kernel/coq/onewall` (2026-12-29)
+
+Under the owner's rulings SV-19 (a) and SV-20 (a). Adds two gated folders (tier reals2).
+
+- `SIGHTLINE_Statement.v`: a program on whole numbers says yes exactly if some real point of one box and some real point
+  of another can be joined by a straight line that no wall of a list touches;
+- `ONEWALL_Statement.v`: for two boxes and one wall, two quick answers, that the wall stops every such line and that it
+  stops none, are right where they are given and are never given together; and a test of one line between two whole
+  points says yes exactly if that line meets the wall;
+- the proofs, the identity checks, the gates' configurations, the freeze lists and fourteen plants each;
+  `docs/engineering/SIGHTLINE.md`: what is proved, what it does not show, and earlier work.
+
+What ran, on one host: the folders' gates with `--recheck` held 55 of 55 and 51 of 51 (MEASURED). Both statements are
+about definitions in Coq and about the plane, not about a program in another language or about walls with a height.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/SIGHTLINE.md` | 0d2b695ba1dddb97b1f99928469bb707f645447b03cc1c981d9447e50044e313 |
+| `kernel/coq/onewall/Closed.v` | b815692ede3aa360959400c54a81f1942683fcb7d9e867237f2199b8e0d3ae0b |
+| `kernel/coq/onewall/FROZEN.txt` | 8989cadb01d0598fb25ef0e41f97f9de25b2de96b692ae5bfcd5e412a6b3f4ec |
+| `kernel/coq/onewall/FROZEN4.txt` | bb114a87b66aa7d76c6cfe235d864283dbab08aa20628fb2c9c69263168bf2f3 |
+| `kernel/coq/onewall/Identity.v` | a3c3d0640a621ae23193bdb0436c3a87da18d52a521420e22b7ceb6b97566c8c |
+| `kernel/coq/onewall/Line.v` | 3c6f170bb0ce9a444665936f636bbc16fbafbff13569246070ddb7ab0aa232df |
+| `kernel/coq/onewall/ONEWALL_Statement.v` | 86e063484ff526d5fd48f3f8eefda51bd30ea864d919804f7851727ec4e01c2f |
+| `kernel/coq/onewall/Plane.v` | 0b48c2a396ce5ffb26d54944efd7c300e25ae16b1ea9d419cc44eb8aa6fca90b |
+| `kernel/coq/onewall/Words.v` | c55ca905118715a36fff8e1c96b59b8a6c215b2a451374f5dee3b75009a503ae |
+| `kernel/coq/onewall/gate.json` | 1db5c77fbe91a20325c3b24e216c71396c39e312c7ef1879470ac35e01a76599 |
+| `kernel/coq/onewall/plants/Closed_guard.v` | 02cb0d715446df66bfc6a3ef889c6bf44542f17673b41e3e8b14c0b5abf64b76 |
+| `kernel/coq/onewall/plants/Closed_other_statement.v` | f77660347a9709bec276f92dcfb584959adb4a6487c4a43aef42136635d23acd |
+| `kernel/coq/onewall/plants/Line_admitted_turned.v` | bc10a6ee697b2b06d927a10df1a320bbddf4d71d3f3dbdac1b2b8a92ece19c72 |
+| `kernel/coq/onewall/plants/Line_axiom_meets.v` | 3c3f1839c810760272bf04bd7173a252858feeb6bd0d38f67016f70c8e3a19c6 |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_between_the_far_side.v` | 0bd133e4d33de552fb4a28aa90c0abdab9b909aed583288af24d608bd1fa5806 |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_end_at_the_wall.v` | a56062beda141e5a02d1f41b9460884e5ca3bfb76b564f3a931ef78d1bd96a9d |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_example_elsewhere.v` | f626be87478b860da5f21d0d51137e842d4c35b7d51fdcec5d96273b19b95064 |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_free_with_the_margin.v` | f491d2abee1da37441bed868b1ae7ae267e1bd4dfdfc2deb0571af3ef5e98a90 |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_hidden_by_one.v` | e484f1515ff02c576db22afa592cfdb78525e27555d58e6b9e927f55275b871a |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_line_number_side.v` | 7b9acd6dfc9cffce6e4bf9524567941a7d2d7dd8256ac6d7833617cfba8caef4 |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_smaller_box.v` | 872ed9c18683ffefadfff074cb77d3bc8a3acc6ed4f21cc0974a9f6c6e70c8e6 |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_touch_is_free.v` | 21ac06c843cc9687d9f1da6cb453345c289271b67b1f1533b6273ba48714831f |
+| `kernel/coq/onewall/plants/ONEWALL_Statement_wall_of_one_side.v` | 765d9adb1532ad1f8a104e4f5879d39a714b1ea85d623844e3a2b3a1ee0f7b45 |
+| `kernel/coq/onewall/plants/Words_no_step.v` | c1ce8ab4135a68fd1b88355aa7524429278264d241fa403e0959daaa005d2330 |
+| `kernel/coq/onewall/plants/make_plants.py` | 56a0b6fbc03ec222f2509e72b233d98cffe2d433c5d21a1c9769d2db63794b3f |
+| `kernel/coq/sightline/Closed.v` | b86ec8558f451c8af05ea14863fe6d6ecb95f170475ea62897249d1533472321 |
+| `kernel/coq/sightline/FROZEN.txt` | 7c3380c4e155611ac6464e92086a2a88f851abd83664a76bbb22f8d3cb27de13 |
+| `kernel/coq/sightline/FROZEN4.txt` | 90c3e19db015f1178ab21cac15bf4b8ee6f8ee4f6a452b6f4a62d8e2eb7e8330 |
+| `kernel/coq/sightline/Identity.v` | e30cf67bead64e38f140a74d4a1351b4190b1eb6895a89d3f8eea9d86205d8b1 |
+| `kernel/coq/sightline/Keep.v` | aebafe17fe352361b931fe227a8e0f916c18c5379b23d62a48f323b8159ea103 |
+| `kernel/coq/sightline/Meaning.v` | d92fd44f81012960b172694d10fc7d7b9a5e4ac9cf897d72c976c58061830dde |
+| `kernel/coq/sightline/Move.v` | f6e243c1acea354395bd8a131800de40b151d3a238c022bdb3c77f4bd5f1cc31 |
+| `kernel/coq/sightline/Plane.v` | e5a21e2ca600240902352a2cb81c7db60f014c5e407fbc772427de0b0addb6c1 |
+| `kernel/coq/sightline/SIGHTLINE_Statement.v` | d7eb30ce35df072d6279b1b1b2939480b8c8f97d3fcc2cda28a0cca160d1700b |
+| `kernel/coq/sightline/Sees.v` | 4924bb6ccf77c31ab7a878a9fe897fc530f704c5889cc95f55804116a78cb409 |
+| `kernel/coq/sightline/gate.json` | 07c782880909be77d23d417fc0e40ac762e6a776ce9391dffe820f16a58bc65e |
+| `kernel/coq/sightline/plants/Closed_guard.v` | 9a30884e113860fdd2655a8487d19ae26d25c7170ba9b5d005c6f1e5a8d921cd |
+| `kernel/coq/sightline/plants/Closed_other_statement.v` | 3984039d5f9da1c69bd682f718d6b17e6de52244dd572e25c7824cc2f4be3188 |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_any_order.v` | 9ce4a3b9d62e3153a550aae8157b49845fb3f1169c9863a01697b58f74513537 |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_backwards.v` | 45494ac77dae31390ac7f02458e09bb88d03ee0f62f848177d84a257b03cd13e |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_earlier_beginning.v` | bb80e358a8aed6c5c9ff2ee8a2e3d59d6a28d37bbc689a5954cc3000a10ab8f4 |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_ends_not_asked.v` | 0fada3a4d5da07d939b0d2ecfbfd7d3d570eb76c35bc8818750007d4250f953d |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_no_hair.v` | af70a553c40e91b0cc4d1653629c7f32259028eb2167f506c0eb3d982b8bbabf |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_no_single_corner.v` | 4c50394084cf3b75759b608b0dddc9830ee769583c1f1111fa50eb6c0824f2bb |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_no_wall_corners.v` | 753c919168804001794e36cb48de08db4ea2e9e3eef0488a052334664528560c |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_square_cut_off.v` | 04630d306bef31e91ccc655ea18c1eae2663556dae3152c545e1eab84917847b |
+| `kernel/coq/sightline/plants/SIGHTLINE_Statement_wall_with_border.v` | 5ae7fea4c5060a9b9be91a403e8b1038c2b6ac9348702afc2cc2e99d7c7eaae7 |
+| `kernel/coq/sightline/plants/Sees_admitted_axis.v` | bc028b0081c49d7f782442a2e3f831d070a044da52ca6172da1fc0280ca14266 |
+| `kernel/coq/sightline/plants/Sees_axiom_sees.v` | cc2a618f3c0fc46113be327d1646da69af794ac0b321ea359aabd8672ebdc265 |
+| `kernel/coq/sightline/plants/Sees_no_step.v` | 9a798a0787d1964df47444ed56f6c74fa58921f0ed832228d61230806aec5651 |
+| `kernel/coq/sightline/plants/make_plants.py` | 24c7b65e00c0bc94e8382ada470d8211edebe36ef3d7367723d78ca9d60f278f |
+
+## The words exact, correct and faithful, and the rows of the three new folders (2026-12-29)
+
+Under the owner's ruling SV-19 (a).
+
+- `README.md`: under each statement's status stands what is proved of its results: exact, correct (the exact answer
+  rounded once), faithful (one of its two neighbours), or that nothing new or no result is stated, with a key above the
+  table; and the rows of `walk64`, `sightline` and `onewall`;
+- `THEOREMS.md`, `BOUNDARIES.md` (six new rows, B171 to B176), `docs/GUARANTEES-LEDGER.md`,
+  `docs/paper/SYSTEM-GUARANTEES.md`, `kernel/notes/LIMITATIONS.md`, `AGENTS.md`: the three folders, the third tier, and
+  the turns theorem without its condition, where they spoke of these;
+- `kernel/coq/ANCHORS.md`: three rows; `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the 43 planted
+  copies, and why each is refused; `tools/ci/tests/`: the predictions for the log check on a tree with these folders;
+- older sentences that these changes had made untrue, or that a second reading on 2026-12-30 found untrue, are corrected
+  in the same documents, in `kernel/records/examples/EXAMPLES.md` and in the head of
+  `kernel/longgate/sincos32c/check_split.py`, where a part of one sentence is left out;
+- the three new statement files have no file of plain examples yet, and the texts say so; `docs/GUARANTEES-LEDGER.md`:
+  who outside the authors' family has read them;
+
+`THEOREMS.md`, `BOUNDARIES.md`, `ANCHORS.md`, `PLANT-REASONS.tsv` and the files of `tools/ci/tests/` are judge files.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-23.txt` | 511e2b7e5655e836e86bbc0d046c1c55f2ec6f5a72f1259acb907801d67f2cf9 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | c7038c853d29857fa6557fb75c25d79b82837238ef95715279604fa9fea45268 | 56eb8d51cb070ad62dfda5eb4067dd3f8a011cfef2ae991f682aa7a9f3fff947 |
+| `BOUNDARIES.md` | 96a4a57e13f48d641b15163c7fbce6dbb4599a845e856f34826a1af60fb5ffcc | cb660fe9829be262b6dc3b9b8e9ab3972cca1b66fa70e9546d32ce921d136177 |
+| `README.md` | f66a3593e35cfa5854a949f58bda5cee1a3cb652cd45d012aa25c19fb0c39306 | ae65a0db3b29d73b0a123905bc37620351032a170e376e522cd66d5fde90b4b5 |
+| `THEOREMS.md` | 86d6a88843f30b92ad9d19465344a0dbc3d25f3d54d9f9457de1c784dd1e7080 | f21ff7318c536efb6182f2b6a4f7021b032c32bf4b0c7b1ef867f80ed029c954 |
+| `docs/GUARANTEES-LEDGER.md` | d46d5d899a370710f2eceab1840bcbc55576de329cb77474c621b9b4c0cfc810 | 3a16591f8488c633a53929eab11614336e00bbc114efa8df71428b2b171aed58 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 3fc4c47ac251710c099e7cc1bee747d0ed67a9255eeb83f9b7c5b5a1d4cd00a4 | ddcc6d98c45d80dea9e16ac4b73890f14795d10599bd8341f96bb99fb65d6e1d |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 87d4df3820593e27b5cc487a81761d3d90af7e57d506dd5e1befecca081cb4cc | 002bdcbd43730099baa78fb69b085a19a70df134f01a31f9dfdc9abc66dc3a82 |
+| `kernel/coq/ANCHORS.md` | 6e64a4cf463a53aa926be9289ca5630815ca942e13acb498c4f024e477333edf | d9eba4023a0bd179019e611cd496880c642e463c6ee5fabf3568f9ad749ac055 |
+| `kernel/coq/PLANT-REASONS.tsv` | a21827d023bf6f56ad48ca039baa907ae08bd070e10e07bf2f227b9b5e1dc6bd | 99261047a89d21a16524fb4220e0a89eff7129cd1b5d43c4a2e246e012ea6b91 |
+| `kernel/notes/LIMITATIONS.md` | 1b3080f8cb10a4869ce1ba994788b62f624ee565ae2ad57f7ca1fa786ed9f123 | ea505a4a261636a29ff4f0e337c99edd1b0292677aa76548933a3c5707d4f19b |
+| `kernel/records/examples/EXAMPLES.md` | ea7d47a6f9652406902db0101c9e549a56fd29617b76d0a78a153b2f7c99e21f | b6d4f223ad77a14b26df31378ee65265855f5fd33bd7044d6373b1cc03470217 |
+| `kernel/records/examples/SHA256.txt` | 762decb329044e4273865d98920be123cdf894af1c2936d81da6b4b948360713 | 72a3647eeb2e9182bda6a4f62690a5a66b29965b32eb174df41afbe915605b23 |
+| `kernel/records/examples/plants.json` | bb4e5e5fcc5e65cc7523e245bb820a595cfeb5f0fbef11c111713ee224af37a2 | bb7f3ba0c17a59be4a020454798f692105cae15fa9e14ba985bb5edcb59e55c5 |
+| `tools/ci/tests/test_check_gate_log.py` | 492e18bc2091ed159be2515a2b9aef1915e4d11f40dc30949a64414db9161871 | 19eefbe993041e97d88479491da2757fc0eb8a1ce4a9804b53a23d5b33ae5760 |
