@@ -34,9 +34,8 @@ Rows (each "ok" or "FAIL" with its detail), then one verdict line, the last:
 Last line: "LONG GATE SPLIT HELD: n of n rows" (exit 0) or "LONG GATE SPLIT RED: k of n rows failed" (exit 1);
 "LONG GATE SPLIT REFUSED: ..." (exit 2) on a missing input.
 
-What a HELD does not show: that CRQ_CLEAR is what SINCOS32_CR needs (the gated folder's implication, in CI); that
-the virtual machine, which closes each slice's check at coqc's Qed, computes what Coq's kernel would (coqchk is a
-separate run); anything about a host or image but the one named.
+What a HELD does not show: that the virtual machine, which closes each slice's check at coqc's Qed, computes what
+Coq's kernel would (coqchk is a separate run); anything about a host or image but the one named.
 """
 import argparse
 import hashlib

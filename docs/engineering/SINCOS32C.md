@@ -49,7 +49,8 @@ slices and their assembly, the list of their sha256 lands beside it, and Coq com
 request checks it.
 
 So SINCOS32_CR itself rests on two things: a proved implication, gated in CI, and a finite check that Coq accepted in
-the long gate (`BOUNDARIES.md`, rows B119 and B120).
+the long gate (`BOUNDARIES.md`, rows B119 and B120). The long gate's assembly puts the two together: its last theorem
+is `SINCOS32_CR_proved : SINCOS32_CR`, with no condition.
 
 ## The proof
 
