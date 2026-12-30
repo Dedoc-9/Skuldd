@@ -199,7 +199,8 @@ above names.
 | 51656678172 | 1cc0f831, on main | 2026-12-24 | 33 of 33 | `hypot32c` |
 | 51771190366 | 6733816c, head of pull request #23 | 2026-12-25 | 33 of 33 | none |
 | 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
-| none cited | | | | no folder, `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
+| 52680722575 | 64ece824, head of pull request #27 | 2026-12-30 | 42 of 42 | `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
+| none cited | | | | no folder |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
@@ -217,6 +218,15 @@ processor has no such state; the inventory's 337 rows and the judge's 24; and th
 At 7329ddcb the gates of `rsqrt32cr` (78 of 78 rows) and `raise32` (241 of 241) held, and the job `examples` held with
 the plain examples of these two folders, 39 of 39 rows. So did the pull request's own run of that landing, 52183530267,
 at 6cccf6ca, where all three ran on GitHub for the first time.
+
+At 64ece824 all 52 jobs of the branch run 52680722575 succeeded, and all 52 of the pull request's own run,
+52680730163. In both, the gate-log check held 16 of 16 rows for each of the 42 folders, `sf64c` and `mulhi128` among
+them, so the repaired folder and the two added libraries of the dated notes above have been judged there. The job
+`examples` held, 39 of 39 rows, over the files of `kernel/hardening/` and the plain examples of 40 statement files, as
+it had at 380d6489 in run 52401997149. The check of the printed texts in the job `dxmc` held 18 of 18 rows on x86-64
+and on arm64: the C texts of `sf64c` and `mulhi128`, each built with GCC 13.3.0 and clang 18.1.3 at two settings, and
+`mulhi128`'s Python text. The inventory held 419 rows and the judge 24, and the drift check held 6 of 6 rows for
+`orlog/` at the pin 88755ce and 6 of 6 for `verdandi/` at 5dead7f (runs 52680722572 and 52680732192).
 
 A run speaks only for its own commit. When the long gate ran: `kernel/longgate/sincos32c/README.md`.
 

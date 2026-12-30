@@ -159,8 +159,9 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **One host for most measurements, one Coq release.** The authors ran each measurement on one host, most of them with
   one compiler. The Linux CI repeats some of them on GitHub's machines, with a second build of the same releases of Coq
   and Flocq: the folder gates, the examples, the floor32/ceil32 sweep, the floating-point guard, the C step of
-  dxsqrt32's model check and the check of the page on crql.h (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that
-  held). Coq's known bugs, and what covers them: the paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
+  dxsqrt32's model check, the check of the page on crql.h and that of the printed texts
+  (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held). Coq's known bugs, and what covers them: the
+  paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
   (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen folders
   and for `walk64`, `sightline` and `onewall` had hashes that the authors computed; the owner set the same values later.

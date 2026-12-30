@@ -4931,3 +4931,30 @@ blob at 88755ce. No other file of `orlog/` differs from its pin.
 | `orlog/twin/probes6/t-rule-rows.orl` | absent | 55234de0daf1e9e503bf91a38b238bc50b49b20c686c3b5ddf44f7e1c7229e20 | RE-PIN 88755cec32d142659c87addbbf1d9256c6795642 |
 | `orlog/twin/same6.py` | absent | 2b9d5281eeafe6d21ddb31a7532671320f05d4060005c88d7284f8f77d7a71ef | RE-PIN 88755cec32d142659c87addbbf1d9256c6795642 |
 | `orlog/twin/twin.py` | 225afdf75380d56cd85e43c62a1fbb1728a18d52f8e62a771122e018beeeaaca | 82ab9588811dbb70b89f46fd3cfaaebf97cb4e2d98c24e091403379e748833fe | RE-PIN 88755cec32d142659c87addbbf1d9256c6795642 |
+
+## What ran on GitHub with the landing of `walk64`, `sightline` and `onewall` (2026-12-30)
+
+No statement, proof, freeze list, gate or program changes. The commit 64ece824, the head of pull request #27, ran on
+GitHub in run 52680722575 of `mathkernel-linux.yml` (push) and 52680730163 (pull request); all 52 jobs of each
+succeeded, the 42 folder gates among them. The merge of the pull request, ac32ff9d, holds the same tree.
+
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: a row for that run, which names the seven folders for which none was
+  cited, and a paragraph with what else held;
+- `BOUNDARIES.md`: rows B100 and B152 said that a check had not run on GitHub yet; rows B163 and B167 name the runs of
+  the printed texts there;
+- `README.md`: the printed texts ran on GitHub's runners too; the floating-point guard ran there in its version of
+  2026-12-25, where the page named the version of 2026-12-04;
+- `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md` and `kernel/notes/LIMITATIONS.md`: the lists of what
+  GitHub's runners repeat.
+
+READ in the jobs' logs on 2026-12-30. A run speaks only for its own commit. `BOUNDARIES.md` is a judge file, so the CI
+judge's digest changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 806c7ad1625da41ba4515e9577a0405651a95e332e95d7b4e8bfd4271016e1d5 | ec60bfb30db6225719c86aede630acfd70d5958c5a9778a1ef72855b73846f99 |
+| `README.md` | ae65a0db3b29d73b0a123905bc37620351032a170e376e522cd66d5fde90b4b5 | 8fce5628e6cf7bcedd4a3a56ef38200f7f51f8df61aff6269a1da4fd92d74df6 |
+| `docs/GUARANTEES-LEDGER.md` | 3a16591f8488c633a53929eab11614336e00bbc114efa8df71428b2b171aed58 | 5c522dc606d23971c6f74c975d40bd648fcaf90a07c3459647a5d420ce79d4c7 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | ddcc6d98c45d80dea9e16ac4b73890f14795d10599bd8341f96bb99fb65d6e1d | c4cf25e90084b9aa5733a8ac9cf13c1fabad17df2d1c0e39363cb0a0e24541b3 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 002bdcbd43730099baa78fb69b085a19a70df134f01a31f9dfdc9abc66dc3a82 | 4460ddb3491115f55dcd75bc5ecf37a92a003076b0cf5636ff85c12fcda15f60 |
+| `kernel/notes/LIMITATIONS.md` | ea505a4a261636a29ff4f0e337c99edd1b0292677aa76548933a3c5707d4f19b | 7c66021de755f94e7135193777143b9e8eaf176172bcbc42b023dbd3590e681a |

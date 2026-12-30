@@ -1377,11 +1377,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
   re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
-  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 88755ce, it held on the
-  computer on which this change was made (MEASURED, console sha256
-  e0d730a5c5127fc4271fc6a9b8653bf04c174f2591e94d1275b4844d73f94484, not in this tree) and has not run on GitHub yet
-  (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  and at cc98e14c, and on the present pin, 88755ce, at 64ece824 (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -1813,8 +1811,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   beside it are earlier runs, without the newest files); the files compiled again with those of row B095, each held to
   its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
   `kernel/hardening/runs/check_examples-run5-console.txt`); the CI job that does this second check on every push held on
-  GitHub at 7329ddcb with 38 of the 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`) and has not run there
-  with the two newest yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
+  GitHub at 380d6489 and at 64ece824 with all 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); that
+  these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's
 
@@ -1961,8 +1959,10 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: the printed text, built with clang on Windows and with GCC and clang in a Linux container, at two
   settings, gave the bits of the computer's own 64-bit arithmetic on 2,000,000 and 200,000 pseudo-random inputs for
-  each of ten functions (MEASURED on 2026-12-28 on one host, `demo/printed/check_printed.py`); the reading of
-  `kernel/coq/sf64c/SFX_C.v` against the C standard (ARGUED, by its authors)
+  each of ten functions (MEASURED on 2026-12-28 on one host, `demo/printed/check_printed.py`), and so it did with GCC
+  and clang on GitHub's x86-64 and arm64 runners at 64ece824 (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`); the reading of `kernel/coq/sf64c/SFX_C.v` against the C standard
+  (ARGUED, by its authors)
 - Grade: MEASURED, ARGUED
 - Proof again: later: a proof against a formal meaning of C made by others is not drafted
 
@@ -2033,7 +2033,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: the C, Rust and Python texts, built and run, gave the right eight numbers on 20,202 rows, the low 16
   bits of each input counted (MEASURED on 2026-12-28 on one host, on Windows and in a Linux container,
-  `demo/printed/check_printed.py`); the reading of the meanings (ARGUED, by their authors)
+  `demo/printed/check_printed.py`), and the C and Python texts did so on GitHub's x86-64 and arm64 runners at 64ece824
+  (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); the reading of the meanings (ARGUED, by their authors)
 - Grade: MEASURED, ARGUED
 - Proof again: later: a proof against a formal meaning of C made by others is not drafted
 
