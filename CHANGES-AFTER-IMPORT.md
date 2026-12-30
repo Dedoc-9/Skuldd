@@ -4990,3 +4990,36 @@ sentences that were right when they were written and no longer are:
 | `docs/engineering/MULHI128.md` | 850a6729bc81ea0847e87fe4f682de0c4e4e23eb0c18ba7732443ae656c359c4 | 56e31ae373d3960f7f45398ded86f78c351845c44ff7075e911fe120f725b236 |
 | `docs/paper/SYSTEM-GUARANTEES.md` | 4460ddb3491115f55dcd75bc5ecf37a92a003076b0cf5636ff85c12fcda15f60 | ec1a42c0ecd1cb8ce5b17f7f6eb48c9921296a0312f3f13d1ad39eb737b1998f |
 | `kernel/notes/LIMITATIONS.md` | 7c66021de755f94e7135193777143b9e8eaf176172bcbc42b023dbd3590e681a | 8540d950243fc87dd2e7bce2bcaf8a9292395aca881e4d3f8d337a40f8cb2595 |
+
+## Re-pin: `orlog/` follows Ørlǫg's commit 34edddc, the merge of its pull request #23 (2026-12-30)
+
+`orlog/` is now pinned at Ørlǫg's commit 34edddcb33012f970b8b8c97951bdaa394870835 (tree
+b7f80495e96b267e60d0338f7e94c78da8689f57), as the dated note in `PROVENANCE.md` says. The commit follows the
+previous pin 88755ce by one merge, of the pull request #23, and `orlog/` is now its tree, byte for byte: five files
+changed, none added, none removed, every file with mode 100644. All five are documents, in which lines that had gone
+stale are corrected; no program, generator, runtime, law text or test changes. No test of Ørlǫg ran in this tree for
+this commit.
+
+Row B100 of `BOUNDARIES.md` says that the drift check held on this pin on the authors' host and has not run on GitHub
+yet; `kernel/records/rayline7/README.md` says that the law of the ray line has not run again since. `BOUNDARIES.md` is a
+judge file, so the CI judge's digest changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 83d0c2569cdc053fc2c63e69edc97495389ad4d4dfa3761a74bf4be99d679e71 | 3260a6210c1f0f537c1e5501f38b757d9f17ab00e476b62006b09493709a834d |
+| `PROVENANCE.md` | 0066a6d804644cf127e8f81dcfd3998a5d0530ca1e9b920526a56cdb1899659a | d7f3faf4391f350af95496769fb9806a7df5202a9a2510d9bbdef6aaea14137b |
+| `kernel/records/rayline7/README.md` | a835258b538d4ec38acac3b0253572498cb85e7d857b69c89b1db455ef140893 | f3f6d0316b73d5560c2cde0552185e4042b99f62bf331ae67d89fc2b186ec2bc |
+
+## Drift classification (the re-pin of `orlog/` to 34edddc) (2026-12-30)
+
+Under the reading of the section "Drift classification (SY-2)" above. Each file the re-pin of `orlog/` to 34edddc
+changes is a RE-PIN row: before is the file here before the re-pin, after its blob at 34edddc. No other file of `orlog/`
+differs from its pin.
+
+| File | sha256 before | sha256 after | Class |
+|---|---|---|---|
+| `orlog/AGENTS.md` | 257da74622143efced80786c1f2a7dc8e1ec60bfe14e0fbede491230263bb438 | 1ae3294a2a54e96f137df788f67bd9a5ede1fe44427334098ea2cb2aea06d9d8 | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
+| `orlog/DOCTRINE.md` | 2fe30e5641abf78d60e04da480b7523f6b5794968db9994cbce3037a3347e2f7 | 8ce0f398b86fa9ceba323340e01fdaf7d4bd4f46232c2d487e00c9b16bed8381 | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
+| `orlog/README.md` | c74b4bd41b1f448546718cc946157f5632111209844af92aa540c439ece3b1d2 | 0092a70b3ca5c51b81780eb4f177fdbb4f24c44907629552e6122269d1a549fd | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
+| `orlog/rt_c/NOTES.md` | 0e4ca1880b73b03c25f5bd7832283961f5ae3c19fb5c3d8cc74ddb3d6a2cbe6e | 7c3b505deb4e85f439209656162eb396d1280d1e81b73ddff6d66c675aab7211 | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |
+| `orlog/tests/compat/README.md` | b1a4e4dece0283fe5d620b87fc1a1948dfbb92bc969ed907c1f83b895033e9c7 | e8ee767730a1ab60c716f36572a22948de13356575cd23f3dfa820995446202c | RE-PIN 34edddcb33012f970b8b8c97951bdaa394870835 |

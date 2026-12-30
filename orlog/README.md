@@ -223,8 +223,9 @@ COMPAT-0 HELD over 3,361 texts and `ORLOG SELFTEST 210/210`, MEASURED here and r
 - **Time, speed, security.** NOT_MEASURED. A host stop (STOPPED-BY-HOST) is no verdict: a budget, a clock or the
   memory ran out, or the host did not start a program.
 - **Memory beyond what is measured.** The bound on the C backend's text and list memory comes from the program, not
-  from how long it runs (shown above), and it is DECLARED in general. The stack, the code and the host's allocator are
-  outside it.
+  from how long it runs (shown above), and it is DECLARED in general. It does not hold for a statement that uses a
+  text-making rule many times, a known fault that is not repaired ([RUNTIME-SPEC.md](RUNTIME-SPEC.md) §4a). The stack,
+  the code and the host's allocator are outside it.
 - **Novelty.** The mechanisms are prior art: certifying algorithms and the LCF discipline, Fitting's semantics,
   Dung's argumentation, IEEE 754 and more. Whether the combination is new is SPECULATIVE. The graded case, with its
   prior-art search, is in [DOCTRINE.md](DOCTRINE.md) §6.

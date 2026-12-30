@@ -112,3 +112,9 @@ Re-pin 2026-12-30: `orlog/` pinned at commit 88755cec32d142659c87addbbf1d9256c67
 characters of a text; and the court's `--demand`) into its main, whose first parent is the previous pin f3de278. Since
 f3de278 it changes 31 files and adds 137, none removed. Each is now its blob at 88755ce, byte for byte, listed with its
 sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of `orlog/` changes with this re-pin.
+
+Re-pin 2026-12-30: `orlog/` pinned at commit 34edddcb33012f970b8b8c97951bdaa394870835, tree b7f80495e96b267e60d0338f7e94c78da8689f57.
+Ørlǫg's commit 34edddc is the merge of its pull request #23 (stale lines in five of its documents) into its main, whose
+first parent is the previous pin 88755ce. Since 88755ce it changes 5 files and adds none, none removed. Each is now its
+blob at 34edddc, byte for byte, listed with its sha256 before and after in `CHANGES-AFTER-IMPORT.md`. No other file of
+`orlog/` changes with this re-pin.
