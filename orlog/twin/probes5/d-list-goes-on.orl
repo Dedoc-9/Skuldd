@@ -1,0 +1,3 @@
+§1 Let ok be true.
+§2 Let ys be the list 1, 2 if ok, otherwise the list 4.
+§3 Say ys.

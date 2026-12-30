@@ -1,10 +1,11 @@
 """Check the conformance vectors against witnesses that numeric_ref did not compute.
 
-  PYTHONHASHSEED=0 python -B tests/vectors_independent.py [--vectors PATH]
+  PYTHONHASHSEED=0 python -B tests/vectors_independent.py [--vectors PATH] [--places PATH]
 
-numeric_ref.py generated every line of vectors/runtime-vectors.txt, and both runtimes were made to reproduce those
-lines. So far the vectors have defined the semantics without being checked against anything else. This script holds
-them to three witnesses, reported side by side; no one of them is the verdict alone:
+numeric_ref.py generated every line of vectors/runtime-vectors.txt, interp.fmt_places every line of
+vectors/runtime-vectors-places.txt ('E to N decimals', SPEC section 18.5), and both runtimes were made to reproduce
+those lines. So far the vectors have defined the semantics without being checked against anything else. This script
+holds them to three witnesses, reported side by side; no one of them is the verdict alone:
 
 1. **The derivation** (tests/numeric_oracle.py). Every line is derived again, by a different method, from RUNTIME-SPEC
    sections 2 and 3 and IEEE 754, and compared byte for byte. Then numeric_ref, as it runs now, is compared with the
@@ -19,10 +20,11 @@ them to three witnesses, reported side by side; no one of them is the verdict al
 - numeric_ref rounding half away from zero;
 - numeric_ref keeping a NaN's payload;
 - numeric_ref taking C's truncated remainder;
+- interp.fmt_places rounding half to even;
 - the derivation's import fence breached.
 
-The three numeric_ref plants are the point: they are mistakes that numeric_ref and vectors regenerated from it would
-share, which no comparison between the two can find.
+The three numeric_ref plants and the one in interp are the point: they are mistakes that the reference and vectors
+regenerated from it would share, which no comparison between the two can find.
 """
 import argparse
 import ast
@@ -35,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, HERE)
+from orlog import interp as INTERP  # noqa: E402  (the same, for fmt_places)
 from orlog import numeric_ref as N  # noqa: E402  (the system under test, never a source of expected values)
 import numeric_oracle as O  # noqa: E402
 
@@ -185,6 +188,37 @@ HAND = [
     ("fmt_x", "x:0", "s:0.0", "zero"),
     ("fmt_x", "x:%d" % (-3 * HALF), "s:-1.5", "-1.5"),
     ("fmt_i", "i:%d" % I64_MIN, "s:-9223372036854775808", "INT64_MIN, printed whole"),
+    # ---- E to N decimals (SPEC section 18.5): the exact value, a half away from zero, always N digits, a zero unsigned
+    ("i_places", "i:7 i:2", "s:7.00", "a whole number has zeros behind the point"),
+    ("i_places", "i:%d i:9" % I64_MIN, "s:-9223372036854775808.000000000", "-2^63, then nine zeros"),
+    ("x_places", "x:%d i:1" % (HALF // 2), "s:0.3", "0.25: half of the first digit, away from zero (0.2 is even)"),
+    ("x_places", "x:%d i:1" % -(HALF // 2), "s:-0.3", "-0.25: away from zero is down"),
+    ("x_places", "x:%d i:2" % (HALF // 4), "s:0.13", "0.125: the half away from zero (0.12 is even)"),
+    ("x_places", "x:%d i:1" % (HALF // 4), "s:0.1", "0.125: the next digit is 2"),
+    ("x_places", "x:42815455232 i:1", "s:10.0", "319 * 2^27 / 2^32 = 9.96875: next digit 6; 9.9 carries to 10.0"),
+    ("x_places", "x:-1 i:9", "s:0.000000000", "-2^-32 = -0.00000000023...: nine zeros, and a zero has no sign"),
+    ("x_places", "x:%d i:9" % I64_MAX, "s:2147483648.000000000", "2147483647.99999999976...: the tenth digit is 7"),
+    ("f_places", "f:3FB999999999999A i:9", "s:0.100000000", "0.1000000000000000055...: the tenth digit is 0"),
+    ("f_places", "f:4005666666666666 i:2", "s:2.67", "2.675 is stored as 2.67499999999999982...: the third digit is 4"),
+    ("f_places", "f:3FF0147AE147AE14 i:2", "s:1.00", "1.005 is stored as 1.00499999999999989...: the third digit is 4"),
+    ("f_places", "f:BFA999999999999A i:1", "s:-0.1", "-0.05 is stored as -0.05000000000000000277...: next digit 5"),
+    ("f_places", "f:BFA47AE147AE147B i:1", "s:0.0", "-0.04...: the second digit is 4; a zero has no sign"),
+    ("f_places", "f:8000000000000000 i:1", "s:0.0", "-0.0 prints '-0.0', and here it has no sign"),
+    ("f_places", "f:0000000000000001 i:9", "s:0.000000000", "2^-1074"),
+    ("f_places", "f:3FE0000000000000 i:9", "s:0.500000000", "0.5"),
+    ("f_places", "f:4340000000000000 i:3", "s:9007199254740992.000", "2^53"),
+    ("f_places", "f:7FF0000000000000 i:2", "!NOT-FINITE", "infinity"),
+    ("f_places", "f:FFF8000000000000 i:2", "!NOT-FINITE", "a NaN"),
+    ("q_places", "i:2 i:3 i:2", "s:0.67", "0.666...: the third digit is 6"),
+    ("q_places", "i:1 i:3 i:9", "s:0.333333333", "the tenth digit is 3"),
+    ("q_places", "i:1 i:8 i:2", "s:0.13", "0.125: a half, away from zero"),
+    ("q_places", "i:-1 i:8 i:2", "s:-0.13", "the same below zero"),
+    ("q_places", "i:1 i:-8 i:2", "s:-0.13", "the same: the signs differ"),
+    ("q_places", "i:-1 i:-8 i:2", "s:0.13", "the same: the signs agree"),
+    ("q_places", "i:-1 i:1000 i:2", "s:0.00", "-0.001: a zero has no sign"),
+    ("q_places", "i:999 i:1000 i:2", "s:1.00", "0.999: the third digit is 9, and 0.99 carries to 1.00"),
+    ("q_places", "i:%d i:-1 i:1" % I64_MIN, "s:9223372036854775808.0", "2^63, which no Int holds: a text may show it"),
+    ("q_places", "i:%d i:%d i:9" % (I64_MAX, I64_MIN), "s:-1.000000000", "-(1 - 2^-63): the tenth digit is 9"),
 ]
 
 # The smallest subnormal prints 1074 fraction digits. Not written out: what was worked by hand is that
@@ -239,6 +273,18 @@ def _ref_table():
     t["fmt_i"] = lambda n: "s:" + N.fmt_i(n)
     t["fmt_x"] = lambda a: "s:" + N.fmt_x(a)
     t["fmt_f"] = lambda x: "s:" + N.fmt_f(F(x))
+
+    def places(value, n):                       # the reference's own, in interp.py: numeric_ref has none of it
+        return "s:" + INTERP.fmt_places(value, n).decode("ascii")
+    t["i_places"] = lambda a, n: places(Fraction(a), n)
+    t["x_places"] = lambda a, n: places(Fraction(a, 1 << 32), n)
+    t["q_places"] = lambda a, b, n: places(Fraction(a, b), n)
+
+    def f_places(x, n):
+        if (x >> 52) & 0x7FF == 0x7FF:
+            raise N.Refusal("NOT-FINITE")
+        return places(Fraction(F(x)), n)
+    t["f_places"] = f_places
     return t
 
 
@@ -253,7 +299,8 @@ def reference(op, args):
 
 
 # ------------------------------------------------------------------------------------------------ the witnesses
-def read_vectors(path):
+def read_vectors(path, name="line"):
+    """(the line's name, operation, arguments, result) for each line; the name tells the two files' lines apart."""
     rows = []
     with open(path, "rb") as fh:
         for k, raw in enumerate(fh.read().decode("ascii").split("\n"), 1):
@@ -261,7 +308,7 @@ def read_vectors(path):
                 continue
             left, result = raw.split(" => ", 1)
             parts = left.split(" ")
-            rows.append((k, parts[0], tuple(parts[1:]), result))
+            rows.append(("%s %d" % (name, k), parts[0], tuple(parts[1:]), result))
     return rows
 
 
@@ -350,10 +397,17 @@ def _truncated_euclid(a, b):
     return q, a - b * q
 
 
+def _places_half_even(q, n):
+    size = N.round_half_even(abs(q) * 10 ** n)
+    digits = str(size).rjust(n + 1, "0")
+    return ("%s%s.%s" % ("-" if q < 0 and size else "", digits[:-n], digits[-n:])).encode("ascii")
+
+
 REFERENCE_PLANTS = [
-    ("reference-rounds-half-away", "round_half_even", _half_away),
-    ("reference-keeps-nan-payloads", "f_canon", lambda x: x),
-    ("reference-truncates-remainder", "_euclid", _truncated_euclid),
+    ("reference-rounds-half-away", N, "round_half_even", _half_away),
+    ("reference-keeps-nan-payloads", N, "f_canon", lambda x: x),
+    ("reference-truncates-remainder", N, "_euclid", _truncated_euclid),
+    ("reference-writes-decimals-half-to-even", INTERP, "fmt_places", _places_half_even),
 ]
 
 
@@ -368,24 +422,24 @@ def run_plants(rows, index, source):
     corrupt = [r if r[0] != k else (k, op, args, flipped) for r in rows]
     bad = check_file(corrupt)[0]
     caught = len(bad) == 1 and bad[0][0] == k
-    out.append(("vector-corrupted", caught, "line %d (%s %s => %s, last bit flipped): the derivation named %s"
-                % (k, op, " ".join(args), result, ", ".join("line %d" % b[0] for b in bad) or "nothing")))
-    # 2-4. a mistake inside numeric_ref, which vectors regenerated from it would share
-    for name, attr, wrong in REFERENCE_PLANTS:
-        saved = getattr(N, attr)
-        setattr(N, attr, wrong)
+    out.append(("vector-corrupted", caught, "%s (%s %s => %s, last bit flipped): the derivation named %s"
+                % (k, op, " ".join(args), result, ", ".join(b[0] for b in bad) or "nothing")))
+    # 2-5. a mistake inside the reference, which vectors regenerated from it would share
+    for name, module, attr, wrong in REFERENCE_PLANTS:
+        saved = getattr(module, attr)
+        setattr(module, attr, wrong)
         try:
             ref_bad = check_reference(rows)
             hand_bad = [f for f in check_hand(index)[0] if f[2] == "numeric_ref"]
         finally:
-            setattr(N, attr, saved)
+            setattr(module, attr, saved)
         first = hand_bad[0] if hand_bad else None
         out.append((name, bool(ref_bad) and bool(hand_bad),
-                    "the derivation disagrees with the planted numeric_ref on %d argument sets; the hand table "
+                    "the derivation disagrees with the planted reference on %d argument sets; the hand table "
                     "fails %d case(s)%s" % (len(ref_bad), len(hand_bad),
                                             "; first %s %s: want %s, got %s" % (first[0], first[1], first[3], first[4])
                                             if first else "")))
-    # 5. the fence: an import of the reference, and a float literal, each refused
+    # 6. the fence: an import of the reference, and a float literal, each refused
     breaches = [fence(source + "\nimport orlog.numeric_ref\n"), fence(source + "\nTHIRD = 0.3333\n")]
     out.append(("fence-breached", all(breaches), "an added import of numeric_ref: %s; an added float literal: %s"
                 % (breaches[0] or "not seen", breaches[1] or "not seen")))
@@ -395,17 +449,19 @@ def run_plants(rows, index, source):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--vectors", default=os.path.join(ROOT, "vectors", "runtime-vectors.txt"))
+    ap.add_argument("--places", default=os.path.join(ROOT, "vectors", "runtime-vectors-places.txt"))
     a = ap.parse_args(argv)
-    with open(a.vectors, "rb") as fh:
-        body = fh.read()
-    rows = read_vectors(a.vectors)
+    rows = read_vectors(a.vectors) + read_vectors(a.places, "decimals line")
     index = {(op, args): res for _, op, args, res in rows}
     with open(os.path.join(HERE, "numeric_oracle.py"), "rb") as fh:
         source = fh.read().decode("utf-8")
     ok = True
 
-    print("== vectors %s: %d lines, sha256 %s" % (os.path.relpath(a.vectors, ROOT).replace(os.sep, "/"), len(rows),
-                                                 hashlib.sha256(body).hexdigest()[:16]))
+    for path in (a.vectors, a.places):
+        with open(path, "rb") as fh:
+            body = fh.read()
+        print("== vectors %s: %d lines, sha256 %s" % (os.path.relpath(path, ROOT).replace(os.sep, "/"),
+                                                     body.count(b"\n"), hashlib.sha256(body).hexdigest()[:16]))
     breach = fence(source)
     print("fence  tests/numeric_oracle.py imports %s, holds no float: %s" % (
         ", ".join(sorted(ALLOWED_IMPORTS)), "HELD" if not breach else "BREACHED " + "; ".join(breach)))
@@ -413,24 +469,26 @@ def main(argv=None):
 
     bad, per_op, skipped = check_file(rows)
     print("1. derivation vs the vectors: %d of %d lines derived, %d differ" % (sum(per_op.values()), len(rows), len(bad)))
-    groups = {"Int": "i_", "Fix": "x_", "Float": "f_", "printing": "fmt_"}
+    groups = {"Int": "i_", "Fix": "x_", "Float": "f_", "printing": "fmt_", "decimals": "_places"}
     for g, p in groups.items():
-        ops = sorted(o for o in per_op if o.startswith(p))
+        ops = sorted(o for o in per_op if (o.endswith(p) if g == "decimals" else o.startswith(p) and
+                                           not o.endswith("_places")))
         print("     %-8s %5d lines over %d ops (%s)" % (g, sum(per_op[o] for o in ops), len(ops), " ".join(ops)))
     for b in bad[:10]:
-        print("     DIFFERS line %d: %s %s => vectors %s, derivation %s" % (b[0], b[1], " ".join(b[2]), b[3], b[4]))
+        print("     DIFFERS %s: %s %s => vectors %s, derivation %s" % (b[0], b[1], " ".join(b[2]), b[3], b[4]))
     print("     not derived: %d lines (%s): written by hashlib from the generator; two are checked against published "
           "digests below, and the runtimes' own SHA-256 code is held to all of them"
           % (len(skipped), ", ".join(sorted({s[1] for s in skipped}))))
     ok &= not bad
     rbad = check_reference(rows)
-    print("   numeric_ref vs the derivation on the same arguments: %d of %d differ" % (len(rbad), sum(per_op.values())))
+    print("   the reference (numeric_ref, and interp for the decimals) vs the derivation on the same arguments: "
+          "%d of %d differ" % (len(rbad), sum(per_op.values())))
     for b in rbad[:10]:
-        print("     DIFFERS line %d: %s %s => derivation %s, numeric_ref %s" % (b[0], b[1], " ".join(b[2]), b[3], b[4]))
+        print("     DIFFERS %s: %s %s => derivation %s, reference %s" % (b[0], b[1], " ".join(b[2]), b[3], b[4]))
     ok &= not rbad
 
     hfails, present = check_hand(index)
-    print("2. hand table: %d cases worked by hand, each against the derivation and numeric_ref; %d of them are in "
+    print("2. hand table: %d cases worked by hand, each against the derivation and the reference; %d of them are in "
           "the vectors; the smallest subnormal's print by its worked properties: %d failure(s)"
           % (len(HAND), present, len(hfails)))
     for f in hfails[:10]:

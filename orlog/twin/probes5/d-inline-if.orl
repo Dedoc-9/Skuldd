@@ -1,0 +1,4 @@
+§1 Let x be 0.
+§2 If x is 0, set x to 1 if x is 5, otherwise 2; otherwise, set x to 3.
+§3 If x is 0, set x to 1 if x is 5, otherwise 2; otherwise, set x to 3.
+§4 Say x.

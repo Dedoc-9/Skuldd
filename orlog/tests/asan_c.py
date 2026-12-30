@@ -3,7 +3,9 @@
 Every corpus program, every red-team fixture that compiles, and the E21 fixtures are compiled from their generated C
 with -fsanitize=address and run. Each must exit 0 with no sanitizer report, and its output and receipt (without the
 backend line) must equal the reference interpreter's byte for byte. Off the self-test: the sanitizer's runtime is
-the host's (on Windows, clang's DLL is put on PATH for the run).
+the host's (on Windows, clang's DLL is put on PATH for the run). These programs hold none of SPEC §18's sentences:
+tests/backends_many.py runs the texts that do, many in one C program, under this sanitizer and the one for undefined
+behaviour.
 
   python -B tests/asan_c.py              every program
   python -B tests/asan_c.py --plant      the E21 fixtures under a planted store that frees before it copies

@@ -1,0 +1,5 @@
+§1 Define place of n as n plus 1.
+§2 Let prices be the list 5, 6, 7.
+§3 Say item (the place of 2) of prices.
+§4 Set item (the place of 0) of prices to 9.
+§5 Say prices.

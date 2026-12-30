@@ -1,0 +1,4 @@
+§1 To bill the item with the text name, quantity and price, do the following.
+§1.1 Say name followed by " " followed by quantity times price.
+§2 Bill the item with "x", quantity: the sum of 1 and 2 and price: 3.
+§3 Bill the item with "x" followed by (the list 1, 2), quantity: 2 and price: 3.

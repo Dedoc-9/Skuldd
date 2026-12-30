@@ -1,0 +1,5 @@
+§1 Define fee of n as 5.
+§2 Notwithstanding §1, define fee of amount as 0, provided that amount is greater than 100.
+§3 Let n be 7.
+§4 Say the fee of n.
+§5 Say the fee of 101.

@@ -158,8 +158,8 @@ The theorem is the DPI, read as a necessity bound only (court L4).
     (SPEC §6, §7), and CLAIM-REFUTED is the only code that means "evaluated and false".
   - So a refusal at a claim's own clause with any other code is an evaluation that began and did not finish. The court
     names it ("REFUSED at evaluation n (CODE)"), and does not count the claim as held.
-  - An inline claim shares its clause with an If's condition, and perhaps with another arm, so its refusal is withheld
-    conservatively.
+  - An inline claim shares its clause with an If's condition, and perhaps with another arm, or with a loop's bounds or
+    list, so its refusal is withheld conservatively.
   - The court reads this from the receipt's status line, and no receipt changed: COMPAT-0 held.
 - The sandwich is reported CLOSED only when the backends agreed and lfp is non-empty; otherwise it is VACUOUS. Edition
   1 reported "closed" over a backend bug, and over nothing (L10).
@@ -244,7 +244,7 @@ are a fork from the lineage, for the owner to rule on.
   - "Impossible by construction" is DECLARED; the twin and the arbiter hold it.
   - Losslessness is measured on one program: three spellings, one law-seal.
   - The law includes identifier names (variables, rules, procedures), so renaming changes the law-seal, but for the
-    name of a For's counter, which is not in the law (SPEC §9).
+    name of a For's counter or item and of a value that a procedure or a rule takes, which are not in the law (SPEC §9).
 - **Prior art** (N19, N20): ALGOL 60's reference, publication and hardware representations; Catala's
   language-dependent keywords; Dhall's semantic hashes; Unison's content-addressed definitions.
 - **Evidence.** MEASURED here: three spellings, three text-seals, one law-seal. A clean-room twin written from the
@@ -375,7 +375,9 @@ trustworthiness of Ørlǫg's ground is not auditable by reading code.
      else. `orl.py court` prints both graphs, the declared one first. The plankton parable's §6 is the case: two
      constants nothing names. A constant written inline in an If (`If c, set k to 8.`) is asked for too, where the claim
      can rest on it. No premise can name the If (PREMISE-TARGET), so to be declared it is written in a block, as a
-     clause of its own. A variable's statements in clauses of their own are read apart from those inline in an If:
+     clause of its own. The same holds for a loop's one statement (SPEC §18.1). A call that hands a procedure a value
+     defines that value's name as a Set would (SPEC §18.6 item 7), and a premise can name the call.
+     A variable's statements in clauses of their own are read apart from those inline in an If:
      where all of the first are such definitions, their clauses are asked for, though an inline statement makes the
      variable no constant. After `Let k be 1.` and `If true, increase k by 1.` the Let is still called a constant. That
      withholds more than the definition above asks for, and grants nothing.
@@ -427,7 +429,7 @@ The edition-1 rows stand, with these added:
 | an idempotence row over inputs that needed no repair (L13) | the row runs over repaired inputs, and requires a non-zero repair count |
 | a closure certified over nothing (L10) | VACUOUS, never CLOSED |
 | hidden children never checked or run (E3) | UNEXPECTED-CHILDREN for absorbed clauses too |
-| host limits reached by deep nesting (E10) | constant-depth If chains; NESTING-DEPTH (24) and LOOP-NESTING (16), each with a row at its limit on all backends (NESTING-DEPTH's added in this revision, prosecutor F17) |
+| host limits reached by deep nesting (E10) | constant-depth If chains; NESTING-DEPTH (24) and LOOP-NESTING (16), each with a row at its limit on all backends (NESTING-DEPTH's added in this revision, prosecutor F17), and a row at both limits at once with SPEC §18's cases and sum (RUNTIME-SPEC §4b) |
 | silent overrides (E13, E15) | one seal line, and one oracle per claim |
 | an arbiter whose verdict read ambient files (foundations review) | one run folder per arbitration, removed after it; a race row of 16 at once |
 | a run nothing bounds (foundations review) | a host budget of counted operations on the reference, looked at before each statement (SPEC §12): STOPPED-BY-HOST, no receipt, never a refusal; a wall-clock backstop on the backends, labelled host-dependent. One statement over a chain of rules may still hold any number of operations |
@@ -559,11 +561,11 @@ Edition 1's list stands, and the court adds:
   counts, the chain row's compilers. The rules were right; no row read them where they run. Every such row now has a
   plant made in memory from the code it holds (`tests/plants.py`), and the plant is that regression, never a stand-in.
 - **COMPAT-0 holds the results of its frozen texts, and nothing else.** Every text version 0 accepted keeps its law
-  bytes and its reference receipt: MEASURED on 3,361 texts, DECLARED for the rest but for those that use one of the
-  four words SPEC §16 reserved as a name, or one of the three things SPEC §17 refuses, which are refused since. It
-  sees no timing, no memory over a
-  long run, no defect of the arbiter, no backend, no door event and no court reading, and it freezes what one commit
-  did, defects included (`tests/compat/README.md`).
+  bytes and its reference receipt: MEASURED on 3,361 texts, DECLARED for the rest but for those that use one of the four
+  words SPEC §16 reserved as a name, or one of the three things SPEC §17 refuses, which are refused since, and but for a
+  procedure whose name held `with`, whose text is refused or is another law since SPEC §18 (18.6 item 8). It sees no
+  timing, no memory over a long run, no defect of the arbiter, no backend, no door event and no court reading, and it
+  freezes what one commit did, defects included (`tests/compat/README.md`).
 - **The language is bounded.** Clauses nest at most 24 deep, loops at most 16 within one body, expressions at most 24
   deep as SPEC §13 counts them, and lists hold at most 2^24 items. These bounds are deliberate, sized to the hosts'
   limits. §12 stated the expression bound one too generously; §13 states it as the code measures it.

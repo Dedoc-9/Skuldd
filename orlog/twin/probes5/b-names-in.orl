@@ -1,0 +1,4 @@
+§1 Let xs be the list 4, 5.
+§2 For each in in xs, say in.
+§3 Let in be the list 7.
+§4 For each x in in, say x.

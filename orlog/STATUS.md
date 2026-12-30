@@ -13,7 +13,16 @@
 - SPEC §17 (v0.6, 2026-12-28): three refusals when compiling, with the twin's fourth round (70 probes, 43 met before the
   reference was changed and 70 after: `evidence/probes4-first-run.txt`, `evidence/probes4-run.txt`), and draft 10 of the
   law format beside draft 9 (`research/rust-core/`). The twin's report of that round names a fault of its own tool that
-  stays: `twin/probe_run.py --settled` never reads the run that a settled case gives.
+  stays: `twin/probe_run.py --settled` never reads the run that a settled case gives;
+- SPEC §18 (v0.7, 2026-12-29): a loop with one statement, a loop over a list, the sum of a list, a value by cases, a
+  number with N decimals, and procedures and rules with values, with the twin's fifth round (222 probes, of which the
+  reference met 43 before it was changed and 222 after: `evidence/probes5-first-run.txt`,
+  `evidence/probes5-run.txt`), vectors of their own for the decimals (RUNTIME-SPEC §2b) and draft 11 of the law format
+  (`research/rust-core/`), which is draft 10 with one page more. No checker reads draft 11 yet. Two reviews before the
+  first commit, by agents of the model family that wrote the code, found three faults in it, all mended before that
+  commit: a rule's text that the C program freed too early (RUNTIME-SPEC §4a), a law whose Python program nested deeper
+  than Python takes (§4b), and a law line deeper than the law format's bound (draft 11, section 8);
+- one program more in `examples/`, `season.orl` (`research/season/`).
 
 Below, "last push", "now" and every figure are of 2026-10-29.
 

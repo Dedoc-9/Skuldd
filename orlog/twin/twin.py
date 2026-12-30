@@ -10,9 +10,12 @@ listed in twin/probes/EXPECTED.md (round 2) and twin/probes3/EXPECTED.md (round 
 canonical text: the door (§10, §12, §13 phase 1) is not implemented.
 
 Round 4 added §17 (three refusals when compiling) and nothing else; what it leaves open is in
-twin/NOTES-4.md. Not taken over: §16 (the binary exponent and the scaling), the PREMISE-TARGET that
-§13 narrowed on 2026-12-06, and the three readings that §14 settled against the twin (items 6, 7 on
-parentheses, 9 on the count of 'copies').
+twin/NOTES-4.md. Round 5 added §18 (five sentences, values handed to a procedure and to a rule) and
+nothing else; what it leaves open is in twin/NOTES-5.md ("point n" below). Not taken over: §16 (the
+binary exponent and the scaling), the PREMISE-TARGET that §13 narrowed on 2026-12-06, and the three
+readings that §14 settled against the twin (items 6, 7 on parentheses, 9 on the count of 'copies'). For
+its own forms §18 is followed on these too: a premise may name a call with values, and parentheses
+around the whole of the E of 'E to N decimals' are no level of the tree.
 
 usage:
     python twin.py [--alt N,N...] PROGRAM.orl LAW_SEAL TEXT_SEAL OUTPUT_PATH RECEIPT_PATH [TRACE_PATH]
@@ -20,9 +23,11 @@ usage:
 TRACE_PATH, when given, receives the RUNTIME-SPEC §5 trace lines. --alt switches the listed
 readings (ALT_READINGS below) to the other way: NOTES item numbers for the readings §11 rejected,
 names (lex-lazy, procs-all, depth-atoms5, tree-no-paren, ...) for round 3, where lex-lazy is the
-reading §13 settled against the twin and the rest are readings §12/§13 leave open; and the names
-list-item-type and text-names for round 4, the readings §17 leaves open. Without it the
-twin follows §11, §12 and §13, and its own reading where they leave a point open.
+reading §13 settled against the twin and the rest are readings §12/§13 leave open; the names
+list-item-type and text-names for round 4, the readings §17 leaves open; and the names
+items-as-spelled, kind-bare-name, n-one-digit, quotient-refused-late and decimals-over-division for
+round 5, the readings §18 leaves open. Without it the twin follows §11, §12, §13, §17 and §18, and its
+own reading where they leave a point open.
 
 Exit status: 0 for a completed or a refused run (output and receipt written);
 1 for a compile refusal (nothing written; "twin: compile refused CODE ..." on stderr, §11 G2);
@@ -87,6 +92,7 @@ notwithstanding define append remove decimals""".split())
 LIST_GO_ON_WORDS = frozenset(["the", "item", "true", "false", "this"])
 
 NUMERIC = ("I", "X", "F")
+KIND_WORDS = {"integer": "I", "fixed": "X", "float": "F"}      # §18.6 item 1; 'text' and 'truth value' beside them
 ELEM_TYPES = ("I", "X", "F", "B")
 
 # Readings §11 rejected, off by default. "--alt 18,53" (or ALT.update) switches those items
@@ -130,6 +136,12 @@ ALT_READINGS = {
     "text-names": "the name in 'the theorem \"<name>\"' is a text literal too: LITERAL-RANGE above 2^24 bytes",
     "list-item-type": "a Text or a list as an item of a list literal is TYPE when the item is reached, not with the"
                       " common type after all items",
+    # Round 5: the readings §18 leaves open, or decides thinly, that the twin did not take (twin/NOTES-5.md).
+    "items-as-spelled": "'the sum of the items of L' is the form only where 'items' is spelled so (point 3)",
+    "kind-bare-name": "no second 'the' between a written kind and the name of a value (point 5)",
+    "n-one-digit": "the N of 'to N decimals' is one of the nine digits as written, so 02 is LITERAL-RANGE (point 47)",
+    "quotient-refused-late": "a division of whole numbers by 0 under 'to N decimals' refuses behind both counts (point 54)",
+    "decimals-over-division": "'to N decimals' is always a node over E, a division under it being one more (point 57)",
 }
 ALT = set()
 
@@ -282,6 +294,7 @@ class Parser(object):
         self.i = 0
         self.depth = 0          # §13 EXPRESSION-DEPTH: atoms, unary minuses and nots on the path so far
         self.max_seen = 0       # the deepest count reached (for --alt depth-isnot-tree)
+        self.no_of = False      # §18.8 item 2: inside the N of 'item N of X', outside parentheses
 
     # -- §13 EXPRESSION-DEPTH, the nesting part: met reading left to right
     def enter(self):
@@ -387,12 +400,13 @@ class Parser(object):
 
     def name_words(self):
         """A procedure name in a call. A name cannot begin with a reserved word (§11 item 20),
-        so a call whose first word is reserved is SYNTAX (twin reading, see EXPECTED.md)."""
+        so a call whose first word is reserved is SYNTAX (twin reading, see EXPECTED.md). It ends
+        before the first 'with' behind its first word (§18.6 item 2)."""
         first = self.peek()
         if first is not None and first.kind == "word" and first.low in RESERVED:
             self.fail("a procedure name cannot begin with a reserved word")
         words = []
-        while not self.at_end() and not self.op(";"):
+        while not self.at_end() and not self.op(";") and not (words and self.kw("with")):
             tok = self.peek()
             if tok.kind != "word":
                 self.fail("a procedure name is words only")
@@ -401,6 +415,74 @@ class Parser(object):
         if not words:
             self.fail("a procedure name expected")
         return " ".join(words)
+
+    def call(self):
+        """§18.6: <words> [with h ("," h)* ["and" h]]. The values are None where no 'with' stands."""
+        name = self.name_words()
+        if not self.take("with"):
+            return ("perform", name, None)
+        given = [self.handed()]
+        while self.take(","):
+            given.append(self.handed())
+        if self.take("and"):
+            given.append(self.handed())
+        return ("perform", name, given)
+
+    def handed(self):
+        """§18.7: h := [["the"] X ":"] cat, as (X or None, the value)."""
+        k = 1 if self.kw("the") else 0
+        tok = self.peek(k)
+        label = None
+        if tok is not None and tok.kind == "word" and tok.low not in RESERVED and self.op(":", k + 1):
+            label = tok.text
+            self.i += k + 2
+        return label, self.p_cat()
+
+    def param(self):
+        """§18.6 item 1: p := ["the"] ["text" | "integer" | "fixed" | "float" | "truth value"] X, as (X, its type).
+        'text' is the kind only before a word that is not reserved. Behind a written kind a second 'the' is
+        read (§11 item 26, 'any identifier position': point 5), without one the name must stand at once."""
+        self.take("the")
+        kind = None
+        tok = self.peek()
+        nxt = self.peek(1)
+        if tok is not None and tok.kind == "word":
+            if tok.low in KIND_WORDS:
+                kind = KIND_WORDS[tok.low]
+                self.i += 1
+            elif tok.low == "truth" and self.kw("value", 1):
+                kind = "B"
+                self.i += 2
+            elif tok.low == "text" and nxt is not None and nxt.kind == "word" and nxt.low not in RESERVED:
+                kind = "T"
+                self.i += 1
+        if (kind is None or "kind-bare-name" in ALT) and self.kw("the"):
+            self.fail("the name of a value expected")
+        return self.ident(), kind or "I"
+
+    def index(self):
+        """The N of 'item N of X', a unary (§4; §11 item 27). In it, outside parentheses, a name takes no 'of':
+        the 'of' behind it is the item's (§18.8 item 2, there for the atom; for the statements 'Set item' and
+        'Increase item' since a text of today keeps its meaning: point 88)."""
+        saved = self.no_of
+        self.no_of = True
+        x = self.p_unary()
+        self.no_of = saved
+        return x
+
+    def value(self):
+        """§18.4: the V behind 'Let X be' and 'Set X to': E, or 'A if C, B if D, otherwise E'."""
+        a = self.expr()
+        if not self.kw("if"):
+            return a
+        cases = []
+        while True:
+            self.need("if")
+            cases.append((a, self.expr()))
+            self.need(",")
+            if self.take("otherwise"):
+                return ("choose", cases, self.expr())
+            a = self.expr()
 
     # -- expressions (SPEC §4, lowest precedence first)
     def expr(self):
@@ -484,10 +566,22 @@ class Parser(object):
         return a
 
     def p_cat(self):
-        parts = [self.p_sum()]
+        parts = [self.p_part()]
         while self.take("followed", "by"):
-            parts.append(self.p_sum())
+            parts.append(self.p_part())
         return parts[0] if len(parts) == 1 else ("cat", parts)
+
+    def p_part(self):
+        """§18.5: part := sum ["to" num "decimals"]. A 'to' with anything else behind it is not this form and is
+        left to whoever asked. An N with a point is SYNTAX here; its range is phase 6's."""
+        a = self.p_sum()
+        nx = self.t[self.i:self.i + 3]
+        if len(nx) == 3 and nx[0].low == "to" and nx[1].kind == "num" and nx[2].low == "decimals":
+            if "." in nx[1].text:
+                self.fail("a whole number of decimals expected")
+            self.i += 3
+            return ("todec", nx[1].text, a)
+        return a
 
     def p_sum(self):
         a = self.p_term()
@@ -569,7 +663,10 @@ class Parser(object):
                 self.i += 1
                 if count:
                     self.enter()
+                saved = self.no_of
+                self.no_of = False              # §18.8 item 2: 'outside parentheses'
                 e = self.expr()
+                self.no_of = saved
                 self.need(")")
                 if count:
                     self.leave()
@@ -594,7 +691,7 @@ class Parser(object):
             self.i += 1
             if small:
                 self.enter()
-            idx = self.p_unary()
+            idx = self.index()
             self.need("of")
             name = self.ident()
             if small:
@@ -622,17 +719,36 @@ class Parser(object):
                 if count:
                     self.leave()
                 return node
-            name = self.ident()
-            self.leaf(count)
-            return ("var", name)
+            return self.name_atom(self.ident(), count)
         if w in RESERVED:
             self.fail("a reserved word where an expression was expected")
-        self.leaf(count)
         self.i += 1
-        return ("var", tok.text)
+        return self.name_atom(tok.text, count)
+
+    def name_atom(self, name, count):
+        """A name that has just been read: a variable or a rule, or, with 'of' behind it, a rule's use with its
+        value (§18.8 item 2). One atom position either way; the value, a unary, is read inside it."""
+        if self.no_of or not self.kw("of"):
+            self.leaf(count)
+            return ("var", name)
+        if count:
+            self.enter()
+        self.i += 1
+        x = self.p_unary()
+        if count:
+            self.leave()
+        return ("use", name, x)
+
+    def items_of(self):
+        """§18.3 item 2: the words 'the items of' stand next. They are keywords here, so they match in either case
+        (§2; twin reading, point 3)."""
+        return self.seq("the", "items", "of") and ("items-as-spelled" not in ALT or self.peek(1).text == "items")
 
     def p_phrase(self):
         if self.take("sum", "of"):
+            if self.items_of():                 # decided by the words, whatever rule there is (§18.3 item 2)
+                self.i += 3
+                return ("sumitems", self.ident())
             a = self.p_sum()
             self.need("and")
             return ("bin", "+", a, self.p_sum())
@@ -729,23 +845,23 @@ class Parser(object):
             self.i += 1
             name = self.ident()
             self.need("be")
-            return ("let", name, self.expr())
+            return ("let", name, self.value())
         if w == "set":
             self.i += 1
             if self.take("item"):
-                idx = self.p_unary()        # §11 item 27: a unary, as in the atom
+                idx = self.index()          # §11 item 27: a unary, as in the atom
                 self.need("of")
                 name = self.ident()
                 self.need("to")
                 return ("setitem", idx, name, self.expr())
             name = self.ident()
             self.need("to")
-            return ("set", name, self.expr())
+            return ("set", name, self.value())
         if w in ("increase", "decrease"):
             self.i += 1
             sign = 1 if w == "increase" else -1
             if self.take("item"):
-                idx = self.p_unary()        # §11 item 27
+                idx = self.index()          # §11 item 27
                 self.need("of")
                 name = self.ident()
                 self.need("by")
@@ -767,7 +883,7 @@ class Parser(object):
             return ("remove", self.ident())
         if w == "perform":
             self.i += 1
-            return ("perform", self.name_words())
+            return self.call()
         if w == "it":
             self.i += 1
             self.need("must", "hold", "that")
@@ -794,7 +910,7 @@ class Parser(object):
             return ("claim", cond, oracle, premises)
         if w in STATEMENT_WORDS:
             self.fail("not an inline statement")
-        return ("perform", self.name_words())
+        return self.call()
 
     def oracle(self):
         if self.take("computation"):
@@ -874,26 +990,40 @@ class Parser(object):
     def st_for(self):
         self.need("each")
         name = self.ident()
+        if self.take("in"):                 # §18.2 item 1: the word behind X decides
+            over = self.ident()
+            self.need(",")
+            body = self.arm()               # §18.1, §18.2: a block or one inline statement
+            self.need_end()
+            return ("forin", name, over, body)
         self.need("from")
         lo = self.p_sum()
         self.need("to")
         hi = self.p_sum()
         self.need(",")
-        self.need("do", "the", "following")
+        body = self.arm()
         self.need_end()
-        return ("for", name, lo, hi)
+        return ("for", name, lo, hi, body)
 
     def st_to(self):
         words = []
-        while self.peek() is not None and self.peek().kind == "word":
+        while self.peek() is not None and self.peek().kind == "word" and not (words and self.kw("with")):
             words.append(self.peek().low)
             self.i += 1
         if not words:
             self.fail("a procedure name expected")
+        params = []
+        if self.take("with"):               # §18.6 item 1: p ("," p)* ["and" p], one at least
+            params.append(self.param())
+            while self.op(",") and not self.kw("do", 1):
+                self.i += 1
+                params.append(self.param())
+            if self.take("and"):
+                params.append(self.param())
         self.need(",")
         self.need("do", "the", "following")
         self.need_end()
-        return ("to", " ".join(words))      # a reserved first word is PROCEDURE-NAME, phase 3
+        return ("to", " ".join(words), params)      # a reserved first word is PROCEDURE-NAME, phase 3
 
     def st_define(self):
         refs = []
@@ -908,6 +1038,7 @@ class Parser(object):
             self.need(",")
         self.need("define")
         name = self.ident()
+        param = self.param() if self.take("of") else None       # §18.8 item 1
         self.need("as")
         value = self.expr()
         provided = None
@@ -920,7 +1051,7 @@ class Parser(object):
             self.i += 2
             unless = self.implicit_not_expr()
         self.need_end()
-        return ("define", refs, name, value, provided, unless)
+        return ("define", refs, name, value, provided, unless, param)
 
     def implicit_not_expr(self):
         """The condition of Unless and of a Define's 'unless': its not is counted at run time (items
@@ -944,13 +1075,21 @@ def inline_parts(stmt):
         out = [stmt[2]]
     elif k == "otherwise":
         out = [stmt[1]]
+    elif k == "for":
+        out = [stmt[4]]
+    elif k == "forin":
+        out = [stmt[3]]
     return [s for s in out if s is not None and s is not BLOCK]
 
 
 def is_block_form(stmt):
     k = stmt[0]
-    if k in ("while", "for", "to"):
+    if k in ("while", "to"):
         return True
+    if k == "for":
+        return stmt[4] is BLOCK
+    if k == "forin":
+        return stmt[3] is BLOCK
     if k in ("if", "unless", "otherwise_if"):
         return stmt[2] is BLOCK
     if k == "otherwise":
@@ -1056,7 +1195,7 @@ def phase_lines(text):
 
 def expr_children(e):
     k = e[0]
-    if k in ("num", "str", "bool", "seal", "var", "len"):
+    if k in ("num", "str", "bool", "seal", "var", "len", "sumitems"):
         return ()
     if k in ("paren", "neg", "abs", "sqrt", "intpart", "not"):
         return (e[1],)
@@ -1072,6 +1211,15 @@ def expr_children(e):
         return (e[1],)            # X is the atom's name, not a node of its own
     if k in ("cat", "list"):
         return tuple(e[1])
+    if k == "use":
+        return (e[2],)            # §18.8 item 2: the value is a child of the use's node
+    if k == "choose":             # §18.4 item 6: one node over all its parts in written order
+        return tuple(x for case in e[1] for x in case) + (e[2],)
+    if k == "todec":              # §18.5 item 10: one node over E, or over the A and B of a division
+        inner = unparen(e[2])     # §18.5 item 7: parentheses around the whole of E change nothing
+        if inner[0] == "bin" and inner[1] == "/" and "decimals-over-division" not in ALT:
+            return (inner[2], inner[3])     # whatever their types, which the parse cannot know (point 57)
+        return (inner,)
     raise AssertionError(k)
 
 
@@ -1113,14 +1261,20 @@ STMT_EXPRS = {"let": (2,), "set": (2,), "setitem": (1, 3), "inc": (3,), "incitem
               "while": (1,), "for": (2, 3), "define": (3, 4, 5)}
 
 
+def stmt_exprs(st):
+    """The expressions right below a statement's node; for a call its values (§18.6 item 6)."""
+    if st[0] == "perform":
+        return [e for _, e in st[2] or ()]
+    return [st[j] for j in STMT_EXPRS.get(st[0], ()) if st[j] is not None]
+
+
 def stmt_depth(st, roots):
     """The depth of a statement's tree, the statement node at level 1 (§13). An inline statement is
     a node below its clause's statement (twin reading); under --alt tree-inline-root it is put on
     roots and measured as a tree of its own."""
     best = 0
-    for j in STMT_EXPRS.get(st[0], ()):
-        if st[j] is not None:
-            best = max(best, expr_depth(st[j]))
+    for e in stmt_exprs(st):
+        best = max(best, expr_depth(e))
     for part in inline_parts(st):
         if "tree-inline-root" in ALT:
             roots.append(part)
@@ -1147,7 +1301,7 @@ def lexer_names(raws):
         if len(label) == 1 and toks and toks[0].kind == "word" and toks[0].low == "to":
             words = []
             for tok in toks[1:]:
-                if tok.kind != "word":
+                if tok.kind != "word" or (words and tok.low == "with"):
                     break
                 words.append(tok.low)
             if words:
@@ -1234,6 +1388,40 @@ def to_text(t, v):
     return b"[" + b", ".join(to_text(et, x) for x in v) + b"]"
 
 
+def exact_ratio(t, v):
+    """A stored number as whole number over whole number, the second above 0; None for an infinity or a NaN.
+    A Float is read from its 64 bits (RUNTIME-SPEC §2), so no digit of it is lost."""
+    if t == "I":
+        return v, 1
+    if t == "X":
+        return v, ONE
+    bits = NR.f_bits(v)
+    exp = (bits >> 52) & 0x7FF
+    frac = bits & ((1 << 52) - 1)
+    if exp == 0x7FF:
+        return None
+    if exp:
+        frac |= 1 << 52
+    else:
+        exp = 1                         # below the normal numbers: the same step, no leading 1
+    if bits >> 63:
+        frac = -frac
+    exp -= 1075
+    return (frac << exp, 1) if exp >= 0 else (frac, 1 << -exp)
+
+
+def decimals_text(num, den, n):
+    """§18.5 items 4 and 5: the exact number num/den (den not 0) with n decimals. Whole numbers only: n digits
+    behind the point are kept, and the last one goes up where what is cut off is a half of it or more, on the
+    size of the number, so a half goes away from zero. '-' only below zero and with a digit that is not 0."""
+    below = (num < 0) != (den < 0)
+    kept, rest = divmod(abs(num) * 10 ** n, abs(den))
+    if 2 * rest >= abs(den):
+        kept += 1
+    digits = str(kept).rjust(n + 1, "0")
+    return ("-" if below and kept else "") + digits[:-n] + "." + digits[-n:]
+
+
 def u32(n):
     return struct.pack(">I", n)
 
@@ -1295,21 +1483,23 @@ class Var(object):
 
 
 class RuleDef(object):
-    __slots__ = ("cid", "targets", "value", "proviso")
+    __slots__ = ("cid", "targets", "value", "proviso", "vid")
 
-    def __init__(self, cid, targets, value, proviso):
+    def __init__(self, cid, targets, value, proviso, vid):
         self.cid = cid
         self.targets = targets
         self.value = value
         self.proviso = proviso
+        self.vid = vid          # the number of its value's name (§18.8 item 1), or None
 
 
 class Proc(object):
-    __slots__ = ("name", "clause", "body")
+    __slots__ = ("name", "clause", "params", "body")
 
     def __init__(self, name, clause):
         self.name = name
         self.clause = clause
+        self.params = []        # the Vars of its values' names (§18.6)
         self.body = []
 
 
@@ -1400,6 +1590,7 @@ class Compiler(object):
         self.proc_defined = {}
         self.rule_compiled = {}
         self.rule_type = {}
+        self.rule_takes = {}                # a rule's name -> the kind of its value, or None (§18.8 item 1)
         self.loop_depth = 0                 # §12 LOOP-NESTING: While/For loops around the clause
         self.all_var_names = set()          # for --alt visible-global
         # pre-collection: rule names, certificate targets (§11 item 47); the procedure names are
@@ -1620,11 +1811,20 @@ class Compiler(object):
             var = self.declare(s[1], "I", counter=True)
             if "loop-parts-first" in ALT:
                 self.loop_place()
-            self.loop_depth += 1
-            body = self.compile_block(cl.children)
-            self.loop_depth -= 1
+            body = self.loop_body(cl, s[4])
             self.scopes.pop()
             return self.x_for(c, flo, fhi, var.vid, body)
+        if k == "forin":                                # §18.2 item 3: the place, L, X, then the body
+            if "loop-parts-first" not in ALT:
+                self.loop_place()
+            over = self.lookup_list(s[2])
+            self.scopes.append({})
+            var = self.declare(s[1], over.type[1], counter=True)
+            if "loop-parts-first" in ALT:
+                self.loop_place()
+            body = self.loop_body(cl, s[3])
+            self.scopes.pop()
+            return self.x_forin(c, over.vid, var.vid, var.type, body)
         if k == "to":
             if len(cl.label) != 1:                      # §13: the place, then the name, then the body
                 self.refuse("PROCEDURE-PLACE")
@@ -1648,6 +1848,10 @@ class Compiler(object):
             self.in_proc = cl
             saved_loops = self.loop_depth
             self.loop_depth = 0                         # §12: a procedure body starts again at 0
+            # §18.6 items 3, 4: the values' names, new ones and read-only, in a scope round the body
+            self.scopes.append({})
+            for x, t in s[2]:
+                proc.params.append(self.declare(x, t, counter=True))
             proc.body = self.compile_block(cl.children)
             self.loop_depth = saved_loops
             self.scopes = saved
@@ -1665,18 +1869,25 @@ class Compiler(object):
             return None
         return self.compile_inline(cl, s)
 
+    def loop_body(self, cl, part):
+        """A For's block, or its one statement, which has its own scope and the loop's clause (§18.1 item 2)."""
+        self.loop_depth += 1
+        body = self.compile_block(cl.children) if part is BLOCK else [self.compile_arm(cl, part)]
+        self.loop_depth -= 1
+        return body
+
     def compile_inline(self, cl, s):
         k = s[0]
         c = cl.id
         if k == "let":
-            t, f = self.cexpr(s[2])
+            t, f = self.cvalue(s[2])
             var = self.declare(s[1], t)
             return self.x_assign(c, var.vid, t, f)
         if k == "set":
             var = self.lookup(s[1])
             if var.counter:
                 self.refuse("LOOP-VARIABLE", s[1])
-            t, f = self.cexpr(s[2])
+            t, f = self.cvalue(s[2])
             f = self.coerce(t, f, var.type)
             return self.x_assign(c, var.vid, var.type, f)
         if k == "setitem":
@@ -1737,7 +1948,15 @@ class Compiler(object):
             proc = self.proc_defined.get(name)
             if proc is None:                            # §11 item 22 (also at top level)
                 self.refuse("PERFORM-BEFORE-DEFINITION", name)
-            return self.x_perform(proc)
+            given = s[2] or []                          # §18.6 item 4: how many, all names, then value by value
+            if len(given) != len(proc.params):
+                self.refuse("VALUE-COUNT", "'%s' takes %d, %d given" % (name, len(proc.params), len(given)))
+            self.check_names(proc.params, given)
+            values = []
+            for p, (label, e) in zip(proc.params, given):
+                t, f = self.cexpr(e)
+                values.append((p.vid, p.type, self.coerce(t, f, p.type)))
+            return self.x_perform(c, proc, values)
         if k == "must":
             f = self.cbool(s[1])
             mid = self.n_musts
@@ -1752,10 +1971,20 @@ class Compiler(object):
                 tgt = self.label_map.get(r)
                 if tgt is None:
                     self.refuse("UNKNOWN-CLAUSE", "given " + fmt_ref(r))
-                if tgt.stmt[0] != "claim":                  # §11 item 32
+                # §11 item 32; §18.6 item 7: a clause whose own statement is a call with values, too
+                if tgt.stmt[0] != "claim" and not (tgt.stmt[0] == "perform" and tgt.stmt[2]):
                     self.refuse("PREMISE-TARGET", fmt_ref(r))
             return self.x_claim(c, cid, f, ref_clause)
         raise AssertionError(k)
+
+    def check_names(self, params, given):
+        """§18.7 items 1 to 3: from left to right; the message shows the name that belongs there. Whole, fixed and
+        float are one group, texts one, truth values one; where two of a group are asked for, each is named."""
+        groups = ["N" if p.type in NUMERIC else p.type for p in params]
+        for p, g, (label, _) in zip(params, groups, given):
+            if label != p.name and (label is not None or groups.count(g) > 1):
+                self.refuse("VALUE-NAME", "'%s:' belongs here%s" % (
+                    p.name, "" if label is None else ", not '%s:'" % label))
 
     def target_ok(self, tgt, cl):
         """CERTIFICATE-TARGET (§11 item 30): an earlier clause, not a To, Define, Decimals or
@@ -1807,6 +2036,11 @@ class Compiler(object):
             targets.add(tgt.id)
         if name.lower() in self.proc_names:     # §13: no procedure's name (collected first, §12)
             self.refuse("REDECLARED", "rule %s names a procedure" % name)
+        takes = s[6][1] if s[6] is not None else None       # §18.8 item 4: its agreement, then the value's name
+        if self.rule_takes.setdefault(name, takes) != takes:
+            self.refuse("TYPE", "the Define clauses of %s take different values" % name)
+        self.scopes.append({})                  # the name is seen in this Define only
+        var = self.declare(s[6][0], takes, counter=True) if s[6] is not None else None
         tv, fv = self.cexpr(s[3])
         if is_list(tv):
             self.refuse("TYPE", "a rule is not a list")
@@ -1815,8 +2049,10 @@ class Compiler(object):
         self.rule_type[name] = tv
         provided = self.cbool(s[4]) if s[4] is not None else None
         unless = self.cbool(s[5]) if s[5] is not None else None
+        self.scopes.pop()
         proviso = make_proviso(provided, unless)          # §11 items 24, 25
-        self.rule_compiled.setdefault(name, []).append(RuleDef(cl.id, targets, fv, proviso))
+        self.rule_compiled.setdefault(name, []).append(
+            RuleDef(cl.id, targets, fv, proviso, var.vid if var is not None else None))
         # PRIORITY-CYCLE is phase 7 (phase_cycles), after the whole static walk
 
     # -- typing helpers
@@ -1848,6 +2084,30 @@ class Compiler(object):
             fb = promote(fb, t)
         return t, fa, fb
 
+    def cvalue(self, e):
+        """The value of a Let or a Set: an expression, or the value by cases of §18.4."""
+        if e[0] != "choose":
+            return self.cexpr(e)
+        t = None
+        cases = []
+        for a, cond in e[1]:                    # §18.4 item 4: in written order, each part checked where it stands
+            ta, fa = self.cexpr(a)
+            if t is not None and ta != t:
+                self.refuse("TYPE", "%s beside %s" % (tname(ta), tname(t)))
+            t = ta
+            cases.append((self.cbool(cond), fa))
+        tz, fz = self.cexpr(e[2])
+        if tz != t:
+            self.refuse("TYPE", "%s beside %s" % (tname(tz), tname(t)))
+
+        def choose(rt):
+            for fc, fa in cases:
+                rt.ops += 1                     # §18.4 item 5: before each condition that is asked
+                if fc(rt):
+                    return fa(rt)
+            return fz(rt)
+        return t, choose
+
     # -- expressions
     def loop_place(self):
         if self.loop_depth + 1 > LOOP_NEST_MAX:
@@ -1872,8 +2132,16 @@ class Compiler(object):
                 vid = v.vid
                 return v.type, (lambda rt: rt.vars[vid])
             if name in self.rule_defs:
-                return self.c_rule(name)
+                return self.c_rule(name, None)
             self.refuse("UNDECLARED", name)
+        if k == "use":                          # §18.8 item 4: a variable is no rule
+            if self.find_var(e[1]) is not None or e[1] not in self.rule_defs:
+                self.refuse("UNDECLARED", "%s is no rule" % e[1])
+            return self.c_rule(e[1], e[2])
+        if k == "todec":
+            return self.c_decimals(e)
+        if k == "sumitems":
+            return self.c_sum_items(e[1])
         if k == "item":
             ti, fi = self.cexpr(e[1])           # §13: I, then X; an index is an Int, checked at I
             if ti != "I":
@@ -2111,17 +2379,91 @@ class Compiler(object):
             self.refuse("LITERAL-RANGE", text)
         return "I", const(v)
 
-    def c_rule(self, name):
-        """A use of a rule (SPEC §5 Rules, §6)."""
+    def c_sum_items(self, name):
+        """§18.3: 0 of the items' type and each item in order, by the type's own sum; 1, then 1 before each addition."""
+        var = self.lookup_list(name)
+        vid = var.vid
+        et = var.type[1]
+        if et not in NUMERIC:
+            self.refuse("TYPE", "%s holds no numbers" % name)
+        add = ARITH[et]["+"]
+        zero = 0.0 if et == "F" else 0
+
+        def total(rt):
+            rt.ops += 1
+            acc = zero
+            for x in rt.vars[vid]:
+                rt.ops += 1
+                acc = add(acc, x)
+            return acc
+        return et, total
+
+    def c_decimals(self, e):
+        """§18.5: 'E to N decimals'. Item 8: E, that it is a number, N. Item 9: E as today, then 1 for the text; for a
+        division of two whole numbers A, B, 1 for the division, which refuses a B of 0 (point 54), 1 for the text."""
+        inner = unparen(e[2])
+        whole = False
+        if inner[0] == "bin" and inner[1] == "/":
+            ta, fa = self.cexpr(inner[2])
+            tb, fb = self.cexpr(inner[3])
+            whole = ta == "I" and tb == "I"
+            if whole:
+                t = "I"
+            else:
+                t, fa, fb = self.unify(ta, tb, fa, fb)
+                f = binop(fa, fb, ARITH[t]["/"])
+        else:
+            t, f = self.cexpr(inner)
+        if t not in NUMERIC:
+            self.refuse("TYPE", "%s to N decimals" % tname(t))
+        n = e[1] if "n-one-digit" in ALT else e[1].lstrip("0")      # 02 is the number 2 (point 47)
+        if len(n) != 1 or n == "0":
+            self.refuse("LITERAL-RANGE", "%s decimals" % e[1])
+        n = int(n)
+        if whole:
+            late = "quotient-refused-late" in ALT
+
+            def quotient(rt):
+                a = fa(rt)
+                b = fb(rt)
+                rt.ops += 2 if late else 1
+                if b == 0:
+                    raise Refusal("DIVISION-BY-ZERO")
+                rt.ops += 0 if late else 1
+                return decimals_text(a, b, n).encode("ascii")
+            return "T", quotient
+
+        def stored(rt):
+            v = f(rt)
+            rt.ops += 1
+            ratio = exact_ratio(t, v)
+            if ratio is None:
+                raise Refusal("NOT-FINITE")
+            return decimals_text(ratio[0], ratio[1], n).encode("ascii")
+        return "T", stored
+
+    def c_rule(self, name, handed):
+        """A use of a rule (SPEC §5 Rules, §6), with the value handed to it or None (§18.8 items 4, 5)."""
         pos = self.in_proc.id if self.in_proc is not None else self.cur.id
         if any(d.id >= pos for d in self.rule_defs[name]):
             self.refuse("RULE-BEFORE-DEFINITION", name)
+        takes = self.rule_takes[name]
+        if (takes is None) != (handed is None):
+            self.refuse("VALUE-COUNT", "%s takes %s value" % (name, "no" if takes is None else "one"))
+        fh = None
+        if handed is not None:
+            th, fh = self.cexpr(handed)
+            fh = self.coerce(th, fh, takes)
         t = self.rule_type[name]
         defs = list(self.rule_compiled[name])
         over = override_closure(defs)
         count_cmp = 1 if 52 in ALT else 0
 
         def use(rt):
+            if fh is not None:                  # the value first, once; handing it over counts nothing
+                v = fh(rt)
+                for d in defs:
+                    rt.vars[d.vid] = v
             rt.ops += 1
             app = []
             for d in defs:
@@ -2263,9 +2605,29 @@ class Compiler(object):
                 k += 1
         return run
 
-    def x_perform(self, proc):
+    def x_forin(self, c, lvid, vid, et, body):
+        """§18.2 items 2, 4: the items as they were when the loop began; keeping them counts nothing."""
         def run(rt):
             rt.ops += 1
+            for x in list(rt.vars[lvid]):
+                rt.ops += 1
+                rt.vars[vid] = x
+                rt.event(b"A", c, u32(vid) + enc(et, x))
+                for st in body:
+                    st(rt)
+        return run
+
+    def x_perform(self, c, proc, values):
+        def run(rt):
+            rt.ops += 1
+            for vid, t, f in values:            # §18.6 item 5: 1, the value, its store and event, one by one
+                rt.ops += 1
+                try:
+                    v = f(rt)
+                except Refusal as e:
+                    raise Stop(e.code, c)
+                rt.vars[vid] = v
+                rt.event(b"A", c, u32(vid) + enc(t, v))
             for st in proc.body:
                 st(rt)
         return run

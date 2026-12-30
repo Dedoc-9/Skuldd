@@ -1,0 +1,5 @@
+§1 To show with n, do the following.
+§1.1 Say n.
+§2 If true, show with 1; otherwise, show with 2.
+§3 If false, say 0.
+§4 Otherwise, show with 3.

@@ -637,6 +637,52 @@ pub fn orl_fmt_f(x: f64, out: &mut Vec<u8>) {
     }
 }
 
+/// `E to N decimals` (SPEC section 18.5): the sign, `ip`, a point, the n digits of q <= 10^n; q = 10^n carries. A
+/// value that prints as zero has no sign.
+#[allow(dead_code)]
+fn orl_fmt_places(neg: bool, ip: u64, q: u64, n: u32, out: &mut Vec<u8>) {
+    let ten = 10u64.pow(n);
+    let (ip, q) = if q == ten { (ip + 1, 0) } else { (ip, q) };
+    if neg && (ip != 0 || q != 0) {
+        out.push(b'-');
+    }
+    orl_fmt_u(ip, out);
+    out.push(b'.');
+    let mut p = ten / 10;
+    while p > 0 {
+        out.push(b'0' + (q / p % 10) as u8);
+        p /= 10;
+    }
+}
+
+/// ip + r / d with r < d, to n digits behind the point: the nearest, a half away from zero.
+#[allow(dead_code)]
+pub fn orl_ratio_places(neg: bool, ip: u64, r: u64, d: u64, n: u32, out: &mut Vec<u8>) {
+    let p = (r as u128) * (10u64.pow(n) as u128);
+    let (q, rem) = (p / d as u128, p % d as u128);
+    let up = if 2 * rem >= d as u128 { 1 } else { 0 };
+    orl_fmt_places(neg, ip, q as u64 + up, n, out);
+}
+
+/// The exact value of a finite binary64 to n digits behind the point.
+#[allow(dead_code)]
+pub fn orl_float_places(x: f64, n: u32, out: &mut Vec<u8>) {
+    let (neg, m, e) = orl_f_parts(x.to_bits());
+    if e >= 0 {
+        orl_fmt_f(x, out); // digits, then ".0"
+        out.resize(out.len() - 1 + n as usize, b'0');
+        return;
+    }
+    let s = (-e) as u32;
+    if s > 84 {
+        orl_fmt_places(neg, 0, 0, n, out); // m * 10^n < 2^83: less than a half of the last digit
+        return;
+    }
+    let (ip, r) = if s < 64 { (m >> s, m & ((1u64 << s) - 1)) } else { (0, m) };
+    let p = (r as u128) * (10u64.pow(n) as u128);
+    orl_fmt_places(neg, ip, (p >> s) as u64 + ((p >> (s - 1)) & 1) as u64, n, out);
+}
+
 /// One list element, printed by its tag (I X F B; floats as their bits; bools 0/1).
 #[allow(dead_code)]
 pub fn orl_fmt_slot(tag: u8, v: i64, out: &mut Vec<u8>) {
@@ -1401,6 +1447,31 @@ impl Rt {
             self.s_lit(&t);
         }
         self.s_lit(b"]");
+    }
+    // `E to N decimals` (SPEC section 18.5); a text of its own, the builder is not touched. A divisor of 0 is refused
+    // before the call.
+    pub fn i_places(&mut self, a: i64, n: u32, _c: u32) -> Vec<u8> {
+        let mut t = Vec::with_capacity(32);
+        orl_ratio_places(a < 0, a.unsigned_abs(), 0, 1, n, &mut t);
+        t
+    }
+    pub fn x_places(&mut self, a: i64, n: u32, _c: u32) -> Vec<u8> {
+        let (mut t, m) = (Vec::with_capacity(32), a.unsigned_abs());
+        orl_ratio_places(a < 0, m >> 32, m & 0xFFFF_FFFF, 1 << 32, n, &mut t);
+        t
+    }
+    pub fn f_places(&mut self, x: f64, n: u32, c: u32) -> Vec<u8> {
+        if !orl_f_finite(x.to_bits()) {
+            self.refuse("NOT-FINITE", c);
+        }
+        let mut t = Vec::with_capacity(32);
+        orl_float_places(x, n, &mut t);
+        t
+    }
+    pub fn q_places(&mut self, a: i64, b: i64, n: u32, _c: u32) -> Vec<u8> {
+        let (mut t, m, d) = (Vec::with_capacity(32), a.unsigned_abs(), b.unsigned_abs());
+        orl_ratio_places((a < 0) != (b < 0), m / d, m % d, d, n, &mut t);
+        t
     }
     /// A heap copy of the builder's bytes (the builder is not changed).
     pub fn s_take(&self) -> Vec<u8> {

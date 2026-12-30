@@ -1,0 +1,3 @@
+§1 Let xs be the list 1, 2, 3.
+§2 For each x in xs, remove the last item of xs.
+§3 Say the length of xs.

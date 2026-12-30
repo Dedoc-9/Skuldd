@@ -1,0 +1,6 @@
+§1 Decimals are floats.
+§2 Let zs be the list -0.0.
+§3 Say item 1 of zs.
+§4 Say the sum of the items of zs.
+§5 Let fs be the list 9007199254740992.0, 1.0, 1.0.
+§6 Say the sum of the items of fs.

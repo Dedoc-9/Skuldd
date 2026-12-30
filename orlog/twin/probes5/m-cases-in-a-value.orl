@@ -1,0 +1,4 @@
+§1 To bill the item with the text name, quantity and price, do the following.
+§1.1 Say name.
+§2 Let vip be true.
+§3 Bill the item with "x", quantity: 1 if vip, otherwise 2 and price: 3.

@@ -8,9 +8,9 @@ temporary, left to right, and every counted operation is an explicit tick.
 The reference interpreter does not use this module: it walks the tree itself. A lowering
 mistake therefore shows up as a mismatch against the reference, not as a shared error.
 """
-from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat,
-                     Let, SetS, Change, Say, IfS, While, For, ProcDef, Perform, Must, Claim, Define, Append,
-                     RemoveLast, Decimals, BLOCK)
+from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat, SumItems, Choose,
+                     Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ProcDef, Perform, Must, Claim, Define,
+                     Append, RemoveLast, Decimals, BLOCK)
 
 ARITH = {
     "int": {"+": "i_add", "-": "i_sub", "*": "i_mul", "/": "i_div", "max": "i_max", "min": "i_min"},
@@ -22,6 +22,7 @@ UNARY = {"neg": {"int": "i_neg", "fix": "x_neg", "float": "f_neg"},
          "sqrt": {"int": "i_isqrt", "fix": "x_sqrt", "float": "f_sqrt"},
          "trunc": {"fix": "x_trunc", "float": "f_trunc"},
          "logb": {"float": "f_logb"}}
+PLACES = {"int": "i_places", "fix": "x_places", "float": "f_places"}       # E to N decimals (SPEC §18.5)
 # which runtime functions can refuse (take a clause) -- the rest are pure
 REFUSING = {"i_add", "i_sub", "i_mul", "i_div", "i_quot", "i_rem", "i_neg", "i_abs", "i_isqrt",
             "x_from_i", "x_add", "x_sub", "x_mul", "x_div", "x_neg", "x_abs", "x_sqrt",
@@ -268,12 +269,31 @@ class Lowered:
                 self.emit("tick")
                 self.emit("write", vi, k)
                 self.emit("ev_assign", cid, vi)
-                self.seq(c.children)
+                self.turn(c, s.body)
                 self.emit("break_if_eq", k, hi)
                 self.emit("incr", k)
             self.emit("for", k, hi, self.sub(for_body))
+        elif isinstance(s, ForIn):
+            self.emit("tick")
+            src = self.var_ref(s.src)
+            items = self.temp(src.type)         # the list as it is now, whatever the body does to it
+            self.emit("read", items, src)
+
+            def item(k):
+                self.emit("tick")
+                x = self.temp(s.var.type)
+                self.emit("at", x, items, k)
+                vi = self.var_ref(s.var)
+                self.emit("write", vi, x)
+                self.emit("ev_assign", cid, vi)
+                self.turn(c, s.body)
+            self.each_place(src, item)
         elif isinstance(s, Perform):
             self.emit("tick")
+            for e, vi in zip(s.args, s.proc.stmt.vars):         # as a Let of each name before the body (SPEC §18.6)
+                self.emit("tick")
+                self.emit("write", vi, self.expr(cid, e))
+                self.emit("ev_assign", cid, vi)
             self.emit("perform", "proc_%d" % s.proc.id)
         elif isinstance(s, Must):
             self.emit("tick")
@@ -299,6 +319,72 @@ class Lowered:
             self.emit("ev_pop", cid, vi)
         else:
             raise AssertionError(s)
+
+    def turn(self, c, b):
+        """What a For does at one turn. A single statement ends its texts and lists itself, as a clause does (E21)."""
+        if isinstance(b, tuple):
+            self.body(c, b)
+        else:
+            m = self.mark()
+            self.stmt(c, b)
+            self.emit("trelease", m)
+
+    def each_place(self, vi, thunk):
+        """thunk(k) for k from 1 to the length that vi has now."""
+        n, k = self.temp("int"), self.temp("int")
+        self.emit("list_len", n, vi)
+        self.emit("const", k, "int", 1)
+
+        def step():
+            thunk(k)
+            self.emit("break_if_eq", k, n)
+            self.emit("incr", k)
+        self.emit("for", k, n, self.sub(step))
+
+    def choose(self, cid, e):
+        """A value by cases, one behind the other. A case's value stands beside its condition and not inside it: so a
+        value by cases costs one level of nesting, and the bounds hold it under the Python host's 100 (red team E10)."""
+        r, done = self.temp(e.type), self.temp("bool")
+        self.emit("const", done, "bool", False)
+
+        def take(value):
+            self.emit("copy", r, self.expr(cid, value))
+            self.emit("const", done, "bool", True)
+
+        def ask(here, cond):
+            self.emit("tick")
+            self.emit("copy", here, self.expr(cid, cond))
+
+        def unless_done(thunk):
+            nd = self.temp("bool")
+            self.emit("not", nd, done)
+            self.emit("if", nd, self.sub(thunk), [])
+        for i, (value, cond) in enumerate(e.cases):
+            here = self.temp("bool")
+            if i == 0:
+                ask(here, cond)
+            else:
+                self.emit("const", here, "bool", False)
+                unless_done(lambda here=here, cond=cond: ask(here, cond))
+            self.emit("if", here, self.sub(lambda value=value: take(value)), [])
+        unless_done(lambda: take(e.els))
+        return r
+
+    def places(self, cid, e):
+        a = self.expr(cid, e.a)
+        fn, args = PLACES[e.a.type], [a]
+        if e.b is not None:                     # the exact quotient of two whole numbers
+            b = self.expr(cid, e.b)
+            self.emit("tick")
+            zero, some = self.temp("int"), self.temp("bool")
+            self.emit("const", zero, "int", 0)
+            self.emit("cmp", some, "!=", "int", b, zero)
+            self.emit("refuse_unless", some, "DIVISION-BY-ZERO", cid)
+            fn, args = "q_places", [a, b]
+        self.emit("tick")
+        t = self.temp("text")
+        self.emit("places", t, fn, e.digits, args, cid)
+        return t
 
     def if_chain(self, s):
         """Arms lowered iteratively behind a 'done' flag: constant nesting for a chain of any length. A nested
@@ -391,6 +477,10 @@ class Lowered:
             return t
         if isinstance(e, Var):
             if e.rule:
+                if e.arg is not None:
+                    v = self.expr(cid, e.arg)
+                    for d in self.an.rules[e.rule]:
+                        self.emit("lend", d.stmt.var, v)    # no store: v outlives the rule and what it gives (§18.8)
                 t = self.temp(e.type)
                 self.emit("rule", t, self.rule_fn[e.rule], cid)
                 return t
@@ -489,6 +579,24 @@ class Lowered:
             t = self.temp("int")
             self.emit("list_len", t, vi)
             return t
+        if isinstance(e, SumItems):
+            self.emit("tick")
+            vi = self.var_ref(e.var)
+            total = self.temp(e.type)
+            self.emit("const", total, e.type, 0.0 if e.type == "float" else 0)
+
+            def add(k):
+                self.emit("tick")
+                x, new = self.temp(e.type), self.temp(e.type)
+                self.emit("list_get", x, vi, k, cid)
+                self.emit("call", new, ARITH[e.type]["+"], [total, x], cid)
+                self.emit("copy", total, new)
+            self.each_place(vi, add)
+            return total
+        if isinstance(e, Choose):
+            return self.choose(cid, e)
+        if isinstance(e, Places):
+            return self.places(cid, e)
         if isinstance(e, ListOf):
             n = self.expr(cid, e.count)
             v = self.expr(cid, e.value)

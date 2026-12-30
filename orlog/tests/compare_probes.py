@@ -7,11 +7,14 @@ settled code and the reason; the twin's expected.json is left as its author wrot
 name and counted apart; it passes only if the reference gives the settled code.
 
 Round 3's 128 probes (twin/probes3/, worked by hand from SPEC v0.3 §12 and §13) run the same way, with their own
-settled.json when there is one. So do round 4's 70 (twin/probes4/, from SPEC §17, worked before the reference had it).
+settled.json when there is one. So do round 4's 70 (twin/probes4/, from SPEC §17, worked before the reference had it)
+and round 5's 222 (twin/probes5/, from SPEC §18, worked before the reference had it), whose event records are compared
+too.
 
   python tests/compare_probes.py                 round 2: twin/probes/
   python tests/compare_probes.py --dir probes3   round 3: twin/probes3/
   python tests/compare_probes.py --dir probes4   round 4: twin/probes4/
+  python tests/compare_probes.py --dir probes5   round 5: twin/probes5/
 """
 import hashlib
 import json
@@ -54,14 +57,19 @@ def compare(expected=None, settled=None, folder="probes"):
         if not comp.ok:
             got["refused"] = comp.error.code
         else:
-            it = Interp(comp.prog, comp.an, comp.law_seal, comp.text_seal).run()
+            it = Interp(comp.prog, comp.an, comp.law_seal, comp.text_seal)
+            it.trace = [] if folder == "probes5" else None      # the events as they are chained: kind, clause, payload
+            it.run()
             rec = it.receipt().decode("ascii").splitlines()
             out = bytes(it.out)
             got = {"status": it.status, "ops": it.ops, "events": it.events, "output": out.decode("utf-8"),
                    "output_bytes": len(out), "output_sha256": hashlib.sha256(out).hexdigest(),
                    "claims": [l for l in rec if l.startswith("claim ")]}
+            if it.trace is not None:
+                got["trace"] = [[e[1], int(e[2]), e[3]] for e in (l.split(" ") for l in it.trace)]
         keys = ["refused"] if "refused" in exp else [k for k in ("status", "ops", "events", "output", "output_bytes",
                                                                  "output_sha256", "claims") if k in exp]
+        keys += ["trace"] if "trace" in exp and "trace" in got else []
         bad = [(k, exp.get(k), got.get(k)) for k in keys if exp.get(k) != got.get(k)]
         if bad:
             diffs.append((name, exp.get("items"), exp.get("what"), bad))

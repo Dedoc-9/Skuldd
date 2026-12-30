@@ -418,6 +418,23 @@ static int run_line(char *line, char *why, size_t cap) {
         orl_s_f(orl__bf(a[0].fv));
         return t_text(b, n, &x, why, cap);
     }
+    /* E to N decimals (SPEC section 18.5) */
+    if (IS("i_places", 2) || IS("x_places", 2) || IS("f_places", 2) || IS("q_places", 3)) {
+        size_t m = orl_tmp_mark();
+        orl_text t = {0, 0};
+        int ok, n = (int)a[nt - 2].iv;
+        WRAPPED(t, op[0] == 'i' ? orl_i_places(a[0].iv, n, CLAUSE) : op[0] == 'x' ? orl_x_places(a[0].iv, n, CLAUSE) :
+                   op[0] == 'f' ? orl_f_places(orl__bf(a[0].fv), n, CLAUSE) :
+                   orl_q_places(a[0].iv, a[1].iv, n, CLAUSE));
+        ok = T_code != NULL ? x.kind == '!' && strcmp(T_code, x.text) == 0 && T_clause == CLAUSE :
+                              x.kind == 's' && orl_t_eq(t, orl_t_lit(x.text, (uint32_t)x.tlen));
+        if (!ok) {
+            app(why, cap, T_code != NULL ? T_code : "got s:");
+            app_n(why, cap, (const char *)t.p, t.n);
+        }
+        orl_tmp_release(m);
+        return ok;
+    }
     if (IS("sha256", 1) && a[0].kind == 'h') return t_sha(a, &x, why, cap);
 #undef IS
     app(why, cap, "unknown operation or arity");

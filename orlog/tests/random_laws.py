@@ -4,11 +4,16 @@
 
 tests/diff_twin.py changes texts that exist, and nine in ten of its texts are refused, so it compares refusals more
 than runs. Here nearly every text compiles: declarations of every type, arithmetic in symbols, words and phrases,
-conversions, comparisons, lists, blocks, loops, procedures and claims. An operand stands in parentheses only where
-SPEC §4 needs them for the type meant, and one time in ten elsewhere, so the two front ends have to agree on how far
-each phrase reaches. A law that differs is written to work/random-laws/.
+conversions, comparisons, lists, blocks, loops, procedures and claims, and SPEC §18's loops of one statement and over
+a list, sums of lists, values by cases, numbers with decimals, procedures and rules with values. An operand
+stands in parentheses only where SPEC §4 needs them for the type meant, and one time in ten elsewhere, so the two front
+ends have to agree on how far each phrase reaches. A law that differs is written to work/random-laws/.
 
-What this does not show: a reading both share (DOCTRINE T11), and SPEC §16, which the twin, of v0.4, does not have.
+Half of the laws lean towards one type: their rules, calls and texts take it more often than not, and use rules more. A
+law that holds a little of everything seldom holds enough of one thing (Groce and others, *Swarm Testing*, ISSTA 2012).
+Before this, 300 laws did not show a planted C program whose rules gave back texts that were already freed.
+
+What this does not show: a reading both share (DOCTRINE T11), and SPEC §16, which the twin does not have.
 """
 import argparse
 import os
@@ -25,6 +30,15 @@ FORMS = {"+": ("the sum of %s and %s", " plus ", " + "), "-": (" minus ", " - ")
          "min": ("the smaller of %s and %s",)}
 COMPARE = ("<", ">", "<=", ">=", "=", "!=", "is", "is not", "equals", "is less than", "is not less than",
            "is greater than", "is not greater than", "is at least", "is not at least", "is at most", "is not at most")
+KINDS = {"int": ("", "", "integer "), "fix": ("fixed ",), "float": ("float ",), "text": ("text ",),
+         "bool": ("truth value ",)}                                 # as they stand before a value's name (SPEC §18.6)
+
+
+def listed(parts):
+    """' with A, B and C', or nothing."""
+    if not parts:
+        return ""
+    return " with " + (parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1])
 
 
 class Law:
@@ -34,10 +48,25 @@ class Law:
         self.r = random.Random(seed)
         self.decimals = self.r.choice(("fix", "float"))         # what a decimal literal is in this law
         self.risk = self.r.choice((0.0, 0.0, 0.02, 0.1))        # how often a value may well be refused at run time
+        self.lean = self.r.choice((None,) * 5 + ("text", "text", "bool", "int", "float"))   # a type it has more of
+        self.use = 0.15 if self.lean is None else 0.45          # how often a value is a rule's, where one fits
         self.scopes, self.procs, self.lines, self.count = [{}], [], [], 0
+        self.rules, self.given = {}, set()      # a rule's name -> (its value's type or None, its type); read-only names
 
-    def names(self, t):
-        return [n for scope in self.scopes for n, u in scope.items() if u == t]
+    def pick(self, types):
+        """One of the types, the one the law leans towards more often than not."""
+        return self.lean if self.lean in types and self.r.random() < 0.6 else self.r.choice(types)
+
+    def names(self, t, to_set=False):
+        return [n for scope in self.scopes for n, u in scope.items() if u == t and not (to_set and n in self.given)]
+
+    def give(self, t):
+        """A new name that a loop, a call or a use gives its value: no statement may set it."""
+        self.count += 1
+        name = "v%d" % self.count
+        self.scopes[-1][name] = t
+        self.given.add(name)
+        return name
 
     def at(self, level, e):
         return e[0] if e[1] <= level and self.r.random() < 0.9 else "(%s)" % e[0]
@@ -60,6 +89,15 @@ class Law:
         r = self.r
         if isinstance(t, tuple):
             return self.some_list(t, depth)
+        if t in NUMBERS and self.names(("list", t)) and r.random() < 0.05:
+            return "the sum of the items of " + r.choice(self.names(("list", t))), ATOM
+        rules = [(n, takes) for n, (takes, gives) in self.rules.items() if gives == t]
+        if rules and r.random() < self.use:
+            name, takes = r.choice(rules)
+            name = r.choice(("", "the ")) + name
+            if takes is None:
+                return name, ATOM
+            return name + " of " + self.at(UNARY, self.value(self.fitting(takes), depth - 1)), UNARY
         if depth <= 0 or r.random() < 0.15:
             known, lists = self.names(t), self.names(("list", t))
             if lists and r.random() < 0.3:
@@ -67,6 +105,29 @@ class Law:
                 return "item %d of %s" % (k, r.choice(lists)), ATOM
             return (r.choice(known), ATOM) if known and r.random() < 0.7 else self.literal(t)
         return getattr(self, "some_" + t)(depth - 1)
+
+    def fitting(self, t):
+        """t, or now and then a whole number, which is promoted where a fixed or a float is asked for."""
+        return "int" if t in ("fix", "float") and self.r.random() < 0.2 else t
+
+    def places(self, depth):
+        """A number with decimals, one time in three the exact quotient of two whole numbers."""
+        r = self.r
+        if r.random() < 0.35:
+            by = self.value("int", 0) if r.random() < self.risk else (str(r.choice((1, 3, 7, 8, 100, 1250))), ATOM)
+            words = self.at(TERM, self.value("int", depth)) + r.choice((" divided by ", " / ")) + self.at(UNARY, by)
+        else:
+            words = self.at(SUM, self.value(r.choice(NUMBERS), depth))
+        return "%s to %d decimals" % (words, r.randrange(1, 10)), CAT
+
+    def cases(self, t, depth):
+        """What stands behind 'let x be' and 'set x to': one value, or one time in four a value by cases."""
+        r = self.r
+        if r.random() < 0.75:
+            return self.value(t, depth)[0]
+        arms = "".join("%s if %s, " % (self.value(t, depth - 1)[0], self.value("bool", 1)[0])
+                       for _ in range(r.randrange(1, 4)))
+        return "%sotherwise %s" % (arms, self.value(t, depth - 1)[0])
 
     def some_list(self, t, depth):
         r, known = self.r, self.names(t)
@@ -158,31 +219,79 @@ class Law:
             self.at(OR, a) + " or " + self.at(AND, b), OR)
 
     def some_text(self, depth):
-        parts = [self.value(self.r.choice(NUMBERS + ("bool", "text")), depth) for _ in range(self.r.randrange(1, 4))]
-        return " followed by ".join(['"t"'] + [self.at(SUM, p) for p in parts]), CAT
+        r = self.r
+        if r.random() < 0.15:
+            return self.places(depth)
+        parts = []
+        for _ in range(r.randrange(1, 4)):
+            if r.random() < 0.3:                # it stands as a part of a text without parentheses (SPEC §18.5)
+                parts.append(self.places(depth)[0])
+            else:
+                parts.append(self.at(SUM, self.value(self.pick(NUMBERS + ("bool", "text")), depth)))
+        rules = [n for n, (takes, gives) in self.rules.items() if takes == gives == "text"]
+        first = '"t"'                           # the first part, a text whatever the others are
+        if rules and r.random() < self.use:
+            first = "%s of %s" % (r.choice(rules), self.at(UNARY, self.value("text", 0)))
+        return " followed by ".join([first] + parts), CAT
 
     def inline(self, depth):
         """A statement that may stand after 'If C,'."""
         r, k = self.r, self.r.randrange(8)
-        t = r.choice(NUMBERS + ("bool", "text", ("list", r.choice(NUMBERS + ("bool",)))))
-        if k < 3 and self.names(t):
-            e = self.value(t, depth) if t != "text" else ('"s" followed by ' + self.at(SUM, self.value("int", 1)), CAT)
-            return "set %s to %s" % (r.choice(self.names(t)), e[0])
+        t = self.pick(NUMBERS + ("bool", "text", ("list", r.choice(NUMBERS + ("bool",)))))
+        if k < 3 and self.names(t, True):
+            given = "int" if t in ("fix", "float") and r.random() < 0.2 else t      # whole numbers that Set promotes
+            e = self.cases(given, depth) if t != "text" else '"s" followed by ' + self.at(SUM, self.value("int", 1))
+            return "set %s to %s" % (r.choice(self.names(t, True)), e)
         u = r.choice(NUMBERS)
-        if k == 3 and self.names(u):
-            return "%s %s by %s" % (r.choice(("increase", "decrease")), r.choice(self.names(u)), self.value(u, 1)[0])
+        if k == 3 and self.names(u, True):
+            return "%s %s by %s" % (r.choice(("increase", "decrease")), r.choice(self.names(u, True)),
+                                    self.value(u, 1)[0])
         if k == 4 and self.names(("list", u)):
             xs, e = r.choice(self.names(("list", u))), self.value(u, 1)[0]
             return r.choice(("set item %d of %s to %s" % (r.randrange(1, 4), xs, e), "append %s to %s" % (e, xs)))
         if k == 5 and self.procs:
-            return r.choice(("perform ", "")) + r.choice(self.procs)
+            return r.choice(("perform ", "")) + self.call(*r.choice(self.procs))
         if k == 6:
             return "it must hold that %s or true" % self.at(AND, self.value("bool", 1))
         return "say " + self.value(t, depth)[0]
 
+    def call(self, name, takes):
+        """A call: each value with its name where its group holds two or more, elsewhere half the time (SPEC §18.7)."""
+        group = [t if t in ("text", "bool") else "number" for _, t in takes]
+        out = []
+        for (n, t), g in zip(takes, group):
+            said = n + ": " if group.count(g) > 1 or self.r.random() < 0.5 else ""
+            out.append(said + self.at(CAT, self.value(self.fitting(t), 1)))
+        return name + listed(out)
+
+    def loop(self, label, depth):
+        """A For each: over two bounds or over a list, with a block or with one statement."""
+        r, elem = self.r, self.r.choice(NUMBERS + ("bool",))
+        lists = self.names(("list", elem))
+        over = r.choice(lists) if lists and r.random() < 0.5 else None
+        self.scopes.append({})
+        name = self.give("int" if over is None else elem)
+        head = "for each %s %s, " % (name, "in " + over if over is not None else "from %d to %d" % (
+            r.randrange(-1, 3), r.randrange(5)))
+        if depth and r.random() < 0.6:
+            self.put(label, head + "do the following")
+            self.block(label, depth)
+        else:
+            self.put(label, head + self.inline(1))
+        self.scopes.pop()
+
+    def handed(self, types):
+        """The names of a To line or of a Define, each with its kind."""
+        return [(self.give(t), t) for t in types]
+
+    def named(self, name, t):
+        the = self.r.choice(("", "", "the "))
+        return the + self.r.choice(KINDS[t]) + name
+
     def let(self, t):
+        words = self.cases(t, 2)
         self.count += 1
-        words = "let v%d be %s" % (self.count, self.value(t, 2)[0])
+        words = "let v%d be %s" % (self.count, words)
         self.scopes[-1]["v%d" % self.count] = t
         return words
 
@@ -192,7 +301,7 @@ class Law:
         while k < first + size:
             label, what = "%s%d" % (prefix, k), r.randrange(10)
             if what < 3:
-                self.put(label, self.let(r.choice(NUMBERS + NUMBERS + ("bool", "text", ("list", r.choice(NUMBERS))))))
+                self.put(label, self.let(self.pick(NUMBERS + NUMBERS + ("bool", "text", ("list", r.choice(NUMBERS))))))
             elif what == 3 and depth:
                 self.put(label, "%s %s, do the following" % (r.choice(("if", "unless")), self.value("bool", 2)[0]))
                 self.block(label, depth)
@@ -202,11 +311,8 @@ class Law:
                     self.put(label, r.choice(("otherwise, do the following", "otherwise, if %s, do the following" %
                                               self.value("bool", 1)[0])))
                     self.block(label, depth)
-            elif what == 4 and depth:
-                self.count += 1
-                self.put(label, "for each k%d from %d to %d, do the following" % (self.count, r.randrange(-1, 3),
-                                                                                r.randrange(5)))
-                self.block(label, depth)
+            elif what == 4:
+                self.loop(label, depth)
             elif what == 5 and depth:
                 self.put(label, self.let("int"))
                 n, k = "v%d" % self.count, k + 1
@@ -238,10 +344,29 @@ class Law:
         for t in NUMBERS + ("bool", "text", ("list", "int"), ("list", self.decimals), ("list", "bool")):
             self.put(str(k), self.let(t))
             k += 1
+        any_type = NUMBERS + ("bool", "text")
+        for n in range(self.r.randrange(4)):
+            takes = self.pick(any_type) if self.r.random() < 0.8 else None
+            gives, name = self.pick(any_type), "r%d" % n
+            back = takes == gives and self.r.random() < 0.4             # it gives its value back, as it is
+            for more in range(self.r.choice((1, 1, 1, 1, 2))):      # two definitions agree, conflict or leave a gap
+                self.scopes.append({})
+                own = self.give(takes) if takes is not None else ""
+                of = " of " + self.named(own, takes) if own else ""
+                proviso = self.r.choice((", provided that ", ", unless ")) + self.value("bool", 1)[0] if (
+                    self.r.random() < 0.1) else ""
+                self.put(str(k), "define %s%s%s as %s%s" % (self.r.choice(("", "the ")), name, of,
+                                                            own if back else self.value(gives, 1)[0], proviso))
+                self.scopes.pop()
+                k += 1
+            self.rules[name] = takes, gives
         for name in ("tidy up", "count it all")[:self.r.randrange(3)]:
-            self.put(str(k), "to %s, do the following" % name)
+            self.scopes.append({})
+            takes = self.handed([self.pick(any_type) for _ in range(self.r.randrange(4))])
+            self.put(str(k), "to %s%s, do the following" % (name, listed([self.named(n, t) for n, t in takes])))
             self.block(str(k), 2)
-            self.procs.append(name)
+            self.scopes.pop()
+            self.procs.append((name, takes))
             k += 1
         self.body("", k, self.r.randrange(8, 22), 2)
         return "\n".join(self.lines) + "\n"

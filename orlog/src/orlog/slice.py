@@ -27,7 +27,7 @@ tests/slice_oracle.py): for a claim k of a program P, and P' equal to P but for 
 two reference runs under one budget give k's condition the same value at every evaluation both make. Not shown: a
 dependence the lowering drops (the reference never lowers: DOCTRINE T11), or anything about a program not measured.
 """
-from .syntax import BLOCK, Claim, Define, Let, SetS, Change, For, Append, RemoveLast, Seal, IfS
+from .syntax import BLOCK, Claim, Define, Let, SetS, Change, For, ForIn, Append, RemoveLast, Perform, Seal, IfS
 from .court import reads_state
 
 STEP_BOUND = 5000000        # operations visited by the analysis, over the whole program
@@ -45,6 +45,7 @@ TABLE = {
     "const": ((1,), (), (), (), False),
     "read": ((1,), (), (), (2,), False),
     "write": ((), (2,), (1,), (), False),
+    "lend": ((), (2,), (1,), (), False),
     "copy": ((1,), (2,), (), (), False),
     "call": ((1,), ([3],), (), (), False),
     "cmp": ((1,), (4, 5), (), (), False),
@@ -53,6 +54,8 @@ TABLE = {
     "incr": ((1,), (1,), (), (), False),
     "list_get": ((1,), (3,), (), (2,), False),
     "list_len": ((1,), (), (), (2,), False),
+    "at": ((1,), (2, 3), (), (), False),
+    "places": ((1,), ([4],), (), (), False),
     "list_new": ((1,), (2, 3), (), (), False),
     "list_lit": ((1,), ([2],), (), (), False),
     "cat": ((1,), ([2],), (), (), False),
@@ -252,7 +255,7 @@ class _Analysis:
             m, r, c = set(), set(), set()
             for ins in _walk_ops(f.body):
                 op = ins[0]
-                if op in ("write", "list_set", "list_push", "list_pop") and ins[1].top:
+                if op in ("write", "lend", "list_set", "list_push", "list_pop") and ins[1].top:
                     m.add(("v", ins[1].id))
                 if op in ("read", "list_get", "list_len") and ins[2].top:
                     r.add(("v", ins[2].id))
@@ -456,28 +459,36 @@ class _Analysis:
 
 # ------------------------------------------------------------------ coverage (DS-1 (c), DS-2 (a))
 def _statements(c):
-    """(clause id, statement, whether it is inline) for a clause's own statement and each one inline in its If's arms:
-    an absorbed Otherwise's stands under the Otherwise's own clause."""
+    """(clause id, statement, whether it is inline) for a clause's own statement and each one inline in its If's arms
+    or its For: an absorbed Otherwise's stands under the Otherwise's own clause."""
     out = [(c.id, c.stmt, False)]
     if isinstance(c.stmt, IfS):
         arms = [(b, ac) for _, b, ac in c.stmt.arms] + ([c.stmt.els] if c.stmt.els is not None else [])
         out += [(ac.id, b, True) for b, ac in arms if not (isinstance(b, tuple) and b[0] == BLOCK)]
+    elif isinstance(c.stmt, (For, ForIn)) and not isinstance(c.stmt.body, tuple):
+        out.append((c.id, c.stmt.body, True))
     return out
 
 
 def definition_kinds(comp):
     """(clause id -> 'constant' or 'rule definition' for the clauses DS-1 (c) asks to be covered: a Let or a Set of a
     variable whose every definition reads no state (reads_state false), and every Define clause; and, of the clauses
-    called a constant for a statement inline in an If, which is a definition under the clause it stands in, clause id ->
-    the ids of the variables). When only an inline statement makes a variable no constant, its Lets and Sets in clauses
-    of their own are named all the same, as before inline statements were read here, and its inline ones are not: that
-    withholds, and whether it should is not settled by this code."""
+    called a constant for a statement inline in an If, which is a definition under the clause it stands in, or for a
+    value that a call hands over, clause id -> the ids of the variables). When only an inline statement makes a
+    variable no constant, its Lets and Sets in clauses of their own are named all the same, as before inline statements
+    were read here, and its inline ones are not: that withholds, and whether it should is not settled by this code."""
     own, every = {}, {}
     for c in comp.prog.clauses:
         for cid, s, inline in _statements(c):
-            if isinstance(s, (Let, SetS, Change, For, Append, RemoveLast)) and getattr(s, "var", None) is not None:
+            made = []
+            if isinstance(s, (Let, SetS, Change, For, ForIn, Append, RemoveLast)) and getattr(
+                    s, "var", None) is not None:
+                made = [(s.var, s)]
+            elif isinstance(s, Perform):        # a call defines the names it hands values to, as a Set would
+                made = [(vi, SetS(vi.name, None, e)) for e, vi in zip(s.args, s.proc.stmt.vars)]
+            for var, d in made:         # a call's clause is reached by all that its body does: its own write decides
                 for defs in (every,) if inline else (own, every):
-                    defs.setdefault(s.var.id, []).append((cid, s, inline))
+                    defs.setdefault(var.id, []).append((cid, d, inline or isinstance(s, Perform)))
     out, within = {}, {}
     for defs in (own, every):
         for var, ds in defs.items():
@@ -495,8 +506,9 @@ def definition_kinds(comp):
 
 def _definitions(a, slice_, kinds, within):
     """The clauses of a slice (what closure returns) that hold one of its definitions. An If's clause is reached by its
-    condition too, and by each of its arms, so a constant inline there counts where its own write is reached, as the
-    clause of a Set in a block does; where the law's seal is read, every definition counts."""
+    condition too, and by each of its arms, and a call's by whatever its body does, so a constant there counts where
+    its own write is reached, as the clause of a Set in a block does; where the law's seal is read, every definition
+    counts."""
     clauses, _, seen = slice_
     out = {c for c in clauses if c in kinds}
     if not any(a.clauses[m] is a.all_clauses for m in seen):

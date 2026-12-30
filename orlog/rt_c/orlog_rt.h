@@ -1125,8 +1125,8 @@ static inline void orl_s_list(int tag, const int64_t *slots, uint64_t n) {
    Before 2026-10-25 a text made by 'followed by' was copied to the heap and never freed, so a run's memory grew
    with every text it ever built. Now every heap text has exactly one owner:
    - a temporary (the result of 'followed by') is owned by the temp stack, and released when the statement that
-     made it ends: the generated code takes a mark before each clause statement and each While iteration, and
-     releases back to it after;
+     made it ends: the generated code takes a mark before each clause statement, each While iteration and each turn
+     of a loop that holds one statement, and releases back to it after;
    - a text variable owns one buffer, its slot. A store copies the value into the slot, reusing the buffer while
      the value fits, and frees the old buffer only after the copy, so storing a variable's own text is safe.
    Lists follow the same rule (rt_c finding 8, measured the same way): every new list (made, written as a literal,
@@ -1157,15 +1157,99 @@ static inline void orl__tmp_push(void *p) {
     orl__tmp[orl__tmp_n++] = p;
 }
 
-/* A heap copy of the builder's bytes, owned by the temp stack. */
-static inline orl_text orl_s_take(void) {
+/* E to N decimals (SPEC section 18.5): the exact value with n digits behind the point, 1 <= n <= 9, rounded to the
+   nearest and a half away from zero; a value that prints as zero has no sign. */
+
+/* The sign, ip, '.', the n digits of q < 10^n. Returns the length. */
+static inline size_t orl__fmt_places(char *buf, int neg, uint64_t ip, uint64_t q, int n) {
+    size_t len = 0;
+    int i;
+    if (neg && (ip != 0 || q != 0)) buf[len++] = '-';
+    len += orl__fmt_u64(buf + len, ip);
+    buf[len++] = '.';
+    for (i = n - 1; i >= 0; --i) {
+        buf[len + (size_t)i] = (char)('0' + (int)(q % 10u));
+        q /= 10u;
+    }
+    return len + (size_t)n;
+}
+
+static inline uint64_t orl__pow10(int n) {
+    uint64_t p = 1;
+    while (n-- > 0) p *= 10u;
+    return p;
+}
+
+/* ip + r / d with 0 <= r < d <= 2^63. */
+static inline size_t orl__ratio_places(char *buf, int neg, uint64_t ip, uint64_t r, uint64_t d, int n) {
+    uint64_t ten = orl__pow10(n), hi, lo, qh, q, rem;
+    orl__mul64(r, ten, &hi, &lo);
+    orl__divmod128(hi, lo, d, &qh, &q, &rem);          /* r < d, so q < 10^n and qh is 0 */
+    if (rem >= d - rem) q += 1;
+    if (q == ten) { q = 0; ip += 1; }
+    return orl__fmt_places(buf, neg, ip, q, n);
+}
+
+/* buf must hold ORL_FMT_F_MAX bytes and n more; x is finite. */
+static inline size_t orl__float_places(char *buf, double x, int n) {
+    uint64_t u = orl__fb(x), m = u & ORL__FRAC_MASK, ten = orl__pow10(n), ip = 0, hi, lo, q;
+    int ex = (int)((u >> 52) & 0x7FFu), neg = (int)(u >> 63), s;
+    if (ex != 0) m |= (uint64_t)1 << 52;
+    s = 1075 - (ex != 0 ? ex : 1);                      /* |x| = m / 2^s */
+    if (s <= 0) {                                       /* an integer of 2^52 or more: its digits, then zeros */
+        size_t len = orl__fmt_f(buf, x) - 1;
+        memset(buf + len, '0', (size_t)n);
+        return len + (size_t)n;
+    }
+    if (s < 64) { ip = m >> s; m &= ((uint64_t)1 << s) - 1; }
+    orl__mul64(m, ten, &hi, &lo);                       /* m * 10^n < 2^83 */
+    if (s > 84) q = 0;                                  /* less than a half of the last digit */
+    else if (s > 64) q = (hi >> (s - 64)) + ((hi >> (s - 65)) & 1u);
+    else if (s == 64) q = hi + (lo >> 63);
+    else q = ((hi << (64 - s)) | (lo >> s)) + ((lo >> (s - 1)) & 1u);
+    if (q == ten) { q = 0; ip += 1; }
+    return orl__fmt_places(buf, neg, ip, q, n);
+}
+
+/* A text of its own, owned by the temp stack: a copy of these bytes. */
+static inline orl_text orl__t_own(const void *from, size_t n) {
     orl_text t;
-    uint8_t *p = (uint8_t *)orl__alloc(orl__sb_len);
-    if (orl__sb_len != 0) memcpy(p, orl__sb, orl__sb_len);
+    uint8_t *p = (uint8_t *)orl__alloc(n);
+    if (n != 0) memcpy(p, from, n);
     orl__tmp_push(p);
     t.p = p;
-    t.n = orl__sb_len;
+    t.n = (uint32_t)n;
     return t;
+}
+
+/* The builder's bytes as such a text. */
+static inline orl_text orl_s_take(void) { return orl__t_own(orl__sb, orl__sb_len); }
+
+static inline orl_text orl_i_places(int64_t a, int n, uint32_t c) {
+    char buf[ORL_FMT_X_MAX];
+    (void)c;
+    return orl__t_own(buf, orl__fmt_places(buf, a < 0, orl__mag(a), 0, n));
+}
+
+static inline orl_text orl_x_places(int64_t a, int n, uint32_t c) {
+    char buf[ORL_FMT_X_MAX];
+    uint64_t u = orl__mag(a);
+    (void)c;
+    return orl__t_own(buf, orl__ratio_places(buf, a < 0, u >> 32, u & ORL__LOW32, (uint64_t)1 << 32, n));
+}
+
+static inline orl_text orl_f_places(double x, int n, uint32_t c) {
+    char buf[ORL_FMT_F_MAX + 9];
+    if (((orl__fb(x) >> 52) & 0x7FFu) == 0x7FFu) orl_refuse(ORL_NOT_FINITE, c);
+    return orl__t_own(buf, orl__float_places(buf, x, n));
+}
+
+/* The exact quotient a / b; a b of 0 is refused before the call. */
+static inline orl_text orl_q_places(int64_t a, int64_t b, int n, uint32_t c) {
+    char buf[ORL_FMT_X_MAX];
+    uint64_t u = orl__mag(a), d = orl__mag(b);
+    (void)c;
+    return orl__t_own(buf, orl__ratio_places(buf, (a < 0) != (b < 0), u / d, u % d, d, n));
 }
 
 typedef struct { uint8_t *p; uint32_t cap; } orl_tslot;

@@ -1,0 +1,7 @@
+§1 Let xs be the list 1, 2.
+§2 To add with n, do the following.
+§2.1 Append n to xs.
+§3 To scale with factor, do the following.
+§3.1 For each x in xs, add with x times factor.
+§4 Scale with 10.
+§5 Say xs.

@@ -1,0 +1,7 @@
+§1 Let n be 2.
+§2 Let xs be the list 4, 5.
+§3 Say item n of xs.
+§4 Set item n of xs to 1.
+§5 Increase item n of xs by 1.
+§6 Say item the larger of n and 1 of xs.
+§7 Say item item n of xs of xs.

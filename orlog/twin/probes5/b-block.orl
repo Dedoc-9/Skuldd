@@ -1,0 +1,6 @@
+§1 Let xs be the list 2.5, 0.5.
+§2 For each the x in the xs, do the following.
+§2.1 Let y be x times 2.
+§2.2 Say y.
+§3 Let none be a list of 0 copies of 1.
+§4 For each x in none, say x.

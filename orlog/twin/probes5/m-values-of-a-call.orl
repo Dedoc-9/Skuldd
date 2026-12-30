@@ -1,0 +1,5 @@
+§1 To show with n and the text line, do the following.
+§1.1 Say line followed by n.
+§2 Let xs be the list 1, 2.
+§3 Show with the sum of the items of xs and 2 divided by 3 to 2 decimals.
+§4 Show with the length of xs and the length of xs followed by "".

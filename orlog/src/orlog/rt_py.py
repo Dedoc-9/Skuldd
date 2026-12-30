@@ -381,6 +381,30 @@ class Rt:
         k = -p
         return neg + _dec(m >> k, m & ((1 << k) - 1), k)
 
+    # ---- E to N decimals (SPEC section 18.5): the exact value with n digits behind the point, a half away from zero
+    @staticmethod
+    def _places(neg, num, den, n):
+        ten = 10 ** n
+        q, r = divmod(num * ten, den)
+        if 2 * r >= den:
+            q += 1
+        return b"%s%d.%0*d" % (b"-" if neg and q else b"", q // ten, n, q % ten)
+
+    def i_places(self, a, n, c): return Rt._places(a < 0, abs(a), 1, n)
+    def x_places(self, a, n, c): return Rt._places(a < 0, abs(a), 1 << 32, n)
+    def q_places(self, a, b, n, c): return Rt._places((a < 0) != (b < 0), abs(a), abs(b), n)
+
+    def f_places(self, x, n, c):
+        b = _fbits(x)
+        e = (b >> 52) & 0x7FF
+        m = b & ((1 << 52) - 1)
+        if e == 0x7FF:
+            self.refuse("NOT-FINITE", c)
+        if e:
+            m |= 1 << 52
+        e = max(e, 1) - 1075
+        return Rt._places(b >> 63 != 0, m << max(e, 0), 1 << max(-e, 0), n)
+
     # ---- text builder and output
     def s_reset(self, c):
         self.buf = bytearray()

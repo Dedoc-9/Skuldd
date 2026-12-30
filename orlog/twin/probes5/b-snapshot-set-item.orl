@@ -1,0 +1,4 @@
+§1 Let xs be the list 1, 2, 3.
+§2 For each x in xs, do the following.
+§2.1 Set item 3 of xs to 9.
+§2.2 Say x.

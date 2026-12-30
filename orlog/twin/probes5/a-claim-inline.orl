@@ -1,0 +1,3 @@
+§1 Let n be 3.
+§2 For each i from 1 to 2, we claim that i is less than n, by the certificate of §1.
+§3 We claim that true, by the certificate of §2.

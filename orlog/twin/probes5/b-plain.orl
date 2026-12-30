@@ -1,0 +1,4 @@
+§1 Let xs be the list 3, 1 and 2.
+§2 For each x in xs, say x.
+§3 Let bs be the list true, false.
+§4 For each b in bs, say not b.

@@ -1,0 +1,3 @@
+§1 Let x be 1 divided by 0 if false, otherwise 2 plus 3.
+§2 Let y be 1 if true, 2 if 1 divided by 0 is 1, otherwise 1 divided by 0.
+§3 Say x plus y.
