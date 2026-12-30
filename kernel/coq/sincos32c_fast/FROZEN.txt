@@ -1,0 +1,3 @@
+# FROZEN of sincos32c_fast: its statement and definition files; each line is sha256, two spaces, path from the tree's root.
+325a22cc33aea4645fe2f13839178941d607d492579a1103f7e7cca410b52368  sincos32c_fast/CRQF_Plan.v
+94686229bfafbbcd7ee40aa18c517955879ba13dc899b00ff999c34afb2970d5  sincos32c_fast/CRQF_Fast_Statement.v

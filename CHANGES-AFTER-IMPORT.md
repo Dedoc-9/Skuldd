@@ -5123,3 +5123,66 @@ is right at every input, is measured, not proved. The closure of `every32` holds
 | `kernel/coq/side32/plants/SIDE32_Statement_never_exact.v` | fae177cb16faece8f2594784a08f23ee3be9c6dff4bb2e0d133774a83f43b682 |
 | `kernel/coq/side32/plants/SIDE32_Statement_root_at_zero.v` | 984150a452f4c46bdd7e9fa410764fd331fd5cd74e06c37d8c2770ba1bd8bd68 |
 | `kernel/coq/side32/plants/make_plants.py` | 5e1ea50ae31b67ac1ae9b30d5c88893ceb42eab7b4c00dcf2b98d710a9504fd6 |
+
+## A faster text for the turns kernel: the folder `kernel/coq/sincos32c_fast` (2026-12-30)
+
+Under the owner's ruling SV-26 (a). Adds one gated folder (tier flocq4). No file of `kernel/coq/sincos32c` changes.
+
+- `CRQF_Fast_Statement.v`, with the table `CRQF_Plan.v`: a copy in Coq, made by hand, of the C function `crqf_sincos`
+  gives at every 32-bit pattern the two results of the kernel crq, bit for bit, and no guarded step leaves its range;
+- `crqf.c` and its table `crqf_plan.inc`: a short check on 64-bit words answers most inputs, `crql.h` the rest;
+  `crqf_plan_v.py` prints `CRQF_Plan.v` from the table, and `print_fast.py`, which the gate runs, holds both texts to
+  one sha256 each;
+- `CRQ_NDefs.v`, `CRQ_Check.v` and `CRQ_Narrow.v`: copies of three files of the long gate; new are an opening comment,
+  which names the original and its sha256, and in the last one the name of this folder in one import;
+- the proofs, the identity check, the gate's configuration, the freeze lists and eleven plants;
+  `docs/engineering/SINCOS32C-FAST.md`: what is proved, what it does not show, and earlier work;
+- `tools/ci/inventory.py`: two entries in its list of scripts that no `gate.json` names.
+
+What ran, on one host: the folder's gate with `--recheck` held 138 of 138 (MEASURED). That the copy follows the C text
+is read, not proved. That crq's results are the nearest numbers is the statement of `sincos32c`, not this one's.
+`tools/ci/inventory.py` is a judge file.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/SINCOS32C-FAST.md` | e07dad66d2c54fbcbb941ab9edd5a55d2a5c9f3993a3677cfd7b5d5ff2299494 |
+| `kernel/coq/sincos32c_fast/CRQF_ChkOk.v` | 8ccc530f7ed31586033afcd703f98310336180cc903981e827ddcad80badd3ed |
+| `kernel/coq/sincos32c_fast/CRQF_Fast.v` | 16fe7ee7d0c8afb752715e0369cf6eacc1fad436c81644d9ef2fba06a5a52915 |
+| `kernel/coq/sincos32c_fast/CRQF_Fast_Statement.v` | 94686229bfafbbcd7ee40aa18c517955879ba13dc899b00ff999c34afb2970d5 |
+| `kernel/coq/sincos32c_fast/CRQF_HornerOk.v` | 27b9bc6c3517debd0077118d92e7ffe656653cf74578717f8b22ec94e1106a11 |
+| `kernel/coq/sincos32c_fast/CRQF_MagOk.v` | a3bac4c153c5ac3496f3832965a8a12770325f8435aed83cf608f26b062fa79d |
+| `kernel/coq/sincos32c_fast/CRQF_NsinOk.v` | 0780a7000d32507c7bfeef8082d8e615490f5d509a4e7d3552b495dfa2ad05ed |
+| `kernel/coq/sincos32c_fast/CRQF_Plan.v` | 325a22cc33aea4645fe2f13839178941d607d492579a1103f7e7cca410b52368 |
+| `kernel/coq/sincos32c_fast/CRQF_Split.v` | 0cdf39acb2e95dfc352678e5d69ea6270850f42f77c4fc5b5ef21b82f5e3e76a |
+| `kernel/coq/sincos32c_fast/CRQF_Tables.v` | 25d0806d154eda146e97f29742d613b1aa826f33464e9f38bec6356d0ef6aa17 |
+| `kernel/coq/sincos32c_fast/CRQF_Tier1.v` | a00749a08b9afb737b9c891627bf76714ab23b746065bb8e2b970f2994953a36 |
+| `kernel/coq/sincos32c_fast/CRQF_Ties.v` | 37ba00d7b9c266d9deb581cdf40a30a0f720f67c88c842ab6f0c7025e08f942d |
+| `kernel/coq/sincos32c_fast/CRQF_Words.v` | 74ef0b3767643e46a375de24c71a5f98fe7fbeab8711a7f79cce579999c1dc79 |
+| `kernel/coq/sincos32c_fast/CRQ_Check.v` | 6de5d4b6bb64b91f5c3bd963324801965528e9f88f9498c44952d1f81c8f9835 |
+| `kernel/coq/sincos32c_fast/CRQ_NDefs.v` | b55b5460c02b7c60ecf0ca14dddb2f3e0ebad7122f807c561fcb4f51c369e10f |
+| `kernel/coq/sincos32c_fast/CRQ_Narrow.v` | e6f841940d95728a7ae3d199901f3de60d6cb567313fa16f1b674c4c53faf612 |
+| `kernel/coq/sincos32c_fast/Closed.v` | 54be6b2750f576da3798d580b5b86b95ed8028e250a47281378f35bca2cfd797 |
+| `kernel/coq/sincos32c_fast/FROZEN.txt` | fe718085ea3d8015f273932396eadab078d084a7fa6e06546079b5f0bfefe9b2 |
+| `kernel/coq/sincos32c_fast/FROZEN4.txt` | 64759abcb85af45d6c9a5cfb220ad324e19e12845bae8c65d7b45176603a6465 |
+| `kernel/coq/sincos32c_fast/Identity.v` | d8a757007cf60b6db5ab0a96951fc91ebe77e2d587785620d145019b1213c7f5 |
+| `kernel/coq/sincos32c_fast/crqf.c` | bea2db756544a728295c73d95fdcd8854521176749261ec16fa0c7cf8e043679 |
+| `kernel/coq/sincos32c_fast/crqf_plan.inc` | 9bd5d8b3dfbd3be65594e30854c9cad4734a1117a29cda6c7164a7ed5181d161 |
+| `kernel/coq/sincos32c_fast/crqf_plan_v.py` | b16055da5400f21a527c9b255be8b656c39cd5b15c6ba3837e9522cdf4120ba6 |
+| `kernel/coq/sincos32c_fast/gate.json` | be39df8274ec9ce5f0a56f36e702cb01a4d14453d7719b9d358646a19a3e2466 |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Fast_Statement_any_number.v` | 17d61e2b35433e9d4310fb160d2c764e97a1c1132e3f2082cf458513385a4f0c |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Fast_Statement_carry_lost.v` | f5a19308cd5c1160b9fa666f6fab3d93b254488196d1010c2b801271a07e5fa3 |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Fast_Statement_sign_of_cosine.v` | ba82809eadb295ede6b047aff00b5208fbcf81557b3d98d9aac859e42bbe10df |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Fast_Statement_swapped_pair.v` | 3fb8a8f0a3156652f1d7115c7c34f614b677ff5b54e4a2e8678cc55ac7ab71e3 |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Fast_Statement_tie_test_turned.v` | 1ff536c710f5533095b83be2e52a973421be5fe8843283e8e61f691010451d3f |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Fast_axiom_tier.v` | 58b15c7fe4882f409386e5048d3a4e3455416dccd3854b21021df03e3a79b980 |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Plan_allowance_less.v` | 119896a664f564e38dcbca343ce012ca9f6016e1ff8cccfc1c1df81fe5e2e64d |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Tier1_admitted_tier.v` | a31c6b2a8789b5ad7804d636edeb4391b589118a77677af3ebc85a6b108c3648 |
+| `kernel/coq/sincos32c_fast/plants/CRQF_Ties_next_pattern.v` | 7cc71d5d9511c3e68ffa6166476042e1824a6202fe00a9ad83f25549a79c2dad |
+| `kernel/coq/sincos32c_fast/plants/Closed_guard.v` | 59a312cdf08afe388b6e2345d893417967319edbd3cc569113145d1f4503db09 |
+| `kernel/coq/sincos32c_fast/plants/Closed_other_statement.v` | fba931f5ea366b7c534b51466bbb97b33a52cdd88fc69cfea22a193262d89ef0 |
+| `kernel/coq/sincos32c_fast/plants/make_plants.py` | ff9ec93f63e3973d4a6beae7c41cc3ae571b4baee2c193c4dc24fe0aa9c0e2a7 |
+| `kernel/coq/sincos32c_fast/print_fast.py` | 7bae8cac767857f2656ae4708bc26a853e85bc2f8dabbf0d7e9868696418260b |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `tools/ci/inventory.py` | fc2115a0a1fe19905f959234b7e0491a0e5fbb4f2e1df5b17b7c4d2c9a630be6 | fd6f0da4fd0c914f699bede740019bcafdbecfc71f9c8eeb0e6f572529f018d0 |
