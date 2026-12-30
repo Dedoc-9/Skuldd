@@ -2,14 +2,14 @@
 """Many laws on the generated programs: the reference against C99, Rust and Python, a batch of laws in one build.
 
   PYTHONHASHSEED=0 python -B tests/backends_many.py [--n 400] [--seed 1] [--batch 60] [--on c99,rust,python]
-  python -B tests/backends_many.py --probes twin/probes5      the cases of a probe folder that compile, in place of --n
+  python -B tests/backends_many.py --probes twin/probes6      the cases of a probe folder that compile, in place of --n
   python -B tests/backends_many.py --plant                    one fault at a time, each on its law: CAUGHT
 
 tests/random_laws.py and the probes hold the reference to the twin, and no generated program runs there. The self-test
 gave the generated programs whole texts, few and written by hand. Between the two a fault in one generator has room: a
 rule that takes a text and gives it back, used twice in one statement, printed freed memory in C alone, and every row
 was green (RUNTIME-SPEC §4a). Here the random laws and the probes run on the generated programs. The cases of the last
-probe folder, the laws of FAULTS and the faults themselves run in the self-test too, without the sanitizers.
+two probe folders, the laws of FAULTS and the faults themselves run in the self-test too, without the sanitizers.
 
 One build a law would take hours, so the laws of a batch share one copy of the runtime, and each keeps its own part of
 the generated program: in C with a prefix before its names, in Rust as a module, in Python as a file of its own. Every
@@ -188,6 +188,7 @@ FLOATS = "Decimals are floats."
 HUGE = [FLOATS, "Let h be 1.0.", "For each i from 1 to 12, set h to (h plus 1.0) times (h plus 1.0).",
         "Say h times h to 2 decimals."]
 TICK = '                self.emit("tick")\n'
+EURO, LONG = ['Let t be "5€".', "For each c in t, say c."], ['Let t be "5€".', "Say the length of t."]
 FAULTS = [
     ("stores-a-rule's-text", "c99", [
         ('self.w(d, "%s = %s;" % (self.var(ins[1]), ins[2]))      # use the rule twice',
@@ -265,6 +266,34 @@ FAULTS = [
      [("def i_places(self, a, n, c): return Rt._places(a < 0,",
        "def i_places(self, a, n, c): return Rt._places(False,")],
      ["Say -7 to 2 decimals."]),
+    # SPEC §19: rows and the characters of a text
+    ("rows-count-once", "lower", [("if len(set(costs)) > 1 else None", "if False else None")],
+     ["For each n of the rows (1), (-1), say n."]),
+    ("a-row's-minus-uncounted", "lower",
+     [("costs = [len(row) + sum(ops for _, ops in row) for row in table]", "costs = [len(row) for row in table]")],
+     ["For each n of the rows (-1), say n."]),
+    ("the-text-as-it-becomes", "c99", [
+        ('self.w(d, "%s = orl_t_keep(%s);" % (ins[1], self.var(ins[2])))',
+         'self.w(d, "%s = %s;" % (ins[1], self.var(ins[2])))')],
+     ['Let t be "abc".', "For each c in t, do the following.", ['Set t to c followed by "xy".', "Say c."]]),
+    ("a-character-is-a-byte", "rt-c99",
+     [("    while (e < t.n && (t.p[e] & 0xC0u) == 0x80u) ++e;\n", "")], EURO),
+    ("a-character-has-two-bytes-at-most", "rt-c99",
+     [("while (e < t.n && (t.p[e] & 0xC0u) == 0x80u) ++e;", "if (e < t.n && (t.p[e] & 0xC0u) == 0x80u) ++e;")], EURO),
+    ("the-length-in-bytes", "rt-c99", [("n += (t.p[i] & 0xC0u) != 0x80u;", "n += t.p[i] != 0;")], LONG),
+    ("a-character-past-the-text", "rt-c99", [("== 0x80u) ++e;", "== 0x80u) ++e;\n    if (e == t.n) ++e;")],
+     ['Let t be "é".', "For each c in t, say c."]),
+    ("item-0-is-the-first", "rt-c99", [("    if (k >= 1 && k <= (int64_t)t.n) {", "    if (k < 1) k = 1;\n    {")],
+     ['Let t be "abc".', "Say item 0 of t."]),
+    ("a-character-is-a-byte", "rt-rust",
+     [("while e < t.len() && (t[e] & 0xC0) == 0x80 {", "while e < t.len() && t[e] == 0 {")], EURO),
+    ("the-length-in-bytes", "rt-rust",
+     [("t.iter().filter(|b| (**b & 0xC0) != 0x80).count() as i64", "t.len() as i64")], LONG),
+    ("item-counts-bytes", "rt-rust",
+     [("t.iter().enumerate().filter(|(_, b)| (**b & 0xC0) != 0x80).map(", "t.iter().enumerate().map(")],
+     ['Let t be "€5".', "Say item 2 of t."]),
+    ("the-length-in-bytes", "rt-python", [('return len(t.decode("utf-8"))', "return len(t)")], LONG),
+    ("three-bytes-at-most", "rt-python", [(" + (t[k - 1] >= 0xF0)", "")], ['Let t be "😀".', "For each c in t, say c."]),
 ]
 
 

@@ -12,8 +12,8 @@ from fractions import Fraction
 
 from . import numeric_ref as N
 from .syntax import (OrlogError, Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat,
-                     SumItems, Choose, Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ProcDef, Perform, Must,
-                     Claim, Define, Append, RemoveLast, Decimals, BLOCK, whole)
+                     SumItems, Choose, Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ForRows, ProcDef,
+                     Perform, Must, Claim, Define, Append, RemoveLast, Decimals, BLOCK, whole)
 
 NUMERIC = ("int", "fix", "float")
 
@@ -46,6 +46,16 @@ READ_APART = re.compile(r'"[^"]*"|(?<![\w.])([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+
 
 def is_list(t):
     return isinstance(t, tuple) and t[0] == "list"
+
+
+def item_of(t):
+    """The type of what stands in a list, or in a text: its characters are texts (SPEC §19.2)."""
+    return t[1] if is_list(t) else t
+
+
+def kind_of(e):
+    """What a value in a row is before it has a type: a number, a text or a truth value (SPEC §19.1)."""
+    return "text" if isinstance(e, Str) else "bool" if isinstance(e, BoolLit) else "number"
 
 
 def tname(t):
@@ -174,7 +184,7 @@ class Analysis:
             s.var = vi
             if s.index is not None:
                 if not is_list(vi.type):
-                    self.err("TYPE", c, "'%s' is not a list" % s.name)
+                    self.no_list(c, s.name)
                 s.expr = self.assignable(c, s.expr, vi.type[1])
             else:
                 s.expr = self.assignable(c, s.expr, vi.type)
@@ -188,7 +198,7 @@ class Analysis:
             t = vi.type
             if s.index is not None:
                 if not is_list(t):
-                    self.err("TYPE", c, "'%s' is not a list" % s.name)
+                    self.no_list(c, s.name)
                 t = t[1]
             if t not in NUMERIC:
                 self.err("TYPE", c, "only a number can be increased or decreased")
@@ -225,9 +235,20 @@ class Analysis:
             self.scopes.pop()
         elif isinstance(s, ForIn):
             self.enter_loop(c)              # its place, the list, the item's name, then what it does (SPEC §18.2)
-            s.src = self.a_list(c, s.list)
+            s.src = self.items_in(c, s.list)
             self.scopes.append({})
-            s.var = self.declare(c, s.name, s.src.type[1], loop=True)
+            s.var = self.declare(c, s.name, item_of(s.src.type), loop=True)
+            self.body(c, s.body)
+            self.loop_depth -= 1
+            self.scopes.pop()
+        elif isinstance(s, ForRows):
+            self.enter_loop(c)              # its place, the names, the rows, then what it does (SPEC §19.1)
+            self.scopes.append({})
+            s.vars = [self.declare(c, name, None, loop=True) for name in s.names]
+            for row, said in zip(s.rows, s.said):
+                self.row(c, s.vars, row, said, s.rows[0])
+            if len(s.rows) > N.LIST_MAX:
+                self.err("LITERAL-RANGE", c, "too many rows: a loop goes over at most 2^24")
             self.body(c, s.body)
             self.loop_depth -= 1
             self.scopes.pop()
@@ -287,12 +308,12 @@ class Analysis:
                 tgt = self.ref_clause(c, r)
                 # DS-2 (a) (DH-6): a premise may also name a definition (a Let, Set, Change or rule definition), a
                 # declared leaf that grounds nothing by itself (court R10; SPEC §13)
-                # and a call that hands over values defines their names (SPEC §18.6)
-                if not isinstance(tgt.stmt, (Claim, Let, SetS, Change, Define)) and not (
+                # and a call that hands over values defines their names (SPEC §18.6), as a loop over rows does (§19.1)
+                if not isinstance(tgt.stmt, (Claim, Let, SetS, Change, Define, ForRows)) and not (
                         isinstance(tgt.stmt, Perform) and tgt.stmt.args):
                     self.err("PREMISE-TARGET", c, "a premise names another claim's clause, or a definition (a Let, "
-                             "Set, Change or rule definition, or a call with values); one inside an If or behind a "
-                             "loop is named where it stands in a block, as a clause of its own")
+                             "Set, Change or rule definition, a call with values, or a loop over rows); one inside an "
+                             "If or behind a loop is named where it stands in a block, as a clause of its own")
         elif isinstance(s, Define):
             s.over = []                     # written first, checked first (§13)
             for r in s.overrides:
@@ -325,13 +346,13 @@ class Analysis:
             got = self.expr(c, s.expr)      # 'Append E to X': E, then X, then whether E fits X (§13)
             vi = self.lookup_var(c, s.list)
             if not is_list(vi.type):
-                self.err("TYPE", c, "'%s' is not a list" % s.list)
+                self.no_list(c, s.list)
             s.var = vi
             s.expr = self.fit(c, s.expr, got, vi.type[1])
         elif isinstance(s, RemoveLast):
             vi = self.lookup_var(c, s.list)
             if not is_list(vi.type):
-                self.err("TYPE", c, "'%s' is not a list" % s.list)
+                self.no_list(c, s.list)
             s.var = vi
         elif isinstance(s, Decimals):
             if not top or self.decimals_clause is not None or self.first_decimal is not None:
@@ -356,8 +377,41 @@ class Analysis:
     def a_list(self, c, name):
         vi = self.lookup_var(c, name)
         if not is_list(vi.type):
-            self.err("TYPE", c, "'%s' is not a list" % name)
+            self.no_list(c, name)
         return vi
+
+    def no_list(self, c, name):
+        self.err("TYPE", c, "'%s' is not a list%s" % (name, (
+            ": a text is read by its characters and built with 'followed by' (§19.2)"
+            if self.lookup_var(c, name).type == "text" else "")))
+
+    def items_in(self, c, name):
+        """What a loop, 'item N of' and 'the length of' read: a list, or a text as its characters (SPEC §19.2)."""
+        vi = self.lookup_var(c, name)
+        if not is_list(vi.type) and vi.type != "text":
+            self.err("TYPE", c, "'%s' is neither a list nor a text" % name)
+        return vi
+
+    def row(self, c, names, row, said, first):
+        """One row: the number of its values, the names written before them, each value (SPEC §19.1)."""
+        if len(row) != len(names):
+            self.err("VALUE-COUNT", c, "%d value%s in a row for %d name%s%s" % (
+                len(row), "" if len(row) == 1 else "s", len(names), "" if len(names) == 1 else "s",
+                "; two rows are '(1) and (2)'" if len(names) == 1 else ""))
+        kinds = [kind_of(e) for e in first]
+        for word, vi, kind in zip(said, names, kinds):
+            if word is None and kinds.count(kind) > 1:
+                self.err("VALUE-NAME", c, "a row has %d %s, so each has its name before it: '%s: ' belongs here" % (
+                    kinds.count(kind), {"text": "texts", "bool": "truth values"}.get(kind, "numbers"), vi.name))
+            if word is not None and word != vi.name:
+                self.err("VALUE-NAME", c, "a row has '%s' at this place, not '%s'" % (vi.name, word))
+        for e, vi in zip(row, names):
+            t = self.expr(c, e)
+            if row is first:
+                vi.type = t
+            elif t != vi.type:
+                self.err("TYPE", c, "'%s' is %s in this row and %s in the first%s" % (vi.name, t, vi.type, (
+                    ": 2 is an int, 2.0 is not") if {t, vi.type} <= set(NUMERIC) else ""))
 
     def handed(self, c, s, takes):
         """The values of a call: their number, the names written before them, each value (SPEC §18.6, §18.7)."""
@@ -575,16 +629,10 @@ class Analysis:
             return "text"
         if isinstance(e, Item):
             self.want(c, e.index, "int")        # 'item I of X': I, then X (§13)
-            vi = self.lookup_var(c, e.list)
-            if not is_list(vi.type):
-                self.err("TYPE", c, "'%s' is not a list" % e.list)
-            e.var = vi
-            return vi.type[1]
+            e.var = self.items_in(c, e.list)
+            return item_of(e.var.type)
         if isinstance(e, Length):
-            vi = self.lookup_var(c, e.list)
-            if not is_list(vi.type):
-                self.err("TYPE", c, "'%s' is not a list" % e.list)
-            e.var = vi
+            e.var = self.items_in(c, e.list)
             return "int"
         if isinstance(e, SumItems):
             e.var = self.a_list(c, e.list)
@@ -747,8 +795,11 @@ def law_stmt(s):
         return "(if %s %s)" % (arms, els)
     if isinstance(s, While):
         return "(while %d %s)" % (s.fuel, law_expr(s.cond))
-    if isinstance(s, (For, ForIn)):
+    if isinstance(s, (For, ForIn, ForRows)):
         one = "" if isinstance(s.body, tuple) else " " + law_stmt(s.body)
+        if isinstance(s, ForRows):
+            return "(for-rows (%s) (%s)%s)" % (" ".join("(%d %s)" % (vi.id, vi.type) for vi in s.vars), " ".join(
+                "(row %s)" % " ".join(law_expr(e) for e in row) for row in s.rows), one)
         if isinstance(s, ForIn):
             return "(for-in %d %d%s)" % (s.var.id, s.src.id, one)
         return "(for %d %s %s%s)" % (s.var.id, law_expr(s.lo), law_expr(s.hi), one)

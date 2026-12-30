@@ -19,8 +19,8 @@ from fractions import Fraction
 from . import numeric_ref as N
 from .seal import seal_words
 from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat, SumItems, Choose,
-                     Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ProcDef, Perform, Must, Claim, Define,
-                     Append, RemoveLast, Decimals, BLOCK, AST_DEPTH_MAX, NESTING_MAX)
+                     Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ForRows, ProcDef, Perform, Must, Claim,
+                     Define, Append, RemoveLast, Decimals, BLOCK, AST_DEPTH_MAX, NESTING_MAX)
 
 TAG = {"int": b"I", "fix": b"X", "float": b"F", "bool": b"B"}
 OUTPUT_MAX = 1 << 30
@@ -112,6 +112,11 @@ def fmt_places(q, n):
     digits = str(size.numerator // size.denominator + (size % 1 >= Fraction(1, 2))).rjust(n + 1, "0")
     sign = "-" if q < 0 and digits.strip("0") else ""
     return ("%s%s.%s" % (sign, digits[:-n], digits[-n:])).encode("ascii")
+
+
+def items(v):
+    """A list itself, or the characters of a text: what one UTF-8 sequence stands for, each a text (SPEC §19.2)."""
+    return [ch.encode("utf-8") for ch in v.decode("utf-8")] if isinstance(v, bytes) else v
 
 
 def receipt_text(backend, law_hex, text_hex, status, out_len, out_sha, events, head, ops, claims, claim_clauses):
@@ -287,10 +292,18 @@ class Interp:
                 k += 1
         elif isinstance(s, ForIn):
             self.ops += 1
-            for x in list(self.env[s.src.id]):      # the list as it is now, whatever the body does to it
+            for x in list(items(self.env[s.src.id])):   # the list as it is now, whatever the body does to it
                 self.ops += 1
                 self.env[s.var.id] = x
                 self.ev(b"A", cid, struct.pack(">I", s.var.id) + enc_value(x, s.var.type))
+                self.body(c, s.body)
+        elif isinstance(s, ForRows):
+            self.ops += 1
+            for row in s.rows:
+                for e, vi in zip(row, s.vars):
+                    self.ops += 1
+                    v = self.env[vi.id] = self.eval(cid, e)
+                    self.ev(b"A", cid, struct.pack(">I", vi.id) + enc_value(v, vi.type))
                 self.body(c, s.body)
         elif isinstance(s, Perform):
             self.ops += 1
@@ -439,13 +452,13 @@ class Interp:
         if isinstance(e, Item):
             k = self.eval(cid, e.index)
             self.ops += 1
-            lst = self.env[e.var.id]
+            lst = items(self.env[e.var.id])
             if not 1 <= k <= len(lst):
                 self.refuse("INDEX-OUT-OF-RANGE", cid)
             return lst[k - 1]
         if isinstance(e, Length):
             self.ops += 1
-            return len(self.env[e.var.id])
+            return len(items(self.env[e.var.id]))
         if isinstance(e, SumItems):
             self.ops += 1
             total = 0.0 if e.type == "float" else 0

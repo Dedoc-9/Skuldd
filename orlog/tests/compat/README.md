@@ -103,7 +103,8 @@ that the language kept its word over time. It does not show that the word was ri
 | say-counts-twice | the reference counts one more operation per Say | 0 law seals move; 99 receipt cores do |
 | frozen-text-altered | a byte appended to one frozen text | that text, and only it, reads INPUT CHANGED |
 | settled-without-reason | a declaration with the exact new result and no reason or amendment | the text reads DIFFERS, and the check names the entry |
+| accepted-undeclared | the declarations left out, where this tree accepts a non-mutant text that v0 refused | the control row names the text |
 | baseline-row-removed | one baseline row removed | the gate refuses before comparing: a frozen text without a row, and the rows short of the count |
 
-Two further rows: a control with no plant (every text the same), and a declared change, which passes only with its exact
-new result.
+Two further rows. A control with no plant: every non-mutant text the same, or newly accepted with the exact result that
+`settled.json` declares for it. And a declared change, which passes only with its exact new result.

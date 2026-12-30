@@ -727,7 +727,7 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
     slices = slice_claims(comp)             # R10 (DH-6): what each condition can depend on, and what is undeclared
     kind_words = {"constant": "a constant", "rule definition": "a rule definition"}
 
-    rows, base, prem, label, kinds = {}, {}, {}, claim_labels(comp), {}
+    rows, base, prem, label, kinds, withheld = {}, {}, {}, claim_labels(comp), {}, {}
     for site in an.claims:
         s = site.stmt
         k = s.id
@@ -818,6 +818,10 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
         # a premise naming a definition (DS-2 (a)) is a declared leaf: it enters the slice's coverage, never support
         prem[k] = {comp.prog.by_label[p].stmt.id for p in s.premises if isinstance(comp.prog.by_label[p].stmt, Claim)}
         rows[k] = (row, held and ext and (declared or not r10))
+        # the keys of this row that alone keep the claim from standing, whatever its premises do (orl.py court --demand)
+        kept = ["integrity"] * (not agreed) + ["evaluation"] * (hit is not None or not 0 < r["evals"] == r["trues"])
+        withheld[label[k]] = {"support": kept, "grounding": kept + ["ground" if k in kinds else "ratification"] * (
+            not ext) + ["undeclared" if sl["slice"] == "RESOLVED" else "slice"] * (r10 and not declared)}
     ids = set(rows)
     sup_lo, sup_hi = support_sets(ids, base, prem)
     gr_lo, _ = support_sets(ids, {k: rows[k][1] for k in ids}, prem)
@@ -879,15 +883,42 @@ def panel(comp, witness, ref_receipt_lines, ledger=(), r8=True, registry=None, r
         for c in sl.get("reaches", ()):
             slice_graph.append([label[k], "§" + clause_label[c]])
     graphs = {"declared": declared_graph, "slice": slice_graph}
-    return {"rules": COURT_RULES, "rows": out, "summary": summary, "graphs": graphs}
+    return {"rules": COURT_RULES, "rows": out, "summary": summary, "graphs": graphs, "withheld": withheld}
+
+
+STANDINGS = {"GROUNDED": "grounding", "WELL-FOUNDED": "support"}        # what can be demanded, and the row's key of it
+
+
+def without(p, label, standing):
+    """Whether the claim of this label has this standing in the panel's reading p, and why not: (met, [(label, key,
+    words)]). The verdict is the row's own and is not worked out again. A reason is a key of a claim's row with its
+    words, or 'rests on' with the premises that lack the standing too; each of those follows, once."""
+    rows, column = {r["clause"]: r for r in p["rows"]}, STANDINGS[standing]
+    met = rows[label][column] == standing
+    why, todo, circles = [], [] if met else [label], []
+    for at in todo:                         # it grows by every claim below that lacks the standing
+        r = rows[at]
+        why += [(at, key, r[key]) for key in p["withheld"][at][column] if key != "integrity" or at == label]
+        circle = set(r.get("cycle", "").split(" -> ")) & set(rows)
+        if circle and circle not in circles:
+            why.append((at, "cycle", r["cycle"]))
+            circles.append(circle)
+        lack = [q for q in dict.fromkeys(q for c, q in p["graphs"]["declared"] if c == at)
+                if q in rows and rows[q][column] != standing]
+        if set(lack) - circle:
+            why.append((at, "rests on", "%s (not %s)" % (", ".join(q for q in lack if q not in circle), standing)))
+        todo += [q for q in lack if q not in todo]
+    return met, why
 
 
 def court_artifact(comp, p, registry=None, ledger=None):
     # the registry and the ledger read are named by their sha256 (None: none was read): every grounding rests on the
     # ledger, and a certificate's on the registry too (DH-5)
-    body = {"data": p, "provenance": {"law_seal": comp.law_seal, "text_seal": comp.text_seal,
-                                      "registry_sha256": registry["sha256"] if registry else None,
-                                      "ledger_sha256": getattr(ledger, "sha256", None)},
+    # what withheld a standing is said again in the rows: the artifact holds the reading alone, as before --demand
+    data = {k: v for k, v in p.items() if k != "withheld"}
+    body = {"data": data, "provenance": {"law_seal": comp.law_seal, "text_seal": comp.text_seal,
+                                         "registry_sha256": registry["sha256"] if registry else None,
+                                         "ledger_sha256": getattr(ledger, "sha256", None)},
             "claim_class": "orlog_court_standing_under_declared_rules_only",
             "validity_scope": {"certifies": ["standing computed by the declared rules from this run's receipts, the "
                                              "ledger and the certificate registry as read"],

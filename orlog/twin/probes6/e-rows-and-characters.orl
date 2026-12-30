@@ -1,0 +1,3 @@
+§1 For each word and n of the rows ("né", 2) and ("", 0), do the following.
+§1.1 We claim that the length of word is n.
+§1.2 For each c in word, say c followed by n.

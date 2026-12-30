@@ -13,10 +13,11 @@
 #      (version 1's form, N5); "slice NAME absent" when its source is missing, "slice NAME kept" when its
 #      compiled file exists already (never in a fresh tree); a failing slice's first lines as
 #      "slice-out NAME | ..."; coqc's output of every slice is kept in /tmp/lg/sl (the container's, not the tree);
-#   4. the assembly sincos32c_clear/CRQ_Slices.v, once; its whole output (Print Assumptions CRQ_CLEAR_proved)
+#   4. the assembly sincos32c_clear/CRQ_Slices.v, once; its whole output (Print Assumptions SINCOS32_CR_proved)
 #      between two marker lines, then its "coqc ... exit" line;
 #   5. outside the tree (in /tmp/lg, nothing written under ROOT): the probe, constr_eq: the type of
-#      CRQ_CLEAR_proved is, as a term, the constant CRQ_CLEAR of CRQ_Clear.v, and its negative twin (constr_eq
+#      CRQ_CLEAR_proved is, as a term, the constant CRQ_CLEAR of CRQ_Clear.v, and the type of SINCOS32_CR_proved
+#      is the constant SINCOS32_CR of SINCOS32_CR_Statement.v; and its negative twin (the second constr_eq
 #      against True, which must fail); the canary: the statement of slice U_00's lemma sl0 (one numerator)
 #      closed by vm_cast_no_check, once as "= true" (must compile) and once as "= false" (must fail at Qed,
 #      where the kernel runs the virtual machine on it);
@@ -28,7 +29,7 @@
 # yes" is printed. peak-kB is coqc's VmHWM read every POLL seconds (default 1; a peak in the last interval
 # before its exit is missed). Exit 0 always (2 when ROOT is missing): the verdict is check_lg.py's.
 # LGT (default /tmp/lg, the container's own) is the scratch folder; it is emptied at the start.
-# Written by the assistant (a subagent of the lead), 2026-11-29 (UTC).
+# Written by the assistant (a subagent of the lead), 2026-11-29 (UTC); the probe's second half 2026-12-29 (UTC).
 POLL=${POLL:-1}
 LGT=${LGT:-/tmp/lg}
 run1() {  # run1 FILE CAP OUT: one coqc at the tree root; sets R (exit), S (seconds), K (peak kB), TO (yes|no)
@@ -95,14 +96,19 @@ if [ "$rc" -eq 0 ]; then
   echo "coqc sincos32c_clear/CRQ_Slices.v exit $R secs $S peak-kB $K"
 
   printf '%s\n' \
-    'From MKF.sincos32c Require CRQ_Clear.' \
+    'From MKF.sincos32c Require CRQ_Clear SINCOS32_CR_Statement.' \
     'From MKF.sincos32c_clear Require CRQ_Slices.' \
     'Goal True.' \
     '  let T := type of MKF.sincos32c_clear.CRQ_Slices.CRQ_CLEAR_proved in' \
     '  constr_eq T MKF.sincos32c.CRQ_Clear.CRQ_CLEAR.' \
     '  exact I.' \
+    'Qed.' \
+    'Goal True.' \
+    '  let T := type of MKF.sincos32c_clear.CRQ_Slices.SINCOS32_CR_proved in' \
+    '  constr_eq T MKF.sincos32c.SINCOS32_CR_Statement.SINCOS32_CR.' \
+    '  exact I.' \
     'Qed.' > "$LGT/probe/LG2_Probe.v"
-  sed 's/constr_eq T MKF.sincos32c.CRQ_Clear.CRQ_CLEAR./constr_eq T True./' "$LGT/probe/LG2_Probe.v" \
+  sed 's/constr_eq T MKF.sincos32c.SINCOS32_CR_Statement.SINCOS32_CR./constr_eq T True./' "$LGT/probe/LG2_Probe.v" \
     > "$LGT/probe/LG2_ProbeNeg.v"
   for x in LG2_Probe LG2_ProbeNeg; do
     ( cd "$LGT/probe" && timeout 300 coqc -R "$ROOT" MKF -R . LGP "$x.v" ) > "$LGT/probe.txt" 2>&1; r=$?

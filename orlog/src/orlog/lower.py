@@ -9,8 +9,8 @@ The reference interpreter does not use this module: it walks the tree itself. A 
 mistake therefore shows up as a mismatch against the reference, not as a shared error.
 """
 from .syntax import (Num, Str, BoolLit, Var, Bin, Un, Conv, Item, Length, ListOf, ListLit, Seal, Cat, SumItems, Choose,
-                     Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ProcDef, Perform, Must, Claim, Define,
-                     Append, RemoveLast, Decimals, BLOCK)
+                     Places, Let, SetS, Change, Say, IfS, While, For, ForIn, ForRows, ProcDef, Perform, Must, Claim,
+                     Define, Append, RemoveLast, Decimals, BLOCK)
 
 ARITH = {
     "int": {"+": "i_add", "-": "i_sub", "*": "i_mul", "/": "i_div", "max": "i_max", "min": "i_min"},
@@ -32,9 +32,11 @@ REFUSING = {"i_add", "i_sub", "i_mul", "i_div", "i_quot", "i_rem", "i_neg", "i_a
 def written(e):
     """(value, counted operations) of a list item that is written out: a literal, a literal's negation, or a whole
     number promoted where the promotion cannot refuse. None for any other item. A negation and a promotion count one
-    operation each (SPEC section 7), here as where they are computed at run time."""
+    operation each (SPEC section 7), here as where they are computed at run time. A row's text is one too (§19.1)."""
     if isinstance(e, (Num, BoolLit)):
         return e.value, 0
+    if isinstance(e, Str):
+        return e.value.encode("utf-8"), 0
     if isinstance(e, Un) and e.op == "neg":
         got = written(e.a)
         return None if got is None else (-got[0], got[1] + 1)      # a literal is at most 2^63 - 1: never out of range
@@ -276,18 +278,25 @@ class Lowered:
         elif isinstance(s, ForIn):
             self.emit("tick")
             src = self.var_ref(s.src)
+            text = src.type == "text"
             items = self.temp(src.type)         # the list as it is now, whatever the body does to it
-            self.emit("read", items, src)
+            self.emit("text_keep" if text else "read", items, src)
 
             def item(k):
                 self.emit("tick")
                 x = self.temp(s.var.type)
-                self.emit("at", x, items, k)
-                vi = self.var_ref(s.var)
-                self.emit("write", vi, x)
-                self.emit("ev_assign", cid, vi)
+                # of a text k is the byte where the character begins, and then the one where it ends (SPEC §19.2)
+                self.emit("text_next" if text else "at", x, items, k)
+                self.store(cid, s.var, x)
                 self.turn(c, s.body)
-            self.each_place(src, item)
+            if text:
+                n = self.temp("int")
+                self.emit("text_size", n, items)
+                self.count_to(n, item)
+            else:
+                self.each_place(src, item)
+        elif isinstance(s, ForRows):
+            self.rows(c, s)
         elif isinstance(s, Perform):
             self.emit("tick")
             for e, vi in zip(s.args, s.proc.stmt.vars):         # as a Let of each name before the body (SPEC §18.6)
@@ -329,10 +338,52 @@ class Lowered:
             self.stmt(c, b)
             self.emit("trelease", m)
 
+    def store(self, cid, vi, x):
+        """What a loop gives its name at a turn."""
+        self.emit("write", self.var_ref(vi), x)
+        self.emit("ev_assign", cid, vi)
+
+    def rows(self, c, s):
+        """A loop over rows of written values (SPEC §19.1): a table for each name and one counter, so that the body
+        stands there once. No value of a row can refuse, so what a row counts is added at its beginning."""
+        table = [[written(e) for e in row] for row in s.rows]
+        costs = [len(row) + sum(ops for _, ops in row) for row in table]
+        self.emit("tick")
+
+        def column(typ, values):                # what gives the value of row k
+            if typ == "text":
+                return lambda t, k: self.emit("pick", t, values, k)
+            whole = self.temp(("list", typ))
+            self.emit("const", whole, ("list", typ), values)
+            return lambda t, k: self.emit("at", t, whole, k)
+        columns = [(vi, column(vi.type, [row[j][0] for row in table])) for j, vi in enumerate(s.vars)]
+        cost = column("int", costs) if len(set(costs)) > 1 else None
+        n = self.temp("int")
+        self.emit("const", n, "int", len(table))
+
+        def turn(k):
+            if cost is None:
+                self.emit("ops", costs[0])
+            else:
+                more = self.temp("int")
+                cost(more, k)
+                self.emit("ops_by", more)
+            for vi, value in columns:
+                x = self.temp(vi.type)
+                value(x, k)
+                self.store(c.id, vi, x)
+            self.turn(c, s.body)
+        self.count_to(n, turn)
+
     def each_place(self, vi, thunk):
         """thunk(k) for k from 1 to the length that vi has now."""
-        n, k = self.temp("int"), self.temp("int")
+        n = self.temp("int")
         self.emit("list_len", n, vi)
+        self.count_to(n, thunk)
+
+    def count_to(self, n, thunk):
+        """thunk(k) for k from 1 to n."""
+        k = self.temp("int")
         self.emit("const", k, "int", 1)
 
         def step():
@@ -571,13 +622,13 @@ class Lowered:
             self.emit("tick")
             vi = self.var_ref(e.var)
             t = self.temp(e.type)
-            self.emit("list_get", t, vi, k, cid)
+            self.emit("text_get" if vi.type == "text" else "list_get", t, vi, k, cid)
             return t
         if isinstance(e, Length):
             self.emit("tick")
             vi = self.var_ref(e.var)
             t = self.temp("int")
-            self.emit("list_len", t, vi)
+            self.emit("text_len" if vi.type == "text" else "list_len", t, vi)
             return t
         if isinstance(e, SumItems):
             self.emit("tick")

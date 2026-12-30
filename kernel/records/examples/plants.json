@@ -34,7 +34,10 @@
   "sf64/SFQ_Statement.v": "a step inside the 64-bit arithmetic; what the steps give together is SFX_IEEE, which has an example file; one of its own is not written yet",
   "sf64f/SFC_Statement.v": "nine functions that have example files, run on other steps with the same results; one of its own is not written yet",
   "mulhi128/PC_Mulhi_Statement.v": "its two statements are two parts of MULHI128, which has an example file; one of its own is not written yet",
-  "sf64c/SFX_Statement.v": "the program against the models of the steps; what a reader gets of it is SFX_IEEE, which has an example file; one of its own is not written yet"
+  "sf64c/SFX_Statement.v": "the program against the models of the steps; what a reader gets of it is SFX_IEEE, which has an example file; one of its own is not written yet",
+  "walk64/WALK64_Statement.v": "new on 2026-12-29; docs/engineering/WALK64.md says it in words; an example file is not written yet",
+  "sightline/SIGHTLINE_Statement.v": "new on 2026-12-29; docs/engineering/SIGHTLINE.md says it in words; an example file is not written yet",
+  "onewall/ONEWALL_Statement.v": "new on 2026-12-29; docs/engineering/SIGHTLINE.md says it in words; an example file is not written yet"
  },
  "wrong_statements": [
   {"statement": "bits32/BITS32_Statement.v", "says": "SPEC32_NAN sets the wrong bit",

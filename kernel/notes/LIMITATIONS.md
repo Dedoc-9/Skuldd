@@ -122,16 +122,17 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
   compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
-## Newer folders (dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c, rsqrt32cr, raise32, sf64, sf64f, sf64c, mulhi128)
+## Newer folders (dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c, rsqrt32cr, raise32, sf64, sf64f, sf64c, mulhi128, walk64, sightline, onewall)
 
-- **sincos32c and sincos32j rest on CRQ_CLEAR.** Their rounding is proved only if this finite check holds. A long gate,
-  started by hand, checks it; no CI run on a push does (`kernel/longgate/sincos32c/README.md`).
+- **sincos32c and sincos32j rest on CRQ_CLEAR.** Their folders prove the rounding only if this finite check holds. A
+  long gate, started by hand, proves it, and with it `SINCOS32_CR` without a condition; no CI run on a push does
+  (`kernel/longgate/sincos32c/README.md`).
 - **dxsqrt32 is about a Coq model**, not about a shader, a driver or a device.
 - **sqrt32cr is about the graph**, for finite x >= 0, not about IEEE operations or a program.
 - **rsqrt32cr is about the graph**, for finite x > 0, not about IEEE operations or a program.
 - **raise32 is nearest where the value is clear.** That every input of its ranges is clear is measured outside this
-  tree, not proved. Its functions hold no range test: outside the ranges the result can be wrong. No program text is in
-  this tree ([docs/engineering/RAISE32.md](../../docs/engineering/RAISE32.md)).
+  tree, for the smallest inputs argued, and not proved. Its functions hold no range test: outside the ranges the result
+  can be wrong. No program text is in this tree ([docs/engineering/RAISE32.md](../../docs/engineering/RAISE32.md)).
 - **sf64 and sf64f are about models in Coq**; sf64c ties one C text to them, by a meaning of C that its authors wrote
   down. That a compiler keeps to that meaning is tested, not proved. No exception flag, no rounding mode but to nearest,
   one NaN ([docs/engineering/SF64.md](../../docs/engineering/SF64.md)).
@@ -139,6 +140,10 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   four languages that its authors wrote down. No program of this tree uses them
   ([docs/engineering/MULHI128.md](../../docs/engineering/MULHI128.md)).
 - **hypot32c returns a binary64 value.** Its store to binary32 is not stated.
+- **walk64 is about formulas**, copied by hand from two Rust texts of Verðandi, and not about these texts
+  ([docs/engineering/WALK64.md](../../docs/engineering/WALK64.md)).
+- **sightline and onewall are about the plane and about definitions in Coq**, not about a program, walls that end at a
+  height, or time ([docs/engineering/SIGHTLINE.md](../../docs/engineering/SIGHTLINE.md)).
 - More: their notes in `docs/engineering/`, and `BOUNDARIES.md`.
 
 ## Everything
@@ -146,19 +151,21 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **Who wrote and read them.** Every statement was written, and every proof made and Coq's checks of it run, by AI
   assistants working for the owner. `README.md`, under Proved, says which statements the owner has read and approved as
   stated; `docs/GUARANTEES-LEDGER.md`, under Outside reading, says which ones a model outside the authors' family has
-  read. Of the noaxiom tier's statements only RL7_CODE had a reader besides its author, one of the same model family. No
-  reading of a statement by a human third party is on record, nor a secondary verification with acceptance by one, which
-  would be useful further support.
+  read. Of the noaxiom tier's statements only RL7_CODE and WALK64 had a reader besides the author: the first a model of
+  the same family, the second two models outside it. On 2026-12-30 agents of the same family compared the README's words
+  for every folder with its statement file, which tests the words and not the statements. No reading of a statement by a
+  human third party is on record, nor a secondary verification with acceptance by one, which would be useful further
+  support.
 - **One host for most measurements, one Coq release.** The authors ran each measurement on one host, most of them with
   one compiler. The Linux CI repeats some of them on GitHub's machines, with a second build of the same releases of Coq
   and Flocq: the folder gates, the examples, the floor32/ceil32 sweep, the floating-point guard, the C step of
   dxsqrt32's model check and the check of the page on crql.h (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that
   held). Coq's known bugs, and what covers them: the paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
-  (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen
-  folders had hashes that the authors computed; the owner set the same values later. Of all folders, only `sincos32i`
-  and `sincos32z` have passed the minimal harness, which reads coqchk's whole summary; it was given the owner's own
-  hashes.
+  (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen folders
+  and for `walk64`, `sightline` and `onewall` had hashes that the authors computed; the owner set the same values later.
+  Of all folders, only `sincos32i` and `sincos32z` have passed the minimal harness, which reads coqchk's whole summary;
+  it was given the owner's own hashes.
 - **No statement speaks of a compiler, a processor or an exception flag, and only those of `sf64c` and `mulhi128` say
   what a program's text gives**, by meanings of C, Rust, Python and Ørlǫg that the authors wrote down in Coq. What that
   leaves to trust: [README.md](../../README.md), under What is trusted.

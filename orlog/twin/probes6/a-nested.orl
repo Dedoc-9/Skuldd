@@ -1,0 +1,10 @@
+§1 To count, do the following.
+§1.1 For each a and s of the rows (1, "p") and (2, "q"), do the following.
+§1.1.1 For each b of the rows (10), (20), say s followed by a plus b.
+§2 If true, do the following.
+§2.1 For each a of the rows (7), do the following.
+§2.1.1 Let d be a.
+§2.1.2 If d is 7, count.
+§3 If false, say 0.
+§4 Otherwise, do the following.
+§4.1 For each z of the rows (true), say z.

@@ -1367,6 +1367,14 @@ SUPERSEDING += ('PREDICTIONS-inventory-38.txt',)
 # SUPERSEDING, which adds no case: it predicts S03, S13, S18 and P27 again, with one row more each, after their first run.
 PREDICTIONS += ('PREDICTIONS-inventory-39.txt', 'PREDICTIONS-inventory-40.txt', 'PREDICTIONS-inventory-41.txt')
 SUPERSEDING += ('PREDICTIONS-inventory-40.txt', 'PREDICTIONS-inventory-41.txt')
+# PREDICTIONS-inventory-42.txt (S20-S23, E50: the tier reals2 and its list of two axioms), frozen before its cases first
+# ran; and PREDICTIONS-inventory-43.txt, in SUPERSEDING, which adds no case: written for the tree that adds the folders
+# walk64, sightline and onewall, it predicts again the 12 cases of PREDICTIONS-inventory-40.txt, which name every gated
+# folder, with the three folders' rows of the same kind, in folder order, before any of those cases had run on that
+# tree, as its header says; and PREDICTIONS-inventory-44.txt, in SUPERSEDING, which adds no case: it predicts S14 again,
+# whose plant has another name since walk64 defines the first one, after its first run on that tree.
+PREDICTIONS += ('PREDICTIONS-inventory-42.txt', 'PREDICTIONS-inventory-43.txt', 'PREDICTIONS-inventory-44.txt')
+SUPERSEDING += ('PREDICTIONS-inventory-43.txt', 'PREDICTIONS-inventory-44.txt')
 
 
 def files_added(*names):
@@ -1422,7 +1430,7 @@ CASES39 = {
     'S11': grown('sf64c/SFX_Steps.v', b'Definition Eq : nat := 0.\n'),
     'S12': grown(LOG32_GRAPH, b'Declare Scope bytes_scope.\n'),
     'S13': renamed(MUL, b'carry_of', b'carry_off'),
-    'S14': renamed('sf64c/SFX_Statement.v', b'word', b'word_of'),
+    'S14': renamed('sf64c/SFX_Statement.v', b'word', b'word_own'),
     'S15': renamed(SFW, b'shr', b'shr_at'),
     'S16': swapped(SFXA, b'Notation "a [!=] b" := (B Ne a b) (at level 54).\n', b''),
     'S17': swapped(SFXA, b'Coercion N : Z >-> ex.\n', b''),
@@ -1434,6 +1442,33 @@ CASES39 = {
                       swapped(SFXA, b'"a [+] b" := (B Add', b'"a [+] b" :=\n  (B Add')(t))[1],
 }
 CASES.update(CASES39)
+PA_REALS = 'gate/expected-pa-reals2.txt'
+
+
+def tier(folder, new, relist=False):
+    """The folder's gate.json names the tier new, and every list that names the file is renewed; with relist, the
+    folder's freeze list names the new tier's list of axioms in place of the old one."""
+    def plant(t):
+        replace_once(t, 'kernel/coq/%s/gate.json' % folder, b'"tier": "reals2"', b'"tier": "%s"' % new)
+        if relist:
+            rel, fz = 'gate/expected-pa-%s.txt' % new.decode(), frozen_rel(t, folder)
+            before = sha(read(t, fz)).encode()
+            lines = [x for x in read(t, fz).split(b'\n') if not x.endswith(b'  ' + PA_REALS.encode())]
+            lines.insert(1, sha(read(t, 'kernel/coq/' + rel)).encode() + b'  ' + rel.encode())
+            write(t, fz, b'\n'.join(lines))
+            edit_line(t, ANCHORS, b'| `%s` |' % folder.encode(), before, sha(read(t, fz)).encode())
+        return reseal(t, folder + '/gate.json')
+    return plant
+
+
+CASES42 = {
+    'S20': lambda t: os.remove(at(t, 'kernel/coq/' + PA_REALS)),
+    'S21': lambda t: (tier('sightline', b'flocq4')(t), tier('onewall', b'flocq4')(t))[1],
+    'S22': tier('onewall', b'reals3'),
+    'S23': lambda t: write(t, 'kernel/coq/gate/expected-pa-reals3.txt', b'# a list that no folder names\n'),
+    'E50': tier('onewall', b'flocq4', relist=True),
+}
+CASES.update(CASES42)
 
 
 # ---- reading the predictions and the checker's output ----------------------------------------------------------------

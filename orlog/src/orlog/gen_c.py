@@ -92,6 +92,17 @@ class CGen:
             self.w(d, "orl_ops += 1;")
         elif op == "ops":
             self.w(d, "orl_ops += %d;" % ins[1])
+        elif op == "ops_by":
+            self.w(d, "orl_ops += (uint64_t)%s;" % ins[1])
+        elif op == "pick":              # a text of a row: a table of its own, and the text is a view of it (SPEC §19.1)
+            t, vals, k = ins[1:]
+            self.w(d, "{")
+            self.w(d + 1, "static const struct { const char *p; uint32_t n; } orl_rows[%d] = {" % len(vals))
+            for v in vals:
+                self.w(d + 2, "{\"%s\", %du}," % (cstr(v), len(v)))
+            self.w(d + 1, "};")
+            self.w(d + 1, "%s = orl_t_lit(orl_rows[%s - 1].p, orl_rows[%s - 1].n);" % (t, k, k))
+            self.w(d, "}")
         elif op == "const" and isinstance(ins[2], tuple):       # a list of written values: a table of its own
             e, vals = ins[2][1], ins[3]
             self.w(d, "{")
@@ -238,6 +249,17 @@ class CGen:
         elif op == "at":
             t, items, k = ins[1:]
             self.w(d, "%s = %s;" % (t, self.from_slot(self.low_type(items)[1], "%s.v[%s - 1]" % (items, k))))
+        elif op == "text_len":
+            self.w(d, "%s = orl_t_count(%s);" % (ins[1], self.var(ins[2])))
+        elif op == "text_get":
+            t, vi, k, c = ins[1:]
+            self.w(d, "%s = orl_t_char(%s, %s, %s);" % (t, self.var(vi), k, self.clause(c)))
+        elif op == "text_keep":         # a text of its own: the loop's body may set the variable (SPEC §19.2)
+            self.w(d, "%s = orl_t_keep(%s);" % (ins[1], self.var(ins[2])))
+        elif op == "text_size":
+            self.w(d, "%s = (int64_t)%s.n;" % (ins[1], ins[2]))
+        elif op == "text_next":
+            self.w(d, "%s = orl_t_next(%s, &%s);" % (ins[1], ins[2], ins[3]))
         elif op == "places":
             t, fn, n, args, c = ins[1:]
             self.w(d, "%s = orl_%s(%s, %d, %s);" % (t, fn, ", ".join(args), n, self.clause(c)))

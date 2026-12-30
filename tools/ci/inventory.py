@@ -16,6 +16,9 @@
 # row also requires the fifth form's four files (GATE_DIR_FILES5: expected-pa-noaxiom.txt, freeze5.py, gate5.py,
 # strict_read5.py), and only then are they its own; a "tier" may name an expected-pa file of either form. Every other
 # folder, and a tree with no fifth-form folder, is read exactly as before. A mirror is of the fourth form only.
+# Since 2026-12-29 the fourth form has a second tier, "reals2": its list, expected-pa-reals2.txt, holds two of flocq4's
+# four axioms, those on which the folders of that tier rest. It is the gate dir's own exactly when a gated folder names
+# that tier. gate4.py takes the list by the tier's name and is not changed.
 #
 # ROWS, one line each, "  <row> ok|FAIL  <detail>":
 #   discovery  Every gate.json under ROOT (.git, out4, out5, __pycache__ skipped) is a gated folder's or a mirror's. At
@@ -26,8 +29,9 @@
 #              row whose walk met it (discovery, the two .v rows, gate dir): what lies behind a linked folder is not
 #              read (a symbolic link to a file is read through; where a freeze list names that file, its bytes are
 #              held to the listed sha256).
-#   gate dir   kernel/coq/gate holds exactly expected-pa-flocq4.txt, freeze4.py, gate4.py and strict_read.py, and
-#              nothing else at any depth, so no other module can shadow one the gate imports.
+#   gate dir   kernel/coq/gate holds exactly expected-pa-flocq4.txt, freeze4.py, gate4.py and strict_read.py (and the
+#              files named above, when a folder needs them), and nothing else at any depth, so no other module can
+#              shadow one the gate imports.
 #   Markdown   THEOREMS.md and kernel/coq/ANCHORS.md are read in a named subset of Markdown (the function markdown), and
 #              anything outside it fails. (1) A line ends at a line feed, a carriage return before it taken off (a CR LF
 #              line end); a carriage return anywhere else, U+FEFF, a control character (tab included), a character of
@@ -305,6 +309,8 @@ MIRROR_ROOT = 'verdandi/mathkernel/F32'
 GATE_DIR_FILES = ('expected-pa-flocq4.txt', 'freeze4.py', 'gate4.py', 'strict_read.py')
 GATE_DIR_FILES5 = ('expected-pa-noaxiom.txt', 'freeze5.py', 'gate5.py', 'strict_read5.py')   # the fifth form's four
 TIER5 = 'noaxiom'
+TIER_REALS = 'reals2'
+GATE_DIR_REALS = ('expected-pa-reals2.txt',)   # the list of the fourth form's second tier
 MIRROR_GATE_FILES = ('gate4.py', 'strict_read.py')
 SKIP = ('.git', 'out4', 'out5', '__pycache__')   # out5: the fifth gate form's outputs, as out4 the fourth's
 FOLDER = re.compile(r'[a-z][a-z0-9_]*')
@@ -1979,8 +1985,10 @@ def inventory(root, obj):
                        'discovery: no .v file under verdandi/mathkernel/F32 outside a mirror')
 
     # the gate's own folder: the fourth form's files, and the fifth form's when a gated folder is of that form
-    fifth = any(form_of(load_json(raw(at(root, KERNEL + '/' + g + '/gate.json')))[0]) == 5 for g in gated)
-    own = GATE_DIR_FILES + (GATE_DIR_FILES5 if fifth else ())
+    cfgs = [load_json(raw(at(root, KERNEL + '/' + g + '/gate.json')))[0] for g in gated]
+    fifth = any(form_of(c) == 5 for c in cfgs)
+    reals = any(isinstance(c, dict) and c.get('tier') == TIER_REALS for c in cfgs)
+    own = GATE_DIR_FILES + (GATE_DIR_FILES5 if fifth else ()) + (GATE_DIR_REALS if reals else ())
     gfiles, gdirs, gerr = walk(at(root, KERNEL + '/gate'))
     if gfiles is None:
         add('gate dir: kernel/coq/gate holds exactly its own files', False, 'kernel/coq/gate is absent')
@@ -2165,7 +2173,8 @@ def inventory(root, obj):
             elif files is not None and 'Identity.v' not in files:
                 probs.append('Identity.v is not one of "files"')
             tier = cfg.get('tier')
-            if not (isinstance(tier, str) and 'expected-pa-%s.txt' % tier in GATE_DIR_FILES + GATE_DIR_FILES5):
+            if not (isinstance(tier, str)
+                    and 'expected-pa-%s.txt' % tier in GATE_DIR_FILES + GATE_DIR_FILES5 + GATE_DIR_REALS):
                 probs.append('"tier" names no expected-pa file of kernel/coq/gate')
             deps = cfg.get('deps', [])
             if not (isinstance(deps, list) and all(isinstance(d, str) for d in deps)):

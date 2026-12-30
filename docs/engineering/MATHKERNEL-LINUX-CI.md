@@ -199,7 +199,7 @@ above names.
 | 51656678172 | 1cc0f831, on main | 2026-12-24 | 33 of 33 | `hypot32c` |
 | 51771190366 | 6733816c, head of pull request #23 | 2026-12-25 | 33 of 33 | none |
 | 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
-| none cited | | | | no folder, `sf64`, `sf64f`, `sf64c`, `mulhi128` |
+| none cited | | | | no folder, `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`

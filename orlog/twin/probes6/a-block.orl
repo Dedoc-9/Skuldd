@@ -1,0 +1,2 @@
+§1 For each name, count and price of the rows ("Tea", count: 2, price: 240) and ("Rye", count: 1, price: 95), do the following.
+§1.1 Say name followed by ": " followed by count times price.

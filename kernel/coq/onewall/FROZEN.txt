@@ -1,0 +1,4 @@
+# FROZEN of onewall: its statement file, with the sha256 that the owner computed on 2026-12-29, before the proof was written in this form.
+# A first form was frozen outside this tree (sha256 1e2e6063968544a0af4978dd706d029337bebc8ed0dda1e8543b92761c71400e) and proved there on 2026-12-26;
+# docs/engineering/SIGHTLINE.md says what changed.
+86e063484ff526d5fd48f3f8eefda51bd30ea864d919804f7851727ec4e01c2f  onewall/ONEWALL_Statement.v

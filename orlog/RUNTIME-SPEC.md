@@ -215,9 +215,9 @@ uint32_t n)` (wraps, no copy) and `int orl_t_eq(orl_text a, orl_text b)` (byte e
 Before E21's repair, a text made by `followed by` and every list made or copied stayed on the heap until the run
 ended. Now every heap text and list the C runtime makes has exactly one owner, a variable's slot or the temp stack:
 - **The temp stack.** `size_t orl_tmp_mark(void)` and `void orl_tmp_release(size_t mark)`. `orl_s_take`, `orl_l_new`
-  and `orl_l_from` (and so `orl_l_copy`) push what they make onto it, and so do the four `orl_*_places` of §2b. The
-  generated code takes a mark before each clause statement, each While iteration and each turn of a loop that holds one
-  statement (SPEC §18.1, §18.2), and releases back to it after.
+  and `orl_l_from` (and so `orl_l_copy`) push what they make onto it, and so do the four `orl_*_places` of §2b and
+  `orl_t_keep` of §4c. The generated code takes a mark before each clause statement, each While iteration and each turn of a loop that holds one
+  statement (SPEC §18.1, §18.2, §19), and releases back to it after.
 - **A text variable** owns one buffer, its slot: `typedef struct { uint8_t *p; uint32_t cap; } orl_tslot;` and
   `void orl_t_store(orl_text *var, orl_tslot *slot, orl_text v)`. A store copies the value into the slot, reusing the
   buffer while the value fits, and frees the old buffer only after the copy, so storing a variable's own text is safe.
@@ -256,6 +256,30 @@ nestings of an expression (`or`, and `and` in it); 1 for a value by cases (SPEC 
 That is 99. So an instruction that an expression can end in adds no level: a check with a refusal is one line. The
 self-test has a law that reaches 99, and two plants that add one level each. A new form that adds a level needs one
 taken away somewhere else, or a bound of its own.
+
+## 4c. A text by its characters (added 2026-12-29; SPEC §19.2)
+
+Every text in a run is UTF-8: a literal is, `followed by` joins whole texts, and these functions give whole characters.
+So a character ends where the next byte does not continue one (10xxxxxx), or where the text ends, and nothing is
+decoded.
+
+| C | Rust | meaning |
+|---|---|---|
+| `int64_t orl_t_count(orl_text t)` | `Rt::t_count(&t)` | how many characters: the bytes that continue none |
+| `orl_text orl_t_char(orl_text t, int64_t k, c)` | `rt.t_char(&t, k, c)` | the k-th character, from 1; `INDEX-OUT-OF-RANGE` |
+| `orl_text orl_t_next(orl_text t, int64_t *k)` | `Rt::t_next(&t, &mut k)` | the character that begins at byte k, counted from 1; k is then the byte where it ends |
+| `orl_text orl_t_keep(orl_text t)` | `t.clone()` | the text as it is now, for a loop whose body may set the variable |
+
+- **In C** `orl_t_char` and `orl_t_next` give a view of the text's own bytes, as a variable read gives one, and
+  `orl_t_keep` a copy that the temp stack owns (§4a). The generated loop keeps a copy first and then goes through it, so
+  no view outlives what it shows. In Rust each result is a `Vec<u8>`.
+- **The cost.** `orl_t_count` and `orl_t_char` go through the text from its first byte; the loop goes through it once.
+  Both count one operation all the same (SPEC §19.3).
+- **Rows** (SPEC §19.1) need no function. The generated program holds one table for each name and one counter; a text of
+  a row is a view of its table in C.
+- **What holds them.** They have no vectors of their own. `tests/backends_many.py` holds the generated programs to the
+  reference on random texts of one to four bytes a character, with a fault planted in each of these functions, and
+  `tests/said_twice.py` holds the reference to the characters that a text was put together from.
 
 ## 5. The event hash chain
 

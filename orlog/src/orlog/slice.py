@@ -27,7 +27,8 @@ tests/slice_oracle.py): for a claim k of a program P, and P' equal to P but for 
 two reference runs under one budget give k's condition the same value at every evaluation both make. Not shown: a
 dependence the lowering drops (the reference never lowers: DOCTRINE T11), or anything about a program not measured.
 """
-from .syntax import BLOCK, Claim, Define, Let, SetS, Change, For, ForIn, Append, RemoveLast, Perform, Seal, IfS
+from .syntax import (BLOCK, Claim, Define, Let, SetS, Change, For, ForIn, ForRows, Append, RemoveLast, Perform, Seal,
+                     IfS)
 from .court import reads_state
 
 STEP_BOUND = 5000000        # operations visited by the analysis, over the whole program
@@ -38,7 +39,7 @@ EMPTY = frozenset()
 # defined, variables used, weak). Indices are positions in the tuple; a list index is a list of operands.
 NONE = ((), (), (), (), False)
 TABLE = {
-    "tick": NONE, "ops": NONE, "tmark": NONE, "trelease": NONE, "cost_add": NONE, "snap": NONE,
+    "tick": NONE, "ops": NONE, "ops_by": NONE, "tmark": NONE, "trelease": NONE, "cost_add": NONE, "snap": NONE,
     "ev_assign": NONE, "ev_item": NONE, "ev_push": NONE, "ev_pop": NONE,
     "say": NONE, "fuel": NONE, "must": NONE, "refuse_unless": NONE, "rule_conflict": NONE,
     "set_u64": ((1,), (), (), (), False),
@@ -55,6 +56,12 @@ TABLE = {
     "list_get": ((1,), (3,), (), (2,), False),
     "list_len": ((1,), (), (), (2,), False),
     "at": ((1,), (2, 3), (), (), False),
+    "pick": ((1,), (3,), (), (), False),
+    "text_len": ((1,), (), (), (2,), False),
+    "text_get": ((1,), (3,), (), (2,), False),
+    "text_keep": ((1,), (), (), (2,), False),
+    "text_size": ((1,), (2,), (), (), False),
+    "text_next": ((1, 3), (2, 3), (), (), False),
     "places": ((1,), ([4],), (), (), False),
     "list_new": ((1,), (2, 3), (), (), False),
     "list_lit": ((1,), ([2],), (), (), False),
@@ -257,7 +264,7 @@ class _Analysis:
                 op = ins[0]
                 if op in ("write", "lend", "list_set", "list_push", "list_pop") and ins[1].top:
                     m.add(("v", ins[1].id))
-                if op in ("read", "list_get", "list_len") and ins[2].top:
+                if op in ("read", "list_get", "list_len", "text_get", "text_len", "text_keep") and ins[2].top:
                     r.add(("v", ins[2].id))
                 if op in ("list_set", "list_push", "list_pop") and ins[1].top:
                     r.add(("v", ins[1].id))
@@ -465,7 +472,7 @@ def _statements(c):
     if isinstance(c.stmt, IfS):
         arms = [(b, ac) for _, b, ac in c.stmt.arms] + ([c.stmt.els] if c.stmt.els is not None else [])
         out += [(ac.id, b, True) for b, ac in arms if not (isinstance(b, tuple) and b[0] == BLOCK)]
-    elif isinstance(c.stmt, (For, ForIn)) and not isinstance(c.stmt.body, tuple):
+    elif isinstance(c.stmt, (For, ForIn, ForRows)) and not isinstance(c.stmt.body, tuple):
         out.append((c.id, c.stmt.body, True))
     return out
 
@@ -474,9 +481,10 @@ def definition_kinds(comp):
     """(clause id -> 'constant' or 'rule definition' for the clauses DS-1 (c) asks to be covered: a Let or a Set of a
     variable whose every definition reads no state (reads_state false), and every Define clause; and, of the clauses
     called a constant for a statement inline in an If, which is a definition under the clause it stands in, or for a
-    value that a call hands over, clause id -> the ids of the variables). When only an inline statement makes a
-    variable no constant, its Lets and Sets in clauses of their own are named all the same, as before inline statements
-    were read here, and its inline ones are not: that withholds, and whether it should is not settled by this code."""
+    value that a call hands over or a row holds, clause id -> the ids of the variables). When only an inline statement
+    makes a variable no constant, its Lets and Sets in clauses of their own are named all the same, as before inline
+    statements were read here, and its inline ones are not: that withholds, and whether it should is not settled by
+    this code."""
     own, every = {}, {}
     for c in comp.prog.clauses:
         for cid, s, inline in _statements(c):
@@ -486,9 +494,11 @@ def definition_kinds(comp):
                 made = [(s.var, s)]
             elif isinstance(s, Perform):        # a call defines the names it hands values to, as a Set would
                 made = [(vi, SetS(vi.name, None, e)) for e, vi in zip(s.args, s.proc.stmt.vars)]
-            for var, d in made:         # a call's clause is reached by all that its body does: its own write decides
-                for defs in (every,) if inline else (own, every):
-                    defs.setdefault(var.id, []).append((cid, d, inline or isinstance(s, Perform)))
+            elif isinstance(s, ForRows):        # and a loop over rows its own, from each row (SPEC §19.1)
+                made = [(vi, SetS(vi.name, None, e)) for row in s.rows for e, vi in zip(row, s.vars)]
+            for var, d in made:         # a call's clause is reached by all that its body does: its own write decides,
+                for defs in (every,) if inline else (own, every):                       # and so with a loop over rows
+                    defs.setdefault(var.id, []).append((cid, d, inline or isinstance(s, (Perform, ForRows))))
     out, within = {}, {}
     for defs in (own, every):
         for var, ds in defs.items():

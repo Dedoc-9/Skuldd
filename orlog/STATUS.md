@@ -22,7 +22,18 @@
   first commit, by agents of the model family that wrote the code, found three faults in it, all mended before that
   commit: a rule's text that the C program freed too early (RUNTIME-SPEC §4a), a law whose Python program nested deeper
   than Python takes (§4b), and a law line deeper than the law format's bound (draft 11, section 8);
-- one program more in `examples/`, `season.orl` (`research/season/`).
+- one program more in `examples/`, `season.orl` (`research/season/`);
+- `orl.py court FILE --demand "§7 GROUNDED"`: an exit status of its own when a claim does not have the standing that is
+  asked for (AGENTS.md section 4a);
+- SPEC §19 (v0.8, 2026-12-29): a loop over rows of written data, and texts read by their characters, with the twin's
+  sixth round (124 probes, of which the reference met 34 before it was changed: `evidence/probes6-first-run.txt`). This
+  time the two were changed at once, by two authors without a look at each other's work, and they met on all 124 at the
+  first comparison (`evidence/probes6-run.txt`). The four places that the twin's author found open are named in
+  `twin/REPORT-6.md`; both took the same way there. Draft 12 of the law format (`research/rust-core/`) is draft 11 with
+  the forms of §19. No checker reads it yet. One text that was refused before has a meaning now: the round-2 case on the
+  length of a text (`twin/probes/settled.json`). COMPAT-0 has its first declared change (`tests/compat/settled.json`): a
+  mutant with that line above a seal that is not its own is now refused at the seal. The gate's control row holds a
+  newly accepted text that is no mutant to the exact result declared for it.
 
 Below, "last push", "now" and every figure are of 2026-10-29.
 

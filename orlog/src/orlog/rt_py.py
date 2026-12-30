@@ -488,6 +488,21 @@ class Rt:
         if not r:
             self.refuse("MUST-FAILED", c)
 
+    # ---- a text as its characters (SPEC section 19.2): one UTF-8 sequence is one character, and every text is UTF-8
+    @staticmethod
+    def t_count(t): return len(t.decode("utf-8"))
+
+    def t_char(self, t, k, c):
+        s = t.decode("utf-8")
+        if k < 1 or k > len(s):
+            self.refuse("INDEX-OUT-OF-RANGE", c)
+        return s[k - 1].encode("utf-8")
+
+    @staticmethod
+    def t_next(t, k):       # the character that begins at the k-th byte, and the byte where it ends
+        e = k + (t[k - 1] >= 0xC0) + (t[k - 1] >= 0xE0) + (t[k - 1] >= 0xF0)
+        return t[k - 1:e], e
+
     # ---- lists
     def l_new(self, n, v, c):
         if n < 0:

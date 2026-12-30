@@ -1,4 +1,4 @@
-"""The DH-6 programs: each a dependence the court's R10 must see, read by the self-test (its rows S1 to S20 and N1)
+"""The DH-6 programs: each a dependence the court's R10 must see, read by the self-test (its rows S1 to S26 and N1)
 and by the reference oracle (tests/slice_oracle.py). A program is (name, lines, the claim's clause, the clauses its
 UNDECLARED-DEPENDENCY reading must name, the given that declares them); "%s" marks where the given goes."""
 
@@ -59,6 +59,25 @@ PROGRAMS = [
     ("S20-second-value", ["§1 Let ys be a list of 1 copies of 0.", "§2 To fill with text word and n, do the following.",
                           "§2.1 Set item 1 of ys to n.", "§3 Let w be \"a\".", "§4 Fill with w and 9.",
                           "§5 We claim that item 1 of ys equals 9, by the owner%s."], "§5", ["§4"], ", given §4"),
+    # SPEC §19: a value of a row, the second of two, one stored by the loop's own statement, how many rows there are;
+    # a text read by its characters
+    ("S21-row", ["§1 Let ys be a list of 1 copies of 0.", "§2 For each n of the rows (8) and (9), do the following.",
+                 "§2.1 Set item 1 of ys to n.", "§3 We claim that item 1 of ys equals 9, by the owner%s."],
+     "§3", ["§2"], ", given §2"),
+    ("S22-second-of-a-row", ["§1 Let ys be a list of 1 copies of 0.",
+                             '§2 For each word and n of the rows ("a", 9), do the following.',
+                             "§2.1 Set item 1 of ys to n.",
+                             "§3 We claim that item 1 of ys equals 9, by the owner%s."], "§3", ["§2"], ", given §2"),
+    ("S23-set-by-a-row's-loop", ["§1 Let y be 0.", "§2 For each n of the rows (1) and (2), set y to 7.",
+                                 "§3 We claim that y equals 7, by the owner%s."], "§3", ["§1", "§2"],
+     ", given §1 and §2"),
+    ("S24-character", ['§1 Let t be "abc".', "§2 Let c be item 2 of t.",
+                       '§3 We claim that c is "b", by the owner%s.'], "§3", ["§1"], ", given §1"),
+    ("S25-length-of-a-text", ['§1 Let t be "abc".', "§2 We claim that the length of t is 3, by the owner%s."], "§2",
+     ["§1"], ", given §1"),
+    ("S26-loop-over-a-text", ['§1 Let t be "abc".', '§2 Let y be "" followed by the length of t.',
+                              "§3 For each c in t, set y to c.", '§4 We claim that y is "c", by the owner%s.'], "§4",
+     ["§1"], ", given §1"),
 ]
 # S5: the undeclared constant enters through a premise; the claim resting on it is covered by the premise's slice
 S5 = ["§1 Let k be 4.", "§2 Let y be k.", "§3 We claim that y is even, by the owner%s.",

@@ -1,0 +1,10 @@
+# Predictions for tools/ci/tests/test_inventory.py, file 44: no new case. Written by the builder (the assistant, Opus
+# 5.6) on 2026-12-30 (UTC), AFTER every case had run once on the tree with walk64, sightline and onewall: 386 of 387
+# came out as predicted, and S14 failed one row more. PREDICTIONS-inventory-43.txt had said that every case it does not
+# name is unchanged on that tree; for S14 that was wrong. test_inventory.py lists this file in SUPERSEDING; the earlier
+# files keep their bytes.
+# Why: S14 gave the word of sf64c/SFX_Statement.v the new name word_of, and WALK64_Statement.v defines word_of, so
+# two statement files defined one name. The plant now takes the name word_own, which no file of the tree has, so that
+# only the row that S14 is about can fail, as PREDICTIONS-inventory-39.txt says. Written before S14 ran with that name.
+S14 unneeded-own-name: sf64c/SFX_Statement.v calls its word word_own; renewed
+  FAIL named cases: a file needs each entry of the lists

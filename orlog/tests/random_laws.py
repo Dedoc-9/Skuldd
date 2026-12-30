@@ -5,9 +5,10 @@
 tests/diff_twin.py changes texts that exist, and nine in ten of its texts are refused, so it compares refusals more
 than runs. Here nearly every text compiles: declarations of every type, arithmetic in symbols, words and phrases,
 conversions, comparisons, lists, blocks, loops, procedures and claims, and SPEC §18's loops of one statement and over
-a list, sums of lists, values by cases, numbers with decimals, procedures and rules with values. An operand
-stands in parentheses only where SPEC §4 needs them for the type meant, and one time in ten elsewhere, so the two front
-ends have to agree on how far each phrase reaches. A law that differs is written to work/random-laws/.
+a list, sums of lists, values by cases, numbers with decimals, procedures and rules with values, and §19's loops over
+rows and the characters of texts. An operand stands in parentheses only where SPEC §4 needs them for the type meant,
+and one time in ten elsewhere, so the two front ends have to agree on how far each phrase reaches. A law that differs
+is written to work/random-laws/.
 
 Half of the laws lean towards one type: their rules, calls and texts take it more often than not, and use rules more. A
 law that holds a little of everything seldom holds enough of one thing (Groce and others, *Swarm Testing*, ISSTA 2012).
@@ -32,6 +33,7 @@ COMPARE = ("<", ">", "<=", ">=", "=", "!=", "is", "is not", "equals", "is less t
            "is greater than", "is not greater than", "is at least", "is not at least", "is at most", "is not at most")
 KINDS = {"int": ("", "", "integer "), "fix": ("fixed ",), "float": ("float ",), "text": ("text ",),
          "bool": ("truth value ",)}                                 # as they stand before a value's name (SPEC §18.6)
+TEXTS = ("", "a", "x = ", "Ørlǫg", 'say ""so""', "%d {0}", "\\n", "né¢", "€ 5😀")       # one to four bytes a character
 
 
 def listed(parts):
@@ -76,7 +78,7 @@ class Law:
         if t == "bool":
             return r.choice(("true", "false")), ATOM
         if t == "text":
-            return '"%s"' % r.choice(("", "a", "x = ", "Ørlǫg", 'say ""so""', "%d {0}", "\\n")), ATOM
+            return '"%s"' % r.choice(TEXTS), ATOM
         if t == "int":
             v = r.choice(BIG) if r.random() < self.risk else str(r.choice((0, 1, 2, 3, 7, 10, r.randrange(100000))))
         else:
@@ -103,6 +105,8 @@ class Law:
             if lists and r.random() < 0.3:
                 k = r.randrange(9) if r.random() < self.risk else r.randrange(1, 4)
                 return "item %d of %s" % (k, r.choice(lists)), ATOM
+            if t == "text" and known and r.random() < 0.2:          # nearly every text of a law has a first character
+                return "item %d of %s" % (r.randrange(5) if r.random() < self.risk else 1, r.choice(known)), ATOM
             return (r.choice(known), ATOM) if known and r.random() < 0.7 else self.literal(t)
         return getattr(self, "some_" + t)(depth - 1)
 
@@ -175,7 +179,7 @@ class Law:
             return self.one("integer part", r.choice(("fix", "float")), depth)
         if k == 4:
             return self.at(POSTFIX, self.value(r.choice(("fix", "float")), depth)) + " rounded to an integer", POSTFIX
-        lists = [n for t in NUMBERS for n in self.names(("list", t))]
+        lists = [n for t in NUMBERS for n in self.names(("list", t))] + self.names("text")
         if k == 5 and lists:
             return "the length of " + r.choice(lists), ATOM
         return self.arithmetic("int", depth)
@@ -264,15 +268,43 @@ class Law:
             out.append(said + self.at(CAT, self.value(self.fitting(t), 1)))
         return name + listed(out)
 
+    def written(self, t):
+        """A value as it may stand in a row (SPEC §19.1)."""
+        r = self.r
+        if t == "text":
+            return '"%s"' % r.choice(TEXTS)
+        if t == "bool":
+            return r.choice(("true", "false"))
+        v = r.choice(("0", "1", "3", "40", "99999") if t == "int" else ("0.0", "0.5", "1.25", "0.1", "1000.0"))
+        return r.choice(("", "", "-", "- ")) + v
+
+    def rows(self):
+        """'v1, v2 and v3 of the rows (…) and (…)': the names are new, and seen by what the loop does."""
+        r = self.r
+        types = [self.pick(("int", self.decimals, "bool", "text")) for _ in range(r.randrange(1, 5))]
+        names = [self.give(t) for t in types]
+        group = [t if t in ("text", "bool") else "number" for t in types]
+
+        def row():
+            return "(%s)" % ", ".join((r.choice(("", "", "the ")) + n + ": " if group.count(g) > 1 or r.random() < 0.2
+                                       else "") + self.written(t) for n, t, g in zip(names, types, group))
+
+        def joined(parts):
+            return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + r.choice((" and ", ", ")) + parts[-1]
+        return joined(names) + " of the rows " + joined([row() for _ in range(r.randrange(1, 5))])
+
     def loop(self, label, depth):
-        """A For each: over two bounds or over a list, with a block or with one statement."""
-        r, elem = self.r, self.r.choice(NUMBERS + ("bool",))
-        lists = self.names(("list", elem))
+        """A For each: over two bounds, a list, the characters of a text or rows, with a block or one statement."""
+        r, elem = self.r, self.r.choice(NUMBERS + ("bool", "text"))
+        lists = self.names("text" if elem == "text" else ("list", elem))
         over = r.choice(lists) if lists and r.random() < 0.5 else None
         self.scopes.append({})
-        name = self.give("int" if over is None else elem)
-        head = "for each %s %s, " % (name, "in " + over if over is not None else "from %d to %d" % (
-            r.randrange(-1, 3), r.randrange(5)))
+        if over is None and r.random() < 0.4:
+            head = "for each %s, " % self.rows()
+        else:
+            name = self.give("int" if over is None else elem)
+            head = "for each %s %s, " % (name, "in " + over if over is not None else "from %d to %d" % (
+                r.randrange(-1, 3), r.randrange(5)))
         if depth and r.random() < 0.6:
             self.put(label, head + "do the following")
             self.block(label, depth)

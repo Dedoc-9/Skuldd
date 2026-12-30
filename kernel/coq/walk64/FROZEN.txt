@@ -1,0 +1,6 @@
+# FROZEN of walk64: its two statement files, with the sha256 that the owner computed: PC_W64_Contract.v on 2026-12-29, before the proof was written in this form; WALK64_Statement.v on 2026-12-30, after it.
+# On that day words of the head comment of WALK64_Statement.v were narrowed and no definition changed; its form of 2026-12-29 has the sha256 ab16dde0ffe8a96531b3cb6990425ab0ff35f0fd2a17e88dc6950790995b82ef.
+# A first form was frozen outside this tree (sha256 3a9bf512d225ac95fa668b46065fcf44ca360491e21dd8a47383384eec79e87b, 13bca3f00c2b99aaf987f1d9e4f80eaa0a0e4ee616085de19ab515e2bd6f7ce2) and proved there earlier on 2026-12-29;
+# docs/engineering/WALK64.md says what changed.
+a26816144029a03fcf2c3711d3423bf5572d72ce66bb4ae350dcec12383e649e  walk64/PC_W64_Contract.v
+ecf1d0403a20c477f79612f32ae93de74f3e7664b5845fd8d8f806ada5c3cac4  walk64/WALK64_Statement.v

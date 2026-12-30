@@ -1,0 +1,15 @@
+# Addendum to tools/ci/tests/PREDICTIONS-check_gate_log-repo.txt: the honest cases of the folders walk64 (gated in the
+# fifth form, tier noaxiom), sightline and onewall (gated in the fourth form, tier reals2, whose list holds two axioms),
+# which the test builds for every kernel/coq/<folder>/gate.json; it writes the consoles of the first in gate5.py's form.
+# test_check_gate_log.py reads it in the --repo-data mode only (PRED_REPO_ADDENDA); it names no case the other files
+# name. Written by the builder (the assistant, Opus 5.6) on 2026-12-29 (UTC); no line changes after it. A case whose
+# result differs from its line stays red and is explained.
+# Blind: written before any of these cases ran on a tree with the folders, its sha256 recorded outside the tree before
+# the first run. The prediction rests on the test's own header: its honest consoles hold the rows by construction, as
+# for raise32 in repo-21 and for mulhi128 in repo-22.
+h-repo-walk64 | none | honest console built from the tree: walk64
+h-repo-job-walk64 | none | the honest console as a job log: walk64
+h-repo-sightline | none | honest console built from the tree: sightline
+h-repo-job-sightline | none | the honest console as a job log: sightline
+h-repo-onewall | none | honest console built from the tree: onewall
+h-repo-job-onewall | none | the honest console as a job log: onewall

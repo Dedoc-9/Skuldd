@@ -1696,6 +1696,28 @@ impl Rt {
 
     // ---------------------------------------------------------- lists (Vec<i64>; floats as bits)
 
+    /// A text as its characters (RUNTIME-SPEC 4c). Every text is UTF-8, and a character ends where the next byte
+    /// continues none (10xxxxxx) or none is left.
+    pub fn t_count(t: &[u8]) -> i64 {
+        t.iter().filter(|b| (**b & 0xC0) != 0x80).count() as i64
+    }
+    /// The character that begins at the byte k, counted from 1; k is then the byte where it ends.
+    pub fn t_next(t: &[u8], k: &mut i64) -> Vec<u8> {
+        let a = (*k - 1) as usize;
+        let mut e = a + 1;
+        while e < t.len() && (t[e] & 0xC0) == 0x80 {
+            e += 1;
+        }
+        *k = e as i64;
+        t[a..e].to_vec()
+    }
+    pub fn t_char(&mut self, t: &[u8], k: i64, c: u32) -> Vec<u8> {
+        let mut begins = t.iter().enumerate().filter(|(_, b)| (**b & 0xC0) != 0x80).map(|(i, _)| i);
+        match if k < 1 { None } else { begins.nth((k - 1) as usize) } {
+            Some(a) => Rt::t_next(t, &mut (a as i64 + 1)),
+            None => self.refuse("INDEX-OUT-OF-RANGE", c),
+        }
+    }
     /// NEGATIVE-LENGTH; LIST-TOO-LONG above 2^24.
     pub fn l_new(&mut self, n: i64, fill: i64, c: u32) -> Vec<i64> {
         let len = self.or_refuse(orl_l_len(n), c);

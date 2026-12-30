@@ -1,0 +1,3716 @@
+{
+ "a-block": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "19.1 items 1, 3, 7"
+  ],
+  "ops": 15,
+  "output": "Tea: 480\nRye: 95\n",
+  "output_bytes": 17,
+  "output_sha256": "d18a2c7c3fcbc05bb67d042e4ea11a7f06ac9e714b8c0fc227489402f9545fa9",
+  "shown": [
+   "A 1 #0 = \"Tea\"",
+   "A 1 #1 = 2",
+   "A 1 #2 = 240",
+   "S 2 says Tea: 480",
+   "A 1 #0 = \"Rye\"",
+   "A 1 #1 = 1",
+   "A 1 #2 = 95",
+   "S 2 says Rye: 95"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000003546561"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    1,
+    "000000024900000000000000f0"
+   ],
+   [
+    "S",
+    2,
+    "5465613a203438300a"
+   ],
+   [
+    "A",
+    1,
+    "000000005400000003527965"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "0000000249000000000000005f"
+   ],
+   [
+    "S",
+    2,
+    "5279653a2039350a"
+   ]
+  ],
+  "what": "with a block, the second example of the section",
+  "work": "the loop 1; a row 3, Say 1, joined 2, times 1: 2 times 7. The values' events name the loop, the Say's its own clause."
+ },
+ "a-certificate": {
+  "basis": "\u00a719.1",
+  "claims": [
+   "claim 0 2 1 1 0 1 6"
+  ],
+  "events": 5,
+  "items": [
+   "19.1 item 7",
+   "\u00a77",
+   "point 41"
+  ],
+  "ops": 7,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 1 #1 = 1",
+   "A 1 #0 = -2",
+   "A 1 #1 = -2",
+   "C 2 claim 0 holds"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "0000000049fffffffffffffffe"
+   ],
+   [
+    "A",
+    1,
+    "0000000149fffffffffffffffe"
+   ],
+   [
+    "C",
+    2,
+    "0000000001"
+   ]
+  ],
+  "what": "a certificate that names the loop",
+  "work": "the loop 1; 1 and Let 1; 1, the negation 1 and Let 1: its cost counter is 6. The claim 1."
+ },
+ "a-fixed": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.1 items 1, 2, 4"
+  ],
+  "ops": 8,
+  "output": "2.50\n-0.25\n",
+  "output_bytes": 11,
+  "output_sha256": "9c56b54b4315d45169cbd56c673199374cf8f6db4c6a26204365241a49ae4bd6",
+  "shown": [
+   "A 1 #0 = 5/2 fixed",
+   "S 1 says 2.50",
+   "A 1 #0 = -1/4 fixed",
+   "S 1 says -0.25"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000580000000280000000"
+   ],
+   [
+    "S",
+    1,
+    "322e35300a"
+   ],
+   [
+    "A",
+    1,
+    "0000000058ffffffffc0000000"
+   ],
+   [
+    "S",
+    1,
+    "2d302e32350a"
+   ]
+  ],
+  "what": "fixed numbers; rows with a comma and no `and`",
+  "work": "the loop 1; 1, Say 1, the text 1; 1, the negation 1, Say 1, the text 1."
+ },
+ "a-floats": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "19.1 items 2, 4",
+   "point 19"
+  ],
+  "ops": 12,
+  "output": "-0.0 true\n2.5 false\n",
+  "output_bytes": 20,
+  "output_sha256": "1405b014925709641c342c3dd8469748567199ca2b2e0a6c768d43fce67091e4",
+  "shown": [
+   "A 2 #0 = -0.0 float",
+   "A 2 #1 = true",
+   "S 2 says -0.0 true",
+   "A 2 #0 = 2.5 float",
+   "A 2 #1 = false",
+   "S 2 says 2.5 false"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    2,
+    "00000000468000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "000000014201"
+   ],
+   [
+    "S",
+    2,
+    "2d302e3020747275650a"
+   ],
+   [
+    "A",
+    2,
+    "00000000464004000000000000"
+   ],
+   [
+    "A",
+    2,
+    "000000014200"
+   ],
+   [
+    "S",
+    2,
+    "322e352066616c73650a"
+   ]
+  ],
+  "what": "Floats, a zero with a minus, truth values in capitals",
+  "work": "the loop 1; 1 and the negation 1, 1, Say 1, joined 2: 6; then 1, 1, 1, 2: 5. The negation of 0.0 is -0.0 (\u00a78)."
+ },
+ "a-free-again": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "19.1 item 5",
+   "points 30, 31"
+  ],
+  "ops": 9,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 1 #1 = true",
+   "S 1 says 1",
+   "A 2 #2 = \"a\"",
+   "A 2 #3 = \"a\"",
+   "A 3 #4 = 5",
+   "A 4 #5 = 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "000000014201"
+   ],
+   [
+    "S",
+    1,
+    "310a"
+   ],
+   [
+    "A",
+    2,
+    "00000002540000000161"
+   ],
+   [
+    "A",
+    2,
+    "00000003540000000161"
+   ],
+   [
+    "A",
+    3,
+    "00000004490000000000000005"
+   ],
+   [
+    "A",
+    4,
+    "00000005490000000000000005"
+   ]
+  ],
+  "what": "the names behind the loop, and a Let as the statement",
+  "work": "1+2+1; 1+1+1; two Lets. The names are seen in the body only, so each may come again, with a number and a type of its own."
+ },
+ "a-must-fails": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 8,
+  "items": [
+   "19.1 item 7",
+   "point 36"
+  ],
+  "ops": 8,
+  "output": "0\n",
+  "output_bytes": 2,
+  "output_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "shown": [
+   "S 1 says 0",
+   "A 2 #0 = 1",
+   "A 2 #1 = true",
+   "M 2 must 0 holds",
+   "A 2 #0 = 2",
+   "A 2 #1 = false",
+   "M 2 must 0 fails",
+   "R 2 MUST-FAILED"
+  ],
+  "status": "REFUSED MUST-FAILED 2",
+  "trace": [
+   [
+    "S",
+    1,
+    "300a"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "000000014201"
+   ],
+   [
+    "M",
+    2,
+    "0000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "000000014200"
+   ],
+   [
+    "M",
+    2,
+    "0000000000"
+   ],
+   [
+    "R",
+    2,
+    "4d5553542d4641494c4544"
+   ]
+  ],
+  "what": "the statement refuses in the second row; the third does not come",
+  "work": "Say 1; the loop 1; two rows of 2 and must 1. Both values of the second row are stored before the body runs."
+ },
+ "a-name-in": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "19.1 item 1",
+   "point 4"
+  ],
+  "ops": 10,
+  "output": "1\n2\n12\n",
+  "output_bytes": 7,
+  "output_sha256": "c93a86f5087fbb4b4eec109571f6760d125ca4eb869d473301897b8b5acb69ee",
+  "shown": [
+   "A 1 #0 = 1",
+   "S 1 says 1",
+   "A 1 #0 = 2",
+   "S 1 says 2",
+   "A 2 #1 = 3",
+   "A 2 #2 = 4",
+   "S 2 says 12"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    1,
+    "310a"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    1,
+    "320a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "A",
+    2,
+    "00000002490000000000000004"
+   ],
+   [
+    "S",
+    2,
+    "31320a"
+   ]
+  ],
+  "what": "`in` as the first name, and as the second",
+  "work": "what follows the first name decides: `of`, and `and`. 1 and two rows of 1 and Say 1; 1, 2, Say 1, times 1."
+ },
+ "a-name-rows": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 11,
+  "items": [
+   "\u00a719, `rows` is no reserved word",
+   "points 2, 57"
+  ],
+  "ops": 17,
+  "output": "2\n8\n7\n7\n8\n",
+  "output_bytes": 10,
+  "output_sha256": "8c9ac33fe37f762e7462d6de6a0af5fadaafe573d54e45879e272eb3c08a20e6",
+  "shown": [
+   "A 1 #0 = 2",
+   "S 1 says 2",
+   "A 2 #1 = [7, 8]",
+   "A 3 #2 = 2",
+   "S 3 says 8",
+   "A 3 #2 = 1",
+   "S 3 says 7",
+   "A 4 #3 = 7",
+   "S 4 says 7",
+   "A 4 #3 = 8",
+   "S 4 says 8"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    1,
+    "320a"
+   ],
+   [
+    "A",
+    2,
+    "000000014c490000000200000000000000070000000000000008"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000002"
+   ],
+   [
+    "S",
+    3,
+    "380a"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000001"
+   ],
+   [
+    "S",
+    3,
+    "370a"
+   ],
+   [
+    "A",
+    4,
+    "00000003490000000000000007"
+   ],
+   [
+    "S",
+    4,
+    "370a"
+   ],
+   [
+    "A",
+    4,
+    "00000003490000000000000008"
+   ],
+   [
+    "S",
+    4,
+    "380a"
+   ]
+  ],
+  "what": "`rows` as a name in the head, then as a list",
+  "work": "\u00a71 1+1+1; \u00a72 Let 1, the list 1; \u00a73 1 and two rows of 1, Say 1, item 1; \u00a74 1 and two items of 1 and Say 1: 3+2+7+5."
+ },
+ "a-names-may-stand": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "19.1 item 3",
+   "point 17"
+  ],
+  "ops": 9,
+  "output": "Mo9\nTu14\n",
+  "output_bytes": 9,
+  "output_sha256": "5ca209e4a2e4b02beccad27f24ccbb138704ac52c92ffeaff8cfa6cebb515c46",
+  "shown": [
+   "A 1 #0 = \"Mo\"",
+   "A 1 #1 = 9",
+   "S 1 says Mo9",
+   "A 1 #0 = \"Tu\"",
+   "A 1 #1 = 14",
+   "S 1 says Tu14"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000024d6f"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000009"
+   ],
+   [
+    "S",
+    1,
+    "4d6f390a"
+   ],
+   [
+    "A",
+    1,
+    "0000000054000000025475"
+   ],
+   [
+    "A",
+    1,
+    "0000000149000000000000000e"
+   ],
+   [
+    "S",
+    1,
+    "547531340a"
+   ]
+  ],
+  "what": "names that need not stand, one in each row",
+  "work": "the loop 1; a row 2, Say 1, joined 1. A name in a row counts nothing and leaves no event."
+ },
+ "a-nested": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 16,
+  "items": [
+   "19.1 items 5, 7",
+   "18.1 item 2",
+   "points 31, 35"
+  ],
+  "ops": 34,
+  "output": "p11\np21\nq12\nq22\ntrue\n",
+  "output_bytes": 21,
+  "output_sha256": "bae3034fbb802c962f94ded574540d8b77ae4f3544416412cc5f105dcd121917",
+  "shown": [
+   "A 5 #3 = 7",
+   "A 6 #4 = 7",
+   "A 2 #0 = 1",
+   "A 2 #1 = \"p\"",
+   "A 3 #2 = 10",
+   "S 3 says p11",
+   "A 3 #2 = 20",
+   "S 3 says p21",
+   "A 2 #0 = 2",
+   "A 2 #1 = \"q\"",
+   "A 3 #2 = 10",
+   "S 3 says q12",
+   "A 3 #2 = 20",
+   "S 3 says q22",
+   "A 10 #5 = true",
+   "S 10 says true"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    5,
+    "00000003490000000000000007"
+   ],
+   [
+    "A",
+    6,
+    "00000004490000000000000007"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000170"
+   ],
+   [
+    "A",
+    3,
+    "0000000249000000000000000a"
+   ],
+   [
+    "S",
+    3,
+    "7031310a"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000014"
+   ],
+   [
+    "S",
+    3,
+    "7032310a"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000171"
+   ],
+   [
+    "A",
+    3,
+    "0000000249000000000000000a"
+   ],
+   [
+    "S",
+    3,
+    "7131320a"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000014"
+   ],
+   [
+    "S",
+    3,
+    "7132320a"
+   ],
+   [
+    "A",
+    10,
+    "000000054201"
+   ],
+   [
+    "S",
+    10,
+    "747275650a"
+   ]
+  ],
+  "what": "in a procedure, one in another, in an If, in an Otherwise",
+  "work": "\u00a72's arm 1, the loop 1, its value 1, Let 1, the arm 1, the comparison 1, the call 1: 7. In the procedure: 1; a row 2, the inner loop 1, two rows of 1, Say 1, joined 1, plus 1: 11; twice: 23. \u00a73's arm 1; \u00a74.1 1, 1, Say 1. Numbers: a 0, s 1, b 2 in the procedure, a 3, d 4, z 5."
+ },
+ "a-nesting-16": {
+  "basis": "\u00a719.1, \u00a712",
+  "claims": [],
+  "events": 17,
+  "items": [
+   "19.1 item 6",
+   "\u00a712",
+   "point 39"
+  ],
+  "ops": 33,
+  "output": "1\n",
+  "output_bytes": 2,
+  "output_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 2 #1 = 1",
+   "A 3 #2 = 1",
+   "A 4 #3 = 1",
+   "A 5 #4 = 1",
+   "A 6 #5 = 1",
+   "A 7 #6 = 1",
+   "A 8 #7 = 1",
+   "A 9 #8 = 1",
+   "A 10 #9 = 1",
+   "A 11 #10 = 1",
+   "A 12 #11 = 1",
+   "A 13 #12 = 1",
+   "A 14 #13 = 1",
+   "A 15 #14 = 1",
+   "A 16 #15 = 1",
+   "S 16 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    3,
+    "00000002490000000000000001"
+   ],
+   [
+    "A",
+    4,
+    "00000003490000000000000001"
+   ],
+   [
+    "A",
+    5,
+    "00000004490000000000000001"
+   ],
+   [
+    "A",
+    6,
+    "00000005490000000000000001"
+   ],
+   [
+    "A",
+    7,
+    "00000006490000000000000001"
+   ],
+   [
+    "A",
+    8,
+    "00000007490000000000000001"
+   ],
+   [
+    "A",
+    9,
+    "00000008490000000000000001"
+   ],
+   [
+    "A",
+    10,
+    "00000009490000000000000001"
+   ],
+   [
+    "A",
+    11,
+    "0000000a490000000000000001"
+   ],
+   [
+    "A",
+    12,
+    "0000000b490000000000000001"
+   ],
+   [
+    "A",
+    13,
+    "0000000c490000000000000001"
+   ],
+   [
+    "A",
+    14,
+    "0000000d490000000000000001"
+   ],
+   [
+    "A",
+    15,
+    "0000000e490000000000000001"
+   ],
+   [
+    "A",
+    16,
+    "0000000f490000000000000001"
+   ],
+   [
+    "S",
+    16,
+    "310a"
+   ]
+  ],
+  "what": "the form as the sixteenth loop",
+  "work": "16 loops of one turn, 2 each, and Say 1. Sixteen are allowed."
+ },
+ "a-one-name": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.1 items 2, 7",
+   "points 32, 33"
+  ],
+  "ops": 6,
+  "output": "3\n-3\n",
+  "output_bytes": 5,
+  "output_sha256": "030bedeb7c17fec57cf29cec13181387b70aeadf0686e2edc97988f5314da6c2",
+  "shown": [
+   "A 1 #0 = 3",
+   "S 1 says 3",
+   "A 1 #0 = -3",
+   "S 1 says -3"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000003"
+   ],
+   [
+    "S",
+    1,
+    "330a"
+   ],
+   [
+    "A",
+    1,
+    "0000000049fffffffffffffffd"
+   ],
+   [
+    "S",
+    1,
+    "2d330a"
+   ]
+  ],
+  "what": "one name, one value with a minus",
+  "work": "the loop 1; 1 and Say 1; 1, the negation 1 and Say 1."
+ },
+ "a-plain": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 9,
+  "items": [
+   "19.1 items 1, 5, 7"
+  ],
+  "ops": 16,
+  "output": "Mo 9\nTu 14\nWe 9\n",
+  "output_bytes": 16,
+  "output_sha256": "a4384b27931148ad4d83061ba43365bde93bb634868176bce3bb19fa28fa9145",
+  "shown": [
+   "A 1 #0 = \"Mo\"",
+   "A 1 #1 = 9",
+   "S 1 says Mo 9",
+   "A 1 #0 = \"Tu\"",
+   "A 1 #1 = 14",
+   "S 1 says Tu 14",
+   "A 1 #0 = \"We\"",
+   "A 1 #1 = 9",
+   "S 1 says We 9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000024d6f"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000009"
+   ],
+   [
+    "S",
+    1,
+    "4d6f20390a"
+   ],
+   [
+    "A",
+    1,
+    "0000000054000000025475"
+   ],
+   [
+    "A",
+    1,
+    "0000000149000000000000000e"
+   ],
+   [
+    "S",
+    1,
+    "54752031340a"
+   ],
+   [
+    "A",
+    1,
+    "0000000054000000025765"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000009"
+   ],
+   [
+    "S",
+    1,
+    "576520390a"
+   ]
+  ],
+  "what": "the plain case, the first example of the section",
+  "work": "the loop 1; a row two values of 1, Say 1, three parts joined 2: 3 times 5. Nothing for the row itself. Numbers: day 0, hour 1."
+ },
+ "a-premise": {
+  "basis": "\u00a719.1, \u00a711",
+  "claims": [
+   "claim 0 1 1 1 0 0 0",
+   "claim 1 2 2 2 2 0 0",
+   "claim 2 4 1 1 1 0 0",
+   "claim 3 5 1 1 0 0 0"
+  ],
+  "events": 8,
+  "items": [
+   "19.1 item 9",
+   "\u00a711 item 32",
+   "point 40"
+  ],
+  "ops": 13,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "C 1 claim 0 holds",
+   "A 2 #0 = 1",
+   "C 2 claim 1 holds",
+   "A 2 #0 = 2",
+   "C 2 claim 1 holds",
+   "A 3 #1 = 5",
+   "C 4 claim 2 holds",
+   "C 5 claim 3 holds"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "C",
+    1,
+    "0000000001"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000001"
+   ],
+   [
+    "C",
+    2,
+    "0000000101"
+   ],
+   [
+    "A",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "C",
+    2,
+    "0000000101"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000005"
+   ],
+   [
+    "C",
+    4,
+    "0000000201"
+   ],
+   [
+    "C",
+    5,
+    "0000000301"
+   ]
+  ],
+  "what": "premises that name loops over rows, from before, from behind and from inside",
+  "work": "the claim 1; the loop 1, two rows of 1, claim 1, comparison 1; the loop 1, 1, claim 1, comparison 1; the claim 1: 1+7+4+1. A premise may stand behind the claim or be the claim's own clause (item 32), and item 9 sets no condition on it."
+ },
+ "a-same-value": {
+  "added": "a plant that writes an event only where the value changes was missed",
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.1 item 7"
+  ],
+  "ops": 5,
+  "output": "1\n1\n",
+  "output_bytes": 4,
+  "output_sha256": "ad0fadf63cc7cd779ce475e345bf4063565b63a3c2efef1eebc89790aaa6acba",
+  "shown": [
+   "A 1 #0 = 1",
+   "S 1 says 1",
+   "A 1 #0 = 1",
+   "S 1 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    1,
+    "310a"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    1,
+    "310a"
+   ]
+  ],
+  "what": "the same value in two rows, one after the other",
+  "work": "the loop 1; two rows of 1 and Say 1. Each value is stored and leaves its event, the second 1 too."
+ },
+ "a-spaces": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "19.1 items 1, 2",
+   "\u00a72",
+   "points 5, 10"
+  ],
+  "ops": 10,
+  "output": "-3a\n4c\n",
+  "output_bytes": 7,
+  "output_sha256": "ce8d924e41fba1fd6e9b0816c09eaffc4cd9583ef3abcb442f0863c81a5ec87e",
+  "shown": [
+   "A 1 #0 = -3",
+   "A 1 #1 = \"a\"",
+   "S 1 says -3a",
+   "A 1 #0 = 4",
+   "A 1 #1 = \"c\"",
+   "S 1 says 4c"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000049fffffffffffffffd"
+   ],
+   [
+    "A",
+    1,
+    "00000001540000000161"
+   ],
+   [
+    "S",
+    1,
+    "2d33610a"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000004"
+   ],
+   [
+    "A",
+    1,
+    "00000001540000000163"
+   ],
+   [
+    "S",
+    1,
+    "34630a"
+   ]
+  ],
+  "what": "no blanks where none are needed, and some where they do nothing; commas only, in the head and between the rows",
+  "work": "the loop 1; 1, the negation 1, 1, Say 1, joined 1: 5; 1, 1, 1, 1: 4. The comma behind the second row begins the body, since no `(` follows."
+ },
+ "a-texts": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.1 item 2",
+   "\u00a72"
+  ],
+  "ops": 5,
+  "output": "(1), (2) and (3)\nsay \"x\"\n",
+  "output_bytes": 25,
+  "output_sha256": "20ab4749f3ed8e0bb01c312aa47b05d43d71acceee3b97d01e4467ad4b83b22e",
+  "shown": [
+   "A 1 #0 = \"(1), (2) and (3)\"",
+   "S 1 says (1), (2) and (3)",
+   "A 1 #0 = \"say \"x\"\"",
+   "S 1 says say \"x\""
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000102831292c2028322920616e6420283329"
+   ],
+   [
+    "S",
+    1,
+    "2831292c2028322920616e64202833290a"
+   ],
+   [
+    "A",
+    1,
+    "00000000540000000773617920227822"
+   ],
+   [
+    "S",
+    1,
+    "736179202278220a"
+   ]
+  ],
+  "what": "texts that look like rows, and a doubled quote",
+  "work": "the loop 1; a row 1 and Say 1. A text is one token."
+ },
+ "a-tree-62": {
+  "basis": "\u00a719.1, \u00a713",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.1 item 8",
+   "point 37"
+  ],
+  "ops": 64,
+  "output": "62\n",
+  "output_bytes": 3,
+  "output_sha256": "606b7d0891b4db74edb21c241c302f298bf6ca4a6158deca6b58c15c950ab5f2",
+  "shown": [
+   "A 1 #0 = 1",
+   "S 1 says 62"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "S",
+    1,
+    "36320a"
+   ]
+  ],
+  "what": "a statement whose expression is 62 levels deep",
+  "work": "the loop is level 1, S 2, the 62 terms 62 more: 64, allowed. The loop 1, the value 1, Say 1, 61 additions."
+ },
+ "a-words": {
+  "basis": "\u00a719.1",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.1 items 1, 3",
+   "\u00a72",
+   "points 2, 3, 5"
+  ],
+  "ops": 7,
+  "output": "6\n",
+  "output_bytes": 2,
+  "output_sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 1 #1 = 2",
+   "A 1 #2 = 3",
+   "S 1 says 6"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    1,
+    "00000002490000000000000003"
+   ],
+   [
+    "S",
+    1,
+    "360a"
+   ]
+  ],
+  "what": "every word of the form in other capitals, `the` before the names",
+  "work": "the loop 1, three values, Say 1, plus 2. `rows` is read in either case, a name as it is spelled."
+ },
+ "b-children": {
+  "basis": "\u00a719.1, \u00a713",
+  "items": [
+   "19.1 item 1",
+   "point 22"
+  ],
+  "refused": "UNEXPECTED-CHILDREN",
+  "what": "a clause below the loop with a statement",
+  "work": "\"and the second none\": phase 4."
+ },
+ "b-comma-and-head": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 grammar",
+   "point 5"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comma in front of the `and` of the head",
+  "work": "`X (\",\" X)* [\"and\" X]`."
+ },
+ "b-comma-and-rows": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 grammar",
+   "19.3",
+   "point 6"
+  ],
+  "refused": "SYNTAX",
+  "what": "a comma in front of the `and` between rows",
+  "work": "19.3: \"never in front of `and`\"."
+ },
+ "b-date": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "refused": "SYNTAX",
+  "what": "a date",
+  "work": "one token is a value; elsewhere this is 2026 less 12 less 29."
+ },
+ "b-deep-parentheses": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 2",
+   "point 11"
+  ],
+  "refused": "SYNTAX",
+  "what": "a value in 25 more pairs of parentheses",
+  "work": "\"no parentheses stand there\": the second `(` is the fault, read from left to right, however many follow. No expression begins here, so nothing is counted towards EXPRESSION-DEPTH."
+ },
+ "b-empty-block": {
+  "basis": "\u00a719.1, \u00a713",
+  "items": [
+   "19.1 item 1",
+   "point 22"
+  ],
+  "refused": "EMPTY-BLOCK",
+  "what": "`do the following` with nothing below, and a row that is too long",
+  "work": "the first form must have children; that is phase 4, before the rows are looked at."
+ },
+ "b-empty-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 grammar",
+   "point 9"
+  ],
+  "refused": "SYNTAX",
+  "what": "a row with nothing in it",
+  "work": "R has one value at least. Not VALUE-COUNT: the text does not parse."
+ },
+ "b-label-reserved": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 grammar",
+   "point 12"
+  ],
+  "refused": "SYNTAX",
+  "what": "a reserved word before the `:`",
+  "work": "X is an identifier, so this is no name of a value: phase 3, not VALUE-NAME."
+ },
+ "b-minus-text": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "refused": "SYNTAX",
+  "what": "a minus before a text",
+  "work": "the `-` belongs to a number. SYNTAX and not TYPE, for the text has no such form."
+ },
+ "b-name-in-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "refused": "SYNTAX",
+  "what": "a variable as a value",
+  "work": "no name stands there. Not UNDECLARED, not a value read from y."
+ },
+ "b-no-parentheses": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 1",
+   "point 9"
+  ],
+  "refused": "SYNTAX",
+  "what": "values without parentheses",
+  "work": "a row stands in parentheses, also with one value."
+ },
+ "b-no-the": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 1"
+  ],
+  "refused": "SYNTAX",
+  "what": "`of rows` without `the`",
+  "work": "the head goes on to `of the rows`."
+ },
+ "b-row-behind-and": {
+  "alt": "item 1 to the letter: \"A comma behind a row goes on to the next row if `(` follows it\". Then three rows: 1, and each 1 and Say 1.",
+  "alt_expect": {
+   "claims": [],
+   "events": 6,
+   "ops": 7,
+   "output": "1\n2\n3\n",
+   "output_bytes": 6,
+   "output_sha256": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+   "shown": [
+    "A 1 #0 = 1",
+    "S 1 says 1",
+    "A 1 #0 = 2",
+    "S 1 says 2",
+    "A 1 #0 = 3",
+    "S 1 says 3"
+   ],
+   "status": "COMPLETED",
+   "trace": [
+    [
+     "A",
+     1,
+     "00000000490000000000000001"
+    ],
+    [
+     "S",
+     1,
+     "310a"
+    ],
+    [
+     "A",
+     1,
+     "00000000490000000000000002"
+    ],
+    [
+     "S",
+     1,
+     "320a"
+    ],
+    [
+     "A",
+     1,
+     "00000000490000000000000003"
+    ],
+    [
+     "S",
+     1,
+     "330a"
+    ]
+   ]
+  },
+  "alt_key": "rows-after-and",
+  "basis": "twin reading",
+  "items": [
+   "19.1 item 1",
+   "19.1 grammar",
+   "point 7"
+  ],
+  "refused": "SYNTAX",
+  "what": "one more row behind the row that `and` brought",
+  "work": "the grammar has the body there and nothing else; S begins with no `(`."
+ },
+ "b-two-ands-rows": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 grammar",
+   "point 6"
+  ],
+  "refused": "SYNTAX",
+  "what": "two `and` between rows",
+  "work": "`[\"and\" R]` stands once."
+ },
+ "b-two-minuses": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "refused": "SYNTAX",
+  "what": "two minuses",
+  "work": "with or without one `-`."
+ },
+ "b-two-names-from": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 1",
+   "point 4"
+  ],
+  "refused": "SYNTAX",
+  "what": "two names with bounds",
+  "work": "`from` stands behind the first name only."
+ },
+ "b-two-names-in": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 1",
+   "19.3",
+   "point 4"
+  ],
+  "refused": "SYNTAX",
+  "what": "two names over a list",
+  "work": "a list gives one name (19.3)."
+ },
+ "b-unknown-procedure": {
+  "basis": "\u00a719.1, \u00a713",
+  "items": [
+   "19.1 item 1",
+   "\u00a713",
+   "point 22"
+  ],
+  "refused": "UNKNOWN-PROCEDURE",
+  "what": "an unknown procedure as the statement, behind a row that is too long",
+  "work": "UNKNOWN-PROCEDURE is phase 3, over S too; VALUE-COUNT is phase 6."
+ },
+ "c-behind": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 5",
+   "point 30"
+  ],
+  "refused": "UNDECLARED",
+  "what": "the name behind the loop",
+  "work": "seen in the body only."
+ },
+ "c-count": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "19.3"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "two values for one name",
+  "work": "that is one row with two values (19.3)."
+ },
+ "c-count-before-names": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "one value too few, and a wrong name",
+  "work": "first how many values stand there, then their names."
+ },
+ "c-count-second-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6"
+  ],
+  "refused": "VALUE-COUNT",
+  "what": "too few values in the second row",
+  "work": "each row has as many values as there are names."
+ },
+ "c-decimals-behind": {
+  "basis": "\u00a73",
+  "items": [
+   "\u00a73",
+   "point 20"
+  ],
+  "refused": "DECIMALS-PLACE",
+  "what": "`Decimals are floats` behind a row with a decimal",
+  "work": "it stands before any decimal literal, and the 1.5 is one."
+ },
+ "c-group-by-place": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 items 3, 6",
+   "point 15"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "a text without a name where the first row has the first of two numbers",
+  "work": "a is in the group of numbers, so its value is named in every row; the names come before the types."
+ },
+ "c-group-first-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 15"
+  ],
+  "refused": "TYPE",
+  "what": "a second number that only the second row has",
+  "work": "the groups come from the first row: a is a number, b a text, so no name is asked for. The 3 is no text."
+ },
+ "c-let-in-body": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 5",
+   "point 30"
+  ],
+  "refused": "REDECLARED",
+  "what": "the statement declares the name",
+  "work": "the name is visible in the body."
+ },
+ "c-name-before-next-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "no names in the first row, a value missing in the second",
+  "work": "the first row is checked whole."
+ },
+ "c-name-before-range": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "a number too large, and no names",
+  "work": "the names of all values, then the values."
+ },
+ "c-name-capitals": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "\u00a714 item 11",
+   "point 17"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "the name in other capitals",
+  "work": "compared as spelled."
+ },
+ "c-name-later-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 15"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "names in the first row only",
+  "work": "\"every row names each value of that group\"."
+ },
+ "c-name-numbers": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 14"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "a whole and a fixed number without names",
+  "work": "both are numbers: one group of two."
+ },
+ "c-name-one-of-two": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 16"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "one of two texts named",
+  "work": "each value of the group is named."
+ },
+ "c-name-order": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 17"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "the right names in the wrong order",
+  "work": "X is the name at that place; a name does not move a value."
+ },
+ "c-name-truths": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 14"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "two truth values without names",
+  "work": "a and b are one group; n is alone in its own."
+ },
+ "c-name-wrong": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 3",
+   "point 17"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "another name than the one at that place",
+  "work": "\"another name is VALUE-NAME\"."
+ },
+ "c-names-before-values": {
+  "added": "a plant that asks for each name just before its value was missed: in c-name-before-range the first value lacks its name, too",
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "VALUE-NAME",
+  "what": "a number too large with its name, and behind it a number without",
+  "work": "the names of all values of a row come before its first value."
+ },
+ "c-nesting-17": {
+  "basis": "\u00a719.1, \u00a712",
+  "items": [
+   "19.1 item 6",
+   "\u00a712",
+   "point 39"
+  ],
+  "refused": "LOOP-NESTING",
+  "what": "the seventeenth loop, with a name that is visible; the first of the sixteen round it goes over rows too",
+  "work": "the loop's place comes before its names; and a loop over rows counts for those inside it."
+ },
+ "c-premise-bounds": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 9",
+   "point 40"
+  ],
+  "refused": "PREMISE-TARGET",
+  "what": "a premise that names a loop with bounds",
+  "work": "it stays PREMISE-TARGET."
+ },
+ "c-range-before-later-names": {
+  "added": "a plant that asks for the names of all rows first was missed",
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "a number too large in the first row, no names in the second",
+  "work": "the first row is checked whole, its values too, before the second row's names."
+ },
+ "c-range-before-next-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "a number too large in the first row, a value too many in the second",
+  "work": "all checks of a row come before the next row."
+ },
+ "c-range-before-type": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 24"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "a number too large where a text is asked for",
+  "work": "each with its own check and then its type."
+ },
+ "c-range-minus": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "\u00a711 item 36",
+   "point 21"
+  ],
+  "refused": "LITERAL-RANGE",
+  "what": "the least whole number written out",
+  "work": "the number behind the `-` is 2^63, one too large."
+ },
+ "c-read-only": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 5",
+   "point 28"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "the statement increases the name",
+  "work": "as a counter is."
+ },
+ "c-redeclared-before-rows": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 items 5, 6",
+   "point 26"
+  ],
+  "refused": "REDECLARED",
+  "what": "a name that is visible, and a row that is too long",
+  "work": "the names, then the rows: not as in the loops of \u00a73 and 18.2, whose names come last."
+ },
+ "c-redeclared-rule": {
+  "basis": "\u00a719.1, \u00a711",
+  "items": [
+   "19.1 item 5",
+   "\u00a711 item 47",
+   "point 29"
+  ],
+  "refused": "REDECLARED",
+  "what": "the name of a rule that is defined later",
+  "work": "rules are collected first, wherever they are defined."
+ },
+ "c-redeclared-twice": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 5",
+   "point 29"
+  ],
+  "refused": "REDECLARED",
+  "what": "one name twice in the head",
+  "work": "\"also where it stands twice in the head\"."
+ },
+ "c-rows-before-body": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "TYPE",
+  "what": "a wrong type in a row, and an unknown name in the statement",
+  "work": "S comes last."
+ },
+ "c-tree-63": {
+  "basis": "\u00a719.1, \u00a713",
+  "items": [
+   "19.1 item 8",
+   "point 37"
+  ],
+  "refused": "EXPRESSION-DEPTH",
+  "what": "a statement whose expression is 63 levels deep",
+  "work": "the loop 1, S 2, 63 more: 65."
+ },
+ "c-type": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 4",
+   "19.3",
+   "point 19"
+  ],
+  "refused": "TYPE",
+  "what": "a fixed number under a whole one",
+  "work": "nothing is promoted."
+ },
+ "c-type-before-next-row": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "refused": "TYPE",
+  "what": "a wrong type in the second row, a value too many in the third",
+  "work": "the types of a row, too, come before the next row."
+ },
+ "c-type-before-next-value": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 6",
+   "point 24"
+  ],
+  "refused": "TYPE",
+  "what": "a wrong type, and behind it a number too large",
+  "work": "the first value is done, its type included, before the second."
+ },
+ "c-type-floats": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 4",
+   "19.3",
+   "point 19"
+  ],
+  "refused": "TYPE",
+  "what": "the same after `Decimals are floats`",
+  "work": "19.3: \"That holds after `Decimals are floats.` too.\""
+ },
+ "c-type-other-way": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 4",
+   "point 19"
+  ],
+  "refused": "TYPE",
+  "what": "a whole number under a fixed one",
+  "work": "nor here, though a fixed variable would take a 1."
+ },
+ "d-append": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "refused": "TYPE",
+  "what": "a text appended to a text",
+  "work": "a text is built with `followed by`."
+ },
+ "d-append-order": {
+  "basis": "\u00a719.2, \u00a713",
+  "items": [
+   "19.2 item 5",
+   "\u00a713",
+   "point 50"
+  ],
+  "refused": "UNDECLARED",
+  "what": "an unknown name appended to a text",
+  "work": "E, then T."
+ },
+ "d-certificate": {
+  "basis": "\u00a719.2",
+  "claims": [
+   "claim 0 3 1 1 2 2 5"
+  ],
+  "events": 6,
+  "items": [
+   "19.2 item 7",
+   "\u00a77"
+  ],
+  "ops": 9,
+  "output": "a\n\u00e9\n",
+  "output_bytes": 5,
+  "output_sha256": "3b8e79201784bc682391208841e1a8828ef127e472db56268550ec614ae629b8",
+  "shown": [
+   "A 1 #0 = \"a\u00e9\"",
+   "A 2 #1 = \"a\"",
+   "S 2 says a",
+   "A 2 #1 = \"\u00e9\"",
+   "S 2 says \u00e9",
+   "C 3 claim 0 holds"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000540000000361c3a9"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000161"
+   ],
+   [
+    "S",
+    2,
+    "610a"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000002c3a9"
+   ],
+   [
+    "S",
+    2,
+    "c3a90a"
+   ],
+   [
+    "C",
+    3,
+    "0000000001"
+   ]
+  ],
+  "what": "the cost of a loop over a text",
+  "work": "Let 1; the loop 1, two characters of 1 and Say 1: 5; the claim 1, length 1, comparison 1, so its own cost is 2."
+ },
+ "d-digit-no-number": {
+  "basis": "\u00a719.3",
+  "items": [
+   "19.3",
+   "point 54"
+  ],
+  "refused": "TYPE",
+  "what": "a digit of a text compared with a number",
+  "work": "a digit in a text is a text."
+ },
+ "d-increase-item": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "refused": "TYPE",
+  "what": "an item of a text increased",
+  "work": "it stays TYPE."
+ },
+ "d-item": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 9,
+  "items": [
+   "19.2 item 3",
+   "point 43"
+  ],
+  "ops": 14,
+  "output": "n\n\u00e9\n\u20ac\n\ud83d\ude00\n",
+  "output_bytes": 14,
+  "output_sha256": "07fd8db849db12fb1ed80b8b96d5660f84e1b3f810284dd3e98574905a55f331",
+  "shown": [
+   "A 1 #0 = \"n\u00e9\u20ac\ud83d\ude00\"",
+   "A 2 #1 = 1",
+   "S 2 says n",
+   "A 2 #1 = 2",
+   "S 2 says \u00e9",
+   "A 2 #1 = 3",
+   "S 2 says \u20ac",
+   "A 2 #1 = 4",
+   "S 2 says \ud83d\ude00"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000540000000a6ec3a9e282acf09f9880"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "6e0a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "c3a90a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "S",
+    2,
+    "e282ac0a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000004"
+   ],
+   [
+    "S",
+    2,
+    "f09f98800a"
+   ]
+  ],
+  "what": "characters of one to four bytes by their numbers",
+  "work": "Let 1; For 1, four turns of 1, Say 1, item 1."
+ },
+ "d-item-is-a-text": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "19.2 item 3",
+   "19.3",
+   "point 54"
+  ],
+  "ops": 8,
+  "output": "true\n03\n",
+  "output_bytes": 8,
+  "output_sha256": "0d3043f638cb7ca2d93cee5ecef746c44e1e9b7d6e39085398be8d0e8609f521",
+  "shown": [
+   "A 1 #0 = \"305\"",
+   "S 2 says true",
+   "S 3 says 03"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000003333035"
+   ],
+   [
+    "S",
+    2,
+    "747275650a"
+   ],
+   [
+    "S",
+    3,
+    "30330a"
+   ]
+  ],
+  "what": "characters compared and joined",
+  "work": "Let 1; Say 1, item 1, comparison 1; Say 1, two items, joined 1."
+ },
+ "d-item-last": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "19.2 item 3",
+   "\u00a74",
+   "point 46"
+  ],
+  "ops": 8,
+  "output": "\u20ac\n\u00e9\n",
+  "output_bytes": 7,
+  "output_sha256": "5fbf4fe2aa5066bbf8c939cd1bac8b0267ae1cbe2c4bb32b86a6e2d1db340473",
+  "shown": [
+   "A 1 #0 = \"n\u00e9\u20ac\"",
+   "S 2 says \u20ac",
+   "S 3 says \u00e9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000066ec3a9e282ac"
+   ],
+   [
+    "S",
+    2,
+    "e282ac0a"
+   ],
+   [
+    "S",
+    3,
+    "c3a90a"
+   ]
+  ],
+  "what": "the last character, and the one before it",
+  "work": "Let 1; Say 1, length 1, item 1; Say 1, length 1, minus 1, item 1."
+ },
+ "d-item-negative": {
+  "added": "the second reading of \u00a719: many languages take the last one here, and no case showed it",
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.2 item 3",
+   "point 47"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = \"ab\"",
+   "R 2 INDEX-OUT-OF-RANGE"
+  ],
+  "status": "REFUSED INDEX-OUT-OF-RANGE 2",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000026162"
+   ],
+   [
+    "R",
+    2,
+    "494e4445582d4f55542d4f462d52414e4745"
+   ]
+  ],
+  "what": "a number below 1",
+  "work": "nothing is counted from the end. Let 1; Say 1, the negation 1, item 1."
+ },
+ "d-item-order": {
+  "basis": "\u00a719.2, \u00a713",
+  "items": [
+   "19.2 item 7",
+   "\u00a713",
+   "point 50"
+  ],
+  "refused": "UNDECLARED",
+  "what": "an unknown name as the number, and no text",
+  "work": "I, then T."
+ },
+ "d-item-too-far": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "19.2 item 3",
+   "point 47"
+  ],
+  "ops": 4,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = \"n\u00e9\"",
+   "A 2 #1 = 3",
+   "R 3 INDEX-OUT-OF-RANGE"
+  ],
+  "status": "REFUSED INDEX-OUT-OF-RANGE 3",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000036ec3a9"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000003"
+   ],
+   [
+    "R",
+    3,
+    "494e4445582d4f55542d4f462d52414e4745"
+   ]
+  ],
+  "what": "a number between the characters and the bytes",
+  "work": "two characters in three bytes. Two Lets, Say 1, item 1: the refused one is counted."
+ },
+ "d-item-zero": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.2 item 3",
+   "point 47"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "A 1 #0 = \"ab\"",
+   "R 2 INDEX-OUT-OF-RANGE"
+  ],
+  "status": "REFUSED INDEX-OUT-OF-RANGE 2",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000026162"
+   ],
+   [
+    "R",
+    2,
+    "494e4445582d4f55542d4f462d52414e4745"
+   ]
+  ],
+  "what": "item 0",
+  "work": "the first character is item 1. Let 1, Say 1, item 1."
+ },
+ "d-joined": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.2 item 1",
+   "point 42"
+  ],
+  "ops": 4,
+  "output": "2\n",
+  "output_bytes": 2,
+  "output_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+  "shown": [
+   "A 1 #0 = \"e\u0301\"",
+   "S 2 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000540000000365cc81"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ]
+  ],
+  "what": "a letter joined to an accent",
+  "work": "nothing is composed: two characters. Let 1, joined 1; Say 1, length 1."
+ },
+ "d-length": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "19.2 items 1, 2",
+   "point 42"
+  ],
+  "ops": 12,
+  "output": "[3, 3, 2, 3, 0]\n",
+  "output_bytes": 16,
+  "output_sha256": "d7b2a44785d814cc4bdb48f277d14cf54b6ec0c5ef9939c72a137d059c365027",
+  "shown": [
+   "A 1 #0 = \"Tea\"",
+   "A 2 #1 = \"\u00a2 5\"",
+   "A 3 #2 = \"n\u00e9\"",
+   "A 4 #3 = \"ne\u0301\"",
+   "A 5 #4 = \"\"",
+   "S 6 says [3, 3, 2, 3, 0]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000003546561"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000004c2a22035"
+   ],
+   [
+    "A",
+    3,
+    "0000000254000000036ec3a9"
+   ],
+   [
+    "A",
+    4,
+    "0000000354000000046e65cc81"
+   ],
+   [
+    "A",
+    5,
+    "000000045400000000"
+   ],
+   [
+    "S",
+    6,
+    "5b332c20332c20322c20332c20305d0a"
+   ]
+  ],
+  "what": "the lengths of the section's table, and of the empty text",
+  "work": "five Lets; Say 1, five lengths of 1, the list 1. In bytes they would be 3, 4, 3, 4 and 0. In \u00a74 the accent is a character of its own (U+0301)."
+ },
+ "d-length-is-an-int": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.2 item 2",
+   "\u00a74",
+   "18.5 item 7",
+   "point 46"
+  ],
+  "ops": 11,
+  "output": "2.0\n2.0\n0.5\n",
+  "output_bytes": 12,
+  "output_sha256": "d73d1436865cae78748d85477816c082a99c4868503093c089aa1472b72dd8da",
+  "shown": [
+   "A 1 #0 = \"T\u00e9\"",
+   "S 2 says 2.0",
+   "S 3 says 2.0",
+   "S 4 says 0.5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000540000000354c3a9"
+   ],
+   [
+    "S",
+    2,
+    "322e300a"
+   ],
+   [
+    "S",
+    3,
+    "322e300a"
+   ],
+   [
+    "S",
+    4,
+    "302e350a"
+   ]
+  ],
+  "what": "a conversion and `to 1 decimals` behind a length",
+  "work": "Let 1; Say 1, length 1, conversion 1; Say 1, length 1, the text 1; Say 1, length 1, the division of two whole numbers 1, the text 1."
+ },
+ "d-list-of-texts": {
+  "basis": "\u00a75, \u00a719.4",
+  "items": [
+   "\u00a75",
+   "19.4",
+   "point 53"
+  ],
+  "refused": "TYPE",
+  "what": "characters in a list",
+  "work": "there is no list of texts."
+ },
+ "d-literal-item": {
+  "alt": "19.3 writes \"`item 1 of \"305\"` is `\"3\"`\", as if it could stand in a text. Then Say 1, item 1.",
+  "alt_expect": {
+   "claims": [],
+   "events": 1,
+   "ops": 2,
+   "output": "3\n",
+   "output_bytes": 2,
+   "output_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+   "shown": [
+    "S 1 says 3"
+   ],
+   "status": "COMPLETED",
+   "trace": [
+    [
+     "S",
+     1,
+     "330a"
+    ]
+   ]
+  },
+  "alt_key": "item-of-literal",
+  "basis": "twin reading",
+  "items": [
+   "19.2 item 6",
+   "19.3",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "an item of a text that is written there",
+  "work": "T is a name, says item 6; it leaves this form out of its list."
+ },
+ "d-literal-length": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 6",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "the length of a text that is written there",
+  "work": "T is a name."
+ },
+ "d-literal-loop": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 6",
+   "point 44"
+  ],
+  "refused": "SYNTAX",
+  "what": "a loop over a text that is written there",
+  "work": "T is a name."
+ },
+ "d-loop": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 7,
+  "items": [
+   "19.2 item 4"
+  ],
+  "ops": 11,
+  "output": "n.\ne.\n\u0301.\n",
+  "output_bytes": 10,
+  "output_sha256": "4f3103b6d4ea444002083b0dda50c64398e4e98286f2be104af00aadbb85962b",
+  "shown": [
+   "A 1 #0 = \"ne\u0301\"",
+   "A 2 #1 = \"n\"",
+   "S 2 says n.",
+   "A 2 #1 = \"e\"",
+   "S 2 says e.",
+   "A 2 #1 = \"\u0301\"",
+   "S 2 says \u0301."
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000046e65cc81"
+   ],
+   [
+    "A",
+    2,
+    "0000000154000000016e"
+   ],
+   [
+    "S",
+    2,
+    "6e2e0a"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000165"
+   ],
+   [
+    "S",
+    2,
+    "652e0a"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000002cc81"
+   ],
+   [
+    "S",
+    2,
+    "cc812e0a"
+   ]
+  ],
+  "what": "a loop over a text, `the` before both names",
+  "work": "Let 1; the loop 1; three characters of 1, Say 1, joined 1. The accent is the third."
+ },
+ "d-loop-empty": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.2 item 4",
+   "18.2 item 4"
+  ],
+  "ops": 3,
+  "output": "\n",
+  "output_bytes": 1,
+  "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "shown": [
+   "A 1 #0 = \"\"",
+   "S 3 says "
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000000"
+   ],
+   [
+    "S",
+    3,
+    "0a"
+   ]
+  ],
+  "what": "a loop over the empty text",
+  "work": "Let 1, the loop 1 and no turn, Say 1."
+ },
+ "d-loop-name-visible": {
+  "basis": "\u00a719.2, \u00a718.2",
+  "items": [
+   "19.2 item 7",
+   "18.2 item 3",
+   "point 55"
+  ],
+  "refused": "REDECLARED",
+  "what": "the text's own name as the character's",
+  "work": "t is good as the text; then the new name; S last."
+ },
+ "d-loop-nested": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 15,
+  "items": [
+   "19.2 items 4, 6",
+   "point 52"
+  ],
+  "ops": 26,
+  "output": "aa\na\u00e9\n1\n\u00e9a\n\u00e9\u00e9\n1\n",
+  "output_bytes": 20,
+  "output_sha256": "4f1fd6a1004a86b236fc6f1f730c283fc7da4fbeb2a1ea7e0b279caed95f4987",
+  "shown": [
+   "A 1 #0 = \"a\u00e9\"",
+   "A 2 #1 = \"a\"",
+   "A 3 #2 = \"a\"",
+   "S 3 says aa",
+   "A 3 #2 = \"\u00e9\"",
+   "S 3 says a\u00e9",
+   "A 4 #3 = \"a\"",
+   "S 4 says 1",
+   "A 2 #1 = \"\u00e9\"",
+   "A 3 #2 = \"a\"",
+   "S 3 says \u00e9a",
+   "A 3 #2 = \"\u00e9\"",
+   "S 3 says \u00e9\u00e9",
+   "A 4 #3 = \"\u00e9\"",
+   "S 4 says 1"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000540000000361c3a9"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000161"
+   ],
+   [
+    "A",
+    3,
+    "00000002540000000161"
+   ],
+   [
+    "S",
+    3,
+    "61610a"
+   ],
+   [
+    "A",
+    3,
+    "000000025400000002c3a9"
+   ],
+   [
+    "S",
+    3,
+    "61c3a90a"
+   ],
+   [
+    "A",
+    4,
+    "00000003540000000161"
+   ],
+   [
+    "S",
+    4,
+    "310a"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000002c3a9"
+   ],
+   [
+    "A",
+    3,
+    "00000002540000000161"
+   ],
+   [
+    "S",
+    3,
+    "c3a9610a"
+   ],
+   [
+    "A",
+    3,
+    "000000025400000002c3a9"
+   ],
+   [
+    "S",
+    3,
+    "c3a9c3a90a"
+   ],
+   [
+    "A",
+    4,
+    "000000035400000002c3a9"
+   ],
+   [
+    "S",
+    4,
+    "310a"
+   ]
+  ],
+  "what": "two loops over one text, and one over the character of a loop",
+  "work": "Let 1; the loop 1; a character 1, then 1 and twice 1, Say 1, joined 1: 7, then 1 and once 1, Say 1, length 1: 4. So 1+1+2 times 12."
+ },
+ "d-loop-order": {
+  "basis": "\u00a719.2, \u00a718.2",
+  "items": [
+   "19.2 item 7",
+   "18.2 item 3",
+   "point 55"
+  ],
+  "refused": "TYPE",
+  "what": "a name that is visible, over a number",
+  "work": "T, then X, then S; a number is neither a list nor a text."
+ },
+ "d-loop-text-emptied": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 10,
+  "items": [
+   "19.2 item 4",
+   "point 49"
+  ],
+  "ops": 11,
+  "output": "a\nb\nc\n",
+  "output_bytes": 6,
+  "output_sha256": "880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2",
+  "shown": [
+   "A 1 #0 = \"abc\"",
+   "A 2 #1 = \"a\"",
+   "A 3 #0 = \"\"",
+   "S 4 says a",
+   "A 2 #1 = \"b\"",
+   "A 3 #0 = \"\"",
+   "S 4 says b",
+   "A 2 #1 = \"c\"",
+   "A 3 #0 = \"\"",
+   "S 4 says c"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000003616263"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000161"
+   ],
+   [
+    "A",
+    3,
+    "000000005400000000"
+   ],
+   [
+    "S",
+    4,
+    "610a"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000162"
+   ],
+   [
+    "A",
+    3,
+    "000000005400000000"
+   ],
+   [
+    "S",
+    4,
+    "620a"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000163"
+   ],
+   [
+    "A",
+    3,
+    "000000005400000000"
+   ],
+   [
+    "S",
+    4,
+    "630a"
+   ]
+  ],
+  "what": "the block empties the loop's text",
+  "work": "Let 1; the loop 1; three characters of 1, Set 1, Say 1."
+ },
+ "d-loop-text-grows": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "19.2 item 4",
+   "point 49"
+  ],
+  "ops": 9,
+  "output": "n\u00e9n\u00e9\n",
+  "output_bytes": 7,
+  "output_sha256": "e0593cd8e721b36e155038c61be648b4db2f9475053000d7acd2fe8f97cc4a29",
+  "shown": [
+   "A 1 #0 = \"n\u00e9\"",
+   "A 2 #1 = \"n\"",
+   "A 2 #0 = \"n\u00e9n\"",
+   "A 2 #1 = \"\u00e9\"",
+   "A 2 #0 = \"n\u00e9n\u00e9\"",
+   "S 3 says n\u00e9n\u00e9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000036ec3a9"
+   ],
+   [
+    "A",
+    2,
+    "0000000154000000016e"
+   ],
+   [
+    "A",
+    2,
+    "0000000054000000046ec3a96e"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000002c3a9"
+   ],
+   [
+    "A",
+    2,
+    "0000000054000000066ec3a96ec3a9"
+   ],
+   [
+    "S",
+    3,
+    "6ec3a96ec3a90a"
+   ]
+  ],
+  "what": "the statement makes the loop's text longer",
+  "work": "Let 1; the loop 1, two characters of 1, Set 1, joined 1; Say 1. The new characters do not come."
+ },
+ "d-nesting-17": {
+  "basis": "\u00a719.2, \u00a712",
+  "items": [
+   "19.2 item 7",
+   "\u00a712",
+   "point 55"
+  ],
+  "refused": "LOOP-NESTING",
+  "what": "the seventeenth loop, over an unknown name; the first of the sixteen round it goes over a text",
+  "work": "a loop over a text counts like any other, and its place is checked first."
+ },
+ "d-number": {
+  "basis": "\u00a719.3",
+  "items": [
+   "19.3"
+  ],
+  "refused": "TYPE",
+  "what": "the length of a number",
+  "work": "a number is no list and no text."
+ },
+ "d-premise": {
+  "basis": "\u00a719.1",
+  "items": [
+   "19.1 item 9",
+   "point 40"
+  ],
+  "refused": "PREMISE-TARGET",
+  "what": "a premise that names a loop over a text",
+  "work": "it stays PREMISE-TARGET."
+ },
+ "d-printed-number": {
+  "basis": "\u00a719.2, \u00a719.3",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "19.3",
+   "19.2 item 2"
+  ],
+  "ops": 6,
+  "output": "5\n",
+  "output_bytes": 2,
+  "output_sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "shown": [
+   "A 1 #0 = -25/2 fixed",
+   "A 2 #1 = \"-12.5\"",
+   "S 3 says 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000058fffffff380000000"
+   ],
+   [
+    "A",
+    2,
+    "0000000154000000052d31322e35"
+   ],
+   [
+    "S",
+    3,
+    "350a"
+   ]
+  ],
+  "what": "how many characters a number prints",
+  "work": "Let 1, the negation 1; Let 1, joined 1; Say 1, length 1."
+ },
+ "d-quote": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.2 item 1",
+   "\u00a72",
+   "point 42"
+  ],
+  "ops": 5,
+  "output": "5\"\n",
+  "output_bytes": 3,
+  "output_sha256": "21b77095eb01afa0d671cdb91a052caeb527b1438610ce7259a4458dc4d5cb65",
+  "shown": [
+   "A 1 #0 = \"a\"b\\n\"",
+   "S 2 says 5\""
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000056122625c6e"
+   ],
+   [
+    "S",
+    2,
+    "35220a"
+   ]
+  ],
+  "what": "a doubled quote, and a backslash",
+  "work": "a, one quote, b, the backslash, n: 5. Let 1; Say 1, length 1, item 1, joined 1."
+ },
+ "d-read-only": {
+  "basis": "\u00a719.2, \u00a718.2",
+  "items": [
+   "19.2 item 4",
+   "18.2 item 2",
+   "point 52"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "the statement sets the character",
+  "work": "X is as a counter is."
+ },
+ "d-remove": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "refused": "TYPE",
+  "what": "the last item of a text removed",
+  "work": "it stays TYPE."
+ },
+ "d-rule-name": {
+  "basis": "\u00a713",
+  "items": [
+   "\u00a713, item 48",
+   "point 45"
+  ],
+  "refused": "UNDECLARED",
+  "what": "the length of what a rule gives",
+  "work": "a rule is no variable."
+ },
+ "d-set-item": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "refused": "TYPE",
+  "what": "an item of a text set, to an unknown name",
+  "work": "the number, T, then what is stored: T is the first fault."
+ },
+ "d-set-item-of-character": {
+  "alt": "item 5 to the letter: `Set item I of T` is TYPE, T being any of the names of item 6.",
+  "alt_expect": {
+   "refused": "TYPE"
+  },
+  "alt_key": "text-item-type",
+  "basis": "twin reading",
+  "items": [
+   "19.2 items 5, 6",
+   "\u00a711 item 29",
+   "point 51"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "an item of a loop's character set",
+  "work": "a read-only name is LOOP-VARIABLE, item forms included, \"checked before the list type\" (\u00a711 item 29); \"stay\" keeps what was."
+ },
+ "d-set-item-order": {
+  "basis": "\u00a719.2, \u00a713",
+  "items": [
+   "19.2 item 5",
+   "\u00a713",
+   "point 50"
+  ],
+  "refused": "UNDECLARED",
+  "what": "an item of a text set, at an unknown number",
+  "work": "the number comes before T."
+ },
+ "d-signs": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 3,
+  "items": [
+   "19.2 item 1",
+   "19.3",
+   "point 42"
+  ],
+  "ops": 7,
+  "output": "2 5\n",
+  "output_bytes": 4,
+  "output_sha256": "8714f12597585219c60a69651cb2b7981dc7fdd5d1f287a6597826e87ad8c07e",
+  "shown": [
+   "A 1 #0 = \"\ud83c\uddf3\ud83c\uddf4\"",
+   "A 2 #1 = \"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\"",
+   "S 3 says 2 5"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000005400000008f09f87b3f09f87b4"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000012f09f91a8e2808df09f91a9e2808df09f91a7"
+   ],
+   [
+    "S",
+    3,
+    "3220350a"
+   ]
+  ],
+  "what": "a flag and a family: more characters than a reader sees",
+  "work": "two letters of a flag; three faces and two joiners. Two Lets; Say 1, two lengths, joined 2."
+ },
+ "d-sum": {
+  "basis": "\u00a719.2",
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "refused": "TYPE",
+  "what": "the sum of the items of a text",
+  "work": "it stays TYPE."
+ },
+ "d-widths": {
+  "basis": "\u00a719.2",
+  "claims": [],
+  "events": 18,
+  "items": [
+   "19.2 items 1, 2, 4",
+   "point 43"
+  ],
+  "ops": 20,
+  "output": "8\n~\n\u00a1\n\u07ff\n\u0800\n\ue000\n\ufffd\n\ud800\udc00\n\udbff\udffd\n",
+  "output_bytes": 32,
+  "output_sha256": "4001d162b3f586d1c6600090822a6de5088ed684b60e2fecd82d12dac12f7246",
+  "shown": [
+   "A 1 #0 = \"~\u00a1\u07ff\u0800\ue000\ufffd\ud800\udc00\udbff\udffd\"",
+   "S 2 says 8",
+   "A 3 #1 = \"~\"",
+   "S 3 says ~",
+   "A 3 #1 = \"\u00a1\"",
+   "S 3 says \u00a1",
+   "A 3 #1 = \"\u07ff\"",
+   "S 3 says \u07ff",
+   "A 3 #1 = \"\u0800\"",
+   "S 3 says \u0800",
+   "A 3 #1 = \"\ue000\"",
+   "S 3 says \ue000",
+   "A 3 #1 = \"\ufffd\"",
+   "S 3 says \ufffd",
+   "A 3 #1 = \"\ud800\udc00\"",
+   "S 3 says \ud800\udc00",
+   "A 3 #1 = \"\udbff\udffd\"",
+   "S 3 says \udbff\udffd"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000167ec2a1dfbfe0a080ee8080efbfbdf0908080f48fbfbd"
+   ],
+   [
+    "S",
+    2,
+    "380a"
+   ],
+   [
+    "A",
+    3,
+    "0000000154000000017e"
+   ],
+   [
+    "S",
+    3,
+    "7e0a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000002c2a1"
+   ],
+   [
+    "S",
+    3,
+    "c2a10a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000002dfbf"
+   ],
+   [
+    "S",
+    3,
+    "dfbf0a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000003e0a080"
+   ],
+   [
+    "S",
+    3,
+    "e0a0800a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000003ee8080"
+   ],
+   [
+    "S",
+    3,
+    "ee80800a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000003efbfbd"
+   ],
+   [
+    "S",
+    3,
+    "efbfbd0a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000004f0908080"
+   ],
+   [
+    "S",
+    3,
+    "f09080800a"
+   ],
+   [
+    "A",
+    3,
+    "000000015400000004f48fbfbd"
+   ],
+   [
+    "S",
+    3,
+    "f48fbfbd0a"
+   ]
+  ],
+  "what": "characters at the edges of one, two, three and four bytes",
+  "work": "U+007E; U+00A1, U+07FF; U+0800, U+E000, U+FFFD; U+10000, U+10FFFD: 1+2+2+3+3+3+4+4 = 22 bytes, 8 characters. Let 1; Say 1, length 1; the loop 1, a character 1 and Say 1."
+ },
+ "e-call": {
+  "basis": "\u00a719.1, \u00a718.6",
+  "claims": [],
+  "events": 14,
+  "items": [
+   "19.1 item 7",
+   "18.6 item 5",
+   "18.7",
+   "point 56"
+  ],
+  "ops": 23,
+  "output": "Tea: 480\nRye: 95\n",
+  "output_bytes": 17,
+  "output_sha256": "d18a2c7c3fcbc05bb67d042e4ea11a7f06ac9e714b8c0fc227489402f9545fa9",
+  "shown": [
+   "A 3 #3 = \"Tea\"",
+   "A 3 #4 = 2",
+   "A 3 #5 = 240",
+   "A 3 #0 = \"Tea\"",
+   "A 3 #1 = 2",
+   "A 3 #2 = 240",
+   "S 2 says Tea: 480",
+   "A 3 #3 = \"Rye\"",
+   "A 3 #4 = 1",
+   "A 3 #5 = 95",
+   "A 3 #0 = \"Rye\"",
+   "A 3 #1 = 1",
+   "A 3 #2 = 95",
+   "S 2 says Rye: 95"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    3,
+    "000000035400000003546561"
+   ],
+   [
+    "A",
+    3,
+    "00000004490000000000000002"
+   ],
+   [
+    "A",
+    3,
+    "000000054900000000000000f0"
+   ],
+   [
+    "A",
+    3,
+    "000000005400000003546561"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000002"
+   ],
+   [
+    "A",
+    3,
+    "000000024900000000000000f0"
+   ],
+   [
+    "S",
+    2,
+    "5465613a203438300a"
+   ],
+   [
+    "A",
+    3,
+    "000000035400000003527965"
+   ],
+   [
+    "A",
+    3,
+    "00000004490000000000000001"
+   ],
+   [
+    "A",
+    3,
+    "0000000549000000000000005f"
+   ],
+   [
+    "A",
+    3,
+    "000000005400000003527965"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000001"
+   ],
+   [
+    "A",
+    3,
+    "0000000249000000000000005f"
+   ],
+   [
+    "S",
+    2,
+    "5279653a2039350a"
+   ]
+  ],
+  "what": "a call with values as the statement",
+  "work": "the loop 1; a row 3, the call 1, its values 3, Say 1, joined 2, times 1: 11. The procedure's names are 0 to 2, the loop's 3 to 5; all six events of a row name the loop's clause."
+ },
+ "e-cases": {
+  "basis": "\u00a719, \u00a718.4",
+  "claims": [],
+  "events": 9,
+  "items": [
+   "18.4",
+   "19.2 items 2, 3",
+   "point 56"
+  ],
+  "ops": 16,
+  "output": "\u20ac\n",
+  "output_bytes": 4,
+  "output_sha256": "e4c27b5033c47b8ebfe7eb3dda171c56b98ec637ca80bcc302ad50424fd05979",
+  "shown": [
+   "A 1 #0 = 1",
+   "A 1 #1 = true",
+   "A 1 #2 = 1",
+   "A 1 #0 = 2",
+   "A 1 #1 = false",
+   "A 1 #2 = 0",
+   "A 2 #3 = \"\u20ac\"",
+   "A 3 #4 = \"\u20ac\"",
+   "S 4 says \u20ac"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "000000014201"
+   ],
+   [
+    "A",
+    1,
+    "00000002490000000000000001"
+   ],
+   [
+    "A",
+    1,
+    "00000000490000000000000002"
+   ],
+   [
+    "A",
+    1,
+    "000000014200"
+   ],
+   [
+    "A",
+    1,
+    "00000002490000000000000000"
+   ],
+   [
+    "A",
+    2,
+    "000000035400000003e282ac"
+   ],
+   [
+    "A",
+    3,
+    "000000045400000003e282ac"
+   ],
+   [
+    "S",
+    4,
+    "e282ac0a"
+   ]
+  ],
+  "what": "a value by cases as the statement, then with a text's items in it",
+  "work": "the loop 1; a row 2, Let 1, the condition 1: 9. Let 1. Let 1, the condition 1, length 1, positive 1, item 1. Say 1."
+ },
+ "e-length-as-index": {
+  "basis": "\u00a719.2, \u00a73",
+  "claims": [],
+  "events": 4,
+  "items": [
+   "19.2 item 2",
+   "\u00a711 item 27",
+   "point 46"
+  ],
+  "ops": 6,
+  "output": "[1, 9, 3]\n",
+  "output_bytes": 10,
+  "output_sha256": "1eef83920ec47f7efdf5bdac088d414252f633e70eff49fcfbe5cbf2e4bd5c10",
+  "shown": [
+   "A 1 #0 = \"n\u00e9\"",
+   "A 2 #1 = [1, 2, 3]",
+   "E 3 #1 item 2 = 9",
+   "S 4 says [1, 9, 3]"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000036ec3a9"
+   ],
+   [
+    "A",
+    2,
+    "000000014c4900000003000000000000000100000000000000020000000000000003"
+   ],
+   [
+    "E",
+    3,
+    "000000010000000000000002490000000000000009"
+   ],
+   [
+    "S",
+    4,
+    "5b312c20392c20335d0a"
+   ]
+  ],
+  "what": "the length of a text as the number of a list's item",
+  "work": "Let 1; Let 1, the list 1; Set 1, length 1; Say 1."
+ },
+ "e-lengths-summed": {
+  "basis": "\u00a719, \u00a718",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "18.3",
+   "18.5",
+   "19.2 item 2"
+  ],
+  "ops": 14,
+  "output": "3.0\n",
+  "output_bytes": 4,
+  "output_sha256": "66e4c000f2000eb1cca164f97c441e14d438ca2599c8e79f4de6ecade0de8b32",
+  "shown": [
+   "A 1 #0 = []",
+   "A 2 #1 = \"a\"",
+   "P 2 #0 gets 1",
+   "A 2 #1 = \"n\u00e9\"",
+   "P 2 #0 gets 2",
+   "S 3 says 3.0"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c4900000000"
+   ],
+   [
+    "A",
+    2,
+    "00000001540000000161"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000001"
+   ],
+   [
+    "A",
+    2,
+    "0000000154000000036ec3a9"
+   ],
+   [
+    "P",
+    2,
+    "00000000490000000000000002"
+   ],
+   [
+    "S",
+    3,
+    "332e300a"
+   ]
+  ],
+  "what": "the lengths of the texts of the rows, summed",
+  "work": "Let 1, the list 1; the loop 1, two rows of 1, Append 1, length 1; Say 1, the sum 1 and 2, the text 1."
+ },
+ "e-procedure-text": {
+  "basis": "\u00a719",
+  "claims": [],
+  "events": 6,
+  "items": [
+   "19.2 item 6",
+   "18.6 item 3"
+  ],
+  "ops": 10,
+  "output": "n\n\u00e9\n\u00e9\n",
+  "output_bytes": 8,
+  "output_sha256": "f9b1245f7f56d8d24bb4503188733e24262fa12840ee707aab7b0178ed588e32",
+  "shown": [
+   "A 4 #0 = \"n\u00e9\"",
+   "A 2 #1 = \"n\"",
+   "S 2 says n",
+   "A 2 #1 = \"\u00e9\"",
+   "S 2 says \u00e9",
+   "S 3 says \u00e9"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    4,
+    "0000000054000000036ec3a9"
+   ],
+   [
+    "A",
+    2,
+    "0000000154000000016e"
+   ],
+   [
+    "S",
+    2,
+    "6e0a"
+   ],
+   [
+    "A",
+    2,
+    "000000015400000002c3a9"
+   ],
+   [
+    "S",
+    2,
+    "c3a90a"
+   ],
+   [
+    "S",
+    3,
+    "c3a90a"
+   ]
+  ],
+  "what": "the characters of a text handed to a procedure",
+  "work": "the call 1, its value 1; the loop 1, two characters of 1 and Say 1; Say 1, length 1, item 1."
+ },
+ "e-rows-and-characters": {
+  "basis": "\u00a719",
+  "claims": [
+   "claim 0 2 2 2 4 0 0"
+  ],
+  "events": 10,
+  "items": [
+   "19.1 item 7",
+   "19.2 items 2, 4, 6"
+  ],
+  "ops": 19,
+  "output": "n2\n\u00e92\n",
+  "output_bytes": 7,
+  "output_sha256": "6be789977eb148bd0fb2afcabfe8d8f4b0c82d5fa88fe3e39cee15ac4177152b",
+  "shown": [
+   "A 1 #0 = \"n\u00e9\"",
+   "A 1 #1 = 2",
+   "C 2 claim 0 holds",
+   "A 3 #2 = \"n\"",
+   "S 3 says n2",
+   "A 3 #2 = \"\u00e9\"",
+   "S 3 says \u00e92",
+   "A 1 #0 = \"\"",
+   "A 1 #1 = 0",
+   "C 2 claim 0 holds"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "0000000054000000036ec3a9"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000002"
+   ],
+   [
+    "C",
+    2,
+    "0000000001"
+   ],
+   [
+    "A",
+    3,
+    "0000000254000000016e"
+   ],
+   [
+    "S",
+    3,
+    "6e320a"
+   ],
+   [
+    "A",
+    3,
+    "000000025400000002c3a9"
+   ],
+   [
+    "S",
+    3,
+    "c3a9320a"
+   ],
+   [
+    "A",
+    1,
+    "000000005400000000"
+   ],
+   [
+    "A",
+    1,
+    "00000001490000000000000000"
+   ],
+   [
+    "C",
+    2,
+    "0000000001"
+   ]
+  ],
+  "what": "the characters of a text in a row, and its length in a claim",
+  "work": "the loop 1; a row 2, claim 1, length 1, comparison 1, the inner loop 1; in the first row two characters of 1, Say 1, joined 1: 12; in the second 6."
+ },
+ "e-rule-refuses": {
+  "basis": "\u00a719.2, \u00a76",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "19.2 item 3",
+   "\u00a76",
+   "18.8"
+  ],
+  "ops": 3,
+  "output": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "shown": [
+   "R 2 INDEX-OUT-OF-RANGE"
+  ],
+  "status": "REFUSED INDEX-OUT-OF-RANGE 2",
+  "trace": [
+   [
+    "R",
+    2,
+    "494e4445582d4f55542d4f462d52414e4745"
+   ]
+  ],
+  "what": "the first character of nothing, inside a rule",
+  "work": "Say 1, the use 1, item 1. A refusal inside a rule names the clause that used it."
+ },
+ "e-rule-text": {
+  "basis": "\u00a719.2, \u00a718.8",
+  "claims": [],
+  "events": 2,
+  "items": [
+   "19.2 item 6",
+   "18.8"
+  ],
+  "ops": 9,
+  "output": "\u00e9\n",
+  "output_bytes": 3,
+  "output_sha256": "edd3a863872a04239eb29ad4bc12fc892b3d4ae57cc7e786a3697816f8e141c2",
+  "shown": [
+   "S 2 says \u00e9",
+   "R 3 RULE-UNDEFINED"
+  ],
+  "status": "REFUSED RULE-UNDEFINED 3",
+  "trace": [
+   [
+    "S",
+    2,
+    "c3a90a"
+   ],
+   [
+    "R",
+    3,
+    "52554c452d554e444546494e4544"
+   ]
+  ],
+  "what": "the first character by a rule, with a proviso",
+  "work": "Say 1, the use 1, length 1, comparison 1, item 1; Say 1, the use 1, length 1, comparison 1, and no Define is left."
+ },
+ "e-set-item-of-row": {
+  "alt": "item 5 to the letter.",
+  "alt_expect": {
+   "refused": "TYPE"
+  },
+  "alt_key": "text-item-type",
+  "basis": "twin reading",
+  "items": [
+   "19.1 item 5",
+   "19.2 item 5",
+   "point 51"
+  ],
+  "refused": "LOOP-VARIABLE",
+  "what": "an item of a row's text increased",
+  "work": "as for a loop's character."
+ },
+ "t-in-the-rows": {
+  "added": "the second reading of \u00a719: `in the rows` stands one word beside the form",
+  "basis": "\u00a718.2",
+  "claims": [],
+  "events": 5,
+  "items": [
+   "\u00a719, `rows` is no reserved word",
+   "18.2",
+   "point 57"
+  ],
+  "ops": 7,
+  "output": "1\n2\n",
+  "output_bytes": 4,
+  "output_sha256": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "shown": [
+   "A 1 #0 = [1, 2]",
+   "A 2 #1 = 1",
+   "S 2 says 1",
+   "A 2 #1 = 2",
+   "S 2 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "A",
+    1,
+    "000000004c490000000200000000000000010000000000000002"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000001"
+   ],
+   [
+    "S",
+    2,
+    "310a"
+   ],
+   [
+    "A",
+    2,
+    "00000001490000000000000002"
+   ],
+   [
+    "S",
+    2,
+    "320a"
+   ]
+  ],
+  "what": "a list named `rows` with `the` before it",
+  "work": "`in` begins a loop over a list; `rows` is its name. Let 1, the list 1; the loop 1, two items of 1 and Say 1."
+ },
+ "t-procedure-name": {
+  "basis": "\u00a713",
+  "claims": [],
+  "events": 1,
+  "items": [
+   "\u00a713",
+   "point 58"
+  ],
+  "ops": 2,
+  "output": "for each x of the rows (1) and (2), say x\n",
+  "output_bytes": 42,
+  "output_sha256": "bc616c981948ec69e877b47d29fe16822fd19ed094d1f6be2eb8ae9a925bb596",
+  "shown": [
+   "S 2 says for each x of the rows (1) and (2), say x"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "666f7220656163682078206f662074686520726f77732028312920616e64202832292c2073617920780a"
+   ]
+  ],
+  "what": "the words of the form in a procedure's name and in a text",
+  "work": "the call 1, Say 1. A name may hold any words behind its first."
+ },
+ "t-rule-rows": {
+  "basis": "\u00a718.8, \u00a719",
+  "claims": [],
+  "events": 9,
+  "items": [
+   "18.8",
+   "point 57"
+  ],
+  "ops": 19,
+  "output": "6\n2\n4\n1\n2\n",
+  "output_bytes": 10,
+  "output_sha256": "ed45fc657a3fd74d2ef44058e3390b8ecc0efdbd30d5c6894fda0be6a2b465dd",
+  "shown": [
+   "S 2 says 6",
+   "A 3 #1 = 1",
+   "S 3 says 2",
+   "A 3 #1 = 2",
+   "S 3 says 4",
+   "A 4 #2 = 1",
+   "S 4 says 1",
+   "A 4 #2 = 2",
+   "S 4 says 2"
+  ],
+  "status": "COMPLETED",
+  "trace": [
+   [
+    "S",
+    2,
+    "360a"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000001"
+   ],
+   [
+    "S",
+    3,
+    "320a"
+   ],
+   [
+    "A",
+    3,
+    "00000001490000000000000002"
+   ],
+   [
+    "S",
+    3,
+    "340a"
+   ],
+   [
+    "A",
+    4,
+    "00000002490000000000000001"
+   ],
+   [
+    "S",
+    4,
+    "310a"
+   ],
+   [
+    "A",
+    4,
+    "00000002490000000000000002"
+   ],
+   [
+    "S",
+    4,
+    "320a"
+   ]
+  ],
+  "what": "a rule named `rows` that takes a value, beside the form",
+  "work": "Say 1, the use 1, times 1; the loop 1, two rows of 1, Say 1, the use 1, times 1; For 1, the use 1, times 1, two turns of 1 and Say 1: 3+9+7."
+ }
+}

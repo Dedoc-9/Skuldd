@@ -638,7 +638,7 @@ def label_rows(workdir):
     got = ratified()
     row(got == want, "orl.py ratify finds a claim by the label the court prints, §02.01, and by 2.1, which is the same "
         "clause; for a label with no claim it writes nothing and exits 1", "" if got == want else str(got))
-    raw = planted("orl.py", [(".get(numbers(a.claim or \"\"))", ".get((a.claim or \"\").lstrip(\"§\"))")])
+    raw = planted("orl.py", [(".get(numbers(written))", ".get(written.lstrip(\"§\"))")])
     got = ratified(raw)
     plant("ratify-reads-a-label-as-letters", got != want, "under the plant §02.01, as the court prints it, exits %s, so "
           "the row fails" % got["§02.01"])
@@ -969,21 +969,25 @@ TWICE_SEEN = [("a-half-toward-zero", "places"), ("a-zero-keeps-its-minus", "plac
               ("an-inexact-quotient-refused", "places"), ("the-list-as-it-becomes", "in"),
               ("a-turn-counts-nothing", "in"), ("no-event-for-an-item", "in"), ("a-sum-from-the-end", "sum"),
               ("every-condition-asked", "cases"), ("a-value-is-a-comparison", "call"),
-              ("a-value-worked-out-at-each-definition", "rule"), ("one-statement-counts-twice", "loop")]
+              ("a-value-worked-out-at-each-definition", "rule"), ("one-statement-counts-twice", "loop"),
+              ("rows-from-the-last", "rows"), ("a-value-of-a-row-counts-nothing", "rows"),
+              ("no-event-for-a-value-of-a-row", "rows"), ("a-character-is-a-byte", "chars"),
+              ("the-text-as-it-becomes", "chars")]
 
 
 def many_rows(backends):
-    """The twin's round-5 cases and the laws of tests/backends_many.py on the generated programs, then that file's
-    faults, one at a time. Before these rows the self-test ran eighteen texts of SPEC §18 there. One C fault of the
+    """The twin's round-5 and round-6 cases and the laws of tests/backends_many.py on the generated programs, then that
+    file's faults, one at a time. Before these rows the self-test ran eighteen texts of SPEC §18 there. One C fault of the
     first builds showed in none of them (RUNTIME-SPEC §4a), and neither did any of nineteen that a review planted."""
     import backends_many as M
-    texts = list(M.probe_texts("twin/probes5")) + [("the law of a fault", x) for x in M.witnesses()]
+    texts = [x for f in ("twin/probes5", "twin/probes6") for x in M.probe_texts(f)] + [
+        ("the law of a fault", x) for x in M.witnesses()]
     try:
         ran, _, _, over, bad = M.hold(texts, backends, 60, M.PLAIN)
         said = "; ".join("%s on %s: %s" % x[:3] for x in bad[:4])
     except SystemExit as e:                                         # a batch that does not build
         ran, over, said = 0, 0, str(e)[:600]
-    row(ran > 110 and not over and not said, "the twin's round-5 cases that compile and the laws of "
+    row(ran > 170 and not over and not said, "the twin's round-5 and round-6 cases that compile and the laws of "
         "tests/backends_many.py, %d laws, run on [%s] as on the reference: output, end and record" % (
             ran, ",".join(sorted(backends))), said)
     for name, what in M.plants(backends, M.PLAIN):
@@ -1044,15 +1048,15 @@ def vector_rows(workdir, backends):
 
 
 def twice_rows():
-    """SPEC §18's forms and the older sentences that they equal, in the reference alone: no twin is asked."""
+    """SPEC §18's and §19's forms and the older sentences that they equal, in the reference alone: no twin is asked."""
     import said_twice
     res = said_twice.pairs(100)
     bad = ["%s: %s" % (s, fault) for s, (*_, misses) in res.items() for _, _, fault in misses]
     least = min(ended for _, ended, *_ in res.values())
-    row(not bad and len(res) == 7 and least >= 25 and not any(long for _, _, long, _ in res.values()), "SPEC §18: 700 "
-        "random pairs, a form and the older sentences that it equals, end alike in the reference (tests/said_twice.py)"
+    row(not bad and len(res) == 9 and least >= 25 and not any(long for _, _, long, _ in res.values()), "SPEC §18, §19: "
+        "900 random pairs, a form and the older sentences that it equals, end alike in the reference (tests/said_twice.py)"
         "; at least %d of each 100 ran to their end" % least, "; ".join(bad[:4]))
-    away = {name: rest for name, *rest in SECTION18_AWAY}
+    away = {name: rest for name, *rest in SECTION18_AWAY + SECTION19_AWAY}
     away["one-statement-counts-twice"] = ("interp", "        else:\n            self.stmt(c, b)\n",
                                           "        else:\n            self.ops += 1\n            self.stmt(c, b)\n")
     for name, sort in TWICE_SEEN:
@@ -1359,8 +1363,28 @@ SLIPS = [
     (["§1 For each i from 5 to 5, do the folowing.", "§1.1 Say i."], "SYNTAX",
      "expected 'do the following' but read 'do the folowing'",
      ["§1 For each i from 5 to 5, do the following.", "§1.1 Say i."]),
-    (["§1 Let xs be the list 5.", "§2 For each x of xs, say x."], "SYNTAX", "or over a list, 'in xs'",
-     ["§1 Let xs be the list 5.", "§2 For each x in xs, say x."]),
+    (["§1 Let xs be the list 5.", "§2 For each x of xs, say x."], "SYNTAX", "over a list or a text goes one name, 'For "
+     "each x in xs'", ["§1 Let xs be the list 5.", "§2 For each x in xs, say x."]),
+    (["§1 For each x of the rows 5, say x."], "SYNTAX", "a row stands in parentheses, one value as well",
+     ["§1 For each x of the rows (5), say x."]),
+    (["§1 For each x of the rows (4 plus 1), say x."], "SYNTAX", "a row holds written values, and one that is worked out "
+     "belongs in a list or a call", ["§1 Let xs be the list 4 plus 1.", "§2 For each x in xs, say x."]),
+    (["§1 For each x of the rows (5, 5), say x."], "VALUE-COUNT", "2 values in a row for 1 name; two rows are '(1) and "
+     "(2)'", ["§1 For each x of the rows (5), say x."]),
+    (["§1 For each a and b of the rows (5, 3), say a."], "VALUE-NAME", "a row has 2 numbers, so each has its name before "
+     "it: 'a: ' belongs here", ["§1 For each a and b of the rows (a: 5, b: 3), say a."]),
+    (["§1 For each a and b of the rows (a: 5, c: 3), say a."], "VALUE-NAME", "a row has 'b' at this place, not 'c'",
+     ["§1 For each a and b of the rows (a: 5, b: 3), say a."]),
+    (["§1 For each x of the rows (4.5) and (5), say x."], "TYPE", "'x' is int in this row and fix in the first: 2 is an "
+     "int, 2.0 is not", ["§1 For each x of the rows (5.0), say x."]),
+    (["§1 Let xs be the list 5.", "§2 For each x and y in xs, say x."], "SYNTAX", "rows of written values are 'of the "
+     "rows (1, 2) and (3, 4)'", ["§1 Let xs be the list 5.", "§2 For each x in xs, say x."]),
+    (['§1 For each c in "5", say c.'], "SYNTAX", "a loop goes over a text that has a name",
+     ['§1 Let t be "5".', "§2 For each c in t, say c."]),
+    (['§1 Say the length of "abcde".'], "SYNTAX", "a text is read by its name: 'Let t be' the text, then 'the length of "
+     "t'", ['§1 Let t be "abcde".', "§2 Say the length of t."]),
+    (['§1 Let t be "3".', '§2 Set item 1 of t to "5".', "§3 Say t."], "TYPE", "a text is read by its characters and "
+     "built with 'followed by'", ['§1 Let t be "3".', '§2 Set t to "" followed by 5.', "§3 Say t."]),
     (["§1 Let xs be the list 3 and 5.", "§2 For each x in xs, if x is 5, say x."], "SYNTAX",
      "'if' cannot begin an inline statement: what holds it takes a block",
      ["§1 Let xs be the list 3 and 5.", "§2 For each x in xs, do the following.", "§2.1 If x is 5, say x."]),
@@ -3939,10 +3963,9 @@ SECTION18_AWAY = [
      "both = (a, None)"),
     ("ten-decimals", "sema", "DIGITS_MAX = 9 ", "DIGITS_MAX = 10 "),
     ("no-decimals", "sema", "if not 1 <= e.digits", "if not 0 <= e.digits"),
-    ("the-list-as-it-becomes", "interp", "for x in list(self.env[s.src.id]):", "for x in self.env[s.src.id]:"),
+    ("the-list-as-it-becomes", "interp", "for x in list(items(self.env[s.src.id])):", "for x in items(self.env[s.src.id]):"),
     ("no-event-for-an-item", "interp",
-     "                self.ev(b\"A\", cid, struct.pack(\">I\", s.var.id) + enc_value(x, s.var.type))\n"
-     "                self.body(c, s.body)", "                self.body(c, s.body)"),
+     "                self.ev(b\"A\", cid, struct.pack(\">I\", s.var.id) + enc_value(x, s.var.type))\n", ""),
     ("a-turn-counts-nothing", "interp", "whatever the body does to it\n                self.ops += 1\n",
      "whatever the body does to it\n"),
     ("a-sum-from-the-end", "interp", "for x in self.env[e.var.id]:", "for x in reversed(self.env[e.var.id]):"),
@@ -3963,11 +3986,78 @@ SECTION18_AWAY = [
      "if self.rule_takes.setdefault(s.name, takes) and False:"),
     ("an-item-of-a-rule", "syntax", 'if self.at("of") and not self.bare:', 'if self.at("of"):'),
     ("bare-inside-parentheses", "syntax", "saved, self.bare = self.bare, False", "saved = self.bare"),
-    ("a-value-is-a-comparison", "syntax", "            self.i += named\n            return self.cat_expr()",
-     "            self.i += named\n            return self.expr()"),
+    ("a-value-is-a-comparison", "syntax", "            said.append(self.said_name())\n            return "
+     "self.cat_expr()", "            said.append(self.said_name())\n            return self.expr()"),
     ("a-value-worked-out-at-each-definition", "interp", "                        self.env[d.stmt.var.id] = v",
      "                        self.env[d.stmt.var.id] = self.eval(cid, e.arg)"),
 ]
+
+# SPEC §19, misread, as SECTION18_AWAY is for §18
+SECTION19_AWAY = [
+    ("rows-from-the-last", "interp", "            for row in s.rows:\n", "            for row in reversed(s.rows):\n"),
+    ("a-value-of-a-row-counts-nothing", "interp", "                for e, vi in zip(row, s.vars):\n"
+     "                    self.ops += 1\n", "                for e, vi in zip(row, s.vars):\n"),
+    ("no-event-for-a-value-of-a-row", "interp",
+     "                    self.ev(b\"A\", cid, struct.pack(\">I\", vi.id) + enc_value(v, vi.type))\n"
+     "                self.body(c, s.body)\n", "                self.body(c, s.body)\n"),
+    ("a-character-is-a-byte", "interp", '[ch.encode("utf-8") for ch in v.decode("utf-8")]',
+     '[bytes([b]) for b in v]'),
+    ("the-text-as-it-becomes", "interp", "            for x in list(items(self.env[s.src.id])):   # the list as it is "
+     "now, whatever the body does to it\n", "            for x in (items(self.env[s.src.id])[k] for k in range(100) "
+     "if k < len(items(self.env[s.src.id]))):\n"),
+    ("a-row's-names-unasked", "sema", "if word is None and kinds.count(kind) > 1:", "if False:"),
+    ("any-name-in-a-row", "sema", "if word is not None and word != vi.name:", "if False:"),
+    ("a-row-of-any-length", "sema", "        if len(row) != len(names):\n", "        if False:\n"),
+    ("a-row's-types-unasked", "sema", "            elif t != vi.type:\n                self.err(\"TYPE\", c, \"'%s' is %s "
+     "in this row", "            elif False:\n                self.err(\"TYPE\", c, \"'%s' is %s in this row"),
+    ("rows-of-mixed-numbers", "sema", "            elif t != vi.type:\n", "            elif t != vi.type and not {t, "
+     "vi.type} <= set(NUMERIC):\n"),
+    ("a-row's-name-may-be-set", "sema", "s.vars = [self.declare(c, name, None, loop=True) for name in s.names]",
+     "s.vars = [self.declare(c, name, None) for name in s.names]"),
+    ("rows-are-no-target", "sema", "(Claim, Let, SetS, Change, Define, ForRows)) and not (",
+     "(Claim, Let, SetS, Change, Define)) and not ("),
+    ("two-minuses-in-a-row", "syntax", "        self.i += minus\n        tok = self.peek()\n",
+     "        self.i += minus\n        while self.op(\"-\"):\n            self.i += 1\n        tok = self.peek()\n"),
+    ("a-comma-ends-the-rows", "syntax", 'while self.op(",") and self.at("@,", "@("):', "while False:"),
+    ("rows-as-spelled", "syntax", 'self.eat("of", "the", "rows", hint=', 'self.eat("of", "the", *["rows"] * (self.peek('
+     '2) is not None and self.peek(2).text == "rows") or ["Rows?"], hint='),
+    ("a-text-has-no-items", "sema", 'if not is_list(vi.type) and vi.type != "text":', "if not is_list(vi.type):"),
+]
+
+# one law of SPEC §19's sentences, and what it says, worked by hand
+SECTION19_LAW = [
+    '§1 For each name, count, price and paid of the rows ("Tea", count: 2, price: 240, true), ("Røst", count: -1, '
+    'price: 95, false) and ("", count: 0, price: - 7, true), do the following.',
+    '§1.1 Say name followed by " " followed by count times price followed by " " followed by paid.',
+    "§2 Let total be 0.0.",
+    "§3 For each x of the rows (1.5), (-0.25), (0.0), increase total by x.",
+    "§4 Say total.",
+    '§5 Let word be "né¢€😀x".',                             # 1, 2, 2, 3, 4 and 1 bytes
+    "§6 For each c in word, do the following.",             # over the text as it was
+    '§6.1 Set word to (item 1 of word) followed by c.',     # n and c: two characters
+    '§6.2 Say c followed by "|" followed by the length of word.',
+    '§7 Say word followed by " " followed by item 2 of word.',
+    '§8 Let turned be "".',
+    '§9 For each c in word, set turned to c followed by turned.',
+    "§10 Say turned.",
+    "§11 To spell with the text t, do the following.",
+    "§11.1 Say the length of t.",
+    "§11.2 For each c in t, say c.",
+    '§12 Spell with "e\u0301".',                             # an e and the accent behind it: two characters
+    '§13 Let none be "".',
+    '§14 For each c in none, say "never".',
+    "§15 Say the length of none.",
+    "§16 Define the head of the text t as item 1 of t.",
+    '§17 Say (the head of "ðag") followed by the head of "€5".',
+    "§18 We claim that total is 1.25, given §2 and §3.",
+    '§19 Set word to item 2 of word.',                      # one character of the text that it replaces
+    "§20 Say word.",
+    "§21 Say item 2 of word.",                              # INDEX-OUT-OF-RANGE
+]
+SECTION19_SAYS = ("Tea 480 true\nRøst -95 false\n 0 true\n1.25\nn|2\né|2\n¢|2\n€|2\n😀|2\nx|2\nnx x\nxn\n2\ne\n\u0301\n"
+                  "0\nð€\nx\n").encode("utf-8")
+# the first and the last character of each length in UTF-8 that the door lets into a text, the last one a private one
+SECTION19_EDGES = "~\u00a1\u07ff\u0800\ud7fb\ue000\ufffd\U00010000\U000e0100\U0010fffd"
 
 # one law of SPEC §18's sentences, and what it says, worked by hand
 SECTION18_LAW = [
@@ -4046,19 +4136,18 @@ def deepest_law():
                            "§5 Say b."]))
 
 
-def section18_rows(arb, workdir, backends):
-    """SPEC §18: loops of one statement and over a list, the sum of a list, values by cases, numbers with decimals,
-    and procedures and rules with values. The twin's round-5 cases were worked by hand before the reference had it."""
+def twin_cases(folder, count, says, label, away):
+    """The cases that the twin's author worked by hand in one round, against the reference; and against the reference
+    with each misreading of `away` planted into it, which has to show in a case."""
     import compare_probes
 
     def worked():
-        same, kept, diffs, total, error = compare_probes.compare(folder="probes5")
+        same, kept, diffs, total, error = compare_probes.compare(folder=folder)
         return total, ([error] if error else []) + [d[0] for d in diffs]
     total, bad = worked()
-    row(total == 222 and not bad, "spec: the twin's %d round-5 probes (SPEC §18), their event records too, come out as "
-        "the twin worked them before the reference had the section" % total, "; ".join(bad[:6]))
+    row(total == count and not bad, says % total, "; ".join(bad[:6]))
     saved = FRONT.parse_program, FRONT.Analysis, compare_probes.Interp
-    for name, module, old, new in SECTION18_AWAY:
+    for name, module, old, new in away:
         if module == "syntax":
             FRONT.parse_program = misreading(old, new)
         elif module == "sema":
@@ -4071,7 +4160,104 @@ def section18_rows(arb, workdir, backends):
             bad = ["%s: %s" % (type(e).__name__, str(e)[:80])]
         finally:
             FRONT.parse_program, FRONT.Analysis, compare_probes.Interp = saved
-        plant("section18-" + name, bool(bad), "under the plant %d cases differ, %s first" % (len(bad), bad[:1]))
+        plant(label + name, bool(bad), "under the plant %d cases differ, %s first" % (len(bad), bad[:1]))
+
+
+def section19_rows(arb, workdir, backends):
+    """SPEC §19: loops over rows of written data, and texts read by their characters. The twin's round-6 cases were
+    worked by hand while the reference was given the section, neither author with a look at the other's work."""
+    twin_cases("probes6", 124, "spec: the twin's %d round-6 probes (SPEC §19), their event records too, come out as the "
+               "twin worked them without a look at the reference", "section19-", SECTION19_AWAY)
+    page = read("research/rust-core/LAW-FORMAT-0-DRAFT-12.md").decode("utf-8").split("```\n")
+    text, law = page[-4].encode("utf-8"), page[-2].encode("utf-8")
+    row(compile_bytes(text).law == law, "law format: draft 12's worked law, with the forms of SPEC §19, is what the "
+        "front end writes for its text", "")
+    kept, FRONT.law_bytes = FRONT.law_bytes, planted("src/orlog/sema.py", [(
+        '" ".join("(%d %s)" % (vi.id, vi.type) for vi in s.vars)', '" ".join("%d" % vi.id for vi in s.vars)')]).law_bytes
+    try:
+        wrong = compile_bytes(text).law
+    finally:
+        FRONT.law_bytes = kept
+    plant("law-of-rows-without-types", wrong != law, "the worked law of draft 12 is not what this front end writes")
+    law = prog(*SECTION19_LAW)
+    comp, w, ref = arb.arbitrate(law, "section19")
+    ok = (comp.ok and bytes(ref.out) == SECTION19_SAYS and ref.status == "REFUSED INDEX-OUT-OF-RANGE 26"
+          and not w["dissenting"] and len(w["agreeing"]) == len(arb.backends))
+    row(ok, "SPEC §19: one law of its sentences says what was worked by hand, on the reference and [%s]" % ",".join(
+        w.get("agreeing", [])), "" if ok else str(comp.error if not comp.ok else (ref.status, w.get(
+            "mismatch_notes") or bytes(ref.out).decode("utf-8", "replace")))[:400])
+    for name, clause, old, new in (
+            ("a-row's-values-without-events", "§1", '        self.emit("write", self.var_ref(vi), x)\n        self.emit('
+             '"ev_assign", cid, vi)\n', '        self.emit("write", self.var_ref(vi), x)\n'),
+            ("rows-begin-at-the-second", "§1", '        self.emit("const", k, "int", 1)\n',
+             '        self.emit("const", k, "int", 2)\n'),
+            ("a-text-kept-too-late", "§6", '                self.emit("text_next" if text else "at", x, items, k)\n',
+             '                if text:\n                    self.emit("text_keep", items, src)\n                self.emit('
+             '"text_next" if text else "at", x, items, k)\n')):
+        kept, ARB.Lowered = ARB.Lowered, planted("src/orlog/lower.py", [(old, new)]).Lowered
+        try:
+            _, w, _ = Arbiter(workdir, backends=(backends[0],)).arbitrate(law, "plant-lower-" + name)
+        finally:
+            ARB.Lowered = kept
+        n = (w["mismatch_notes"] or [{}])[0]
+        plant("lower-" + name, w["dissenting"] == [backends[0]] and n.get("clause") == clause, "dissenting %s, first "
+              "divergent event %s at %s: reference %s, backend %s" % (w["dissenting"], n.get("first_divergent_event"),
+                                                                     n.get("clause"), n.get("reference_payload"),
+                                                                     n.get("backend_payload")))
+    edges = prog('§1 Let t be "%s".' % SECTION19_EDGES, "§2 Say the length of t.", "§3 For each c in t, say c.",
+                 "§4 For each k from 1 to the length of t, say item k of t.")
+    want = ("10\n" + "".join(c + "\n" for c in SECTION19_EDGES) * 2).encode("utf-8")
+    comp, w, ref = arb.arbitrate(edges, "section19-edges")
+    ok = comp.ok and bytes(ref.out) == want and not w["dissenting"] and len(w["agreeing"]) == len(arb.backends)
+    row(ok, "SPEC §19.2: the first and the last characters of one, two, three and four bytes are one character each, in "
+        "the length, by number and in the loop, on the reference and [%s]" % ",".join(w.get("agreeing", [])),
+        "" if ok else str(comp.error if not comp.ok else w.get("mismatch_notes") or ref.out)[:300])
+    # the loop's body stands in the generated program once, however many rows there are
+    many = ", ".join('("%d", n: %d, m: %d)' % (k, k, -k if k % 3 else k) for k in range(1, 2001))
+    law = prog("§1 Let s be 0.", "§2 For each t, n and m of the rows %s, do the following." % many,
+               "§2.1 Increase s by n times m.", "§2.2 If t is \"2000\", say s.")
+    comp, w, ref = arb.arbitrate(law, "section19-many-rows")
+    s = sum(k * (-k if k % 3 else k) for k in range(1, 2001))
+    ok = comp.ok and bytes(ref.out) == b"%d\n" % s and not w["dissenting"] and len(w["agreeing"]) == len(arb.backends)
+    row(ok, "SPEC §19.1: 2,000 rows of three values, texts and minus signs among them, run byte-identically "
+        "on the reference and [%s]" % ",".join(w.get("agreeing", [])),
+        "" if ok else str(comp.error if not comp.ok else w.get("mismatch_notes") or ref.out)[:300])
+
+    def adds(rows):
+        """How many instructions the lowered program has, each table being one."""
+        low = ARB.Lowered(compile_bytes(prog("§1 Let s be 0.", "§2 For each n of the rows %s, increase s by n." %
+                                             ", ".join("(%d)" % k for k in range(rows)))))
+        def size(x):
+            return isinstance(x, tuple) + sum(map(size, x)) if isinstance(x, (tuple, list)) else 0
+        return size([i for i in low.main.body if i[0] == "for" or i[0] == "loop"])
+    row(adds(2) == adds(200) > 5, "lowering: the body of a loop over rows stands once, with 2 rows and with 200", "%d "
+        "and %d" % (adds(2), adds(200)))
+    # what a claim rests on (the programs S21 to S26 are dh6_rows')
+    name, lines, k, names, given = next(x for x in DH6.PROGRAMS if x[0] == "S22-second-of-a-row")
+    run = dh6_run(arb, name, DH6.text(lines))
+    r = dh6_rows_of(run, planted("src/orlog/slice.py", [("            elif isinstance(s, ForRows): ",
+                                                         "            elif False: ")]).slice_claims)[1][k]
+    plant("slice-reads-no-rows", r["undeclared"] == "none" and r["grounding"] == "GROUNDED", "a slicer to which a loop "
+          "over rows defines nothing asks for nothing, which grants: " + r["grounding"])
+    r = dh6_rows_of(run, planted("src/orlog/slice.py", [(
+        "for row in s.rows for e, vi in zip(row, s.vars)]", "for row in s.rows for e, vi in list(zip(row, s.vars))[:1]]")])
+        .slice_claims)[1][k]
+    plant("slice-reads-the-first-of-a-row", r["undeclared"] == "none" and r["grounding"] == "GROUNDED", "one that reads "
+          "the first value of each row alone asks for nothing where the claim rests on the second: " + r["grounding"])
+    fine = dh6_run(arb, "row-by-the-way", DH6.text([
+        "§1 Let x be 0.", "§2 For each n of the rows (8) and (9), do the following.", "§2.1 Set x to 5.", "§2.2 Say n.",
+        "§3 We claim that x equals 5, by the owner, given §1 and §2.1."]))
+    r = dh6_rows_of(fine)[1]["§3"]
+    ok = r["undeclared"] == "none"
+    row(ok, "court R10: a loop over rows is not asked for where the claim rests on what its block sets and not on a "
+        "value of a row", "" if ok else str(r))
+
+
+def section18_rows(arb, workdir, backends):
+    """SPEC §18: loops of one statement and over a list, the sum of a list, values by cases, numbers with decimals,
+    and procedures and rules with values. The twin's round-5 cases were worked by hand before the reference had it."""
+    twin_cases("probes5", 222, "spec: the twin's %d round-5 probes (SPEC §18), their event records too, come out as the "
+               "twin worked them before the reference had the section", "section18-", SECTION18_AWAY)
     # all executions on one law, and a fault in each runtime and in the lowering that they share
     page = read("research/rust-core/LAW-FORMAT-0-DRAFT-11.md").decode("utf-8").split("```\n")
     text, law = page[-4], page[-2].encode("utf-8")
@@ -4269,7 +4455,8 @@ def section18_rows(arb, workdir, backends):
     row(dh6_undeclared(r, ["§2"]), "court R10 (DH-6, DS-1 (c)): a constant set by the one statement of a For is named "
         "as UNDECLARED-DEPENDENCY at that clause and withholds GROUNDED", "" if dh6_undeclared(r, ["§2"]) else str(r))
     r = dh6_rows_of(one, planted("src/orlog/slice.py", [(
-        "    elif isinstance(c.stmt, (For, ForIn)) and not isinstance(c.stmt.body, tuple):\n", "    elif False:\n")])
+        "    elif isinstance(c.stmt, (For, ForIn, ForRows)) and not isinstance(c.stmt.body, tuple):\n",
+        "    elif False:\n")])
         .slice_claims)[1]["§3"]
     plant("slice-skips-a-loop-of-one-statement", r["undeclared"] == "none" and r["grounding"] == "GROUNDED", "a slicer "
           "that reads a For's clause and not its statement asks for nothing there, which grants: " + r["grounding"])
@@ -4280,7 +4467,7 @@ def section18_rows(arb, workdir, backends):
     row(dh6_undeclared(r, ["§3"]), "court R10 (DH-6, DS-1 (c)): so is one set by the one statement of a For over a list",
         "" if dh6_undeclared(r, ["§3"]) else str(r))
     r = dh6_rows_of(items, planted("src/orlog/slice.py", [(
-        "    elif isinstance(c.stmt, (For, ForIn)) and not isinstance(c.stmt.body, tuple):\n",
+        "    elif isinstance(c.stmt, (For, ForIn, ForRows)) and not isinstance(c.stmt.body, tuple):\n",
         "    elif isinstance(c.stmt, For) and not isinstance(c.stmt.body, tuple):\n")]).slice_claims)[1]["§4"]
     plant("slice-skips-a-loop-over-a-list", r["undeclared"] == "none" and r["grounding"] == "GROUNDED", "a slicer that "
           "reads the statement of a For with bounds alone asks for nothing there, which grants: " + r["grounding"])
@@ -4301,7 +4488,7 @@ def section18_rows(arb, workdir, backends):
     row(ok, "court R10: the value of a call is asked for where the claim can rest on it and every call hands over a "
         "written one; not where the body uses another Set, and not where one call hands over a variable",
         "" if ok else str(got))
-    got = asked(planted("src/orlog/slice.py", [("(cid, d, inline or isinstance(s, Perform))", "(cid, d, inline)")])
+    got = asked(planted("src/orlog/slice.py", [("(cid, d, inline or isinstance(s, (Perform, ForRows)))", "(cid, d, inline)")])
                 .slice_claims)
     plant("slice-asks-for-every-call-it-reaches", "§3 (a constant)" in got[0], "a slicer to which a call's clause is "
           "enough asks for the call in the first text too: " + got[0][:80])
@@ -4336,7 +4523,7 @@ def spec_rows():
     import compare_probes
     same, kept, diffs, total, error = compare_probes.compare()
     row(error is None and not diffs and same + len(kept) == total, "spec: the twin's %d hand-worked probes: %d met "
-        "as the twin worked them, %d as SPEC §13 settled them against the twin's reading (twin/probes/settled.json), "
+        "as the twin worked them, %d as SPEC §13 and §19.2 settled them since (twin/probes/settled.json), "
         "%d different" % (total, same, len(kept), len(diffs)), error or "; ".join(d[0] for d in diffs))
     same, kept, diffs, total, error = compare_probes.compare(folder="probes3")
     row(error is None and not diffs and same + len(kept) == total, "spec: the twin's %d round-3 probes (SPEC §12, §13): "
@@ -7405,6 +7592,197 @@ def command_rows(workdir):
         head, head + "terminals are untyped; ")), "with a limit that R9 has removed put back, the paragraph is false")
 
 
+def demand_rows(workdir):
+    """orl.py court --demand: a claim that does not have the standing asked of it ends the command with 7 and says why.
+    Every ratification here is a fixture. The runs use the Python backend alone, so no compiler is needed."""
+    home = os.path.join(workdir, "demand")
+    os.makedirs(home, exist_ok=True)
+
+    def put(name, text):
+        with open(os.path.join(home, name), "wb") as fh:
+            fh.write(text)
+        return os.path.join(home, name)
+
+    def court(law, *args, orl=None, led=None, **kw):
+        """(the exit status, the printed lines) of one reading; kw goes to the arbiter."""
+        m = orl or ORL
+        saved, m.Arbiter = m.Arbiter, functools.partial(Arbiter, **kw)
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                code, out = orl_cli("court", law, "--backends", "python", "--workdir", os.path.join(home, "wd"),
+                                    "--ledger", led or os.path.join(home, "none.jsonl"), *args, orl=m)
+        finally:
+            m.Arbiter = saved
+        return code, out.splitlines()
+
+    def asks(*demands):
+        return [x for d in demands for x in ("--demand", d)]
+
+    def bent(*edits):
+        """orl.py over a planted court."""
+        m, c = planted("orl.py", []), planted("src/orlog/court.py", list(edits))
+        m.panel, m.without, m.court_artifact = c.panel, c.without, c.court_artifact
+        return m
+
+    # 1. what is asked of eleven claims, and every reason there is
+    law = put("eleven.orl", prog(
+        "§1 Let x be 1.", "§2 Let y be 2.", "§3 We claim that x is positive, by the owner, given §1.",
+        "§4 We claim that y is positive, by the owner.", "§5 We claim that x equals 1, by the owner, given §1 and §3.",
+        "§6 We claim that x plus y equals 3, by the owner, given §1, §2, §3, §4 and §5.",
+        "§7 We claim that x is odd, by the theorem \"Nat.a\", given §1.",
+        "§8 We claim that y is even, by computation, given §9.",
+        "§9 We claim that x is less than y, by computation, given §8.",
+        "§10 We claim that y is at most 2, by computation, given §8.",
+        "§11 If x is 2, we claim that y is 3, by the owner, given §1 and §2."))
+    led = os.path.join(home, "eleven.jsonl")
+    if os.path.exists(led):
+        os.remove(led)
+    for claim, *ground in (("3",), ("4",), ("6",), ("7", "--ground", "certificate", "--certificate", "a" * 64 + ":Nat.a")):
+        orl_cli("ratify", law, "--claim", claim, *ground, "--note", FIXTURE, "--ledger", led)
+    want = """demand §3 GROUNDED: met
+demand §4 GROUNDED: NOT MET
+    §4 undeclared: UNDECLARED-DEPENDENCY: §2 (a constant): not grounded (R10)
+demand §6 GROUNDED: NOT MET
+    §6 rests on: §4, §5 (not GROUNDED)
+    §4 undeclared: UNDECLARED-DEPENDENCY: §2 (a constant): not grounded (R10)
+    §5 ratification: this claim not ratified
+demand §7 GROUNDED: NOT MET
+    §7 ground: certificate of "Nat.a", ledger line 4: no certificate line of that statement and theorem
+demand §9 GROUNDED: NOT MET
+    §9 ratification: not admissible for this channel (R2, R3)
+    §9 undeclared: UNDECLARED-DEPENDENCY: §1 (a constant): not grounded (R10)
+    §9 cycle: §9 -> §8 -> §9
+    §8 ratification: not admissible for this channel (R2, R3)
+demand §6 WELL-FOUNDED: met
+demand §10 WELL-FOUNDED: NOT MET
+    §10 rests on: §8 (not WELL-FOUNDED)
+    §8 cycle: §8 -> §9 -> §8
+demand §11 WELL-FOUNDED: NOT MET
+    §11 evaluation: UNREACHED""".split("\n")
+    # labels as a person may write them: the same clauses, and the answer names each as the court prints it
+    asked = ["§3 GROUNDED", "§04 GROUNDED", "6 GROUNDED", "§7  GROUNDED", "§9 GROUNDED", "§6 WELL-FOUNDED",
+             "§10 WELL-FOUNDED", "§11 WELL-FOUNDED"]
+
+    def answered(orl=None):
+        code, lines = court(law, *asks(*asked), orl=orl, led=led)
+        plain = court(law, orl=orl, led=led)
+        met = court(law, *asks("§3 GROUNDED", "§6 WELL-FOUNDED"), orl=orl, led=led)
+        got = [x for x in lines[len(plain[1]):]]
+        ok = (code == 7 and got == want and plain == (0, lines[:len(plain[1])]) and met[0] == 0
+              and met[1] == plain[1] + ["demand §3 GROUNDED: met", "demand §6 WELL-FOUNDED: met"])
+        return ok, "exits %s, %s, %s; %s" % (code, plain[0], met[0], next(
+            ("%r, not %r" % (a, b) for a, b in zip(got + [""] * 99, want) if a != b), "%d lines" % len(got)))
+    ok, told = answered()
+    row(ok, "orl.py court --demand: under the reading, which stays as it is, each claim asked about is met or NOT MET with "
+        "every reason of its own and of the claims below it that lack the standing (the channel, no ratification, a "
+        "ground that is refused, a constant nobody names, a circle, never reached); one not met ends with 7, all met "
+        "with 0", "" if ok else told)
+    r_of = 'why += [(at, key, r[key]) for key in p["withheld"][at][column] if key != "integrity" or at == label]'
+    for name, orl in (
+            ("a-demand-not-met-exits-0", planted("orl.py", [("        return NOT_STANDING\n", "        pass\n")])),
+            ("a-demand-always-met", bent(("    met = rows[label][column] == standing\n", "    met = True\n"))),
+            ("a-reason-left-out", bent((' + ["undeclared" if sl["slice"] == "RESOLVED" else "slice"] * (r10 and not '
+                                        'declared)}', '}'))),
+            ("a-refused-ground-called-no-ratification", bent(('["ground" if k in kinds else "ratification"]',
+                                                              '["ratification"]'))),
+            ("the-claims-below-not-followed", bent(("        todo += [q for q in lack if q not in todo]\n", ""))),
+            ("a-circle-untold", bent(('            why.append((at, "cycle", r["cycle"]))\n', ""))),
+            ("the-reasons-below-untold", bent((r_of, r_of.replace('key != "integrity" or', "False or"))))):
+        ok, told = answered(orl)
+        plant(name, not ok, "under the plant: " + told[:230])
+
+    # 2. beside the other statuses: 7 goes before a dissent and before the law's own refusal, which are among its reasons
+    late = put("late.orl", prog("§1 Let x be 1.", "§2 We claim that x is 1, by computation.", "§3 Say x.",
+                                "§4 It must hold that x = 2.", "§5 We claim that x is odd, by computation."))
+    wrong = put("wrong.orl", prog("§1 We claim that 1 = 2, by computation."))
+    text = put("text.orl", prog("§1 Say nothing at all."))
+    long = put("long.orl", prog("§1 For each i from 1 to 3000, do the following.", "§1.1 Let j be i.",
+                                "§2 We claim that 1 = 1, by computation."))
+    spoilt = py_mutant("        self.out.write(line)\n", "        self.out.write(b'X' + line[1:])\n")
+
+    def beside(orl=None):
+        got = [court(x, *asks(d), orl=orl, **kw) for x, d, kw in (
+            (late, "§2 WELL-FOUNDED", {}), (late, "§5 WELL-FOUNDED", {}), (wrong, "§1 WELL-FOUNDED", {}),
+            (late, "§2 WELL-FOUNDED", dict(mutate=spoilt)), (text, "§2 WELL-FOUNDED", {}),
+            (long, "§2 WELL-FOUNDED", dict(ops_budget=1000)))]
+        said = [x[1][-1] for x in got[:4]]
+        return ([x[0] for x in got] == [5, 7, 7, 7, 1, 3] and said == [
+            "demand §2 WELL-FOUNDED: met", "    §5 evaluation: UNREACHED",
+            "    §1 evaluation: REFUTED at evaluation 1 (REFUSED CLAIM-REFUTED 1)", "    §2 integrity: CONTESTED"]), "%s %s" % (
+                [x[0] for x in got], said)
+    ok, told = beside()
+    row(ok, "orl.py court --demand: 7 goes before the law's own refusal (5) and before a dissent (2), and names them where "
+        "they are the reason; a demand that is met leaves a later refusal its 5, and where there is no reading at all, of "
+        "a refused text (1) or a stopped reference (3), nothing changes", "" if ok else told)
+    asked_last = planted("orl.py", [("    if unmet:   ", "    if unmet and not w[\"dissenting\"]:   ")])
+    ok, told = beside(asked_last)
+    plant("a-dissent-hides-the-demand", not ok, "under the plant: " + told[:120])
+
+    # 3. a label without a claim, and words that are no standing, are found before anything runs
+    def nothing_run(orl=None):
+        got = []
+        for d in ("§1 GROUNDED", "§12 GROUNDED", "§3#1 GROUNDED", "§3 UNGROUNDED", "§3 grounded", "§3", "GROUNDED", ""):
+            code, lines = court(law, *asks("§3 GROUNDED", d), orl=orl, led=led)
+            if code != 2 or not (lines == [] or len(lines) == 1 and lines[0].endswith("; nothing was run")):
+                got.append("%r: %s %s" % (d, code, lines[-1:]))
+        return not got, "; ".join(got)
+    ok, told = nothing_run()
+    row(ok, "orl.py court --demand: a clause without a claim, a clause that is not there, a word that is no standing and "
+        "a missing half are refused before anything runs, exit 2", "" if ok else told)
+    ok, told = nothing_run(planted("orl.py", [("        if lost:\n", "        if False:\n")]))
+    plant("a-demand-on-no-claim", not ok, "without the check: " + told[:200])
+
+    # 4. the artifact is the reading's: the same bytes with a demand and without, and no list of what withheld a standing
+    def artifact(orl=None):
+        got = []
+        for args in ((), asks("§6 GROUNDED")):
+            path = os.path.join(home, "reading.json")
+            court(law, *args, "--json", path, orl=orl, led=led)
+            with open(path, "rb") as fh:
+                got.append(fh.read())
+        keys = sorted(json.loads(got[0].decode("ascii"))["data"])
+        return got[0] == got[1] and keys == ["graphs", "rows", "rules", "summary"]
+    row(artifact(), "orl.py court --json: a demand changes no byte of the artifact, which holds the rules, the rows, the "
+        "graphs and the summary alone")
+    plant("the-artifact-grows", not artifact(bent(('if k != "withheld"}', "}"))),
+          "with every key of the panel it has one more")
+
+    # 5. over many laws, with no claim ratified and with each: the demand and the row never differ
+    names = sorted(n for n in os.listdir(os.path.join(ROOT, "examples")) if n.endswith(".orl"))
+    laws = [(n, read("examples/" + n)) for n in names]
+    laws += sorted(DH6.texts().items())
+    for path in (law, late, wrong):
+        with open(path, "rb") as fh:
+            laws.append((os.path.basename(path), fh.read()))
+
+    def swept(c=COURT):
+        bad, asked, unmet = [], 0, 0
+        for name, src in laws:
+            comp = compile_bytes(src)
+            if not comp.ok or not comp.an.claims:
+                continue
+            lines = Interp(comp.prog, comp.an, comp.law_seal, comp.text_seal).run().receipt()
+            for led in ([], ledger_for(comp, *[s.stmt.id for s in comp.an.claims])):
+                p = c.panel(comp, {"dissent_kind": "NONE", "backends": {"reference": {}}}, parse_receipt(lines), led)
+                rows = {r["clause"]: r for r in p["rows"]}
+                for label in rows:
+                    for standing, column in (("GROUNDED", "grounding"), ("WELL-FOUNDED", "support")):
+                        met, why = c.without(p, label, standing)
+                        asked, unmet = asked + 1, unmet + (not met)
+                        own = any(k != "rests on" for _, k, _ in why)
+                        if met != (rows[label][column] == standing) or own == met or met and why or any(
+                                rows[at][column] == standing for at, _, _ in why):
+                            bad.append("%s %s %s: %s" % (name, label, standing, why))
+        return not bad and 0 < unmet < asked, "%d of %d not met; %s" % (unmet, asked, "; ".join(bad)[:300])
+    ok, told = swept()
+    row(ok, "court: over the examples, R10's programs and three laws from above, with no claim ratified and with each, a "
+        "demand is met exactly where the row has the standing; every other answer names a cause that is not only "
+        "another claim, and never a claim that has the standing", told)
+    ok, told = swept(planted("src/orlog/court.py", [(
+        ' + ["evaluation"] * (hit is not None or not 0 < r["evals"] == r["trues"])\n', "\n")]))
+    plant("an-evaluation-that-names-no-cause", not ok, "under the plant: " + told[:200])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backends", default="python,c99,rust")
@@ -7477,12 +7855,14 @@ def main():
     dh5_rows(arb, workdir, backends)
     dh6_rows(arb, workdir, backends)
     section18_rows(arb, workdir, backends)
+    section19_rows(arb, workdir, backends)
     many_rows(backends)
     vector_rows(workdir, backends)
     receipt_rows(arb, workdir, backends)
     chain_rows(arb, workdir, backends)
     arbiter_fault_rows(workdir, backends)
     command_rows(workdir)
+    demand_rows(workdir)
     passed = sum(1 for ok, _ in ROWS if ok)
     print("ORLOG SELFTEST %d/%d  (backends: %s)" % (passed, len(ROWS), ",".join(backends)))
     return 0 if passed == len(ROWS) else 1

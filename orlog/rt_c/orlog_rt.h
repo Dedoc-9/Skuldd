@@ -1252,6 +1252,43 @@ static inline orl_text orl_q_places(int64_t a, int64_t b, int n, uint32_t c) {
     return orl__t_own(buf, orl__ratio_places(buf, (a < 0) != (b < 0), u / d, u % d, d, n));
 }
 
+/* A text as its characters (RUNTIME-SPEC 4c). Every text is UTF-8, and a
+   character ends where the next byte continues none (10xxxxxx) or none is left.
+   orl_t_char and orl_t_next give a view of t's own bytes. */
+static inline orl_text orl_t_keep(orl_text t) { return orl__t_own(t.p, t.n); }
+
+static inline int64_t orl_t_count(orl_text t) {
+    int64_t n = 0;
+    uint32_t i;
+    for (i = 0; i < t.n; ++i) n += (t.p[i] & 0xC0u) != 0x80u;
+    return n;
+}
+
+/* The character that begins at the byte *k, counted from 1; *k is then the byte
+   where it ends. */
+static inline orl_text orl_t_next(orl_text t, int64_t *k) {
+    uint32_t a = (uint32_t)*k - 1, e = a + 1;
+    while (e < t.n && (t.p[e] & 0xC0u) == 0x80u) ++e;
+    *k = (int64_t)e;
+    t.p += a;
+    t.n = e - a;
+    return t;
+}
+
+static inline orl_text orl_t_char(orl_text t, int64_t k, uint32_t c) {
+    int64_t at = 0;
+    if (k >= 1 && k <= (int64_t)t.n) {
+        while (at < (int64_t)t.n) {
+            orl_text one;
+            at += 1;
+            one = orl_t_next(t, &at);
+            if (--k == 0) return one;
+        }
+    }
+    orl_refuse(ORL_INDEX_OUT_OF_RANGE, c);
+    return t;
+}
+
 typedef struct { uint8_t *p; uint32_t cap; } orl_tslot;
 
 /* Store a text into a variable that owns slot: copy first, free after. */
