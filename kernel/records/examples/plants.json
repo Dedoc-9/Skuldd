@@ -37,7 +37,11 @@
   "sf64c/SFX_Statement.v": "the program against the models of the steps; what a reader gets of it is SFX_IEEE, which has an example file; one of its own is not written yet",
   "walk64/WALK64_Statement.v": "new on 2026-12-29; docs/engineering/WALK64.md says it in words; an example file is not written yet",
   "sightline/SIGHTLINE_Statement.v": "new on 2026-12-29; docs/engineering/SIGHTLINE.md says it in words; an example file is not written yet",
-  "onewall/ONEWALL_Statement.v": "new on 2026-12-29; docs/engineering/SIGHTLINE.md says it in words; an example file is not written yet"
+  "onewall/ONEWALL_Statement.v": "new on 2026-12-29; docs/engineering/SIGHTLINE.md says it in words; an example file is not written yet",
+  "every32/EVERY32_Statement.v": "new on 2026-12-30; docs/engineering/EVERY32.md says it in words; an example file is not written yet",
+  "every32/DOT32_Statement.v": "new on 2026-12-30; docs/engineering/EVERY32.md says it in words; an example file is not written yet",
+  "side32/SIDE32_Statement.v": "new on 2026-12-30; docs/engineering/SIDE32.md says it in words; an example file is not written yet",
+  "sincos32c_fast/CRQF_Fast_Statement.v": "new on 2026-12-30; docs/engineering/SINCOS32C-FAST.md says it in words; an example file is not written yet"
  },
  "wrong_statements": [
   {"statement": "bits32/BITS32_Statement.v", "says": "SPEC32_NAN sets the wrong bit",

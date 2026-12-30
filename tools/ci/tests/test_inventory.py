@@ -1375,6 +1375,12 @@ SUPERSEDING += ('PREDICTIONS-inventory-40.txt', 'PREDICTIONS-inventory-41.txt')
 # whose plant has another name since walk64 defines the first one, after its first run on that tree.
 PREDICTIONS += ('PREDICTIONS-inventory-42.txt', 'PREDICTIONS-inventory-43.txt', 'PREDICTIONS-inventory-44.txt')
 SUPERSEDING += ('PREDICTIONS-inventory-43.txt', 'PREDICTIONS-inventory-44.txt')
+# PREDICTIONS-inventory-45.txt, in SUPERSEDING, adds no case: written for the tree that adds the folders every32, side32
+# and sincos32c_fast, it predicts again the 12 cases of PREDICTIONS-inventory-43.txt, which name every gated folder, with
+# the three folders' rows of the same kind, in folder order, before any of those cases had run on that tree, as its
+# header says.
+PREDICTIONS += ('PREDICTIONS-inventory-45.txt',)
+SUPERSEDING += ('PREDICTIONS-inventory-45.txt',)
 
 
 def files_added(*names):

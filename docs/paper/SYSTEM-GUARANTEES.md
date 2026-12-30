@@ -58,7 +58,9 @@ behaviour by specification, and prove what each function computes.
    and cosine of 2πx computed in integer arithmetic, whose rounding rests on a finite check that a long gate proves,
    outside the folder's own gate; on a Coq model of two Direct3D square-root kernels on 32-bit words; on the C text that
    a printer in Coq gives for `floor32` and `ceil32`; on models of 64-bit IEEE 754 arithmetic in 32-bit whole numbers,
-   and on one C text of it that Coq printed; on straight lines between boxes in the plane; and on finite tables and
+   and on one C text of it that Coq printed; on nine functions written from 32-bit patterns to 32-bit patterns, an exact
+   dot product, and a word that says on which side of the true value an answer lies; on a faster text of the kernel in
+   turns; on straight lines between boxes in the plane; and on finite tables and
    integers, on a 128-bit product and its texts in four languages, and on a walker for a picture's floor and walls,
    these last proved on no axiom (PROVEN; some approved as stated, the others candidates, section 3).
 3. A bit-level law for the turns kernel (sine and cosine of 2πx) that speaks of 32-bit patterns in and out, of both

@@ -9,8 +9,9 @@ A brief for a coding agent working in this tree. Read it first, then the brief o
 One repository holding three subsystems that were built apart and are meant to strengthen each other:
 - `kernel/`: MathKernel, binary32 mathematical functions computed with binary64 operations (`sincos32c`'s with integer
   arithmetic), a Coq model of two Direct3D square-root kernels on 32-bit words, models of 64-bit floating-point
-  arithmetic in 32-bit whole numbers and of the high half of a 128-bit product, with program texts that Coq printed, a
-  walker that divides only when it is set up, and statements about finite structures and integers (the ray line over
+  arithmetic in 32-bit whole numbers and of the high half of a 128-bit product, with program texts that Coq printed,
+  models of nine functions and an exact dot product from 32-bit patterns to 32-bit patterns, a walker that divides only
+  when it is set up, and statements about finite structures and integers (the ray line over
   F_7, cubic classes modulo primes, sums of two cubes modulo 7), and about straight lines between boxes in the plane.
   Their statements are checked in Coq 8.20.1 (`kernel/coq`) in three tiers: flocq4,
   with Flocq 4.2.1 and exactly four axioms of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`),
