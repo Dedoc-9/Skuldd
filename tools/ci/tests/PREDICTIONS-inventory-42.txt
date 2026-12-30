@@ -1,0 +1,26 @@
+# Predictions for tools/ci/tests/test_inventory.py, forty-second file: four plants, S20 to S23, and a decoy, E50, for
+# the second tier of the fourth gate form, reals2, whose list of axioms is kernel/coq/gate/expected-pa-reals2.txt.
+# Written by the builder (the assistant, Opus 5.6) on 2026-12-29 (UTC), who wrote the change of the inventory too, before
+# any of these cases first ran; its sha256 was recorded outside the tree before that run. Form as in
+# PREDICTIONS-inventory.txt. This file names no earlier case and is not in SUPERSEDING.
+# Why: the folders sightline and onewall rest on two axioms, and the gate asks for exactly the axioms of a tier's list,
+# so they need a list of their own. A list must not stay without a folder that names it, nor a folder without a list.
+# Not tried here: what a list says. gate4.py holds a folder to it, the freeze list of each folder names its sha256, and
+# the judge's digest covers the gate's folder.
+# "Renewed" as in PREDICTIONS-inventory-30.txt.
+
+S20 reals2-list-removed: kernel/coq/gate/expected-pa-reals2.txt is taken away; the two folders of the tier list it
+  FAIL gate dir: kernel/coq/gate holds exactly its own files
+  FAIL onewall: FROZEN4.txt entries hold in the tree
+  FAIL sightline: FROZEN4.txt entries hold in the tree
+S21 reals2-list-of-no-folder: sightline and onewall name the tier flocq4, renewed; the list of reals2 stays, and their freeze lists do not name flocq4's
+  FAIL gate dir: kernel/coq/gate holds exactly its own files
+  FAIL onewall: FROZEN4.txt entries hold in the tree
+  FAIL sightline: FROZEN4.txt entries hold in the tree
+S22 tier-without-a-list: onewall names a tier reals3, renewed; no such list is known
+  FAIL onewall: gate.json parses
+  FAIL onewall: FROZEN4.txt entries hold in the tree
+S23 a-third-list-beside-them: kernel/coq/gate gains expected-pa-reals3.txt, which no folder names
+  FAIL gate dir: kernel/coq/gate holds exactly its own files
+E50 one-folder-keeps-the-list: onewall names the tier flocq4, and its freeze list flocq4's list in place of the other; sightline still needs the list of reals2; renewed
+  HELD
