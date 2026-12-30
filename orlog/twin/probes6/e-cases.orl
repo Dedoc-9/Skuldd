@@ -1,0 +1,4 @@
+§1 For each a and ok of the rows (1, true) and (2, false), let y be a if ok, otherwise 0.
+§2 Let t be "€".
+§3 Let c be item 1 of t if the length of t is positive, otherwise "-".
+§4 Say c.

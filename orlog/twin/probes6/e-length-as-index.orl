@@ -1,0 +1,4 @@
+§1 Let t be "né".
+§2 Let xs be the list 1, 2, 3.
+§3 Set item the length of t of xs to 9.
+§4 Say xs.

@@ -1,0 +1,4 @@
+§1 Let t be "aé".
+§2 For each c in t, do the following.
+§2.1 For each d in t, say c followed by d.
+§2.2 For each d in c, say the length of d.

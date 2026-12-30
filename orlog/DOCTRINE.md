@@ -376,10 +376,11 @@ trustworthiness of Ørlǫg's ground is not auditable by reading code.
      constants nothing names. A constant written inline in an If (`If c, set k to 8.`) is asked for too, where the claim
      can rest on it. No premise can name the If (PREMISE-TARGET), so to be declared it is written in a block, as a
      clause of its own. The same holds for a loop's one statement (SPEC §18.1). A call that hands a procedure a value
-     defines that value's name as a Set would (SPEC §18.6 item 7), and a premise can name the call.
-     A variable's statements in clauses of their own are read apart from those inline in an If:
-     where all of the first are such definitions, their clauses are asked for, though an inline statement makes the
-     variable no constant. After `Let k be 1.` and `If true, increase k by 1.` the Let is still called a constant. That
+     defines that value's name as a Set would (SPEC §18.6 item 7), and a premise can name the call; so it is with the
+     names of a loop over rows (SPEC §19.1 item 9), and there a premise that names the loop covers its one statement
+     too. A variable's statements in clauses of their own are read apart from those inline in an If: where all of the
+     first are such definitions, their clauses are asked for, though an inline statement makes the variable no constant.
+     After `Let k be 1.` and `If true, increase k by 1.` the Let is still called a constant. That
      withholds more than the definition above asks for, and grants nothing.
    - **What is still not.** A declared constant's value: a RESOLVED slice says only that what the condition can
      depend on is named, never that it is right. A dependence the lowering drops: the slice is of the lowered
@@ -457,7 +458,10 @@ Other evidence:
   falling body and the Aztec counts; the law seals of the 11 there when it was recorded are unchanged under the front ends of 83eb044 and fc19339 (`evidence/corpus-seals.txt`).
 - **Twin:** round 1, 23/23 identical after #37; rounds 2 and 3, 291 hand-worked probes, all met, five of them as
   settled against the twin (`evidence/probes-run.txt`, `evidence/probes3-run.txt`); round 4, 70 more, worked before the
-  reference had what they ask, all met since (`evidence/probes4-first-run.txt`, `evidence/probes4-run.txt`).
+  reference had what they ask, all met since (`evidence/probes4-first-run.txt`, `evidence/probes4-run.txt`); round 5,
+  222 more in the same way (`evidence/probes5-first-run.txt`, `evidence/probes5-run.txt`); round 6, 124 more, worked
+  while the reference was given it by another author, neither with a look at the other's work, all met at the first
+  comparison (`evidence/probes6-first-run.txt`, `evidence/probes6-run.txt`).
 - **Compiler determinism:** the compiler's output (law bytes and three sources) is identical under two hash seeds.
 - **The arbiter's race:** 48 arbitrations at once in one work folder, three times, all agreeing, no run folder left
   (`evidence/race-after.txt`).

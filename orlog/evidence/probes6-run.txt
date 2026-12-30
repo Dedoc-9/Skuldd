@@ -1,0 +1,3 @@
+# command: PYTHONHASHSEED=0 PYTHONUTF8=1 python -B tests/compare_probes.py --dir probes6
+# tree: that of the commit which adds this file: the reference has SPEC section 19; Windows 11, CPython 3.14.5; 2026-12-29; exit 0
+PROBES probes6 124/124 identical between the twin's hand-worked expectations and the reference; 0 settled against the twin's reading; 0 different

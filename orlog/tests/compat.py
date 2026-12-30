@@ -384,8 +384,18 @@ def cmd_selftest(a):
                 and key in got and want[key] != got[key]]
 
     v = run()
-    control = [i for i, (k, _, _) in v.items() if k != "same"]
-    rows.append(("control: no plant, every non-mutant text the same", not control, "%d differ" % len(control)))
+    declared = load_settled()
+
+    def beside(names):
+        """The non-mutant texts that are not the same, but for one newly accepted with the exact result declared for it."""
+        return [i for i, (k, _, got) in v.items() if k != "same" and not (
+            k == "accepted" and i in names and not settled_gaps({i: names[i]}) and names[i].get("now") == got)]
+    control = beside(declared)
+    rows.append(("control: no plant, every non-mutant text the same, or newly accepted exactly as settled.json declares it",
+                 not control, "%d differ" % len(control)))
+    if any(k == "accepted" for k, _, _ in v.values()):
+        rows.append(("plant accepted-undeclared (the declarations left out)", bool(beside({})),
+                     "the control names %s" % ", ".join(beside({}))))
     # 1. a new reserved word that an existing program uses as a name
     syntax.RESERVED.add("tick")
     try:

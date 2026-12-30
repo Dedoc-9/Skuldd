@@ -4,17 +4,20 @@ author, who never read this implementation.
 
 Where SPEC §13 settled a reading against the twin's, twin/probes/settled.json says so, probe by probe, with the
 settled code and the reason; the twin's expected.json is left as its author wrote it. A settled probe is reported by
-name and counted apart; it passes only if the reference gives the settled code.
+name and counted apart; it passes only if the reference gives the settled code. One more, the length of a text, was
+refused as the twin worked it until SPEC §19.2 gave it a meaning, and stands there as a run.
 
 Round 3's 128 probes (twin/probes3/, worked by hand from SPEC v0.3 §12 and §13) run the same way, with their own
 settled.json when there is one. So do round 4's 70 (twin/probes4/, from SPEC §17, worked before the reference had it)
 and round 5's 222 (twin/probes5/, from SPEC §18, worked before the reference had it), whose event records are compared
-too.
+too, and round 6's 124 (twin/probes6/, from SPEC §19, worked while the reference was given it, each author without the
+other's work), with their event records.
 
   python tests/compare_probes.py                 round 2: twin/probes/
   python tests/compare_probes.py --dir probes3   round 3: twin/probes3/
   python tests/compare_probes.py --dir probes4   round 4: twin/probes4/
   python tests/compare_probes.py --dir probes5   round 5: twin/probes5/
+  python tests/compare_probes.py --dir probes6   round 6: twin/probes6/
 """
 import hashlib
 import json
@@ -58,7 +61,7 @@ def compare(expected=None, settled=None, folder="probes"):
             got["refused"] = comp.error.code
         else:
             it = Interp(comp.prog, comp.an, comp.law_seal, comp.text_seal)
-            it.trace = [] if folder == "probes5" else None      # the events as they are chained: kind, clause, payload
+            it.trace = [] if folder in ("probes5", "probes6") else None    # the events as chained (kind, clause, text)
             it.run()
             rec = it.receipt().decode("ascii").splitlines()
             out = bytes(it.out)

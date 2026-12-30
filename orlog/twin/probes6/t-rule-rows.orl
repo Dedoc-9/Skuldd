@@ -1,0 +1,4 @@
+§1 Define the rows of n as n times 2.
+§2 Say the rows of 3.
+§3 For each x of the rows (1) and (2), say the rows of x.
+§4 For each i from 1 to the rows of 1, say i.

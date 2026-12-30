@@ -5,7 +5,9 @@
                         --witness writes DIR/NAME.witness.json for NAME.orl and removes an older one first
   python orl.py check FILE            the door, the law, the seals, the notes on literals and readings; runs nothing
   python orl.py court FILE [--backends LIST] [--ledger PATH] [--registry PATH] [--json FILE] [--workdir DIR]
-                        runs the law, and says of each claim what it rests on
+                      [--demand "LABEL STANDING"]...
+                        runs the law, and says of each claim what it rests on; --demand "§7 GROUNDED" (or WELL-FOUNDED)
+                        ends with exit status 7, and with the reason, when that claim does not have that standing
   python orl.py stamp FILE            writes FILE.stamped: check syllables and the seal line
   python orl.py ratify FILE --claim LABEL (or --claim-id N) --note TEXT [--ground KIND] [--theorem NAME]
                         [--certificate SHA256:NAME] [--ledger PATH]        a person's act
@@ -15,7 +17,7 @@
 Exit status, for a script that calls it (AGENTS.md section 4a has the table): 0 all agreed; 1 the text is refused, a
 file cannot be read, a ledger or a registry is broken, or nothing was written; 2 something did not agree or was not
 verified, or the command line is wrong; 3 the host stopped the reference or the comparison; 5 the law refused in its
-run, and every execution agreed on it.
+run, and every execution agreed on it; 7 a claim does not have the standing that --demand asks of it.
 """
 import argparse
 import errno
@@ -29,7 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 from orlog.arbiter import Arbiter, BACKENDS, witness_artifact  # noqa: E402
 from orlog.court import (panel, court_artifact, read_ledger, claim_seals, LedgerBroken, ReceiptBroken,  # noqa: E402
                          THEOREM_NAME, GROUNDS, CERT_FIELDS, read_registry, RegistryBroken, ground_shape,
-                         LEDGER_IDENTITY, cited_theorem, grounding_admissible, claim_labels)
+                         LEDGER_IDENTITY, cited_theorem, grounding_admissible, claim_labels, STANDINGS, without)
 from orlog.front import compile_bytes  # noqa: E402
 from orlog.seal import stamp  # noqa: E402
 
@@ -49,6 +51,23 @@ def backend_list(text):
         raise argparse.ArgumentTypeError("%r is not some of %s, each once, with commas and no blanks" % (
             text, ",".join(BACKENDS)))
     return names
+
+
+def demand(text):
+    """--demand: a claim's label and a standing, as (label, standing)."""
+    words = text.split()
+    if len(words) != 2 or words[1] not in STANDINGS:
+        raise argparse.ArgumentTypeError("%r is not a claim's label and one of %s, as in \"§7 GROUNDED\"" % (
+            text, " and ".join(STANDINGS)))
+    return tuple(words)
+
+
+def claim_named(comp, written):
+    """The id of the claim that a label names, or None: the label the court prints, and §02 is §2, for a label's numbers
+    name its clause (SPEC §12, E20)."""
+    def numbers(label):
+        return ".".join(p.lstrip("0") or p for p in label.lstrip("§").split("."))
+    return {numbers(label): k for k, label in claim_labels(comp).items()}.get(numbers(written))
 
 
 def cmd_check(a):
@@ -123,6 +142,7 @@ def say_notes(comp, door=True):
 
 
 LAW_REFUSED = 5         # a law refused in its run, and every execution agreed on it: 4 is a generated program's own
+NOT_STANDING = 7        # a claim does not have the standing that --demand asks of it: 6 is a generated program's own
 
 
 def witness_path(a, name):
@@ -221,7 +241,15 @@ def cmd_run(a):
 def cmd_court(a):
     wd = a.workdir or os.path.join(ROOT, "build", "runs")
     arb = Arbiter(wd, backends=a.backends or BACKENDS)
-    comp, w, ref = arb.arbitrate(read(a.file), os.path.splitext(os.path.basename(a.file))[0])
+    law = read(a.file)
+    if a.demand:                            # a label that names no claim is found before anything runs
+        comp = compile_bytes(law)
+        lost = [label for label, _ in a.demand if comp.ok and claim_named(comp, label) is None]
+        if lost:
+            print("no claim at %s (give --demand a label as orl.py court prints it, §2 or §2#1); nothing was run" % (
+                ", ".join(lost)))
+            return 2
+    comp, w, ref = arb.arbitrate(law, os.path.splitext(os.path.basename(a.file))[0])
     if not comp.ok:
         print("REFUSED", comp.error)
         say_notes(comp)
@@ -280,6 +308,16 @@ def cmd_court(a):
     if a.json:
         with open(a.json, "wb") as fh:
             fh.write(json.dumps(court_artifact(comp, p, registry, ledger), indent=1, sort_keys=True).encode("ascii"))
+    unmet = False
+    for written, standing in a.demand or ():
+        label = claim_labels(comp)[claim_named(comp, written)]
+        met, why = without(p, label, standing)
+        print("demand %s %s: %s" % (label, standing, "met" if met else "NOT MET"))
+        for claim, key, words in why:
+            print("    %s %s: %s" % (claim, key, words))
+        unmet = unmet or not met
+    if unmet:                               # before a dissent and a law's refusal: both are among the reasons
+        return NOT_STANDING
     # as 'run' does: a dissent, a backend that did not build, a run the host stopped and a backend that refused the
     # floating-point state at its entry exit 2; then a law's own refusal, 5 (the owner's ruling NV-3)
     if w["dissenting"] or w.get("build_failed") or w.get("stopped") or w.get("fpenv_broken"):
@@ -374,10 +412,7 @@ def cmd_ratify(a):
     if a.claim_id is not None:
         cid = a.claim_id
     else:
-        # the label the court prints, as written; a label's numbers name its clause, so §02 is §2 (SPEC §12, E20)
-        def numbers(label):
-            return ".".join(p.lstrip("0") or p for p in label.lstrip("§").split("."))
-        cid = {numbers(label): k for k, label in claim_labels(comp).items()}.get(numbers(a.claim or ""))
+        cid = claim_named(comp, a.claim or "")
     if cid not in seals:
         print("no claim there (give --claim LABEL as orl.py court prints it, §2 or §2#1, or --claim-id N)")
         return 1
@@ -481,6 +516,7 @@ def main(argv=None):
     p.add_argument("--registry")
     p.add_argument("--workdir")
     p.add_argument("--json")
+    p.add_argument("--demand", type=demand, action="append", metavar='"LABEL STANDING"')
     p = sub.add_parser("stamp")
     p.add_argument("file")
     p = sub.add_parser("ratify")

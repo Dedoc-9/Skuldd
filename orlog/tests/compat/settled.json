@@ -1,4 +1,25 @@
 {
  "version": "compat-settled 0",
- "settled": []
+ "settled": [
+  {
+   "id": "mutant/s1/1011",
+   "now": {
+    "refused": "SEAL-MISMATCH",
+    "line": 3
+   },
+   "reason": "A mutant that asks for the length of a text and ends in a seal line that is not its own. It was refused at the length (TYPE, line 2). That line now compiles, so the text is refused one line further on, at the seal.",
+   "amendment": "SPEC section 19.2"
+  },
+  {
+   "id": "probe/twin/probes/n44-length-of-text.orl",
+   "now": {
+    "law": "2589686854d68e13ab1200b9bdb08e2de9cd7be10d0cae0a96e11e9ffeef2628",
+    "text": "21fa836651e686b3e109c97bbaec4f79e0cd7714397ad9e3fd8cb70fee5e24ab",
+    "status": "COMPLETED",
+    "receipt_core": "d48ee331e06983561e9951867fb6a371e1c659f8ca0c1ca65f5d11ab5b92b6b1"
+   },
+   "reason": "The length of a text is how many characters it has; it was refused, TYPE. A text newly accepted needs no entry for `check`; this one is not a mutant, so `selftest`'s control row asks for its exact result.",
+   "amendment": "SPEC section 19.2"
+  }
+ ]
 }

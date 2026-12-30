@@ -107,6 +107,17 @@ class RsGen:
             self.w(d, "rt.ops += 1;")
         elif op == "ops":
             self.w(d, "rt.ops += %d;" % ins[1])
+        elif op == "ops_by":
+            self.w(d, "rt.ops += %s as u64;" % ins[1])
+        elif op == "pick":              # a text of a row, from a table of its own (SPEC §19.1)
+            t, vals, k = ins[1:]
+            self.w(d, "{")
+            self.w(d + 1, "static ORL_ROWS: [&[u8]; %d] = [" % len(vals))
+            for v in vals:
+                self.w(d + 2, "b\"%s\"," % rbytes(v))
+            self.w(d + 1, "];")
+            self.w(d + 1, "%s = ORL_ROWS[(%s - 1) as usize].to_vec();" % (t, k))
+            self.w(d, "}")
         elif op == "const" and isinstance(ins[2], tuple):       # a list of written values: a table of its own
             e, vals = ins[2][1], ins[3]
             self.w(d, "{")
@@ -251,6 +262,17 @@ class RsGen:
         elif op == "at":
             t, items, k = ins[1:]
             self.w(d, "%s = %s;" % (t, self.from_slot(self.types[items][1], "%s[(%s - 1) as usize]" % (items, k))))
+        elif op == "text_len":
+            self.w(d, "%s = Rt::t_count(&%s);" % (ins[1], self.var(ins[2])))
+        elif op == "text_get":
+            t, vi, k, c = ins[1:]
+            self.w(d, "%s = rt.t_char(&%s, %s, %s);" % (t, self.var(vi), k, self.clause(c)))
+        elif op == "text_keep":
+            self.w(d, "%s = %s.clone();" % (ins[1], self.var(ins[2])))
+        elif op == "text_size":
+            self.w(d, "%s = %s.len() as i64;" % (ins[1], ins[2]))
+        elif op == "text_next":
+            self.w(d, "%s = Rt::t_next(&%s, &mut %s);" % (ins[1], ins[2], ins[3]))
         elif op == "places":
             t, fn, n, args, c = ins[1:]
             self.w(d, "%s = rt.%s(%s, %d, %s);" % (t, fn, ", ".join(args), n, self.clause(c)))

@@ -1,0 +1,3 @@
+§1 To bill the item with the text name, quantity and price, do the following.
+§1.1 Say name followed by ": " followed by quantity times price.
+§2 For each what, n and cents of the rows ("Tea", n: 2, cents: 240) and ("Rye", n: 1, cents: 95), bill the item with what, quantity: n and price: cents.

@@ -1,0 +1,4 @@
+§1 For each rows of the rows (2), say rows.
+§2 Let rows be the list 7, 8.
+§3 For each x of the rows (2) and (1), say item x of rows.
+§4 For each x in rows, say x.

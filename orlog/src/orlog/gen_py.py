@@ -58,6 +58,10 @@ class PyGen:
             self.w(d, "rt.ops += 1")
         elif op == "ops":
             self.w(d, "rt.ops += %d" % ins[1])
+        elif op == "ops_by":
+            self.w(d, "rt.ops += %s" % ins[1])
+        elif op == "pick":              # a tuple of constants, which CPython makes once (SPEC §19.1)
+            self.w(d, "%s = (%s,)[%s - 1]" % (ins[1], ", ".join(pylit("text", v) for v in ins[2]), ins[3]))
         elif op == "const" and isinstance(ins[2], tuple):
             self.w(d, "%s = [%s]" % (ins[1], ", ".join(pylit(ins[2][1], v) for v in ins[3])))
         elif op == "const":
@@ -160,6 +164,16 @@ class PyGen:
             self.w(d, "%s = rt.l_get(%s, %s, %s)" % (ins[1], self.var(ins[2]), ins[3], self.clause(ins[4])))
         elif op == "at":
             self.w(d, "%s = %s[%s - 1]" % (ins[1], ins[2], ins[3]))
+        elif op == "text_len":
+            self.w(d, "%s = Rt.t_count(%s)" % (ins[1], self.var(ins[2])))
+        elif op == "text_get":
+            self.w(d, "%s = rt.t_char(%s, %s, %s)" % (ins[1], self.var(ins[2]), ins[3], self.clause(ins[4])))
+        elif op == "text_keep":
+            self.w(d, "%s = %s" % (ins[1], self.var(ins[2])))
+        elif op == "text_size":
+            self.w(d, "%s = len(%s)" % (ins[1], ins[2]))
+        elif op == "text_next":
+            self.w(d, "%s, %s = Rt.t_next(%s, %s)" % (ins[1], ins[3], ins[2], ins[3]))
         elif op == "places":
             t, fn, n, args, c = ins[1:]
             self.w(d, "%s = rt.%s(%s, %d, %s)" % (t, fn, ", ".join(args), n, self.clause(c)))

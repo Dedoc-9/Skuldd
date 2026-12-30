@@ -1,0 +1,1150 @@
+{
+ "a-block": {
+  "items": [
+   "19.1 items 1, 3, 7"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "e4cf797bcb072f20d83140c64bdc972fc312a5a0e44badcb757775ee54658123"
+ },
+ "a-certificate": {
+  "items": [
+   "19.1 item 7",
+   "\u00a77",
+   "point 41"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "d5b79cea66dbea41d62fb5cdbc190bd41d53cc9d0d10985c645174f6ab25cd28"
+ },
+ "a-fixed": {
+  "items": [
+   "19.1 items 1, 2, 4"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "c9041d5eb6a69038e9501d96f1445421f5287e8c1b387cc23de11cf7082ec9d4"
+ },
+ "a-floats": {
+  "items": [
+   "19.1 items 2, 4",
+   "point 19"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ccf3b62b63b2652d4702d2c3274e9660771f1d6a707f1786f1ed440f259ec6fa"
+ },
+ "a-free-again": {
+  "items": [
+   "19.1 item 5",
+   "points 30, 31"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "09ce13c577743a795ee1efe3ac60011fa7ad5d21ae6307580ffd88fcfaeb472c"
+ },
+ "a-must-fails": {
+  "items": [
+   "19.1 item 7",
+   "point 36"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ca95968cdbec06e50568769a1ea86a7bc5185113936603d4cdd13e5a9befb2ec"
+ },
+ "a-name-in": {
+  "items": [
+   "19.1 item 1",
+   "point 4"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "68789cbb656d6be39e7e156e5169bf0f40a435bc971adaff69d5c7f64613ae08"
+ },
+ "a-name-rows": {
+  "items": [
+   "\u00a719, `rows` is no reserved word",
+   "points 2, 57"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "be0b712eb3af53df8079d19f1fcff99a2d174dccc92dc63aeb8e3f2faca2a73b"
+ },
+ "a-names-may-stand": {
+  "items": [
+   "19.1 item 3",
+   "point 17"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "a3127587f56f5bdb06f55ba0048b300d3cfba0fa69461bf4b76e0571bae5afb7"
+ },
+ "a-nested": {
+  "items": [
+   "19.1 items 5, 7",
+   "18.1 item 2",
+   "points 31, 35"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "a22a4c0c73fee0c7c29b044e51c97cd912216f3abd158a2b3d11afccfa76333b"
+ },
+ "a-nesting-16": {
+  "items": [
+   "19.1 item 6",
+   "\u00a712",
+   "point 39"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "a7b0d196a31c9a03387673f09e515a26c90fc178c5c73ca4d4b37cce06369609"
+ },
+ "a-one-name": {
+  "items": [
+   "19.1 items 2, 7",
+   "points 32, 33"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "084ff84b8cf977f03d3142a294eb779a5d9ee1339dce00209ec936c29d06c126"
+ },
+ "a-plain": {
+  "items": [
+   "19.1 items 1, 5, 7"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "d091ccb116458d8111be415f8e9a128ad272e9c2be4b9ae9926711c71e3e251e"
+ },
+ "a-premise": {
+  "items": [
+   "19.1 item 9",
+   "\u00a711 item 32",
+   "point 40"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "14229ebd612cb3e114c64e34322388413982f37e62d75d1572345a921ef77421"
+ },
+ "a-same-value": {
+  "items": [
+   "19.1 item 7"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6bce00032db3a866e7be8b2863d2f8fa89c96c843ee226b4d2ce0d0a4ad1d74b"
+ },
+ "a-spaces": {
+  "items": [
+   "19.1 items 1, 2",
+   "\u00a72",
+   "points 5, 10"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "a09e1293ef7b2e9ee8815c4a8a2ceb7c16a8b23b56a51de20ed708338a474719"
+ },
+ "a-texts": {
+  "items": [
+   "19.1 item 2",
+   "\u00a72"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "fca6de93fd47717f4a572af8cf28a35e395f04eefe0e2be8c055eddc19d27cd5"
+ },
+ "a-tree-62": {
+  "items": [
+   "19.1 item 8",
+   "point 37"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "470f7abcd70a9ee30a0a981a7420d94e3fdca7d4331717f7b88f9863a7361128"
+ },
+ "a-words": {
+  "items": [
+   "19.1 items 1, 3",
+   "\u00a72",
+   "points 2, 3, 5"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "4f76694f7cec53ad94ed49fe2ea8d51887de7a9bccf670d6ccd637a723720d31"
+ },
+ "b-children": {
+  "items": [
+   "19.1 item 1",
+   "point 22"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "24b9bb1ff7fd984a2c7eb98614f6e2463a4d56c944b51383ee3a9f327566e66f"
+ },
+ "b-comma-and-head": {
+  "items": [
+   "19.1 grammar",
+   "point 5"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ee394429d0dd3a596518644d3e5016406ece09ffe232dddb4ba201067a78dec2"
+ },
+ "b-comma-and-rows": {
+  "items": [
+   "19.1 grammar",
+   "19.3",
+   "point 6"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "0811d870e74af6fe05945a3c83392d83e5b93876cb06da6f8f81e6408e5f48ad"
+ },
+ "b-date": {
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "04aa95e348a8aac2869b58d5ab395c07b73dd59f024e70b050ff0b373a3d5e5a"
+ },
+ "b-deep-parentheses": {
+  "items": [
+   "19.1 item 2",
+   "point 11"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "406c823ff83fff07eb4f657f6b8f0c8232a985274b42f05f2993db7ec6fbc7ee"
+ },
+ "b-empty-block": {
+  "items": [
+   "19.1 item 1",
+   "point 22"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "edb86ee8112e383215ae8506fe9ee257623ba707b8d05db08cbd7b6915e0b68f"
+ },
+ "b-empty-row": {
+  "items": [
+   "19.1 grammar",
+   "point 9"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "3505528df65c5b819e876c73e4f840828028a97b7f7a0d285ef9cd0d8a694d44"
+ },
+ "b-label-reserved": {
+  "items": [
+   "19.1 grammar",
+   "point 12"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "151a8fd11b13581c0a2165f7fc8ab61f29ced5159e7ffd1ecc28ad1ad2775cd5"
+ },
+ "b-minus-text": {
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "8b5a6ad04c4c999b8e3132dcdef722d5ad7ead9aef0f92f4ec26e891a8640af0"
+ },
+ "b-name-in-row": {
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "2ac19ea7d04fb69ab1f2d2f9f67335952ad509efddbbbaae190e3545cbe4b581"
+ },
+ "b-no-parentheses": {
+  "items": [
+   "19.1 item 1",
+   "point 9"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6f12ac9ba24bae33f3c60893a9e1ea58e524470955a38015498bdeaa19024ecb"
+ },
+ "b-no-the": {
+  "items": [
+   "19.1 item 1"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "3cbb1dbe0c4eb34cfbc7f24cf7867e04f6d68dda557cf728a1568fd6fba73ddd"
+ },
+ "b-row-behind-and": {
+  "items": [
+   "19.1 item 1",
+   "19.1 grammar",
+   "point 7"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "83e2415a263f3bbe2e25239c962ea24bd49abb3a5437ae617ab759727364e234"
+ },
+ "b-two-ands-rows": {
+  "items": [
+   "19.1 grammar",
+   "point 6"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "b193b341fc715088b419b475c64f42eb8d30a45d8f006328182a10adf367a69c"
+ },
+ "b-two-minuses": {
+  "items": [
+   "19.1 item 2",
+   "point 10"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6241432f7fedc1ee67534fa36d25c5de12dbde088ceab2a66b6b166ee37234d8"
+ },
+ "b-two-names-from": {
+  "items": [
+   "19.1 item 1",
+   "point 4"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "0ac7e1d96847ca5070e30c18213713f0d2967786fb38a7a702936963c2456cb6"
+ },
+ "b-two-names-in": {
+  "items": [
+   "19.1 item 1",
+   "19.3",
+   "point 4"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "710436e287caec74e5c8c53bd53b707c0e3d9d493d67585e794aff38fba58f2c"
+ },
+ "b-unknown-procedure": {
+  "items": [
+   "19.1 item 1",
+   "\u00a713",
+   "point 22"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "d5d93baac0c299303be7c853b518950cb9f8b46d334d1f9fac47c16d4d9c7200"
+ },
+ "c-behind": {
+  "items": [
+   "19.1 item 5",
+   "point 30"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "bd75d7ce60b404f22e14e5782c3d1c3f0ebdd676760f9554743c9aaa246d4ba8"
+ },
+ "c-count": {
+  "items": [
+   "19.1 item 6",
+   "19.3"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "e290bf8d86ff310d11c2000adda95be23fb6a1a82b92df25f1604b132fff322b"
+ },
+ "c-count-before-names": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "0d96eb57d0d567d9c74c1dd0201269459e970ae8c764c21c2d85f5254e0702f3"
+ },
+ "c-count-second-row": {
+  "items": [
+   "19.1 item 6"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "3c1d43087b440dddbb933fecbdd7c23f176de0d1af8f811f276ebf0a0cd96365"
+ },
+ "c-decimals-behind": {
+  "items": [
+   "\u00a73",
+   "point 20"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "5502307e90d96bce2d3a932ed56624b6b64a141e8d0c59be4bd36bb5ee82f4fb"
+ },
+ "c-group-by-place": {
+  "items": [
+   "19.1 items 3, 6",
+   "point 15"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "e95dbc6b7e74e19e15f2e2b11e92cb39691f7fa59a3b3ce593f6c1a5d1259f99"
+ },
+ "c-group-first-row": {
+  "items": [
+   "19.1 item 3",
+   "point 15"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "9baef7f0d268612593829fa3e2c8119535b4f4357173514e561a15955c3dfcb0"
+ },
+ "c-let-in-body": {
+  "items": [
+   "19.1 item 5",
+   "point 30"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "694f5df317327324057e033c4084ad154655995628b3cc19c73fa474641b9d68"
+ },
+ "c-name-before-next-row": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "132b206cb00dc6b95d7d7a76b5a7450303699ed47225a95e138e24da9cb27049"
+ },
+ "c-name-before-range": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ad57de94f0c3b9f99b1d3c6211c50247aef5b90fed0ce8ee940376ab1307e03b"
+ },
+ "c-name-capitals": {
+  "items": [
+   "19.1 item 3",
+   "\u00a714 item 11",
+   "point 17"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "227130cc53a48cd9ed588053d10ee03b02bd00828d163427e41daddf91962f7b"
+ },
+ "c-name-later-row": {
+  "items": [
+   "19.1 item 3",
+   "point 15"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "64da4d3f8c2d65c89635865c2bf6a17bf7240b3592202c13a67b2801f03f796f"
+ },
+ "c-name-numbers": {
+  "items": [
+   "19.1 item 3",
+   "point 14"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6824659169c3c8c7493e07698c1820d8715684260c616828f24a2a51be0fc3ea"
+ },
+ "c-name-one-of-two": {
+  "items": [
+   "19.1 item 3",
+   "point 16"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "7a0b16b77e31b472b36aa6ef5fc3eab30590afe5b8268bc6b3ea5db48a314feb"
+ },
+ "c-name-order": {
+  "items": [
+   "19.1 item 3",
+   "point 17"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "44e441bd1739bf0866078dc89e3aa9d8af0c8d7352ec43170cfdd53f7e048b16"
+ },
+ "c-name-truths": {
+  "items": [
+   "19.1 item 3",
+   "point 14"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "204f485a44967b99a8f1677fb75253408963d84ca92a30a949d76ecb76b8e3f3"
+ },
+ "c-name-wrong": {
+  "items": [
+   "19.1 item 3",
+   "point 17"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "bc9f21441c015cd6a73aa0febd4847ce0f7450c7afaf372d27f2f34a210ee78f"
+ },
+ "c-names-before-values": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "3482c350320b8135fcaf43d90343c72d72099f7004528538da4c3220053cfb73"
+ },
+ "c-nesting-17": {
+  "items": [
+   "19.1 item 6",
+   "\u00a712",
+   "point 39"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "5b5711badc388d3ece530d11f0f52cc8951b7e93f92e1859281509fe3a687256"
+ },
+ "c-premise-bounds": {
+  "items": [
+   "19.1 item 9",
+   "point 40"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "9a9cd4b08c1b0627527c1fa4eab1c43fb3f09c347daa2b3bfdb1df884d739e0b"
+ },
+ "c-range-before-later-names": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "47b86604fd25d4f6ad7d837289c44837464fcabafec6fdf379fb6cb8409658d5"
+ },
+ "c-range-before-next-row": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "9c01426ef8e1a45a0c41ebb09ae19cb7dd873e2a447a02538f37d2d137b1eec5"
+ },
+ "c-range-before-type": {
+  "items": [
+   "19.1 item 6",
+   "point 24"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "de46463d4952cbe01131a961204b4c88a7b8a212a1f1c513fdb65ca73949ace9"
+ },
+ "c-range-minus": {
+  "items": [
+   "19.1 item 6",
+   "\u00a711 item 36",
+   "point 21"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "357698810eebb5b1605d288e8da2793be398266b90d4ee4b712f3d0771f461a2"
+ },
+ "c-read-only": {
+  "items": [
+   "19.1 item 5",
+   "point 28"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "b0ad195fb663024806393cbeb25bd9354315354d321164c116710178a9b09d10"
+ },
+ "c-redeclared-before-rows": {
+  "items": [
+   "19.1 items 5, 6",
+   "point 26"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "3479345d0786aea509a43db27debb8c48fda122522a2253590175c580dc5876f"
+ },
+ "c-redeclared-rule": {
+  "items": [
+   "19.1 item 5",
+   "\u00a711 item 47",
+   "point 29"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "b64bdf55f2d5f81c3d43ad8afa4d859bd33e07dcd1f3ff71bd833c0cf887c128"
+ },
+ "c-redeclared-twice": {
+  "items": [
+   "19.1 item 5",
+   "point 29"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "aea8eb8a1af8f9abd1bf4da9102f13fd82aff06c3ecdbeea40e051471711b4b7"
+ },
+ "c-rows-before-body": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "f2ebdb7cef1c16fcceefe0d355355ef393363f0122a06a5e42fed18af49dde6c"
+ },
+ "c-tree-63": {
+  "items": [
+   "19.1 item 8",
+   "point 37"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "9d86a73a993ae18a88a8439fc652789bdecc45bdad9dbf9edcb20902b3362a5b"
+ },
+ "c-type": {
+  "items": [
+   "19.1 item 4",
+   "19.3",
+   "point 19"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ea17fb50e1f2c5add8005513eee90bfbc1bc5096f12f22a1511241707489e183"
+ },
+ "c-type-before-next-row": {
+  "items": [
+   "19.1 item 6",
+   "point 23"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "0a1ae47ae029520a59f01765128f4e54f638fcba6d9224089fad1dc1f0625c8d"
+ },
+ "c-type-before-next-value": {
+  "items": [
+   "19.1 item 6",
+   "point 24"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6208773a44b8b773edad22d91db654c4eaf6380a1dd96257a672af400b9a2ebd"
+ },
+ "c-type-floats": {
+  "items": [
+   "19.1 item 4",
+   "19.3",
+   "point 19"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "5ad91e12f40ecf025a701a16a972575785b4d829ef2ad04fbf0a2e0f7a8cd624"
+ },
+ "c-type-other-way": {
+  "items": [
+   "19.1 item 4",
+   "point 19"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "4d69c325116a09fc852ee9c40c146818cc196a010a34f20d4e047f9b16cccefc"
+ },
+ "d-append": {
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "abd19882b02c471b015f6868ddbaa057d46b8da3571a04756df0bbaacf9634a0"
+ },
+ "d-append-order": {
+  "items": [
+   "19.2 item 5",
+   "\u00a713",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "26b9063c972576e2feca6b6a66571acf3ef30bb958a336cffd85826a576c16c5"
+ },
+ "d-certificate": {
+  "items": [
+   "19.2 item 7",
+   "\u00a77"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "f1b5075540b9035ec1c274564ba272e3ea5b0096060afd29f747dce04cc47714"
+ },
+ "d-digit-no-number": {
+  "items": [
+   "19.3",
+   "point 54"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "9abf7ef44f0b4eb75790779a0508ced3de4879ec9387dfead1f0c35919b34a58"
+ },
+ "d-increase-item": {
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "5d4ebbac67103d1bfb7f9185028cd39ae540f947ea83d82d5a56df95015b103e"
+ },
+ "d-item": {
+  "items": [
+   "19.2 item 3",
+   "point 43"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "de31666d8d825bb46ae7d982f848ec5cddcc74dac39467f9fc5eac83058fddbd"
+ },
+ "d-item-is-a-text": {
+  "items": [
+   "19.2 item 3",
+   "19.3",
+   "point 54"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "84cb24f1d76a5aa481ad9577c3d77d225d6563b381f9119cb2608b5eba5e9833"
+ },
+ "d-item-last": {
+  "items": [
+   "19.2 item 3",
+   "\u00a74",
+   "point 46"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "75af6f6625911fff3eb77fb86fc88dfb70c727afa7084c554f2c69b18819b47a"
+ },
+ "d-item-negative": {
+  "items": [
+   "19.2 item 3",
+   "point 47"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "91eda5953c62720e8ea7510a0750e3c9b1ba333bce86fe6b1b7eb1f8d3f0d616"
+ },
+ "d-item-order": {
+  "items": [
+   "19.2 item 7",
+   "\u00a713",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "82f66bed4334ceaf47022266149fcfc90061b14e03a1dd15f99cfc51e5cfb180"
+ },
+ "d-item-too-far": {
+  "items": [
+   "19.2 item 3",
+   "point 47"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "8582a3527dbaf062b51c3e98ee743e91e930d88fa87153378e3df8d7962bd261"
+ },
+ "d-item-zero": {
+  "items": [
+   "19.2 item 3",
+   "point 47"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "73128853afe3af337671431fd2491b55907f3e341dde5808f9e4f85e7af6fab2"
+ },
+ "d-joined": {
+  "items": [
+   "19.2 item 1",
+   "point 42"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "31dd70c9f26fa9ab1f93e366dab065b895f5642d6b31126d3b2950ee9e718a32"
+ },
+ "d-length": {
+  "items": [
+   "19.2 items 1, 2",
+   "point 42"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "2767625cf5df562ef994cda871753827832abc2d4168fdb87dc6d5cdf0010b65"
+ },
+ "d-length-is-an-int": {
+  "items": [
+   "19.2 item 2",
+   "\u00a74",
+   "18.5 item 7",
+   "point 46"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "4cdee394df2025ebe503b3cea98bee0a435dce3f126b4d9dd5c494bbfeaca184"
+ },
+ "d-list-of-texts": {
+  "items": [
+   "\u00a75",
+   "19.4",
+   "point 53"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "f508b5275f79a8780285cc52040b9b255a36f292df1e95c117d0cfebfb745d47"
+ },
+ "d-literal-item": {
+  "items": [
+   "19.2 item 6",
+   "19.3",
+   "point 44"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "e3c145ba9f0df7e2b2e8bec4cb61b8666a4c8fb5fb355e9d35b0ebcae95ea6ae"
+ },
+ "d-literal-length": {
+  "items": [
+   "19.2 item 6",
+   "point 44"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "79c72b7c5699d7f1237cb97d5769124f945ab4beaa0b991ba18c2784af69aa38"
+ },
+ "d-literal-loop": {
+  "items": [
+   "19.2 item 6",
+   "point 44"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "85e7542cd2246311d233b40c98a334615a241ba2d53b6ec2b400c35f655e886e"
+ },
+ "d-loop": {
+  "items": [
+   "19.2 item 4"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "7c30d235faa4af739815c188959834464f36ce8b3f77c91ce8395a7af37e317b"
+ },
+ "d-loop-empty": {
+  "items": [
+   "19.2 item 4",
+   "18.2 item 4"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "a6bea99912fe29245944710942929d95408a59d1e1afa8576cceda891eb3cbae"
+ },
+ "d-loop-name-visible": {
+  "items": [
+   "19.2 item 7",
+   "18.2 item 3",
+   "point 55"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "dad471f3d35bffcc653330f862d217e639967277411eb5ecf0996e12652aefa1"
+ },
+ "d-loop-nested": {
+  "items": [
+   "19.2 items 4, 6",
+   "point 52"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "423eace277040d75c04eb5c9f13479d1bc0bf73ff50548c90c472a7f540e996a"
+ },
+ "d-loop-order": {
+  "items": [
+   "19.2 item 7",
+   "18.2 item 3",
+   "point 55"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "0e0fd709ba639006348affdc8676c3762bdb33d16de93fe4516ec7a732bb8dea"
+ },
+ "d-loop-text-emptied": {
+  "items": [
+   "19.2 item 4",
+   "point 49"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "e4363204db15ebcf783ae82e9b7eaf0cb1de3dbd972a7fb0355715a2f35cb4ad"
+ },
+ "d-loop-text-grows": {
+  "items": [
+   "19.2 item 4",
+   "point 49"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ab796ad5092fbbf5dbe93c2fc5968df5f153193d7412cf7ce865d16504b943fe"
+ },
+ "d-nesting-17": {
+  "items": [
+   "19.2 item 7",
+   "\u00a712",
+   "point 55"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "57b3eb4f56344c5a2983c4a64a1c0324fc8fdbbaa8876d0ae4d604d86489b159"
+ },
+ "d-number": {
+  "items": [
+   "19.3"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "00c5465c455a8a387e16ddc5e32e6459d85d9adbd37412802d933027d89ed1f3"
+ },
+ "d-premise": {
+  "items": [
+   "19.1 item 9",
+   "point 40"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "d227d8612d3fe3eb21c2a468672bb0404e4ec7d9e6c01e9469de242e272307f0"
+ },
+ "d-printed-number": {
+  "items": [
+   "19.3",
+   "19.2 item 2"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "87202376dcf21a79d45f3280d8377d648462c4efee6863b100c753cf0f4080a0"
+ },
+ "d-quote": {
+  "items": [
+   "19.2 item 1",
+   "\u00a72",
+   "point 42"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "3208e1288927a29d7a41718d23be2c4a217e7f257c56a9c2c6383de2c086d130"
+ },
+ "d-read-only": {
+  "items": [
+   "19.2 item 4",
+   "18.2 item 2",
+   "point 52"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "392e2229e5daaca09cd9ce8035ec3fefd41ac6ad3b00e33604ce89fbf4bd84b9"
+ },
+ "d-remove": {
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "fb4cee80abf7dc2a2fee6ead619002f059f2f279f16e5908d6227c1e1704b364"
+ },
+ "d-rule-name": {
+  "items": [
+   "\u00a713, item 48",
+   "point 45"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "2cf4da6d542e89ff11f166c91675ee79c27ad792c5a27d602b52c7b47de20829"
+ },
+ "d-set-item": {
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "04bf0c6057c5f00dd6ec7070cb4108b3060f03035ac17fa71f6e8aa5c728fb0b"
+ },
+ "d-set-item-of-character": {
+  "items": [
+   "19.2 items 5, 6",
+   "\u00a711 item 29",
+   "point 51"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "cd9bc7761316e7d15cd6f6082b8bbe5f0c824b4809e074633706c88d113be660"
+ },
+ "d-set-item-order": {
+  "items": [
+   "19.2 item 5",
+   "\u00a713",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6f2a1da8c7fe750e31fbc4fcb052f8d165dbb0d420a7f93acd15d8c98312c28c"
+ },
+ "d-signs": {
+  "items": [
+   "19.2 item 1",
+   "19.3",
+   "point 42"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "b7d471756705131612e7ca56aec1e00747e16691c491ff12d95d828ca50f5b2c"
+ },
+ "d-sum": {
+  "items": [
+   "19.2 item 5",
+   "point 50"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "1eb7bc880c08823c3284bb0d2b24cfe472bf5cd412390da47394aef7bc05a7bc"
+ },
+ "d-widths": {
+  "items": [
+   "19.2 items 1, 2, 4",
+   "point 43"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "20f56f97f1e2ed6634e5849a577151f9d8de0741035a5c2d9d3c292bd532d67d"
+ },
+ "e-call": {
+  "items": [
+   "19.1 item 7",
+   "18.6 item 5",
+   "18.7",
+   "point 56"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "6150ebbfd7cdb4bc09cc2ce0b6506ffa8cdc8747bb1a4e1f1982489ccc03aa50"
+ },
+ "e-cases": {
+  "items": [
+   "18.4",
+   "19.2 items 2, 3",
+   "point 56"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "b24d508c92f738103da8e2f07a587e4776d644ff666e47cce70ff16147b2c5b3"
+ },
+ "e-length-as-index": {
+  "items": [
+   "19.2 item 2",
+   "\u00a711 item 27",
+   "point 46"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "7069f19adeee697aae3a20d234dd6729c55239f05e23aa3ee62c111fc9ccc852"
+ },
+ "e-lengths-summed": {
+  "items": [
+   "18.3",
+   "18.5",
+   "19.2 item 2"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ce401e47f7aff7ed14edd32432a80175e4534c4246c3ff1dd1c195fc807c71d0"
+ },
+ "e-procedure-text": {
+  "items": [
+   "19.2 item 6",
+   "18.6 item 3"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "80028309524e86933c032ed726c16424cc2c924faa8f00da5efb986b7f327b7b"
+ },
+ "e-rows-and-characters": {
+  "items": [
+   "19.1 item 7",
+   "19.2 items 2, 4, 6"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "ba207e0bc4a900077b0c1409680d422eb4920fb67a079782d2d0f8ea10ef3918"
+ },
+ "e-rule-refuses": {
+  "items": [
+   "19.2 item 3",
+   "\u00a76",
+   "18.8"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "24fefe23ef33d6eb4ec175b4c8c153b00d9140750263cd57f73380692e932cba"
+ },
+ "e-rule-text": {
+  "items": [
+   "19.2 item 6",
+   "18.8"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "c5cca9db01853a7c21dc9c9770e022809a223271c5ac2ba3765c175c6922fd9a"
+ },
+ "e-set-item-of-row": {
+  "items": [
+   "19.1 item 5",
+   "19.2 item 5",
+   "point 51"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "8a8c8ed49646c86c29769180867e5a1fa0adf783e78b127224d094d947c7e98f"
+ },
+ "t-in-the-rows": {
+  "items": [
+   "\u00a719, `rows` is no reserved word",
+   "18.2",
+   "point 57"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "07dca5d289f7e770cdd957176836a2b9cf4c2d78134c060f87efef2b38c0f0fd"
+ },
+ "t-procedure-name": {
+  "items": [
+   "\u00a713",
+   "point 58"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "e928cf9d23c69d2388288037ba423e8695731947e7cf3b6385891d4ce9a4b0e9"
+ },
+ "t-rule-rows": {
+  "items": [
+   "18.8",
+   "point 57"
+  ],
+  "law_seal": "UNKNOWN",
+  "seal_words": "UNKNOWN",
+  "text_seal": "55234de0daf1e9e503bf91a38b238bc50b49b20c686c3b5ddf44f7e1c7229e20"
+ }
+}

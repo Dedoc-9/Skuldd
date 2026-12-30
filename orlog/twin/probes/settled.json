@@ -10,5 +10,12 @@
     "settled": "UNTERMINATED-TEXT",
     "amendment": "SPEC §13, G3 phase 1",
     "reason": "The door must know every literal's boundary before it repairs anything outside literals (T6): a line whose literal is not closed has no boundary, so the door refuses it in phase 1, before any line is read. The twin takes its input as canonical and has no door; the door's codes were not in SPEC v0.1 (the twin's own open point)."
+  },
+  "n44-length-of-text": {
+    "twin": "TYPE",
+    "settled": null,
+    "run": {"status": "COMPLETED", "output": "3\n", "output_bytes": 2, "events": 2, "ops": 3, "claims": []},
+    "amendment": "SPEC §19.2",
+    "reason": "The twin was right under SPEC v0.1, where only a list had a length. Since v0.8 a text has one, the number of its characters. Worked by hand from §7 and §19.2: each of the two statements counts one operation, the length counts one more, and the Let and the Say write one event each."
   }
 }

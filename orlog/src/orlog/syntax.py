@@ -68,7 +68,8 @@ IfS = node("IfS", ["arms", "els"])            # arms: [(cond, body)], body: Stmt
 RawIf = node("RawIf", ["kind", "cond", "then", "els"])  # kind: if|unless|otherwise|otherwise-if
 While = node("While", ["cond", "fuel"])
 For = node("For", ["name", "lo", "hi", "body"])          # body: BLOCK or one inline statement (§18.1)
-ForIn = node("ForIn", ["name", "list", "body"])          # over the items of a list (§18.2)
+ForIn = node("ForIn", ["name", "list", "body"])          # over the items of a list (§18.2) or a text (§19.2)
+ForRows = node("ForRows", ["names", "rows", "said", "body"])     # rows: written values; said: as a Perform's (§19.1)
 ProcDef = node("ProcDef", ["name", "values"])   # values: [(name, type)] (§18.6)
 Perform = node("Perform", ["name", "args", "said"])     # said: the name written before each value, or None (§18.7)
 Must = node("Must", ["cond"])
@@ -358,7 +359,7 @@ def _attach_otherwise(prog, siblings):
                 last_if = c
         else:
             last_if = None
-        if isinstance(st, (For, ForIn)):
+        if isinstance(st, (For, ForIn, ForRows)):
             st.body = _body(c, st.body)
         _check_children(c)
         _attach_otherwise(prog, c.children)
@@ -373,7 +374,7 @@ def _body(c, then):
 def _check_children(c):
     st = c.stmt
     wants = isinstance(st, (While, ProcDef)) or (
-        isinstance(st, (For, ForIn)) and isinstance(st.body, tuple)) or (
+        isinstance(st, (For, ForIn, ForRows)) and isinstance(st.body, tuple)) or (
         isinstance(st, IfS) and any(isinstance(b, tuple) and b[1] is c for _, b, _ in st.arms)) or (
         isinstance(st, IfS) and st.els is not None and isinstance(st.els[0], tuple) and st.els[0][1] is c) or (
         isinstance(st, RawIf) and st.then == BLOCK)
@@ -470,6 +471,13 @@ class StmtParser:
             raise OrlogError("SYNTAX", self.line, "expected a name, read '%s'" % (tok.text if tok else "the end"))
         self.i += 1
         return tok.text
+
+    def read_name(self, phrase):
+        """The list or the text of 'item N of' and 'the length of'."""
+        if self.peek() is not None and self.peek().kind == "str":
+            raise OrlogError("SYNTAX", self.line,
+                             "a text is read by its name: 'Let t be' the text, then '%s t'" % phrase)
+        return self.ident()
 
     def _the_is_filler(self):
         nxt = self.peek(1)
@@ -639,9 +647,15 @@ class StmtParser:
                 if self.at("the", "list") or self.at("a", "list", "of"):
                     raise OrlogError("SYNTAX", self.line, "a loop goes over a list that has a name: 'Let xs be' the "
                                      "list, then 'For each x in xs'")
+                if self.peek() is not None and self.peek().kind == "str":
+                    raise OrlogError("SYNTAX", self.line, "a loop goes over a text that has a name: 'Let t be' the "
+                                     "text, then 'For each c in t'")
                 src = self.ident()
                 return self.mk(ForIn(name, src, self.loop_body()))
-            self.eat("from", hint=": a loop goes 'from A to B', or over a list, 'in xs'")
+            if self.op(",") or self.at("and") or self.at("of"):
+                return self.over_rows(name)
+            self.eat("from", hint=": a loop goes 'from A to B', over a list or a text, 'in xs', or over rows, 'of the "
+                     "rows (1, 2) and (3, 4)'")
             lo = self.sum_expr()
             self.eat("to")
             hi = self.sum_expr()
@@ -666,6 +680,61 @@ class StmtParser:
         if tok.kind == "word" and w not in RESERVED:          # the name alone calls the procedure (§3, §13)
             return self.call()
         raise OrlogError("SYNTAX", self.line, "no statement begins with '%s'" % tok.text)
+
+    def over_rows(self, first):
+        """'For each A, B and C of the rows (1, 2, 3) and (4, 5, 6)', the first name read (§19.1). 'rows' is no reserved
+        word: a name of a list or of a bound never stands in this place."""
+        names, rows, said = [first], [], []
+        while self.op(",") and not self.at("@,", "do"):
+            self.i += 1
+            names.append(self.ident())
+        if self.at("and"):
+            self.i += 1
+            names.append(self.ident())
+        self.eat("of", "the", "rows", hint=": rows of written values are 'of the rows (1, 2) and (3, 4)'; over a list "
+                 "or a text goes one name, 'For each x in xs'")
+
+        def row():
+            self.eat("@(", hint=": a row stands in parentheses, one value as well: 'of the rows (1), (2) and (3)'")
+            values, words = [], []
+            while True:
+                words.append(self.said_name())
+                values.append(self.written_value())
+                if not self.op(","):
+                    break
+                self.i += 1
+            self.eat("@)", hint=": a row holds written values, and one that is worked out belongs in a list or a call")
+            rows.append(values)
+            said.append(words)
+        row()
+        while self.op(",") and self.at("@,", "@("):
+            self.i += 1
+            row()
+        if self.at("and"):
+            self.i += 1
+            row()
+        return self.mk(ForRows(names, rows, said, self.loop_body()))
+
+    def said_name(self):
+        """The name written before a value, 'price: 280', of a call (§18.7) and of a row (§19.1); None without one."""
+        tok, colon = self.peek(self.at("the")), self.peek(self.at("the") + 1)
+        if tok is None or tok.kind != "word" or colon is None or colon.kind != "op" or colon.text != ":":
+            return None
+        name = self.ident()
+        self.i += 1
+        return name
+
+    def written_value(self):
+        """A number with or without one '-', a text, 'true' or 'false' (§19.1)."""
+        minus = self.op("-")
+        self.i += minus
+        tok = self.peek()
+        if tok is None or not (tok.kind == "num" or not minus and (
+                tok.kind == "str" or tok.kind == "word" and tok.low in ("true", "false"))):
+            raise OrlogError("SYNTAX", self.line, "a row holds written values: a number, a text, true or false, not "
+                             "'%s'" % (tok.text if tok else "the end"))
+        value = self._atom()
+        return self.mk(Un("neg", value)) if minus else value
 
     def loop_body(self):
         """What a For each does at each turn: its sub-clauses, or one statement as an If takes it (§18.1)."""
@@ -732,12 +801,7 @@ class StmtParser:
         name, said = self.phrase_rest(), []
 
         def value():
-            k = 1 if self.at("the") else 0
-            tok = self.peek(k)
-            named = tok is not None and tok.kind == "word" and self.peek(k + 1) is not None \
-                and self.peek(k + 1).kind == "op" and self.peek(k + 1).text == ":"
-            said.append(self.ident() if named else None)
-            self.i += named
+            said.append(self.said_name())
             return self.cat_expr()
         return self.mk(Perform(name, self.listing(value), said))
 
@@ -1189,7 +1253,7 @@ class StmtParser:
         if w == "item":
             self.i += 1
             index = self.item_number()
-            return self.mk(Item(self.ident(), index))
+            return self.mk(Item(self.read_name("item N of"), index))
         if self.at("a", "list", "of"):
             self.i += 3
             n = self.sum_expr()
@@ -1252,7 +1316,7 @@ class StmtParser:
             return self.one(start, self.i, self.mk(Un("neg", self.unary())))
         if self.at("length", "of"):
             self.i += 2
-            return self.mk(Length(self.ident()))
+            return self.mk(Length(self.read_name("the length of")))
         if self.at("list"):
             self.i += 1
             if self.done():

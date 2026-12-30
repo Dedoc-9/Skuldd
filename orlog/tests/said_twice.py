@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SPEC §18's forms against the older language, in the reference: random programs, each written twice.
+"""SPEC §18's and §19's forms against the older language, in the reference: random programs, each written twice.
 
 The random laws and the probes hold the reference to the twin. Both were written from one page, so a fault that the page
 leads both into would not show there. Here one implementation is held to itself: what the page says a form is worth, in
@@ -7,8 +7,9 @@ sentences that are older than the form (metamorphic testing; compiler testing ca
 
 Six sorts are twin/same5.py's, whose author never read this code; that script runs them in the twin. Here they run in
 the reference, with its rules unchanged: one output, one end, the events that belong together, and a difference in
-operations that the page gives. The seventh, `places`, is new here: a number with N decimals beside its digits worked
-out one by one with the whole-number quotient and remainder.
+operations that the page gives. Three are new here: `places`, a number with N decimals beside its digits worked out one
+by one with the whole-number quotient and remainder; `rows`, a loop over rows beside a call for each row; and `chars`, a
+text read by its characters beside the characters that it was put together from.
 
 usage: python -B tests/said_twice.py [--n COUNT] [--seed S]      (COUNT pairs of each sort, default 1500)
 Exit status 0 when no pair differs, else 1.
@@ -75,6 +76,68 @@ def pair_places(rng):
     return new, old, None
 
 
+CHARS = ("a", "Z", " ", '""', "\\", "0", "é", "¢", "ǫ", "€", "\u0301", "\uffee", "😀", "\U00020000")  # 1 to 4 bytes
+
+
+def handed_over(new, old, extra):
+    """What differs between a loop and the calls that hand over the same values, all of them behind the body: the
+    output, the end, the values stored, or a difference in operations that is not `extra`."""
+    if "refused" in new or "refused" in old:
+        return None if new.get("refused") == old.get("refused") else "refusals"
+    if (new["out"], new["code"]) != (old["out"], old["code"]):
+        return "output or end"
+    if new["ops"] - old["ops"] != extra:
+        return "operations"
+    stored = [[(k, p) for k, _, p in res["events"] if k in "ASC"] for res in (new, old)]
+    return None if stored[0] == stored[1] else "the values stored"
+
+
+def pair_rows(rng):
+    """A loop over rows (§19.1): 1, and for each value 1 and its own. The calls: 1 each, and the same for the values."""
+    n, count = rng.randrange(1, 4), rng.randrange(1, 6)
+    kinds = [rng.choice(("integer", "fixed", "text", "truth value")) for _ in range(n)]
+    names = ["v%d" % k for k in range(n)]
+    pool = {"integer": ("0", "7", "-7", "-  12", "9007199254740993"), "fixed": ("0.0", "0.25", "-1.5", "-0.1"),
+            "text": ['"%s"' % "".join(rng.choice(CHARS) for _ in range(rng.randrange(4))) for _ in range(4)],
+            "truth value": ("true", "false", "TRUE")}
+
+    def row():
+        return ", ".join("%s: %s" % (a, rng.choice(pool[t])) for a, t in zip(names, kinds))
+    rows = [row() for _ in range(count)]
+    body = ["Say %s" % ' followed by "|" followed by '.join(names), "Increase n by 1", "Say n"][:rng.randrange(1, 4)]
+    head = ", ".join(names[:-1]) + " and " + names[-1] if n > 1 else names[0]
+    listed = "(" + "), (".join(rows[:-1]) + ") and (" + rows[-1] + ")" if count > 1 else "(%s)" % rows[0]
+    new = run([("§1", "Let n be 0"), ("§2", "For each %s of the rows %s, do the following" % (head, listed))] +
+              [("§2.%d" % (k + 1), b) for k, b in enumerate(body)])
+    old = run([("§1", "Let n be 0"), ("§2", "To work with %s, do the following" % ", ".join(
+        "%s %s" % x for x in zip(kinds, names)))] + [("§2.%d" % (k + 1), b) for k, b in enumerate(body)] +
+        [("§%d" % (3 + k), "Work with " + r) for k, r in enumerate(rows)])
+    return new, old, handed_over(new, old, 1 - count)
+
+
+def pair_chars(rng):
+    """The characters of a text (§19.2). The loop: 1, and 1 for each. The calls: 1 each, and 1 for the value. Behind it
+    `item k of u` and the length, 1 more each than what they have to be, written out; then one item too many."""
+    chars = [rng.choice(CHARS) for _ in range(rng.randrange(9))]
+    body = ["Say c", 'Set t to c followed by "!"', "Increase n by 1"]
+    rng.shuffle(body)
+    text, k = '"%s"' % "".join(chars), rng.randrange(1, 10)
+    there = k <= len(chars)
+    ends = [("Say item %d of u" % k, 'Say "%s"' % chars[k - 1])] if there else []
+    ends += [("Say the length of u", "Say %d" % len(chars)), ("Say item %d of u" % (len(chars) + 1), None)]
+    new = run([("§1", "Let n be 0"), ("§2", "Let t be " + text), ("§3", "Let u be t"),
+               ("§4", "For each c in t, do the following")] + [("§4.%d" % (i + 1), b) for i, b in enumerate(body)] +
+              [("§%d" % (5 + i), a) for i, (a, _) in enumerate(ends)])
+    old = run([("§1", "Let n be 0"), ("§2", "Let t be " + text), ("§3", "Let u be t"),
+               ("§4", "To work with text c, do the following")] + [("§4.%d" % (i + 1), b) for i, b in enumerate(body)] +
+              [("§%d" % (5 + i), 'Work with "%s"' % c) for i, c in enumerate(chars)] +
+              [("§%d" % (5 + len(chars) + i), b) for i, (_, b) in enumerate(ends) if b])
+    if new.get("code") != "INDEX-OUT-OF-RANGE" or new["clause"] != 7 + len(ends):
+        return new, old, "the item behind the last"
+    new["code"] = "COMPLETED"
+    return new, old, handed_over(new, old, 1 - len(chars) + sum(2 if b is None else 1 for _, b in ends))
+
+
 def pairs(count, seed="round 5", sorts=None):
     """{sort: (pairs, of them run to their end, too long to judge, [(new text, old text, what differs)])}."""
     spec = importlib.util.spec_from_file_location("same5_in_reference", os.path.join(ROOT, "twin", "same5.py"))
@@ -83,7 +146,7 @@ def pairs(count, seed="round 5", sorts=None):
     sys.setrecursionlimit(limit)        # the twin, which it loads, raises it for the whole process
     same5.run = run
     out = {}
-    for sort, fn in same5.SORTS + [("places", pair_places)]:
+    for sort, fn in same5.SORTS + [("places", pair_places), ("rows", pair_rows), ("chars", pair_chars)]:
         if sorts and sort not in sorts:
             continue
         rng, ended, long, bad = random.Random("%s %s" % (seed, sort)), 0, 0, []
@@ -109,7 +172,8 @@ def main():
     a = ap.parse_args()
     res = pairs(a.n, a.seed)
     for sort, (count, ended, long, bad) in res.items():
-        print("%-6s %5d pairs, %d ran to the end, %d too long to judge, %d differ" % (sort, count, ended, long, len(bad)))
+        print("%-6s %5d pairs, %d ran to the end, %d too long to judge, %d differ" % (sort, count, ended, long,
+                                                                                      len(bad)))
         for new, old, fault in bad[:2]:
             print("DIFFERS (%s): %s\n%s---\n%s" % (sort, fault, new, old))
     differ = sum(len(bad) for *_, bad in res.values())

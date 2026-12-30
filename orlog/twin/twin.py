@@ -11,11 +11,14 @@ canonical text: the door (§10, §12, §13 phase 1) is not implemented.
 
 Round 4 added §17 (three refusals when compiling) and nothing else; what it leaves open is in
 twin/NOTES-4.md. Round 5 added §18 (five sentences, values handed to a procedure and to a rule) and
-nothing else; what it leaves open is in twin/NOTES-5.md ("point n" below). Not taken over: §16 (the
+nothing else; what it leaves open is in twin/NOTES-5.md ("point n" below). Round 6 added §19 (loops
+over rows of written data, a text read as the list of its characters) and nothing else; what it leaves
+open is in twin/NOTES-6.md ("round 6, point n" below). Not taken over: §16 (the
 binary exponent and the scaling), the PREMISE-TARGET that §13 narrowed on 2026-12-06, and the three
 readings that §14 settled against the twin (items 6, 7 on parentheses, 9 on the count of 'copies'). For
 its own forms §18 is followed on these too: a premise may name a call with values, and parentheses
-around the whole of the E of 'E to N decimals' are no level of the tree.
+around the whole of the E of 'E to N decimals' are no level of the tree. So is §19: a premise may name a
+loop over rows.
 
 usage:
     python twin.py [--alt N,N...] PROGRAM.orl LAW_SEAL TEXT_SEAL OUTPUT_PATH RECEIPT_PATH [TRACE_PATH]
@@ -26,8 +29,9 @@ names (lex-lazy, procs-all, depth-atoms5, tree-no-paren, ...) for round 3, where
 reading §13 settled against the twin and the rest are readings §12/§13 leave open; the names
 list-item-type and text-names for round 4, the readings §17 leaves open; and the names
 items-as-spelled, kind-bare-name, n-one-digit, quotient-refused-late and decimals-over-division for
-round 5, the readings §18 leaves open. Without it the twin follows §11, §12, §13, §17 and §18, and its
-own reading where they leave a point open.
+round 5, the readings §18 leaves open; and the names rows-after-and, item-of-literal and text-item-type
+for round 6, where two sentences of §19 pull apart. Without it the twin follows §11, §12, §13, §17, §18
+and §19, and its own reading where they leave a point open.
 
 Exit status: 0 for a completed or a refused run (output and receipt written);
 1 for a compile refusal (nothing written; "twin: compile refused CODE ..." on stderr, §11 G2);
@@ -142,6 +146,10 @@ ALT_READINGS = {
     "n-one-digit": "the N of 'to N decimals' is one of the nine digits as written, so 02 is LITERAL-RANGE (point 47)",
     "quotient-refused-late": "a division of whole numbers by 0 under 'to N decimals' refuses behind both counts (point 54)",
     "decimals-over-division": "'to N decimals' is always a node over E, a division under it being one more (point 57)",
+    # Round 6: where two sentences of §19 pull apart, the way the twin did not take (twin/NOTES-6.md).
+    "rows-after-and": "a comma behind the row that 'and' brought goes on to one more row (round 6, point 7)",
+    "item-of-literal": "'item 1 of \"305\"' may be written, as §19.3 writes it (round 6, point 44)",
+    "text-item-type": "Set, Increase and Decrease of an item of a text are TYPE for a read-only name too (round 6, point 51)",
 }
 ALT = set()
 
@@ -428,14 +436,19 @@ class Parser(object):
             given.append(self.handed())
         return ("perform", name, given)
 
-    def handed(self):
-        """§18.7: h := [["the"] X ":"] cat, as (X or None, the value)."""
+    def value_name(self):
+        """[["the"] X ":"] in front of a value of a call (§18.7) or of a row (§19.1 item 3): X, or None."""
         k = 1 if self.kw("the") else 0
         tok = self.peek(k)
         label = None
         if tok is not None and tok.kind == "word" and tok.low not in RESERVED and self.op(":", k + 1):
             label = tok.text
             self.i += k + 2
+        return label
+
+    def handed(self):
+        """§18.7: h := [["the"] X ":"] cat, as (X or None, the value)."""
+        label = self.value_name()
         return label, self.p_cat()
 
     def param(self):
@@ -693,7 +706,11 @@ class Parser(object):
                 self.enter()
             idx = self.index()
             self.need("of")
-            name = self.ident()
+            tok = self.peek()
+            if "item-of-literal" in ALT and tok is not None and tok.kind == "str":
+                name = self.string()        # bytes, not a name (round 6, point 44)
+            else:
+                name = self.ident()
             if small:
                 self.leave()
             return ("item", idx, name)
@@ -996,6 +1013,8 @@ class Parser(object):
             body = self.arm()               # §18.1, §18.2: a block or one inline statement
             self.need_end()
             return ("forin", name, over, body)
+        if not self.kw("from"):             # §19.1 item 1: anything else goes on to 'of the rows'
+            return self.rows_loop(name)
         self.need("from")
         lo = self.p_sum()
         self.need("to")
@@ -1004,6 +1023,56 @@ class Parser(object):
         body = self.arm()
         self.need_end()
         return ("for", name, lo, hi, body)
+
+    def rows_loop(self, first):
+        """§19.1: For each X ("," X)* ["and" X] of the rows R ("," R)* ["and" R], then a block or one inline
+        statement; the first X is read. 'rows' is a keyword here, so in either case. A comma goes on to the next
+        row if '(' stands behind it; behind the row that 'and' brought only the body follows (round 6, point 7)."""
+        names = [first]
+        while self.take(","):
+            names.append(self.ident())
+        if self.take("and"):
+            names.append(self.ident())
+        self.need("of", "the", "rows")
+        rows = [self.row()]
+        while self.seq(",", "("):
+            self.i += 1
+            rows.append(self.row())
+        if self.take("and"):
+            rows.append(self.row())
+            while "rows-after-and" in ALT and self.seq(",", "("):
+                self.i += 1
+                rows.append(self.row())
+        self.need(",")
+        s = self.arm()
+        self.need_end()
+        return ("forrows", names, rows, s)
+
+    def row(self):
+        """§19.1: R := "(" v ("," v)* ")", as a list of (X or None, the value). Its parentheses are no expression's."""
+        self.need("(")
+        values = [self.row_value()]
+        while self.take(","):
+            values.append(self.row_value())
+        self.need(")")
+        return values
+
+    def row_value(self):
+        """§19.1 item 2: v := [["the"] X ":"] (["-"] num | str | "true" | "false"). A value is written out: one token,
+        and a '-' before a number, which is the counted negation of §11 item 36."""
+        label = self.value_name()
+        minus = self.take("-")
+        tok = self.peek()
+        if tok is not None and tok.kind == "num":
+            e = ("num", tok.text)
+        elif tok is not None and tok.kind == "str" and not minus:
+            e = ("str", tok.val)
+        elif tok is not None and tok.low in ("true", "false") and not minus:
+            e = ("bool", tok.low == "true")
+        else:
+            self.fail("a value written out expected")
+        self.i += 1
+        return label, (("neg", e) if minus else e)
 
     def st_to(self):
         words = []
@@ -1079,6 +1148,8 @@ def inline_parts(stmt):
         out = [stmt[4]]
     elif k == "forin":
         out = [stmt[3]]
+    elif k == "forrows":
+        out = [stmt[3]]
     return [s for s in out if s is not None and s is not BLOCK]
 
 
@@ -1088,7 +1159,7 @@ def is_block_form(stmt):
         return True
     if k == "for":
         return stmt[4] is BLOCK
-    if k == "forin":
+    if k in ("forin", "forrows"):
         return stmt[3] is BLOCK
     if k in ("if", "unless", "otherwise_if"):
         return stmt[2] is BLOCK
@@ -1262,9 +1333,12 @@ STMT_EXPRS = {"let": (2,), "set": (2,), "setitem": (1, 3), "inc": (3,), "incitem
 
 
 def stmt_exprs(st):
-    """The expressions right below a statement's node; for a call its values (§18.6 item 6)."""
+    """The expressions right below a statement's node; for a call its values (§18.6 item 6), for a loop over rows the
+    values of all rows (§19.1 item 8)."""
     if st[0] == "perform":
         return [e for _, e in st[2] or ()]
+    if st[0] == "forrows":
+        return [e for row in st[2] for _, e in row]
     return [st[j] for j in STMT_EXPRS.get(st[0], ()) if st[j] is not None]
 
 
@@ -1386,6 +1460,12 @@ def to_text(t, v):
         return b"true" if v else b"false"
     et = t[1]
     return b"[" + b", ".join(to_text(et, x) for x in v) + b"]"
+
+
+def characters(v):
+    """§19.2 item 1: a Text as the list of its characters, one Unicode scalar value each, a Text each. Only UTF-8
+    decides where one ends, so no table of Unicode is asked."""
+    return [ch.encode("utf-8") for ch in v.decode("utf-8")]
 
 
 def exact_ratio(t, v):
@@ -1709,9 +1789,13 @@ class Compiler(object):
             self.refuse("UNDECLARED", name)
         return v
 
-    def lookup_list(self, name):
+    def lookup_list(self, name, text=True):
+        """The name of a list. The name of a Text is taken too, as that of the list of its characters, with the type LT
+        (§19.2 item 7); not where text is False, for the forms that change a list or sum it (§19.2 item 5)."""
         v = self.lookup(name)
         if not is_list(v.type):
+            if v.type == "T" and text:
+                return Var(v.name, v.vid, "LT", v.counter)
             self.refuse("TYPE", "%s is not a list" % name)
         return v
 
@@ -1825,6 +1909,8 @@ class Compiler(object):
             body = self.loop_body(cl, s[3])
             self.scopes.pop()
             return self.x_forin(c, over.vid, var.vid, var.type, body)
+        if k == "forrows":
+            return self.compile_rows(cl, s)
         if k == "to":
             if len(cl.label) != 1:                      # §13: the place, then the name, then the body
                 self.refuse("PROCEDURE-PLACE")
@@ -1869,6 +1955,39 @@ class Compiler(object):
             return None
         return self.compile_inline(cl, s)
 
+    def compile_rows(self, cl, s):
+        """A loop over rows, §19.1 item 6: its place; the names, from left to right; the rows, from left to right, each
+        whole before the next (how many values, their names, then value by value its own check and its type); how
+        many rows; then the body. The names fall into groups by what stands for each in the first row (item 3), so
+        they are declared with the kind of that token, and the first row's values give them their types (item 4)."""
+        if "loop-parts-first" not in ALT:
+            self.loop_place()
+        kinds = [{"str": "T", "bool": "B"}.get(e[0], "I") for _, e in s[2][0]]
+        kinds += ["I"] * (len(s[1]) - len(kinds))       # a first row too short is VALUE-COUNT below
+        self.scopes.append({})
+        names = [self.declare(x, t, counter=True) for x, t in zip(s[1], kinds)]
+        rows = []
+        for row in s[2]:
+            if len(row) != len(names):
+                self.refuse("VALUE-COUNT", "%d names, a row of %d" % (len(names), len(row)))
+            self.check_names(names, row)
+            values = []
+            for var, (_, e) in zip(names, row):
+                t, f = self.cexpr(e)
+                if not rows:
+                    var.type = t
+                elif t != var.type:                     # as it is written, nothing promoted
+                    self.refuse("TYPE", "%s under %s" % (tname(t), tname(var.type)))
+                values.append((var.vid, t, f))
+            rows.append(values)
+        if len(rows) > LIST_MAX:
+            self.refuse("LITERAL-RANGE", "%d rows" % len(rows))
+        if "loop-parts-first" in ALT:
+            self.loop_place()
+        body = self.loop_body(cl, s[3])
+        self.scopes.pop()
+        return self.x_forrows(cl.id, rows, body)
+
     def loop_body(self, cl, part):
         """A For's block, or its one statement, which has its own scope and the loop's clause (§18.1 item 2)."""
         self.loop_depth += 1
@@ -1895,7 +2014,7 @@ class Compiler(object):
             if ti != "I":                               # an index is an Int, checked at the index
                 self.refuse("TYPE", "an index must be Int")
             var = self.lookup(s[2])
-            if var.counter:                             # §11 item 29: before the list type
+            if var.counter and not self.text_item(var):         # §11 item 29: before the list type
                 self.refuse("LOOP-VARIABLE", s[2])
             if not is_list(var.type):
                 self.refuse("TYPE", "%s is not a list" % s[2])
@@ -1918,7 +2037,7 @@ class Compiler(object):
             if ti != "I":
                 self.refuse("TYPE", "an index must be Int")
             var = self.lookup(s[3])
-            if var.counter:                             # §11 item 29: before the list type
+            if var.counter and not self.text_item(var):         # §11 item 29: before the list type
                 self.refuse("LOOP-VARIABLE", s[3])
             if not is_list(var.type):
                 self.refuse("TYPE", "%s is not a list" % s[3])
@@ -1934,12 +2053,12 @@ class Compiler(object):
             return self.x_say(c, t, f)
         if k == "append":
             t, f = self.cexpr(s[1])
-            var = self.lookup_list(s[2])
+            var = self.lookup_list(s[2], text=False)
             et = var.type[1]
             f = self.coerce(t, f, et)
             return self.x_append(c, var.vid, et, f)
         if k == "remove":
-            var = self.lookup_list(s[1])
+            var = self.lookup_list(s[1], text=False)
             return self.x_remove(c, var.vid)
         if k == "perform":
             name = s[1]
@@ -1971,6 +2090,8 @@ class Compiler(object):
                 tgt = self.label_map.get(r)
                 if tgt is None:
                     self.refuse("UNKNOWN-CLAUSE", "given " + fmt_ref(r))
+                if tgt.stmt[0] == "forrows":            # §19.1 item 9: a loop over rows, in either form
+                    continue
                 # §11 item 32; §18.6 item 7: a clause whose own statement is a call with values, too
                 if tgt.stmt[0] != "claim" and not (tgt.stmt[0] == "perform" and tgt.stmt[2]):
                     self.refuse("PREMISE-TARGET", fmt_ref(r))
@@ -1985,6 +2106,10 @@ class Compiler(object):
             if label != p.name and (label is not None or groups.count(g) > 1):
                 self.refuse("VALUE-NAME", "'%s:' belongs here%s" % (
                     p.name, "" if label is None else ", not '%s:'" % label))
+
+    def text_item(self, var):
+        """--alt text-item-type: an item of a read-only text is TYPE, not LOOP-VARIABLE (round 6, point 51)."""
+        return "text-item-type" in ALT and var.type == "T"
 
     def target_ok(self, tgt, cl):
         """CERTIFICATE-TARGET (§11 item 30): an earlier clause, not a To, Define, Decimals or
@@ -2146,24 +2271,29 @@ class Compiler(object):
             ti, fi = self.cexpr(e[1])           # §13: I, then X; an index is an Int, checked at I
             if ti != "I":
                 self.refuse("TYPE", "an index must be Int")
-            var = self.lookup_list(e[2])
-            vid = var.vid
+            if isinstance(e[2], bytes):         # --alt item-of-literal
+                lt, get = "LT", self.c_text(e[2])[1]
+            else:
+                var = self.lookup_list(e[2])
+                lt, get = var.type, (lambda rt, vid=var.vid: rt.vars[vid])
+            text = lt == "LT"                   # §19.2 item 3: the I-th character
 
             def item(rt):
                 idx = fi(rt)
                 rt.ops += 1
-                lst = rt.vars[vid]
+                lst = characters(get(rt)) if text else get(rt)
                 if idx < 1 or idx > len(lst):
                     raise Refusal("INDEX-OUT-OF-RANGE")
                 return lst[idx - 1]
-            return var.type[1], item
+            return lt[1], item
         if k == "len":
-            var = self.lookup_list(e[1])     # §11 item 44: lists only
+            var = self.lookup_list(e[1])     # a list (§11 item 44) or a text (§19.2 item 2)
             vid = var.vid
+            text = var.type == "LT"
 
             def length(rt):
                 rt.ops += 1
-                return len(rt.vars[vid])
+                return len(characters(rt.vars[vid])) if text else len(rt.vars[vid])
             return "I", length
         if k == "copies":
             tn, fn = self.cexpr(e[1])
@@ -2381,7 +2511,7 @@ class Compiler(object):
 
     def c_sum_items(self, name):
         """§18.3: 0 of the items' type and each item in order, by the type's own sum; 1, then 1 before each addition."""
-        var = self.lookup_list(name)
+        var = self.lookup_list(name, text=False)
         vid = var.vid
         et = var.type[1]
         if et not in NUMERIC:
@@ -2606,13 +2736,45 @@ class Compiler(object):
         return run
 
     def x_forin(self, c, lvid, vid, et, body):
-        """§18.2 items 2, 4: the items as they were when the loop began; keeping them counts nothing."""
+        """§18.2 items 2, 4: the items as they were when the loop began; keeping them counts nothing. There is no list
+        of texts, so with items of the type Text it is a text that the loop goes over (§19.2 item 4)."""
+        if et == "T":
+            return self.x_forchars(c, lvid, vid, body)
+
         def run(rt):
             rt.ops += 1
             for x in list(rt.vars[lvid]):
                 rt.ops += 1
                 rt.vars[vid] = x
                 rt.event(b"A", c, u32(vid) + enc(et, x))
+                for st in body:
+                    st(rt)
+        return run
+
+    def x_forchars(self, c, tvid, vid, body):
+        """§19.2 item 4: each character of the text as it was when the loop began."""
+        def run(rt):
+            rt.ops += 1
+            for ch in characters(rt.vars[tvid]):
+                rt.ops += 1
+                rt.vars[vid] = ch
+                rt.event(b"A", c, u32(vid) + enc("T", ch))
+                for st in body:
+                    st(rt)
+        return run
+
+    def x_forrows(self, c, rows, body):
+        """§19.1 item 7: 1 for the loop; for each row, for each of its values 1, the value worked out, its store and its
+        event; then the body. Nothing is counted for the row itself. No value refuses: the largest number has a
+        negative."""
+        def run(rt):
+            rt.ops += 1
+            for row in rows:
+                for vid, t, f in row:
+                    rt.ops += 1
+                    v = f(rt)
+                    rt.vars[vid] = v
+                    rt.event(b"A", c, u32(vid) + enc(t, v))
                 for st in body:
                     st(rt)
         return run

@@ -5,8 +5,8 @@ the disagreement is a finding: neither is presumed right. Numeric meaning is def
 [`src/orlog/numeric_ref.py`](src/orlog/numeric_ref.py) (exact rationals) and by [RUNTIME-SPEC.md](RUNTIME-SPEC.md) §2–§7;
 this document defines everything else.
 
-**Read the amendments with the body.** §11 (v0.1), §12 (v0.2), §13 (v0.3), §14 (v0.4), §16 (v0.5), §17 (v0.6) and §18
-(v0.7) amend §1–§10.
+**Read the amendments with the body.** §11 (v0.1), §12 (v0.2), §13 (v0.3), §14 (v0.4), §16 (v0.5), §17 (v0.6), §18
+(v0.7) and §19 (v0.8) amend §1–§10.
 Where they differ, the amendment governs, and the later amendment governs the earlier. (§15 is held for version 1,
 the open run, drafted in `research/run-1/`.)
 
@@ -84,7 +84,7 @@ Not reserved: `a`, `an`, `under`, `case`.
 | `Otherwise, S` · `Otherwise, do the following` | attaches to the immediately preceding sibling If/Unless chain without an otherwise yet, else `ORPHAN-OTHERWISE` |
 | `Otherwise, if C, [then] S` · `… do the following` | an else-if arm, same attachment rule |
 | `While C, at most N times, do the following` | N an integer literal, 1 ≤ N ≤ 2^62 |
-| `For each X from E to E, do the following` | Int bounds, inclusive, counted upward; the bounds are `sum`-level expressions (§4). With the first above the last there is no turn; where both are written numbers, that is recorded as a NO-TURN note, a compile note that is not in the law. With one statement in place of the block: §18.1; over the items of a list, `For each X in L`: §18.2 |
+| `For each X from E to E, do the following` | Int bounds, inclusive, counted upward; the bounds are `sum`-level expressions (§4). With the first above the last there is no turn; where both are written numbers, that is recorded as a NO-TURN note, a compile note that is not in the law. With one statement in place of the block: §18.1; over the items of a list, `For each X in L`: §18.2, or the characters of a text: §19.2; over rows of written data, `For each X and Y of the rows (1, "a") and (2, "b")`: §19.1 |
 | `To <words>, do the following` | a procedure, top level only; its name is its words, lowercased and space-joined; a name may not begin with a statement word, and ends before `with`, behind which the names of its values stand: §18.6 |
 | `Perform <name>` or the name alone as a statement | calls the procedure; with values: §18.6, §18.7 |
 | `It must hold that C` | a guard |
@@ -131,7 +131,7 @@ phrase  := "sum of" sum "and" sum | "product of" sum "and" sum | "quotient of" s
 ```
 
 - **More forms.** §18 adds the sum of a list (§18.3), `E to N decimals` as a part of a `cat` (§18.5) and a rule used
-  with a value, `X of E` (§18.8).
+  with a value, `X of E` (§18.8). In `the length of X` and `item I of X`, X may be a text (§19.2).
 - **Negated comparisons.** `is not less than` (and its kin) means `not (a < b)`, which differs from `a >= b` for a
   NaN.
 - **Binary operators** are left-associative.
@@ -332,9 +332,9 @@ scaleB; §16 gives their exact meaning, refusals included.
 - **law-seal:** sha256 of the law's bytes, which `src/orlog/sema.py` (`law_bytes`) defines.
   - The law is `orlog-law 0`, the decimals mode, then one line per clause in id order, with resolved typed literal
     values, variable ids and clause ids.
-  - The names of variables, rules and procedures are in it, but for the name of a For's counter or item (§18.2) and
-    the name of a value that a procedure or a rule takes (§18.6, §18.8): two loops that differ in nothing else have one
-    law-seal. A claim's premises and the clauses of an agreement stand in it by their labels in
+  - The names of variables, rules and procedures are in it, but for the name of a For's counter or item (§18.2), the
+    names of a loop over rows (§19.1) and the name of a value that a procedure or a rule takes (§18.6, §18.8): two loops
+    that differ in nothing else have one law-seal. A claim's premises and the clauses of an agreement stand in it by their labels in
     whole numbers, a certificate's clause by its clause id.
   - Titles, notes, labels' spelling, check suffixes and the seal line are not in the law.
 - **Seal words:** the first 64 bits of the law-seal as four proquints (consonants `bdfghjklmnprstvz`, vowels `aiou`,
@@ -433,7 +433,7 @@ changed to meet the reading, rather than the reading chosen to meet the implemen
 - **40.** An Int promoted to Float is converted exactly; otherwise INEXACT-CONVERSION.
 - **41 and 42.** A promotion is counted right after its own operand or list item.
 - **43.** Identity conversions, and `integer part of` an Int, are TYPE.
-- **44.** `length of` applies to lists only.
+- **44.** `length of` applies to lists only. (Since §19.2 to texts too.)
 - **45.** All Defines of one name have exactly one type, with no promotion between them.
 - **46.** A Define's expressions see the top-level variables declared textually before it, and the rules completely
   defined before it.
@@ -1001,7 +1001,7 @@ atom   := ... | ["the"] X ["of" unary]                                 18.8
 7. **A division of two whole numbers.** Where E's outermost construct is `A divided by B` with both Int, no exact
    division is asked for: the digits are those of the exact quotient A/B, worked out as in 4. A B of 0 is refused,
    `DIVISION-BY-ZERO`; nothing overflows. Parentheses around the whole of E change nothing (§14 item 7). Every other
-   division stays exact or refused (§8): one inside E, and one inside a rule that E uses.
+   division of two whole numbers stays exact or refused (§8): one inside E, and one inside a rule that E uses.
 8. **When compiling:** E, then that it is a number, then N.
 9. **When running:** E as ever, and in case 7 its two operands, then +1 for the division, with `DIVISION-BY-ZERO`
    behind it; then +1 for the text, with `NOT-FINITE` behind it. No event.
@@ -1190,6 +1190,141 @@ None of the forms is new to programming:
   two values could be swapped without a type noticing it. clang-tidy warns of such neighbours in C++ by nearly the same
   test (`bugprone-easily-swappable-parameters`) and advises types of their own. That such swaps happen, and that the
   names give them away, is what Rice et al. measured on Java code (*Detecting Argument Selection Defects*, OOPSLA 2017).
+
+## 19. Amendments v0.8 (2026-12-29): rows of data, and the characters of a text
+
+Status: by the owner's rulings NC-5 (a) and NC-7 (a) of 2026-12-29; in force from the merge that brought this section
+into the file.
+
+One sentence is added, a loop over rows of written data (19.1), and three forms that take the name of a list take the
+name of a text too (19.2). No word becomes reserved and no code is new. Each text that uses one of them was refused
+before, `SYNTAX` or `TYPE`, so no text that was accepted before changes its meaning, and its law keeps its bytes. Where
+§3, §4, §5, §7, §11 items 11, 32 and 44, §13, §14 and §18 name fewer forms or say otherwise, this section holds.
+(18.11 lists rows of data among what was left out there.)
+
+```
+For each X ("," X)* ["and" X] of the rows R ("," R)* ["and" R], do the following   ·   the same, S          19.1
+    R      := "(" v ("," v)* ")"
+    v      := [["the"] X ":"] (["-"] num | str | "true" | "false")
+the length of T   ·   item I of T   ·   For each X in T, do the following   ·   For each X in T, S          19.2
+```
+
+`X` and `T` are identifiers (with `the` before them where §11 item 26 allows it), `S` is an inline statement and `I` a
+value as in §4. `rows` is no reserved word: in this place it is read in either case, and elsewhere it is a name.
+
+### 19.1 A loop over rows of data
+
+```
+§1 For each day and hour of the rows ("Mo", 9), ("Tu", 14) and ("We", 9), say day followed by " " followed by hour.
+§2 For each name, count and price of the rows ("Tea", count: 2, price: 240) and ("Rye", count: 1, price: 95), do the
+   following.
+§2.1 Say name followed by ": " followed by count times price.
+```
+
+(§2 stands on two lines here only for the width of this page: a clause is one line.)
+
+1. **The form.** At least one name and one row stand there. What follows the first name decides: `from` begins the
+   bounds of §3, `in` a list or a text (18.2, 19.2), and anything else has to go on to `of the rows`. A row stands in
+   parentheses, also with one value. A comma behind a row goes on to the next row if `(` follows it, and to the body
+   otherwise. The `and` before the last name and the one before the last row may be left out: `(1), (2), (3), say x` has
+   three rows. The body is a block or one inline statement S, as in 18.1, so the first form must have children and the
+   second none.
+2. **A value is written out:** a number with or without one `-`, a text, `true` or `false`. No name, no sum and no
+   parentheses stand there (`SYNTAX`).
+3. **Names in a row** are asked for as at a call (18.7). A value may be written `X: v`, X being the name at that place
+   in the head, compared as spelled (§14 item 11); another name is `VALUE-NAME`. The names of the head fall into three
+   groups, each by the value that stands for it in the first row: numbers (whole, fixed and float together), texts, and
+   truth values. Where a group holds two or more of them, every row names each value of that group; one that is not
+   named is `VALUE-NAME`. A name in a row leaves no trace in the law, in the record, in the tree or in the count of
+   operations.
+4. **The types.** A name has the type of its value in the first row, and each value under it has that type as it is
+   written. Nothing is promoted: 1 beside 2.5 is `TYPE`, as in 18.4.
+5. **The names** are as a counter is: numbered in the order of the text, each a new name (`REDECLARED`, also where it
+   stands twice in the head), read-only (`LOOP-VARIABLE`), and seen in the body only.
+6. **When compiling** (§13, phase 6): the loop's place (`LOOP-NESTING`); the names, from left to right; then the rows,
+   from left to right; then S or the block. For each row: how many values stand there, which has to be the number of
+   the names (`VALUE-COUNT`); then what item 3 asks, for each value from left to right; then the values from left to
+   right, each with its own check (`LITERAL-RANGE`) and then its type. Behind the last row: more than 2^24 rows are
+   `LITERAL-RANGE`, as the items of a list are (§17 item 3).
+7. **When running:** +1 for the loop. Then for each row in order: for each of its values from left to right, +1, the
+   value is worked out, it is stored under its name, and an event A is written with the name's number and the loop's
+   clause; then the body runs. A `-` is the negation of §7 and counts as such, so `-3` counts one operation more than
+   `3`. With one name, no `-`, and values that a list can hold, the loop counts and records what the loop of 18.2 does
+   over a list of these values.
+8. **The tree** (§14 item 7): one node over the values of all rows in written order, and S behind them. A value with a
+   `-` is two nodes. A row's parentheses are no nesting of an expression.
+9. **The court.** The loop defines its names, from written values. So each name is a constant for rule R10, and a claim
+   that can rest on the value of one has to name the loop, as it has to name a call that hands over a written value
+   (18.6 item 7); else the court lists the loop as an undeclared dependency. A premise may name the loop (`given §1`); a
+   loop with bounds and one over a list or a text stay `PREMISE-TARGET`. A premise names a clause and not a part of it:
+   with the second form it names what S sets too.
+10. Law: `(for-rows ((V Y) (V Y)) ((row E E) (row E E)))`, with S behind the rows as in `(for-in V M S)`: V the number
+    of a name, Y its type, E the law of a value. `-3` is `(neg int (lit int 3))`, as everywhere.
+
+### 19.2 A text is read as the list of its characters
+
+1. **A character** is one Unicode scalar value: what one UTF-8 sequence stands for. A character is a Text. Nothing but
+   UTF-8 decides where one ends, so a law's answer does not hang on the version of a table.
+2. `the length of T`, T the name of a Text: how many characters it has, an Int. The empty text has 0.
+3. `item I of T`: the I-th character, a Text. Unless 1 ≤ I ≤ the length, the run stops there: `INDEX-OUT-OF-RANGE`. The
+   text compiles, also where I and T are written out.
+4. `For each X in T, …`: X is each character in order, a Text. The loop goes over the text as it was when the loop
+   began, and the body may set T. For the rest it is the loop of 18.2.
+5. **Only reading.** `Set item I of T`, `Increase item I of T`, `Decrease item I of T`, `Append E to T`, `Remove the
+   last item of T` and `the sum of the items of T` stay refused, and as before: with `TYPE`, but the first three with
+   `LOOP-VARIABLE` where T is read-only (§11 item 29). A text is built with `followed by`.
+6. T is a name, as a list's is there: a variable, a value handed over (18.6, 18.8), a loop's name or a row's.
+   `the length of "abc"`, `item 1 of "abc"` and `For each x in "abc"` are `SYNTAX`: name the text with a Let first.
+7. **When compiling, when running, in the tree, for the court and in the law** each of the three is what it is for a
+   list: the same order of checks, the same counts and events, `(length M)`, `(item M I)` and `(for-in V M)`. The law's
+   line does not say whether M is a list or a text; the clause that gives M its value does.
+
+| T | its length | `item 2 of T` |
+|---|---|---|
+| `"Tea"` | 3 | `e` |
+| `"¢ 5"` | 3 | a space |
+| `"né"`, the é one character (U+00E9) | 2 | `é` |
+| `"né"`, the é typed as `e` and U+0301 | 3 | `e` |
+
+### 19.3 What a reader may trip over
+
+- `For each x of the rows (1, 2), say x.` is `VALUE-COUNT`: that is one row with two values. Two rows are `(1) and
+  (2)`.
+- `(1,000)` is `VALUE-COUNT` too: a number has no comma, so that is a row with the values 1 and 0. A date is no value
+  either: `(2026-12-29)` is `SYNTAX`, and `("2026-12-29")` is a text.
+- `(1) and (2.5)` is `TYPE`: write `(1.0) and (2.5)`. That holds after `Decimals are floats.` too.
+- The comma goes in front of the next row or of the body, never in front of `and`: `(1), (2) and (3), say x`.
+- Values that are worked out do not go into a row. Write a call for each (18.6), or a list for each column.
+- `For each x and y in xs` is `SYNTAX`: a list gives one name, rows give several.
+- `For each count and weight of the rows (3, 2.5), …` is `VALUE-NAME`: a whole number and a fixed are both numbers.
+- Some words that one wants over a column are reserved (§2), so the head is `SYNTAX`: `value`, `times`, `sum`, `item`,
+  `length`, `part`, `last`. `name`, `count` and `price` are free.
+- `the length of n` for a number is `TYPE`. How many characters it prints: `Let s be "" followed by n`, then `the
+  length of s`.
+- A digit in a text is a text. With `Let t be "305"`, `item 1 of t` is `"3"` and not 3, and no form turns a text into a
+  number.
+- Nothing counts from the end: `item -1 of t` stops the run, `INDEX-OUT-OF-RANGE`. The last one is `item (the length of
+  t) of t`.
+- **What people call a letter can be more than one character:** an accent typed apart, a flag, a family emoji. Such a
+  text counts more than a reader sees. The compiler records a LITERAL-NOT-NFC note where a literal is not in NFC.
+- How many characters a text has does not say how wide it is on a screen: some take two places there, some none.
+- `item I of T` counts one operation, but a program looks for the I-th character from the front. To see all of them
+  take the loop.
+
+### 19.4 Left out
+
+Rows with a name of their own, rows worked out while running, one row picked by its number, sorting. Of a text: capital
+and small letters, searching, cutting out more than one character at once, reading it as a number, lists of texts.
+
+### 19.5 What came before it
+
+Neither is new to programming.
+- **Rows.** Python takes a tuple apart in the head of a `for`. Inform 7 repeats through a table and uses the names of
+  its columns in the body. Gherkin runs a scenario once for each row of its examples. BASIC's `DATA` lines are the
+  oldest of these.
+- **Characters.** Python's `for` goes through a text by code points and Rust's `chars` by scalar values, as here; Go's
+  `range` too. Swift and Raku count the signs that a reader sees, which needs Unicode's tables, and these change from
+  version to version. Inform 7 has `number of characters in` and `character number 1 in`.
 
 ## 10. What the canonical text is
 

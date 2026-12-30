@@ -1,0 +1,4 @@
+§1 Let t be "abc".
+§2 For each c in t, do the following.
+§2.1 Set t to "".
+§2.2 Say c.
