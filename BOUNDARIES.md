@@ -15,7 +15,7 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `docs/engineering/RSQRT32CR.md`, `docs/engineering/RAISE32.md`, `docs/engineering/SF64.md`,
 `docs/engineering/MULHI128.md`, `docs/engineering/WALK64.md`, `docs/engineering/SIGHTLINE.md`,
 `docs/engineering/EVERY32.md`, `docs/engineering/SIDE32.md`, `docs/engineering/SINCOS32C-FAST.md`,
-`docs/engineering/RAYLINE7.md`, `kernel/records/rayline7/README.md`,
+`docs/engineering/XMUL64.md`, `docs/engineering/RAYLINE7.md`, `kernel/records/rayline7/README.md`,
 `docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`, `kernel/longgate/sincos32c/README.md`,
 `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` (not yet the note of 2026-12-24 beside it, whose measurements have no
 row here), `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
@@ -1264,7 +1264,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   and B148)
 - Kind: trust
 - Covers beyond: the printed ends, read from the gate jobs of two public CI runs, 51614447978 for hypot32c's ten and
-  50431905892 for the other 349 of the first 33 folders; those of the twelve folders since are of gate runs on the
+  50431905892 for the other 349 of the first 33 folders; those of the thirteen folders since are of gate runs on the
   authors' host; 340 of the 349 are in the run 50015149627 too, and are equal there once the random name of the gate's
   folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of its plants
   (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family from the
@@ -1381,10 +1381,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
   re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
-  and at cc98e14c, and on the pin 88755ce at 64ece824 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the
-  present pin, 34edddc, it held on the authors' host (MEASURED on 2026-12-30, console sha256
-  3849b319947ebd3c900b8c0043c65490b7e63341db8c5b562aebae2b80fee242) and has not run on GitHub yet (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  and at cc98e14c, on the pin 88755ce at 64ece824, and on the present pin, 34edddc, at 68dcad8a (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -1800,8 +1799,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Coq function is row B144's
 
 ### B152 The plain examples of the statements
-- Claim: from 40 of the 54 statement files of the proved table, with the definitions that each imports, and not from its
-  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other fourteen have no example of their
+- Claim: from 40 of the 55 statement files of the proved table, with the definitions that each imports, and not from its
+  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other fifteen have no example of their
   own yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is
   changed in one of the ways that the record's list of plants names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
@@ -2286,7 +2285,46 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   image's hashes, which are others; the lines are the hashes that the job Gate every32 logged, each checked there with
   coqchk and equal in both runs (MEASURED, runs 52852670877 and 52852681743 of commit 633e6a7c, saved job logs sha256
   10efff3a2743641924ccd87457281c8370e06ed9ded78368cd89bd82175a33dc and
-  1251bfe0cb1f44c32cc599fcba823ea76e4d1f1b1ccf118e9c90e297e093f13b; ruling SV-28 (a)); no other commit's run has
-  logged them (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  1251bfe0cb1f44c32cc599fcba823ea76e4d1f1b1ccf118e9c90e297e093f13b; ruling SV-28 (a)); at 68dcad8a, the
+  commit that added the lines, both runs logged the same hashes again (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: a library is rechecked and pinned by its hash, not proved
+
+### B187 XMUL64: from the formulas to Ørlǫg's four texts, a compiler and a processor
+- Claim: `xmul64.XMUL64_Statement.XMUL64`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/XMUL64.md`
+- Stop: the formulas of `orlog/src/orlog/numeric_ref.py`, `orlog/src/orlog/rt_py.py`, `orlog/rt_c/orlog_rt.h` and
+  `orlog/rt_rs/orlog_rt.rs` were copied into the statement by hand; no statement says that a text computes them, that
+  the Rust text's product fits in its 128 bits, or that a compiler or a processor gives an instruction of the word
+  language of `kernel/coq/walk64/PC_W64_Contract.v` its meaning there
+- Kind: layer
+- Covers beyond: the reading of the four texts beside the statement by its author and by two more agents of the same
+  model family (ARGUED, `docs/engineering/XMUL64.md`); 244 million pairs with Ørlǫg's own C text, about 4 million with
+  its Rust text and 334,000 with its Python texts, none of them wrong (MEASURED outside this tree on one host, the same
+  page)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a text that Coq prints from the program, as `mulhi128` has one (row B167), is not drafted
+
+### B188 XMUL64: one operation, and the refusal without its name
+- Claim: `xmul64.XMUL64_Statement.XMUL64`
+- Claimed in: `THEOREMS.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/XMUL64.md`
+- Stop: the statement is about the product of two Fix numbers only, not their sum, quotient or root, nor a conversion;
+  it says when a product is refused, not under which name, nor which clause of an Ørlǫg program is named with it;
+  nothing is stated about time
+- Kind: input class
+- Covers beyond: Ørlǫg's own stored cases test the other operations in C and in Rust (DECLARED, `orlog/README.md`);
+  nothing in this tree is proved of them
+- Grade: DECLARED
+- Proof again: later: the whole-number product and the rounding of a Fix use the same pieces; none is drafted
+
+### B189 XMUL64: trust in Coq and the image
+- Claim: `xmul64.XMUL64_Statement.XMUL64`, implied by its proof on no axiom
+- Claimed in: `THEOREMS.md`, `docs/engineering/XMUL64.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), and the image the gate ran in (row B003)
+- Kind: trust
+- Covers beyond: the folder's gate finds no axiom, rechecks every module with coqchk and refuses 22 planted copies
+  (MEASURED on 2026-12-31, one console kept outside this tree, sha256
+  e5a67b10cfcfa3e15c841da7d913c0a08abf47b0265c0d9e93683bbff4d47493)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)

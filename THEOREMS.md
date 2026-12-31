@@ -15,9 +15,9 @@ tree. The imported documents of `orlog/` and `verdandi/`, and comments inside fr
   `Classical_Prop.classic`; the tier's gate is `kernel/coq/gate/gate4.py`. Those of the `reals2` tier (`sightline` and
   `onewall`) rest on exactly two of these, `ClassicalDedekindReals.sig_forall_dec` and
   `FunctionalExtensionality.functional_extensionality_dep`; its gate is the same script. Those of the `noaxiom`
-  tier (the folders `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass`, `cubicacf`, `mulhi128`
-  and `walk64`) rest on none: the tier's gate, `kernel/coq/gate/gate5.py`, accepts only the line "Closed under the
-  global context".
+  tier (the folders `rayline7`, `rayline7s`, `rayline7w`, `cubicsign`, `cubesum7`, `cubicclass`, `cubicacf`, `mulhi128`,
+  `walk64` and `xmul64`) rest on none: the tier's gate, `kernel/coq/gate/gate5.py`, accepts only the line "Closed under
+  the global context".
 - **Approved as stated** means proved, and read by the owner, who confirms that each statement says what they meant
   and is as designed. **Candidate** means proved, and not yet read by the owner as approved. `README.md` says, under
   Proved, which statement is which. Who outside the authors has read one: `docs/GUARANTEES-LEDGER.md`, Outside reading.
@@ -104,10 +104,11 @@ folder's file that the closing theorem does not load says nothing about that the
 |`every32`|611|529|225|292|40|17|15|10|
 |`side32`|651|586|242|331|26|15|14|10|
 |`sincos32c_fast`|138|68|14|21|34|15|11|10|
+|`xmul64`|96|26|16|24|8|23|22|17|
 
 **What this does not show.** It does not show that a statement is the right one, or anything on another Coq release. A
 refusal shows that the gate rejects a planted file, not that the plant's claim is false. Coq has refuted 45 of the 59
-plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 521 plants of all
+plants of `sincos32i` and `sincos32z` (`kernel/hardening/plants/PLANT-LABELS.md`). For each of the 543 plants of all
 folders `kernel/coq/PLANT-REASONS.tsv` says why its gate refuses it. Of the 359 of the first 33 folders, 246 change what
 is claimed, and a program found that claim false for 226 of these, while it is still true for 20, of which 8 change only
 a blank or a comment; 6 change a step of a proof; and 107 rest on something unproved, or on a smaller claim under the
@@ -165,14 +166,14 @@ is not in this tree is named by its sha256 where one is recorded.
 | 2026-12-30 | `every32` | not in this tree: `df1f9a1dd3de1ee576db14b6ff443812d1be105c0571c94d7fb699d9adfd2a25` |
 | 2026-12-30 | `side32` | not in this tree: `c90228ec0f7130e4b7c58592a93767bf4c75bcf8eb02a05d3b3224465f2c9208` |
 | 2026-12-30 | `sincos32c_fast` | not in this tree: `1b377f29f89ccb45713818cff63cf00b6145676ea754965f6b02460f4624a638` |
+| 2026-12-31 | `xmul64` | not in this tree: `e5a67b10cfcfa3e15c841da7d913c0a08abf47b0265c0d9e93683bbff4d47493` |
 
 Each run was given the sha256 of its folder's freeze list as its anchor (`kernel/coq/ANCHORS.md`); for the first
 thirteen folders the authors had computed it, not the owner, who computed those of `sincos32i` and `sincos32z` after
-these runs and got the same values; so it was with `walk64`, `sightline`, `onewall`, `every32`, `side32` and
-`sincos32c_fast`. The runs of `sincos32n` and of every later folder were on copies of `kernel/coq` that differed from
-this tree only in files those gates do not judge.
-`kernel/records/INDEX.md` lists the consoles of `sincos32n` to `sincos32c` and other gate runs of these folders, the red
-ones named as red.
+these runs and got the same values; so it was with `walk64`, `sightline`, `onewall`, `every32`, `side32`,
+`sincos32c_fast` and `xmul64`. The runs of `sincos32n` and of every later folder were on copies of `kernel/coq` that
+differed from this tree only in files those gates do not judge. `kernel/records/INDEX.md` lists the consoles of
+`sincos32n` to `sincos32c` and other gate runs of these folders, the red ones named as red.
 
 </details>
 
@@ -223,6 +224,7 @@ ones named as red.
 | `every32` | `every32.EVERY32_Statement.EVERY32`, `every32.DOT32_Statement.DOT32` | `every32/EVERY32_Statement.v`, `every32/DOT32_Statement.v` | `every32.Closed.every32`, `every32.ClosedDot.dot32` | 611 of 611 |
 | `side32` | `side32.SIDE32_Statement.SIDE32` | `side32/SIDE32_Statement.v` | `side32.Closed.side32` | 651 of 651 |
 | `sincos32c_fast` | `sincos32c_fast.CRQF_Fast_Statement.CRQF_FAST` | `sincos32c_fast/CRQF_Fast_Statement.v` | `sincos32c_fast.Closed.sincos32c_fast_holds` | 138 of 138 |
+| `xmul64` | `xmul64.XMUL64_Statement.XMUL64` | `xmul64/XMUL64_Statement.v` | `xmul64.Closed.xmul64_holds` | 96 of 96 |
 
 Coq has also checked the following. None of it is a statement of the table above:
 
@@ -233,9 +235,9 @@ Coq has also checked the following. None of it is a statement of the table above
 - `dx_mc_agree`, in `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v`: on the 4,105 tuples stored in that file, the Coq model
   of the Direct3D square-root kernels gives the tuples' values. That the core header, compiled as C, printed those
   tuples is measured, not checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2).
-- `kernel/records/examples/`: from 40 of the 54 statement files that the table above names, plain facts, such as the
+- `kernel/records/examples/`: from 40 of the 55 statement files that the table above names, plain facts, such as the
   computed square root of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them
-  in words, and `plants.json` says why the other fourteen, and `mulhi128/PC_Mulhi_Statement.v`, have none). 656
+  in words, and `plants.json` says why the other fifteen, and `mulhi128/PC_Mulhi_Statement.v`, have none). 656
   facts; those of two statements hold only given CRQ_CLEAR, and four facts of RAISE32 only given RAISE32_CLEAR.
 - `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds; and from it `SINCOS32_CR_proved`: the statement `SINCOS32_CR`
   of `sincos32c`, with no condition; both on the same four axioms. Only a run of the long gate compiles these proofs
@@ -248,10 +250,10 @@ Coq has also checked the following. None of it is a statement of the table above
 A statement is never edited. A statement that adds to, narrows or replaces a proved one is a new statement, with a
 statement name no other statement file defines, and it lands with its row in this table. The old statement keeps its row
 above. `tools/ci/inventory.py` refuses a row here whose names are not statements of the proved table. A statement about
-a new function, such as `HYPOT32C_CR`, has no row here. Nor have `DOT32` and `CRQF_FAST`, which are about new texts.
-Of the statements that landed in the same change as the one they build on, only `RTI32`, `ORDER32`, `BITS32` and
-`FCLINK` have rows. The date is the day of the commit that added the
-successor, in the authors' time zone.
+a new function, such as `HYPOT32C_CR`, has no row here. Nor have `DOT32` and `CRQF_FAST`, which are about new texts, and
+`XMUL64`, about a product that no older statement names. Of the statements that landed in the same change as the one
+they build on, only `RTI32`, `ORDER32`, `BITS32` and `FCLINK` have rows. The date is the day of the commit that added
+the successor, in the authors' time zone.
 
 | Old statement | Successor | Relation | What the successor still does not say | Date |
 |---|---|---|---|---|

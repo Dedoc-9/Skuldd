@@ -5240,3 +5240,112 @@ lines come from, and row B003 names it; and a dated note and the count stand in
 | `BOUNDARIES.md` | 79a83cbf7911a6d85e8c73e10fd498b86260aba9270621734b2e14420cc222a3 | b96e97181ad5812885e87ccbf0826bb911ec2b303e099025eb3c420f823d588d |
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | c7c19d0fcf63af943eb41e86b9159a153558c75ecc2cdab94684282db3659868 | a16a05f9420d93bcd8b8d7f8a19640037e42087ce76c23b0cab5189859637dc7 |
 | `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | a8ff9d53cb4d25b2b86814fc450972b6a856581d76e51f62f0e555756884060a | 66e8af311a5be417babd760c783bc335ae7969a9c0b9fec8b863d76d3ef834bd |
+
+## 2026-12-31: what ran on GitHub with `every32`, `side32` and `sincos32c_fast`
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation. `BOUNDARIES.md` row B100 said that the
+drift check on the present pin of `orlog/`, 34edddc, had not run on GitHub yet, and row B186 that no commit but one
+had logged the three added libraries of Coq there. Both have since happened, in the runs of 68dcad8a;
+`docs/engineering/MATHKERNEL-LINUX-CI.md` now cites them, and its table names a run for the three folders. No
+statement, proof, freeze list or script changes. `BOUNDARIES.md` is a judge file.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | b96e97181ad5812885e87ccbf0826bb911ec2b303e099025eb3c420f823d588d | 163d0f35d6d84e7dc715a540a5d863b560888c4bed86ab5200c5060ef8a7fa2b |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | a16a05f9420d93bcd8b8d7f8a19640037e42087ce76c23b0cab5189859637dc7 | b08f4e1baa64e3e90d6f60b9ef3a2d9269ecb081ff4ad1dbb89cbbd841829af5 |
+
+## 2026-12-31: a line in the README's table of statement files
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation. In the 45 rows of the table under "Proved"
+the status of a statement and the words on what is proved of its results stand in one box; a line now stands between
+them (`<hr>` in place of `<br>`, and the words in a `<span>`, so that GitHub leaves the same gap above and below it).
+No word changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 590f745dfcc618c61fff31e95bff14fc25111c00908777e79051810c096d7b70 | f957e2ef3b1f4b21065a2dee8ee2f8fcd088e87426a534213bcd0665dcfc44bb |
+
+## The folder `xmul64` (2026-12-31)
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation. The statement was final under SV-29 (a),
+before its proof.
+
+- `XMUL64_Statement.v`: the owner computed its sha256 before the proof was written; `XMUL64_Proof.v`, `Closed.v`,
+  `Identity.v`: the proof, on no axiom, over the word contract of `walk64`, which does not change;
+- the gate's configuration, the freeze lists and 22 planted copies;
+- `docs/engineering/XMUL64.md`: what is proved, what it does not show, and earlier work.
+
+What ran, on one host: the folder's gate with `--recheck` held 96 of 96 (MEASURED), with the small stack that GitHub's
+runners have. That Ørlǫg's four texts do what the formulas do is read, not proved.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/XMUL64.md` | 44f517e1b8664963f8a3851ad8711c0f6408716d778ffbcb4ed8f1a294f8f281 |
+| `kernel/coq/xmul64/Closed.v` | bc75d36c30dd133a32bc86385793cb61e6d058f840e07263b3fad0804985a6bc |
+| `kernel/coq/xmul64/FROZEN.txt` | 15cfc9e52bd72333de8b2dfe716df7723cb7532ea9ed6c416d1a82d3bf414a6b |
+| `kernel/coq/xmul64/FROZEN5.txt` | ffbd1298bb10eb863418bdaa8edac0790b280005bf7a308fafd038546377b7d4 |
+| `kernel/coq/xmul64/Identity.v` | 5ef0560d2acf286b4210df565d2b44b4420fa025871945e03e902f25d9cf1b6c |
+| `kernel/coq/xmul64/XMUL64_Proof.v` | 91b7880d7011e44ae387d7040bd90086ad74cd322cd9aaccb67820c47a3298af |
+| `kernel/coq/xmul64/XMUL64_Statement.v` | 364459a686054c8e3796865f320c7db18c7bf76bfb2d968428b635773dbd3ffe |
+| `kernel/coq/xmul64/gate.json` | 41e323efbd602402f29ac87450f9068e736ebc2a8f6171ad4c10bed0a9f57349 |
+| `kernel/coq/xmul64/plants/Closed_guard.v` | 349917696cb7df0fdf23e7f082680a0ae00836c09184d9ede37485c508431946 |
+| `kernel/coq/xmul64/plants/Closed_other_statement.v` | 6768a9fbea9d9edcee7b0ddae8b6359fd6e58a86cb80b0a3129375cf9ce8a7a9 |
+| `kernel/coq/xmul64/plants/XMUL64_Proof_admitted_refused.v` | 2cd14ee72c441d6a4471f28b080e81cb5d19f6ce72fa1e01562738757c1aca2e |
+| `kernel/coq/xmul64/plants/XMUL64_Proof_axiom_program.v` | 473127af6271d5c948602b0bdaf83ff37566d25709d3c7522d4a49c4bfaf016e |
+| `kernel/coq/xmul64/plants/XMUL64_Proof_no_carry_lemma.v` | b001b085fb646e7b01edba8fb4d4bf7e4c5f706280a0c42899dddb5bd6f43e43 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_c_carry_lost.v` | 82869ea4bc01115295371bd2df4da9db1481ec26ea465555db0c6687e078ec9c |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_c_middle_bit_lost.v` | 0b2950dd9c8493e96c7b0912c7b7cad201f86b72fb2b050e0f9db2316bc55402 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_c_refuses_lowest.v` | 05cc147e4ad7849839eba766a19808ea0a1e3d864d339de090560e0974fe163a |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_carry_turned.v` | 64937d4e058f0c5bed90f48822ab577bfdc5abf66050c3f9e07f960fd620d885 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_factor_below_zero.v` | 8da0cf3c720a9a450be3c55410a81f175be270dce290d3b64721fa66242ad64e |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_half_is_one.v` | 4c5ecd677c762071b51cf1ddf683a78976dd1e44f06c717b87de91c96782a021 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_lower_border_refused.v` | 2162ef4691d6d8b865c9bc2775407cb321c9fa24b509d2a577804f4b285c2ec7 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_never_half_a_step.v` | f25ec9c7b5e1b2be1e5971e8ba2261e34b6db2b2537964a0f7484a02d05afc2b |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_python_sign.v` | 635d88ba30a2f426d80d51a3a1d87c14f8b99efe1cf58b359d1b1de893f1cff5 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_reference_not_reduced.v` | fb00fe7758399d592be120b81a1b2cf9c2b4150445428688a36d562da3c2f787 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_refused_not_cleared.v` | 9c8db462806ca226ed52ae3d2396574181f34c409849355048abc3c4614f82ee |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_rust_tie_to_odd.v` | 17e60caba83378f3031561eed9878ecd9394ee68835cd75144fdd944a04b9cc5 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_tie_either_side.v` | 5617eb9c4b87ec9e36d3e541c83edd68e49e74f86d859bd9a1efc34af798f4b0 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_tie_goes_up.v` | 7833d918edfaf11fe63a1a2a6ce459196ba6c79f98dc9ac89dd1ad7e8c0f689d |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_two_to_63_fits.v` | 8038303964a6888dd939d1b5fe1f87fcd8ac9ea3eb1a18050ad72220f624ea7b |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_upper_border_accepted.v` | ead4404146fccf514de195c11c5ca086b3dc8473901be6596d391e489d37a7cc |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_wrong_half.v` | 3bace39ab2a336c7b3e3a20f4db60b14bd2740c554624f4d7057fc4fb41bebcc |
+| `kernel/coq/xmul64/plants/make_plants.py` | e327335390c14079605a8df6dc9eae6a455da9194ef6567e821132e68da258e0 |
+
+## The rows of `xmul64` (2026-12-31)
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation.
+
+- `README.md`, `THEOREMS.md`, `BOUNDARIES.md` (three new rows, B187 to B189), `docs/GUARANTEES-LEDGER.md`,
+  `docs/paper/SYSTEM-GUARANTEES.md`, `kernel/notes/LIMITATIONS.md`, `AGENTS.md`: the folder and its nearest earlier
+  work;
+- `kernel/coq/ANCHORS.md`: one row; `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the 22 planted
+  copies, and why each is refused; `tools/ci/tests/`: the predictions for the inventory and for the log check on a tree
+  with this folder;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: no CI run has judged the folder yet;
+- the new statement file has no file of plain examples yet, and `kernel/records/examples/` says so.
+
+`THEOREMS.md`, `BOUNDARIES.md`, `ANCHORS.md`, `PLANT-REASONS.tsv` and the files of `tools/ci/tests/` are judge files.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-25.txt` | 6dc1deaa53bd39836e17d59610b2f383b00066e6fdb268662c33320edc1e3071 |
+| `tools/ci/tests/PREDICTIONS-inventory-46.txt` | 85f9075d916e86b8a3ad3721a84fd5fbce32f2cdac1def7fee164afaf077208d |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 35ef2df2c56557c918f53a8627f6871869287854e9e2d70bdd7d6e1eb402a79d | 2ec78cb26f760191714fcbc3e175755c97ad66fb679bbd3faa3f2700d5871eaf |
+| `BOUNDARIES.md` | 163d0f35d6d84e7dc715a540a5d863b560888c4bed86ab5200c5060ef8a7fa2b | bef6a64a40414b6abcec0b7d14fc00bdb40121260854bd79d41afa87fac323b0 |
+| `README.md` | f957e2ef3b1f4b21065a2dee8ee2f8fcd088e87426a534213bcd0665dcfc44bb | 05703e7922d066a1b92b45c1e731c97559598d92bb860536d0195a5e5f9ffd41 |
+| `THEOREMS.md` | e02465b3665dad26b082724fdab59238829766941fa6dbec5e16a8f23a60124d | 35e5bb6997ff12f789ce26052c21b1da174e5d3938d6cb42c7e606bafc6f577e |
+| `docs/GUARANTEES-LEDGER.md` | 25b5d26448ac0bad60e22208f83097753def1a9b0aed5880a43de226e79b0b83 | 14a19cfc7589eec3be0b731b8af1865c871c50ad53e5b882fcfe4dacb886275d |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | b08f4e1baa64e3e90d6f60b9ef3a2d9269ecb081ff4ad1dbb89cbbd841829af5 | a57faa8ac9d49b41dab7de655571892561cc86326b6247df66c7c7dc7b62beef |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 04060f5a1a5dfd3c5fcb20c616f5529d2e7560db1d3cb5cd50f87d5f680b06b8 | 611fe8cae2a954fb665f73696ef829d8c36f3815e281227df6072c37796e91a4 |
+| `kernel/coq/ANCHORS.md` | 1e67af93d0f823aa2380b40f67572e55a5e8e4ee6251ecbc19b4afa037538827 | 8e20413db49057894f9743270e5830de22600cc32d00e9005455e7d0e63ed2a0 |
+| `kernel/coq/PLANT-REASONS.tsv` | 656aef66e4c14d4b4c04f7958f10083aa9764cf6ec723dd39dc9ddf858d0b211 | 13e55b27ebd47e2c290a10ddd777a6e913a5c4ee16b2f16af35c186c6a33eb93 |
+| `kernel/notes/LIMITATIONS.md` | e842dc143f7f48afe8c7748d58d20ee72de6725d8bdfc725f4399b79db4161eb | 9dea1f44fe019b827e0e1ecee471a4f3f75c9d1d1b2bd3d4f30e3c3100e41fca |
+| `kernel/records/examples/EXAMPLES.md` | 33c3e4470686a433eaf5e87d4c232a0191deecdf9e51cef3276538db93aa7d6d | 34e003412c16dc0a5e661702463ee37634dfef15465aef4970a2f42aa454bebd |
+| `kernel/records/examples/SHA256.txt` | 02793e09b73a835557a5c89720049554eccbb70462673a95704d13e47229f28d | 8a4e817361ff972b458bdc40eae850aa1bb60d215b97fbc85c9d674de469408e |
+| `kernel/records/examples/plants.json` | adf22b1d099b4d7d433560b6e7b98a5775d4ef6e06fecd9759363288ac794f16 | 1a97bb8f67335db7ebdf2b8924c6c042adce92395fb0e493127b94e0c9373712 |
+| `tools/ci/tests/test_check_gate_log.py` | 1ec95b28b95d33242bba331e469e52e8c894e14b8d146478687b144d14b0c952 | 64a9dec825bb6a35c8518094a5e3ac1ee57eb749a125ab63bc43943e137c0fdc |
+| `tools/ci/tests/test_inventory.py` | 79cb7860c4b236c777ef23f9508176f9a5c0aaa551a501a2affe110747ebd72d | 36f1d7ee4371658cd0652a6155953581b3c950d1c24eddc7105d0592e0eeefdd |

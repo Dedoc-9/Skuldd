@@ -212,7 +212,8 @@ above names.
 | 51771190366 | 6733816c, head of pull request #23 | 2026-12-25 | 33 of 33 | none |
 | 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
 | 52680722575 | 64ece824, head of pull request #27 | 2026-12-30 | 42 of 42 | `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
-| none cited | | | | `every32`, `side32`, `sincos32c_fast` |
+| 52877933358 | 68dcad8a, head of pull request #28 | 2026-12-31 | 45 of 45 | `every32`, `side32`, `sincos32c_fast` |
+| none cited | | | | `xmul64` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
@@ -239,6 +240,13 @@ it had at 380d6489 in run 52401997149. The check of the printed texts in the job
 and on arm64: the C texts of `sf64c` and `mulhi128`, each built with GCC 13.3.0 and clang 18.1.3 at two settings, and
 `mulhi128`'s Python text. The inventory held 419 rows and the judge 24, and the drift check held 6 of 6 rows for
 `orlog/` at the pin 88755ce and 6 of 6 for `verdandi/` at 5dead7f (runs 52680722572 and 52680732192).
+
+At 68dcad8a all 55 jobs of the branch run 52877933358 succeeded, and all 55 of the pull request's own run, 52877937217.
+In both, the gate-log check held 16 of 16 rows for each of the 45 folders, `every32` with its three added libraries
+among them, so the lines of the dated note above have been judged there. The job `examples` held 39 of 39 rows, the
+check of the printed texts 18 of 18 on x86-64 and on arm64, the inventory 446 rows and the judge 24, and the drift
+check held 6 of 6 rows for `orlog/` at the pin 34edddc and 6 of 6 for `verdandi/` at 5dead7f (runs 52877933316 and
+52877937237). On main, at the merge 4b4b58a2, all 55 jobs of run 52891184623 succeeded.
 
 A run speaks only for its own commit. When the long gate ran: `kernel/longgate/sincos32c/README.md`.
 

@@ -1,0 +1,3 @@
+# FROZEN of xmul64: its statement file, with the sha256 that the owner computed on 2026-12-31 (UTC), before the proof was written.
+# The word contract that it uses is ../walk64/PC_W64_Contract.v, unchanged; walk64/FROZEN.txt holds its sha256.
+364459a686054c8e3796865f320c7db18c7bf76bfb2d968428b635773dbd3ffe  xmul64/XMUL64_Statement.v

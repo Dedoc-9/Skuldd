@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # Skuldd: Proved Arithmetic, Prose Laws and a Deterministic Studio in One Repository
 
-*Working draft of 2026-11-17, last revised on 2026-12-30 (UTC), written in the form of a systems paper. It reports
+*Working draft of 2026-11-17, last revised on 2026-12-31 (UTC), written in the form of a systems paper. It reports
 what is proved and what is measured, and grades everything else. Every graded claim carries READ (read in a file),
 REPORTED (found by others or by agents, not rechecked here), NOT PROVEN, NOT MET or one of five grades: PROVEN (a
 theorem Coq has checked), MEASURED (a run on record), DESIGNED (specified, not built), ARGUED (reasoning, not checked by
@@ -14,12 +14,12 @@ language that touches the simulation. Floating point gives that only when its be
 mode, contraction into fused operations, extended precision, flush-to-zero, NaN payloads and every library function.
 This paper describes a repository that joins three subsystems built apart: **MathKernel**, binary32 functions computed
 with binary64 or integer operations, a Coq model of two Direct3D square-root kernels, models of 64-bit arithmetic in
-32-bit whole numbers, a printed 128-bit product, a walker that divides only when it is set up, and statements on
-finite tables, integers and straight lines between boxes, checked in Coq;
+32-bit whole numbers, a printed 128-bit product, a walker that divides only when it is set up, the product of two of
+Ørlǫg's fixed-point numbers, and statements on finite tables, integers and straight lines between boxes, checked in Coq;
 **Ørlǫg**, a prose language whose programs are held to byte-identical results (measured on one host, on the 13 programs
 of its corpus) on a reference interpreter and on Python, C99 and Rust backends; and **Verðandi**, a deterministic studio
 and renderer. The guarantee proved today is narrow and exact: the statement files that `THEOREMS.md` lists are proved in
-Coq 8.20.1 (PROVEN), those on finite tables and integers, on the 128-bit product and on the walker, on no axiom, those
+Coq 8.20.1 (PROVEN), those on finite tables and integers, on the two products and on the walker, on no axiom, those
 on straight lines between boxes on two standard ones, the others with Flocq 4.2.1 and no axiom beyond four standard
 ones. For one
 function pair, sine and cosine of 2πx, an exhaustive run of a C transcription (not in this tree) over all 2^32 binary32
@@ -60,9 +60,10 @@ behaviour by specification, and prove what each function computes.
    a printer in Coq gives for `floor32` and `ceil32`; on models of 64-bit IEEE 754 arithmetic in 32-bit whole numbers,
    and on one C text of it that Coq printed; on nine functions written from 32-bit patterns to 32-bit patterns, an exact
    dot product, and a word that says on which side of the true value an answer lies; on a faster text of the kernel in
-   turns; on straight lines between boxes in the plane; and on finite tables and
-   integers, on a 128-bit product and its texts in four languages, and on a walker for a picture's floor and walls,
-   these last proved on no axiom (PROVEN; some approved as stated, the others candidates, section 3).
+   turns; on straight lines between boxes in the plane; and on finite tables and integers, on a 128-bit product and its
+   texts in four languages, on a walker for a picture's floor and walls, and on the product of two of Ørlǫg's
+   fixed-point numbers, by formulas copied by hand from its four texts, these last proved on no axiom (PROVEN; some
+   approved as stated, the others candidates, section 3).
 3. A bit-level law for the turns kernel (sine and cosine of 2πx) that speaks of 32-bit patterns in and out, of both
    conversions, of NaN bytes and of every intermediate value (stated; NOT PROVEN in this tree).
 4. An exhaustive measurement of a C transcription of that law over all 2^32 inputs, against a correctly rounded oracle
