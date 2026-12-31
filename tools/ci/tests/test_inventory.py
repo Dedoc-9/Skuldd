@@ -1386,6 +1386,11 @@ SUPERSEDING += ('PREDICTIONS-inventory-45.txt',)
 # same kind, in folder order, before any of those cases had run on that tree, as its header says.
 PREDICTIONS += ('PREDICTIONS-inventory-46.txt',)
 SUPERSEDING += ('PREDICTIONS-inventory-46.txt',)
+# PREDICTIONS-inventory-47.txt, in SUPERSEDING, adds no case: written for the tree that adds the folder basic32, it
+# predicts again the 12 cases of PREDICTIONS-inventory-46.txt, which name every gated folder, with basic32's row of the
+# same kind, in folder order, before any of those cases had run on that tree, as its header says.
+PREDICTIONS += ('PREDICTIONS-inventory-47.txt',)
+SUPERSEDING += ('PREDICTIONS-inventory-47.txt',)
 
 
 def files_added(*names):

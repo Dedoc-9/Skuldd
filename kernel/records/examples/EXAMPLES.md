@@ -8,7 +8,7 @@ about program texts. Coq, a
 program that checks proofs, has accepted a proof of each (`THEOREMS.md` lists them).
 
 But a statement can be true and say nothing: "everyone in this room who is four metres tall speaks Latin". So each file
-`Ex_<NAME>.v` here takes one file of statements, never a proof, and lets Coq derive plain facts from it (sixteen files
+`Ex_<NAME>.v` here takes one file of statements, never a proof, and lets Coq derive plain facts from it (seventeen files
 of statements have none yet; `plants.json` says why). If the statement said nothing, the file would not compile. This
 page tells some of the facts in words.
 
@@ -149,9 +149,9 @@ SIN32 and COS32 take the angle in radians. All others take it in turns: 1 is a f
   texts in C, Rust, Python and Orlog. For 10^38 times 10^38 all five give 29387358770557187699218413430556141945. That a
   compiler or an interpreter reads a text in the same way is not shown.
 
-Sixteen more statement files have no examples of their own yet: seven about steps inside these results (those of `sf64`,
-`SFX_Statement.v` and `PC_Mulhi_Statement.v`), that of `sf64f`, those of `walk64`, `sightline` and `onewall`, two of
-`every32`, that of `side32`, that of `sincos32c_fast`, and the newest, that of `xmul64`.
+Seventeen more statement files have no examples of their own yet: seven about steps inside these results (those of
+`sf64`, `SFX_Statement.v` and `PC_Mulhi_Statement.v`), that of `sf64f`, those of `walk64`, `sightline` and `onewall`,
+two of `every32`, that of `side32`, that of `sincos32c_fast`, that of `xmul64`, and the newest, that of `basic32`.
 
 ## Finite tables
 

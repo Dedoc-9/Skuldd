@@ -122,10 +122,10 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
   compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
-## Newer folders, from dxsqrt32 to xmul64
+## Newer folders, from dxsqrt32 to basic32
 
 The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt32cr`, `raise32`, `sf64`, `sf64f`,
-`sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall`, `every32`, `side32`, `sincos32c_fast` and `xmul64`.
+`sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall`, `every32`, `side32`, `sincos32c_fast`, `xmul64` and `basic32`.
 
 - **sincos32c and sincos32j rest on CRQ_CLEAR.** Their folders prove the rounding only if this finite check holds. A
   long gate, started by hand, proves it, and with it `SINCOS32_CR` without a condition; no CI run on a push does
@@ -162,6 +162,10 @@ The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt
   in radians, are other functions.
 - **xmul64 is about formulas**, copied by hand from the four texts of Ørlǫg, and not about these texts; and about the
   product of two Fix numbers only ([docs/engineering/XMUL64.md](../../docs/engineering/XMUL64.md)).
+- **basic32 is about steps written in Coq**, with no text in another language. Where the numbers that go in and the
+  answer are finite, it says that the rest of the operation is one more binary32 number, not how to compute it; for
+  times, divide and the root this leaves out very small numbers, below 2^-102 in size
+  ([docs/engineering/BASIC32.md](../../docs/engineering/BASIC32.md)).
 - More: their notes in `docs/engineering/`, and `BOUNDARIES.md`.
 
 ## Everything
@@ -182,9 +186,9 @@ The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt
   paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
   (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen folders
-  and for `walk64`, `sightline`, `onewall`, `every32`, `side32`, `sincos32c_fast` and `xmul64` had hashes that the
-  authors computed; the owner set the same values later. Of all folders, only `sincos32i` and `sincos32z` have passed
-  the minimal harness, which reads coqchk's whole summary; it was given the owner's own hashes.
+  and for `walk64`, `sightline`, `onewall`, `every32`, `side32`, `sincos32c_fast`, `xmul64` and `basic32` had hashes
+  that the authors computed; the owner set the same values later. Of all folders, only `sincos32i` and `sincos32z` have
+  passed the minimal harness, which reads coqchk's whole summary; it was given the owner's own hashes.
 - **No statement speaks of a compiler, a processor or an exception flag, and only those of `sf64c` and `mulhi128` say
   what a program's text gives**, by meanings of C, Rust, Python and Ørlǫg that the authors wrote down in Coq. What that
   leaves to trust: [README.md](../../README.md), under What is trusted.

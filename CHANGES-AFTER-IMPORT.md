@@ -5432,3 +5432,42 @@ GitHub's runners have. That a text or a processor does what the steps do is not 
 | `kernel/coq/basic32/plants/Closed_guard.v` | 6becf07b93d7e0c8bfb9daf592ff2bc7282a44c545413baefc93d713e0adec1c |
 | `kernel/coq/basic32/plants/Closed_other_statement.v` | 71cb9dd7c5e87d03c89a03f0e87068f01b75f2288c73c8d4a9341a0be6ad3d1b |
 | `kernel/coq/basic32/plants/make_plants.py` | 89340d0150c7e0e972f42cf76fb5473c3644396ba79bcd55af7031fc8ef33c2e |
+
+## The rows of `basic32` (2026-12-31)
+
+Under the owner's rulings SV-31 (a) and SV-36 (a), adopted by the owner's representation.
+
+- `README.md`, `THEOREMS.md` (ten successor rows for statements of `sf64` among them), `BOUNDARIES.md` (three new rows,
+  B190 to B192), `docs/GUARANTEES-LEDGER.md`, `docs/paper/SYSTEM-GUARANTEES.md`, `kernel/notes/LIMITATIONS.md`,
+  `AGENTS.md`: the folder and its nearest earlier work;
+- `kernel/coq/ANCHORS.md`: one row; `kernel/coq/PLANT-REASONS.tsv`: what the gate prints for each of the 42 planted
+  copies, and why each is refused; `tools/ci/tests/`: the predictions for the inventory and for the log check on a tree
+  with this folder;
+- `docs/engineering/MATHKERNEL-LINUX-CI.md`: no CI run has judged the folder yet;
+- the new statement file has no file of plain examples yet (the next section adds one), and `kernel/records/examples/`
+  says so.
+
+`THEOREMS.md`, `BOUNDARIES.md`, `ANCHORS.md`, `PLANT-REASONS.tsv` and the files of `tools/ci/tests/` are judge files.
+
+| New file | sha256 |
+|---|---|
+| `tools/ci/tests/PREDICTIONS-check_gate_log-repo-26.txt` | f93a697f12da0cd8630423732f2364447dd92c772062e5972e2fcce1e56da39b |
+| `tools/ci/tests/PREDICTIONS-inventory-47.txt` | a150e43c1ea7e81006f409d60df3bb7927cdc5c58ee16db45fd67b9f4ea239f8 |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `AGENTS.md` | 2ec78cb26f760191714fcbc3e175755c97ad66fb679bbd3faa3f2700d5871eaf | 7ad69fb32fc2113b0172e9a73c56d2e4b0d1c41700f513c5e7f095d56adf2998 |
+| `BOUNDARIES.md` | bef6a64a40414b6abcec0b7d14fc00bdb40121260854bd79d41afa87fac323b0 | 819a6d7f91a14af8d29d95d0d76f3b1945560cbbf97c85659fa9ab365888c9b7 |
+| `README.md` | 05703e7922d066a1b92b45c1e731c97559598d92bb860536d0195a5e5f9ffd41 | f9554ca58feb6cb5847fe9c12500cccd59e10871a8c498c099853e0f898ab544 |
+| `THEOREMS.md` | 35e5bb6997ff12f789ce26052c21b1da174e5d3938d6cb42c7e606bafc6f577e | 385cab0403ed678bd2162bc5160ab4f4e51360f0f25683208f9682a9dd3da1fd |
+| `docs/GUARANTEES-LEDGER.md` | 14a19cfc7589eec3be0b731b8af1865c871c50ad53e5b882fcfe4dacb886275d | fe8c328a24566864ef12a0a5c33e82d668fa5851367cb5da58bbb1f90b6faef3 |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | 1f5c53714274c63be4486d99e7b350c2e51f5fcd5b39d977c9a3fa5a1ae81b97 | 414afe5b7dc1dfa1f936035f4fca2132f37abc3ac289610d1b7a3cd6bc9e7b37 |
+| `docs/paper/SYSTEM-GUARANTEES.md` | 611fe8cae2a954fb665f73696ef829d8c36f3815e281227df6072c37796e91a4 | 20b1e034226b70a7da2a8b70d9c679bc24ef55db61a59821227fa4294905db6b |
+| `kernel/coq/ANCHORS.md` | 8e20413db49057894f9743270e5830de22600cc32d00e9005455e7d0e63ed2a0 | 5ddad0653eb83d543973eb0151557721ba9b9d33f22122c6d7c4fc8817d117f6 |
+| `kernel/coq/PLANT-REASONS.tsv` | 13e55b27ebd47e2c290a10ddd777a6e913a5c4ee16b2f16af35c186c6a33eb93 | 9fa631b4ae101915c0861ac9f7baedaa3c29d0d096ff874abac4604ac653bda9 |
+| `kernel/notes/LIMITATIONS.md` | 9dea1f44fe019b827e0e1ecee471a4f3f75c9d1d1b2bd3d4f30e3c3100e41fca | 3a24ec701a8cf8957956b0b5e74c774309b6762012823ed11ccba1a36f1a7be0 |
+| `kernel/records/examples/EXAMPLES.md` | 34e003412c16dc0a5e661702463ee37634dfef15465aef4970a2f42aa454bebd | 33f0ccb253d1a7171fa5e5e96e504b0b564ff045af9838e7cbc1e23f2d663ab5 |
+| `kernel/records/examples/SHA256.txt` | 8a4e817361ff972b458bdc40eae850aa1bb60d215b97fbc85c9d674de469408e | 1be1cfc217deaf75508bfff030a00f738a6f1c5363c615a4c59a4cb689c93b3d |
+| `kernel/records/examples/plants.json` | 1a97bb8f67335db7ebdf2b8924c6c042adce92395fb0e493127b94e0c9373712 | 6e8824b96eea55c0ff48a69930eb3909a62ff27c7807e52430d78c54c8edee5b |
+| `tools/ci/tests/test_check_gate_log.py` | 64a9dec825bb6a35c8518094a5e3ac1ee57eb749a125ab63bc43943e137c0fdc | d0807a5732eeb4eb233348e601dff891e48782ba6851db22f1727fcef16d717b |
+| `tools/ci/tests/test_inventory.py` | 36f1d7ee4371658cd0652a6155953581b3c950d1c24eddc7105d0592e0eeefdd | bb8456e54026480e22cd0dfeba60595bb82411c04473fd60015cd6de4fdbe3d7 |

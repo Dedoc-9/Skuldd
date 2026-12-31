@@ -15,21 +15,19 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 `docs/engineering/RSQRT32CR.md`, `docs/engineering/RAISE32.md`, `docs/engineering/SF64.md`,
 `docs/engineering/MULHI128.md`, `docs/engineering/WALK64.md`, `docs/engineering/SIGHTLINE.md`,
 `docs/engineering/EVERY32.md`, `docs/engineering/SIDE32.md`, `docs/engineering/SINCOS32C-FAST.md`,
-`docs/engineering/XMUL64.md`, `docs/engineering/RAYLINE7.md`, `kernel/records/rayline7/README.md`,
-`docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`, `kernel/longgate/sincos32c/README.md`,
-`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` (not yet the note of 2026-12-24 beside it, whose measurements have no
-row here), `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
-`docs/USING-CRQL.md`,
-`demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
-`demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `demo/sincos32c/` (its comments),
-`kernel/records/examples/EXAMPLES.md`,
-`kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
-`kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`,
-`kernel/coq/PLANT-REASONS.tsv`, and the comments of `.github/workflows/`). One row stands for one
-stop of one claim, or of a group of claims that share it. As THEOREMS.md says, the imported documents of `orlog/` and
-`verdandi/` and the comments inside frozen files keep their own words: their claims have no rows here, except where
-Skuldd's own documents cite them. Sentences graded ARGUED or DESIGNED that claim no result (the paper's section 6)
-have no rows.
+`docs/engineering/XMUL64.md`, `docs/engineering/BASIC32.md`, `docs/engineering/RAYLINE7.md`,
+`kernel/records/rayline7/README.md`, `docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`,
+`kernel/longgate/sincos32c/README.md`, `kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` (not yet the note of 2026-12-24
+beside it, whose measurements have no row here), `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`,
+`kernel/records/INDEX.md`, `docs/USING-CRQL.md`, `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/`
+(its comments), `demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `demo/sincos32c/` (its
+comments), `kernel/records/examples/EXAMPLES.md`, `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header,
+`kernel/records/bits32/TRANSCRIPTION.md`, `kernel/hardening/plants/PLANT-LABELS.md`,
+`kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`, `kernel/coq/PLANT-REASONS.tsv`, and the comments of
+`.github/workflows/`). One row stands for one stop of one claim, or of a group of claims that share it. As THEOREMS.md
+says, the imported documents of `orlog/` and `verdandi/` and the comments inside frozen files keep their own words:
+their claims have no rows here, except where Skuldd's own documents cite them. Sentences graded ARGUED or DESIGNED that
+claim no result (the paper's section 6) have no rows.
 
 **How a row reads.** Each row has seven fields:
 
@@ -1264,7 +1262,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   and B148)
 - Kind: trust
 - Covers beyond: the printed ends, read from the gate jobs of two public CI runs, 51614447978 for hypot32c's ten and
-  50431905892 for the other 349 of the first 33 folders; those of the thirteen folders since are of gate runs on the
+  50431905892 for the other 349 of the first 33 folders; those of the fourteen folders since are of gate runs on the
   authors' host; 340 of the 349 are in the run 50015149627 too, and are equal there once the random name of the gate's
   folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of its plants
   (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family from the
@@ -1799,8 +1797,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Coq function is row B144's
 
 ### B152 The plain examples of the statements
-- Claim: from 40 of the 55 statement files of the proved table, with the definitions that each imports, and not from its
-  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other fifteen have no example of their
+- Claim: from 40 of the 56 statement files of the proved table, with the definitions that each imports, and not from its
+  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other sixteen have no example of their
   own yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is
   changed in one of the ways that the record's list of plants names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
@@ -2326,5 +2324,43 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Covers beyond: the folder's gate finds no axiom, rechecks every module with coqchk and refuses 22 planted copies
   (MEASURED on 2026-12-31, one console kept outside this tree, sha256
   e5a67b10cfcfa3e15c841da7d913c0a08abf47b0265c0d9e93683bbff4d47493)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B190 BASIC32: from the steps to a text, a compiler and a processor
+- Claim: `basic32.BASIC32_Statement.BASIC32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/BASIC32.md`
+- Stop: the statement is about whole-number steps written in Coq, those of `kernel/coq/sf64` and `kernel/coq/sf64f` at
+  32 bits; no statement of this folder names a C, HLSL, Rust or Python text that takes them, and none says that a
+  processor's own operation gives these 32 bits
+- Kind: layer
+- Covers beyond: none in this tree
+- Grade: NOT_MEASURED
+- Proof again: later: a printed text for the comparison and one for plus are drafted outside this tree, not proved
+
+### B191 BASIC32: what is said of the rest, and the readings
+- Claim: `basic32.BASIC32_Statement.BASIC32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/engineering/BASIC32.md`
+- Stop: `BA_PAIR` says that a finite binary32 number exists which is the rest of an operation, not that only one pattern
+  will do, and not how it is computed; it says so where the numbers that go in and the answer are finite, which leaves
+  out a divisor that is zero or infinite and the root of a number below zero; and for times, divide and the root only
+  where the product, the first number or the number under the root is zero or at least 2^-102 in size; that the
+  operations are those of IEEE 754, and that 7FC00000 is a NaN that the standard allows here, is a reading
+- Kind: input class
+- Covers beyond: that the border is high enough is proved; that it cannot be lower is worked out in whole numbers, not
+  in Coq (`docs/engineering/BASIC32.md`): for the root it cannot be lower, because the last number below 2^-102 leaves a
+  rest that is no binary32 number; for times and divide a border of 2^-103 would be too low
+- Grade: MEASURED, ARGUED
+- Proof again: later: the rest computed by a few steps on 64 bits, with no border, is stated outside this tree, not
+  proved
+
+### B192 BASIC32: trust in Coq and the image
+- Claim: `basic32.BASIC32_Statement.BASIC32`, implied by its proof on four axioms
+- Claimed in: `THEOREMS.md`, `docs/engineering/BASIC32.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), the four axioms (row B002) and the image the gate ran in (row B003)
+- Kind: trust
+- Covers beyond: the folder's gate rechecks every module with coqchk and refuses 42 planted copies (MEASURED on
+  2026-12-31, one console kept outside this tree, sha256
+  fa3aa82fc439640b8d2e7388003d78139380977fa9f2f9123ca29069283d0eb2)
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
