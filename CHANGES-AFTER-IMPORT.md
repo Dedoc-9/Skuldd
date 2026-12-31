@@ -5359,3 +5359,76 @@ fbade95f have since judged it, and the page cites them. No statement, proof, fre
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | a57faa8ac9d49b41dab7de655571892561cc86326b6247df66c7c7dc7b62beef | 1f5c53714274c63be4486d99e7b350c2e51f5fcd5b39d977c9a3fa5a1ae81b97 |
+
+## The folder `basic32` (2026-12-31)
+
+Under the owner's rulings SV-31 (a) and SV-36 (a), adopted by the owner's representation. The owner computed the
+statement's sha256 before its proof was written; the equations of `BA_PAIR` had been proved before in scratch, for
+real numbers without an upper limit, as its header says.
+
+- `BASIC32_Statement.v`: the statement; `Ops.v`, `Cores.v`, `Arith.v`, `Bits.v`, `Rest.v`, `BASIC32_Proof.v`,
+  `Closed.v`, `Identity.v`: the proof, on the four axioms, over `sf64`, `sf64f` and `every32`, which do not change;
+- the gate's configuration, the freeze lists and 42 planted copies;
+- `docs/engineering/BASIC32.md`: what is proved, what it does not show, and earlier work.
+
+What ran, on one host: the folder's gate with `--recheck` held 699 of 699 (MEASURED), with the small stack that
+GitHub's runners have. That a text or a processor does what the steps do is not said.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/BASIC32.md` | 23737e377c067e7828e8fca270b28927dedd4faf7f68887c55f3d4a2c181add1 |
+| `kernel/coq/basic32/Arith.v` | 380971eec36b8fd8c6af7bc2f7df82296535940cb5683f8e1657726ae56d13ba |
+| `kernel/coq/basic32/BASIC32_Proof.v` | c56836772c0278d614964a7c2e4f04da6d225a7364947ffc5eb7518b93bbacc9 |
+| `kernel/coq/basic32/BASIC32_Statement.v` | ec54226d0ea40002f77fdf93c93aefac2aeed160c42a288ef0796bd12496473c |
+| `kernel/coq/basic32/Bits.v` | 19ff83900e565ad127919ac5a46b97fb43273d07ce67bca293c53be89f77bb96 |
+| `kernel/coq/basic32/Closed.v` | ebac53f913742b54208f23904c39887454b4762c695970bc90b324696ec08847 |
+| `kernel/coq/basic32/Cores.v` | 48947198e0354771e158f0d009be19196057160b5a20ae3dccd0b5abdb97e38f |
+| `kernel/coq/basic32/FROZEN.txt` | 78b7decf3640d72e2e2964259d8952c17aad5191b08e631f7e804684e4ee0018 |
+| `kernel/coq/basic32/FROZEN4.txt` | c696606de58156a48ed1f80320643a2115109b51f5d211601c906a1412c92fbd |
+| `kernel/coq/basic32/Identity.v` | 3be4e9b79e051d01b25c4d1f25d32b488b07d1c3592970ac27b71427d2c06d14 |
+| `kernel/coq/basic32/Ops.v` | d18b4780dedd34100e2c5f4f1c41bc2bdf04201ab576a4e16e57ce3ef6b8120e |
+| `kernel/coq/basic32/Rest.v` | 9da9a79705cb2d407bc3882867f8ea36230f560a3e705d93c11b854028d22a4c |
+| `kernel/coq/basic32/gate.json` | 7147b354b78344f6bf35d0f7ce755d3c8d15e5c1d081ade2dd45255f7483fe91 |
+| `kernel/coq/basic32/plants/Arith_axiom_divide.v` | a4f67556b40ba2e577f77791424a7f7d3a5ab6457c9f0e46d3c1ad6782d0efe8 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_compare_2_means_before.v` | 558dc7d43a76dd94c79e0a2af356deb60fc2e4234aa14c293d445370a0c0a032 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_compare_before_means_at_most.v` | 09752fdfbdb6f9045471e2eb28a2dded8cbf56b4a088649cb64c539614fd4548 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_compare_never_3.v` | b9faad36bb89e0e843b924828a3887a3343fe3048b302fee2e73336abc0543e3 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_compare_two_like_infinities_are_not_level.v` | 90d0c97044707a4e0a0560a06c775a881797f9e4622289b4b5aee142eabfc187 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_divide_a_number_by_infinity_is_always_0.v` | 7577a8c097d42a29fb1ab075bb3d11977874d5d091970de71d43650f7be4e8f1 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_divide_a_zero_by_a_zero_is_infinity.v` | 311a6725d213f3ea56c4eede341cbd4124a20184e93dd89532943959e3f1e8f6 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_divide_infinity_by_infinity_is_infinity.v` | 868b01188695133623758cbd2c4806fdbc6955de5d7e96ecae50ba352dddf1b4 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_divide_right_for_the_divisor_zero_too.v` | e952b9d4aa34ffe30006396d47fc97e5953f0e520cec985a9ac375dc24c2f477 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_minus_sign_of_a_zero_as_for_plus.v` | 619ad34a069dd7557fdd3d55cb21aaf616701837e065db037ac5aab510a49117 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_minus_sign_of_the_infinity_taken_away.v` | 290e99a23093186466066c385c2e50432b613898d4fdc95e6ca7e49ccbc4adce |
+| `kernel/coq/basic32/plants/BASIC32_Statement_minus_two_infinities_the_other_way_round.v` | bc2374f1cdf8247655e99c4fa08a4d781fbd045d98af516d102ab5ed6cb2d578 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_plus_a_nan_gives_infinity.v` | 19430773ea9f34b00f771c2ed1fcd413ab86781c76f41602978234a1260bd027 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_plus_infinity_and_a_number_gives_the_number.v` | e34591d4bd407c4949586d9b64927d85fe8d8d4015f1eb797edd2c9cc8412fd1 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_plus_sign_of_a_zero_by_or.v` | 4cd6619b527bdb593d4ecef317f8dcfaf9257d08ae6e45617bde2e8a84e84bd5 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_plus_two_infinities_the_other_way_round.v` | 79c0834d05273eef1ffe136aa0d594e07cc3346013657e58613733fba80c1722 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_rest_divide_times_the_wrong_number.v` | b2bf0177b2ac8470d7dc88c3930dc3047c3074ab8d90e76b6f2e3dc7b9543a7b |
+| `kernel/coq/basic32/plants/BASIC32_Statement_rest_plus_without_a_finite_answer.v` | a86deeafae184cb2a4a339effcc0121869a07ee8208993ac342748a09c4ed932 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_rest_the_border_at_2_103.v` | 4a733028e1437ba58fd3904cb961f386f56d4578963cf3bee55a22be7115b636 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_rest_times_without_a_border.v` | 91cc6b298e1fd5461b16ce8661c77f4fc4044dca980398adecf35bd4607987d4 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_root_minus_infinity_gives_infinity.v` | bbf5d3bf0a7c1dd08ea4f510f51d4c447a2eccfa6bf88ee546ebd4c3b8389316 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_root_right_below_zero_too.v` | 96aa921010b20f9ce2160c98d21ce6a79093d68a0418ebc048195da3e4fc0abf |
+| `kernel/coq/basic32/plants/BASIC32_Statement_sign_the_constant_one_higher.v` | 911c1ac1009f606e76ba0a02d99dd28a8a25969bee21cf975398e2348cf9ad73 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_sign_the_constant_one_lower.v` | 906aeef1c0a3060d205b20621d3872de306a671ecfc500589ebf3c3d9457f296 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_sign_the_number_keeps_its_sign.v` | 8e93873bc56424eecbb96ed5666ad7cd6c368b221a2cb9b4f8cb3ac415fb8ef4 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_size_the_constant_one_higher.v` | de1b58753c977367cd3f98810c9f509c1de4e8013fe67efd83351d497cb479e6 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_size_the_constant_one_lower.v` | a0d184e93c806f2a6c4c59946a73b4f381e1427c154218561db374705fdc45d3 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_size_the_number_as_it_is.v` | 031739f03f34652bfd04778f8a6ce35d8adc26f5ca2fcd12ea0185bab85d8097 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_steps_minus_runs_the_steps_of_plus.v` | 90606eaf1ffed4a18011b961bd0d037d0929c872fce39997232c18eadee3c2f6 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_steps_the_size_runs_the_steps_of_the_sign.v` | e4488165890ac1b54690a9f7eeb5bdd002a2cef7f92380acba1489765efeb12e |
+| `kernel/coq/basic32/plants/BASIC32_Statement_there_and_back_a_nan_too.v` | ae8ff7a3bba8b2bcd5b6d21f7af7d887c10338d5b8ee2c8167152d88963ad984 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_times_infinity_times_one_is_a_nan.v` | 8d66fab9a33283a59a4a1dfc2b6f4ae874efc5c47371df68cfd20edf202473de |
+| `kernel/coq/basic32/plants/BASIC32_Statement_times_the_sign_turned.v` | 7b438badad62fb1440c10e4933e611ece41bf0c315a766dee74644232361b5c3 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_to_32_bits_infinity_gives_a_nan.v` | f41ba296b6d294bc73aa2ffae90431197e9119c5713ecbbfb42f40ad0840993e |
+| `kernel/coq/basic32/plants/BASIC32_Statement_to_32_bits_the_sign_turned.v` | a889506a45a55a7981844170cfeb48b451d6da046ac3248260e6bb6915a7f05a |
+| `kernel/coq/basic32/plants/BASIC32_Statement_to_64_bits_another_nan.v` | e668703240c88940462289189c91485b61583ac45107b1b2d476b0e0c85ff65a |
+| `kernel/coq/basic32/plants/BASIC32_Statement_to_64_bits_infinity_one_lower.v` | dd25f8a78eec7631cd718dc3aaf19eb1a9af19f5f9fa20843e5cdd9a769ca683 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_to_64_bits_minus_infinity_one_higher.v` | 8a2fd1e0f7aa2e8910d701c9bfd3abe9c39ebe037ce0daac9510a74f4c1a21d9 |
+| `kernel/coq/basic32/plants/BASIC32_Statement_widths_64_bits_fit_in_32.v` | 4076bb6bd9d5667e3a9834fb1830e924301a1bbcf5e7515512dc106f6a53c1c9 |
+| `kernel/coq/basic32/plants/Bits_admitted_compare.v` | 7fe7681f1a0e852554395fda4c5be766e8eb176920402ddaed4265182bfe4e78 |
+| `kernel/coq/basic32/plants/Closed_guard.v` | 6becf07b93d7e0c8bfb9daf592ff2bc7282a44c545413baefc93d713e0adec1c |
+| `kernel/coq/basic32/plants/Closed_other_statement.v` | 71cb9dd7c5e87d03c89a03f0e87068f01b75f2288c73c8d4a9341a0be6ad3d1b |
+| `kernel/coq/basic32/plants/make_plants.py` | 89340d0150c7e0e972f42cf76fb5473c3644396ba79bcd55af7031fc8ef33c2e |
