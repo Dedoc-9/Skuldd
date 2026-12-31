@@ -5225,3 +5225,18 @@ Under the owner's rulings SV-25 (a) and SV-26 (a).
 | `kernel/records/examples/plants.json` | bb7f3ba0c17a59be4a020454798f692105cae15fa9e14ba985bb5edcb59e55c5 | adf22b1d099b4d7d433560b6e7b98a5775d4ef6e06fecd9759363288ac794f16 |
 | `tools/ci/tests/test_check_gate_log.py` | 19eefbe993041e97d88479491da2757fc0eb8a1ce4a9804b53a23d5b33ae5760 | 1ec95b28b95d33242bba331e469e52e8c894e14b8d146478687b144d14b0c952 |
 | `tools/ci/tests/test_inventory.py` | 3ad16a50f0936072d1f2d289de59db2670557cb2b738419133a6fbeb772a5943 | 79cb7860c4b236c777ef23f9508176f9a5c0aaa551a501a2affe110747ebd72d |
+
+## 2026-12-31: CI's list holds the three libraries of `every32`
+
+Under the owner's ruling SV-28 (a), adopted by the owner's representation. This commit adds to
+`kernel/coq/EXPECTED-CI-LIBRARIES.txt` the three libraries that the job Gate every32 of the first CI runs logged and
+the list did not hold, `Coq.Lists.ListDec`, `Coq.Logic.FinFun` and `Coq.Sorting.Permutation`, each where sorted order
+puts it, with a dated line in the file's head that names their source; the map's row B186 now says where the three
+lines come from, and row B003 names it; and a dated note and the count stand in
+`docs/engineering/MATHKERNEL-LINUX-CI.md`. No statement, proof, freeze list or script changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 79a83cbf7911a6d85e8c73e10fd498b86260aba9270621734b2e14420cc222a3 | b96e97181ad5812885e87ccbf0826bb911ec2b303e099025eb3c420f823d588d |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | c7c19d0fcf63af943eb41e86b9159a153558c75ecc2cdab94684282db3659868 | a16a05f9420d93bcd8b8d7f8a19640037e42087ce76c23b0cab5189859637dc7 |
+| `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | a8ff9d53cb4d25b2b86814fc450972b6a856581d76e51f62f0e555756884060a | 66e8af311a5be417babd760c783bc335ae7969a9c0b9fec8b863d76d3ef834bd |

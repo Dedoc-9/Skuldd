@@ -103,8 +103,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Kind: trust
 - Covers beyond: a gate run with `--recheck` rechecks with coqchk every outside library that the folder's proofs load,
   each named by the sha256 of its file (MEASURED, for example `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`);
-  in CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078, B118 and
-  B170); the Linux CI, a second build of the same releases, runs every folder's gate on every push and pull request,
+  in CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078, B118, B170 and
+  B186); the Linux CI, a second build of the same releases, runs every folder's gate on every push and pull request,
   unless GitHub skips the run, an earlier job fails or a newer push stops it, and
   `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the folders for which none is cited (MEASURED);
   no second Coq release has run any gate (NOT_MEASURED)
@@ -2274,15 +2274,19 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
 
-### B186 EVERY32 and DOT32: three libraries without a hash from CI yet
+### B186 EVERY32 and DOT32: three libraries, each pinned from two CI runs of one commit
 - Claim: `every32.EVERY32_Statement.EVERY32`, `every32.DOT32_Statement.DOT32`
 - Claimed in: `THEOREMS.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
-- Stop: the closure of `every32` holds three libraries of Coq that `kernel/coq/EXPECTED-CI-LIBRARIES.txt` does not name:
-  Sorting.Permutation, Logic.FinFun and Lists.ListDec; until their lines are there, the check of the gate's log refuses
-  the job of `every32`
+- Stop: the closure of `every32` holds three libraries of Coq, Lists.ListDec, Logic.FinFun and Sorting.Permutation,
+  whose lines in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` come from two runs of one commit on one image, not from four
+  image builds that agreed, as 309 others do
 - Kind: trust
-- Covers beyond: the local gate run rechecked the three with coqchk, each clean (MEASURED, the console of `every32` that
-  row B185 names, sha256 df1f9a1dd3de1ee576db14b6ff443812d1be105c0571c94d7fb699d9adfd2a25), under
-  the local image's hashes, which are others; no CI run has logged them (NOT_MEASURED)
+- Covers beyond: the local gate run rechecked the three with coqchk, each clean (MEASURED, the console of `every32`
+  that row B185 names, sha256 df1f9a1dd3de1ee576db14b6ff443812d1be105c0571c94d7fb699d9adfd2a25), under the local
+  image's hashes, which are others; the lines are the hashes that the job Gate every32 logged, each checked there with
+  coqchk and equal in both runs (MEASURED, runs 52852670877 and 52852681743 of commit 633e6a7c, saved job logs sha256
+  10efff3a2743641924ccd87457281c8370e06ed9ded78368cd89bd82175a33dc and
+  1251bfe0cb1f44c32cc599fcba823ea76e4d1f1b1ccf118e9c90e297e093f13b; ruling SV-28 (a)); no other commit's run has
+  logged them (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: a library is rechecked and pinned by its hash, not proved

@@ -181,6 +181,18 @@ libraries; `BOUNDARIES.md`, row B170), so that row no longer refuses the two job
 `tools/ci/check_gate_log.py` and a run of it on one Windows host on the saved logs; no CI run has judged them since:
 NOT MEASURED).
 
+Note of 2026-12-31 on `every32`: in the branch run 52852670877 of pull request #28 and in the pull request's own run
+52852681743, both of commit 633e6a7c, the gates of `every32` (611 of 611 rows), `side32` (651 of 651) and
+`sincos32c_fast` (138 of 138) held (MEASURED, read in the jobs' logs). The gate-log check of `every32` failed one row
+of 16, "every library logged is expected, with the expected hash", for three libraries that the list did not hold,
+`Coq.Lists.ListDec`, `Coq.Logic.FinFun` and `Coq.Sorting.Permutation`, as the first text of the pull request said it
+would. In each run 53 of 55 jobs succeeded; the two others were Gate every32, for that row, and the verdict over all
+jobs, which asks that every other job succeeded. The commit's four runs of `integrity.yml` and `drift.yml` succeeded
+(52852670838, 52852681670, 52852670858 and 52852681711). Ruling SV-28 (a) added the three hashes that those jobs
+logged, equal in both runs, to `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (321 libraries; `BOUNDARIES.md`, row B186), so
+that row no longer refuses the job (ARGUED from `tools/ci/check_gate_log.py` and a run of it on one Windows host on
+the saved logs; no CI run has judged them since: NOT MEASURED).
+
 </details>
 
 ## What has run on GitHub
@@ -436,7 +448,7 @@ Each script's header says in full what it checks and what a pass does not show.
   `<NAME> GATE4 HELD: n of n` (`GATE5` in the `noaxiom` tier). **CI confirms 0**: the closure row says
   `0 from the log, N checked in this run`, and the console holds exactly N library lines, each `exit 0 clean`, so no
   library is believed from an earlier run's log. **Compatibility**: each library's sha256 equals its line in
-  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (318 libraries: 309 recorded from four CI image builds that agreed, each of
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (321 libraries: 309 recorded from four CI image builds that agreed, each of
   the others from one build; the file's head names the runs), every difference listed. The identity row reports as
   many axioms as the folder's expected list (`kernel/coq/gate/expected-pa-<tier>.txt`) holds. **Completeness**: every
   file of the folder's `gate.json`, `Identity` included, is a module of the gate's `Closure.out`, except the modules a
