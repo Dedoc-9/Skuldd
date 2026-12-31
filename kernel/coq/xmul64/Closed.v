@@ -1,0 +1,6 @@
+(* Closed.v: the theorem against the statement. Written by the assistant (Claude Opus 5.6), 2026-12-31. *)
+From MKF.xmul64 Require Import XMUL64_Statement.
+From MKF.xmul64 Require XMUL64_Proof.
+
+Theorem xmul64_holds : XMUL64.
+Proof. exact XMUL64_Proof.xmul64_ok. Qed.

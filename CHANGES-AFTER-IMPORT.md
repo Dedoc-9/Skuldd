@@ -5264,3 +5264,50 @@ No word changes.
 | File | sha256 before | sha256 after |
 |---|---|---|
 | `README.md` | 590f745dfcc618c61fff31e95bff14fc25111c00908777e79051810c096d7b70 | f957e2ef3b1f4b21065a2dee8ee2f8fcd088e87426a534213bcd0665dcfc44bb |
+
+## The folder `xmul64` (2026-12-31)
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation. The statement was final under SV-29 (a),
+before its proof.
+
+- `XMUL64_Statement.v`: the owner computed its sha256 before the proof was written; `XMUL64_Proof.v`, `Closed.v`,
+  `Identity.v`: the proof, on no axiom, over the word contract of `walk64`, which does not change;
+- the gate's configuration, the freeze lists and 22 planted copies;
+- `docs/engineering/XMUL64.md`: what is proved, what it does not show, and earlier work.
+
+What ran, on one host: the folder's gate with `--recheck` held 96 of 96 (MEASURED), with the small stack that GitHub's
+runners have. That Ørlǫg's four texts do what the formulas do is read, not proved.
+
+| New file | sha256 |
+|---|---|
+| `docs/engineering/XMUL64.md` | 44f517e1b8664963f8a3851ad8711c0f6408716d778ffbcb4ed8f1a294f8f281 |
+| `kernel/coq/xmul64/Closed.v` | bc75d36c30dd133a32bc86385793cb61e6d058f840e07263b3fad0804985a6bc |
+| `kernel/coq/xmul64/FROZEN.txt` | 15cfc9e52bd72333de8b2dfe716df7723cb7532ea9ed6c416d1a82d3bf414a6b |
+| `kernel/coq/xmul64/FROZEN5.txt` | ffbd1298bb10eb863418bdaa8edac0790b280005bf7a308fafd038546377b7d4 |
+| `kernel/coq/xmul64/Identity.v` | 5ef0560d2acf286b4210df565d2b44b4420fa025871945e03e902f25d9cf1b6c |
+| `kernel/coq/xmul64/XMUL64_Proof.v` | 91b7880d7011e44ae387d7040bd90086ad74cd322cd9aaccb67820c47a3298af |
+| `kernel/coq/xmul64/XMUL64_Statement.v` | 364459a686054c8e3796865f320c7db18c7bf76bfb2d968428b635773dbd3ffe |
+| `kernel/coq/xmul64/gate.json` | 41e323efbd602402f29ac87450f9068e736ebc2a8f6171ad4c10bed0a9f57349 |
+| `kernel/coq/xmul64/plants/Closed_guard.v` | 349917696cb7df0fdf23e7f082680a0ae00836c09184d9ede37485c508431946 |
+| `kernel/coq/xmul64/plants/Closed_other_statement.v` | 6768a9fbea9d9edcee7b0ddae8b6359fd6e58a86cb80b0a3129375cf9ce8a7a9 |
+| `kernel/coq/xmul64/plants/XMUL64_Proof_admitted_refused.v` | 2cd14ee72c441d6a4471f28b080e81cb5d19f6ce72fa1e01562738757c1aca2e |
+| `kernel/coq/xmul64/plants/XMUL64_Proof_axiom_program.v` | 473127af6271d5c948602b0bdaf83ff37566d25709d3c7522d4a49c4bfaf016e |
+| `kernel/coq/xmul64/plants/XMUL64_Proof_no_carry_lemma.v` | b001b085fb646e7b01edba8fb4d4bf7e4c5f706280a0c42899dddb5bd6f43e43 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_c_carry_lost.v` | 82869ea4bc01115295371bd2df4da9db1481ec26ea465555db0c6687e078ec9c |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_c_middle_bit_lost.v` | 0b2950dd9c8493e96c7b0912c7b7cad201f86b72fb2b050e0f9db2316bc55402 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_c_refuses_lowest.v` | 05cc147e4ad7849839eba766a19808ea0a1e3d864d339de090560e0974fe163a |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_carry_turned.v` | 64937d4e058f0c5bed90f48822ab577bfdc5abf66050c3f9e07f960fd620d885 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_factor_below_zero.v` | 8da0cf3c720a9a450be3c55410a81f175be270dce290d3b64721fa66242ad64e |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_half_is_one.v` | 4c5ecd677c762071b51cf1ddf683a78976dd1e44f06c717b87de91c96782a021 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_lower_border_refused.v` | 2162ef4691d6d8b865c9bc2775407cb321c9fa24b509d2a577804f4b285c2ec7 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_never_half_a_step.v` | f25ec9c7b5e1b2be1e5971e8ba2261e34b6db2b2537964a0f7484a02d05afc2b |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_python_sign.v` | 635d88ba30a2f426d80d51a3a1d87c14f8b99efe1cf58b359d1b1de893f1cff5 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_reference_not_reduced.v` | fb00fe7758399d592be120b81a1b2cf9c2b4150445428688a36d562da3c2f787 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_refused_not_cleared.v` | 9c8db462806ca226ed52ae3d2396574181f34c409849355048abc3c4614f82ee |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_rust_tie_to_odd.v` | 17e60caba83378f3031561eed9878ecd9394ee68835cd75144fdd944a04b9cc5 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_tie_either_side.v` | 5617eb9c4b87ec9e36d3e541c83edd68e49e74f86d859bd9a1efc34af798f4b0 |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_tie_goes_up.v` | 7833d918edfaf11fe63a1a2a6ce459196ba6c79f98dc9ac89dd1ad7e8c0f689d |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_two_to_63_fits.v` | 8038303964a6888dd939d1b5fe1f87fcd8ac9ea3eb1a18050ad72220f624ea7b |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_upper_border_accepted.v` | ead4404146fccf514de195c11c5ca086b3dc8473901be6596d391e489d37a7cc |
+| `kernel/coq/xmul64/plants/XMUL64_Statement_wrong_half.v` | 3bace39ab2a336c7b3e3a20f4db60b14bd2740c554624f4d7057fc4fb41bebcc |
+| `kernel/coq/xmul64/plants/make_plants.py` | e327335390c14079605a8df6dc9eae6a455da9194ef6567e821132e68da258e0 |
