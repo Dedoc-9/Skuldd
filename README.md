@@ -75,51 +75,51 @@ file is the claim.
 
 | Folder | Statement file | Status |
 |---|---|---|
-| `f32` | [`F32_Statement.v`](kernel/coq/f32/F32_Statement.v) | approved as stated<br>faithful (a lemma) |
-| `p32` | [`P32_Statement.v`](kernel/coq/p32/P32_Statement.v) | approved as stated<br>`narrow` correct; the others faithful, and correct by `sqrt32cr`, `rsqrt32cr`; for `hypot32` use `hypot32c` |
-| `p32r` | [`P32R_Statement.v`](kernel/coq/p32r/P32R_Statement.v) | approved as stated<br>no new word: where the results of `p32` are finite |
-| `exp32` | [`EXP32_Statement.v`](kernel/coq/exp32/EXP32_Statement.v) | approved as stated<br>faithful; for the nearest number, from about -103.97 up, use `exp32d` of `raise32` |
-| `exp32r` | [`RANGE_Statement.v`](kernel/coq/exp32r/RANGE_Statement.v) | approved as stated<br>no new word: where exp and the result of `exp32` stay in range |
-| `ieee64` | [`IEEE64_Statement.v`](kernel/coq/ieee64/IEEE64_Statement.v) | approved as stated<br>no new word: IEEE operations give the same values |
-| `sin32` | [`SIN32_Statement.v`](kernel/coq/sin32/SIN32_Statement.v) | approved as stated<br>faithful; for the nearest number use `sin32c` of `raise32` |
-| `cos32` | [`COS32_Statement.v`](kernel/coq/cos32/COS32_Statement.v) | approved as stated<br>faithful; for the nearest number use `cos32c` of `raise32` |
-| `log32` | [`LOG32_Statement.v`](kernel/coq/log32/LOG32_Statement.v) | approved as stated<br>faithful; for the nearest number use `log32c` of `raise32` |
-| `sincos32` | [`SINCOS32_Statement.v`](kernel/coq/sincos32/SINCOS32_Statement.v) | approved as stated<br>faithful, and exact where 4x is a whole number; for the nearest number use `sincos32c` |
-| `compose` | [`COMPOSE_Statement.v`](kernel/coq/compose/COMPOSE_Statement.v) | approved as stated<br>`narrow` correct; the others faithful |
-| `sincos32i` | [`SINCOS32_IEEE_Statement.v`](kernel/coq/sincos32i/SINCOS32_IEEE_Statement.v) (`SINCOS32_IEEE`) | approved as stated<br>no new word: IEEE operations give the same values |
-| `sincos32z` | [`SINCOS32_IEEE_Zero_Statement.v`](kernel/coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v) (`SINCOS32_IEEE_ZERO`) | approved as stated<br>no new word: signs of zero, infinities and NaN |
-| `sincos32n` | [`SINCOS32_NONZERO_Statement.v`](kernel/coq/sincos32n/SINCOS32_NONZERO_Statement.v) | approved as stated<br>no new word: a zero comes out only where the true value is zero |
-| `exp32a` | [`EXP32_ADJ_Statement.v`](kernel/coq/exp32a/EXP32_ADJ_Statement.v) | approved as stated<br>no result: the first input past the range |
-| `floor32` | [`FLOOR32_Statement.v`](kernel/coq/floor32/FLOOR32_Statement.v) | approved as stated<br>exact |
-| `ceil32` | [`CEIL32_Statement.v`](kernel/coq/ceil32/CEIL32_Statement.v) | approved as stated<br>exact |
-| `rti32` | [`RTI32_Statement.v`](kernel/coq/rti32/RTI32_Statement.v) | approved as stated<br>exact |
-| `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | approved as stated<br>no new word: how the results of `floor32` and `ceil32` are ordered and related |
-| `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | approved as stated<br>exact, all 32 bits, on every pattern that is not a NaN |
-| `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | approved as stated<br>no new word: the C text of `floor32` and `ceil32`, beside their own two statements |
-| `dxsqrt32` | [`DXSQRT32_Statement.v`](kernel/coq/dxsqrt32/DXSQRT32_Statement.v) | candidate<br>correct on every positive finite pattern but zero; a fixed answer on every other |
-| `sqrt32cr` | [`SQRT32CR_Statement.v`](kernel/coq/sqrt32cr/SQRT32CR_Statement.v) | candidate<br>correct |
-| `sincos32c` | [`SINCOS32_CR_Statement.v`](kernel/coq/sincos32c/SINCOS32_CR_Statement.v) (`SINCOS32_CR_OF_CLEAR`), [`CRQ_NoWrap_Statement.v`](kernel/coq/sincos32c/CRQ_NoWrap_Statement.v), [`CRQL_Limb_Statement.v`](kernel/coq/sincos32c/CRQL_Limb_Statement.v), [`CRQ_Value_Statement.v`](kernel/coq/sincos32c/CRQ_Value_Statement.v) | candidate<br>correct; its one condition, CRQ_CLEAR, is proved in [the long gate](kernel/longgate/sincos32c/README.md) |
-| `sincos32j` | [`SINCOS32_CR_Joined_Statement.v`](kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v) (`SINCOS32_CR_JOINED_OF_CLEAR`) | candidate<br>correct; its one condition, CRQ_CLEAR, is proved in [the long gate](kernel/longgate/sincos32c/README.md) |
-| `hypot32c` | [`HYPOT32C_Statement.v`](kernel/coq/hypot32c/HYPOT32C_Statement.v) (`HYPOT32C_CR`) | candidate<br>correct, every two inputs |
-| `rsqrt32cr` | [`RSQRT32CR_Statement.v`](kernel/coq/rsqrt32cr/RSQRT32CR_Statement.v) (`RSQRT32_CR`) | candidate<br>correct |
-| `raise32` | [`RAISE32_Statement.v`](kernel/coq/raise32/RAISE32_Statement.v) (`RAISE32`, over the functions of `Steps.v`) | candidate<br>faithful, and correct where the true value is clear of a halfway point (that every input is clear is measured, for the smallest inputs argued, and not proved) |
-| `sf64` | [`SFW_Statement.v`](kernel/coq/sf64/SFW_Statement.v), [`SFW_Join_Statement.v`](kernel/coq/sf64/SFW_Join_Statement.v), [`SFS_Statement.v`](kernel/coq/sf64/SFS_Statement.v), [`SFM_Statement.v`](kernel/coq/sf64/SFM_Statement.v), [`SFQ_Statement.v`](kernel/coq/sf64/SFQ_Statement.v) | candidate<br>correct, every pattern (64-bit numbers) |
-| `sf64f` | [`SFC_Statement.v`](kernel/coq/sf64f/SFC_Statement.v) | candidate<br>no new word: whole-number steps give the same results |
-| `sf64c` | [`SFX_IEEE_Statement.v`](kernel/coq/sf64c/SFX_IEEE_Statement.v) (`SFX_PRINTED`, `SFX_IEEE`), [`SFX_Statement.v`](kernel/coq/sf64c/SFX_Statement.v) (`SFX_ALL`) | candidate<br>correct, by a meaning of C written down in the folder: one printed C text for the steps of `sf64` |
-| `rayline7` | [`RAYLINE7_Statement.v`](kernel/coq/rayline7/RAYLINE7_Statement.v) | candidate<br>no result: a theorem about tables of rays |
-| `rayline7s` | [`RAYLINE7S_Statement.v`](kernel/coq/rayline7s/RAYLINE7S_Statement.v) | candidate<br>no result: a theorem about tables of rays |
-| `rayline7w` | [`RL7_CODE_Statement.v`](kernel/coq/rayline7w/RL7_CODE_Statement.v) (`RL7_CODE`) | candidate<br>exact |
-| `cubicsign` | [`CUBICSIGN_Statement.v`](kernel/coq/cubicsign/CUBICSIGN_Statement.v) | candidate<br>exact |
-| `cubesum7` | [`CUBESUM7_Statement.v`](kernel/coq/cubesum7/CUBESUM7_Statement.v) | candidate<br>no result: a theorem about whole numbers |
-| `cubicclass` | [`CUBICCLASS_Statement.v`](kernel/coq/cubicclass/CUBICCLASS_Statement.v) | candidate<br>exact |
-| `cubicacf` | [`CUBICACF_Statement.v`](kernel/coq/cubicacf/CUBICACF_Statement.v) | candidate<br>exact |
-| `mulhi128` | [`MULHI128_Statement.v`](kernel/coq/mulhi128/MULHI128_Statement.v) (`MULHI128`), [`PC_Mulhi_Statement.v`](kernel/coq/mulhi128/PC_Mulhi_Statement.v) (two parts of it) | candidate<br>exact |
-| `walk64` | [`WALK64_Statement.v`](kernel/coq/walk64/WALK64_Statement.v) (`WALK64`), with [`PC_W64_Contract.v`](kernel/coq/walk64/PC_W64_Contract.v) | candidate<br>exact |
-| `sightline` | [`SIGHTLINE_Statement.v`](kernel/coq/sightline/SIGHTLINE_Statement.v) (`SIGHTLINE`) | candidate<br>exact |
-| `onewall` | [`ONEWALL_Statement.v`](kernel/coq/onewall/ONEWALL_Statement.v) (`ONEWALL`) | candidate<br>exact where one of its two answers is given |
-| `every32` | [`EVERY32_Statement.v`](kernel/coq/every32/EVERY32_Statement.v) (`EVERY32`, over the texts of `EV_Model.v`), [`DOT32_Statement.v`](kernel/coq/every32/DOT32_Statement.v) (`DOT32`, over `DOT_Model.v`) | candidate<br>on every pattern: floor and ceiling exact; `sqrt32`, `rsqrt32` and `hypot32c` correct; exp, ln, and sine and cosine in radians faithful, and correct where the true value is clear of a halfway point (that every input is clear is measured, for the smallest inputs argued, and not proved); the dot product correct |
-| `side32` | [`SIDE32_Statement.v`](kernel/coq/side32/SIDE32_Statement.v) (`SIDE32`, over the texts of `SD_Model.v`) | candidate<br>no new word: beside the answers of `every32`, whether each is exact, too low or too high; for exp, ln, sine and cosine where the true value is apart from the answer (that it is so at every input is measured, not proved) |
-| `sincos32c_fast` | [`CRQF_Fast_Statement.v`](kernel/coq/sincos32c_fast/CRQF_Fast_Statement.v) (`CRQF_FAST`) | candidate<br>no new word: a faster text gives the same bits as the kernel of `sincos32c` |
+| `f32` | [`F32_Statement.v`](kernel/coq/f32/F32_Statement.v) | approved as stated<hr><span>faithful (a lemma)</span> |
+| `p32` | [`P32_Statement.v`](kernel/coq/p32/P32_Statement.v) | approved as stated<hr><span>`narrow` correct; the others faithful, and correct by `sqrt32cr`, `rsqrt32cr`; for `hypot32` use `hypot32c`</span> |
+| `p32r` | [`P32R_Statement.v`](kernel/coq/p32r/P32R_Statement.v) | approved as stated<hr><span>no new word: where the results of `p32` are finite</span> |
+| `exp32` | [`EXP32_Statement.v`](kernel/coq/exp32/EXP32_Statement.v) | approved as stated<hr><span>faithful; for the nearest number, from about -103.97 up, use `exp32d` of `raise32`</span> |
+| `exp32r` | [`RANGE_Statement.v`](kernel/coq/exp32r/RANGE_Statement.v) | approved as stated<hr><span>no new word: where exp and the result of `exp32` stay in range</span> |
+| `ieee64` | [`IEEE64_Statement.v`](kernel/coq/ieee64/IEEE64_Statement.v) | approved as stated<hr><span>no new word: IEEE operations give the same values</span> |
+| `sin32` | [`SIN32_Statement.v`](kernel/coq/sin32/SIN32_Statement.v) | approved as stated<hr><span>faithful; for the nearest number use `sin32c` of `raise32`</span> |
+| `cos32` | [`COS32_Statement.v`](kernel/coq/cos32/COS32_Statement.v) | approved as stated<hr><span>faithful; for the nearest number use `cos32c` of `raise32`</span> |
+| `log32` | [`LOG32_Statement.v`](kernel/coq/log32/LOG32_Statement.v) | approved as stated<hr><span>faithful; for the nearest number use `log32c` of `raise32`</span> |
+| `sincos32` | [`SINCOS32_Statement.v`](kernel/coq/sincos32/SINCOS32_Statement.v) | approved as stated<hr><span>faithful, and exact where 4x is a whole number; for the nearest number use `sincos32c`</span> |
+| `compose` | [`COMPOSE_Statement.v`](kernel/coq/compose/COMPOSE_Statement.v) | approved as stated<hr><span>`narrow` correct; the others faithful</span> |
+| `sincos32i` | [`SINCOS32_IEEE_Statement.v`](kernel/coq/sincos32i/SINCOS32_IEEE_Statement.v) (`SINCOS32_IEEE`) | approved as stated<hr><span>no new word: IEEE operations give the same values</span> |
+| `sincos32z` | [`SINCOS32_IEEE_Zero_Statement.v`](kernel/coq/sincos32z/SINCOS32_IEEE_Zero_Statement.v) (`SINCOS32_IEEE_ZERO`) | approved as stated<hr><span>no new word: signs of zero, infinities and NaN</span> |
+| `sincos32n` | [`SINCOS32_NONZERO_Statement.v`](kernel/coq/sincos32n/SINCOS32_NONZERO_Statement.v) | approved as stated<hr><span>no new word: a zero comes out only where the true value is zero</span> |
+| `exp32a` | [`EXP32_ADJ_Statement.v`](kernel/coq/exp32a/EXP32_ADJ_Statement.v) | approved as stated<hr><span>no result: the first input past the range</span> |
+| `floor32` | [`FLOOR32_Statement.v`](kernel/coq/floor32/FLOOR32_Statement.v) | approved as stated<hr><span>exact</span> |
+| `ceil32` | [`CEIL32_Statement.v`](kernel/coq/ceil32/CEIL32_Statement.v) | approved as stated<hr><span>exact</span> |
+| `rti32` | [`RTI32_Statement.v`](kernel/coq/rti32/RTI32_Statement.v) | approved as stated<hr><span>exact</span> |
+| `order32` | [`ORDER32_Statement.v`](kernel/coq/order32/ORDER32_Statement.v) | approved as stated<hr><span>no new word: how the results of `floor32` and `ceil32` are ordered and related</span> |
+| `bits32` | [`BITS32_Statement.v`](kernel/coq/bits32/BITS32_Statement.v) | approved as stated<hr><span>exact, all 32 bits, on every pattern that is not a NaN</span> |
+| `fclink` | [`FCLINK_Statement.v`](kernel/coq/fclink/FCLINK_Statement.v) | approved as stated<hr><span>no new word: the C text of `floor32` and `ceil32`, beside their own two statements</span> |
+| `dxsqrt32` | [`DXSQRT32_Statement.v`](kernel/coq/dxsqrt32/DXSQRT32_Statement.v) | candidate<hr><span>correct on every positive finite pattern but zero; a fixed answer on every other</span> |
+| `sqrt32cr` | [`SQRT32CR_Statement.v`](kernel/coq/sqrt32cr/SQRT32CR_Statement.v) | candidate<hr><span>correct</span> |
+| `sincos32c` | [`SINCOS32_CR_Statement.v`](kernel/coq/sincos32c/SINCOS32_CR_Statement.v) (`SINCOS32_CR_OF_CLEAR`), [`CRQ_NoWrap_Statement.v`](kernel/coq/sincos32c/CRQ_NoWrap_Statement.v), [`CRQL_Limb_Statement.v`](kernel/coq/sincos32c/CRQL_Limb_Statement.v), [`CRQ_Value_Statement.v`](kernel/coq/sincos32c/CRQ_Value_Statement.v) | candidate<hr><span>correct; its one condition, CRQ_CLEAR, is proved in [the long gate](kernel/longgate/sincos32c/README.md)</span> |
+| `sincos32j` | [`SINCOS32_CR_Joined_Statement.v`](kernel/coq/sincos32j/SINCOS32_CR_Joined_Statement.v) (`SINCOS32_CR_JOINED_OF_CLEAR`) | candidate<hr><span>correct; its one condition, CRQ_CLEAR, is proved in [the long gate](kernel/longgate/sincos32c/README.md)</span> |
+| `hypot32c` | [`HYPOT32C_Statement.v`](kernel/coq/hypot32c/HYPOT32C_Statement.v) (`HYPOT32C_CR`) | candidate<hr><span>correct, every two inputs</span> |
+| `rsqrt32cr` | [`RSQRT32CR_Statement.v`](kernel/coq/rsqrt32cr/RSQRT32CR_Statement.v) (`RSQRT32_CR`) | candidate<hr><span>correct</span> |
+| `raise32` | [`RAISE32_Statement.v`](kernel/coq/raise32/RAISE32_Statement.v) (`RAISE32`, over the functions of `Steps.v`) | candidate<hr><span>faithful, and correct where the true value is clear of a halfway point (that every input is clear is measured, for the smallest inputs argued, and not proved)</span> |
+| `sf64` | [`SFW_Statement.v`](kernel/coq/sf64/SFW_Statement.v), [`SFW_Join_Statement.v`](kernel/coq/sf64/SFW_Join_Statement.v), [`SFS_Statement.v`](kernel/coq/sf64/SFS_Statement.v), [`SFM_Statement.v`](kernel/coq/sf64/SFM_Statement.v), [`SFQ_Statement.v`](kernel/coq/sf64/SFQ_Statement.v) | candidate<hr><span>correct, every pattern (64-bit numbers)</span> |
+| `sf64f` | [`SFC_Statement.v`](kernel/coq/sf64f/SFC_Statement.v) | candidate<hr><span>no new word: whole-number steps give the same results</span> |
+| `sf64c` | [`SFX_IEEE_Statement.v`](kernel/coq/sf64c/SFX_IEEE_Statement.v) (`SFX_PRINTED`, `SFX_IEEE`), [`SFX_Statement.v`](kernel/coq/sf64c/SFX_Statement.v) (`SFX_ALL`) | candidate<hr><span>correct, by a meaning of C written down in the folder: one printed C text for the steps of `sf64`</span> |
+| `rayline7` | [`RAYLINE7_Statement.v`](kernel/coq/rayline7/RAYLINE7_Statement.v) | candidate<hr><span>no result: a theorem about tables of rays</span> |
+| `rayline7s` | [`RAYLINE7S_Statement.v`](kernel/coq/rayline7s/RAYLINE7S_Statement.v) | candidate<hr><span>no result: a theorem about tables of rays</span> |
+| `rayline7w` | [`RL7_CODE_Statement.v`](kernel/coq/rayline7w/RL7_CODE_Statement.v) (`RL7_CODE`) | candidate<hr><span>exact</span> |
+| `cubicsign` | [`CUBICSIGN_Statement.v`](kernel/coq/cubicsign/CUBICSIGN_Statement.v) | candidate<hr><span>exact</span> |
+| `cubesum7` | [`CUBESUM7_Statement.v`](kernel/coq/cubesum7/CUBESUM7_Statement.v) | candidate<hr><span>no result: a theorem about whole numbers</span> |
+| `cubicclass` | [`CUBICCLASS_Statement.v`](kernel/coq/cubicclass/CUBICCLASS_Statement.v) | candidate<hr><span>exact</span> |
+| `cubicacf` | [`CUBICACF_Statement.v`](kernel/coq/cubicacf/CUBICACF_Statement.v) | candidate<hr><span>exact</span> |
+| `mulhi128` | [`MULHI128_Statement.v`](kernel/coq/mulhi128/MULHI128_Statement.v) (`MULHI128`), [`PC_Mulhi_Statement.v`](kernel/coq/mulhi128/PC_Mulhi_Statement.v) (two parts of it) | candidate<hr><span>exact</span> |
+| `walk64` | [`WALK64_Statement.v`](kernel/coq/walk64/WALK64_Statement.v) (`WALK64`), with [`PC_W64_Contract.v`](kernel/coq/walk64/PC_W64_Contract.v) | candidate<hr><span>exact</span> |
+| `sightline` | [`SIGHTLINE_Statement.v`](kernel/coq/sightline/SIGHTLINE_Statement.v) (`SIGHTLINE`) | candidate<hr><span>exact</span> |
+| `onewall` | [`ONEWALL_Statement.v`](kernel/coq/onewall/ONEWALL_Statement.v) (`ONEWALL`) | candidate<hr><span>exact where one of its two answers is given</span> |
+| `every32` | [`EVERY32_Statement.v`](kernel/coq/every32/EVERY32_Statement.v) (`EVERY32`, over the texts of `EV_Model.v`), [`DOT32_Statement.v`](kernel/coq/every32/DOT32_Statement.v) (`DOT32`, over `DOT_Model.v`) | candidate<hr><span>on every pattern: floor and ceiling exact; `sqrt32`, `rsqrt32` and `hypot32c` correct; exp, ln, and sine and cosine in radians faithful, and correct where the true value is clear of a halfway point (that every input is clear is measured, for the smallest inputs argued, and not proved); the dot product correct</span> |
+| `side32` | [`SIDE32_Statement.v`](kernel/coq/side32/SIDE32_Statement.v) (`SIDE32`, over the texts of `SD_Model.v`) | candidate<hr><span>no new word: beside the answers of `every32`, whether each is exact, too low or too high; for exp, ln, sine and cosine where the true value is apart from the answer (that it is so at every input is measured, not proved)</span> |
+| `sincos32c_fast` | [`CRQF_Fast_Statement.v`](kernel/coq/sincos32c_fast/CRQF_Fast_Statement.v) (`CRQF_FAST`) | candidate<hr><span>no new word: a faster text gives the same bits as the kernel of `sincos32c`</span> |
 
 <details>
 <summary>What each statement says, in words (a reading aid, not the claim)</summary>

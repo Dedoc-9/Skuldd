@@ -5253,3 +5253,14 @@ statement, proof, freeze list or script changes. `BOUNDARIES.md` is a judge file
 |---|---|---|
 | `BOUNDARIES.md` | b96e97181ad5812885e87ccbf0826bb911ec2b303e099025eb3c420f823d588d | 163d0f35d6d84e7dc715a540a5d863b560888c4bed86ab5200c5060ef8a7fa2b |
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | a16a05f9420d93bcd8b8d7f8a19640037e42087ce76c23b0cab5189859637dc7 | b08f4e1baa64e3e90d6f60b9ef3a2d9269ecb081ff4ad1dbb89cbbd841829af5 |
+
+## 2026-12-31: a line in the README's table of statement files
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation. In the 45 rows of the table under "Proved"
+the status of a statement and the words on what is proved of its results stand in one box; a line now stands between
+them (`<hr>` in place of `<br>`, and the words in a `<span>`, so that GitHub leaves the same gap above and below it).
+No word changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `README.md` | 590f745dfcc618c61fff31e95bff14fc25111c00908777e79051810c096d7b70 | f957e2ef3b1f4b21065a2dee8ee2f8fcd088e87426a534213bcd0665dcfc44bb |
