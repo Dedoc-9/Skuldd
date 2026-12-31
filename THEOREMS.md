@@ -238,9 +238,9 @@ Coq has also checked the following. None of it is a statement of the table above
 - `dx_mc_agree`, in `kernel/coq/dxsqrt32/DXSQRT32_ModelCheck.v`: on the 4,105 tuples stored in that file, the Coq model
   of the Direct3D square-root kernels gives the tuples' values. That the core header, compiled as C, printed those
   tuples is measured, not checked by Coq (`docs/GUARANTEES-LEDGER.md` section 2).
-- `kernel/records/examples/`: from 40 of the 56 statement files that the table above names, plain facts, such as the
+- `kernel/records/examples/`: from 42 of the 56 statement files that the table above names, plain facts, such as the
   computed square root of 2, derived from the statement and not from its proof (`EXAMPLES.md` there tells some of them
-  in words, and `plants.json` says why the other sixteen, and `mulhi128/PC_Mulhi_Statement.v`, have none). 656
+  in words, and `plants.json` says why the other fourteen, and `mulhi128/PC_Mulhi_Statement.v`, have none). 768
   facts; those of two statements hold only given CRQ_CLEAR, and four facts of RAISE32 only given RAISE32_CLEAR.
 - `CRQ_CLEAR_proved`: the finite check CRQ_CLEAR holds; and from it `SINCOS32_CR_proved`: the statement `SINCOS32_CR`
   of `sincos32c`, with no condition; both on the same four axioms. Only a run of the long gate compiles these proofs

@@ -5471,3 +5471,30 @@ Under the owner's rulings SV-31 (a) and SV-36 (a), adopted by the owner's repres
 | `kernel/records/examples/plants.json` | 1a97bb8f67335db7ebdf2b8924c6c042adce92395fb0e493127b94e0c9373712 | 6e8824b96eea55c0ff48a69930eb3909a62ff27c7807e52430d78c54c8edee5b |
 | `tools/ci/tests/test_check_gate_log.py` | 64a9dec825bb6a35c8518094a5e3ac1ee57eb749a125ab63bc43943e137c0fdc | d0807a5732eeb4eb233348e601dff891e48782ba6851db22f1727fcef16d717b |
 | `tools/ci/tests/test_inventory.py` | 36f1d7ee4371658cd0652a6155953581b3c950d1c24eddc7105d0592e0eeefdd | bb8456e54026480e22cd0dfeba60595bb82411c04473fd60015cd6de4fdbe3d7 |
+
+## Plain examples for `BASIC32` and `XMUL64` (2026-12-31)
+
+Under the owner's rulings SV-31 (a) and SV-36 (a), adopted by the owner's representation.
+
+- `kernel/records/examples/Ex_BASIC32.v`, `Ex_XMUL64.v`: facts about numbers that are written out, derived from the
+  statement alone, not from its proof; each line of the two statements is used by at least one fact;
+- `plants.json`: 24 wrong statements, two wrong numbers and two runs that hide the functions; `EXAMPLES.md`: the words
+  and the counts; `console-4.txt`: a whole run of the record's own check, on one host;
+- `tools/ci/EXAMPLES.txt`: the two files, which CI compiles again; `THEOREMS.md`, `BOUNDARIES.md`: the counts.
+
+`THEOREMS.md`, `BOUNDARIES.md` and `tools/ci/EXAMPLES.txt` are judge files.
+
+| New file | sha256 |
+|---|---|
+| `kernel/records/examples/Ex_BASIC32.v` | 0b8cd215dd812ec2e9f15f9cbd0e72b41d847ab3da54d6dc1e15158b2b2311ab |
+| `kernel/records/examples/Ex_XMUL64.v` | cfe59b286fd322ac14c1d120e5e4bd9df9920d95521a1f92024a139f54794f24 |
+| `kernel/records/examples/console-4.txt` | 3202ea0ff103d839e75111c52c5f07fe7d16ff854a5be28cc512814d6cc8ccfd |
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | 819a6d7f91a14af8d29d95d0d76f3b1945560cbbf97c85659fa9ab365888c9b7 | 9959cc1ae0f2324df26a3daf5b7c1032cb86a3842e73a70ea50f4438d3e9e07c |
+| `THEOREMS.md` | 385cab0403ed678bd2162bc5160ab4f4e51360f0f25683208f9682a9dd3da1fd | b63a322644e5e98e7a1ada2f31091ca9e497c9285f033e590b2b309bcfee33ed |
+| `kernel/records/examples/EXAMPLES.md` | 33f0ccb253d1a7171fa5e5e96e504b0b564ff045af9838e7cbc1e23f2d663ab5 | 84f47c98f519ea6685bf325f9a107112c5c5ca52865aec03562c2e26cc3be69d |
+| `kernel/records/examples/SHA256.txt` | 1be1cfc217deaf75508bfff030a00f738a6f1c5363c615a4c59a4cb689c93b3d | ccdf217af1f287da724e4749225fb67abcc42bc0e442a0e645844d3afdc6a2bb |
+| `kernel/records/examples/plants.json` | 6e8824b96eea55c0ff48a69930eb3909a62ff27c7807e52430d78c54c8edee5b | 77deda8dd590dec8fc49f306d7dcafebb438451cf146a91a0bc5d608f632834c |
+| `tools/ci/EXAMPLES.txt` | 2818b44076f4560e1e90e1b88b79abe469814e4dd4ecc34ac1af247490b1a5a9 | bd33f8d656e6ddf8b0ae31ec566997f0162d5e841836d6cde4c1cbdf29038382 |

@@ -1797,8 +1797,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Coq function is row B144's
 
 ### B152 The plain examples of the statements
-- Claim: from 40 of the 56 statement files of the proved table, with the definitions that each imports, and not from its
-  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other sixteen have no example of their
+- Claim: from 42 of the 56 statement files of the proved table, with the definitions that each imports, and not from its
+  proof, Coq derives the facts of its example file, 768 facts in 42 files; the other fourteen have no example of their
   own yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is
   changed in one of the ways that the record's list of plants names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
@@ -1808,12 +1808,12 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   (IEEE64, SINCOS32_IEEE, CRQ_NOWRAP, CRQL_LIMB) Coq also works out one of the two functions that the statement
   compares, and six files have no run that hides a function from Coq
 - Kind: input class
-- Covers beyond: the record's own check, with its planted faults, in one run on one host, 833 rows (MEASURED,
-  `kernel/records/examples/console-3.txt`, its plants in `kernel/records/examples/plants.json`; the consoles 1 and 2
+- Covers beyond: the record's own check, with its planted faults, in one run on one host, 989 rows (MEASURED,
+  `kernel/records/examples/console-4.txt`, its plants in `kernel/records/examples/plants.json`; the consoles 1 to 3
   beside it are earlier runs, without the newest files); the files compiled again with those of row B095, each held to
-  its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
-  `kernel/hardening/runs/check_examples-run5-console.txt`); the CI job that does this second check on every push held on
-  GitHub at 380d6489 and at 64ece824 with all 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); that
+  its claim and its axioms (MEASURED on the same host with 40 of the 42 files, 39 of 39 rows,
+  `kernel/hardening/runs/check_examples-run5-console.txt`); the CI job that does this second check on every push held
+  on GitHub at 380d6489 and at 64ece824 with 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); that
   these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's

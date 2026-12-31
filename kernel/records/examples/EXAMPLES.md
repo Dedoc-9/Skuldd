@@ -8,7 +8,7 @@ about program texts. Coq, a
 program that checks proofs, has accepted a proof of each (`THEOREMS.md` lists them).
 
 But a statement can be true and say nothing: "everyone in this room who is four metres tall speaks Latin". So each file
-`Ex_<NAME>.v` here takes one file of statements, never a proof, and lets Coq derive plain facts from it (seventeen files
+`Ex_<NAME>.v` here takes one file of statements, never a proof, and lets Coq derive plain facts from it (fifteen files
 of statements have none yet; `plants.json` says why). If the statement said nothing, the file would not compile. This
 page tells some of the facts in words.
 
@@ -63,6 +63,20 @@ only the other is hidden.
   0x40200000 (2.5) to 0x40000000 (2), the ceiling takes 0xBF000000 (-0.5) to 0x80000000 (-0).
 - **FCLINK** (`fclink`): the line of the language C that Coq prints for each of the two. Worked through step by step,
   the line for the floor gives 2 at 2.5. That a C compiler reads it in the same way is not shown.
+
+## Plus, minus, times, divide
+
+- **BASIC32** (`basic32`): plus, minus, times, divide, the square root, comparison, sign and size of 32-bit numbers,
+  and the steps to 64 bits and back, for every pattern that goes in. Where an answer is rounded, it is the 32-bit
+  number nearest to the exact one, or an infinity from 2^128 - 2^103 on in size. 2^24 + 1 lies halfway between 2^24
+  and 2^24 + 2 and gives 2^24, the one whose last bit is 0. 1 + -1 is +0 and -0 + -0 is -0; 0 / 0 and the root of -1
+  are NaN; 1 / -0 is minus infinity. What the rounding takes from a sum that stays finite is again a 32-bit number:
+  for 2^24 + 1 it is 1. For times, divide and the root the statement says what the rest is, and from which size on it
+  is proved to be such a number.
+- **XMUL64** (`xmul64`): the product of two numbers that count steps of 2^-32, as four formulas and as one program. All
+  give the nearest step, or a refusal where the product does not fit into 64 bits: 1.5 times 2.5 is 3.75, and 2^48 - 1
+  steps times 2^48 + 1 steps is refused. The formulas are copied by hand from the program texts; that the copies say the
+  same as the texts is not shown here.
 
 ## Square roots and lengths
 
@@ -149,9 +163,9 @@ SIN32 and COS32 take the angle in radians. All others take it in turns: 1 is a f
   texts in C, Rust, Python and Orlog. For 10^38 times 10^38 all five give 29387358770557187699218413430556141945. That a
   compiler or an interpreter reads a text in the same way is not shown.
 
-Seventeen more statement files have no examples of their own yet: seven about steps inside these results (those of
-`sf64`, `SFX_Statement.v` and `PC_Mulhi_Statement.v`), that of `sf64f`, those of `walk64`, `sightline` and `onewall`,
-two of `every32`, that of `side32`, that of `sincos32c_fast`, that of `xmul64`, and the newest, that of `basic32`.
+Fifteen more statement files have no examples of their own yet: seven about steps inside these results (those of `sf64`,
+`SFX_Statement.v` and `PC_Mulhi_Statement.v`), that of `sf64f`, those of `walk64`, `sightline` and `onewall`, two of
+`every32`, that of `side32`, and that of `sincos32c_fast`.
 
 ## Finite tables
 
@@ -189,6 +203,7 @@ python3 -B check_examples.py --docker skuldd-coq --jobs 6
 
 Whole runs took 9 to 20 minutes on one host (REPORTED: no file here gives the time). A run prints one row for each check
 and a last line, `EXAMPLES HELD` or `EXAMPLES FAILED`; the head of the script explains the rows and the files beside it.
-`console-3.txt` is a whole run with `--jobs 6 --why`: 656 facts, 833 rows (a 45, b 44, c 472, d 152, e 86, f 34), made
-in another image with the same versions; `console-2.txt` is one from before SFX_IEEE and MULHI128 came in,
-`console-1.txt` one from before RSQRT32CR and RAISE32. In the image built above the check has not been run yet.
+`console-4.txt` is a whole run with `--jobs 3 --why`: 768 facts, 989 rows (a 47, b 46, c 594, d 176, e 90, f 36), made
+in another image with the same versions; `console-3.txt` is one from before BASIC32 and XMUL64 came in, `console-2.txt`
+one from before SFX_IEEE and MULHI128, `console-1.txt` one from before RSQRT32CR and RAISE32. In the image built above
+the check has not been run yet.
