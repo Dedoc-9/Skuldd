@@ -122,10 +122,10 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
   compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
-## Newer folders, from dxsqrt32 to sincos32c_fast
+## Newer folders, from dxsqrt32 to xmul64
 
 The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt32cr`, `raise32`, `sf64`, `sf64f`,
-`sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall`, `every32`, `side32` and `sincos32c_fast`.
+`sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall`, `every32`, `side32`, `sincos32c_fast` and `xmul64`.
 
 - **sincos32c and sincos32j rest on CRQ_CLEAR.** Their folders prove the rounding only if this finite check holds. A
   long gate, started by hand, proves it, and with it `SINCOS32_CR` without a condition; no CI run on a push does
@@ -160,6 +160,8 @@ The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt
   nearest is the statement of sincos32c; that the copy follows the C text is read; its function for many inputs is not
   in the copy ([docs/engineering/SINCOS32C-FAST.md](../../docs/engineering/SINCOS32C-FAST.md)). `sin32c` and `cos32c`,
   in radians, are other functions.
+- **xmul64 is about formulas**, copied by hand from the four texts of Ørlǫg, and not about these texts; and about the
+  product of two Fix numbers only ([docs/engineering/XMUL64.md](../../docs/engineering/XMUL64.md)).
 - More: their notes in `docs/engineering/`, and `BOUNDARIES.md`.
 
 ## Everything
@@ -167,11 +169,11 @@ The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt
 - **Who wrote and read them.** Every statement was written, and every proof made and Coq's checks of it run, by AI
   assistants working for the owner. `README.md`, under Proved, says which statements the owner has read and approved as
   stated; `docs/GUARANTEES-LEDGER.md`, under Outside reading, says which ones a model outside the authors' family has
-  read. Of the noaxiom tier's statements only RL7_CODE and WALK64 had a reader besides the author: the first a model of
-  the same family, the second two models outside it. On 2026-12-30 agents of the same family compared the README's words
-  for every folder with its statement file, which tests the words and not the statements. No reading of a statement by a
-  human third party is on record, nor a secondary verification with acceptance by one, which would be useful further
-  support.
+  read. Of the noaxiom tier's statements only RL7_CODE, XMUL64 and WALK64 had a reader besides the author: the first two
+  a model of the same family, the third two models outside it. On 2026-12-30 agents of the same family compared the
+  README's words for every folder with its statement file, which tests the words and not the statements. No reading of a
+  statement by a human third party is on record, nor a secondary verification with acceptance by one, which would be
+  useful further support.
 - **One host for most measurements, one Coq release.** The authors ran each measurement on one host, most of them with
   one compiler. The Linux CI repeats some of them on GitHub's machines, with a second build of the same releases of Coq
   and Flocq: the folder gates, the examples, the floor32/ceil32 sweep, the floating-point guard, the C step of
@@ -180,10 +182,9 @@ The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt
   paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
   (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen folders
-  and for `walk64`, `sightline`, `onewall`, `every32`, `side32` and `sincos32c_fast` had hashes that the authors
-  computed; the owner set the same values later.
-  Of all folders, only `sincos32i` and `sincos32z` have passed the minimal harness, which reads coqchk's whole summary;
-  it was given the owner's own hashes.
+  and for `walk64`, `sightline`, `onewall`, `every32`, `side32`, `sincos32c_fast` and `xmul64` had hashes that the
+  authors computed; the owner set the same values later. Of all folders, only `sincos32i` and `sincos32z` have passed
+  the minimal harness, which reads coqchk's whole summary; it was given the owner's own hashes.
 - **No statement speaks of a compiler, a processor or an exception flag, and only those of `sf64c` and `mulhi128` say
   what a program's text gives**, by meanings of C, Rust, Python and Ørlǫg that the authors wrote down in Coq. What that
   leaves to trust: [README.md](../../README.md), under What is trusted.

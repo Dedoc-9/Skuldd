@@ -27,7 +27,8 @@
 # mulhi128, gated in the fifth form);
 # -repo-23.txt (also this mode only: the honest cases of walk64, gated in the fifth form, and of sightline and onewall,
 # gated in the fourth form, tier reals2);
-# -repo-24.txt (also this mode only: the honest cases of every32, side32 and sincos32c_fast, gated in the fourth form).
+# -repo-24.txt (also this mode only: the honest cases of every32, side32 and sincos32c_fast, gated in the fourth form);
+# -repo-25.txt (also this mode only: the honest cases of xmul64, gated in the fifth form).
 # For each gated folder
 # the test writes the console
 # gate4.py prints for a --recheck run that holds, in its exact form: the header with the sha256 of the tree's
@@ -115,7 +116,8 @@ PRED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-addendum1.txt'),
 # repo-21, the honest cases of raise32;
 # repo-22, the honest cases of sf64, sf64f, sf64c and mulhi128 (the last in the fifth gate form);
 # repo-23, the honest cases of walk64 (the fifth gate form), sightline and onewall (the fourth, tier reals2);
-# repo-24, the honest cases of every32, side32 and sincos32c_fast.
+# repo-24, the honest cases of every32, side32 and sincos32c_fast;
+# repo-25, the honest cases of xmul64 (the fifth gate form).
 PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-3.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-4.txt'),
@@ -138,7 +140,8 @@ PRED_REPO_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-2.txt')
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-21.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-22.txt'),
                      os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-23.txt'),
-                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-24.txt'))
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-24.txt'),
+                     os.path.join(HERE, 'PREDICTIONS-check_gate_log-repo-25.txt'))
 # Cases added later in the saved-log mode only: the honest cases of the folders gated after PRED_SAVED was frozen.
 PRED_SAVED_ADDENDA = (os.path.join(HERE, 'PREDICTIONS-check_gate_log-2.txt'),)
 EXPECTED = os.path.join(COQ, 'EXPECTED-CI-LIBRARIES.txt')

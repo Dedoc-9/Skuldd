@@ -213,7 +213,7 @@ above names.
 | 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
 | 52680722575 | 64ece824, head of pull request #27 | 2026-12-30 | 42 of 42 | `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
 | 52877933358 | 68dcad8a, head of pull request #28 | 2026-12-31 | 45 of 45 | `every32`, `side32`, `sincos32c_fast` |
-| none cited | | | | no folder |
+| none cited | | | | `xmul64` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`

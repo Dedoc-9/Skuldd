@@ -11,13 +11,13 @@ One repository holding three subsystems that were built apart and are meant to s
   arithmetic), a Coq model of two Direct3D square-root kernels on 32-bit words, models of 64-bit floating-point
   arithmetic in 32-bit whole numbers and of the high half of a 128-bit product, with program texts that Coq printed,
   models of nine functions and an exact dot product from 32-bit patterns to 32-bit patterns, a walker that divides only
-  when it is set up, and statements about finite structures and integers (the ray line over
-  F_7, cubic classes modulo primes, sums of two cubes modulo 7), and about straight lines between boxes in the plane.
-  Their statements are checked in Coq 8.20.1 (`kernel/coq`) in three tiers: flocq4,
-  with Flocq 4.2.1 and exactly four axioms of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`),
-  reals2, with exactly two of these four (the same kind of list and the same gate), and noaxiom, with no axiom
-  (`FROZEN5.txt`, `kernel/coq/gate/gate5.py`). A statement file's header says whether it was written before its proof,
-  where it says anything; this tree does not show the order. With them are the gates, plants and canaries that test them
+  when it is set up, the product of two of Ørlǫg's fixed-point numbers, and statements about finite structures and
+  integers (the ray line over F_7, cubic classes modulo primes, sums of two cubes modulo 7), and about straight lines
+  between boxes in the plane. Their statements are checked in Coq 8.20.1 (`kernel/coq`) in three tiers: flocq4, with
+  Flocq 4.2.1 and exactly four axioms of Coq's standard library (`FROZEN4.txt`, `kernel/coq/gate/gate4.py`), reals2,
+  with exactly two of these four (the same kind of list and the same gate), and noaxiom, with no axiom (`FROZEN5.txt`,
+  `kernel/coq/gate/gate5.py`). A statement file's header says whether it was written before its proof, where it says
+  anything; this tree does not show the order. With them are the gates, plants and canaries that test them
   (`kernel/coq/gate`, `kernel/hardening`). `kernel/evidence/` is withheld with the law draft; the exhaustive sweeps of
   kernel functions in this tree are Verðandi's records for sqrt32, rsqrt32 and exp32 (narrow was swept at five binary64
   values per finite binary32 number, except the values of magnitude at or above the largest binary32 number), under
