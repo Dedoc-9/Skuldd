@@ -1381,10 +1381,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
   re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
-  and at cc98e14c, and on the pin 88755ce at 64ece824 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the
-  present pin, 34edddc, it held on the authors' host (MEASURED on 2026-12-30, console sha256
-  3849b319947ebd3c900b8c0043c65490b7e63341db8c5b562aebae2b80fee242) and has not run on GitHub yet (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  and at cc98e14c, on the pin 88755ce at 64ece824, and on the present pin, 34edddc, at 68dcad8a (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
 
@@ -2286,7 +2285,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   image's hashes, which are others; the lines are the hashes that the job Gate every32 logged, each checked there with
   coqchk and equal in both runs (MEASURED, runs 52852670877 and 52852681743 of commit 633e6a7c, saved job logs sha256
   10efff3a2743641924ccd87457281c8370e06ed9ded78368cd89bd82175a33dc and
-  1251bfe0cb1f44c32cc599fcba823ea76e4d1f1b1ccf118e9c90e297e093f13b; ruling SV-28 (a)); no other commit's run has
-  logged them (NOT_MEASURED)
-- Grade: MEASURED, NOT_MEASURED
+  1251bfe0cb1f44c32cc599fcba823ea76e4d1f1b1ccf118e9c90e297e093f13b; ruling SV-28 (a)); at 68dcad8a, the
+  commit that added the lines, both runs logged the same hashes again (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`)
+- Grade: MEASURED
 - Proof again: never: a library is rechecked and pinned by its hash, not proved

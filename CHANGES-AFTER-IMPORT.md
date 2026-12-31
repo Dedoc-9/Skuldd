@@ -5240,3 +5240,16 @@ lines come from, and row B003 names it; and a dated note and the count stand in
 | `BOUNDARIES.md` | 79a83cbf7911a6d85e8c73e10fd498b86260aba9270621734b2e14420cc222a3 | b96e97181ad5812885e87ccbf0826bb911ec2b303e099025eb3c420f823d588d |
 | `docs/engineering/MATHKERNEL-LINUX-CI.md` | c7c19d0fcf63af943eb41e86b9159a153558c75ecc2cdab94684282db3659868 | a16a05f9420d93bcd8b8d7f8a19640037e42087ce76c23b0cab5189859637dc7 |
 | `kernel/coq/EXPECTED-CI-LIBRARIES.txt` | a8ff9d53cb4d25b2b86814fc450972b6a856581d76e51f62f0e555756884060a | 66e8af311a5be417babd760c783bc335ae7969a9c0b9fec8b863d76d3ef834bd |
+
+## 2026-12-31: what ran on GitHub with `every32`, `side32` and `sincos32c_fast`
+
+Under the owner's ruling SV-36 (a), adopted by the owner's representation. `BOUNDARIES.md` row B100 said that the
+drift check on the present pin of `orlog/`, 34edddc, had not run on GitHub yet, and row B186 that no commit but one
+had logged the three added libraries of Coq there. Both have since happened, in the runs of 68dcad8a;
+`docs/engineering/MATHKERNEL-LINUX-CI.md` now cites them, and its table names a run for the three folders. No
+statement, proof, freeze list or script changes. `BOUNDARIES.md` is a judge file.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `BOUNDARIES.md` | b96e97181ad5812885e87ccbf0826bb911ec2b303e099025eb3c420f823d588d | 163d0f35d6d84e7dc715a540a5d863b560888c4bed86ab5200c5060ef8a7fa2b |
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | a16a05f9420d93bcd8b8d7f8a19640037e42087ce76c23b0cab5189859637dc7 | b08f4e1baa64e3e90d6f60b9ef3a2d9269ecb081ff4ad1dbb89cbbd841829af5 |
