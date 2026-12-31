@@ -122,7 +122,10 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   to 999, on which the autocorrelation rests, end in computations run by Coq's virtual machine when the proof is
   compiled and checked again by coqchk, by the authors' statement without that machine (rows B001, B132 and B135).
 
-## Newer folders (dxsqrt32, sqrt32cr, sincos32c, sincos32j, hypot32c, rsqrt32cr, raise32, sf64, sf64f, sf64c, mulhi128, walk64, sightline, onewall)
+## Newer folders, from dxsqrt32 to sincos32c_fast
+
+The folders `dxsqrt32`, `sqrt32cr`, `sincos32c`, `sincos32j`, `hypot32c`, `rsqrt32cr`, `raise32`, `sf64`, `sf64f`,
+`sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall`, `every32`, `side32` and `sincos32c_fast`.
 
 - **sincos32c and sincos32j rest on CRQ_CLEAR.** Their folders prove the rounding only if this finite check holds. A
   long gate, started by hand, proves it, and with it `SINCOS32_CR` without a condition; no CI run on a push does
@@ -137,13 +140,26 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
   down. That a compiler keeps to that meaning is tested, not proved. No exception flag, no rounding mode but to nearest,
   one NaN ([docs/engineering/SF64.md](../../docs/engineering/SF64.md)).
 - **mulhi128 is one step of crql.h, not crql.h.** Its four printed texts are tied to one program, by meanings of the
-  four languages that its authors wrote down. No program of this tree uses them
-  ([docs/engineering/MULHI128.md](../../docs/engineering/MULHI128.md)).
+  four languages that its authors wrote down. Only the test of `demo/printed/` uses them in
+  this tree ([docs/engineering/MULHI128.md](../../docs/engineering/MULHI128.md)).
 - **hypot32c returns a binary64 value.** Its store to binary32 is not stated.
 - **walk64 is about formulas**, copied by hand from two Rust texts of Verðandi, and not about these texts
   ([docs/engineering/WALK64.md](../../docs/engineering/WALK64.md)).
 - **sightline and onewall are about the plane and about definitions in Coq**, not about a program, walls that end at a
   height, or time ([docs/engineering/SIGHTLINE.md](../../docs/engineering/SIGHTLINE.md)).
+- **every32 is about models on 32-bit whole numbers**, not about a program text in C or for a shader. It says what comes
+  out for every pattern; for exp, ln, sine and cosine the nearest number only where the value is clear, as raise32. No
+  exception flag, one NaN ([docs/engineering/EVERY32.md](../../docs/engineering/EVERY32.md)).
+- **Its dot product follows a C text, `dot32.h`, by reading.** It holds for at most 65,535 terms, all parts of a split
+  sum counted together, which the text cannot check. Nothing is said about threads that add to shared words. An infinity
+  among the inputs gives the NaN, not what IEEE 754 gives.
+- **side32 leaves the side open where the true value is not apart from the answer.** That it is apart at every input of
+  exp, ln, sine and cosine is measured outside this tree, not proved; the roots have no condition
+  ([docs/engineering/SIDE32.md](../../docs/engineering/SIDE32.md)).
+- **sincos32c_fast says that two texts agree**, for angles in turns: a Coq copy of `crqf_sincos` and crq. That crq is
+  nearest is the statement of sincos32c; that the copy follows the C text is read; its function for many inputs is not
+  in the copy ([docs/engineering/SINCOS32C-FAST.md](../../docs/engineering/SINCOS32C-FAST.md)). `sin32c` and `cos32c`,
+  in radians, are other functions.
 - More: their notes in `docs/engineering/`, and `BOUNDARIES.md`.
 
 ## Everything
@@ -159,11 +175,13 @@ What the kernel's statements, proofs and measurements do not give. A reader shou
 - **One host for most measurements, one Coq release.** The authors ran each measurement on one host, most of them with
   one compiler. The Linux CI repeats some of them on GitHub's machines, with a second build of the same releases of Coq
   and Flocq: the folder gates, the examples, the floor32/ceil32 sweep, the floating-point guard, the C step of
-  dxsqrt32's model check and the check of the page on crql.h (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that
-  held). Coq's known bugs, and what covers them: the paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
+  dxsqrt32's model check, the check of the page on crql.h and that of the printed texts
+  (`docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held). Coq's known bugs, and what covers them: the
+  paper's section 5.5 (`docs/paper/SYSTEM-GUARANTEES.md`).
 - **Whose anchor.** CI gives each folder's gate the sha256 of its freeze list as the owner computed it
   (`kernel/coq/ANCHORS.md`). The gate runs on the authors' host that `THEOREMS.md` names for the first thirteen folders
-  and for `walk64`, `sightline` and `onewall` had hashes that the authors computed; the owner set the same values later.
+  and for `walk64`, `sightline`, `onewall`, `every32`, `side32` and `sincos32c_fast` had hashes that the authors
+  computed; the owner set the same values later.
   Of all folders, only `sincos32i` and `sincos32z` have passed the minimal harness, which reads coqchk's whole summary;
   it was given the owner's own hashes.
 - **No statement speaks of a compiler, a processor or an exception flag, and only those of `sf64c` and `mulhi128` say

@@ -12,13 +12,17 @@ and `docs/GUARANTEES-LEDGER.md`; and the sentences of Skuldd's own documents tha
 (`README.md`, `AGENTS.md`, `PROVENANCE.md`, `CHANGES-AFTER-IMPORT.md`, `kernel/notes/LIMITATIONS.md`,
 `kernel/notes/FCLINK-TRUSTED-2026-11-22.md`, `kernel/notes/CORRECTIONS-2026-11-16.md`, the paper, the ledger,
 `docs/engineering/GPU-BIT-EXACTNESS.md`, `docs/engineering/DXSQRT32.md`, `docs/engineering/SQRT32CR.md`,
+`docs/engineering/RSQRT32CR.md`, `docs/engineering/RAISE32.md`, `docs/engineering/SF64.md`,
+`docs/engineering/MULHI128.md`, `docs/engineering/WALK64.md`, `docs/engineering/SIGHTLINE.md`,
+`docs/engineering/EVERY32.md`, `docs/engineering/SIDE32.md`, `docs/engineering/SINCOS32C-FAST.md`,
 `docs/engineering/RAYLINE7.md`, `kernel/records/rayline7/README.md`,
 `docs/engineering/SINCOS32C.md`, `docs/engineering/HYPOT32C.md`, `kernel/longgate/sincos32c/README.md`,
-`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md`,
-`docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
+`kernel/coq/sincos32c/NOTE-crql-2026-12-07.md` (not yet the note of 2026-12-24 beside it, whose measurements have no
+row here), `docs/engineering/MATHKERNEL-LINUX-CI.md`, `kernel/runtime/README.md`, `kernel/records/INDEX.md`,
 `docs/USING-CRQL.md`,
 `demo/dxsqrt32/` (its comments and hash lists), `demo/dxsincos32c/` (its comments),
-`demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `kernel/records/examples/EXAMPLES.md`,
+`demo/nearest/` (its page and its program's text), `demo/printed/` (its page), `demo/sincos32c/` (its comments),
+`kernel/records/examples/EXAMPLES.md`,
 `kernel/records/dxsqrt32/TOOLCHAIN.txt`'s header, `kernel/records/bits32/TRANSCRIPTION.md`,
 `kernel/hardening/plants/PLANT-LABELS.md`, `kernel/hardening/big106/BIG106-NOTE-2026-11-17.md`,
 `kernel/coq/PLANT-REASONS.tsv`, and the comments of `.github/workflows/`). One row stands for one
@@ -99,8 +103,8 @@ sentences, coverage is the authors' reading. A row changes only in a push that c
 - Kind: trust
 - Covers beyond: a gate run with `--recheck` rechecks with coqchk every outside library that the folder's proofs load,
   each named by the sha256 of its file (MEASURED, for example `verdandi/mathkernel/F32/f32/gate4-run1-console.txt`);
-  in CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078, B118 and
-  B170); the Linux CI, a second build of the same releases, runs every folder's gate on every push and pull request,
+  in CI each library's sha256 must equal its line of `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (rows B078, B118, B170 and
+  B186); the Linux CI, a second build of the same releases, runs every folder's gate on every push and pull request,
   unless GitHub skips the run, an earlier job fails or a newer push stops it, and
   `docs/engineering/MATHKERNEL-LINUX-CI.md` lists runs that held, and the folders for which none is cited (MEASURED);
   no second Coq release has run any gate (NOT_MEASURED)
@@ -1260,7 +1264,7 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   and B148)
 - Kind: trust
 - Covers beyond: the printed ends, read from the gate jobs of two public CI runs, 51614447978 for hypot32c's ten and
-  50431905892 for the other 349 of the first 33 folders; those of the nine folders since are of gate runs on the
+  50431905892 for the other 349 of the first 33 folders; those of the twelve folders since are of gate runs on the
   authors' host; 340 of the 349 are in the run 50015149627 too, and are equal there once the random name of the gate's
   folder is written as * (MEASURED, `kernel/coq/PLANT-REASONS.tsv`); the check, seen to fail on each of its plants
   (MEASURED, `tools/ci/tests/test_check_gate_log.py`); the reasons, written by agents of one model family from the
@@ -1377,10 +1381,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Skuldd's side, none ahead on the original's (MEASURED, `tools/ci/drift.py`, console sha256
   d434e85d495a2cd08c935be58807700d97b8537fe4269e68406de3e6923375b9); that measurement is of that pin, and the
   re-pins since are the dated notes in `PROVENANCE.md`; on the pin d1cf4aa the drift check held on GitHub at adb87cec
-  and at cc98e14c (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the present pin, 88755ce, it held on the
-  computer on which this change was made (MEASURED, console sha256
-  e0d730a5c5127fc4271fc6a9b8653bf04c174f2591e94d1275b4844d73f94484, not in this tree) and has not run on GitHub yet
-  (NOT_MEASURED)
+  and at cc98e14c, and on the pin 88755ce at 64ece824 (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); on the
+  present pin, 34edddc, it held on the authors' host (MEASURED on 2026-12-30, console sha256
+  3849b319947ebd3c900b8c0043c65490b7e63341db8c5b562aebae2b80fee242) and has not run on GitHub yet (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: equality with a moving original is measured, not proved; `.github/workflows/drift.yml`
   measures it again on every push and weekly
@@ -1797,10 +1800,10 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   Coq function is row B144's
 
 ### B152 The plain examples of the statements
-- Claim: from 40 of the 50 statement files of the proved table, with the definitions that each imports, and not from its
-  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other ten have no example of their own
-  yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is changed
-  in one of the ways that the record's list of plants names, the derivation fails
+- Claim: from 40 of the 54 statement files of the proved table, with the definitions that each imports, and not from its
+  proof, Coq derives the facts of its example file, 656 facts in 40 files; the other fourteen have no example of their
+  own yet; where a part of the statement is made to say nothing (a part that is only a condition: impossible), or is
+  changed in one of the ways that the record's list of plants names, the derivation fails
 - Claimed in: `kernel/records/examples/EXAMPLES.md`, `README.md`, `THEOREMS.md`
 - Stop: a few numbers for each statement; no program compares the words of `EXAMPLES.md` with the facts; a refusal is
   about the derivation as it is written; the facts of two statements hold only given CRQ_CLEAR
@@ -1813,8 +1816,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   beside it are earlier runs, without the newest files); the files compiled again with those of row B095, each held to
   its claim and its axioms (MEASURED on the same host, 39 of 39 rows,
   `kernel/hardening/runs/check_examples-run5-console.txt`); the CI job that does this second check on every push held on
-  GitHub at 7329ddcb with 38 of the 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`) and has not run there
-  with the two newest yet (NOT_MEASURED); that these facts are the ones a reader needs (NOT_MEASURED)
+  GitHub at 380d6489 and at 64ece824 with all 40 files (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); that
+  these facts are the ones a reader needs (NOT_MEASURED)
 - Grade: MEASURED, NOT_MEASURED
 - Proof again: never: examples show what a statement says; the statement's own proof is its folder's
 
@@ -1885,7 +1888,9 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: trust
 - Covers beyond: the folder's gate rechecks every module with coqchk and refuses three plants on the walk: one that
   asks for twice the distance, one part that stops a number early, and a wrong step (MEASURED on 2026-12-25, one console
-  kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99)
+  kept outside this tree, sha256 8ceb1157705a9acdea288d0e9e0864cfafe163910e5bd75e2a1ed0450ba0fe99); the two least
+  distances and the longest run of ones that the page gives are counts in whole numbers (MEASURED outside this tree,
+  `docs/engineering/RSQRT32CR.md`), and the proof uses none of them
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
 
@@ -1961,8 +1966,10 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: the printed text, built with clang on Windows and with GCC and clang in a Linux container, at two
   settings, gave the bits of the computer's own 64-bit arithmetic on 2,000,000 and 200,000 pseudo-random inputs for
-  each of ten functions (MEASURED on 2026-12-28 on one host, `demo/printed/check_printed.py`); the reading of
-  `kernel/coq/sf64c/SFX_C.v` against the C standard (ARGUED, by its authors)
+  each of ten functions (MEASURED on 2026-12-28 on one host, `demo/printed/check_printed.py`), and so it did with GCC
+  and clang on GitHub's x86-64 and arm64 runners at 64ece824 (MEASURED,
+  `docs/engineering/MATHKERNEL-LINUX-CI.md`); the reading of `kernel/coq/sf64c/SFX_C.v` against the C standard
+  (ARGUED, by its authors)
 - Grade: MEASURED, ARGUED
 - Proof again: later: a proof against a formal meaning of C made by others is not drafted
 
@@ -2033,7 +2040,8 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
 - Kind: layer
 - Covers beyond: the C, Rust and Python texts, built and run, gave the right eight numbers on 20,202 rows, the low 16
   bits of each input counted (MEASURED on 2026-12-28 on one host, on Windows and in a Linux container,
-  `demo/printed/check_printed.py`); the reading of the meanings (ARGUED, by their authors)
+  `demo/printed/check_printed.py`), and the C and Python texts did so on GitHub's x86-64 and arm64 runners at 64ece824
+  (MEASURED, `docs/engineering/MATHKERNEL-LINUX-CI.md`); the reading of the meanings (ARGUED, by their authors)
 - Grade: MEASURED, ARGUED
 - Proof again: later: a proof against a formal meaning of C made by others is not drafted
 
@@ -2154,3 +2162,131 @@ A Coq model of two of the four kernels of row B080, K1b and K2b, is the subject 
   1eeaf6cd98e66f21b984af647c154dbb30d232c4453b1f0dfdd8416940aedac9)
 - Grade: MEASURED
 - Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B177 EVERY32: exp, ln, sine and cosine are nearest only where the value is clear
+- Claim: `every32.EVERY32_Statement.EVERY32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/EVERY32.md`
+- Stop: that the true value of every input is clear of a halfway point is a condition of one part of the statement, not
+  a theorem; without it each of the four results is one of the two binary32 numbers beside the true value; `sin32c` and
+  `cos32c` answer an input outside their ranges with the NaN
+- Kind: input class
+- Covers beyond: the four closest inputs were measured outside this tree, for the smallest inputs an argument stands in
+  (MEASURED and ARGUED, `docs/engineering/RAISE32.md`; row B158)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a theorem for every input needs a walk over the numbers halfway; none is drafted for these four
+
+### B178 EVERY32, SIDE32: from whole-number steps in Coq to a program
+- Claim: `every32.EVERY32_Statement.EVERY32`, `side32.SIDE32_Statement.SIDE32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/EVERY32.md`, `docs/engineering/SIDE32.md`
+- Stop: the statements are about definitions in Coq on 32-bit whole numbers; no statement says that a text in C, HLSL or
+  another language performs these steps, and no such text of these functions is in this tree
+- Kind: layer
+- Covers beyond: nothing in this tree
+- Grade: NOT_MEASURED
+- Proof again: later: a printer such as that of `sf64c` (row B015)
+
+### B179 DOT32: from the model to the C text dot32.h
+- Claim: `every32.DOT32_Statement.DOT32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/engineering/EVERY32.md`, `kernel/coq/every32/NOTE-dot32-2026-12-30.md`
+- Stop: `DOT_Model.v` was written by hand after the C text `dot32.h`; no theorem ties the two, and nothing is stated
+  about a compiler, a shader, a machine, or threads that add to shared words
+- Kind: layer
+- Covers beyond: the model's author read the two side by side (ARGUED, `docs/engineering/EVERY32.md`); the folder's gate
+  holds `kernel/coq/every32/dot32.h` to the sha256 that the model names (MEASURED, `kernel/coq/every32/gate.json`)
+- Grade: MEASURED, ARGUED
+- Proof again: later: a text that Coq prints from the model, or a meaning of C as in `sf64c`
+
+### B180 DOT32: how many terms, and infinities
+- Claim: `every32.DOT32_Statement.DOT32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/EVERY32.md`
+- Stop: nothing is stated about the result of more than 65,535 terms, all parts of a split sum counted together, and the
+  C text cannot see that count and can then give a wrong answer without a sign of it; an infinity among the inputs
+  gives the NaN, where IEEE 754 can give an infinity
+- Kind: input class
+- Covers beyond: nothing in this tree
+- Grade: NOT_MEASURED
+- Proof again: later: a sum of more terms needs a carry in between; none is drafted
+
+### B181 SIDE32: the side is open where the true value is not apart from the answer
+- Claim: `side32.SIDE32_Statement.SIDE32`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/GUARANTEES-LEDGER.md`, `docs/engineering/SIDE32.md`
+- Stop: for exp, ln, sine and cosine the second word is proved right only where the answer is a plain one or the true
+  value is farther from it than a stated part of its size; that this is so at every input is not a theorem; the three
+  roots have no such condition
+- Kind: input class
+- Covers beyond: every binary32 input of the four functions was measured outside this tree on one computer: each is
+  apart, by a factor of at least 2.3, or its answer is a plain one (MEASURED, `docs/engineering/SIDE32.md`)
+- Grade: MEASURED
+- Proof again: later: a theorem for every input needs a walk over the numbers near an answer; none is drafted
+
+### B182 CRQF_FAST: from the Coq copy to the C text crqf.c
+- Claim: `sincos32c_fast.CRQF_Fast_Statement.CRQF_FAST`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/engineering/SINCOS32C-FAST.md`
+- Stop: `crqfc` is a copy in Coq, made by hand, of the C function `crqf_sincos`; no theorem ties the two; the function
+  for many inputs, `crqf_sincos_batch`, is not in the copy; nothing is stated about a compiler or a machine
+- Kind: layer
+- Covers beyond: a program made from the copy by a script gave the tier and the results of the compiled C text on
+  1,145,056 patterns, and the C text gave crq's results at all 2^32 inputs, with two compilers (MEASURED outside this
+  tree, `docs/engineering/SINCOS32C-FAST.md`); the gate holds the C text and its table to the sha256 that the statement
+  names (MEASURED, `kernel/coq/sincos32c_fast/print_fast.py`)
+- Grade: MEASURED
+- Proof again: later: a text that Coq prints from the copy, or a meaning of C as in `sf64c`
+
+### B183 CRQF_FAST: the same bits, not the nearest number
+- Claim: `sincos32c_fast.CRQF_Fast_Statement.CRQF_FAST`
+- Claimed in: `THEOREMS.md`, `README.md`, `docs/engineering/SINCOS32C-FAST.md`
+- Stop: the statement says that the faster text gives the two results of crq; it does not say that these are the
+  binary32 numbers nearest to sin(2 pi x) and cos(2 pi x)
+- Kind: model
+- Covers beyond: the statement `sincos32c.SINCOS32_CR_Statement.SINCOS32_CR_OF_CLEAR` says it of crq, given the check
+  CRQ_CLEAR, which the long gate proves (GATED, and row B119); that the two together give it for the faster text is one
+  step of reasoning, which no theorem of this tree states (ARGUED, `docs/engineering/SINCOS32C-FAST.md`)
+- Grade: GATED, ARGUED
+- Proof again: later: a statement that joins the two in the long gate is not drafted
+
+### B184 EVERY32: what IEEE 754 asks for the special inputs
+- Claim: `every32.EVERY32_Statement.EVERY32`
+- Claimed in: `docs/engineering/EVERY32.md`
+- Stop: the statement fixes one answer for each zero, infinity, NaN and input past a range; that those for zeros,
+  infinities, NaNs and numbers below zero are the answers of IEEE 754-2019 is not proved, no clause of the standard is
+  written down in Coq for them, and its text was not read; past the range of `sin32c` or `cos32c` the answer is the NaN,
+  which is not what IEEE 754 gives
+- Kind: model
+- Covers beyond: the page names a public reference that gives the same for six of the functions (ARGUED,
+  `docs/engineering/EVERY32.md`); for `floor32` and `ceil32` the
+  standard's clauses are transcribed in the folder `rti32` (row B071)
+- Grade: ARGUED
+- Proof again: never: what a standard asks is no theorem
+
+### B185 EVERY32, DOT32, SIDE32, CRQF_FAST: trust in Coq, in computations and in the image
+- Claim: `every32.EVERY32_Statement.EVERY32`, `every32.DOT32_Statement.DOT32`, `side32.SIDE32_Statement.SIDE32`,
+  `sincos32c_fast.CRQF_Fast_Statement.CRQF_FAST`
+- Claimed in: `THEOREMS.md`, `docs/engineering/EVERY32.md`, `docs/engineering/SIDE32.md`,
+  `docs/engineering/SINCOS32C-FAST.md`
+- Stop: Coq 8.20.1's kernel and coqchk (row B001), the four axioms (row B002) and the image (row B003); tables and lists
+  are proved by computations in whole numbers, run by vm_compute when a proof is compiled and checked again by coqchk
+- Kind: trust
+- Covers beyond: the gates recheck every module with coqchk and refuse 15, 14 and 11 planted copies (MEASURED, three
+  consoles kept outside this tree: that of `every32`, sha256
+  df1f9a1dd3de1ee576db14b6ff443812d1be105c0571c94d7fb699d9adfd2a25, that of `side32`, sha256
+  c90228ec0f7130e4b7c58592a93767bf4c75bcf8eb02a05d3b3224465f2c9208, and that of `sincos32c_fast`, sha256
+  1b377f29f89ccb45713818cff63cf00b6145676ea754965f6b02460f4624a638)
+- Grade: MEASURED
+- Proof again: never: a gate run is the proof checked on one machine, measured, not proved (row B003)
+
+### B186 EVERY32 and DOT32: three libraries, each pinned from two CI runs of one commit
+- Claim: `every32.EVERY32_Statement.EVERY32`, `every32.DOT32_Statement.DOT32`
+- Claimed in: `THEOREMS.md`, `docs/engineering/MATHKERNEL-LINUX-CI.md`
+- Stop: the closure of `every32` holds three libraries of Coq, Lists.ListDec, Logic.FinFun and Sorting.Permutation,
+  whose lines in `kernel/coq/EXPECTED-CI-LIBRARIES.txt` come from two runs of one commit on one image, not from four
+  image builds that agreed, as 309 others do
+- Kind: trust
+- Covers beyond: the local gate run rechecked the three with coqchk, each clean (MEASURED, the console of `every32`
+  that row B185 names, sha256 df1f9a1dd3de1ee576db14b6ff443812d1be105c0571c94d7fb699d9adfd2a25), under the local
+  image's hashes, which are others; the lines are the hashes that the job Gate every32 logged, each checked there with
+  coqchk and equal in both runs (MEASURED, runs 52852670877 and 52852681743 of commit 633e6a7c, saved job logs sha256
+  10efff3a2743641924ccd87457281c8370e06ed9ded78368cd89bd82175a33dc and
+  1251bfe0cb1f44c32cc599fcba823ea76e4d1f1b1ccf118e9c90e297e093f13b; ruling SV-28 (a)); no other commit's run has
+  logged them (NOT_MEASURED)
+- Grade: MEASURED, NOT_MEASURED
+- Proof again: never: a library is rechecked and pinned by its hash, not proved

@@ -9,8 +9,13 @@ clause that holds the claim; and a written list of more than 2^24 items, which t
 (v0.7) names one more, in 18.6 item 8: a procedure whose name held `with`. Since then the name ends before that word,
 and such a text is refused, or it is another law with a longer record. Refusals can move as well: a text that version 0
 refused and that has a word of §18's forms in the right place may be refused with another code or at another line
-(`Pay with a: 1.` was `SYNTAX` and is `UNKNOWN-PROCEDURE`). No frozen text does any of this, so the gate cannot see it. It is
-the first rung of the roadmap (`research/roadmap-debate/VERDICT.md`), built at the owner's word of 2026-10-26.
+(`Pay with a: 1.` was `SYNTAX` and is `UNKNOWN-PROCEDURE`). SPEC §19 (v0.8) names no text that version 0 accepted, but
+it moves refusals too: a text with a loop over rows or over the characters of a text, or with the length or an item of
+a text, gets past the place where version 0 refused it, and may be refused further on. Three frozen texts get
+past it. The mutant `mutant/s1/1011` is refused further on: `TYPE` at its line 2, now `SEAL-MISMATCH` at line 3,
+declared in `settled.json`. The mutant `mutant/s1/0396` and the probe `n44-length-of-text` are accepted now. No frozen
+text does any of the rest, so the gate cannot see it. It is the first rung of the roadmap
+(`research/roadmap-debate/VERDICT.md`), built at the owner's word of 2026-10-26.
 
 **Why the run, not only the seal.** A law seal says the law's bytes are the same. It does not say the law does the same
 thing. The plant `say-counts-twice` makes the reference count one more operation per Say: no law seal moves, and 99
@@ -23,7 +28,7 @@ operations and claims.
 |---|---|
 | `texts-v0.json.gz` | the 3,361 frozen texts, their bytes in base64, gzip written with mtime 0. Every version of every corpus program in the history (13, chaos and leapfrog's notes before and after b4eaf11 among them); the twin's hand-worked probes (291); the red team's and E21's fixtures and the twin's inputs (57); and 3,000 mutants, diff_twin's seed 1, the same mutants as `evidence/difftwin-n3000-seed1.txt` |
 | `baseline-v0.jsonl` | line 1, the header: the commit (b4eaf11), the texts file's sha256, the budgets and the note that records the owner's word; then one line per text: its id, its bytes' sha256 and its result. A result is a refusal code and line; or a law seal, a text seal, a status and the sha256 of the receipt's core; or a stop by the host at an operation; or a crash, frozen as found. v0 holds 3,061 refusals and 300 completed runs, and no stop or crash |
-| `settled.json` | declared changes, empty at v0 |
+| `settled.json` | declared changes, empty at v0; two since, both from SPEC §19.2: the mutant named above, and a probe of the twin that is accepted now |
 
 The budgets of counted operations are 10^7 for the corpus and 10^6 for the rest. A run found past its budget before one of
 its statements is recorded as stopped, at its operation, which is the same on every run.
@@ -32,7 +37,7 @@ its statements is recorded as stopped, at its operation, which is the same on ev
 
 ```
 PYTHONHASHSEED=0 python -B tests/compat.py check --jobs 8         # the gate: COMPAT-0 HELD
-PYTHONHASHSEED=0 python -B tests/compat.py selftest               # its plants: COMPAT SELFTEST 8/8
+PYTHONHASHSEED=0 python -B tests/compat.py selftest               # its plants: COMPAT SELFTEST 9/9
 PYTHONHASHSEED=0 python -B tests/compat.py history REV [REV ...]  # the audit: the frozen texts under each revision
 ```
 
@@ -71,7 +76,7 @@ and what does see it, if anything.
 | not protected | why the gate cannot see it | what does, if anything |
 |---|---|---|
 | **Performance.** For example the four-way check of a just-edited law, 5.6 s cold and 0.66 s warm while builds were kept between runs, or the reference's 0.67–1.74 M counted operations a second (the architect's figures, OBSERVED) | the gate compares results, never timings: a change ten times slower passes | nothing. Timings are software timings on one host and no row asserts one. PERF-0 would add a benchmark that prints and asserts nothing |
-| **Memory over long runs**, still relevant after bounded execution | the gate runs only the reference, under a budget of counted operations; it never runs a compiled backend, nor a run long enough to grow | the self-test's `memory` row and the E21 measurements, on two programs (`evidence/e21-*.txt`); the bound is DECLARED in general (RUNTIME-SPEC §4a) |
+| **Memory over long runs**, still relevant after bounded execution | the gate runs only the reference, under a budget of counted operations; it never runs a compiled backend, nor a run long enough to grow | the self-test's `memory` row and the E21 measurements, on two programs (`evidence/e21-*.txt`); the bound is DECLARED in general, and does not hold for a statement that uses a text-making rule many times (RUNTIME-SPEC §4a) |
 | **The arbiter**: false dissents from runs sharing a work folder (the defect found on 2026-10-25), and any other defect of the comparison | the gate calls the reference in process and never the arbiter | the self-test's isolation rows (one folder per arbitration, its plant, a race of 16) and the race of 48 (`evidence/race-after.txt`) |
 | **The backends** | the baseline holds the reference's receipts; whether Python, C99 and Rust still produce them is not compared here | the self-test's `corpus` rows (four executions) and the arbiter on every run |
 | **Texts outside the frozen set** | the gate samples; it does not enumerate | the differential run against the twin; new texts join through a new version |

@@ -284,8 +284,9 @@ are a fork from the lineage, for the owner to rule on.
   - An order within each phase. Within a statement, written order, post-order (§13). §14 sharpens it: which checks
     belong to a part, a loop's place first, and the nesting count and the statement's tree each defined once.
 - **Evidence.** MEASURED here (`evidence/`):
-  - the clean-room twin's hand-worked probes are all met: 163 from its second round and 128 from its third, five of
-    them as settled against the twin, each with its reason; and 70 from its fourth, on SPEC §17, all as it worked them;
+  - the clean-room twin's hand-worked probes are all met: 163 from its second round and 128 from its third, six of
+    them as settled, each with its reason: five against the twin, and one that SPEC §19.2 has changed since; and 70
+    from its fourth, on SPEC §17, 222 from its fifth, on §18, and 124 from its sixth, on §19, all as it worked them;
   - differential runs against the round-3 twin: 0 disagreements on 20,221 programs, 221 seeds and 20,000 mutants
     (seed 1). With the round-3 probes and the E21 fixtures as seeds (20,353 programs), 47 of 48 disagreements are the
     three readings §14 settled against the twin, and the 48th timed out and, rerun without a limit, gave
@@ -456,8 +457,10 @@ Other evidence:
   second derivation (`evidence/vectors-independent.txt`).
 - **Corpus:** four-way identity on every program in `examples/` (the `corpus` rows), including chaos, physics, the
   falling body and the Aztec counts; the law seals of the 11 there when it was recorded are unchanged under the front ends of 83eb044 and fc19339 (`evidence/corpus-seals.txt`).
-- **Twin:** round 1, 23/23 identical after #37; rounds 2 and 3, 291 hand-worked probes, all met, five of them as
-  settled against the twin (`evidence/probes-run.txt`, `evidence/probes3-run.txt`); round 4, 70 more, worked before the
+- **Twin:** round 1, 23/23 identical after #37; rounds 2 and 3, 291 hand-worked probes, all met, six of them as
+  settled: five against the twin, and one that SPEC §19.2 has changed since
+  (`evidence/probes-run.txt`, `evidence/probes3-run.txt`; the sixth in `evidence/section19-checks.txt`);
+  round 4, 70 more, worked before the
   reference had what they ask, all met since (`evidence/probes4-first-run.txt`, `evidence/probes4-run.txt`); round 5,
   222 more in the same way (`evidence/probes5-first-run.txt`, `evidence/probes5-run.txt`); round 6, 124 more, worked
   while the reference was given it by another author, neither with a look at the other's work, all met at the first
@@ -585,7 +588,9 @@ Edition 1's list stands, and the court adds:
       `tests/e21_list_leak.py`, is tracked from this revision; `evidence/e21-lists-rerun.txt` gives 46 and 46 again).
   - *The bound.* Live text is at most (text variables + the text temporaries along one chain of active statements
     + the builder) × 2^24 bytes, and lists likewise with × 8. The bound is DECLARED in general and MEASURED for
-    these programs. It covers texts and lists, not the stack, the code or the host's allocator.
+    these programs. It covers texts and lists, not the stack, the code or the host's allocator. It does not hold for
+    a statement that uses a text-making rule many times: the C program keeps what the rule made, once for every use,
+    until the statement ends. This fault was named on 2026-12-28 and is not repaired (RUNTIME-SPEC §4a).
   - A run that still exhausts memory does not finish. A C or a Python program that is refused memory says so (status 6,
     RUNTIME-SPEC §1), and the arbiter reads the host's stop, not a dissent (since 2026-12-28). So it does where CPython
     says it in one line while it reads the program. Where too little is left for that line or for the start, a Python or

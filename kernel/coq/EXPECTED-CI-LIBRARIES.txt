@@ -9,6 +9,9 @@
 # branch run 52388541321 (its Gate sf64c job), equal in the pull request's run 52388547548, and Coq.Vectors.Fin
 # (mulhi128) from its second branch run 52401997149 (its Gate mulhi128 job), equal in the run 52402006093 (one
 # image).
+# 2026-12-31, ruling SV-28 (a): Coq.Lists.ListDec, Coq.Logic.FinFun and Coq.Sorting.Permutation (every32) added
+# from pull request #28's branch run 52852670877 (its Gate every32 job), equal in the pull request's run
+# 52852681743 (one image).
 Coq.Arith.Arith 09acd3e0448f87c8c23c04f315c29ad099fa950e8fb0eba0c89e419af349dc1c
 Coq.Arith.Arith_base 847063d586123406aebbf6d0374b74956cca4645f3590eb1f9eb46f48de0462a
 Coq.Arith.Between 6b6ad75bbb1d56ecee9f54a62aacf95b8cf78f4fdc8afd350c653f76c4d95e4d
@@ -48,6 +51,7 @@ Coq.Init.Tactics c21736860c4a17bdce252b8e594cc0f44605d418f43e9d57b165d0deb8a5e0c
 Coq.Init.Tauto a9345281797c0c222b2d86ce5ddc98b4b594e40f6b13d79e991a9fb1898b6bca
 Coq.Init.Wf 4f3b6035d46b61fa3dc519c07aa971d04ecb756046791ed95f8903d4a796965c
 Coq.Lists.List 0647e23fafcaa2f2755c450190dd061245c974bda937afdc849104c156ef9cc6
+Coq.Lists.ListDec 86b93467e94c44b2588f8cc0e22cfd22f7791c5177d120a7a01d106eb9aeaaf2
 Coq.Lists.ListTactics 9f9b36bc73a417f1f2ba72fad0f35369d87c85fbbb1f6412d3ca111f30b33219
 Coq.Logic.ClassicalFacts 2bd67191080f368c192924da1dd7c65a843a806e14b339d480fe6ed889c37613
 Coq.Logic.Classical_Pred_Type 30cf45d5cc4bc987daf9016481e64e85ec301323d6367118f4c62ff4fce02fbe
@@ -56,6 +60,7 @@ Coq.Logic.ConstructiveEpsilon e6f40801f1ddd655c3503c8fae91fe11f4a99fa030e63bb3fb
 Coq.Logic.Decidable a110299b54dec8713c914eb14232f1d2ed9b75250e725edbea6525185d6705f6
 Coq.Logic.EqdepFacts 6d99be1c45c1cf315e7b4c69d68947cdb2fd8a2bb1fe26f667aae389c0b116ab
 Coq.Logic.Eqdep_dec 702a1604797bb3d9bbb927e8dbcfe44e2e463170e032c91fb4eb9ac084f80573
+Coq.Logic.FinFun 6384fa1ee59957465e020d8864f3346a2373656829be53ff96487c7d5d8ae0da
 Coq.Logic.FunctionalExtensionality c138e5dc8097dbada6c859a0bd8b91c8e5fdf34a24cd3c47aa6f25acff1920a7
 Coq.Logic.HLevels be142ba8e2f7f14a8a5d34e592ff79eea50b317eca11ec5e29c9bf4601321d0e
 Coq.Logic.Hurkens fd768f14905e77ebe7e1535fe242762567ebb3c1eff75cdba72bc106b25db937
@@ -216,6 +221,7 @@ Coq.Relations.Relation_Definitions 3b3cfe4a5149ab00b5f5a56d87c0caa78acade4717864
 Coq.Relations.Relation_Operators 40e43b208fa51453551fc02820183e2699a520c8ca9d763a81cd61fa7d24dda0
 Coq.Relations.Relations fc1fcd6c59065ac27e078853f19e2cf540d03736ee6343df350173d5784f3597
 Coq.Setoids.Setoid 58d34ee121fb6e7460e8f50eb604bebcf85cb6f60539a55c06300e40bf41138c
+Coq.Sorting.Permutation 7d66d4d16c30cd3b324cc8a5bdbc4892054d3fa0848b2eda42feb1b18dbd29e1
 Coq.Strings.Ascii 97819f5154f53c54c875842e35f033f12005852705209d9d8f1bb6f677634002
 Coq.Strings.Byte 4f4f31623aa5e3b8d296a3c3396770c68bd42651f09513fc81e69d586d159b57
 Coq.Strings.String 0974d3b955ef7ce934feb562cc5a900bce9a3b9be21229a83e8d597dbdb79808

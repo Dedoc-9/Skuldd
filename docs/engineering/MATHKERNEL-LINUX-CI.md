@@ -7,7 +7,7 @@ This file describes `.github/workflows/integrity.yml`, which checks the tree wit
 `kernel/longgate/sincos32c/README.md`. A run is cited by its id and commit, not by this file.
 
 <details>
-<summary>Dated notes from 2026-11-17 to 2026-12-18, records of their day</summary>
+<summary>Dated notes from 2026-11-17 to 2026-12-28, records of their day</summary>
 
 They stand as they were written. Some speak of sections or numbers that this file no longer has. Where a note differs
 from the sections below, the sections hold.
@@ -181,6 +181,18 @@ libraries; `BOUNDARIES.md`, row B170), so that row no longer refuses the two job
 `tools/ci/check_gate_log.py` and a run of it on one Windows host on the saved logs; no CI run has judged them since:
 NOT MEASURED).
 
+Note of 2026-12-31 on `every32`: in the branch run 52852670877 of pull request #28 and in the pull request's own run
+52852681743, both of commit 633e6a7c, the gates of `every32` (611 of 611 rows), `side32` (651 of 651) and
+`sincos32c_fast` (138 of 138) held (MEASURED, read in the jobs' logs). The gate-log check of `every32` failed one row
+of 16, "every library logged is expected, with the expected hash", for three libraries that the list did not hold,
+`Coq.Lists.ListDec`, `Coq.Logic.FinFun` and `Coq.Sorting.Permutation`, as the first text of the pull request said it
+would. In each run 53 of 55 jobs succeeded; the two others were Gate every32, for that row, and the verdict over all
+jobs, which asks that every other job succeeded. The commit's four runs of `integrity.yml` and `drift.yml` succeeded
+(52852670838, 52852681670, 52852670858 and 52852681711). Ruling SV-28 (a) added the three hashes that those jobs
+logged, equal in both runs, to `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (321 libraries; `BOUNDARIES.md`, row B186), so
+that row no longer refuses the job (ARGUED from `tools/ci/check_gate_log.py` and a run of it on one Windows host on
+the saved logs; no CI run has judged them since: NOT MEASURED).
+
 </details>
 
 ## What has run on GitHub
@@ -199,7 +211,8 @@ above names.
 | 51656678172 | 1cc0f831, on main | 2026-12-24 | 33 of 33 | `hypot32c` |
 | 51771190366 | 6733816c, head of pull request #23 | 2026-12-25 | 33 of 33 | none |
 | 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
-| none cited | | | | no folder, `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
+| 52680722575 | 64ece824, head of pull request #27 | 2026-12-30 | 42 of 42 | `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
+| none cited | | | | `every32`, `side32`, `sincos32c_fast` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
@@ -217,6 +230,15 @@ processor has no such state; the inventory's 337 rows and the judge's 24; and th
 At 7329ddcb the gates of `rsqrt32cr` (78 of 78 rows) and `raise32` (241 of 241) held, and the job `examples` held with
 the plain examples of these two folders, 39 of 39 rows. So did the pull request's own run of that landing, 52183530267,
 at 6cccf6ca, where all three ran on GitHub for the first time.
+
+At 64ece824 all 52 jobs of the branch run 52680722575 succeeded, and all 52 of the pull request's own run,
+52680730163. In both, the gate-log check held 16 of 16 rows for each of the 42 folders, `sf64c` and `mulhi128` among
+them, so the repaired folder and the two added libraries of the dated notes above have been judged there. The job
+`examples` held, 39 of 39 rows, over the files of `kernel/hardening/` and the plain examples of 40 statement files, as
+it had at 380d6489 in run 52401997149. The check of the printed texts in the job `dxmc` held 18 of 18 rows on x86-64
+and on arm64: the C texts of `sf64c` and `mulhi128`, each built with GCC 13.3.0 and clang 18.1.3 at two settings, and
+`mulhi128`'s Python text. The inventory held 419 rows and the judge 24, and the drift check held 6 of 6 rows for
+`orlog/` at the pin 88755ce and 6 of 6 for `verdandi/` at 5dead7f (runs 52680722572 and 52680732192).
 
 A run speaks only for its own commit. When the long gate ran: `kernel/longgate/sincos32c/README.md`.
 
@@ -340,8 +362,9 @@ Each script's header says in full what it checks and what a pass does not show.
   `kernel/coq/gate/` holds exactly the files the script expects, so no other module can shadow one the gate imports;
   each `Identity.v` is the plain conjunction of its folder's `THEOREMS.md` row; each value in `kernel/coq/ANCHORS.md` is
   the sha256 of its folder's freeze list; every row of the Successors table names statements of the proved table; no
-  name is defined in two statement files, but for two lists: `SHARED_NAMES` (`FMAX32` and nine steps of the wide
-  multiply, the same sentence in both files) and `OWN_NAMES` (one name for two things, with the reason); each copy is
+  name is defined in two statement files, but for two lists: `SHARED_NAMES` (`FMAX32`, nine steps of the wide
+  multiply and, in two definition files, `join_by`: the same sentence in both files) and `OWN_NAMES` (one name for two
+  things, with the reason); each copy is
   byte for byte what its freeze list names. Every script under `kernel/coq`, `gate/` apart, is named under `generated`
   in a `gate.json`, and so is every file of a gated folder that one of four signs shows as written by one; no string in
   a comment holds a comment mark; what a statement file is read with has its imports first, then its scopes, then its
@@ -425,7 +448,7 @@ Each script's header says in full what it checks and what a pass does not show.
   `<NAME> GATE4 HELD: n of n` (`GATE5` in the `noaxiom` tier). **CI confirms 0**: the closure row says
   `0 from the log, N checked in this run`, and the console holds exactly N library lines, each `exit 0 clean`, so no
   library is believed from an earlier run's log. **Compatibility**: each library's sha256 equals its line in
-  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (318 libraries: 309 recorded from four CI image builds that agreed, each of
+  `kernel/coq/EXPECTED-CI-LIBRARIES.txt` (321 libraries: 309 recorded from four CI image builds that agreed, each of
   the others from one build; the file's head names the runs), every difference listed. The identity row reports as
   many axioms as the folder's expected list (`kernel/coq/gate/expected-pa-<tier>.txt`) holds. **Completeness**: every
   file of the folder's `gate.json`, `Identity` included, is a module of the gate's `Closure.out`, except the modules a
@@ -733,8 +756,8 @@ A green run does not show:
 - anything beyond what the statements say (`BOUNDARIES.md` says where each stops);
 - that the runner, GitHub Actions, opam, OCaml, Coq, Flocq or the processor are correct;
 - that compiled code computes what a statement says, or gives the same bits on two machines. The sweep job runs the C
-  of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases and that
-  of `crql.h` on a sample; no other gated function's code is run;
+  of `floor32` and `ceil32` on every input, the dxmc job that of `dxsqrt32` on a list of cases, that of `crql.h` on a
+  sample and the printed texts of `sf64c` and `mulhi128` on some inputs; no other gated function's code is run;
 - that CRQ_CLEAR, on which `sincos32c` and `sincos32j` rest, holds at this commit. Only the long gate checks it. It is
   started by hand, and nothing says when its last run is older than a change in `kernel/longgate/` or in the 16 files of
   `kernel/coq/sincos32c/` that it compiles;

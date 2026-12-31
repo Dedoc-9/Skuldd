@@ -206,6 +206,9 @@ repaired in this header and in the C generator (`src/orlog/gen_c.py`, `src/orlog
   - live text ≤ (text variables + the text temporaries along one chain of active statements + the builder) × 2^24
     bytes;
   - live list memory ≤ (list variables + the list temporaries along that chain) × 2^24 × 8 bytes.
+- The bound does not hold for a statement that uses a text-making rule many times (named 2026-12-28, not
+  repaired). A rule's body takes no mark of its own, so what a rule makes stays on the temp stack, once for every use,
+  until the statement that uses the rule ends (RUNTIME-SPEC §4a).
 
 MEASURED here, 2026-10-25 (files in `evidence/`):
 - `RUNTIME VECTORS 20015 / 20015` at -O2 and at -O0, the two outputs byte-identical (`e21-rt_c-vectors-O2.txt`).

@@ -1527,7 +1527,9 @@ UNNAMED_SCRIPTS = {
     'dxsqrt32/mc_ci.sh': 'a step of CI; it compares DXSQRT32_ModelCheck.v with what modelcheck.c prints',
     'dxsqrt32/modelcheck.c': 'prints DXSQRT32_ModelCheck.v; that step of CI compiles and runs it',
     'fclink/sweep_fc2.c': 'a sweep; gen_kernel_text.py, which the map names, reads two lines of it',
-    'ieee64/gate_ieee64.py': "ieee64's own gate; it writes no file but its outputs under out4/"}
+    'ieee64/gate_ieee64.py': "ieee64's own gate; it writes no file but its outputs under out4/",
+    'sincos32c_fast/crqf.c': 'the C text that CRQF_Fast_Statement.v copies; print_fast.py holds it to one sha256',
+    'sincos32c_fast/crqf_plan_v.py': 'print_fast.py, which the gate runs, prints CRQF_Plan.v with it'}
 # The files that a script writes, or that say so, and that their folder's gate.json does not name.
 UNNAMED_OUTPUTS = {
     'dxsqrt32/DXSQRT32_ModelCheck.v': 'a step of CI, mc_ci.sh, compares it with what modelcheck.c prints',

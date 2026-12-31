@@ -72,7 +72,7 @@ copy's claim is false.
   `FROZEN-CONTRACT.txt`, `PRINT-FORMAT-v1.md` and `LAW-FORMAT-v2.md`. The comments stay, because the owner's sha256 is
   of the whole file.
 - That the C text of `crql.h` does the steps: that is a reading, as `docs/engineering/SINCOS32C.md` says. No line of
-  `crql.h` changes, and no program of this tree uses the printed texts.
+  `crql.h` changes, and only the test of `demo/printed/` uses the printed texts in this tree.
 - Anything about the time a text takes, or about secrets. A straight line of instructions in the source does not show
   that a processor takes the same time on every input.
 
