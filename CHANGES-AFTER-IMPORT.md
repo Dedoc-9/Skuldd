@@ -5349,3 +5349,13 @@ Under the owner's ruling SV-36 (a), adopted by the owner's representation.
 | `kernel/records/examples/plants.json` | adf22b1d099b4d7d433560b6e7b98a5775d4ef6e06fecd9759363288ac794f16 | 1a97bb8f67335db7ebdf2b8924c6c042adce92395fb0e493127b94e0c9373712 |
 | `tools/ci/tests/test_check_gate_log.py` | 1ec95b28b95d33242bba331e469e52e8c894e14b8d146478687b144d14b0c952 | 64a9dec825bb6a35c8518094a5e3ac1ee57eb749a125ab63bc43943e137c0fdc |
 | `tools/ci/tests/test_inventory.py` | 79cb7860c4b236c777ef23f9508176f9a5c0aaa551a501a2affe110747ebd72d | 36f1d7ee4371658cd0652a6155953581b3c950d1c24eddc7105d0592e0eeefdd |
+
+## What ran on GitHub with `xmul64` (2026-12-31)
+
+Under the owner's rulings SV-31 (a) and SV-36 (a), adopted by the owner's representation.
+`docs/engineering/MATHKERNEL-LINUX-CI.md` said that no cited run had judged the folder `xmul64`. The two runs of
+fbade95f have since judged it, and the page cites them. No statement, proof, freeze list or script changes.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `docs/engineering/MATHKERNEL-LINUX-CI.md` | a57faa8ac9d49b41dab7de655571892561cc86326b6247df66c7c7dc7b62beef | 1f5c53714274c63be4486d99e7b350c2e51f5fcd5b39d977c9a3fa5a1ae81b97 |
