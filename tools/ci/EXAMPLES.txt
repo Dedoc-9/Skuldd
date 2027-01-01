@@ -229,6 +229,8 @@ skip kernel/records/rayline7/wordcheck a record; no gate and no line of THEOREMS
 # facts, not of these results; no line here checks those two numbers. Their own check, with faults planted in each
 # statement and in each file's numbers, stands beside them and is run by hand.
 set examples kernel/records/examples Examples
+0b8cd215dd812ec2e9f15f9cbd0e72b41d847ab3da54d6dc1e15158b2b2311ab  Ex_BASIC32.v
+four ex_BASIC32:Ex_BASIC32.EX_BASIC32
 0197fb3ade56948dceb53ca50be9df00b4492439c9c4ea2093e38319c1ed15ae  Ex_BITS32.v
 four ex_BITS32:Ex_BITS32.EX_BITS32
 33e475e5e776365094c3c230bc5f355d13e3569736c7bad9bcba7c0f01a5b76d  Ex_CEIL32.v
@@ -314,4 +316,6 @@ four ex_SINCOS32_IEEE_ZERO:Ex_SINCOS32_IEEE_ZERO.EX_SINCOS32_IEEE_ZERO
 four ex_SINCOS32_NONZERO:Ex_SINCOS32_NONZERO.EX_SINCOS32_NONZERO
 154a127ccb9a017828c0d194659f3726175c494fe4f10a18776442707613f296  Ex_SQRT32CR.v
 four ex_SQRT32CR:Ex_SQRT32CR.EX_SQRT32CR
+cfe59b286fd322ac14c1d120e5e4bd9df9920d95521a1f92024a139f54794f24  Ex_XMUL64.v
+closed ex_XMUL64:Ex_XMUL64.EX_XMUL64
 184b1885a9ee66da8323620e116f9804b90fe06d22f3ab0a1e364c31c74dfedf  Numbers.v

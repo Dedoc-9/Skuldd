@@ -14,24 +14,24 @@ language that touches the simulation. Floating point gives that only when its be
 mode, contraction into fused operations, extended precision, flush-to-zero, NaN payloads and every library function.
 This paper describes a repository that joins three subsystems built apart: **MathKernel**, binary32 functions computed
 with binary64 or integer operations, a Coq model of two Direct3D square-root kernels, models of 64-bit arithmetic in
-32-bit whole numbers, a printed 128-bit product, a walker that divides only when it is set up, the product of two of
-Ørlǫg's fixed-point numbers, and statements on finite tables, integers and straight lines between boxes, checked in Coq;
-**Ørlǫg**, a prose language whose programs are held to byte-identical results (measured on one host, on the 13 programs
-of its corpus) on a reference interpreter and on Python, C99 and Rust backends; and **Verðandi**, a deterministic studio
-and renderer. The guarantee proved today is narrow and exact: the statement files that `THEOREMS.md` lists are proved in
-Coq 8.20.1 (PROVEN), those on finite tables and integers, on the two products and on the walker, on no axiom, those
-on straight lines between boxes on two standard ones, the others with Flocq 4.2.1 and no axiom beyond four standard
-ones. For one
-function pair, sine and cosine of 2πx, an exhaustive run of a C transcription (not in this tree) over all 2^32 binary32
-inputs found no result that is not faithfully rounded, every zero with its required sign, and the one NaN pattern for
-every non-finite input (MEASURED). The bit-level law that would turn that measurement into a theorem is stated; this
-tree holds no proof of it. The code generators that would carry the kernel into C99, Rust and Python are designed, not
-built. A first printer, written in Coq, is PROVEN to give the C text of `floor32` and `ceil32` that this tree quotes
-from an exhaustive sweep program; what that text means in C is trusted. Two later folders print texts whose results are
-PROVEN by meanings of the languages that the authors wrote down; that these are the languages' own is read, not proved.
-We describe the discipline that keeps these grades honest: statements meant to be fixed before their proofs, gates that
-are shown to fail, the owner's own hashes, and documents that grade every claim. We then argue, without measurement, how
-the merge could shorten work in art, design and engineering, and say how most of these arguments would be measured.
+32-bit whole numbers, the basic operations on every 32-bit pattern, a printed 128-bit product, a walker that divides
+only when it is set up, the product of two of Ørlǫg's fixed-point numbers, and statements on finite tables, integers and
+straight lines between boxes, checked in Coq; **Ørlǫg**, a prose language whose programs are held to byte-identical
+results (measured on one host, on the 13 programs of its corpus) on a reference interpreter and on Python, C99 and Rust
+backends; and **Verðandi**, a deterministic studio and renderer. The guarantee proved today is narrow and exact: the
+statement files that `THEOREMS.md` lists are proved in Coq 8.20.1 (PROVEN), those on finite tables and integers, on the
+two products and on the walker, on no axiom, those on straight lines between boxes on two standard ones, the others with
+Flocq 4.2.1 and no axiom beyond four standard ones. For one function pair, sine and cosine of 2πx, an exhaustive run of
+a C transcription (not in this tree) over all 2^32 binary32 inputs found no result that is not faithfully rounded, every
+zero with its required sign, and the one NaN pattern for every non-finite input (MEASURED). The bit-level law that would
+turn that measurement into a theorem is stated; this tree holds no proof of it. The code generators that would carry the
+kernel into C99, Rust and Python are designed, not built. A first printer, written in Coq, is PROVEN to give the C text
+of `floor32` and `ceil32` that this tree quotes from an exhaustive sweep program; what that text means in C is trusted.
+Two later folders print texts whose results are PROVEN by meanings of the languages that the authors wrote down; that
+these are the languages' own is read, not proved. We describe the discipline that keeps these grades honest: statements
+meant to be fixed before their proofs, gates that are shown to fail, the owner's own hashes, and documents that grade
+every claim. We then argue, without measurement, how the merge could shorten work in art, design and engineering, and
+say how most of these arguments would be measured.
 
 ## 1 Introduction
 

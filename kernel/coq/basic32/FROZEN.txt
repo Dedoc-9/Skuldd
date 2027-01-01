@@ -1,0 +1,2 @@
+# FROZEN of basic32: its statement file, with the sha256 that the owner computed on 2026-12-31 (UTC), before the proof was written.
+ec54226d0ea40002f77fdf93c93aefac2aeed160c42a288ef0796bd12496473c  basic32/BASIC32_Statement.v

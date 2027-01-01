@@ -213,7 +213,8 @@ above names.
 | 52200631990 | 7329ddcb, on main | 2026-12-28 | 35 of 35 | `rsqrt32cr`, `raise32` |
 | 52680722575 | 64ece824, head of pull request #27 | 2026-12-30 | 42 of 42 | `sf64`, `sf64f`, `sf64c`, `mulhi128`, `walk64`, `sightline`, `onewall` |
 | 52877933358 | 68dcad8a, head of pull request #28 | 2026-12-31 | 45 of 45 | `every32`, `side32`, `sincos32c_fast` |
-| none cited | | | | `xmul64` |
+| 52939706383 | fbade95f, head of pull request #29 | 2026-12-31 | 46 of 46 | `xmul64` |
+| none cited | | | | `basic32` |
 
 At adb87cec and at cc98e14c every check of the commit succeeded: 41 of 41, with run 49726435589 of `integrity.yml` and
 run 49726435683 of `drift.yml`, and 43 of 43, with runs 49961931762 and 49961931903. So every step of `integrity.yml`
@@ -247,6 +248,13 @@ among them, so the lines of the dated note above have been judged there. The job
 check of the printed texts 18 of 18 on x86-64 and on arm64, the inventory 446 rows and the judge 24, and the drift
 check held 6 of 6 rows for `orlog/` at the pin 34edddc and 6 of 6 for `verdandi/` at 5dead7f (runs 52877933316 and
 52877937237). On main, at the merge 4b4b58a2, all 55 jobs of run 52891184623 succeeded.
+
+At fbade95f all 56 jobs of the branch run 52939706383 succeeded, and all 56 of the pull request's own run, 52939712245.
+In both, the gate-log check held 16 of 16 rows for each of the 46 folders, `xmul64` among them. The job `examples` held
+39 of 39 rows, the check of the printed texts 18 of 18 on x86-64 and on arm64, the inventory 455 rows and the judge 24,
+and the drift check held 6 of 6 rows for `orlog/` at the pin 34edddc and 6 of 6 for `verdandi/` at 5dead7f (runs
+52939706217 and 52939712281).
+On main, at the merge e9bd9e96, all 56 jobs of run 53011263426 succeeded.
 
 A run speaks only for its own commit. When the long gate ran: `kernel/longgate/sincos32c/README.md`.
 
